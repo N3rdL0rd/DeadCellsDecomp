@@ -515,7 +515,8 @@ class BatDasher extends en.mob.Bat {
                     if (!this.cd.fastCheck.exists(136314880)) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
-                        cd4._setF(136314880, (2.0 + Math.random()) * this.cd.baseFps, false);
+                        var checkedCooldown = this.cd;
+                        cd4._setF(136314880, (2.0 + Math.random()) * checkedCooldown.baseFps, false);
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         cd5._setF(2132803584, 10.0 * this.cd.baseFps, false);

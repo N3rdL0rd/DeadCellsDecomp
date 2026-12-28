@@ -426,6 +426,8 @@ class LightningWhip extends tool.Cooldown.Weapon {
                     var power2: Dynamic;
                     power2 = super.get_curSkillInf().power;
                     var var110: Float;
+                    var rangeRng: libs.Rand = null;
+                    var rangeDeterministic: Bool = false;
                     if (power2 == null) {
                         var110 = 0.0;
                     } else {
@@ -453,16 +455,16 @@ class LightningWhip extends tool.Cooldown.Weapon {
                                     var var45: Array<Float>;
                                     var45 = power2;
                                     if (var45.length == 1) {
-                                        if (!false && !Cdb.NO_RANDOM) {
+                                        if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                             var var126: Float;
                                             var126 = var45[0];
                                             var var48: Float;
-                                            if (null == null) {
+                                            if (rangeRng == null) {
                                                 var48 = 0.9 + Math.random() * 0.20000000000000007;
                                             } else {
                                                 var var136: Float;
-                                                var136 = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = var136;
+                                                var136 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                                rangeRng.seed = var136;
                                                 var48 = 0.9 + ((Std.int(var136) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
                                             var var148: Float;
@@ -478,19 +480,20 @@ class LightningWhip extends tool.Cooldown.Weapon {
                                             var110 = var45[0];
                                         }
                                     } else {
-                                        if (false) {
+                                        if (rangeDeterministic) {
                                             var110 = (var45[0] + var45[1]) * 0.5;
                                         } else {
-                                            if (null == null) {
+                                            if (rangeRng == null) {
                                                 var var179: Float;
                                                 var179 = var45[0];
-                                                var110 = var179 + Math.random() * (var45[1] - var179);
+                                                var rangeUpper: Float = var45[1];
+                                                var110 = var179 + Math.random() * (rangeUpper - var179);
                                             } else {
                                                 var var195: Float;
                                                 var195 = var45[0];
                                                 var var203: Float;
-                                                var203 = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = var203;
+                                                var203 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                                rangeRng.seed = var203;
                                                 var110 = var195 + ((Std.int(var203) & 1073741823) : Int) % 10007 / 10007.0 * (var45[1] - var195);
                                             }
                                         }

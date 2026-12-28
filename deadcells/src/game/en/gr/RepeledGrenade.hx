@@ -74,7 +74,7 @@ class RepeledGrenade extends en.Grenade {
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         var range: Float = cast 5;
         th.filterUntargetables();
-        th.filterBySight(null, null, null);
+        th.filterBySight(null, (null : Null<Int>));
         th.filterByGrenadeDistance(range, null);
         var var11: Array<Entity> = ([] : Array<Entity>);
         for (var17 in th.currents) {
@@ -90,6 +90,8 @@ class RepeledGrenade extends en.Grenade {
             item2 = this.item;
             var var21: Array<Float>;
             var21 = [90.0];
+            var var24: libs.Rand;
+            var24 = null;
             var var68: Float;
             if (var21.length == 1) {
                 if (Cdb.NO_RANDOM) {
@@ -98,12 +100,12 @@ class RepeledGrenade extends en.Grenade {
                     var var71: Float;
                     var71 = var21[0];
                     var var27: Float;
-                    if (null == null) {
+                    if (var24 == null) {
                         var27 = 0.9 + Math.random() * 0.20000000000000007;
                     } else {
                         var var81: Float;
-                        var81 = (null.seed * 16807.0) % 2147483647.0;
-                        null.seed = var81;
+                        var81 = (var24.seed * 16807.0) % 2147483647.0;
+                        var24.seed = var81;
                         var27 = 0.9 + ((Std.int(var81) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                     }
                     var var93: Float;
@@ -112,16 +114,18 @@ class RepeledGrenade extends en.Grenade {
                     var68 = var107;
                 }
             } else {
-                if (null == null) {
+                if (var24 == null) {
                     var var110: Float;
                     var110 = var21[0];
-                    var68 = var110 + Math.random() * (var21[1] - var110);
+                    var var116: Float;
+                    var116 = var21[1];
+                    var68 = var110 + Math.random() * (var116 - var110);
                 } else {
                     var var126: Float;
                     var126 = var21[0];
                     var var134: Float;
-                    var134 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var134;
+                    var134 = (var24.seed * 16807.0) % 2147483647.0;
+                    var24.seed = var134;
                     var68 = var126 + ((Std.int(var134) & 1073741823) : Int) % 10007 / 10007.0 * (var21[1] - var126);
                 }
             }
@@ -130,8 +134,7 @@ class RepeledGrenade extends en.Grenade {
             this.onBeforeHit(e, atk);
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
-                var var156: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                e.bump(0.3 * var156 * ratio, ratio * -0.3, null);
+                e.bump(0.3 * (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * ratio, ratio * -0.3);
             }
             this.onAfterHit(e, atk);
         }

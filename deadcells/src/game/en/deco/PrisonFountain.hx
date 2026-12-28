@@ -111,7 +111,8 @@ class PrisonFountain extends en.Deco {
         }
         if (!this.cd.fastCheck.exists(1124073472) && this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5) >= 144.0) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1124073472, (0.15 + Math.random() * 0.25) * this.cd.baseFps, false);
+            var checkedCooldown = this.cd;
+            cd3._setF(1124073472, (0.15 + Math.random() * 0.25) * checkedCooldown.baseFps, false);
             this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1) - this.dir * 2, this.waterSurfaceY);
         }
     }

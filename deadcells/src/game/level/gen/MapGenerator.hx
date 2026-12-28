@@ -247,12 +247,14 @@ class MapGenerator {
         return true;
     }
 
-    public function getAllValidExitCombos(parentRoom: RoomNode): Array<Dynamic> {
+    public function getAllValidExitCombos(parentRoom: RoomNode): Array<Array<RoomTemplateLink>> {
         var filter: Array<RoomTemplateLink> = (parentRoom.parentLink != null ? [parentRoom.parentLink] : ([] : Array<RoomTemplateLink>));
         var exitLinks: Array<RoomTemplateLink> = ([] : Array<RoomTemplateLink>);
-        var links: Array<RoomTemplateLink>;
         for (lnk in parentRoom.template.links) {
-            if (lnk.type == RoomLinkType.Enter || filter != null && filter.indexOf(lnk, null) >= 0) {
+            if (lnk.type == RoomLinkType.Enter) {
+                continue;
+            }
+            if (filter != null && filter.indexOf(lnk, null) >= 0) {
                 continue;
             }
             exitLinks.push(lnk);
@@ -261,9 +263,9 @@ class MapGenerator {
         if (exitCount < parentRoom.children.length) {
             throw 'not enough exits for template ${parentRoom.template.name} ($exitCount instead of  ${parentRoom.children.length})';
         }
-        var validLinks: Array<Array<Dynamic>> = [];
+        var validLinks: Array<Array<RoomTemplateLink>> = [];
         for (childRoom in parentRoom.children) {
-            links = ([] : Array<RoomTemplateLink>);
+            var links: Array<RoomTemplateLink> = ([] : Array<RoomTemplateLink>);
             for (link in exitLinks) {
                 if (this.checkLinkConstraint(childRoom, link)) {
                     links.push(link);
@@ -277,8 +279,8 @@ class MapGenerator {
         return this.getAllLinkSwaps(validLinks, null);
     }
 
-    public function getAllLinkSwaps(links: Array<Array<Dynamic>>, filter: Array<RoomTemplateLink>): Array<Dynamic> {
-        var toIterate: Array<RoomTemplateLink> = cast links[0];
+    public function getAllLinkSwaps(links: Array<Array<RoomTemplateLink>>, filter: Array<RoomTemplateLink>): Array<Array<RoomTemplateLink>> {
+        var toIterate: Array<RoomTemplateLink> = links[0];
         if (filter != null) {
             var var8: Array<RoomTemplateLink> = ([] : Array<RoomTemplateLink>);
             for (var13 in toIterate) {
@@ -297,13 +299,13 @@ class MapGenerator {
             for (link in toIterate) {
                 var beginning: Array<RoomTemplateLink>;
                 beginning = [link];
-                var slice2: Array<Array<Dynamic>>;
+                var slice2: Array<Array<RoomTemplateLink>>;
                 slice2 = links.slice(1, null);
                 var var16: Array<RoomTemplateLink> = (filter == null ? beginning : cast filter.concat(beginning));
-                var ends: Array<Dynamic>;
+                var ends: Array<Array<RoomTemplateLink>>;
                 ends = this.getAllLinkSwaps(slice2, var16);
                 for (end in ends) {
-                    ret.push(beginning.concat(cast end));
+                    ret.push(beginning.concat(end));
                 }
             }
         }

@@ -538,7 +538,7 @@ class LanternRanged extends tool.weap.BaseBow {
         th.filterOnlyInFront();
         th.filterUntargetables();
         th.filterByDistance(range + 3.0, null, null);
-        th.filterBySight(null, null, null);
+        th.filterBySight(null, (null : Null<Int>));
         th.removeBreakables();
         th.closestTo(th.owner, range, 1.0);
         th.wounded(cast 1);

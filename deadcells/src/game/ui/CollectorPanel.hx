@@ -4325,7 +4325,7 @@ class ListEntry extends ListItem {
         if (var28) {
             return;
         }
-        CollectorPanel.ME.metaList.select(CollectorPanel.ME.metaList.entries.indexOf(this, null), false, true, null);
+        CollectorPanel.ME.metaList.select(CollectorPanel.ME.metaList.entries.indexOf(this, null), (null : (Void -> Void)));
         this.isPush = true;
     };
         this.inter.onRelease = this.inter.onOut = function(e: hxd.Event) {

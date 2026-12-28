@@ -176,64 +176,7 @@ class MedusaHeadBullet extends en.Bullet {
         var var53: LevelMap;
         var var55: Int;
         var var56: Int;
-        if (this._level != null) {
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
-            if (var4 != null) {
-                if (this._level == null) {
-                    var28 = null;
-                } else {
-                    var28 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var30 = this.cy + 1;
-                if (var28.hasColl(arg0Cx, var30)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var10 = null;
-                    } else {
-                        var10 = this._level.map;
-                    }
-                    groundYr = var10.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var20 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var53 = null;
-                            } else {
-                                var53 = this._level.map;
-                            }
-                            var55 = this.cx;
-                            var56 = this.cy;
-                            var20 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
-                        } else {
-                            var20 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var53 = null;
-                        } else {
-                            var53 = this._level.map;
-                        }
-                        var55 = this.cx;
-                        var56 = this.cy;
-                        var20 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
-                    } else {
-                        var20 = false;
-                    }
-                }
-            } else {
-                var20 = false;
-            }
-        } else {
-            var20 = false;
-        }
+        var20 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var53 = (this._level == null ? null : this._level.map); var var55 = this.cx; var var56 = this.cy; var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0; });
         var target: Float = (var20 ? 1.0 : 0.0);
         chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
     });

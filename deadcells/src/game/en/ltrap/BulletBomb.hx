@@ -67,6 +67,7 @@ class BulletBomb extends en.LevelTrap {
             var var19: Array<Float>;
             var19 = [15.0];
             var var124: Float;
+            var rangeRng: libs.Rand = null;
             if (var19.length == 1) {
                 if (Cdb.NO_RANDOM) {
                     var124 = var19[0];
@@ -74,12 +75,12 @@ class BulletBomb extends en.LevelTrap {
                     var var127: Float;
                     var127 = var19[0];
                     var var25: Float;
-                    if (null == null) {
+                    if (rangeRng == null) {
                         var25 = 0.9 + Math.random() * 0.20000000000000007;
                     } else {
                         var var137: Float;
-                        var137 = (null.seed * 16807.0) % 2147483647.0;
-                        null.seed = var137;
+                        var137 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                        rangeRng.seed = var137;
                         var25 = 0.9 + ((Std.int(var137) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                     }
                     var var149: Float;
@@ -93,16 +94,17 @@ class BulletBomb extends en.LevelTrap {
                     var124 = var162;
                 }
             } else {
-                if (null == null) {
+                if (rangeRng == null) {
                     var var165: Float;
                     var165 = var19[0];
-                    var124 = var165 + Math.random() * (var19[1] - var165);
+                    var rangeUpper: Float = var19[1];
+                    var124 = var165 + Math.random() * (rangeUpper - var165);
                 } else {
                     var var181: Float;
                     var181 = var19[0];
                     var var189: Float;
-                    var189 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var189;
+                    var189 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                    rangeRng.seed = var189;
                     var124 = var181 + ((Std.int(var189) & 1073741823) : Int) % 10007 / 10007.0 * (var19[1] - var181);
                 }
             }

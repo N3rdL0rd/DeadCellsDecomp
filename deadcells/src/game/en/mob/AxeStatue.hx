@@ -106,64 +106,7 @@ class AxeStatue extends en.Mob {
         var var71: Bool;
         var var75: Bool;
         if (this.isAwake) {
-            if (this._level != null) {
-                if (this._level == null) {
-                    var3 = null;
-                } else {
-                    var3 = this._level.map;
-                }
-                if (var3 != null) {
-                    if (this._level == null) {
-                        var27 = null;
-                    } else {
-                        var27 = this._level.map;
-                    }
-                    arg0Cx = this.cx;
-                    var29 = this.cy + 1;
-                    if (var27.hasColl(arg0Cx, var29)) {
-                        arg0Yr = this.yr;
-                        if (this._level == null) {
-                            var8 = null;
-                        } else {
-                            var8 = this._level.map;
-                        }
-                        groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (arg0Yr >= groundYr && this.dy == 0.0) {
-                            var18 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var53 = null;
-                                } else {
-                                    var53 = this._level.map;
-                                }
-                                var55 = this.cx;
-                                var56 = this.cy;
-                                var18 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
-                            } else {
-                                var18 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var53 = null;
-                            } else {
-                                var53 = this._level.map;
-                            }
-                            var55 = this.cx;
-                            var56 = this.cy;
-                            var18 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    var18 = false;
-                }
-            } else {
-                var18 = false;
-            }
+            var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var53 = (this._level == null ? null : this._level.map); var var55 = this.cx; var var56 = this.cy; var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0; });
             var71 = !var18;
         } else {
             var71 = false;
@@ -188,64 +131,7 @@ class AxeStatue extends en.Mob {
         var var54: Int;
         var var55: Int;
         if (this.isAwake) {
-            if (this._level != null) {
-                if (this._level == null) {
-                    var3 = null;
-                } else {
-                    var3 = this._level.map;
-                }
-                if (var3 != null) {
-                    if (this._level == null) {
-                        var26 = null;
-                    } else {
-                        var26 = this._level.map;
-                    }
-                    arg0Cx = this.cx;
-                    var28 = this.cy + 1;
-                    if (var26.hasColl(arg0Cx, var28)) {
-                        arg0Yr = this.yr;
-                        if (this._level == null) {
-                            var8 = null;
-                        } else {
-                            var8 = this._level.map;
-                        }
-                        groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (arg0Yr >= groundYr && this.dy == 0.0) {
-                            var18 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var52 = null;
-                                } else {
-                                    var52 = this._level.map;
-                                }
-                                var54 = this.cx;
-                                var55 = this.cy;
-                                var18 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
-                            } else {
-                                var18 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var52 = null;
-                            } else {
-                                var52 = this._level.map;
-                            }
-                            var54 = this.cx;
-                            var55 = this.cy;
-                            var18 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    var18 = false;
-                }
-            } else {
-                var18 = false;
-            }
+            var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var52 = (this._level == null ? null : this._level.map); var var54 = this.cx; var var55 = this.cy; var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0; });
         } else {
             var18 = false;
         }
@@ -268,64 +154,7 @@ class AxeStatue extends en.Mob {
         var var55: Int;
         var var21: Bool;
         if (this.isAwake) {
-            if (this._level != null) {
-                if (this._level == null) {
-                    var3 = null;
-                } else {
-                    var3 = this._level.map;
-                }
-                if (var3 != null) {
-                    if (this._level == null) {
-                        var26 = null;
-                    } else {
-                        var26 = this._level.map;
-                    }
-                    arg0Cx = this.cx;
-                    var28 = this.cy + 1;
-                    if (var26.hasColl(arg0Cx, var28)) {
-                        arg0Yr = this.yr;
-                        if (this._level == null) {
-                            var8 = null;
-                        } else {
-                            var8 = this._level.map;
-                        }
-                        groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (arg0Yr >= groundYr && this.dy == 0.0) {
-                            var18 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var52 = null;
-                                } else {
-                                    var52 = this._level.map;
-                                }
-                                var54 = this.cx;
-                                var55 = this.cy;
-                                var18 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
-                            } else {
-                                var18 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var52 = null;
-                            } else {
-                                var52 = this._level.map;
-                            }
-                            var54 = this.cx;
-                            var55 = this.cy;
-                            var18 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    var18 = false;
-                }
-            } else {
-                var18 = false;
-            }
+            var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var52 = (this._level == null ? null : this._level.map); var var54 = this.cx; var var55 = this.cy; var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0; });
         } else {
             var18 = false;
         }

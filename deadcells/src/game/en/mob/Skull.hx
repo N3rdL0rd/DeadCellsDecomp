@@ -101,7 +101,8 @@ class Skull extends en.Mob {
         spr3.y = var70;
         if (!this.cd.fastCheck.exists(2145386496)) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2145386496, (0.4 + Math.random() * 1.1) * this.cd.baseFps, false);
+            var checkedCooldown = this.cd;
+            cd2._setF(2145386496, (0.4 + Math.random() * 1.1) * checkedCooldown.baseFps, false);
             var play2: AnimManager = this.spr.get_anim().play("skullBite", null, null);
             if (!play2.destroyed && play2.stack.length > 0) {
                 play2.stack[play2.stack.length - 1].speed = 0.4;

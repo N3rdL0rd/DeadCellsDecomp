@@ -187,7 +187,7 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
         th.filterByDistance(rcase * 2.0, null, null);
         th.filterUntargetables();
         th.removeBreakables();
-        th.filterBySight(null, null, null);
+        th.filterBySight(null, (null : Null<Int>));
         th.closestTo(th.owner, rcase * 2.0, 1.6);
         th.importantMob(2.0);
         th.is(en.Mob, cast 10);

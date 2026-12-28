@@ -602,7 +602,7 @@ class TmxXmlParser {
         var group: tiled.TmxGroupLayer = new tiled.TmxGroupLayer();
         tiled.TmxXmlParser.parseCommonLayerAttributes(xml, group);
         for (node1 in xml.elements()) {
-            var var10: String = node1.nodeType == Xml.Document ? "" : node1.nodeName;
+            var var10: String = node1.nodeType == Xml.Document ? "Document" : node1.nodeName;
             switch (var10) {
                 case "group":
                     group.addChild(tiled.TmxXmlParser.parseGroupLayer(tmx, node1));

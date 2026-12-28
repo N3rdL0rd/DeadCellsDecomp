@@ -43,7 +43,7 @@ class Skinner extends en.Interactive {
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEvent((cast loader.loadCache("sfx/npc/skinner_exit.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         }, 0, null);
-        gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0 - 72.0, null, 2.0, null), 0, null);
+        gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0 - 72.0, null, (null : (Void -> Void))), 0, null);
         gc.cm.__add(function() {}, 0, "walk");
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         gc.disableBars();
@@ -66,7 +66,7 @@ class Skinner extends en.Interactive {
         viewport2.goTo(var69, var81, true);
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, 2.0, null), 0, null);
+        gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, (null : (Void -> Void))), 0, null);
         gc.cm.__add(function() {}, 0, "walk");
         gc.cm.__add(function(): Void {
             this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/skinner_enter.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);

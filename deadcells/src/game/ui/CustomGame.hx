@@ -4083,7 +4083,7 @@ class CustomGame extends Process {
     }
 
     public function presetCustom(slot: Int): Void {
-        this.cgData = CustomGameData.load(false, slot);
+        this.cgData = CustomGameData.load(slot);
         this.cgData.save(null);
     }
 

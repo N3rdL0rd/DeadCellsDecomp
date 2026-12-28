@@ -1894,6 +1894,8 @@ class LevelDisp extends Process {
         l.setColor(conf.color);
         var confIntensity: Dynamic = conf.intensity;
         var var17: Float;
+        var rangeRng: libs.Rand = null;
+        var rangeDeterministic: Bool = false;
         if (confIntensity == null) {
             var17 = 0.0;
         } else {
@@ -1920,16 +1922,16 @@ class LevelDisp extends Process {
                         var var26: Array<Float>;
                         var26 = confIntensity;
                         if (var26.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                 var var73: Float;
                                 var73 = var26[0];
                                 var var31: Float;
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var31 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var83: Float;
-                                    var83 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var83;
+                                    var83 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var83;
                                     var31 = 0.9 + ((Std.int(var83) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var95: Float;
@@ -1945,19 +1947,20 @@ class LevelDisp extends Process {
                                 var17 = var26[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic) {
                                 var17 = (var26[0] + var26[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var var126: Float;
                                     var126 = var26[0];
-                                    var17 = var126 + Math.random() * (var26[1] - var126);
+                                    var rangeUpper: Float = var26[1];
+                                    var17 = var126 + Math.random() * (rangeUpper - var126);
                                 } else {
                                     var var142: Float;
                                     var142 = var26[0];
                                     var var150: Float;
-                                    var150 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var150;
+                                    var150 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var150;
                                     var17 = var142 + ((Std.int(var150) & 1073741823) : Int) % 10007 / 10007.0 * (var26[1] - var142);
                                 }
                             }
@@ -1970,6 +1973,8 @@ class LevelDisp extends Process {
         l.shader.intensity__ = var17;
         var confDecayStart: Dynamic = conf.decayStart;
         var var179: Float;
+        var rangeRng2: libs.Rand = null;
+        var rangeDeterministic2: Bool = false;
         if (confDecayStart == null) {
             var179 = 0.0;
         } else {
@@ -1996,16 +2001,16 @@ class LevelDisp extends Process {
                         var var191: Array<Float>;
                         var191 = confDecayStart;
                         if (var191.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic2 && !Cdb.NO_RANDOM) {
                                 var var204: Float;
                                 var204 = var191[0];
                                 var var213: Float;
-                                if (null == null) {
+                                if (rangeRng2 == null) {
                                     var213 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var218: Float;
-                                    var218 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var218;
+                                    var218 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                    rangeRng2.seed = var218;
                                     var213 = 0.9 + ((Std.int(var218) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var231: Float;
@@ -2021,19 +2026,20 @@ class LevelDisp extends Process {
                                 var179 = var191[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic2) {
                                 var179 = (var191[0] + var191[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng2 == null) {
                                     var var265: Float;
                                     var265 = var191[0];
-                                    var179 = var265 + Math.random() * (var191[1] - var265);
+                                    var rangeUpper2: Float = var191[1];
+                                    var179 = var265 + Math.random() * (rangeUpper2 - var265);
                                 } else {
                                     var var281: Float;
                                     var281 = var191[0];
                                     var var289: Float;
-                                    var289 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var289;
+                                    var289 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                    rangeRng2.seed = var289;
                                     var179 = var281 + ((Std.int(var289) & 1073741823) : Int) % 10007 / 10007.0 * (var191[1] - var281);
                                 }
                             }
@@ -2046,6 +2052,8 @@ class LevelDisp extends Process {
         l.shader.decayStart__ = var179;
         var confDecayPower: Dynamic = conf.decayPower;
         var var322: Float;
+        var rangeRng3: libs.Rand = null;
+        var rangeDeterministic3: Bool = false;
         if (confDecayPower == null) {
             var322 = 0.0;
         } else {
@@ -2072,16 +2080,16 @@ class LevelDisp extends Process {
                         var var334: Array<Float>;
                         var334 = confDecayPower;
                         if (var334.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic3 && !Cdb.NO_RANDOM) {
                                 var var347: Float;
                                 var347 = var334[0];
                                 var var356: Float;
-                                if (null == null) {
+                                if (rangeRng3 == null) {
                                     var356 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var361: Float;
-                                    var361 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var361;
+                                    var361 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                    rangeRng3.seed = var361;
                                     var356 = 0.9 + ((Std.int(var361) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var374: Float;
@@ -2097,19 +2105,20 @@ class LevelDisp extends Process {
                                 var322 = var334[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic3) {
                                 var322 = (var334[0] + var334[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng3 == null) {
                                     var var408: Float;
                                     var408 = var334[0];
-                                    var322 = var408 + Math.random() * (var334[1] - var408);
+                                    var rangeUpper3: Float = var334[1];
+                                    var322 = var408 + Math.random() * (rangeUpper3 - var408);
                                 } else {
                                     var var424: Float;
                                     var424 = var334[0];
                                     var var432: Float;
-                                    var432 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var432;
+                                    var432 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                    rangeRng3.seed = var432;
                                     var322 = var424 + ((Std.int(var432) & 1073741823) : Int) % 10007 / 10007.0 * (var334[1] - var424);
                                 }
                             }
@@ -2122,6 +2131,8 @@ class LevelDisp extends Process {
         l.shader.decayPower__ = var322;
         var confRadius: Dynamic = conf.radius;
         var var465: Float;
+        var rangeRng4: libs.Rand = null;
+        var rangeDeterministic4: Bool = false;
         if (confRadius == null) {
             var465 = 0.0;
         } else {
@@ -2148,16 +2159,16 @@ class LevelDisp extends Process {
                         var var477: Array<Float>;
                         var477 = confRadius;
                         if (var477.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic4 && !Cdb.NO_RANDOM) {
                                 var var490: Float;
                                 var490 = var477[0];
                                 var var499: Float;
-                                if (null == null) {
+                                if (rangeRng4 == null) {
                                     var499 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var504: Float;
-                                    var504 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var504;
+                                    var504 = (rangeRng4.seed * 16807.0) % 2147483647.0;
+                                    rangeRng4.seed = var504;
                                     var499 = 0.9 + ((Std.int(var504) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var517: Float;
@@ -2173,19 +2184,20 @@ class LevelDisp extends Process {
                                 var465 = var477[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic4) {
                                 var465 = (var477[0] + var477[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng4 == null) {
                                     var var551: Float;
                                     var551 = var477[0];
-                                    var465 = var551 + Math.random() * (var477[1] - var551);
+                                    var rangeUpper4: Float = var477[1];
+                                    var465 = var551 + Math.random() * (rangeUpper4 - var551);
                                 } else {
                                     var var567: Float;
                                     var567 = var477[0];
                                     var var575: Float;
-                                    var575 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var575;
+                                    var575 = (rangeRng4.seed * 16807.0) % 2147483647.0;
+                                    rangeRng4.seed = var575;
                                     var465 = var567 + ((Std.int(var575) & 1073741823) : Int) % 10007 / 10007.0 * (var477[1] - var567);
                                 }
                             }
@@ -2198,6 +2210,8 @@ class LevelDisp extends Process {
         l.set_range(var465);
         var confDepth: Dynamic = conf.depth;
         var var607: Float;
+        var rangeRng5: libs.Rand = null;
+        var rangeDeterministic5: Bool = false;
         if (confDepth == null) {
             var607 = 0.0;
         } else {
@@ -2224,16 +2238,16 @@ class LevelDisp extends Process {
                         var var618: Array<Float>;
                         var618 = confDepth;
                         if (var618.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic5 && !Cdb.NO_RANDOM) {
                                 var var631: Float;
                                 var631 = var618[0];
                                 var var640: Float;
-                                if (null == null) {
+                                if (rangeRng5 == null) {
                                     var640 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var645: Float;
-                                    var645 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var645;
+                                    var645 = (rangeRng5.seed * 16807.0) % 2147483647.0;
+                                    rangeRng5.seed = var645;
                                     var640 = 0.9 + ((Std.int(var645) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var657: Float;
@@ -2249,19 +2263,20 @@ class LevelDisp extends Process {
                                 var607 = var618[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic5) {
                                 var607 = (var618[0] + var618[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng5 == null) {
                                     var var690: Float;
                                     var690 = var618[0];
-                                    var607 = var690 + Math.random() * (var618[1] - var690);
+                                    var rangeUpper5: Float = var618[1];
+                                    var607 = var690 + Math.random() * (rangeUpper5 - var690);
                                 } else {
                                     var var706: Float;
                                     var706 = var618[0];
                                     var var714: Float;
-                                    var714 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var714;
+                                    var714 = (rangeRng5.seed * 16807.0) % 2147483647.0;
+                                    rangeRng5.seed = var714;
                                     var607 = var706 + ((Std.int(var714) & 1073741823) : Int) % 10007 / 10007.0 * (var618[1] - var706);
                                 }
                             }
@@ -2296,6 +2311,8 @@ class LevelDisp extends Process {
                 var cIntensity: Dynamic;
                 cIntensity = c.intensity;
                 var var769: Float;
+                var rangeRng6: libs.Rand = null;
+                var rangeDeterministic6: Bool = false;
                 if (cIntensity == null) {
                     var769 = 0.0;
                 } else {
@@ -2323,16 +2340,16 @@ class LevelDisp extends Process {
                                 var var780: Array<Float>;
                                 var780 = cIntensity;
                                 if (var780.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
+                                    if (!rangeDeterministic6 && !Cdb.NO_RANDOM) {
                                         var var793: Float;
                                         var793 = var780[0];
                                         var var802: Float;
-                                        if (null == null) {
+                                        if (rangeRng6 == null) {
                                             var802 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
                                             var var807: Float;
-                                            var807 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var807;
+                                            var807 = (rangeRng6.seed * 16807.0) % 2147483647.0;
+                                            rangeRng6.seed = var807;
                                             var802 = 0.9 + ((Std.int(var807) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var var819: Float;
@@ -2348,19 +2365,20 @@ class LevelDisp extends Process {
                                         var769 = var780[0];
                                     }
                                 } else {
-                                    if (false) {
+                                    if (rangeDeterministic6) {
                                         var769 = (var780[0] + var780[1]) * 0.5;
                                     } else {
-                                        if (null == null) {
+                                        if (rangeRng6 == null) {
                                             var var852: Float;
                                             var852 = var780[0];
-                                            var769 = var852 + Math.random() * (var780[1] - var852);
+                                            var rangeUpper6: Float = var780[1];
+                                            var769 = var852 + Math.random() * (rangeUpper6 - var852);
                                         } else {
                                             var var868: Float;
                                             var868 = var780[0];
                                             var var876: Float;
-                                            var876 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var876;
+                                            var876 = (rangeRng6.seed * 16807.0) % 2147483647.0;
+                                            rangeRng6.seed = var876;
                                             var769 = var868 + ((Std.int(var876) & 1073741823) : Int) % 10007 / 10007.0 * (var780[1] - var868);
                                         }
                                     }
@@ -2376,6 +2394,8 @@ class LevelDisp extends Process {
                 var cDecayStart: Null<Float>;
                 cDecayStart = c.decayStart;
                 var var909: Float;
+                var rangeRng7: libs.Rand = null;
+                var rangeDeterministic7: Bool = false;
                 if (cDecayStart == null) {
                     var909 = 0.0;
                 } else {
@@ -2403,16 +2423,16 @@ class LevelDisp extends Process {
                                 var var921: Array<Float>;
                                 var921 = cast cast cDecayStart;
                                 if (var921.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
+                                    if (!rangeDeterministic7 && !Cdb.NO_RANDOM) {
                                         var var934: Float;
                                         var934 = var921[0];
                                         var var943: Float;
-                                        if (null == null) {
+                                        if (rangeRng7 == null) {
                                             var943 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
                                             var var948: Float;
-                                            var948 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var948;
+                                            var948 = (rangeRng7.seed * 16807.0) % 2147483647.0;
+                                            rangeRng7.seed = var948;
                                             var943 = 0.9 + ((Std.int(var948) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var var961: Float;
@@ -2428,19 +2448,20 @@ class LevelDisp extends Process {
                                         var909 = var921[0];
                                     }
                                 } else {
-                                    if (false) {
+                                    if (rangeDeterministic7) {
                                         var909 = (var921[0] + var921[1]) * 0.5;
                                     } else {
-                                        if (null == null) {
+                                        if (rangeRng7 == null) {
                                             var var995: Float;
                                             var995 = var921[0];
-                                            var909 = var995 + Math.random() * (var921[1] - var995);
+                                            var rangeUpper7: Float = var921[1];
+                                            var909 = var995 + Math.random() * (rangeUpper7 - var995);
                                         } else {
                                             var var1011: Float;
                                             var1011 = var921[0];
                                             var var1019: Float;
-                                            var1019 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var1019;
+                                            var1019 = (rangeRng7.seed * 16807.0) % 2147483647.0;
+                                            rangeRng7.seed = var1019;
                                             var909 = var1011 + ((Std.int(var1019) & 1073741823) : Int) % 10007 / 10007.0 * (var921[1] - var1011);
                                         }
                                     }
@@ -2456,6 +2477,8 @@ class LevelDisp extends Process {
                 var cDecayPower: Null<Float>;
                 cDecayPower = c.decayPower;
                 var var1053: Float;
+                var rangeRng8: libs.Rand = null;
+                var rangeDeterministic8: Bool = false;
                 if (cDecayPower == null) {
                     var1053 = 0.0;
                 } else {
@@ -2483,16 +2506,16 @@ class LevelDisp extends Process {
                                 var var1065: Array<Float>;
                                 var1065 = cast cast cDecayPower;
                                 if (var1065.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
+                                    if (!rangeDeterministic8 && !Cdb.NO_RANDOM) {
                                         var var1078: Float;
                                         var1078 = var1065[0];
                                         var var1087: Float;
-                                        if (null == null) {
+                                        if (rangeRng8 == null) {
                                             var1087 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
                                             var var1092: Float;
-                                            var1092 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var1092;
+                                            var1092 = (rangeRng8.seed * 16807.0) % 2147483647.0;
+                                            rangeRng8.seed = var1092;
                                             var1087 = 0.9 + ((Std.int(var1092) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var var1105: Float;
@@ -2508,19 +2531,20 @@ class LevelDisp extends Process {
                                         var1053 = var1065[0];
                                     }
                                 } else {
-                                    if (false) {
+                                    if (rangeDeterministic8) {
                                         var1053 = (var1065[0] + var1065[1]) * 0.5;
                                     } else {
-                                        if (null == null) {
+                                        if (rangeRng8 == null) {
                                             var var1139: Float;
                                             var1139 = var1065[0];
-                                            var1053 = var1139 + Math.random() * (var1065[1] - var1139);
+                                            var rangeUpper8: Float = var1065[1];
+                                            var1053 = var1139 + Math.random() * (rangeUpper8 - var1139);
                                         } else {
                                             var var1155: Float;
                                             var1155 = var1065[0];
                                             var var1163: Float;
-                                            var1163 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var1163;
+                                            var1163 = (rangeRng8.seed * 16807.0) % 2147483647.0;
+                                            rangeRng8.seed = var1163;
                                             var1053 = var1155 + ((Std.int(var1163) & 1073741823) : Int) % 10007 / 10007.0 * (var1065[1] - var1155);
                                         }
                                     }
@@ -2536,6 +2560,8 @@ class LevelDisp extends Process {
                 var cRadius: Dynamic;
                 cRadius = c.radius;
                 var var1197: Float;
+                var rangeRng9: libs.Rand = null;
+                var rangeDeterministic9: Bool = false;
                 if (cRadius == null) {
                     var1197 = 0.0;
                 } else {
@@ -2563,16 +2589,16 @@ class LevelDisp extends Process {
                                 var var1209: Array<Float>;
                                 var1209 = cRadius;
                                 if (var1209.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
+                                    if (!rangeDeterministic9 && !Cdb.NO_RANDOM) {
                                         var var1222: Float;
                                         var1222 = var1209[0];
                                         var var1231: Float;
-                                        if (null == null) {
+                                        if (rangeRng9 == null) {
                                             var1231 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
                                             var var1236: Float;
-                                            var1236 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var1236;
+                                            var1236 = (rangeRng9.seed * 16807.0) % 2147483647.0;
+                                            rangeRng9.seed = var1236;
                                             var1231 = 0.9 + ((Std.int(var1236) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var var1249: Float;
@@ -2588,19 +2614,20 @@ class LevelDisp extends Process {
                                         var1197 = var1209[0];
                                     }
                                 } else {
-                                    if (false) {
+                                    if (rangeDeterministic9) {
                                         var1197 = (var1209[0] + var1209[1]) * 0.5;
                                     } else {
-                                        if (null == null) {
+                                        if (rangeRng9 == null) {
                                             var var1283: Float;
                                             var1283 = var1209[0];
-                                            var1197 = var1283 + Math.random() * (var1209[1] - var1283);
+                                            var rangeUpper9: Float = var1209[1];
+                                            var1197 = var1283 + Math.random() * (rangeUpper9 - var1283);
                                         } else {
                                             var var1299: Float;
                                             var1299 = var1209[0];
                                             var var1307: Float;
-                                            var1307 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var1307;
+                                            var1307 = (rangeRng9.seed * 16807.0) % 2147483647.0;
+                                            rangeRng9.seed = var1307;
                                             var1197 = var1299 + ((Std.int(var1307) & 1073741823) : Int) % 10007 / 10007.0 * (var1209[1] - var1299);
                                         }
                                     }
@@ -2616,6 +2643,8 @@ class LevelDisp extends Process {
                 var cDepth: Null<Float>;
                 cDepth = c.depth;
                 var var1341: Float;
+                var rangeRng10: libs.Rand = null;
+                var rangeDeterministic10: Bool = false;
                 if (cDepth == null) {
                     var1341 = 0.0;
                 } else {
@@ -2643,16 +2672,16 @@ class LevelDisp extends Process {
                                 var var1353: Array<Float>;
                                 var1353 = cast cast cDepth;
                                 if (var1353.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
+                                    if (!rangeDeterministic10 && !Cdb.NO_RANDOM) {
                                         var var1366: Float;
                                         var1366 = var1353[0];
                                         var var1375: Float;
-                                        if (null == null) {
+                                        if (rangeRng10 == null) {
                                             var1375 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
                                             var var1380: Float;
-                                            var1380 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var1380;
+                                            var1380 = (rangeRng10.seed * 16807.0) % 2147483647.0;
+                                            rangeRng10.seed = var1380;
                                             var1375 = 0.9 + ((Std.int(var1380) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var var1393: Float;
@@ -2668,19 +2697,20 @@ class LevelDisp extends Process {
                                         var1341 = var1353[0];
                                     }
                                 } else {
-                                    if (false) {
+                                    if (rangeDeterministic10) {
                                         var1341 = (var1353[0] + var1353[1]) * 0.5;
                                     } else {
-                                        if (null == null) {
+                                        if (rangeRng10 == null) {
                                             var var1427: Float;
                                             var1427 = var1353[0];
-                                            var1341 = var1427 + Math.random() * (var1353[1] - var1427);
+                                            var rangeUpper10: Float = var1353[1];
+                                            var1341 = var1427 + Math.random() * (rangeUpper10 - var1427);
                                         } else {
                                             var var1443: Float;
                                             var1443 = var1353[0];
                                             var var1451: Float;
-                                            var1451 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var1451;
+                                            var1451 = (rangeRng10.seed * 16807.0) % 2147483647.0;
+                                            rangeRng10.seed = var1451;
                                             var1341 = var1443 + ((Std.int(var1451) & 1073741823) : Int) % 10007 / 10007.0 * (var1353[1] - var1443);
                                         }
                                     }

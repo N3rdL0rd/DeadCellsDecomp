@@ -169,7 +169,7 @@ class DookuCastle extends level.LevelStruct {
     }
 
     public function getSpecialRoom(floor: SpecialRoomFloor, uid: String, outside: Bool = false): RoomNode {
-        var id: String = (this.chosenSpecialRooms.get(floor) : Array<Dynamic>).shift();
+        var id: String = (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, Array<String>>).get(floor).shift();
         var group: Int = (outside ? 121 : 119);
         var rn: RoomNode;
         if (id == null) {
@@ -177,9 +177,6 @@ class DookuCastle extends level.LevelStruct {
         } else {
             var nodes: Array<RoomNode>;
             var canHaveBlackBridge: Bool;
-            var corridor: RoomNode;
-            var room: RoomNode;
-            var treasure: RoomNode;
             switch (id) {
                 case "cursed treasure":
                     nodes = super.createCursedChestNodes(0.1);
@@ -209,9 +206,9 @@ class DookuCastle extends level.LevelStruct {
                 case "medusa":
                     outside = false;
                     rn = super.createNode(null, "DookuCastleMedusaTransition", null, uid);
-                    corridor = super.createNode(null, "DookuCastleMedusaCorridor", null, null).addAfter(rn, null);
-                    room = super.createNode(null, "DookuCastleMedusaRoom", null, null).addAfter(corridor, null);
-                    treasure = super.createNode(null, "DookuCastleMedusaTreasure", null, null).addAfter(room, null);
+                    var corridor: RoomNode = super.createNode(null, "DookuCastleMedusaCorridor", null, null).addAfter(rn, null);
+                    var room: RoomNode = super.createNode(null, "DookuCastleMedusaRoom", null, null).addAfter(corridor, null);
+                    var treasure: RoomNode = super.createNode(null, "DookuCastleMedusaTreasure", null, null).addAfter(room, null);
                     super.createNode(null, "DookuCastleMedusaTpAfter", null, null).addAfter(treasure, null);
                 case "ram rune":
                     rn = super.createNode("BreakableGroundGate", null, group, uid);

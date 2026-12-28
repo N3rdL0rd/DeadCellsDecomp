@@ -32,55 +32,21 @@ class SeismicStomp extends Power {
         super.setDurationS(4.0);
         var var34: Bool;
         if (!o.cd.fastCheck.exists(39845888)) {
-            if (o._level != null) {
-                var var21: LevelMap = (o._level == null ? null : o._level.map);
-                if (var21 != null) {
-                    var var98: LevelMap = (o._level == null ? null : o._level.map);
-                    var oCx: Int;
-                    oCx = o.cx;
-                    var var101: Int;
-                    var101 = o.cy + 1;
-                    var var126: LevelMap;
-                    var var128: Int;
-                    var var129: Int;
-                    if (var98.hasColl(oCx, var101)) {
-                        var oYr: Float;
-                        oYr = o.yr;
-                        var var25: LevelMap = (o._level == null ? null : o._level.map);
-                        var groundYr: Float;
-                        groundYr = var25.getGroundYr(o.cx, o.cy, o.xr, o.yr);
-                        if (oYr >= groundYr && o.dy == 0.0) {
-                            var34 = true;
-                        } else {
-                            if (!o.ignoreSlopes && Math.abs(o.dy) < 0.1) {
-                                if (o._level == null) {
-                                    var126 = null;
-                                } else {
-                                    var126 = o._level.map;
-                                }
-                                var128 = o.cx;
-                                var129 = o.cy;
-                                var34 = var128 >= 0 && var128 < var126.wid && var129 >= 0 && var129 < var126.hei && var126.collisions[var128 + var129 * var126.wid] & 512 != 0;
-                            } else {
-                                var34 = false;
-                            }
-                        }
+            if (o._level != null && (o._level == null ? null : o._level.map) != null) {
+                var var98: LevelMap = (o._level == null ? null : o._level.map);
+                var oCx: Int = o.cx;
+                var var101: Int = o.cy + 1;
+                if (!(var98.hasColl(oCx, var101) && o.yr >= (o._level == null ? null : o._level.map).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0)) {
+                    if (!o.ignoreSlopes && Math.abs(o.dy) < 0.1) {
+                        var var126: LevelMap = (o._level == null ? null : o._level.map);
+                        var var128: Int = o.cx;
+                        var var129: Int = o.cy;
+                        var34 = var128 >= 0 && var128 < var126.wid && var129 >= 0 && var129 < var126.hei && var126.collisions[var128 + var129 * var126.wid] & 512 != 0;
                     } else {
-                        if (!o.ignoreSlopes && Math.abs(o.dy) < 0.1) {
-                            if (o._level == null) {
-                                var126 = null;
-                            } else {
-                                var126 = o._level.map;
-                            }
-                            var128 = o.cx;
-                            var129 = o.cy;
-                            var34 = var128 >= 0 && var128 < var126.wid && var129 >= 0 && var129 < var126.hei && var126.collisions[var128 + var129 * var126.wid] & 512 != 0;
-                        } else {
-                            var34 = false;
-                        }
+                        var34 = false;
                     }
                 } else {
-                    var34 = false;
+                    var34 = true;
                 }
             } else {
                 var34 = false;
@@ -205,20 +171,15 @@ class SeismicStomp extends Power {
                 owner3 = this.owner;
                 var p: HParticle;
                 p = this.owner._level.fx.playAnimOld("fxAirDash", (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, 1, 0.5, cast 1, true);
-                var var234: Float;
-                var234 = 16777215 >>> 16;
-                var var240: Float;
-                var240 = var234 + ((16776960 >>> 16) - var234) * 1.0;
+                var colorWeight: Float = 1.0;
+                var var234: Float = ({ var rgb1: UInt = 16777215; rgb1 >>> 16; } : UInt);
+                var var240: Float = var234 + (({ var rgb2: UInt = 16776960; rgb2 >>> 16; } : UInt) - var234) * colorWeight;
                 p.r = Std.int((var240 > 0.0 ? var240 + 0.5 : (var240 < 0.0 ? var240 - 0.5 : 0.0))) / 255.0;
-                var var254: Float;
-                var254 = 16777215 >>> 8 & 255;
-                var var262: Float;
-                var262 = var254 + ((16776960 >>> 8 & 255) - var254) * 1.0;
+                var var254: Float = ({ var rgb1: UInt = 16777215; rgb1 >>> 8 & 255; } : UInt);
+                var var262: Float = var254 + (({ var rgb2: UInt = 16776960; rgb2 >>> 8 & 255; } : UInt) - var254) * colorWeight;
                 p.g = Std.int((var262 > 0.0 ? var262 + 0.5 : (var262 < 0.0 ? var262 - 0.5 : 0.0))) / 255.0;
-                var var274: Float;
-                var274 = 16777215 & 255;
-                var var280: Float;
-                var280 = var274 + ((16776960 & 255) - var274) * 1.0;
+                var var274: Float = ({ var rgb1: UInt = 16777215; rgb1 & 255; } : UInt);
+                var var280: Float = var274 + (({ var rgb2: UInt = 16776960; rgb2 & 255; } : UInt) - var274) * colorWeight;
                 p.b = Std.int((var280 > 0.0 ? var280 + 0.5 : (var280 < 0.0 ? var280 - 0.5 : 0.0))) / 255.0;
                 p.a = 0.4;
                 var pT: h2d.Tile;

@@ -3706,7 +3706,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function updateSpriteClonesVector(): Void {
-        var allClones: Array<Array<Dynamic>> = [this.iceClones, this.necromancyClones, this.rockClones];
+        var allClones: Array<Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>> = [this.iceClones, this.necromancyClones, this.rockClones];
         var length: Int = 0;
         for (cloneVector in allClones) {
             var var27: Int = (cloneVector != null ? cloneVector.length : 0);
@@ -3718,12 +3718,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         var var32: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = ([] : Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>);
         if (length > 0) {
-            var32[length - 1] = null;
+            var32[length - 1] = (null : Dynamic);
         }
         this.spriteClones = var32;
         var index: Int = 0;
-        var allClonesLength: Int = allClones.length;
-        for (i in 0...allClonesLength) {
+        for (i in 0...allClones.length) {
             if (allClones[i] == null) {
                 continue;
             }

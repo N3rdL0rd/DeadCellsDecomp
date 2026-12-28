@@ -361,6 +361,8 @@ class Indulgence extends Power {
         }
         var propsPower: Dynamic = var7.props.power;
         var var20: Float;
+        var rangeRng: libs.Rand = null;
+        var rangeDeterministic: Bool = false;
         if (propsPower == null) {
             var20 = 0.0;
         } else {
@@ -388,16 +390,16 @@ class Indulgence extends Power {
                         var var29: Array<Float>;
                         var29 = propsPower;
                         if (var29.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                 var var96: Float;
                                 var96 = var29[0];
                                 var var33: Float;
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var33 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var106: Float;
-                                    var106 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var106;
+                                    var106 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var106;
                                     var33 = 0.9 + ((Std.int(var106) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var118: Float;
@@ -413,19 +415,20 @@ class Indulgence extends Power {
                                 var20 = var29[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic) {
                                 var20 = (var29[0] + var29[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var var149: Float;
                                     var149 = var29[0];
-                                    var20 = var149 + Math.random() * (var29[1] - var149);
+                                    var rangeUpper: Float = var29[1];
+                                    var20 = var149 + Math.random() * (rangeUpper - var149);
                                 } else {
                                     var var165: Float;
                                     var165 = var29[0];
                                     var var173: Float;
-                                    var173 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var173;
+                                    var173 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var173;
                                     var20 = var165 + ((Std.int(var173) & 1073741823) : Int) % 10007 / 10007.0 * (var29[1] - var165);
                                 }
                             }

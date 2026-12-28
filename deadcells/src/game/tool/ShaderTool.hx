@@ -76,11 +76,7 @@ class ShaderTool {
                     while (currentShaderConst != null) {
                         var currentShaderConstV: CrashlinkStructs.Rec179;
                         currentShaderConstV = currentShaderConst.v;
-                        var var68: String;
-                        var68 = "" + currentShaderConst.v.name + "=";
-                        var shaderValueLiteral: String;
-                        shaderValueLiteral = tool.ShaderTool.getShaderValueLiteral(bitsArray, currentShaderConst);
-                        missingCombinationStringBuf.add(var68 + shaderValueLiteral);
+                        missingCombinationStringBuf.add("" + currentShaderConst.v.name + "=" + tool.ShaderTool.getShaderValueLiteral(bitsArray, currentShaderConst));
                         var currentShaderConstNext: hxsl.SharedShader.ShaderConst;
                         currentShaderConstNext = currentShaderConst.next;
                         currentShaderConst = currentShaderConst.next;

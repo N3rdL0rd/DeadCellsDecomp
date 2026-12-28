@@ -20,10 +20,11 @@ class DebugSeb extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
+        var checkedSelf: level.LevelStruct = this;
         super.createNode("Teleport", null, null, null).addBefore(null, "exit");
         var var9: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var23 in this.all) {
-            if (!var23.isInZBranch() && var23.parent != null && var23.parent != super.getId("start")) {
+            if (!var23.isInZBranch() && var23.parent != null && var23.parent != checkedSelf.getId("start")) {
                 var9.push(var23);
             }
         }

@@ -532,9 +532,8 @@ class TeslaCoil extends en.active.Turret {
         t.filterUntargetables();
         t.filterByDeltaCells(this.activeCells);
         var src: Entity = null;
-        var oneWay: Null<Bool> = null;
         var spot: Null<Int> = null;
-        t.filterBySight(src, oneWay, spot);
+        t.filterBySight(src, spot);
         t.filterByClass(en.Mob);
         var var9: Array<Entity> = ([] : Array<Entity>);
         for (var16 in t.currents) {
@@ -586,6 +585,10 @@ class TeslaCoil extends en.active.Turret {
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
         var propsDps: Dynamic;
+        var var58: libs.Rand;
+        var58 = null;
+        var var316: Bool;
+        var316 = false;
         var var318: Float;
         var typeof2: Type.ValueType;
         var var433: String;
@@ -910,13 +913,15 @@ class TeslaCoil extends en.active.Turret {
                                     } else {
                                         var67 = propsDps;
                                         if (var67.length == 1) {
-                                            if (!false && !Cdb.NO_RANDOM) {
+                                            if (var316 || Cdb.NO_RANDOM) {
+                                                var318 = var67[0];
+                                            } else {
                                                 var334 = var67[0];
-                                                if (null == null) {
+                                                if (var58 == null) {
                                                     var342 = 0.9 + Math.random() * 0.20000000000000007;
                                                 } else {
-                                                    var347 = (null.seed * 16807.0) % 2147483647.0;
-                                                    null.seed = var347;
+                                                    var347 = (var58.seed * 16807.0) % 2147483647.0;
+                                                    var58.seed = var347;
                                                     var342 = 0.9 + ((Std.int(var347) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                                 }
                                                 var359 = var334 * var342;
@@ -926,20 +931,20 @@ class TeslaCoil extends en.active.Turret {
                                                     var372 = var359;
                                                 }
                                                 var318 = var372;
-                                            } else {
-                                                var318 = var67[0];
                                             }
                                         } else {
-                                            if (false) {
+                                            if (var316) {
                                                 var318 = (var67[0] + var67[1]) * 0.5;
                                             } else {
-                                                if (null == null) {
+                                                if (var58 == null) {
                                                     var390 = var67[0];
-                                                    var318 = var390 + Math.random() * (var67[1] - var390);
+                                                    var var396: Float;
+                                                    var396 = var67[1];
+                                                    var318 = var390 + Math.random() * (var396 - var390);
                                                 } else {
                                                     var406 = var67[0];
-                                                    var414 = (null.seed * 16807.0) % 2147483647.0;
-                                                    null.seed = var414;
+                                                    var414 = (var58.seed * 16807.0) % 2147483647.0;
+                                                    var58.seed = var414;
                                                     var318 = var406 + ((Std.int(var414) & 1073741823) : Int) % 10007 / 10007.0 * (var67[1] - var406);
                                                 }
                                             }

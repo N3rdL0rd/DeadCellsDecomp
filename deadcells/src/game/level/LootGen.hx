@@ -7800,6 +7800,7 @@ class LootGen {
                                         } else {
                                             var var47: Array<Float>;
                                             var47 = cValue1;
+                                            var rangeRng: libs.Rand = null;
                                             if (var47.length == 1) {
                                                 if (Cdb.NO_RANDOM) {
                                                     var237 = var47[0];
@@ -7807,12 +7808,12 @@ class LootGen {
                                                     var var256: Float;
                                                     var256 = var47[0];
                                                     var var50: Float;
-                                                    if (null == null) {
+                                                    if (rangeRng == null) {
                                                         var50 = 0.9 + Math.random() * 0.20000000000000007;
                                                     } else {
                                                         var var266: Float;
-                                                        var266 = (null.seed * 16807.0) % 2147483647.0;
-                                                        null.seed = var266;
+                                                        var266 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                                        rangeRng.seed = var266;
                                                         var50 = 0.9 + ((Std.int(var266) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                                     }
                                                     var var278: Float;
@@ -7821,16 +7822,17 @@ class LootGen {
                                                     var237 = var291;
                                                 }
                                             } else {
-                                                if (null == null) {
+                                                if (rangeRng == null) {
                                                     var var294: Float;
                                                     var294 = var47[0];
-                                                    var237 = var294 + Math.random() * (var47[1] - var294);
+                                                    var rangeUpper: Float = var47[1];
+                                                    var237 = var294 + Math.random() * (rangeUpper - var294);
                                                 } else {
                                                     var var310: Float;
                                                     var310 = var47[0];
                                                     var var318: Float;
-                                                    var318 = (null.seed * 16807.0) % 2147483647.0;
-                                                    null.seed = var318;
+                                                    var318 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                                    rangeRng.seed = var318;
                                                     var237 = var310 + ((Std.int(var318) & 1073741823) : Int) % 10007 / 10007.0 * (var47[1] - var310);
                                                 }
                                             }

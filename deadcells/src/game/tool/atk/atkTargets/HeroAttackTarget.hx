@@ -92,6 +92,8 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
         if (n > 0) {
             var propsPrct2: Null<Float> = (cast Data.affix.byId.get("DoubleDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct2;
             var var122: Float;
+            var rangeRng: libs.Rand = null;
+            var rangeDeterministic: Bool = false;
             if (propsPrct2 == null) {
                 var122 = 0.0;
             } else {
@@ -114,16 +116,16 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                             var var45: Array<Float>;
                             var45 = cast cast propsPrct2;
                             if (var45.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
+                                if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                     var var138: Float;
                                     var138 = var45[0];
                                     var var144: Float;
-                                    if (null == null) {
+                                    if (rangeRng == null) {
                                         var144 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
                                         var var149: Float;
-                                        var149 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var149;
+                                        var149 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = var149;
                                         var144 = 0.9 + ((Std.int(var149) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
                                     var var161: Float;
@@ -134,19 +136,20 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                                     var122 = var45[0];
                                 }
                             } else {
-                                if (false) {
+                                if (rangeDeterministic) {
                                     var122 = (var45[0] + var45[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
+                                    if (rangeRng == null) {
                                         var var192: Float;
                                         var192 = var45[0];
-                                        var122 = var192 + Math.random() * (var45[1] - var192);
+                                        var rangeUpper: Float = var45[1];
+                                        var122 = var192 + Math.random() * (rangeUpper - var192);
                                     } else {
                                         var var208: Float;
                                         var208 = var45[0];
                                         var var216: Float;
-                                        var216 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var216;
+                                        var216 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = var216;
                                         var122 = var208 + ((Std.int(var216) & 1073741823) : Int) % 10007 / 10007.0 * (var45[1] - var208);
                                     }
                                 }
@@ -212,6 +215,8 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
         if (n > 0) {
             var propsPrct22: Null<Float> = (cast Data.affix.byId.get("QuadDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct2;
             var var304: Float;
+            var rangeRng2: libs.Rand = null;
+            var rangeDeterministic2: Bool = false;
             if (propsPrct22 == null) {
                 var304 = 0.0;
             } else {
@@ -234,16 +239,16 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                             var var316: Array<Float>;
                             var316 = cast cast propsPrct22;
                             if (var316.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
+                                if (!rangeDeterministic2 && !Cdb.NO_RANDOM) {
                                     var var329: Float;
                                     var329 = var316[0];
                                     var var338: Float;
-                                    if (null == null) {
+                                    if (rangeRng2 == null) {
                                         var338 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
                                         var var343: Float;
-                                        var343 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var343;
+                                        var343 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        rangeRng2.seed = var343;
                                         var338 = 0.9 + ((Std.int(var343) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
                                     var var356: Float;
@@ -254,19 +259,20 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                                     var304 = var316[0];
                                 }
                             } else {
-                                if (false) {
+                                if (rangeDeterministic2) {
                                     var304 = (var316[0] + var316[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
+                                    if (rangeRng2 == null) {
                                         var var390: Float;
                                         var390 = var316[0];
-                                        var304 = var390 + Math.random() * (var316[1] - var390);
+                                        var rangeUpper2: Float = var316[1];
+                                        var304 = var390 + Math.random() * (rangeUpper2 - var390);
                                     } else {
                                         var var406: Float;
                                         var406 = var316[0];
                                         var var414: Float;
-                                        var414 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var414;
+                                        var414 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        rangeRng2.seed = var414;
                                         var304 = var406 + ((Std.int(var414) & 1073741823) : Int) % 10007 / 10007.0 * (var316[1] - var406);
                                     }
                                 }
@@ -332,6 +338,8 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
         if (n > 0) {
             var propsPrct23: Null<Float> = (cast Data.affix.byId.get("Leech") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct2;
             var var503: Float;
+            var rangeRng3: libs.Rand = null;
+            var rangeDeterministic3: Bool = false;
             if (propsPrct23 == null) {
                 var503 = 0.0;
             } else {
@@ -354,16 +362,16 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                             var var515: Array<Float>;
                             var515 = cast cast propsPrct23;
                             if (var515.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
+                                if (!rangeDeterministic3 && !Cdb.NO_RANDOM) {
                                     var var528: Float;
                                     var528 = var515[0];
                                     var var537: Float;
-                                    if (null == null) {
+                                    if (rangeRng3 == null) {
                                         var537 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
                                         var var542: Float;
-                                        var542 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var542;
+                                        var542 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                        rangeRng3.seed = var542;
                                         var537 = 0.9 + ((Std.int(var542) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
                                     var var555: Float;
@@ -374,19 +382,20 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                                     var503 = var515[0];
                                 }
                             } else {
-                                if (false) {
+                                if (rangeDeterministic3) {
                                     var503 = (var515[0] + var515[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
+                                    if (rangeRng3 == null) {
                                         var var589: Float;
                                         var589 = var515[0];
-                                        var503 = var589 + Math.random() * (var515[1] - var589);
+                                        var rangeUpper3: Float = var515[1];
+                                        var503 = var589 + Math.random() * (rangeUpper3 - var589);
                                     } else {
                                         var var605: Float;
                                         var605 = var515[0];
                                         var var613: Float;
-                                        var613 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var613;
+                                        var613 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                        rangeRng3.seed = var613;
                                         var503 = var605 + ((Std.int(var613) & 1073741823) : Int) % 10007 / 10007.0 * (var515[1] - var605);
                                     }
                                 }

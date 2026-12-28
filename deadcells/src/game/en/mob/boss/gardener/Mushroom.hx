@@ -98,6 +98,8 @@ class Mushroom extends en.Interactive {
             this.duration = cast(this.inf.props.duration, Float);
             var infPower: Dynamic = this.inf.power;
             var var83: Float;
+            var rangeRng: libs.Rand = null;
+            var rangeDeterministic: Bool = false;
             if (infPower == null) {
                 var83 = 0.0;
             } else {
@@ -120,16 +122,16 @@ class Mushroom extends en.Interactive {
                             var var30: Array<Float>;
                             var30 = infPower;
                             if (var30.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
+                                if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                     var var99: Float;
                                     var99 = var30[0];
                                     var var34: Float;
-                                    if (null == null) {
+                                    if (rangeRng == null) {
                                         var34 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
                                         var var109: Float;
-                                        var109 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var109;
+                                        var109 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = var109;
                                         var34 = 0.9 + ((Std.int(var109) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
                                     var var121: Float;
@@ -140,19 +142,20 @@ class Mushroom extends en.Interactive {
                                     var83 = var30[0];
                                 }
                             } else {
-                                if (false) {
+                                if (rangeDeterministic) {
                                     var83 = (var30[0] + var30[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
+                                    if (rangeRng == null) {
                                         var var152: Float;
                                         var152 = var30[0];
-                                        var83 = var152 + Math.random() * (var30[1] - var152);
+                                        var rangeUpper: Float = var30[1];
+                                        var83 = var152 + Math.random() * (rangeUpper - var152);
                                     } else {
                                         var var168: Float;
                                         var168 = var30[0];
                                         var var176: Float;
-                                        var176 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var176;
+                                        var176 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = var176;
                                         var83 = var168 + ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0 * (var30[1] - var168);
                                     }
                                 }
@@ -165,6 +168,8 @@ class Mushroom extends en.Interactive {
             this.damage = var83;
             var infPower2: Dynamic = this.inf.power;
             var var206: Float;
+            var rangeRng2: libs.Rand = null;
+            var rangeDeterministic2: Bool = false;
             if (infPower2 == null) {
                 var206 = 0.0;
             } else {
@@ -187,16 +192,16 @@ class Mushroom extends en.Interactive {
                             var var217: Array<Float>;
                             var217 = infPower2;
                             if (var217.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
+                                if (!rangeDeterministic2 && !Cdb.NO_RANDOM) {
                                     var var230: Float;
                                     var230 = var217[0];
                                     var var239: Float;
-                                    if (null == null) {
+                                    if (rangeRng2 == null) {
                                         var239 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
                                         var var244: Float;
-                                        var244 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var244;
+                                        var244 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        rangeRng2.seed = var244;
                                         var239 = 0.9 + ((Std.int(var244) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
                                     var var256: Float;
@@ -207,19 +212,20 @@ class Mushroom extends en.Interactive {
                                     var206 = var217[0];
                                 }
                             } else {
-                                if (false) {
+                                if (rangeDeterministic2) {
                                     var206 = (var217[0] + var217[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
+                                    if (rangeRng2 == null) {
                                         var var289: Float;
                                         var289 = var217[0];
-                                        var206 = var289 + Math.random() * (var217[1] - var289);
+                                        var rangeUpper2: Float = var217[1];
+                                        var206 = var289 + Math.random() * (rangeUpper2 - var289);
                                     } else {
                                         var var305: Float;
                                         var305 = var217[0];
                                         var var313: Float;
-                                        var313 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var313;
+                                        var313 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        rangeRng2.seed = var313;
                                         var206 = var305 + ((Std.int(var313) & 1073741823) : Int) % 10007 / 10007.0 * (var217[1] - var305);
                                     }
                                 }
@@ -503,7 +509,7 @@ class Mushroom extends en.Interactive {
         super.kill();
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
-        th.filterBySight(null, null, null);
+        th.filterBySight(null, (null : Null<Int>));
         var targets: Array<Entity> = ([] : Array<Entity>);
         var thCurrents: Array<{ var e: Entity; var out: Bool; var score: Float; }> = cast th.currents;
         for (var19 in thCurrents) {

@@ -82,6 +82,8 @@ class AdeleScytheGhost extends en.Mob {
         }
         var life2: Dynamic = sprDataMob2._infos.life;
         var var91: Float;
+        var rangeRng: libs.Rand = null;
+        var rangeDeterministic: Bool = false;
         if (life2 == null) {
             var91 = 0.0;
         } else {
@@ -103,16 +105,16 @@ class AdeleScytheGhost extends en.Mob {
                         var var35: Array<Float>;
                         var35 = life2;
                         if (var35.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                 var var107: Float;
                                 var107 = var35[0];
                                 var var38: Float;
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var38 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var117: Float;
-                                    var117 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var117;
+                                    var117 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var117;
                                     var38 = 0.9 + ((Std.int(var117) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var129: Float;
@@ -123,19 +125,20 @@ class AdeleScytheGhost extends en.Mob {
                                 var91 = var35[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic) {
                                 var91 = (var35[0] + var35[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var var160: Float;
                                     var160 = var35[0];
-                                    var91 = var160 + Math.random() * (var35[1] - var160);
+                                    var rangeUpper: Float = var35[1];
+                                    var91 = var160 + Math.random() * (rangeUpper - var160);
                                 } else {
                                     var var176: Float;
                                     var176 = var35[0];
                                     var var184: Float;
-                                    var184 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var184;
+                                    var184 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var184;
                                     var91 = var176 + ((Std.int(var184) & 1073741823) : Int) % 10007 / 10007.0 * (var35[1] - var176);
                                 }
                             }

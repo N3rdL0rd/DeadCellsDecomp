@@ -508,22 +508,16 @@ class Game extends Process implements hxbit.Serializable {
         }
     });
         this.twitchServerInterface.bind("chickenMessage", function(d: String): Void {
-
-        var messageUser: String = null;
-        var current: en.tpet.CaptainChicken = cast null;
-        var var7: Bool = false;
         try {
-            var message: { var text: String; var user: String; } = tool.twitch.TwitchTools.stringToNamedMessage(d);
-            var chicken: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
-            if (chicken != null) {
-                messageUser = message.user;
-                current = en.tpet.CaptainChicken.getCurrent();
-                var7 = current != null && current.userNick == messageUser;
-            } else {
-                var7 = false;
-            }
-            if (var7) {
-                chicken.say(Std.string(message.text), null, null, null);
+            var message = tool.twitch.TwitchTools.stringToNamedMessage(d);
+            var chicken = en.tpet.CaptainChicken.getCurrent();
+            if (chicken != null && {
+                var messageUser = message.user;
+                var current = en.tpet.CaptainChicken.getCurrent();
+                current != null && current.userNick == messageUser;
+            }) {
+                var text = Std.string(message.text);
+                chicken.say(text, null, null, null);
             }
         } catch (var1:Dynamic) {
         }

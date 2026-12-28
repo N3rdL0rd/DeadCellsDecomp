@@ -360,11 +360,13 @@ class HandBase extends en.Mob {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var53 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var checkedPivot = spr2.pivot;
+            if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                 var53.x = -Std.int(spr2.pivot.coordX + realX2);
                 var53.y = -Std.int(spr2.pivot.coordY + realY2);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var checkedPivot2 = spr2.pivot;
+                if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                     var53.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                     var53.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                 }
@@ -373,11 +375,13 @@ class HandBase extends en.Mob {
             var rawTileWidth: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
             var53 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var checkedPivot3 = spr2.pivot;
+            if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                 var53.x = -Std.int(spr2.pivot.coordX);
                 var53.y = -Std.int(spr2.pivot.coordY);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var checkedPivot4 = spr2.pivot;
+                if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                     var53.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                     var53.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                 }

@@ -260,7 +260,7 @@ class HolyRain extends Entity {
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
         th.filterByArea(area);
-        th.filterBySight(null, null, null);
+        th.filterBySight(null, (null : Null<Int>));
         var var28: Array<Entity> = ([] : Array<Entity>);
         for (var35 in th.currents) {
             if (!var35.out) {
@@ -600,7 +600,7 @@ class HolyWater extends en.gr.GrenadeSkill {
         var range: Null<Float> = item4._itemData.commonProps.explosionRange;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
-        th.filterBySight(null, null, null);
+        th.filterBySight(null, (null : Null<Int>));
         th.filterByGrenadeDistance(cast(range, Float), null);
         var var26: Array<Entity> = ([] : Array<Entity>);
         for (var33 in th.currents) {

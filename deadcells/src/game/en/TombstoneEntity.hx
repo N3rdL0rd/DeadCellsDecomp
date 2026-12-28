@@ -549,55 +549,21 @@ class TombstoneEntity extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         var var19: Bool;
-        if (this._level != null) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
-            if (var3 != null) {
-                var var42: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var44: Int;
-                var44 = this.cy + 1;
-                var var63: LevelMap;
-                var var65: Int;
-                var var66: Int;
-                if (cx2 < 0 || cx2 >= var42.wid || var44 < 0 || var44 >= var42.hei || var42.collisions[cx2 + var44 * var42.wid] & 1 != 0) {
-                    var var13: Float;
-                    var13 = this.yr;
-                    var var9: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (var13 >= groundYr && this.dy == 0.0) {
-                        var19 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var63 = null;
-                            } else {
-                                var63 = this._level.map;
-                            }
-                            var65 = this.cx;
-                            var66 = this.cy;
-                            var19 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
-                    }
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            var var42: LevelMap = (this._level == null ? null : this._level.map);
+            var cx2: Int = this.cx;
+            var var44: Int = this.cy + 1;
+            if (!((cx2 >= 0 && cx2 < var42.wid && var44 >= 0 && var44 < var42.hei ? var42.collisions[cx2 + var44 * var42.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var var63: LevelMap = (this._level == null ? null : this._level.map);
+                    var var65: Int = this.cx;
+                    var var66: Int = this.cy;
+                    var19 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var63 = null;
-                        } else {
-                            var63 = this._level.map;
-                        }
-                        var65 = this.cx;
-                        var66 = this.cy;
-                        var19 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
-                    } else {
-                        var19 = false;
-                    }
+                    var19 = false;
                 }
             } else {
-                var19 = false;
+                var19 = true;
             }
         } else {
             var19 = false;

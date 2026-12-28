@@ -570,7 +570,7 @@ class TargetHelper {
         }
     }
 
-    public function filterBySight(otherSource: Entity, ignoreOneWay: Null<Bool> = null, ignoreSpotType: Null<Int>): Void {
+    public function filterBySight(otherSource: Entity, ignoreOneWay: Bool = false, ignoreSpotType: Null<Int>): Void {
         var owner2: Entity = this.owner;
         var lMap: LevelMap;
         if (owner2._level == null) {

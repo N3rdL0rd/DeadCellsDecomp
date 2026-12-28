@@ -2723,6 +2723,7 @@ class ShopMimic extends en.Mob {
     }
 
     public function dropBlueprint(): Void {
+        var checkedSelf = this;
         var var22: User;
         var hasUnlockedItem2: Bool;
         var var47: User;
@@ -2736,17 +2737,17 @@ class ShopMimic extends en.Mob {
         }
         var all: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }> = ([] : Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>);
         for (var19 in this._infos.blueprints) {
-            if (this._level == null) {
+            if (checkedSelf._level == null) {
                 var22 = null;
             } else {
-                var22 = this._level.game.user;
+                var22 = checkedSelf._level.game.user;
             }
             hasUnlockedItem2 = var22.itemMeta.hasUnlockedItem(var19.item);
             if (!hasUnlockedItem2) {
-                if (this._level == null) {
+                if (checkedSelf._level == null) {
                     var47 = null;
                 } else {
-                    var47 = this._level.game.user;
+                    var47 = checkedSelf._level.game.user;
                 }
                 if (!var47.itemMeta.hasRevealedItem(var19.item)) {
                     all.push(var19);
@@ -2768,12 +2769,10 @@ class ShopMimic extends en.Mob {
                 if (this._level.game.user.br_getDifficulty() >= minDifficulty2) {
                     drop1 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].item);
                     drop1.init();
-                    if (null == null) {
-                        var35 = Math.random();
-                    } else {
-                        var35 = (null : () -> Dynamic)();
-                    }
-                    drop1.dx = -0.25 + (0.25 - -0.25) * var35;
+                    var checkedRandom: () -> Float = null;
+                    var randomMin: Float = -0.25;
+                    var randomSpan: Float = 0.25 - randomMin;
+                    drop1.dx = randomMin + randomSpan * (checkedRandom == null ? Math.random() : checkedRandom());
                 }
             }
         }

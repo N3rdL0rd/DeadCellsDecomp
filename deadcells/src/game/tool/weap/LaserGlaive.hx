@@ -101,6 +101,8 @@ class LaserGlaive extends tool.Cooldown.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var power3: Dynamic = super.get_curSkillInf().power;
         var var114: Float;
+        var rangeRng: libs.Rand = null;
+        var rangeDeterministic: Bool = false;
         if (power3 == null) {
             var114 = 0.0;
         } else {
@@ -122,16 +124,16 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                         var var39: Array<Float>;
                         var39 = power3;
                         if (var39.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                 var var130: Float;
                                 var130 = var39[0];
                                 var var139: Float;
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var139 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var144: Float;
-                                    var144 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var144;
+                                    var144 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var144;
                                     var139 = 0.9 + ((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var157: Float;
@@ -142,19 +144,20 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                                 var114 = var39[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic) {
                                 var114 = (var39[0] + var39[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var var188: Float;
                                     var188 = var39[0];
-                                    var114 = var188 + Math.random() * (var39[1] - var188);
+                                    var rangeUpper: Float = var39[1];
+                                    var114 = var188 + Math.random() * (rangeUpper - var188);
                                 } else {
                                     var var204: Float;
                                     var204 = var39[0];
                                     var var212: Float;
-                                    var212 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var212;
+                                    var212 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var212;
                                     var114 = var204 + ((Std.int(var212) & 1073741823) : Int) % 10007 / 10007.0 * (var39[1] - var204);
                                 }
                             }

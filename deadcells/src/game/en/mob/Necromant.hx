@@ -533,70 +533,21 @@ class Necromant extends en.Mob {
         this.isFleeing = false;
         if (this.aTarget != null && this.aTarget.canBeDetected()) {
             var var20: Bool;
-            if (this._level != null) {
-                var var5: LevelMap;
-                if (this._level == null) {
-                    var5 = null;
-                } else {
-                    var5 = this._level.map;
-                }
-                if (var5 != null) {
-                    var var34: LevelMap;
-                    if (this._level == null) {
-                        var34 = null;
+            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+                var var34: LevelMap = (this._level == null ? null : this._level.map);
+                var cx2: Int = this.cx;
+                var var36: Int = this.cy + 1;
+                if (!(var34.hasColl(cx2, var36) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var var60: LevelMap = (this._level == null ? null : this._level.map);
+                        var var62: Int = this.cx;
+                        var var63: Int = this.cy;
+                        var20 = var62 >= 0 && var62 < var60.wid && var63 >= 0 && var63 < var60.hei && var60.collisions[var62 + var63 * var60.wid] & 512 != 0;
                     } else {
-                        var34 = this._level.map;
-                    }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var36: Int;
-                    var36 = this.cy + 1;
-                    var var60: LevelMap;
-                    var var62: Int;
-                    var var63: Int;
-                    if (var34.hasColl(cx2, var36)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var10: LevelMap;
-                        if (this._level == null) {
-                            var10 = null;
-                        } else {
-                            var10 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var10.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var20 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var60 = null;
-                                } else {
-                                    var60 = this._level.map;
-                                }
-                                var62 = this.cx;
-                                var63 = this.cy;
-                                var20 = var62 >= 0 && var62 < var60.wid && var63 >= 0 && var63 < var60.hei && var60.collisions[var62 + var63 * var60.wid] & 512 != 0;
-                            } else {
-                                var20 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var60 = null;
-                            } else {
-                                var60 = this._level.map;
-                            }
-                            var62 = this.cx;
-                            var63 = this.cy;
-                            var20 = var62 >= 0 && var62 < var60.wid && var63 >= 0 && var63 < var60.hei && var60.collisions[var62 + var63 * var60.wid] & 512 != 0;
-                        } else {
-                            var20 = false;
-                        }
+                        var20 = false;
                     }
                 } else {
-                    var20 = false;
+                    var20 = true;
                 }
             } else {
                 var20 = false;
@@ -609,19 +560,7 @@ class Necromant extends en.Mob {
                 pf = super.get_pf();
                 var aTarget2: Entity;
                 aTarget2 = this.aTarget;
-                var var83: Int;
-                if (aTarget2 == null) {
-                    var83 = this.dir;
-                } else {
-                    var83 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
-                var var97: Int;
-                if (-var83 == -1) {
-                    var97 = pf.left;
-                } else {
-                    var97 = pf.left + pf.wid - 1;
-                }
-                var24 = cx3 != var97;
+                var24 = cx3 != (-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) == -1 ? pf.left : pf.left + pf.wid - 1);
             } else {
                 var24 = false;
             }
@@ -632,19 +571,7 @@ class Necromant extends en.Mob {
                 pf2 = super.get_pf();
                 var aTarget3: Entity;
                 aTarget3 = this.aTarget;
-                var var104: Int;
-                if (aTarget3 == null) {
-                    var104 = this.dir;
-                } else {
-                    var104 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
-                var var119: Int;
-                if (-var104 == -1) {
-                    var119 = pf2.left;
-                } else {
-                    var119 = pf2.left + pf2.wid - 1;
-                }
-                move2.goto(var119, this.cy);
+                move2.goto((-(aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == -1 ? pf2.left : pf2.left + pf2.wid - 1), this.cy);
                 this.isFleeing = true;
             } else {
                 super.lookAt(this.aTarget);

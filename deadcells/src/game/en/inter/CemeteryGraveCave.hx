@@ -127,6 +127,7 @@ class CemeteryGraveCave extends en.Interactive {
     }
 
     public function openDoor(by: Entity): Void {
+        var checkedSelf = this;
         var targets: Array<en.inter.door.TriggeredDoor> = ([] : Array<en.inter.door.TriggeredDoor>);
         for (var14 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 64804) : Array<en.inter.door.TriggeredDoor>)) {
             var var30: Int;
@@ -152,19 +153,19 @@ class CemeteryGraveCave extends en.Interactive {
                 var30 = var39;
             }
             var var44: Int;
-            if (this._level == null) {
+            if (checkedSelf._level == null) {
                 var44 = -1;
             } else {
                 var var46: LevelMap;
-                if (this._level == null) {
+                if (checkedSelf._level == null) {
                     var46 = null;
                 } else {
-                    var46 = this._level.map;
+                    var46 = checkedSelf._level.map;
                 }
                 var cx3: Int;
-                cx3 = this.cx;
+                cx3 = checkedSelf.cx;
                 var cy3: Int;
-                cy3 = this.cy;
+                cy3 = checkedSelf.cy;
                 var var58: Int;
                 if (cx3 >= 0 && cx3 < var46.wid && cy3 >= 0 && cy3 < var46.hei) {
                     var58 = var46.cellToRoom[cx3 + cy3 * var46.wid];

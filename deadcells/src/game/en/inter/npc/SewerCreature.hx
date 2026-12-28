@@ -237,7 +237,7 @@ class SewerCreature extends en.inter.Npc {
                 gc.cm.__beginNewQueue();
                 gc.cm.__add(() -> this.h.cancelVelocities(), 0, null);
                 gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 0.5, -this.dir, 2.0, null), 0, null);
+                gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 0.5, -this.dir, (null : (Void -> Void))), 0, null);
                 gc.cm.__add(function() {}, 0, "walk");
                 gc.cm.__add(function() { this.h.spr.get_anim().play("interact", null, null).loop(null); }, 0, null);
                 if (this.willShow) {

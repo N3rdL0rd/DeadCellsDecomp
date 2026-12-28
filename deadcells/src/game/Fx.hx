@@ -7390,11 +7390,13 @@ class Fx extends Process {
                 var realWid2: Float = frameData2.realWid;
                 var realHei2: Float = frameData2.realHei;
                 var29 = new h2d.col.IPoint();
-                if (!eSpr.pivot.isUndefined && !eSpr.pivot.usingFactor) {
+                var checkedPivot = eSpr.pivot;
+                if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                     var29.x = -Std.int(eSpr.pivot.coordX + realX2);
                     var29.y = -Std.int(eSpr.pivot.coordY + realY2);
                 } else {
-                    if (!eSpr.pivot.isUndefined && eSpr.pivot.usingFactor) {
+                    var checkedPivot2 = eSpr.pivot;
+                    if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                         var29.x = -Std.int(realWid2 * eSpr.pivot.centerFactorX + realX2);
                         var29.y = -Std.int(realHei2 * eSpr.pivot.centerFactorY + realY2);
                     }
@@ -7403,11 +7405,13 @@ class Fx extends Process {
                 var rawTileWidth: Float = eSpr.rawTile.width;
                 var rawTileHeight: Float = eSpr.rawTile.height;
                 var29 = new h2d.col.IPoint();
-                if (!eSpr.pivot.isUndefined && !eSpr.pivot.usingFactor) {
+                var checkedPivot3 = eSpr.pivot;
+                if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                     var29.x = -Std.int(eSpr.pivot.coordX);
                     var29.y = -Std.int(eSpr.pivot.coordY);
                 } else {
-                    if (!eSpr.pivot.isUndefined && eSpr.pivot.usingFactor) {
+                    var checkedPivot4 = eSpr.pivot;
+                    if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                         var29.x = -Std.int(rawTileWidth * eSpr.pivot.centerFactorX);
                         var29.y = -Std.int(rawTileHeight * eSpr.pivot.centerFactorY);
                     }
@@ -16906,19 +16910,21 @@ class Fx extends Process {
     }
 
     public function _fallingRocks(): ((HParticle) -> Void) {
+        inline function rtFloor(v: Float): Int {
+            if (v >= 0.0) return Std.int(v);
+            var i = Std.int(v);
+            return v == i ? i : i - 1;
+        }
+        inline function rtCeil(v: Float): Int {
+            return if (v > 0.0) {
+                var t = Std.int(v + 0.5);
+                t < v ? t + 1 : t;
+            } else if (v < 0.0) {
+                var t = Std.int(v - 0.5);
+                t < v ? t + 1 : t;
+            } else 0;
+        }
         return function(p: HParticle) {
-        var var91: Float;
-        var var93: Int;
-        var var94: Int;
-        var levelMap3: LevelMap;
-        var var120: Float;
-        var var123: Int;
-        var var126: Int;
-        var var130: Int;
-        var levelMap4: LevelMap;
-        var var159: Float;
-        var var162: Int;
-        var var163: Int;
         var x: Float = p.x + p.dx * this.tmod;
         var y: Float = p.y + p.dy * this.tmod;
         var collideTime: Float = p.data0;
@@ -16934,40 +16940,14 @@ class Fx extends Process {
             var cy: Int = Std.int(y / 24.0);
             var levelMap2: LevelMap = this.level.map;
             if (!(levelMap2.hasColl(cx, cy - 1))) {
-                var91 = y / 24.0;
-                if (var91 >= 0.0) {
-                    var93 = Std.int(var91);
-                } else {
-                    var94 = Std.int(var91);
-                    var93 = (var91 == var94 ? var94 : var94 - 1);
-                }
-                y = var93 * 24;
-                levelMap3 = this.level.map;
+                y = rtFloor(y / 24.0) * 24;
+                var levelMap3 = this.level.map;
                 if (!(levelMap3.hasColl(cx - 1, cy))) {
-                    var120 = x / 12.0;
-                    if (var120 > 0.0) {
-                        var123 = Std.int(var120 + 0.5);
-                        var126 = (var123 < var120 ? var123 + 1 : var123);
-                    } else {
-                        if (var120 < 0.0) {
-                            var130 = Std.int(var120 - 0.5);
-                            var126 = (var130 < var120 ? var130 + 1 : var130);
-                        } else {
-                            var126 = 0;
-                        }
-                    }
-                    x = var126 * 12;
+                    x = rtCeil(x / 12.0) * 12;
                 }
-                levelMap4 = this.level.map;
+                var levelMap4 = this.level.map;
                 if (!(levelMap4.hasColl(cx + 1, cy))) {
-                    var159 = x / 12.0;
-                    if (var159 >= 0.0) {
-                        var162 = Std.int(var159);
-                    } else {
-                        var163 = Std.int(var159);
-                        var162 = (var159 == var163 ? var163 : var163 - 1);
-                    }
-                    x = var162 * 12;
+                    x = rtFloor(x / 12.0) * 12;
                 }
                 this.stoneExplosion(x, y, 0.4 * size, 3487029, false, Std.int(20.0 * size));
             }

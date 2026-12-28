@@ -108,6 +108,7 @@ class FlyingCrow extends en.Mob {
                 var var27: Array<Float>;
                 var27 = [5.0];
                 var dmg: Float;
+                var rangeRng: libs.Rand = null;
                 if (var27.length == 1) {
                     if (Cdb.NO_RANDOM) {
                         dmg = var27[0];
@@ -115,12 +116,12 @@ class FlyingCrow extends en.Mob {
                         var var99: Float;
                         var99 = var27[0];
                         var var106: Float;
-                        if (null == null) {
+                        if (rangeRng == null) {
                             var106 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
                             var var111: Float;
-                            var111 = (null.seed * 16807.0) % 2147483647.0;
-                            null.seed = var111;
+                            var111 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                            rangeRng.seed = var111;
                             var106 = 0.9 + ((Std.int(var111) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
                         var var123: Float;
@@ -129,16 +130,17 @@ class FlyingCrow extends en.Mob {
                         dmg = var137;
                     }
                 } else {
-                    if (null == null) {
+                    if (rangeRng == null) {
                         var var140: Float;
                         var140 = var27[0];
-                        dmg = var140 + Math.random() * (var27[1] - var140);
+                        var rangeUpper: Float = var27[1];
+                        dmg = var140 + Math.random() * (rangeUpper - var140);
                     } else {
                         var var156: Float;
                         var156 = var27[0];
                         var var164: Float;
-                        var164 = (null.seed * 16807.0) % 2147483647.0;
-                        null.seed = var164;
+                        var164 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                        rangeRng.seed = var164;
                         dmg = var156 + ((Std.int(var164) & 1073741823) : Int) % 10007 / 10007.0 * (var27[1] - var156);
                     }
                 }

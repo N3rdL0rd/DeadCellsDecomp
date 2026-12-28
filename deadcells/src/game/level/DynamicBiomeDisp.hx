@@ -34,6 +34,8 @@ class DynamicBiomeDisp extends BiomeDisp {
         var baseConfColor: Int = baseConf.color;
         var baseConfIntensity: Dynamic = baseConf.intensity;
         var var12: Float;
+        var rangeRng: libs.Rand = null;
+        var rangeDeterministic: Bool = false;
         if (baseConfIntensity == null) {
             var12 = 0.0;
         } else {
@@ -55,16 +57,16 @@ class DynamicBiomeDisp extends BiomeDisp {
                         var var22: Array<Float>;
                         var22 = baseConfIntensity;
                         if (var22.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                 var var75: Float;
                                 var75 = var22[0];
                                 var var27: Float;
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var27 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var85: Float;
-                                    var85 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var85;
+                                    var85 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var85;
                                     var27 = 0.9 + ((Std.int(var85) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var97: Float;
@@ -75,19 +77,20 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 var12 = var22[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic) {
                                 var12 = (var22[0] + var22[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var var128: Float;
                                     var128 = var22[0];
-                                    var12 = var128 + Math.random() * (var22[1] - var128);
+                                    var rangeUpper: Float = var22[1];
+                                    var12 = var128 + Math.random() * (rangeUpper - var128);
                                 } else {
                                     var var144: Float;
                                     var144 = var22[0];
                                     var var152: Float;
-                                    var152 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var152;
+                                    var152 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var152;
                                     var12 = var144 + ((Std.int(var152) & 1073741823) : Int) % 10007 / 10007.0 * (var22[1] - var144);
                                 }
                             }
@@ -100,6 +103,8 @@ class DynamicBiomeDisp extends BiomeDisp {
         var var36: Null<Float> = var12;
         var baseConfDecayStart: Dynamic = baseConf.decayStart;
         var var180: Float;
+        var rangeRng2: libs.Rand = null;
+        var rangeDeterministic2: Bool = false;
         if (baseConfDecayStart == null) {
             var180 = 0.0;
         } else {
@@ -121,16 +126,16 @@ class DynamicBiomeDisp extends BiomeDisp {
                         var var191: Array<Float>;
                         var191 = baseConfDecayStart;
                         if (var191.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic2 && !Cdb.NO_RANDOM) {
                                 var var204: Float;
                                 var204 = var191[0];
                                 var var213: Float;
-                                if (null == null) {
+                                if (rangeRng2 == null) {
                                     var213 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var218: Float;
-                                    var218 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var218;
+                                    var218 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                    rangeRng2.seed = var218;
                                     var213 = 0.9 + ((Std.int(var218) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var230: Float;
@@ -141,19 +146,20 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 var180 = var191[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic2) {
                                 var180 = (var191[0] + var191[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng2 == null) {
                                     var var263: Float;
                                     var263 = var191[0];
-                                    var180 = var263 + Math.random() * (var191[1] - var263);
+                                    var rangeUpper2: Float = var191[1];
+                                    var180 = var263 + Math.random() * (rangeUpper2 - var263);
                                 } else {
                                     var var279: Float;
                                     var279 = var191[0];
                                     var var287: Float;
-                                    var287 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var287;
+                                    var287 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                    rangeRng2.seed = var287;
                                     var180 = var279 + ((Std.int(var287) & 1073741823) : Int) % 10007 / 10007.0 * (var191[1] - var279);
                                 }
                             }
@@ -165,6 +171,8 @@ class DynamicBiomeDisp extends BiomeDisp {
         }
         var baseConfDecayPower: Dynamic = baseConf.decayPower;
         var var318: Float;
+        var rangeRng3: libs.Rand = null;
+        var rangeDeterministic3: Bool = false;
         if (baseConfDecayPower == null) {
             var318 = 0.0;
         } else {
@@ -186,16 +194,16 @@ class DynamicBiomeDisp extends BiomeDisp {
                         var var329: Array<Float>;
                         var329 = baseConfDecayPower;
                         if (var329.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic3 && !Cdb.NO_RANDOM) {
                                 var var342: Float;
                                 var342 = var329[0];
                                 var var351: Float;
-                                if (null == null) {
+                                if (rangeRng3 == null) {
                                     var351 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var356: Float;
-                                    var356 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var356;
+                                    var356 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                    rangeRng3.seed = var356;
                                     var351 = 0.9 + ((Std.int(var356) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var368: Float;
@@ -206,19 +214,20 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 var318 = var329[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic3) {
                                 var318 = (var329[0] + var329[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng3 == null) {
                                     var var401: Float;
                                     var401 = var329[0];
-                                    var318 = var401 + Math.random() * (var329[1] - var401);
+                                    var rangeUpper3: Float = var329[1];
+                                    var318 = var401 + Math.random() * (rangeUpper3 - var401);
                                 } else {
                                     var var417: Float;
                                     var417 = var329[0];
                                     var var425: Float;
-                                    var425 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var425;
+                                    var425 = (rangeRng3.seed * 16807.0) % 2147483647.0;
+                                    rangeRng3.seed = var425;
                                     var318 = var417 + ((Std.int(var425) & 1073741823) : Int) % 10007 / 10007.0 * (var329[1] - var417);
                                 }
                             }
@@ -230,6 +239,8 @@ class DynamicBiomeDisp extends BiomeDisp {
         }
         var baseConfRadius: Dynamic = baseConf.radius;
         var var456: Float;
+        var rangeRng4: libs.Rand = null;
+        var rangeDeterministic4: Bool = false;
         if (baseConfRadius == null) {
             var456 = 0.0;
         } else {
@@ -251,16 +262,16 @@ class DynamicBiomeDisp extends BiomeDisp {
                         var var467: Array<Float>;
                         var467 = baseConfRadius;
                         if (var467.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic4 && !Cdb.NO_RANDOM) {
                                 var var480: Float;
                                 var480 = var467[0];
                                 var var489: Float;
-                                if (null == null) {
+                                if (rangeRng4 == null) {
                                     var489 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var494: Float;
-                                    var494 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var494;
+                                    var494 = (rangeRng4.seed * 16807.0) % 2147483647.0;
+                                    rangeRng4.seed = var494;
                                     var489 = 0.9 + ((Std.int(var494) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var506: Float;
@@ -271,19 +282,20 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 var456 = var467[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic4) {
                                 var456 = (var467[0] + var467[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng4 == null) {
                                     var var539: Float;
                                     var539 = var467[0];
-                                    var456 = var539 + Math.random() * (var467[1] - var539);
+                                    var rangeUpper4: Float = var467[1];
+                                    var456 = var539 + Math.random() * (rangeUpper4 - var539);
                                 } else {
                                     var var555: Float;
                                     var555 = var467[0];
                                     var var563: Float;
-                                    var563 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var563;
+                                    var563 = (rangeRng4.seed * 16807.0) % 2147483647.0;
+                                    rangeRng4.seed = var563;
                                     var456 = var555 + ((Std.int(var563) & 1073741823) : Int) % 10007 / 10007.0 * (var467[1] - var555);
                                 }
                             }
@@ -296,6 +308,8 @@ class DynamicBiomeDisp extends BiomeDisp {
         var var48: Null<Float> = var456;
         var baseConfDepth: Dynamic = baseConf.depth;
         var var594: Float;
+        var rangeRng5: libs.Rand = null;
+        var rangeDeterministic5: Bool = false;
         if (baseConfDepth == null) {
             var594 = 0.0;
         } else {
@@ -317,16 +331,16 @@ class DynamicBiomeDisp extends BiomeDisp {
                         var var605: Array<Float>;
                         var605 = baseConfDepth;
                         if (var605.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic5 && !Cdb.NO_RANDOM) {
                                 var var618: Float;
                                 var618 = var605[0];
                                 var var627: Float;
-                                if (null == null) {
+                                if (rangeRng5 == null) {
                                     var627 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var632: Float;
-                                    var632 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var632;
+                                    var632 = (rangeRng5.seed * 16807.0) % 2147483647.0;
+                                    rangeRng5.seed = var632;
                                     var627 = 0.9 + ((Std.int(var632) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var644: Float;
@@ -337,19 +351,20 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 var594 = var605[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic5) {
                                 var594 = (var605[0] + var605[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng5 == null) {
                                     var var677: Float;
                                     var677 = var605[0];
-                                    var594 = var677 + Math.random() * (var605[1] - var677);
+                                    var rangeUpper5: Float = var605[1];
+                                    var594 = var677 + Math.random() * (rangeUpper5 - var677);
                                 } else {
                                     var var693: Float;
                                     var693 = var605[0];
                                     var var701: Float;
-                                    var701 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var701;
+                                    var701 = (rangeRng5.seed * 16807.0) % 2147483647.0;
+                                    rangeRng5.seed = var701;
                                     var594 = var693 + ((Std.int(var701) & 1073741823) : Int) % 10007 / 10007.0 * (var605[1] - var693);
                                 }
                             }

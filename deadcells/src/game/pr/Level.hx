@@ -1414,10 +1414,12 @@ import ui.hud.MiniMap;
     }
 
     public function addTickAreaAffectS(cx: Int, cy: Int, a: Int, aDurationS: Float, aValue: Float): Void {
-        if (cx < 0 || cx >= this.map.wid || cy < 0 || cy >= this.map.hei) {
+        var checkedBounds2 = this.map;
+        if (cx < 0 || cx >= checkedBounds2.wid || cy < 0 || cy >= checkedBounds2.hei) {
             return;
         }
-        var cur: tool.LevelAreaAffect = (cx >= 0 && cx < this.map.wid && cy >= 0 && cy < this.map.hei ? this.fastAoeAccess[cx + cy * this.map.wid] : null);
+        var checkedBounds = this.map;
+        var cur: tool.LevelAreaAffect = (cx >= 0 && cx < checkedBounds.wid && cy >= 0 && cy < checkedBounds.hei ? this.fastAoeAccess[cx + cy * this.map.wid] : null);
         if (cur != null) {
             cur.applyAnotherAffect(0.0, a, aDurationS, aValue, null);
         } else {

@@ -649,6 +649,8 @@ class ClusterGrenader extends en.Mob {
         var infRadius: Float = inf.radius;
         var infPower: Dynamic = inf.power;
         var var143: Float;
+        var rangeRng: libs.Rand = null;
+        var rangeDeterministic: Bool = false;
         if (infPower == null) {
             var143 = 0.0;
         } else {
@@ -670,16 +672,16 @@ class ClusterGrenader extends en.Mob {
                         var var41: Array<Float>;
                         var41 = infPower;
                         if (var41.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                 var var160: Float;
                                 var160 = var41[0];
                                 var var169: Float;
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var169 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var174: Float;
-                                    var174 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var174;
+                                    var174 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var174;
                                     var169 = 0.9 + ((Std.int(var174) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var187: Float;
@@ -690,19 +692,20 @@ class ClusterGrenader extends en.Mob {
                                 var143 = var41[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic) {
                                 var143 = (var41[0] + var41[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var var218: Float;
                                     var218 = var41[0];
-                                    var143 = var218 + Math.random() * (var41[1] - var218);
+                                    var rangeUpper: Float = var41[1];
+                                    var143 = var218 + Math.random() * (rangeUpper - var218);
                                 } else {
                                     var var234: Float;
                                     var234 = var41[0];
                                     var var242: Float;
-                                    var242 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var242;
+                                    var242 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var242;
                                     var143 = var234 + ((Std.int(var242) & 1073741823) : Int) % 10007 / 10007.0 * (var41[1] - var234);
                                 }
                             }

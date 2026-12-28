@@ -83,6 +83,10 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
 
     public function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
         var propsPrct2: Null<Float>;
+        var var13: libs.Rand;
+        var13 = null;
+        var var46: Bool;
+        var46 = false;
         var var15: Float;
         var typeof2: Type.ValueType;
         var var36: String;
@@ -124,13 +128,15 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
                             } else {
                                 var25 = cast cast propsPrct2;
                                 if (var25.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
+                                    if (var46 || Cdb.NO_RANDOM) {
+                                        var15 = var25[0];
+                                    } else {
                                         var60 = var25[0];
-                                        if (null == null) {
+                                        if (var13 == null) {
                                             var29 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var70 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var70;
+                                            var70 = (var13.seed * 16807.0) % 2147483647.0;
+                                            var13.seed = var70;
                                             var29 = 0.9 + ((Std.int(var70) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var82 = var60 * var29;
@@ -140,20 +146,19 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
                                             var95 = var82;
                                         }
                                         var15 = var95;
-                                    } else {
-                                        var15 = var25[0];
                                     }
                                 } else {
-                                    if (false) {
+                                    if (var46) {
                                         var15 = (var25[0] + var25[1]) * 0.5;
                                     } else {
-                                        if (null == null) {
+                                        if (var13 == null) {
                                             var113 = var25[0];
-                                            var15 = var113 + Math.random() * (var25[1] - var113);
+                                            var var119: Float = var25[1];
+                                            var15 = var113 + Math.random() * (var119 - var113);
                                         } else {
                                             var129 = var25[0];
-                                            var137 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var137;
+                                            var137 = (var13.seed * 16807.0) % 2147483647.0;
+                                            var13.seed = var137;
                                             var15 = var129 + ((Std.int(var137) & 1073741823) : Int) % 10007 / 10007.0 * (var25[1] - var129);
                                         }
                                     }

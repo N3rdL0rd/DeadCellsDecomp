@@ -495,8 +495,7 @@ class FireTurret extends en.active.Turret {
         var t: tool.TargetHelper = this._team.get_targetHelper().init(this);
         t.filterUntargetables();
         t.filterByDeltaCells(this.activeCells);
-        var nullOneWay: Null<Bool> = null;
-        t.filterBySight(null, nullOneWay, null);
+        t.filterBySight(null, (null : Null<Int>));
         t.filterGlobalShieldeds();
         var var8: Array<Entity> = ([] : Array<Entity>);
         for (var15 in t.currents) {

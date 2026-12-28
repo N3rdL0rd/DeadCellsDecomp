@@ -274,7 +274,7 @@ class FireBomb extends en.gr.GrenadeSkill {
     });
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
-        th.filterBySight(null, null, null);
+        th.filterBySight(null, (null : Null<Int>));
         var item7: tool.InventItem = this.item;
         if (item7._itemData == null) {
             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;

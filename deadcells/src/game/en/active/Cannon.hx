@@ -198,8 +198,7 @@ class Cannon extends en.active.Turret {
         }
         var t: tool.TargetHelper = this._team.get_targetHelper().init(this);
         t.filterByDeltaCells(this.activeCells);
-        var nullOneWay: Null<Bool> = null;
-        t.filterBySight(null, nullOneWay, null);
+        t.filterBySight(null, (null : Null<Int>));
         t.filterUntargetables();
         t.filterByClass(en.Mob);
         t.importantMob(3.0);

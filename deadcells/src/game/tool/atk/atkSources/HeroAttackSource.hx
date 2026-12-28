@@ -66,6 +66,8 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         if (atk.hasAffix("GoldDamageBuff")) {
             var var114: Dynamic = cast((cast Data.affix.byId.get("GoldDamageBuff") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct, Float) * this.parent._level.game.data.money / 100.0;
             var var117: Float;
+            var rangeRng: libs.Rand = null;
+            var rangeDeterministic: Bool = false;
             if (var114 == null) {
                 var117 = 0.0;
             } else {
@@ -88,16 +90,16 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                             var var37: Array<Float>;
                             var37 = var114;
                             if (var37.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
+                                if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                     var var133: Float;
                                     var133 = var37[0];
                                     var var40: Float;
-                                    if (null == null) {
+                                    if (rangeRng == null) {
                                         var40 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
                                         var var143: Float;
-                                        var143 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var143;
+                                        var143 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = var143;
                                         var40 = 0.9 + ((Std.int(var143) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
                                     var var155: Float;
@@ -108,19 +110,20 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                                     var117 = var37[0];
                                 }
                             } else {
-                                if (false) {
+                                if (rangeDeterministic) {
                                     var117 = (var37[0] + var37[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
+                                    if (rangeRng == null) {
                                         var var186: Float;
                                         var186 = var37[0];
-                                        var117 = var186 + Math.random() * (var37[1] - var186);
+                                        var rangeUpper: Float = var37[1];
+                                        var117 = var186 + Math.random() * (rangeUpper - var186);
                                     } else {
                                         var var202: Float;
                                         var202 = var37[0];
                                         var var210: Float;
-                                        var210 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var210;
+                                        var210 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = var210;
                                         var117 = var202 + ((Std.int(var210) & 1073741823) : Int) % 10007 / 10007.0 * (var37[1] - var202);
                                     }
                                 }
@@ -823,6 +826,10 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var targetCd: tool.Cooldown;
         var a: tool.atk.AttackData;
         var propsPower: Dynamic;
+        var var42: libs.Rand;
+        var42 = null;
+        var var158: Bool;
+        var158 = false;
         var var160: Float;
         var typeof2: Type.ValueType;
         var var57: String;
@@ -886,13 +893,15 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                             } else {
                                 var51 = propsPower;
                                 if (var51.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
+                                    if (var158 || Cdb.NO_RANDOM) {
+                                        var160 = var51[0];
+                                    } else {
                                         var176 = var51[0];
-                                        if (null == null) {
+                                        if (var42 == null) {
                                             var184 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var189 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var189;
+                                            var189 = (var42.seed * 16807.0) % 2147483647.0;
+                                            var42.seed = var189;
                                             var184 = 0.9 + ((Std.int(var189) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var201 = var176 * var184;
@@ -902,20 +911,19 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                                             var214 = var201;
                                         }
                                         var160 = var214;
-                                    } else {
-                                        var160 = var51[0];
                                     }
                                 } else {
-                                    if (false) {
+                                    if (var158) {
                                         var160 = (var51[0] + var51[1]) * 0.5;
                                     } else {
-                                        if (null == null) {
+                                        if (var42 == null) {
                                             var232 = var51[0];
-                                            var160 = var232 + Math.random() * (var51[1] - var232);
+                                            var var238: Float = var51[1];
+                                            var160 = var232 + Math.random() * (var238 - var232);
                                         } else {
                                             var248 = var51[0];
-                                            var256 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var256;
+                                            var256 = (var42.seed * 16807.0) % 2147483647.0;
+                                            var42.seed = var256;
                                             var160 = var248 + ((Std.int(var256) & 1073741823) : Int) % 10007 / 10007.0 * (var51[1] - var248);
                                         }
                                     }

@@ -12700,6 +12700,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             } else {
                                 var var26: Array<Float>;
                                 var26 = propsPower;
+                                var rangeRng: libs.Rand = null;
                                 if (var26.length == 1) {
                                     if (Cdb.NO_RANDOM) {
                                         var69 = var26[0];
@@ -12707,12 +12708,12 @@ Main.ME.user.itemMeta.getRecycleCount();
                                         var var83: Float;
                                         var83 = var26[0];
                                         var var31: Float;
-                                        if (null == null) {
+                                        if (rangeRng == null) {
                                             var31 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
                                             var var93: Float;
-                                            var93 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var93;
+                                            var93 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                            rangeRng.seed = var93;
                                             var31 = 0.9 + ((Std.int(var93) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var var105: Float;
@@ -12726,16 +12727,17 @@ Main.ME.user.itemMeta.getRecycleCount();
                                         var69 = var118;
                                     }
                                 } else {
-                                    if (null == null) {
+                                    if (rangeRng == null) {
                                         var var121: Float;
                                         var121 = var26[0];
-                                        var69 = var121 + Math.random() * (var26[1] - var121);
+                                        var rangeUpper: Float = var26[1];
+                                        var69 = var121 + Math.random() * (rangeUpper - var121);
                                     } else {
                                         var var137: Float;
                                         var137 = var26[0];
                                         var var145: Float;
-                                        var145 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var145;
+                                        var145 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = var145;
                                         var69 = var137 + ((Std.int(var145) & 1073741823) : Int) % 10007 / 10007.0 * (var26[1] - var137);
                                     }
                                 }
@@ -12775,6 +12777,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             } else {
                                 var var190: Array<Float>;
                                 var190 = cast cast commonPropsScaledValueCap;
+                                var rangeRng2: libs.Rand = null;
                                 if (var190.length == 1) {
                                     if (Cdb.NO_RANDOM) {
                                         var178 = var190[0];
@@ -12782,12 +12785,12 @@ Main.ME.user.itemMeta.getRecycleCount();
                                         var var203: Float;
                                         var203 = var190[0];
                                         var var211: Float;
-                                        if (null == null) {
+                                        if (rangeRng2 == null) {
                                             var211 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
                                             var var216: Float;
-                                            var216 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var216;
+                                            var216 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                            rangeRng2.seed = var216;
                                             var211 = 0.9 + ((Std.int(var216) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var var228: Float;
@@ -12801,16 +12804,17 @@ Main.ME.user.itemMeta.getRecycleCount();
                                         var178 = var243;
                                     }
                                 } else {
-                                    if (null == null) {
+                                    if (rangeRng2 == null) {
                                         var var246: Float;
                                         var246 = var190[0];
-                                        var178 = var246 + Math.random() * (var190[1] - var246);
+                                        var rangeUpper2: Float = var190[1];
+                                        var178 = var246 + Math.random() * (rangeUpper2 - var246);
                                     } else {
                                         var var262: Float;
                                         var262 = var190[0];
                                         var var270: Float;
-                                        var270 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var270;
+                                        var270 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        rangeRng2.seed = var270;
                                         var178 = var262 + ((Std.int(var270) & 1073741823) : Int) % 10007 / 10007.0 * (var190[1] - var262);
                                     }
                                 }

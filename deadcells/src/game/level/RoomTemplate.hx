@@ -643,18 +643,15 @@ class RoomTemplate {
     }
 
     public function addHLinks(ti: Int, dir: Int, grid: Array<Int>, tmpGrid: Array<Bool>): Void {
-        var lnk: RoomTemplateLink;
-        var minY: Int;
-        var maxY: Int;
         var pcol: ColType;
         var var24: RoomLinkType;
-        var groups: Array<Dynamic> = this.getGroups(ti, grid, cast tmpGrid);
+        var groups: Array<Array<tool.CPoint>> = this.getGroups(ti, grid, tmpGrid);
         for (g in groups) {
-            lnk = new RoomTemplateLink();
+            var lnk: RoomTemplateLink = new RoomTemplateLink();
             lnk.cells = g;
-            minY = 99999;
-            maxY = 0;
-            for (p in (cast g : Array<tool.CPoint>)) {
+            var minY: Int = 99999;
+            var maxY: Int = 0;
+            for (p in g) {
                 if (p.cx == 0 || p.cx == this.wid - 1) {
                     if (p.cy < minY) {
                         minY = p.cy;
@@ -671,30 +668,29 @@ class RoomTemplate {
                     }
                 }
                 pcol = this.cols[p.cx + (p.cy + 1) * this.wid];
-                if (p.cx != 0 && p.cx != this.wid - 1 || pcol != ColType.Plain && pcol != ColType.Invisible) {
-                    continue;
+                if ((p.cx == 0 || p.cx == this.wid - 1) && (pcol == ColType.Plain || pcol == ColType.Invisible)) {
+                    lnk.doorX = p.cx;
+                    lnk.doorY = p.cy;
+                    switch (dir) {
+                        case -1:
+                            if (p.cx == 0) {
+                                var24 = RoomLinkType.Exit;
+                            } else {
+                                var24 = RoomLinkType.Enter;
+                            }
+                        case 0:
+                            var24 = RoomLinkType.EnterOrExit;
+                        case 1:
+                            if (p.cx == 0) {
+                                var24 = RoomLinkType.Enter;
+                            } else {
+                                var24 = RoomLinkType.Exit;
+                            }
+                        default:
+                            var24 = null;
+                    }
+                    lnk.type = var24;
                 }
-                lnk.doorX = p.cx;
-                lnk.doorY = p.cy;
-                switch (dir) {
-                    case -1:
-                        if (p.cx == 0) {
-                            var24 = RoomLinkType.Exit;
-                        } else {
-                            var24 = RoomLinkType.Enter;
-                        }
-                    case 0:
-                        var24 = RoomLinkType.EnterOrExit;
-                    case 1:
-                        if (p.cx == 0) {
-                            var24 = RoomLinkType.Enter;
-                        } else {
-                            var24 = RoomLinkType.Exit;
-                        }
-                    default:
-                        var24 = null;
-                }
-                lnk.type = var24;
             }
             if (lnk.type == null) {
                 throw 'invalid horizontal link group ${Std.string(lnk)} in room ${this.name}';
@@ -705,17 +701,14 @@ class RoomTemplate {
     }
 
     public function addVLinks(ti: Int, dir: Int, grid: Array<Int>, tmpGrid: Array<Bool>): Void {
-        var lnk: RoomTemplateLink;
-        var minX: Int;
-        var maxX: Int;
         var var25: RoomLinkType;
-        var groups: Array<Dynamic> = this.getGroups(ti, grid, cast tmpGrid);
+        var groups: Array<Array<tool.CPoint>> = this.getGroups(ti, grid, tmpGrid);
         for (g in groups) {
-            lnk = new RoomTemplateLink();
+            var lnk: RoomTemplateLink = new RoomTemplateLink();
             lnk.cells = g;
-            minX = 99999;
-            maxX = 0;
-            for (p in (cast g : Array<tool.CPoint>)) {
+            var minX: Int = 99999;
+            var maxX: Int = 0;
+            for (p in g) {
                 if (p.cy == 0 || p.cy == this.hei - 1) {
                     if (p.cx < minX) {
                         minX = p.cx;
@@ -731,32 +724,31 @@ class RoomTemplate {
                         lnk.dir = LinkDirection.Down;
                     }
                 }
-                if (p.cy != 0 && p.cy != this.hei - 1) {
-                    continue;
-                }
-                if (this.cols[p.cx - 1 + p.cy * this.wid] == ColType.Plain) {
-                    lnk.vert = true;
-                    lnk.doorX = p.cx;
-                    lnk.doorY = p.cy;
-                    switch (dir) {
-                        case -1:
-                            if (p.cy == 0) {
-                                var25 = RoomLinkType.Exit;
-                            } else {
-                                var25 = RoomLinkType.Enter;
-                            }
-                        case 0:
-                            var25 = RoomLinkType.EnterOrExit;
-                        case 1:
-                            if (p.cy == 0) {
-                                var25 = RoomLinkType.Enter;
-                            } else {
-                                var25 = RoomLinkType.Exit;
-                            }
-                        default:
-                            var25 = null;
+                if ((p.cy == 0 || p.cy == this.hei - 1)) {
+                    if (this.cols[p.cx - 1 + p.cy * this.wid] == ColType.Plain) {
+                        lnk.vert = true;
+                        lnk.doorX = p.cx;
+                        lnk.doorY = p.cy;
+                        switch (dir) {
+                            case -1:
+                                if (p.cy == 0) {
+                                    var25 = RoomLinkType.Exit;
+                                } else {
+                                    var25 = RoomLinkType.Enter;
+                                }
+                            case 0:
+                                var25 = RoomLinkType.EnterOrExit;
+                            case 1:
+                                if (p.cy == 0) {
+                                    var25 = RoomLinkType.Enter;
+                                } else {
+                                    var25 = RoomLinkType.Exit;
+                                }
+                            default:
+                                var25 = null;
+                        }
+                        lnk.type = var25;
                     }
-                    lnk.type = var25;
                 }
             }
             if (lnk.type == null) {

@@ -96,6 +96,8 @@ class Starfury extends tool.Cooldown.Weapon {
                 var atkBaseDmg: Dynamic;
                 atkBaseDmg = atk.baseDmg;
                 var var17: Float;
+                var rangeRng: libs.Rand = null;
+                var rangeDeterministic: Bool = false;
                 if (atkBaseDmg == null) {
                     var17 = 0.0;
                 } else {
@@ -123,16 +125,16 @@ class Starfury extends tool.Cooldown.Weapon {
                                 var var26: Array<Float>;
                                 var26 = atkBaseDmg;
                                 if (var26.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
+                                    if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                         var var71: Float;
                                         var71 = var26[0];
                                         var var30: Float;
-                                        if (null == null) {
+                                        if (rangeRng == null) {
                                             var30 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
                                             var var81: Float;
-                                            var81 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var81;
+                                            var81 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                            rangeRng.seed = var81;
                                             var30 = 0.9 + ((Std.int(var81) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var var93: Float;
@@ -148,19 +150,20 @@ class Starfury extends tool.Cooldown.Weapon {
                                         var17 = var26[0];
                                     }
                                 } else {
-                                    if (false) {
+                                    if (rangeDeterministic) {
                                         var17 = (var26[0] + var26[1]) * 0.5;
                                     } else {
-                                        if (null == null) {
+                                        if (rangeRng == null) {
                                             var var124: Float;
                                             var124 = var26[0];
-                                            var17 = var124 + Math.random() * (var26[1] - var124);
+                                            var rangeUpper: Float = var26[1];
+                                            var17 = var124 + Math.random() * (rangeUpper - var124);
                                         } else {
                                             var var140: Float;
                                             var140 = var26[0];
                                             var var148: Float;
-                                            var148 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var148;
+                                            var148 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                            rangeRng.seed = var148;
                                             var17 = var140 + ((Std.int(var148) & 1073741823) : Int) % 10007 / 10007.0 * (var26[1] - var140);
                                         }
                                     }

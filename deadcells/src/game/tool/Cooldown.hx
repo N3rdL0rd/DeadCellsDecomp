@@ -5692,7 +5692,7 @@ class Weapon {
         th.scoreDistance(rcase, cast 1);
         th.filterUntargetables();
         th.removeBreakables();
-        th.filterBySight(null, null, null);
+        th.filterBySight(null, (null : Null<Int>));
         if (cast(prioritizeFlyings, Bool)) {
             th.flyingMob(1.4);
         }

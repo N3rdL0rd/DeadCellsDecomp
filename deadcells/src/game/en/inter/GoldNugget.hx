@@ -333,7 +333,8 @@ class GoldNugget extends en.Interactive {
                 cd2 = this.cd;
                 var var240: Int;
                 var240 = 868220928 | (i & 2097151);
-                cd2._setF(var240, (0.3 + Math.random() * 0.3) * this.cd.baseFps, false);
+                var cdScale5273: tool.Cooldown = this.cd;
+                cd2._setF(var240, (0.3 + Math.random() * 0.3) * cdScale5273.baseFps, false);
                 this._level.fx.oreShine(s.x, s.y);
             }
             i++;

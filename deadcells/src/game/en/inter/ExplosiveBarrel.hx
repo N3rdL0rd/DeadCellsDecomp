@@ -457,7 +457,7 @@ class ExplosiveBarrel extends en.Interactive {
         this.haveExploded = true;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
-        th.filterBySight(null, null, null);
+        th.filterBySight(null, (null : Null<Int>));
         th.filterByGrenadeDistance(this.range * (this.activatedByHero ? 1.0 : 0.9), null);
         var var11: Array<Entity> = ([] : Array<Entity>);
         for (var19 in th.currents) {
@@ -653,6 +653,8 @@ class ExplosiveBarrel extends en.Interactive {
             var43 = 0.0;
         } else {
             var explosionInfPower: Dynamic = this.explosionInf.power;
+            var rangeRng: libs.Rand = null;
+            var rangeDeterministic: Bool = false;
             if (explosionInfPower == null) {
                 var43 = 0.0;
             } else {
@@ -680,16 +682,16 @@ class ExplosiveBarrel extends en.Interactive {
                             var var18: Array<Float>;
                             var18 = explosionInfPower;
                             if (var18.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
+                                if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                     var var59: Float;
                                     var59 = var18[0];
                                     var var22: Float;
-                                    if (null == null) {
+                                    if (rangeRng == null) {
                                         var22 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
                                         var var69: Float;
-                                        var69 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var69;
+                                        var69 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = var69;
                                         var22 = 0.9 + ((Std.int(var69) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
                                     var var81: Float;
@@ -705,19 +707,20 @@ class ExplosiveBarrel extends en.Interactive {
                                     var43 = var18[0];
                                 }
                             } else {
-                                if (false) {
+                                if (rangeDeterministic) {
                                     var43 = (var18[0] + var18[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
+                                    if (rangeRng == null) {
                                         var var112: Float;
                                         var112 = var18[0];
-                                        var43 = var112 + Math.random() * (var18[1] - var112);
+                                        var rangeUpper: Float = var18[1];
+                                        var43 = var112 + Math.random() * (rangeUpper - var112);
                                     } else {
                                         var var128: Float;
                                         var128 = var18[0];
                                         var var136: Float;
-                                        var136 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var136;
+                                        var136 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                        rangeRng.seed = var136;
                                         var43 = var128 + ((Std.int(var136) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var128);
                                     }
                                 }
@@ -732,6 +735,8 @@ class ExplosiveBarrel extends en.Interactive {
         var var167: Float;
         if (this.activatedByHero) {
             var propsPower2: Dynamic = this.explosionInf.props.power2;
+            var rangeRng2: libs.Rand = null;
+            var rangeDeterministic2: Bool = false;
             if (propsPower2 == null) {
                 var167 = 0.0;
             } else {
@@ -759,16 +764,16 @@ class ExplosiveBarrel extends en.Interactive {
                             var var179: Array<Float>;
                             var179 = propsPower2;
                             if (var179.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
+                                if (!rangeDeterministic2 && !Cdb.NO_RANDOM) {
                                     var var192: Float;
                                     var192 = var179[0];
                                     var var201: Float;
-                                    if (null == null) {
+                                    if (rangeRng2 == null) {
                                         var201 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
                                         var var206: Float;
-                                        var206 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var206;
+                                        var206 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        rangeRng2.seed = var206;
                                         var201 = 0.9 + ((Std.int(var206) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
                                     var var218: Float;
@@ -784,19 +789,20 @@ class ExplosiveBarrel extends en.Interactive {
                                     var167 = var179[0];
                                 }
                             } else {
-                                if (false) {
+                                if (rangeDeterministic2) {
                                     var167 = (var179[0] + var179[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
+                                    if (rangeRng2 == null) {
                                         var var252: Float;
                                         var252 = var179[0];
-                                        var167 = var252 + Math.random() * (var179[1] - var252);
+                                        var rangeUpper2: Float = var179[1];
+                                        var167 = var252 + Math.random() * (rangeUpper2 - var252);
                                     } else {
                                         var var268: Float;
                                         var268 = var179[0];
                                         var var276: Float;
-                                        var276 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var276;
+                                        var276 = (rangeRng2.seed * 16807.0) % 2147483647.0;
+                                        rangeRng2.seed = var276;
                                         var167 = var268 + ((Std.int(var276) & 1073741823) : Int) % 10007 / 10007.0 * (var179[1] - var268);
                                     }
                                 }

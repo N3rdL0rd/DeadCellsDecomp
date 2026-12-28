@@ -312,6 +312,10 @@ class Orb extends en.Bullet {
     public override function fixedUpdate(): Void {
         var var36: String;
         var propsDps: Dynamic;
+        var var39: libs.Rand;
+        var39 = null;
+        var var165: Bool;
+        var165 = false;
         var var167: Float;
         var typeof2: Type.ValueType;
         var var283: String;
@@ -449,13 +453,15 @@ class Orb extends en.Bullet {
                                 } else {
                                     var48 = propsDps;
                                     if (var48.length == 1) {
-                                        if (!false && !Cdb.NO_RANDOM) {
+                                        if (var165 || Cdb.NO_RANDOM) {
+                                            var167 = var48[0];
+                                        } else {
                                             var182 = var48[0];
-                                            if (null == null) {
+                                            if (var39 == null) {
                                                 var191 = 0.9 + Math.random() * 0.20000000000000007;
                                             } else {
-                                                var196 = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = var196;
+                                                var196 = (var39.seed * 16807.0) % 2147483647.0;
+                                                var39.seed = var196;
                                                 var191 = 0.9 + ((Std.int(var196) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
                                             var209 = var182 * var191;
@@ -465,20 +471,20 @@ class Orb extends en.Bullet {
                                                 var222 = var209;
                                             }
                                             var167 = var222;
-                                        } else {
-                                            var167 = var48[0];
                                         }
                                     } else {
-                                        if (false) {
+                                        if (var165) {
                                             var167 = (var48[0] + var48[1]) * 0.5;
                                         } else {
-                                            if (null == null) {
+                                            if (var39 == null) {
                                                 var240 = var48[0];
-                                                var167 = var240 + Math.random() * (var48[1] - var240);
+                                                var var246: Float;
+                                                var246 = var48[1];
+                                                var167 = var240 + Math.random() * (var246 - var240);
                                             } else {
                                                 var256 = var48[0];
-                                                var264 = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = var264;
+                                                var264 = (var39.seed * 16807.0) % 2147483647.0;
+                                                var39.seed = var264;
                                                 var167 = var256 + ((Std.int(var264) & 1073741823) : Int) % 10007 / 10007.0 * (var48[1] - var256);
                                             }
                                         }

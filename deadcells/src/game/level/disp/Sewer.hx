@@ -3132,9 +3132,7 @@ class Sewer extends BiomeDisp {
                 var25 = z2;
             }
         }
-        var var56: Int = var48 | Std.int(var25 * 255.0 + 0.499) & 16777215;
-        var var63: Null<Int> = (this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight);
-        levelFx.waterDropOnViewport(var56, cast(var63, Int), this.old);
+        levelFx.waterDropOnViewport(var48 | Std.int(var25 * 255.0 + 0.499) & 16777215, cast((this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight), Int), this.old);
     }
 
     public function drawPipes(p: { var childs: Array<DynElem>; var cx: Int; var cy: Int; }, parent: { var childs: Array<DynElem>; var cx: Int; var cy: Int; }, onBW: Bool = true, breakRecursion: Bool = false): Void {

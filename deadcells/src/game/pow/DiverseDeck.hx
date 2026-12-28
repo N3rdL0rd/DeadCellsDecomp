@@ -694,6 +694,8 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
         ar.sourceWeapon = a.sourceWeapon;
         var aBaseDmg: Dynamic = a.baseDmg;
         var var117: Float;
+        var rangeRng: libs.Rand = null;
+        var rangeDeterministic: Bool = false;
         if (aBaseDmg == null) {
             var117 = 0.0;
         } else {
@@ -716,16 +718,16 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                         var var41: Array<Float>;
                         var41 = aBaseDmg;
                         if (var41.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
+                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
                                 var var133: Float;
                                 var133 = var41[0];
                                 var var24: Float;
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var24 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
                                     var var143: Float;
-                                    var143 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var143;
+                                    var143 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var143;
                                     var24 = 0.9 + ((Std.int(var143) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var var155: Float;
@@ -736,19 +738,20 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                                 var117 = var41[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic) {
                                 var117 = (var41[0] + var41[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (rangeRng == null) {
                                     var var186: Float;
                                     var186 = var41[0];
-                                    var117 = var186 + Math.random() * (var41[1] - var186);
+                                    var rangeUpper: Float = var41[1];
+                                    var117 = var186 + Math.random() * (rangeUpper - var186);
                                 } else {
                                     var var202: Float;
                                     var202 = var41[0];
                                     var var210: Float;
-                                    var210 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var210;
+                                    var210 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var210;
                                     var117 = var202 + ((Std.int(var210) & 1073741823) : Int) % 10007 / 10007.0 * (var41[1] - var202);
                                 }
                             }

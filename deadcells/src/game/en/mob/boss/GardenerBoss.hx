@@ -3070,14 +3070,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             mob.init();
             this.mobs.push(mob);
         } else {
-            var var81: pr.Level = this._level;
-            var var83: LevelMap;
-            if (this._level == null) {
-                var83 = null;
-            } else {
-                var83 = this._level.map;
-            }
-            var mushroom: en.mob.boss.gardener.Mushroom = new en.mob.boss.gardener.Mushroom(var81, posX, var83.getGroundY(this.cx, this.cy), this, 0);
+            var mushroom: en.mob.boss.gardener.Mushroom = new en.mob.boss.gardener.Mushroom(this._level, posX, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy), this, 0);
             mushroom.init();
             this.mushes.push(mushroom);
         }

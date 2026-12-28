@@ -23,7 +23,7 @@ class PurpleTeleport extends GameCinematic {
         this.mask.alpha = 0.0;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (from.cx + from.xr) * 24.0, hero.dir, 2.0, null);
+        this.heroWalkUntil(hero, (from.cx + from.xr) * 24.0, hero.dir, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
 

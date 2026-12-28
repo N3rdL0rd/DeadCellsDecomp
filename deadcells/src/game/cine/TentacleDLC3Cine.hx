@@ -28,7 +28,7 @@ class TentacleDLC3Cine extends GameCinematic {
         this.hero.dx = 0.0;
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.heroWalkUntil(this.hero, (this.tentacle.spot + 5) * 24, -1, 2.0, null);
+        this.heroWalkUntil(this.hero, (this.tentacle.spot + 5) * 24, -1, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
 

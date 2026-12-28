@@ -270,9 +270,10 @@ class SharkAmmo extends en.loot.Ammo {
         var var92: Bool;
         if (this.snappedEnt == null && Std.is(e, en.Mob) && e.canBeHitBy(this)) {
             var var14: Bool;
-            if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                var14 = false;
-            } else {
+            var rtFlag0:Bool = false;
+            var rtLimit0:Null<Int> = null;
+            var rtOwner0:Entity = this;
+            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var var10: LevelMap;
                 if (this._level == null) {
                     var10 = null;
@@ -284,9 +285,11 @@ class SharkAmmo extends en.loot.Ammo {
                 var eCy: Int;
                 eCy = e.cy;
                 var14 = var10.hasColl(eCx, eCy);
+            } else {
+                var14 = false;
             }
             if (var14) {
-                var92 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
+                var92 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
                 var var99: Int;
                 var99 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -296,7 +299,7 @@ class SharkAmmo extends en.loot.Ammo {
                 var119 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
                 var var130: Int;
                 var130 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
-                if (null != null) {
+                if (rtLimit0 != null) {
                     var var131: Int;
                     var131 = var99;
                     var var30: Int;
@@ -306,51 +309,25 @@ class SharkAmmo extends en.loot.Ammo {
                     var var32: Int;
                     var32 = var130;
                     var var133: LevelMap;
-                    if (this._level == null) {
+                    if ((this : Entity)._level == null) {
                         var133 = null;
                     } else {
-                        var133 = this._level.map;
+                        var133 = (this : Entity)._level.map;
                     }
                     var var17: LevelMap;
                     var var38: Bool;
-                    if (var99 >= 0 && var99 < var133.wid && var110 >= 0 && var110 < var133.hei) {
-                        if (var133.hasColl(var99, var110) && var133.collisions[var99 + var110 * var133.wid] & 4 == 0) {
-                            if (false) {
-                                if (this._level == null) {
-                                    var17 = null;
-                                } else {
-                                    var17 = this._level.map;
-                                }
-                                if (var99 >= 0 && var99 < var17.wid && var110 >= 0 && var110 < var17.hei) {
-                                    if (var17.collisions[var99 + var110 * var17.wid] & 8 != 0) {
-                                        if (var17.hasColl(var99, var110 + 1)) {
-                                            var38 = var99 >= 0 && var99 < var17.wid && var110 - 1 >= 0 && var110 - 1 < var17.hei && var17.collisions[var99 + (var110 - 1) * var17.wid] & 512 != 0;
-                                        } else {
-                                            var38 = true;
-                                        }
-                                    } else {
-                                        var38 = false;
-                                    }
-                                } else {
-                                    var38 = false;
-                                }
-                            } else {
-                                var38 = false;
-                            }
-                        } else {
-                            var38 = true;
-                        }
-                    } else {
-                        if (false) {
-                            if (this._level == null) {
+                    if (!(var99 >= 0 && var99 < var133.wid && var110 >= 0 && var110 < var133.hei) || var133.hasColl(var99, var110) && var133.collisions[var99 + var110 * var133.wid] & 4 == 0) {
+                        if (rtFlag0) {
+                            if ((this : Entity)._level == null) {
                                 var17 = null;
                             } else {
-                                var17 = this._level.map;
+                                var17 = (this : Entity)._level.map;
                             }
                             if (var99 >= 0 && var99 < var17.wid && var110 >= 0 && var110 < var17.hei) {
                                 if (var17.collisions[var99 + var110 * var17.wid] & 8 != 0) {
                                     if (var17.hasColl(var99, var110 + 1)) {
-                                        var38 = var99 >= 0 && var99 < var17.wid && var110 - 1 >= 0 && var110 - 1 < var17.hei && var17.collisions[var99 + (var110 - 1) * var17.wid] & 512 != 0;
+                                        var rtIndex = var110 - 1;
+                                        var38 = var99 >= 0 && var99 < var17.wid && rtIndex >= 0 && rtIndex < var17.hei && var17.collisions[var99 + (rtIndex) * var17.wid] & 512 != 0;
                                     } else {
                                         var38 = true;
                                     }
@@ -363,17 +340,19 @@ class SharkAmmo extends en.loot.Ammo {
                         } else {
                             var38 = false;
                         }
+                    } else {
+                        var38 = true;
                     }
                     var var41: Bool;
                     if (!var38) {
                         var var219: LevelMap;
-                        if (this._level == null) {
+                        if ((this : Entity)._level == null) {
                             var219 = null;
                         } else {
-                            var219 = this._level.map;
+                            var219 = (this : Entity)._level.map;
                         }
                         var var221: Int;
-                        var221 = cast(null, Int);
+                        var221 = cast(rtLimit0, Int);
                         var var224: Int;
                         var224 = var99 + var110 * var219.wid;
                         if (var224 >= var219.fastSpots.length) {
@@ -389,51 +368,25 @@ class SharkAmmo extends en.loot.Ammo {
                     var var345: Bool;
                     if (var41) {
                         var var235: LevelMap;
-                        if (this._level == null) {
+                        if ((this : Entity)._level == null) {
                             var235 = null;
                         } else {
-                            var235 = this._level.map;
+                            var235 = (this : Entity)._level.map;
                         }
                         var var36: LevelMap;
                         var var45: Bool;
-                        if (var119 >= 0 && var119 < var235.wid && var130 >= 0 && var130 < var235.hei) {
-                            if (var235.hasColl(var119, var130) && var235.collisions[var119 + var130 * var235.wid] & 4 == 0) {
-                                if (false) {
-                                    if (this._level == null) {
-                                        var36 = null;
-                                    } else {
-                                        var36 = this._level.map;
-                                    }
-                                    if (var119 >= 0 && var119 < var36.wid && var130 >= 0 && var130 < var36.hei) {
-                                        if (var36.collisions[var119 + var130 * var36.wid] & 8 != 0) {
-                                            if (var36.hasColl(var119, var130 + 1)) {
-                                                var45 = var119 >= 0 && var119 < var36.wid && var130 - 1 >= 0 && var130 - 1 < var36.hei && var36.collisions[var119 + (var130 - 1) * var36.wid] & 512 != 0;
-                                            } else {
-                                                var45 = true;
-                                            }
-                                        } else {
-                                            var45 = false;
-                                        }
-                                    } else {
-                                        var45 = false;
-                                    }
-                                } else {
-                                    var45 = false;
-                                }
-                            } else {
-                                var45 = true;
-                            }
-                        } else {
-                            if (false) {
-                                if (this._level == null) {
+                        if (!(var119 >= 0 && var119 < var235.wid && var130 >= 0 && var130 < var235.hei) || var235.hasColl(var119, var130) && var235.collisions[var119 + var130 * var235.wid] & 4 == 0) {
+                            if (rtFlag0) {
+                                if ((this : Entity)._level == null) {
                                     var36 = null;
                                 } else {
-                                    var36 = this._level.map;
+                                    var36 = (this : Entity)._level.map;
                                 }
                                 if (var119 >= 0 && var119 < var36.wid && var130 >= 0 && var130 < var36.hei) {
                                     if (var36.collisions[var119 + var130 * var36.wid] & 8 != 0) {
                                         if (var36.hasColl(var119, var130 + 1)) {
-                                            var45 = var119 >= 0 && var119 < var36.wid && var130 - 1 >= 0 && var130 - 1 < var36.hei && var36.collisions[var119 + (var130 - 1) * var36.wid] & 512 != 0;
+                                            var rtIndex = var130 - 1;
+                                            var45 = var119 >= 0 && var119 < var36.wid && rtIndex >= 0 && rtIndex < var36.hei && var36.collisions[var119 + (rtIndex) * var36.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
                                         }
@@ -446,17 +399,19 @@ class SharkAmmo extends en.loot.Ammo {
                             } else {
                                 var45 = false;
                             }
+                        } else {
+                            var45 = true;
                         }
                         var var46: Bool;
                         if (!var45) {
                             var var326: LevelMap;
-                            if (this._level == null) {
+                            if ((this : Entity)._level == null) {
                                 var326 = null;
                             } else {
-                                var326 = this._level.map;
+                                var326 = (this : Entity)._level.map;
                             }
                             var var328: Int;
-                            var328 = cast(null, Int);
+                            var328 = cast(rtLimit0, Int);
                             var var331: Int;
                             var331 = var119 + var130 * var326.wid;
                             if (var331 >= var326.fastSpots.length) {
@@ -486,7 +441,7 @@ class SharkAmmo extends en.loot.Ammo {
                         var353 = (var349 < 0 ? -var349 : var349);
                         var var354: Bool;
                         var354 = var351 > var353;
-                        if (var351 > var353) {
+                        if (var354) {
                             var131 = var110;
                             var30 = var99;
                             var31 = var130;
@@ -519,68 +474,27 @@ class SharkAmmo extends en.loot.Ammo {
                         var365 = true;
                         if (var354) {
                             var var53: Int;
-                            var53 = var31 + 1;
-                            for (var366 in var131...var53) {
+                            for (var366 in var131...(var31 + 1)) {
                                 var var368: LevelMap;
-                                if (this._level == null) {
+                                if (rtOwner0._level == null) {
                                     var368 = null;
                                 } else {
-                                    var368 = this._level.map;
+                                    var368 = rtOwner0._level.map;
                                 }
                                 var var401: LevelMap;
                                 var var59: Bool;
-                                if (var50 >= 0 && var50 < var368.wid && var366 >= 0 && var366 < var368.hei) {
-                                    var var387: Bool;
-                                    if (var50 >= 0 && var50 < var368.wid && var366 >= 0 && var366 < var368.hei) {
-                                        var wid2: Int;
-                                        wid2 = var368.wid;
-                                        var387 = var368.collisions[var50 + var366 * var368.wid] & 1 != 0;
-                                    } else {
-                                        var387 = true;
-                                    }
-                                    if (var387) {
-                                        var wid3: Int;
-                                        wid3 = var368.wid;
-                                        if (var368.collisions[var50 + var366 * var368.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var401 = null;
-                                                } else {
-                                                    var401 = this._level.map;
-                                                }
-                                                if (var50 >= 0 && var50 < var401.wid && var366 >= 0 && var366 < var401.hei) {
-                                                    if (var401.collisions[var50 + var366 * var401.wid] & 8 != 0) {
-                                                        if (var401.hasColl(var50, var366 + 1)) {
-                                                            var59 = var50 >= 0 && var50 < var401.wid && var366 - 1 >= 0 && var366 - 1 < var401.hei && var401.collisions[var50 + (var366 - 1) * var401.wid] & 512 != 0;
-                                                        } else {
-                                                            var59 = true;
-                                                        }
-                                                    } else {
-                                                        var59 = false;
-                                                    }
-                                                } else {
-                                                    var59 = false;
-                                                }
-                                            } else {
-                                                var59 = false;
-                                            }
-                                        } else {
-                                            var59 = true;
-                                        }
-                                    } else {
-                                        var59 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var50 >= 0 && var50 < var368.wid && var366 >= 0 && var366 < var368.hei) || (var50 >= 0 && var50 < var368.wid && var366 >= 0 && var366 < var368.hei ? var368.collisions[var50 + var366 * var368.wid] & 1 != 0 : true) && var368.collisions[var50 + var366 * var368.wid] & 4 == 0) {
+                                    if (rtFlag0) {
+                                        if (rtOwner0._level == null) {
                                             var401 = null;
                                         } else {
-                                            var401 = this._level.map;
+                                            var401 = rtOwner0._level.map;
                                         }
                                         if (var50 >= 0 && var50 < var401.wid && var366 >= 0 && var366 < var401.hei) {
                                             if (var401.collisions[var50 + var366 * var401.wid] & 8 != 0) {
                                                 if (var401.hasColl(var50, var366 + 1)) {
-                                                    var59 = var50 >= 0 && var50 < var401.wid && var366 - 1 >= 0 && var366 - 1 < var401.hei && var401.collisions[var50 + (var366 - 1) * var401.wid] & 512 != 0;
+                                                    var rtIndex = var366 - 1;
+                                                    var59 = var50 >= 0 && var50 < var401.wid && rtIndex >= 0 && rtIndex < var401.hei && var401.collisions[var50 + (rtIndex) * var401.wid] & 512 != 0;
                                                 } else {
                                                     var59 = true;
                                                 }
@@ -593,19 +507,20 @@ class SharkAmmo extends en.loot.Ammo {
                                     } else {
                                         var59 = false;
                                     }
+                                } else {
+                                    var59 = true;
                                 }
                                 var var61: Bool;
                                 if (!var59) {
                                     var var455: LevelMap;
-                                    if (this._level == null) {
+                                    if (rtOwner0._level == null) {
                                         var455 = null;
                                     } else {
-                                        var455 = this._level.map;
+                                        var455 = rtOwner0._level.map;
                                     }
                                     var var457: Int;
-                                    var457 = cast(null, Int);
+                                    var457 = cast(rtLimit0, Int);
                                     var wid4: Int;
-                                    wid4 = var455.wid;
                                     var var460: Int;
                                     var460 = var50 + var366 * var455.wid;
                                     if (var460 >= var455.fastSpots.length) {
@@ -622,78 +537,35 @@ class SharkAmmo extends en.loot.Ammo {
                                     var365 = false;
                                     break;
                                 }
-                                var var475: Int;
-                                var475 = var364 - var360;
-                                var364 = var475;
-                                if (var475 < 0) {
+                                var364 -= var360;
+                                if (var364 < 0) {
                                     var50 += var51;
                                     var364 += var357;
                                 }
                             }
                         } else {
                             var var481: Int;
-                            var481 = var31 + 1;
-                            for (var482 in var131...var481) {
+                            for (var482 in var131...(var31 + 1)) {
                                 var var484: LevelMap;
-                                if (this._level == null) {
+                                if (rtOwner0._level == null) {
                                     var484 = null;
                                 } else {
-                                    var484 = this._level.map;
+                                    var484 = rtOwner0._level.map;
                                 }
                                 var var520: LevelMap;
                                 var var575: Bool;
-                                if (var482 >= 0 && var482 < var484.wid && var50 >= 0 && var50 < var484.hei) {
-                                    var var506: Bool;
-                                    if (var482 >= 0 && var482 < var484.wid && var50 >= 0 && var50 < var484.hei) {
-                                        var wid5: Int;
-                                        wid5 = var484.wid;
-                                        var506 = var484.collisions[var482 + var50 * var484.wid] & 1 != 0;
-                                    } else {
-                                        var506 = true;
-                                    }
-                                    if (var506) {
-                                        var wid6: Int;
-                                        wid6 = var484.wid;
-                                        if (var484.collisions[var482 + var50 * var484.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var520 = null;
-                                                } else {
-                                                    var520 = this._level.map;
-                                                }
-                                                if (var482 >= 0 && var482 < var520.wid && var50 >= 0 && var50 < var520.hei) {
-                                                    if (var520.collisions[var482 + var50 * var520.wid] & 8 != 0) {
-                                                        if (var520.hasColl(var482, var50 + 1)) {
-                                                            var575 = var482 >= 0 && var482 < var520.wid && var50 - 1 >= 0 && var50 - 1 < var520.hei && var520.collisions[var482 + (var50 - 1) * var520.wid] & 512 != 0;
-                                                        } else {
-                                                            var575 = true;
-                                                        }
-                                                    } else {
-                                                        var575 = false;
-                                                    }
-                                                } else {
-                                                    var575 = false;
-                                                }
-                                            } else {
-                                                var575 = false;
-                                            }
-                                        } else {
-                                            var575 = true;
-                                        }
-                                    } else {
-                                        var575 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var482 >= 0 && var482 < var484.wid && var50 >= 0 && var50 < var484.hei) || (var482 >= 0 && var482 < var484.wid && var50 >= 0 && var50 < var484.hei ? var484.collisions[var482 + var50 * var484.wid] & 1 != 0 : true) && var484.collisions[var482 + var50 * var484.wid] & 4 == 0) {
+                                    if (rtFlag0) {
+                                        if (rtOwner0._level == null) {
                                             var520 = null;
                                         } else {
-                                            var520 = this._level.map;
+                                            var520 = rtOwner0._level.map;
                                         }
                                         if (var482 >= 0 && var482 < var520.wid && var50 >= 0 && var50 < var520.hei) {
                                             if (var520.collisions[var482 + var50 * var520.wid] & 8 != 0) {
                                                 if (var520.hasColl(var482, var50 + 1)) {
-                                                    var575 = var482 >= 0 && var482 < var520.wid && var50 - 1 >= 0 && var50 - 1 < var520.hei && var520.collisions[var482 + (var50 - 1) * var520.wid] & 512 != 0;
+                                                    var rtIndex = var50 - 1;
+                                                    var575 = var482 >= 0 && var482 < var520.wid && rtIndex >= 0 && rtIndex < var520.hei && var520.collisions[var482 + (rtIndex) * var520.wid] & 512 != 0;
                                                 } else {
                                                     var575 = true;
                                                 }
@@ -706,19 +578,20 @@ class SharkAmmo extends en.loot.Ammo {
                                     } else {
                                         var575 = false;
                                     }
+                                } else {
+                                    var575 = true;
                                 }
                                 var var585: Bool;
                                 if (!var575) {
                                     var var577: LevelMap;
-                                    if (this._level == null) {
+                                    if (rtOwner0._level == null) {
                                         var577 = null;
                                     } else {
-                                        var577 = this._level.map;
+                                        var577 = rtOwner0._level.map;
                                     }
                                     var var579: Int;
-                                    var579 = cast(null, Int);
+                                    var579 = cast(rtLimit0, Int);
                                     var wid7: Int;
-                                    wid7 = var577.wid;
                                     var var582: Int;
                                     var582 = var482 + var50 * var577.wid;
                                     if (var582 >= var577.fastSpots.length) {
@@ -735,10 +608,8 @@ class SharkAmmo extends en.loot.Ammo {
                                     var365 = false;
                                     break;
                                 }
-                                var var598: Int;
-                                var598 = var364 - var360;
-                                var364 = var598;
-                                if (var598 < 0) {
+                                var364 -= var360;
+                                if (var364 < 0) {
                                     var50 += var51;
                                     var364 += var357;
                                 }
@@ -756,12 +627,14 @@ class SharkAmmo extends en.loot.Ammo {
                     var var605: Int;
                     var605 = var130;
                     var var62: ((Int, Int) -> Bool);
-                    if (false) {
+                    if (rtFlag0) {
                         var62 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var62 = this.isPositionEmpty;
                     }
-                    if (var62(var99, var110) && var62(var119, var130)) {
+                    if (!(var62(var99, var110) && var62(var119, var130))) {
+                        var92 = false;
+                    } else {
                         var var609: Int;
                         var609 = var130 - var110;
                         var var610: Int;
@@ -772,7 +645,7 @@ class SharkAmmo extends en.loot.Ammo {
                         var614 = (var610 < 0 ? -var610 : var610);
                         var var615: Bool;
                         var615 = var612 > var614;
-                        if (var612 > var614) {
+                        if (var615) {
                             var602 = var110;
                             var603 = var99;
                             var604 = var130;
@@ -805,40 +678,32 @@ class SharkAmmo extends en.loot.Ammo {
                         var630 = true;
                         if (var615) {
                             var var633: Int;
-                            var633 = var604 + 1;
-                            for (var634 in var602...var633) {
+                            for (var634 in var602...(var604 + 1)) {
                                 if (!var62(var628, var634)) {
                                     var630 = false;
                                     break;
                                 }
-                                var var637: Int;
-                                var637 = var627 - var623;
-                                var627 = var637;
-                                if (var637 < 0) {
+                                var627 -= var623;
+                                if (var627 < 0) {
                                     var628 += var629;
                                     var627 += var618;
                                 }
                             }
                         } else {
                             var var643: Int;
-                            var643 = var604 + 1;
-                            for (var644 in var602...var643) {
+                            for (var644 in var602...(var604 + 1)) {
                                 if (!var62(var644, var628)) {
                                     var630 = false;
                                     break;
                                 }
-                                var var647: Int;
-                                var647 = var627 - var623;
-                                var627 = var647;
-                                if (var647 < 0) {
+                                var627 -= var623;
+                                if (var627 < 0) {
                                     var628 += var629;
                                     var627 += var618;
                                 }
                             }
                         }
                         var92 = var630;
-                    } else {
-                        var92 = false;
                     }
                 }
             }
@@ -846,12 +711,7 @@ class SharkAmmo extends en.loot.Ammo {
             var92 = false;
         }
         if (var92) {
-            var var652: Int;
-            if (e == null) {
-                var652 = this.dir;
-            } else {
-                var652 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var652: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
             var var666: Int = (var652 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var666) {
                 this.onDirChange(var666);

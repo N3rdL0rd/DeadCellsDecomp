@@ -7005,16 +7005,17 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         audioTmp3.playEventOn((cast loaderTmp3.loadCache("sfx/enm/queen_fall.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         super.removeAllAffects(22);
         var var14: Array<Float> = [500.0];
+        var rangeRng: libs.Rand = null;
         if (var14.length == 1) {
             if (Cdb.NO_RANDOM) {
                 var55 = var14[0];
             } else {
                 var58 = var14[0];
-                if (null == null) {
+                if (rangeRng == null) {
                     var22 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
-                    var68 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var68;
+                    var68 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                    rangeRng.seed = var68;
                     var22 = 0.9 + ((Std.int(var68) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
                 var80 = var58 * var22;
@@ -7026,13 +7027,14 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var55 = var93;
             }
         } else {
-            if (null == null) {
+            if (rangeRng == null) {
                 var96 = var14[0];
-                var55 = var96 + Math.random() * (var14[1] - var96);
+                var rangeUpper: Float = var14[1];
+                var55 = var96 + Math.random() * (rangeUpper - var96);
             } else {
                 var112 = var14[0];
-                var120 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var120;
+                var120 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                rangeRng.seed = var120;
                 var55 = var112 + ((Std.int(var120) & 1073741823) : Int) % 10007 / 10007.0 * (var14[1] - var112);
             }
         }
@@ -7194,64 +7196,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var51: LevelMap;
         var var53: Int;
         var var54: Int;
-        if (this._level != null) {
-            if (this._level == null) {
-                var2 = null;
-            } else {
-                var2 = this._level.map;
-            }
-            if (var2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
-                }
-            } else {
-                var18 = false;
-            }
-        } else {
-            var18 = false;
-        }
+        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var var51 = (this._level == null ? null : this._level.map); var var53 = this.cx; var var54 = this.cy; var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0; });
         return !var18 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.dy > 0.2;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
