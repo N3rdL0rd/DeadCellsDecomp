@@ -171,11 +171,7 @@ wheels = [
 [[package]]
 name = "crashlink"
 version = "0.0.10"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/07/7f/9ef8db2ac9b4f3364571eee64dbad52f728761045e822a37a3858ff900ec/crashlink-0.0.10.tar.gz", hash = "sha256:103b83314e5138b8d4a5ad5f0ca15eb5aa26eb9bc166f0c05110c8bdb8dfcbc7", size = 913364, upload-time = "2026-12-13T03:55:57.265Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/96/40/b2c796612ab2359a25b25608a17e7d4605f1d874c1c1d6831f587780e43b/crashlink-0.0.10-py3-none-any.whl", hash = "sha256:f119d4b6f0d7e5b1721cb7486236ae59265ed3e12af774da92f017248a148cc1", size = 999702, upload-time = "2026-12-13T03:55:51.251Z" },
-]
+source = { git = "https://github.com/N3rdL0rd/crashlink?rev=b5cc673efb1acfc7abd258be055df3ab1974619e#b5cc673efb1acfc7abd258be055df3ab1974619e" }
 
 [package.optional-dependencies]
 extras = [
@@ -250,7 +246,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "crashlink", extras = ["extras"] }]
+requires-dist = [{ name = "crashlink", extras = ["extras"], git = "https://github.com/N3rdL0rd/crashlink?rev=b5cc673efb1acfc7abd258be055df3ab1974619e" }]
 
 [[package]]
 name = "decorator"

@@ -20,7 +20,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GOOD = ("EXACT", "EQUIVALENT")
 
 
 def norm(name: str) -> str:
@@ -91,8 +90,8 @@ def main() -> None:
         p1, p2 = prefixes(f)
         names = [n for n in base if norm(n).startswith(p1) or norm(n).startswith(p2)]
         res = score(hl, names)
-        wins = [n for n in names if n in res and res[n][1] in GOOD and not is_ok(base[n])]
-        regs = [n for n in names if n in res and res[n][1] not in GOOD and is_ok(base[n])]
+        wins = [n for n in names if n in res and res[n][1] == "EQUIVALENT" and not is_ok(base[n])]
+        regs = [n for n in names if n in res and res[n][1] != "EQUIVALENT" and is_ok(base[n])]
         tot_w += len(wins)
         tot_r += len(regs)
         flag = "  REVERT? (git checkout -- %s)" % f if len(regs) > len(wins) else ""

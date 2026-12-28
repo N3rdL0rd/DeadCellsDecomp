@@ -5,14 +5,17 @@ Loads the original hlboot.dat once and answers newline-delimited JSON
 requests over a Unix domain socket (or stdin with --stdio), so callers do
 not pay the bytecode load + search-index cost on every invocation.
 
-Verdicts/scores match /tmp/score_one.py (via tools/diff_opcodes.py):
-EQUIVALENT when crashlink signature digests match, else EXACT when the
-opcode score is 1.0, else DIFFERENT with the raw score, else MISSING.
+EQUIVALENT requires matching behavioural signatures. DIFFERENT means
+equivalence was not proven, even at an opcode score of 1.0. MISSING
+means a name does not identify a unique bytecode function.
 
 Request:  hl = path to recompiled hl, names = [function names],
           variants = discover numbered siblings for names (default false),
           or pairs = [[original name, recompiled name], ...] instead of names,
-          diff = include unified diffs (default false)
+          diff = include unified diffs (default false),
+          use_equivalence = check behavioural signatures (default true),
+          strict = require throwing checks to match (default true),
+          relaxed = override strict (default false)
 Response: {"results": [{name, score, verdict, orig_ops, recomp_ops,
                         recomp_name?, diff?, missing_in?, error?}, ...]}
 A malformed request yields {"error": "..."} and the server keeps serving.
@@ -37,7 +40,7 @@ from collections import OrderedDict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from diff_opcodes import func_asm_lines, score, signature_of  # noqa: E402
+from diff_opcodes import func_asm_lines, is_equivalent, score, unique_function  # noqa: E402
 from crashlink.core import Bytecode, SearchIndex  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -118,31 +121,28 @@ class Scorer:
                 release_memory()
             return entry
 
-    def score_one(self, name, code, idx, want_diff, *, recomp_name=None):
-        of = self.orig_index._full.get(name)
-        if not of:
+    def score_one(
+        self, name, code, idx, want_diff, *, recomp_name=None, strict=True, use_equivalence=True
+    ):
+        of = unique_function(self.orig_index, name)
+        if of is None:
             return {"name": name, "score": 0.0, "verdict": "MISSING",
                     "orig_ops": 0, "recomp_ops": 0, "missing_in": "original"}
-        rf = idx._full.get(name if recomp_name is None else recomp_name)
-        if not rf:
+        rf = unique_function(idx, name if recomp_name is None else recomp_name)
+        if rf is None:
             return {"name": name, "score": 0.0, "verdict": "MISSING",
-                    "orig_ops": len(of[0].ops), "recomp_ops": 0,
+                    "orig_ops": len(of.ops), "recomp_ops": 0,
                     "missing_in": "recompiled"}
-        oa = func_asm_lines(self.original, of[0])
-        rb = func_asm_lines(code, rf[0])
-        s = score(oa, rb)
-        so = signature_of(self.original, of[0])
-        sr = signature_of(code, rf[0])
-        if so.digest is not None and so.matches(sr):
-            verdict = "EQUIVALENT"
-        elif s == 1.0:
-            verdict = "EXACT"
-        else:
-            verdict = "DIFFERENT"
+        oa = func_asm_lines(self.original, of)
+        rb = func_asm_lines(code, rf)
+        identical = oa == rb
+        s = 1.0 if identical else score(oa, rb)
+        proven = use_equivalence and is_equivalent(self.original, of, code, rf, strict=strict)
+        verdict = "EQUIVALENT" if proven else "DIFFERENT"
         out = {"name": name, "score": s, "verdict": verdict,
                "orig_ops": len(oa), "recomp_ops": len(rb)}
         if want_diff:
-            out["diff"] = "\n".join(difflib.unified_diff(
+            out["diff"] = "" if identical else "\n".join(difflib.unified_diff(
                 oa, rb, fromfile="orig", tofile="rec", lineterm="", n=2))
         return out
 
@@ -154,6 +154,11 @@ class Scorer:
         names = req.get("names")
         pairs = req.get("pairs")
         want_diff = bool(req.get("diff", False))
+        strict = req.get("strict") is not False and req.get("relaxed") is not True
+        use_equivalence = (
+            req.get("use_equivalence", req.get("equivalence")) is not False
+            and req.get("no_equivalence") is not True
+        )
         if not isinstance(hl, str) or not hl:
             return {"error": "request requires 'hl' (path to recompiled hl)"}
         if "pairs" in req:
@@ -180,7 +185,10 @@ class Scorer:
                                 "orig_ops": 0, "recomp_ops": 0, "missing_in": "variants"})
                 continue
             try:
-                result = self.score_one(name, code, idx, want_diff, recomp_name=recomp_name)
+                result = self.score_one(
+                    name, code, idx, want_diff, recomp_name=recomp_name,
+                    strict=strict, use_equivalence=use_equivalence,
+                )
             except Exception as exc:
                 result = {"name": name, "score": 0.0, "verdict": "ERROR",
                           "orig_ops": 0, "recomp_ops": 0,

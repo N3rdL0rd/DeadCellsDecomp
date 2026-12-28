@@ -9,7 +9,7 @@ form of *every* target function at once. Each round:
     prune  type-check (`haxe --no-output`) and drop variants that do not compile
     build  one guarded full build
     score  score every variant against the original on the score server
-    apply  keep variants that are EXACT/EQUIVALENT, remove the rest
+    apply  keep proven equivalent variants, remove the rest
 
 Operators (all type-preserving by intent; failures are pruned by the compiler):
     polarity  `a >= b` <-> `!(a < b)` (all comparisons, and each of the first 3)
@@ -590,7 +590,7 @@ def cmd_score(wt: Path, state_path: Path) -> dict:
                            env=dict(os.environ, PYTHONPATH="/home/nerd/code/crashlink"))
         for line in r.stdout.splitlines():
             m = BEST.match(line)
-            if m and m[4] in ("EXACT", "EQUIVALENT"):
+            if m and m[4] == "EQUIVALENT":
                 winners[m[1]] = m[2]
     print(f"score: {len(winners)} winners of {len(names)} functions")
     state_path.with_suffix(".winners.json").write_text(json.dumps(winners))

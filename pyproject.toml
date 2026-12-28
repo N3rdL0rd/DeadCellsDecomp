@@ -8,3 +8,6 @@ dependencies = [
     "crashlink[extras]",
 ]
 
+[tool.uv.sources]
+crashlink = { git = "https://github.com/N3rdL0rd/crashlink", rev = "b5cc673efb1acfc7abd258be055df3ab1974619e" }
+

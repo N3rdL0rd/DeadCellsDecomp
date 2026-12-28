@@ -65,11 +65,13 @@ from typing import Optional
 # --live and of watching a long run's progress as it happens.
 sys.stdout.reconfigure(line_buffering=True)
 
-from crashlink.core import Bytecode, Function, SearchIndex
+from crashlink.core import Bytecode, SearchIndex
 from crashlink.decomp import IRFunction
 from crashlink.pseudo import pseudo
 
-from diff_opcodes import func_asm_lines, game_top_level_names, is_game_function, score
+from diff_opcodes import (
+    func_asm_lines, game_top_level_names, is_equivalent, is_game_function, score, unique_function,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 DEADCELLS = ROOT / "deadcells"
@@ -552,23 +554,25 @@ def rebuild_match_hl() -> Optional[str]:
     return None if result.returncode == 0 else result.stderr
 
 
-def score_function(original: Bytecode, orig_func: Function, func_name: str) -> tuple[float, str]:
-    """Rebuild's SearchIndex for the just-recompiled hlboot.dat and score one function.
-    Returns (score, unified_diff_text)."""
+def score_function(original: Bytecode, orig_idx: SearchIndex, func_name: str) -> tuple[bool, float, str]:
+    """Return (proven, opcode similarity, unified diff) against the latest build."""
+    orig_func = unique_function(orig_idx, func_name)
+    if orig_func is None:
+        return False, 0.0, "(no unique function in original bytecode)"
     recompiled = Bytecode.from_path(str(RECOMPILED_HL))
-    recomp_idx = SearchIndex.build(recompiled)
-    recomp_funcs = recomp_idx._full.get(func_name)
+    recomp_func = unique_function(SearchIndex.build(recompiled), func_name)
+    if recomp_func is None:
+        return False, 0.0, "(no unique function in recompiled bytecode)"
+    proven = is_equivalent(original, orig_func, recompiled, recomp_func)
     a = func_asm_lines(original, orig_func)
-    if not recomp_funcs or not isinstance(recomp_funcs[0], Function):
-        return 0.0, "(function missing from recompiled bytecode)"
-    b = func_asm_lines(recompiled, recomp_funcs[0])
-    s = score(a, b)
-    if s == 1.0:
-        return s, "(identical)"
+    b = func_asm_lines(recompiled, recomp_func)
+    if a == b:
+        text = "(identical opcodes)" if proven else "(identical opcodes, but equivalence was not proven)"
+        return proven, 1.0, text
     import difflib
 
     diff = "\n".join(difflib.unified_diff(a, b, fromfile="original", tofile="recompiled", lineterm=""))
-    return s, diff
+    return proven, score(a, b), diff
 
 
 def build_class_index() -> dict[tuple[Path, str], Path]:
@@ -614,12 +618,14 @@ def build_queue(original: Bytecode) -> list[WorkItem]:
     for name, r in results.items():
         if not is_game_function(name, game_names):
             continue
-        if r["score"] == 1.0:
+        if r["status"] in ("matched", "equivalent"):
             continue
         cls, _ = parse_target_name(name)
         if cls in EXCLUDED_CLASSES:
             continue
-        func = orig_idx._full[name][0]
+        func = unique_function(orig_idx, name)
+        if func is None:
+            continue
         try:
             rel_file = func.resolve_file(original)
         except ValueError:
@@ -632,8 +638,6 @@ def build_queue(original: Bytecode) -> list[WorkItem]:
         if actual_path is not None and actual_path != file_path:
             file_path = actual_path  # trust the live scan over stale bytecode-recorded module name
             relocated += 1
-        # r["orig_ops"] is only populated for "partial" status (see compare_project) -
-        # for "missing" functions, always compute from the original function directly.
         items.append(WorkItem(name=name, file_path=file_path, difficulty=len(func.ops)))
 
     items.sort(key=lambda i: i.difficulty)
@@ -686,13 +690,15 @@ def _process_item_locked(
     with compile_lock:
         baseline_compile_err = try_compile()
         baseline_score = 0.0
+        baseline_proven = False
         if not baseline_compile_err:
             baseline_build_err = rebuild_match_hl()
             if not baseline_build_err:
-                baseline_score, _ = score_function(original, orig_func, item.name)
+                baseline_proven, baseline_score, _ = score_function(original, orig_idx, item.name)
+    if baseline_proven:
+        return Result(item.name, "matched", 1.0, 0, "already matched before this run")
     best_score, best_content = baseline_score, original_content
-    if best_score == 1.0:
-        return Result(item.name, "matched", best_score, 0, "already matched before this run")
+    best_proven = False
     feedback = None
     attempt = 0
 
@@ -765,24 +771,24 @@ def _process_item_locked(
                     feedback = f"Compile error (release build) from your last attempt:\n{build_err[:2000]}"
                     continue
 
-                new_score, diff_text = score_function(original, orig_func, item.name)
-                print(f"  [{item.name}] attempt {attempt}: compiled, score {new_score:.1%}")
+                proven, new_score, diff_text = score_function(original, orig_idx, item.name)
+                print(f"  [{item.name}] attempt {attempt}: compiled, opcode score {new_score:.1%}")
 
-                if new_score > best_score:
-                    best_score, best_content = new_score, candidate
+                if proven or new_score > best_score:
+                    best_proven, best_score, best_content = proven, new_score, candidate
                 else:
                     item.file_path.write_text(best_content)  # this attempt wasn't an improvement, don't leave it live
 
-            if new_score == 1.0:
+            if proven:
                 break
             feedback = f"Opcode diff against the original (score {new_score:.1%}):\n{diff_text[:3000]}"
     finally:
         with compile_lock:
             item.file_path.write_text(best_content)
 
-    if best_score == 1.0:
-        status = "matched"
-    elif best_score >= DEFER_THRESHOLD:
+    if best_proven:
+        return Result(item.name, "matched", 1.0, attempt, "")
+    if best_score >= DEFER_THRESHOLD:
         status = "improved"
     else:
         # Below DEFER_THRESHOLD regardless of whether any progress was made at
@@ -860,7 +866,7 @@ def main() -> None:
     if args.deferred_only:
         queue = [i for i in queue if ledger.get(i.name, {}).get("status") == "deferred"]
     else:
-        queue = [i for i in queue if ledger.get(i.name, {}).get("status") not in ("matched", "deferred")]
+        queue = [i for i in queue if ledger.get(i.name, {}).get("status") != "deferred"]
     if args.limit:
         queue = queue[: args.limit]
 

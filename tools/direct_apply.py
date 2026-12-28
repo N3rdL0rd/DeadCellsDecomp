@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Zero-LLM first pass: for each queued function, try crashlink's own decompiled
-pseudocode directly - no model call at all. If it compiles and byte-matches,
-keep it and mark the function done; otherwise revert and leave it in the
-queue for tools/agent_pipeline.py.
+pseudocode directly - no model call at all. If it compiles and equivalence
+is proven, keep it and mark the function done; otherwise revert and leave
+it in the queue for tools/agent_pipeline.py.
 
 Why this exists: a large fraction of the queue is trivial (simple getters,
 one-line pass-throughs, `return true`-shaped stubs) where crashlink's raw
@@ -17,10 +17,8 @@ to overlap (no network call), so there's nothing threading would buy - and
 serial execution sidesteps the whole class of same-file-concurrent-write bugs
 that tools/agent_pipeline.py had to add per-file locking for.
 
-Acceptance is "byte-identical opcodes OR proven behaviourally equivalent":
-score_function() falls back to crashlink.equivalence, so a candidate that
-compiles to different-but-equivalent bytecode (reordered registers, folded
-constants, flipped branch layout) is kept, not thrown away.
+Acceptance requires matching behavioural signatures, even if opcode lines
+are identical.
 
 Usage:
     uv run tools/direct_apply.py --limit 500
@@ -87,10 +85,10 @@ def try_direct_apply(original: Bytecode, orig_idx: SearchIndex, item, dry_run: b
         item.file_path.write_text(original_content)
         return False, f"release build error: {build_err.strip()[:200]}"
 
-    new_score, _ = score_function(original, orig_func, item.name)
-    if new_score != 1.0:
-        item.file_path.write_text(original_content)  # only keep PERFECT matches - see module docstring
-        return False, f"compiled but only {new_score:.1%} (not equivalent either) - leaving for the LLM pipeline"
+    proven, new_score, _ = score_function(original, orig_idx, item.name)
+    if not proven:
+        item.file_path.write_text(original_content)
+        return False, f"compiled, opcode score {new_score:.1%}, but equivalence was not proven"
 
     return True, ""
 
@@ -123,8 +121,8 @@ def main() -> None:
 
     queue = build_queue(original)
     ledger = load_ledger()
-    skip_statuses = ("matched",) if args.retry_deferred else ("matched", "deferred")
-    queue = [i for i in queue if ledger.get(i.name, {}).get("status") not in skip_statuses]
+    if not args.retry_deferred:
+        queue = [i for i in queue if ledger.get(i.name, {}).get("status") != "deferred"]
     if args.shard_count:
         # zlib.crc32, not the builtin hash() - str hashing is randomized per
         # PYTHONHASHSEED by default, which would assign the same file to
@@ -159,7 +157,7 @@ def main() -> None:
                     "status": "matched",
                     "score": 1.0,
                     "attempts": 0,
-                    "note": "direct crashlink pseudocode apply (opcode match or proven equivalent), no LLM used",
+                    "note": "direct crashlink pseudocode apply (proven equivalent), no LLM used",
                     "model": None,
                     "provider": "direct",
                 }

@@ -1,218 +1,118 @@
 #!/usr/bin/env python3
-"""End-to-end test for tools/score_server.py (stdio mode).
+"""Score server and project comparison tests over tiny bytecode images."""
 
-Starts the server as a subprocess, scores a handful of known functions
-against deadcells/bin/hlboot.dat, and asserts the verdicts/scores match
-/tmp/score_one.py run on the same names (both outputs are parsed, so no
-verdict is hardcoded). Also covers a missing-function request and a
-missing-hl request (the server must report an error and keep serving).
-
-Run: uv run python tools/test_score_server.py
-Typical runtime is ~30-45s: the score server pays the hlboot.dat load
-once, and /tmp/score_one.py pays a fresh load of both images, so the
-two are run concurrently to stay well under a minute.
-"""
-
-import json
-import re
-import subprocess
-import sys
-import threading
-import time
+import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SERVER = ROOT / "tools" / "score_server.py"
-SCORE_ONE = Path("/tmp/score_one.py")
-ORIGINAL = ROOT / "hlboot.dat"
-RECOMPILED = ROOT / "deadcells" / "bin" / "hlboot.dat"
+from crashlink import core as hl
+from diff_opcodes import compare_project
+from score_server import Scorer
 
-# Small functions covering EXACT and EQUIVALENT (incl. a scored-below-100%
-# EQUIVALENT), plus one name that exists in neither image.
-NAMES = [
-    "$Assets.getItem",
-    "Power.getModifiedDuration",
-    "Main.loadDailySeed",
-    "Power.onEnd",
-]
-MISSING_NAME = "no.such.Function.__doesNotExist__"
-
-LINE_RE = re.compile(
-    r"^(.+): ([0-9.]+)% (EXACT|EQUIVALENT|DIFFERENT) \(([0-9]+) vs ([0-9]+) ops\)$"
-)
-MISSING_RE = re.compile(r"^(.+): MISSING IN (ORIGINAL|RECOMPILED)$")
+NAME = "$Fixture.identity"
 
 
-def parse_score_one(text):
-    out = {}
-    for line in text.splitlines():
-        line = line.strip()
-        m = LINE_RE.match(line)
-        if m:
-            name, pct, verdict, a, b = m.groups()
-            out[name] = {
-                "score": float(pct) / 100.0,
-                "verdict": verdict,
-                "orig_ops": int(a),
-                "recomp_ops": int(b),
-            }
-            continue
-        m = MISSING_RE.match(line)
-        if m:
-            name, where = m.groups()
-            out[name] = {"verdict": "MISSING", "missing_in": where.lower()}
-    return out
+def write_identity(path, type_index, *, copies=1, with_nop=False):
+    code = hl.Bytecode.create_empty()
+    code.strings.value.extend(["$Fixture", "identity", "alias"])
+    signature = hl.Type()
+    signature.kind.value = hl.Type.Kind.FUN.value
+    signature.definition = hl.Fun()
+    signature.definition.args = [hl.tIndex(type_index)]
+    signature.definition.ret = hl.tIndex(type_index)
+    code.types.append(signature)
+
+    owner = hl.Type()
+    owner.kind.value = hl.Type.Kind.OBJ.value
+    owner.definition = hl.Obj()
+    owner.definition.name = hl.strRef(0)
+    owner.definition.super = hl.tIndex(-1)
+    field = hl.Field()
+    field.name = hl.strRef(2)
+    field.type = hl.tIndex(len(code.types) - 1)
+    owner.definition.fields.append(field)
+    binding = hl.Binding()
+    binding.field.value = 0
+    binding.findex = hl.fIndex(0)
+    owner.definition.bindings.append(binding)
+
+    for i in range(copies):
+        proto = hl.Proto()
+        proto.name = hl.strRef(1)
+        proto.findex = hl.fIndex(i)
+        proto.pindex.value = -1
+        owner.definition.protos.append(proto)
+
+        func = hl.Function()
+        func.type = hl.tIndex(len(code.types) - 1)
+        func.findex = hl.fIndex(i)
+        func.regs = [hl.tIndex(type_index)]
+        func.ops = [hl.Opcode("Nop", {})] if with_nop else []
+        func.ops.append(hl.Opcode("Ret", {"ret": hl.Reg(0)}))
+        code.functions.append(func)
+
+    code.types.append(owner)
+    path.write_bytes(code.serialise())
+    return path
 
 
-class StdioServer:
-    """score_server.py --stdio subprocess with stderr drained on a thread."""
-
-    def __init__(self):
-        self.stderr_lines = []
-        self.proc = subprocess.Popen(
-            [sys.executable, str(SERVER), "--stdio"],
-            cwd=str(ROOT),
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            bufsize=1,
-        )
-        self._drainer = threading.Thread(target=self._drain_stderr, daemon=True)
-        self._drainer.start()
-
-    def _drain_stderr(self):
-        for line in self.proc.stderr:
-            self.stderr_lines.append(line.rstrip())
-
-    def wait_ready(self, timeout=120):
-        deadline = time.time() + timeout
-        while deadline > time.time():
-            if any("serving on stdin/stdout" in ln for ln in self.stderr_lines):
-                return
-            if self.proc.poll() is not None:
-                raise AssertionError(
-                    "score server exited early with code %s; stderr: %s"
-                    % (self.proc.returncode, "\n".join(self.stderr_lines[-20:]))
-                )
-            time.sleep(0.2)
-        raise AssertionError(
-            "score server not ready within %ss; stderr: %s"
-            % (timeout, "\n".join(self.stderr_lines[-20:]))
-        )
-
-    def request(self, payload):
-        self.proc.stdin.write(json.dumps(payload) + "\n")
-        self.proc.stdin.flush()
-        line = self.proc.stdout.readline()
-        if not line:
-            raise AssertionError(
-                "score server closed stdout without replying; stderr: %s"
-                % "\n".join(self.stderr_lines[-20:])
-            )
-        return json.loads(line)
-
-    def close(self):
-        try:
-            if self.proc.stdin:
-                self.proc.stdin.close()
-        except BrokenPipeError:
-            pass
-        try:
-            self.proc.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            self.proc.terminate()
-            self.proc.wait(timeout=10)
-
-
-@unittest.skipUnless(
-    SCORE_ONE.exists() and ORIGINAL.exists() and RECOMPILED.exists() and SERVER.exists(),
-    "needs /tmp/score_one.py, hlboot.dat, deadcells/bin/hlboot.dat and tools/score_server.py",
-)
 class ScoreServerTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.started = time.time()
-        cls.server = StdioServer()
-        cls.server.wait_ready()
-        cls.score_one_proc = subprocess.Popen(
-            [sys.executable, str(SCORE_ONE), "--recompiled", str(RECOMPILED)]
-            + NAMES
-            + [MISSING_NAME],
-            cwd=str(ROOT),
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-        )
-        cls.response = cls.server.request(
-            {"hl": str(RECOMPILED), "names": NAMES + [MISSING_NAME]}
-        )
-        out, err = cls.score_one_proc.communicate(timeout=300)
-        if cls.score_one_proc.returncode != 0:
-            raise AssertionError(
-                "score_one.py failed (%s): %s"
-                % (cls.score_one_proc.returncode, err[-2000:])
-            )
-        cls.expected = parse_score_one(out)
-        cls.results = {r["name"]: r for r in cls.response.get("results", [])}
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        self.ints = write_identity(self.root / "int.hl", 1)
+        self.scorer = Scorer(self.ints)
 
-    @classmethod
-    def tearDownClass(cls):
-        if getattr(cls, "server", None) is not None:
-            cls.server.close()
-        elapsed = time.time() - getattr(cls, "started", time.time())
-        print("score_server test wall time: %.1fs" % elapsed, file=sys.stderr)
+    def project_result(self, path, **options):
+        return compare_project(
+            self.scorer.original, self.scorer.recompiled(path)[0], jobs=1, **options
+        )[NAME]
 
-    def test_response_shape(self):
-        self.assertNotIn("error", self.response)
-        self.assertEqual(
-            [r["name"] for r in self.response["results"]], NAMES + [MISSING_NAME]
-        )
+    def score_one(self, path, **options):
+        request = {"hl": str(path), "names": [NAME], "diff": True, **options}
+        if "pairs" in options:
+            del request["names"]
+        return self.scorer.handle(request)["results"][0]
 
-    def test_verdicts_match_score_one(self):
-        for name in NAMES:
+    def test_identical_ops_with_different_signatures_remain_unproven(self):
+        bools = write_identity(self.root / "bool.hl", 3)
+        project = self.project_result(bools)
+        self.assertEqual((project["status"], project["equivalence"]), ("partial", "different"))
+        self.assertEqual(project["score"], 1.0)
+        single = self.score_one(bools)
+        self.assertEqual(single["verdict"], "DIFFERENT")
+        self.assertEqual(single["score"], 1.0)
+        self.assertEqual(single["diff"], "")
+
+    def test_proof_controls_matches_even_at_full_opcode_similarity(self):
+        self.assertEqual(self.project_result(self.ints)["status"], "matched")
+        self.assertEqual(self.score_one(self.ints)["verdict"], "EQUIVALENT")
+        padded = write_identity(self.root / "padded.hl", 1, with_nop=True)
+        self.assertEqual(self.project_result(padded)["status"], "equivalent")
+        single = self.score_one(padded)
+        self.assertEqual(single["verdict"], "EQUIVALENT")
+        self.assertLess(single["score"], 1.0)
+        self.assertIn("+Nop", single["diff"])
+        diagnostic = self.project_result(self.ints, use_equivalence=False)
+        self.assertEqual((diagnostic["status"], diagnostic["equivalence"]), ("partial", "skipped"))
+        self.assertEqual(self.score_one(self.ints, use_equivalence=False)["verdict"], "DIFFERENT")
+
+    def test_missing_and_ambiguous_names_do_not_pair(self):
+        ambiguous = write_identity(self.root / "ambiguous.hl", 1, copies=2)
+        self.assertEqual(self.project_result(ambiguous)["status"], "missing")
+        self.assertEqual(self.score_one(ambiguous)["missing_in"], "recompiled")
+        for name in ("identity", "$fixture.identity", "$Fixture.ident", "$Fixture.alias"):
             with self.subTest(name=name):
-                self.assertIn(name, self.expected, "score_one.py gave no line")
-                self.assertIn(name, self.results)
-                exp = self.expected[name]
-                got = self.results[name]
-                self.assertEqual(got["verdict"], exp["verdict"])
-                self.assertAlmostEqual(got["score"], exp["score"], delta=0.001)
-                self.assertEqual(got["orig_ops"], exp["orig_ops"])
-                self.assertEqual(got["recomp_ops"], exp["recomp_ops"])
+                single = self.score_one(self.ints, pairs=[[NAME, name]])
+                self.assertEqual(single["verdict"], "MISSING")
+                self.assertEqual(single["missing_in"], "recompiled")
+        self.assertEqual(self.score_one(self.ints, names=["unknown"])["missing_in"], "original")
 
-    def test_missing_function(self):
-        exp = self.expected[MISSING_NAME]
-        got = self.results[MISSING_NAME]
-        self.assertEqual(exp["verdict"], "MISSING")
-        self.assertEqual(got["verdict"], "MISSING")
-        self.assertEqual(got.get("missing_in"), exp["missing_in"])
-        self.assertEqual(got["score"], 0.0)
-
-    def test_missing_hl_reports_error_and_keeps_serving(self):
-        resp = self.server.request(
-            {"hl": "/nonexistent/deadcells/bin/hlboot.dat", "names": NAMES[:1]}
-        )
-        self.assertIn("error", resp)
-        self.assertIn("hlboot.dat", resp["error"])
-        # The failed load must not kill the server: a cached follow-up
-        # request still answers with the same verdict as score_one.py.
-        resp = self.server.request({"hl": str(RECOMPILED), "names": NAMES[:1]})
-        self.assertNotIn("error", resp)
-        self.assertEqual(resp["results"][0]["name"], NAMES[0])
-        self.assertEqual(
-            resp["results"][0]["verdict"], self.expected[NAMES[0]]["verdict"]
-        )
-
-    def test_diff_request(self):
-        resp = self.server.request(
-            {"hl": str(RECOMPILED), "names": ["Power.onEnd"], "diff": True}
-        )
-        self.assertNotIn("error", resp)
-        result = resp["results"][0]
-        self.assertIn("diff", result)
-        self.assertEqual(result["verdict"], self.expected["Power.onEnd"]["verdict"])
+    def test_missing_image_does_not_break_following_request(self):
+        result = self.scorer.handle({"hl": str(self.root / "absent.hl"), "names": [NAME]})
+        self.assertIn("error", result)
+        self.assertEqual(self.score_one(self.ints)["verdict"], "EQUIVALENT")
 
 
 if __name__ == "__main__":

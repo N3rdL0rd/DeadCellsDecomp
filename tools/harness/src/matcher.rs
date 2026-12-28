@@ -71,10 +71,8 @@ impl Matcher for HlbcMatcher {
         let signer = Signer::new(&code, true, true);
         Ok(names.par_iter().map(|name| {
             let r = score::score_one(self.code, &self.index, &code, &index, name, None, false, &self.signer, &signer);
-            // EXACT only compares this function's opcode text, which shows neither closure bodies
-            // nor register types, so it never counts as a match.
             let matched = r.verdict == score::verdict::EQUIVALENT;
-            let text_only = r.verdict == score::verdict::EXACT;
+            let text_only = !matched && r.score == 1.0;
             let diff = (want_diff && !matched).then(|| {
                 let (of, rf) = (find(self.code, &self.index, name)?, find(&code, &index, name)?);
                 let diff = listing::diff(self.code, of, &code, rf);

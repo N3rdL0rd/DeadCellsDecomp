@@ -20,8 +20,7 @@ def score_line(name, result):
 
 
 def rank(result):
-    verdict = result["verdict"]
-    return verdict in ("EXACT", "EQUIVALENT"), result["score"], verdict == "EXACT"
+    return result["verdict"] == "EQUIVALENT", result["score"]
 
 
 def main():

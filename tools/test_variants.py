@@ -158,7 +158,7 @@ class ScoreAliasTest(unittest.TestCase):
 
                 direct = query(names=names)
                 for result in direct:
-                    self.assertIn(result["verdict"], ("EXACT", "EQUIVALENT", "DIFFERENT"))
+                    self.assertIn(result["verdict"], ("EQUIVALENT", "DIFFERENT"))
                 self.assertEqual(query(pairs=[[name, name] for name in names]), direct)
                 missing = query(pairs=[[names[0], "tool.CPoint.notARealMethod"]])[0]
                 self.assertEqual(missing["missing_in"], "recompiled")

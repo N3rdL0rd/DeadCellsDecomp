@@ -4,11 +4,9 @@ Function-level bytecode matching for the decompilation.
 
 Compares every function in the recompiled build (deadcells/bin/hlboot.dat)
 against the same-named function in the original game (hlboot.dat), using
-crashlink's disassembler as the source of truth for both. Functions that do
-not have identical opcodes are then checked with crashlink's behavioural
-signatures (`crashlink.equivalence`): equal signatures prove the functions
-behave the same even when register allocation, instruction order, jump layout,
-or constant materialisation differ.
+crashlink's disassembler to measure opcode similarity. A match requires equal
+behavioural signatures (`crashlink.equivalence`), even when all opcode lines
+are identical.
 
 Operand formatting/scoring mirrors crashlink's own `crashtest` decompiler
 test harness (crashtest/run.py: _fmt_operand/to_asm_resolved/op_similarity),
@@ -193,12 +191,18 @@ def is_equivalent(
     strict: bool = True,
 ) -> bool:
     """True when crashlink's behavioural signatures prove the two functions behave
-    the same even though their opcodes differ (see crashlink.equivalence). A
+    the same (see crashlink.equivalence), regardless of opcode similarity. A
     False only means 'not proven'. Calls are compared by callee name, so this is
     relative to the callees themselves being matched/equivalent."""
     a = signature_of(original, orig_func, strict=strict)
     b = signature_of(recompiled, recomp_func, strict=strict)
     return a.matches(b)
+
+
+def unique_function(index: SearchIndex, name: str) -> Function | None:
+    """Resolve one bytecode function by exact full name; do not guess on collisions."""
+    funcs = index.find(name)
+    return funcs[0] if len(funcs) == 1 and isinstance(funcs[0], Function) else None
 
 
 def _compare_function(
@@ -210,31 +214,26 @@ def _compare_function(
     strict: bool,
     use_equivalence: bool,
 ) -> dict:
-    recomp_funcs = recomp_idx._full.get(name)
-    if not recomp_funcs or not isinstance(recomp_funcs[0], Function):
+    orig_func = unique_function(orig_idx, name)
+    recomp_func = unique_function(recomp_idx, name)
+    if orig_func is None or recomp_func is None:
         return {
             "status": "missing",
             "score": 0.0,
-            "orig_ops": len(func_asm_lines(original, orig_idx._full[name][0])),
+            "orig_ops": len(orig_func.ops) if orig_func is not None else 0,
             "recomp_ops": 0,
             "equivalence": "missing",
         }
 
-    orig_func = orig_idx._full[name][0]
-    recomp_func = recomp_funcs[0]
     a = func_asm_lines(original, orig_func)
     b = func_asm_lines(recompiled, recomp_func)
-    s = score(a, b)
+    identical = a == b
     result = {
-        "status": "matched" if s == 1.0 else "partial",
-        "score": s,
+        "status": "partial",
+        "score": 1.0 if identical else score(a, b),
         "orig_ops": len(a),
         "recomp_ops": len(b),
     }
-
-    if s == 1.0:
-        result["equivalence"] = "exact"
-        return result
 
     if not use_equivalence:
         result["equivalence"] = "skipped"
@@ -243,7 +242,7 @@ def _compare_function(
     orig_sig = signature_of(original, orig_func, strict=strict)
     recomp_sig = signature_of(recompiled, recomp_func, strict=strict)
     if orig_sig.matches(recomp_sig):
-        result["status"] = "equivalent"
+        result["status"] = "matched" if identical else "equivalent"
         result["score"] = 1.0
         result["equivalence"] = "proven"
     elif orig_sig.digest is None or recomp_sig.digest is None:
@@ -321,7 +320,8 @@ def _compare_project_locked(
     names = [
         name
         for name, funcs in orig_idx._full.items()
-        if isinstance(funcs[0], Function) and (name_filter is None or name_filter(name))
+        if (name_filter is None or name_filter(name))
+        and any(isinstance(func, Function) for func in funcs)
     ]
 
     if jobs is None:
@@ -367,10 +367,9 @@ def print_summary(results: dict, *, show_reasons: bool = False) -> None:
     different = sum(1 for r in results.values() if r.get("equivalence") == "different")
     avg = sum(r["score"] for r in results.values()) / total if total else 0.0
 
-    print(f"{matched}/{total} functions matched ({matched / total:.1%})")
-    print(
-        f"  {exact} byte-identical, {equivalent} proven equivalent by crashlink signatures"
-    )
+    fraction = matched / total if total else 0.0
+    print(f"{matched}/{total} functions matched ({fraction:.1%})")
+    print(f"  {exact} proven with identical opcode lines, {equivalent} proven with differing opcode lines")
     print(
         f"  {missing} missing entirely, {partial} partial "
         f"({different} differing signatures, {unsupported} signature unavailable), "
@@ -386,7 +385,7 @@ def print_summary(results: dict, *, show_reasons: bool = False) -> None:
             print(f"  {count:5}x  {reason}")
 
     worst = sorted(
-        (r for r in results.items() if r[1]["score"] < 1.0),
+        (r for r in results.items() if r[1]["status"] not in ("matched", "equivalent")),
         key=lambda kv: kv[1]["score"],
     )[:20]
     if worst:
@@ -402,25 +401,24 @@ def print_function_diff(
     name: str,
     *,
     strict: bool = True,
+    use_equivalence: bool = True,
     show_explain: bool = False,
 ) -> None:
-    orig_idx = SearchIndex.build(original)
-    recomp_idx = SearchIndex.build(recompiled)
-    a_func = orig_idx._full.get(name)
-    b_func = recomp_idx._full.get(name)
-    if not a_func or not isinstance(a_func[0], Function):
-        sys.exit(f"'{name}' not found in original bytecode")
-    if not b_func or not isinstance(b_func[0], Function):
-        sys.exit(f"'{name}' not found in recompiled bytecode")
-
-    orig_func = a_func[0]
-    recomp_func = b_func[0]
+    orig_func = unique_function(SearchIndex.build(original), name)
+    recomp_func = unique_function(SearchIndex.build(recompiled), name)
+    if orig_func is None:
+        sys.exit(f"'{name}' does not identify a unique function in original bytecode")
+    if recomp_func is None:
+        sys.exit(f"'{name}' does not identify a unique function in recompiled bytecode")
     a = func_asm_lines(original, orig_func)
     b = func_asm_lines(recompiled, recomp_func)
     s = score(a, b)
     diff = difflib.unified_diff(a, b, fromfile="original", tofile="recompiled", lineterm="")
     print("\n".join(diff) or "(identical)")
     print(f"\nopcode score: {s:.1%}")
+    if not use_equivalence:
+        print("signature: SKIPPED")
+        return
 
     orig_sig = signature_of(original, orig_func, strict=strict)
     recomp_sig = signature_of(recompiled, recomp_func, strict=strict)
@@ -458,7 +456,7 @@ def main() -> None:
     parser.add_argument(
         "--no-equivalence",
         action="store_true",
-        help="skip crashlink behavioural signatures (opcode matching only, much faster)",
+        help="skip crashlink behavioural signatures (opcode similarity only, no matches)",
     )
     parser.add_argument(
         "--relaxed",
@@ -477,13 +475,16 @@ def main() -> None:
         help="print the most common reasons a partial function has no signature",
     )
     args = parser.parse_args()
+    if args.no_equivalence and args.explain:
+        parser.error("--explain requires behavioural signatures")
 
     original = Bytecode.from_path(args.original)
     recompiled = Bytecode.from_path(args.recompiled)
 
     if args.function:
         print_function_diff(
-            original, recompiled, args.function, strict=not args.relaxed, show_explain=args.explain
+            original, recompiled, args.function, strict=not args.relaxed,
+            use_equivalence=not args.no_equivalence, show_explain=args.explain,
         )
         return
 
