@@ -3296,10 +3296,11 @@ class BubbleShieldPower extends Power {
             var signMod: ((Float, Float) -> Float) = MLib.hMod;
             var sign: ((Float) -> Int) = MLib.sign;
             var round: ((Float) -> Int) = MLib.round;
-            var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+            var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
             var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
             var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
             var rad: ((Float) -> Float) = MLib.toRad;
+            var rtParticlePow = Math.pow;
             var mod: ((Float, Float) -> Float) = MLib.sMod;
             var min: ((Float, Float) -> Float) = MLib.fmin;
             var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -3307,7 +3308,7 @@ class BubbleShieldPower extends Power {
             var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
             var isNaN: ((Float) -> Bool) = Math.isNaN;
             var isEven: ((Int) -> Bool) = MLib.isEven;
-            var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+            var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
             var int: ((Int) -> Int) = (v) -> v;
             var imin: ((Int, Int) -> Int) = MLib.min;
             var floor: ((Float) -> Int) = MLib.floor;
@@ -3327,13 +3328,10 @@ class BubbleShieldPower extends Power {
             if (this.item == null) {
                 var50 = null;
             } else {
-                var item3: tool.InventItem;
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 if (item3._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var kind2: tool.InventItemKind;
-                    kind2 = item3.kind;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind2: tool.InventItemKind = item3.kind;
                     var var55: String;
                     switch (kind2) {
                         case Weapon(enumParam416):
@@ -3388,15 +3386,7 @@ class BubbleShieldPower extends Power {
             rx *= 3.0;
             var p: HParticle = fx.allocMid(_assetsTiles._fxShieldBubble[Std.random(_assetsTiles._fxShieldBubble.length)], x, y, (null : { var __alloc: Int; }));
             var var161: Int = cast(color, Int);
-            var var165: Float = 16777215 >>> 16;
-            var var90: Float = var165 + ((((var161 >>> 16 : UInt))) - var165) * 1.0;
-            p.r = Std.int((var90 > 0.0 ? var90 + 0.5 : (var90 < 0.0 ? var90 - 0.5 : 0.0))) / 255.0;
-            var var183: Float = 16777215 >>> 8 & 255;
-            var var190: Float = var183 + ((((var161 >>> 8 & 255 : UInt))) - var183) * 1.0;
-            p.g = Std.int((var190 > 0.0 ? var190 + 0.5 : (var190 < 0.0 ? var190 - 0.5 : 0.0))) / 255.0;
-            var var202: Float = 16777215 & 255;
-            var var207: Float = var202 + (((var161 & 255 : UInt)) - var202) * 1.0;
-            p.b = Std.int((var207 > 0.0 ? var207 + 0.5 : (var207 < 0.0 ? var207 - 0.5 : 0.0))) / 255.0;
+            p.colorize(var161);
             p.setFadeS(rnd(0.3, 0.4), 0.1, 0.1);
             var t: tool.FxTileCache.FxTile;
             p.scaleX = rx * 2.0 / p.t.width + rnd(0.0, 0.02, true);
@@ -3406,51 +3396,24 @@ class BubbleShieldPower extends Power {
             var n: Int = irnd(15, 20);
             var time: Float = fx.ftime * 0.06;
             for (i in 0...n) {
-                var a: Float;
-                a = -1.57 - 3.14 * i / (n - 1) + rnd(0.0, 0.07, true);
+                var a: Float = -1.57 - 3.14 * i / (n - 1) + rnd(0.0, 0.07, true);
                 if (irnd(0, 4) == 0) {
                     t = _assetsTiles._fxHollowFace[Std.random(_assetsTiles._fxHollowFace.length)];
                 } else {
                     t = _assetsTiles._fxFace[Std.random(_assetsTiles._fxFace.length)];
                 }
                 p = fx.allocMid(t, x + cos(a) * rx * 0.9 * sin(1.57 + time), y + sin(a) * ry * 0.9, (null : { var __alloc: Int; }));
-                var var299: Int;
-                var299 = cast(color, Int);
-                var var303: Float;
-                var303 = 16777215 >>> 16;
-                var var306: Float;
-                var306 = (var299 >>> 16);
-                var var309: Float;
-                var309 = var303 + (var306 - var303) * 1.0;
-                p.r = Std.int((var303 + (var306 - var303) * 1.0 > 0.0 ? var309 + 0.5 : (var309 < 0.0 ? var309 - 0.5 : 0.0))) / 255.0;
-                var var324: Float;
-                var324 = 16777215 >>> 8 & 255;
-                var var329: Float;
-                var329 = (var299 >>> 8 & 255);
-                var var332: Float;
-                var332 = var324 + (var329 - var324) * 1.0;
-                p.g = Std.int((var324 + (var329 - var324) * 1.0 > 0.0 ? var332 + 0.5 : (var332 < 0.0 ? var332 - 0.5 : 0.0))) / 255.0;
-                var var345: Float;
-                var345 = 16777215 & 255;
-                var var105: Float;
-                var105 = (var299 & 255 : UInt);
-                var var350: Float;
-                var350 = var345 + (var105 - var345) * 1.0;
-                p.b = Std.int((var345 + (var105 - var345) * 1.0 > 0.0 ? var350 + 0.5 : (var350 < 0.0 ? var350 - 0.5 : 0.0))) / 255.0;
+                var var299: Int = cast(color, Int);
+                p.colorize(var299);
                 p.setFadeS(rnd(0.3, 0.4) * (0.1 + 0.9 * sin(3.14 * i / (n - 1))), rnd(0.1, 0.3), rnd(0.2, 0.5));
-                var pMaxAlpha: Float;
-                pMaxAlpha = p.maxAlpha;
-                var var390: Float;
-                var390 = p.maxAlpha * (0.7 + 0.3 * sin(time));
+                var var390: Float = p.maxAlpha * (0.7 + 0.3 * sin(time));
                 if (var390 < p.a) {
                     p.a = var390;
                 }
                 p.maxAlpha = var390;
                 p.rotation = rnd(0.0, 6.28);
-                var var399: Float;
-                var399 = rnd(0.6, 0.8);
-                var var404: Float;
-                var404 = 0.7 + 0.3 * sin(time);
+                var var399: Float = rnd(0.6, 0.8);
+                var var404: Float = 0.7 + 0.3 * sin(time);
                 p.scaleX = p.scaleY = var399 * var404;
                 p.set_lifeS(rnd(0.1, 0.2));
                 p.onUpdate = _update;

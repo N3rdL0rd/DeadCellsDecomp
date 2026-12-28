@@ -156,7 +156,7 @@ class Blowgunner extends en.Mob {
 
     public function getJumpingSpot(): { var x: Int; var y: Int; } {
         var propsDistance: Float = cast(this.teleJumpInf.props.distance, Float);
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, Std.int(propsDistance)) : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, Std.int(propsDistance)) : Array<Dynamic>));
         for (var62 in 0...(dh.elementsCount)) {
             var var194: Bool;
             if (!dh.all[var62].out) {
@@ -258,7 +258,7 @@ class Blowgunner extends en.Mob {
         }
         for (var202 in 0...(dh.elementsCount)) {
             if (!dh.all[var202].out) {
-                var var210: tool.DecisionHelper.DecisionElement;
+                var var210: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var210 = dh.all[var202];
                 var210.score += (this.cy < (dh.all[var202].item : h2d.col.IPoint).y ? -100.0 : 0.0);
             }
@@ -274,7 +274,7 @@ class Blowgunner extends en.Mob {
                     } else {
                         var238 = this._level.map;
                     }
-                    var var242: tool.DecisionHelper.DecisionElement;
+                    var var242: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var242 = dh.all[var224];
                     var242.score += (var238.platformGrid[item3.x + (item3.y + 1) * var238.wid] != this.aTarget.get_pf() ? 20.0 : 0.0);
                 }
@@ -293,7 +293,7 @@ class Blowgunner extends en.Mob {
                     var291 = item4.x + 0.5;
                     var var294: Float;
                     var294 = item4.y + 0.5;
-                    var var297: tool.DecisionHelper.DecisionElement;
+                    var var297: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var297 = dh.all[var264];
                     var297.score += Math.sqrt((var281 - var291) * (var281 - var291) + (var287 - var294) * (var287 - var294)) * 2.0;
                 }
@@ -302,7 +302,7 @@ class Blowgunner extends en.Mob {
                 if (!dh.all[var311].out) {
                     var item5: h2d.col.IPoint;
                     item5 = dh.all[var311].item;
-                    var var326: tool.DecisionHelper.DecisionElement;
+                    var var326: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var326 = dh.all[var311];
                     var326.score += (this.aTarget.sightCheckCase(item5.x, item5.y - 1, true, null) ? 5.0 : 0.0);
                 }
@@ -321,7 +321,7 @@ class Blowgunner extends en.Mob {
                     var369 = item6.x + 0.5;
                     var var373: Float;
                     var373 = item6.y + 0.5;
-                    var var376: tool.DecisionHelper.DecisionElement;
+                    var var376: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var376 = dh.all[var339];
                     var score2: Float;
                     score2 = var376.score;
@@ -347,7 +347,7 @@ class Blowgunner extends en.Mob {
                 } else {
                     var436 = false;
                 }
-                var var439: tool.DecisionHelper.DecisionElement;
+                var var439: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var439 = dh.all[var394];
                 var439.score += (var436 ? 5.0 : 0.0);
             }
@@ -364,14 +364,14 @@ class Blowgunner extends en.Mob {
                 var476 = item8.x + 0.5;
                 var var480: Float;
                 var480 = item8.y + 0.5;
-                var var483: tool.DecisionHelper.DecisionElement;
+                var var483: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var483 = dh.all[var447];
                 var483.score += Math.sqrt((var464 - var476) * (var464 - var476) + (var472 - var480) * (var472 - var480));
             }
         }
         for (var498 in 0...(dh.elementsCount)) {
             if (!dh.all[var498].out) {
-                var var507: tool.DecisionHelper.DecisionElement;
+                var var507: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var507 = dh.all[var498];
                 var score3: Float;
                 score3 = var507.score;
@@ -423,7 +423,7 @@ class Blowgunner extends en.Mob {
         for (var595 in 0...(dh.elementsCount)) {
             if (!dh.all[var595].out) {
                 dh.all[var595].item;
-                var var611: tool.DecisionHelper.DecisionElement;
+                var var611: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var611 = dh.all[var595];
                 var611.score += Math.random();
             }
@@ -1744,6 +1744,8 @@ class Blowgunner extends en.Mob {
     }
 
     public function onJumpEnd(): Void {
+        var pickFlag0: Bool = false;
+        var pickLimit: Null<Int> = null;
         super.setPosPixel(this.jumpData.jumpTo.x, this.jumpData.jumpTo.y);
         this.teleJump.playHitSfx(null, null);
         var var88: Float = 0.15 * this.dir;
@@ -1868,7 +1870,7 @@ class Blowgunner extends en.Mob {
                     var197 = e1.cx - 1;
                     var e1Cy4: Int;
                     e1Cy4 = e1.cy;
-                    var208 = super.sightCheckCase(var197, e1.cy, false, null) || super.sightCheckCase(e1.cx + 1, e1.cy, false, null);
+                    var208 = super.sightCheckCase(var197, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                 } else {
                     var cx4: Int;
                     cx4 = this.cx;
@@ -1910,7 +1912,7 @@ class Blowgunner extends en.Mob {
                     e1Hei2 = e1.hei;
                     var var252: Int;
                     var252 = Std.int((var245 - e1.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (pickLimit != null) {
                         var var253: Int;
                         var253 = var217;
                         var var52: Int;
@@ -1935,21 +1937,17 @@ class Blowgunner extends en.Mob {
                                 var wid5: Int;
                                 wid5 = var255.wid;
                                 if (var255.collisions[var217 + var230 * var255.wid] & 4 == 0) {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (this._level == null) {
                                             var46 = null;
                                         } else {
                                             var46 = this._level.map;
                                         }
-                                        if (var217 >= 0 && var217 < var46.wid && var230 >= 0 && var230 < var46.hei) {
-                                            if (var46.collisions[var217 + var230 * var46.wid] & 8 != 0) {
-                                                if (var46.hasColl(var217, var230 + 1)) {
-                                                    var60 = var217 >= 0 && var217 < var46.wid && var230 - 1 >= 0 && var230 - 1 < var46.hei && var46.collisions[var217 + (var230 - 1) * var46.wid] & 512 != 0;
-                                                } else {
-                                                    var60 = true;
-                                                }
+                                        if ((var217 >= 0 && var217 < var46.wid && var230 >= 0 && var230 < var46.hei) && (var46.collisions[var217 + var230 * var46.wid] & 8 != 0)) {
+                                            if (var46.hasColl(var217, var230 + 1)) {
+                                                var60 = ({ var probeY: Int = var230 - 1; var217 >= 0 && var217 < var46.wid && probeY >= 0 && probeY < var46.hei && var46.collisions[var217 + probeY * var46.wid] & 512 != 0; });
                                             } else {
-                                                var60 = false;
+                                                var60 = true;
                                             }
                                         } else {
                                             var60 = false;
@@ -1964,21 +1962,17 @@ class Blowgunner extends en.Mob {
                                 var60 = true;
                             }
                         } else {
-                            if (false) {
+                            if (pickFlag0) {
                                 if (this._level == null) {
                                     var46 = null;
                                 } else {
                                     var46 = this._level.map;
                                 }
-                                if (var217 >= 0 && var217 < var46.wid && var230 >= 0 && var230 < var46.hei) {
-                                    if (var46.collisions[var217 + var230 * var46.wid] & 8 != 0) {
-                                        if (var46.hasColl(var217, var230 + 1)) {
-                                            var60 = var217 >= 0 && var217 < var46.wid && var230 - 1 >= 0 && var230 - 1 < var46.hei && var46.collisions[var217 + (var230 - 1) * var46.wid] & 512 != 0;
-                                        } else {
-                                            var60 = true;
-                                        }
+                                if ((var217 >= 0 && var217 < var46.wid && var230 >= 0 && var230 < var46.hei) && (var46.collisions[var217 + var230 * var46.wid] & 8 != 0)) {
+                                    if (var46.hasColl(var217, var230 + 1)) {
+                                        var60 = ({ var probeY: Int = var230 - 1; var217 >= 0 && var217 < var46.wid && probeY >= 0 && probeY < var46.hei && var46.collisions[var217 + probeY * var46.wid] & 512 != 0; });
                                     } else {
-                                        var60 = false;
+                                        var60 = true;
                                     }
                                 } else {
                                     var60 = false;
@@ -1991,7 +1985,7 @@ class Blowgunner extends en.Mob {
                         if (!var60) {
                             var var341: LevelMap = (this._level == null ? null : this._level.map);
                             var var343: Int;
-                            var343 = cast(null, Int);
+                            var343 = cast(pickLimit, Int);
                             var wid6: Int;
                             wid6 = var341.wid;
                             var var346: Int;
@@ -2024,21 +2018,17 @@ class Blowgunner extends en.Mob {
                                     var wid8: Int;
                                     wid8 = var359.wid;
                                     if (var359.collisions[var239 + var252 * var359.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var58 = null;
                                             } else {
                                                 var58 = this._level.map;
                                             }
-                                            if (var239 >= 0 && var239 < var58.wid && var252 >= 0 && var252 < var58.hei) {
-                                                if (var58.collisions[var239 + var252 * var58.wid] & 8 != 0) {
-                                                    if (var58.hasColl(var239, var252 + 1)) {
-                                                        var65 = var239 >= 0 && var239 < var58.wid && var252 - 1 >= 0 && var252 - 1 < var58.hei && var58.collisions[var239 + (var252 - 1) * var58.wid] & 512 != 0;
-                                                    } else {
-                                                        var65 = true;
-                                                    }
+                                            if ((var239 >= 0 && var239 < var58.wid && var252 >= 0 && var252 < var58.hei) && (var58.collisions[var239 + var252 * var58.wid] & 8 != 0)) {
+                                                if (var58.hasColl(var239, var252 + 1)) {
+                                                    var65 = ({ var probeY: Int = var252 - 1; var239 >= 0 && var239 < var58.wid && probeY >= 0 && probeY < var58.hei && var58.collisions[var239 + probeY * var58.wid] & 512 != 0; });
                                                 } else {
-                                                    var65 = false;
+                                                    var65 = true;
                                                 }
                                             } else {
                                                 var65 = false;
@@ -2053,21 +2043,17 @@ class Blowgunner extends en.Mob {
                                     var65 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (this._level == null) {
                                         var58 = null;
                                     } else {
                                         var58 = this._level.map;
                                     }
-                                    if (var239 >= 0 && var239 < var58.wid && var252 >= 0 && var252 < var58.hei) {
-                                        if (var58.collisions[var239 + var252 * var58.wid] & 8 != 0) {
-                                            if (var58.hasColl(var239, var252 + 1)) {
-                                                var65 = var239 >= 0 && var239 < var58.wid && var252 - 1 >= 0 && var252 - 1 < var58.hei && var58.collisions[var239 + (var252 - 1) * var58.wid] & 512 != 0;
-                                            } else {
-                                                var65 = true;
-                                            }
+                                    if ((var239 >= 0 && var239 < var58.wid && var252 >= 0 && var252 < var58.hei) && (var58.collisions[var239 + var252 * var58.wid] & 8 != 0)) {
+                                        if (var58.hasColl(var239, var252 + 1)) {
+                                            var65 = ({ var probeY: Int = var252 - 1; var239 >= 0 && var239 < var58.wid && probeY >= 0 && probeY < var58.hei && var58.collisions[var239 + probeY * var58.wid] & 512 != 0; });
                                         } else {
-                                            var65 = false;
+                                            var65 = true;
                                         }
                                     } else {
                                         var65 = false;
@@ -2080,7 +2066,7 @@ class Blowgunner extends en.Mob {
                             if (!var65) {
                                 var var450: LevelMap = (this._level == null ? null : this._level.map);
                                 var var452: Int;
-                                var452 = cast(null, Int);
+                                var452 = cast(pickLimit, Int);
                                 var wid9: Int;
                                 wid9 = var450.wid;
                                 var var455: Int;
@@ -2112,7 +2098,7 @@ class Blowgunner extends en.Mob {
                             var477 = (var473 < 0 ? -var473 : var473);
                             var var478: Bool;
                             var478 = var475 > var477;
-                            if (var475 > var477) {
+                            if (var478) {
                                 var253 = var230;
                                 var52 = var217;
                                 var53 = var252;
@@ -2163,21 +2149,17 @@ class Blowgunner extends en.Mob {
                                             var wid10: Int;
                                             wid10 = var492.wid;
                                             if (var492.collisions[var70 + var490 * var492.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var525 = null;
                                                     } else {
                                                         var525 = this._level.map;
                                                     }
-                                                    if (var70 >= 0 && var70 < var525.wid && var490 >= 0 && var490 < var525.hei) {
-                                                        if (var525.collisions[var70 + var490 * var525.wid] & 8 != 0) {
-                                                            if (var525.hasColl(var70, var490 + 1)) {
-                                                                var79 = var70 >= 0 && var70 < var525.wid && var490 - 1 >= 0 && var490 - 1 < var525.hei && var525.collisions[var70 + (var490 - 1) * var525.wid] & 512 != 0;
-                                                            } else {
-                                                                var79 = true;
-                                                            }
+                                                    if ((var70 >= 0 && var70 < var525.wid && var490 >= 0 && var490 < var525.hei) && (var525.collisions[var70 + var490 * var525.wid] & 8 != 0)) {
+                                                        if (var525.hasColl(var70, var490 + 1)) {
+                                                            var79 = ({ var probeY: Int = var490 - 1; var70 >= 0 && var70 < var525.wid && probeY >= 0 && probeY < var525.hei && var525.collisions[var70 + probeY * var525.wid] & 512 != 0; });
                                                         } else {
-                                                            var79 = false;
+                                                            var79 = true;
                                                         }
                                                     } else {
                                                         var79 = false;
@@ -2192,21 +2174,17 @@ class Blowgunner extends en.Mob {
                                             var79 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var525 = null;
                                             } else {
                                                 var525 = this._level.map;
                                             }
-                                            if (var70 >= 0 && var70 < var525.wid && var490 >= 0 && var490 < var525.hei) {
-                                                if (var525.collisions[var70 + var490 * var525.wid] & 8 != 0) {
-                                                    if (var525.hasColl(var70, var490 + 1)) {
-                                                        var79 = var70 >= 0 && var70 < var525.wid && var490 - 1 >= 0 && var490 - 1 < var525.hei && var525.collisions[var70 + (var490 - 1) * var525.wid] & 512 != 0;
-                                                    } else {
-                                                        var79 = true;
-                                                    }
+                                            if ((var70 >= 0 && var70 < var525.wid && var490 >= 0 && var490 < var525.hei) && (var525.collisions[var70 + var490 * var525.wid] & 8 != 0)) {
+                                                if (var525.hasColl(var70, var490 + 1)) {
+                                                    var79 = ({ var probeY: Int = var490 - 1; var70 >= 0 && var70 < var525.wid && probeY >= 0 && probeY < var525.hei && var525.collisions[var70 + probeY * var525.wid] & 512 != 0; });
                                                 } else {
-                                                    var79 = false;
+                                                    var79 = true;
                                                 }
                                             } else {
                                                 var79 = false;
@@ -2219,7 +2197,7 @@ class Blowgunner extends en.Mob {
                                     if (!var79) {
                                         var var579: LevelMap = (this._level == null ? null : this._level.map);
                                         var var581: Int;
-                                        var581 = cast(null, Int);
+                                        var581 = cast(pickLimit, Int);
                                         var wid11: Int;
                                         wid11 = var579.wid;
                                         var var584: Int;
@@ -2266,21 +2244,17 @@ class Blowgunner extends en.Mob {
                                             var wid13: Int;
                                             wid13 = var608.wid;
                                             if (var608.collisions[var606 + var70 * var608.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var644 = null;
                                                     } else {
                                                         var644 = this._level.map;
                                                     }
-                                                    if (var606 >= 0 && var606 < var644.wid && var70 >= 0 && var70 < var644.hei) {
-                                                        if (var644.collisions[var606 + var70 * var644.wid] & 8 != 0) {
-                                                            if (var644.hasColl(var606, var70 + 1)) {
-                                                                var699 = var606 >= 0 && var606 < var644.wid && var70 - 1 >= 0 && var70 - 1 < var644.hei && var644.collisions[var606 + (var70 - 1) * var644.wid] & 512 != 0;
-                                                            } else {
-                                                                var699 = true;
-                                                            }
+                                                    if ((var606 >= 0 && var606 < var644.wid && var70 >= 0 && var70 < var644.hei) && (var644.collisions[var606 + var70 * var644.wid] & 8 != 0)) {
+                                                        if (var644.hasColl(var606, var70 + 1)) {
+                                                            var699 = ({ var probeY: Int = var70 - 1; var606 >= 0 && var606 < var644.wid && probeY >= 0 && probeY < var644.hei && var644.collisions[var606 + probeY * var644.wid] & 512 != 0; });
                                                         } else {
-                                                            var699 = false;
+                                                            var699 = true;
                                                         }
                                                     } else {
                                                         var699 = false;
@@ -2295,21 +2269,17 @@ class Blowgunner extends en.Mob {
                                             var699 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var644 = null;
                                             } else {
                                                 var644 = this._level.map;
                                             }
-                                            if (var606 >= 0 && var606 < var644.wid && var70 >= 0 && var70 < var644.hei) {
-                                                if (var644.collisions[var606 + var70 * var644.wid] & 8 != 0) {
-                                                    if (var644.hasColl(var606, var70 + 1)) {
-                                                        var699 = var606 >= 0 && var606 < var644.wid && var70 - 1 >= 0 && var70 - 1 < var644.hei && var644.collisions[var606 + (var70 - 1) * var644.wid] & 512 != 0;
-                                                    } else {
-                                                        var699 = true;
-                                                    }
+                                            if ((var606 >= 0 && var606 < var644.wid && var70 >= 0 && var70 < var644.hei) && (var644.collisions[var606 + var70 * var644.wid] & 8 != 0)) {
+                                                if (var644.hasColl(var606, var70 + 1)) {
+                                                    var699 = ({ var probeY: Int = var70 - 1; var606 >= 0 && var606 < var644.wid && probeY >= 0 && probeY < var644.hei && var644.collisions[var606 + probeY * var644.wid] & 512 != 0; });
                                                 } else {
-                                                    var699 = false;
+                                                    var699 = true;
                                                 }
                                             } else {
                                                 var699 = false;
@@ -2322,7 +2292,7 @@ class Blowgunner extends en.Mob {
                                     if (!var699) {
                                         var var701: LevelMap = (this._level == null ? null : this._level.map);
                                         var var703: Int;
-                                        var703 = cast(null, Int);
+                                        var703 = cast(pickLimit, Int);
                                         var wid14: Int;
                                         wid14 = var701.wid;
                                         var var706: Int;
@@ -2361,7 +2331,7 @@ class Blowgunner extends en.Mob {
                         var728 = var239;
                         var var729: Int;
                         var729 = var252;
-                        var var82: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                        var var82: ((Int, Int) -> Bool) = (pickFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var82(var217, var230) && var82(var239, var252)) {
                             var var733: Int;
                             var733 = var252 - var230;
@@ -2373,7 +2343,7 @@ class Blowgunner extends en.Mob {
                             var738 = (var734 < 0 ? -var734 : var734);
                             var var739: Bool;
                             var739 = var736 > var738;
-                            if (var736 > var738) {
+                            if (var739) {
                                 var726 = var230;
                                 var727 = var217;
                                 var728 = var252;
@@ -2456,6 +2426,7 @@ class Blowgunner extends en.Mob {
                     bump2 = teleJumpInfProps.bump;
                     var bump3: Float;
                     bump3 = cast(teleJumpInfProps.bump, Float);
+                    var var787Checked: Int = e1.cx;
                     var var787: Int;
                     if (e1 == null) {
                         var787 = this.dir;
@@ -2474,7 +2445,11 @@ class Blowgunner extends en.Mob {
                         e1Cx8 = e1.cx;
                         var e1Xr3: Float;
                         e1Xr3 = e1.xr;
-                        var787 = ((e1Cx8 + e1.xr) * 24.0 < var791 * 24.0 ? -1 : 1);
+                        if ((e1Cx8 + e1.xr) * 24.0 < var791 * 24.0) {
+                            var787 = -1;
+                        } else {
+                            var787 = 1;
+                        }
                     }
                     e1.bump(bump3 * var787, -0.1, null);
                 }
@@ -2504,7 +2479,7 @@ class Blowgunner extends en.Mob {
         if (super.get_pf() == null) {
             return null;
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast super.get_pf().getPoints() : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast super.get_pf().getPoints() : Array<Dynamic>));
         for (var11 in 0...(dh.elementsCount)) {
             var var65: Bool;
             if (!dh.all[var11].out) {
@@ -2541,7 +2516,7 @@ class Blowgunner extends en.Mob {
                 var102 = item3.cx + 0.5;
                 var var105: Float;
                 var105 = item3.cy + 0.5;
-                var var108: tool.DecisionHelper.DecisionElement;
+                var var108: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var108 = dh.all[var74];
                 var score2: Float;
                 score2 = var108.score;
@@ -2552,7 +2527,7 @@ class Blowgunner extends en.Mob {
         }
         for (var123 in 0...(dh.elementsCount)) {
             if (!dh.all[var123].out) {
-                var var132: tool.DecisionHelper.DecisionElement;
+                var var132: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var132 = dh.all[var123];
                 var score3: Float;
                 score3 = var132.score;
@@ -2588,7 +2563,7 @@ class Blowgunner extends en.Mob {
         }
         for (var199 in 0...(dh.elementsCount)) {
             if (!dh.all[var199].out) {
-                var var208: tool.DecisionHelper.DecisionElement;
+                var var208: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var208 = dh.all[var199];
                 var score4: Float;
                 score4 = var208.score;
@@ -2632,7 +2607,7 @@ class Blowgunner extends en.Mob {
                 var278 = item6.cx + 0.5;
                 var var282: Float;
                 var282 = item6.cy + 0.5;
-                var var285: tool.DecisionHelper.DecisionElement;
+                var var285: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var285 = dh.all[var248];
                 var285.score += -Math.sqrt((var266 - var278) * (var266 - var278) + (var274 - var282) * (var274 - var282)) * 0.1;
             }
@@ -2640,7 +2615,7 @@ class Blowgunner extends en.Mob {
         for (var303 in 0...(dh.elementsCount)) {
             if (!dh.all[var303].out) {
                 dh.all[var303].item;
-                var var319: tool.DecisionHelper.DecisionElement;
+                var var319: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var319 = dh.all[var303];
                 var319.score += Math.random() * 5.0;
             }

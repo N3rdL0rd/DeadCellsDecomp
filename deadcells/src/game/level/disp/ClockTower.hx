@@ -327,29 +327,26 @@ class ClockTower extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
-        var mcx: Int;
-        var mcy: Int;
-        var var19: Null<Float>;
-        var var20: Null<Float>;
         var e: HSprite;
         var ePivot: SpritePivot;
+        var self = this;
         super.decorateRoom(r);
         var normalShader: NormalMap = new NormalMap(this.level.norm);
         for (m in r.getMarkersOfType("CustomDeco")) {
-            mcx = r.x + m.cx;
-            mcy = r.y + m.cy;
+            var mcx: Int = r.x + m.cx;
+            var mcy: Int = r.y + m.cy;
             if (m.customId == "bridgeArch") {
-                var19 = 0.0;
-                var20 = 1.0;
+                var var19: Null<Float> = 0.0;
+                var var20: Null<Float> = 1.0;
+                var __dcNs: Null<Bool> = null;
+                var __dcNp: Null<h2d.Object<Dynamic>> = null;
                 if (var20 == null) {
                     var20 = 0.0;
                 }
                 if (var19 == null) {
                     var19 = 0.0;
                 }
-                e = new HSprite(this.level.slib, "bridgeArch");
+                e = new HSprite(self.level.slib, "bridgeArch", 0);
                 if (__dcNp != null) {
                     __dcNp.addChild(e);
                 }
@@ -367,9 +364,9 @@ class ClockTower extends BiomeDisp {
                 e.posChanged = true;
                 e.y = (mcy + 1) * 24;
                 (cast e.addShader(normalShader) : NormalMap);
-                (cast e.addShader(this.glowShader) : GlowKey);
-                this.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG);
-                this.sprites.push(e);
+                (cast e.addShader(self.glowShader) : GlowKey);
+                self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG);
+                self.sprites.push(e);
                 e.posChanged = true;
                 e.scaleX = m.dir;
                 (cast e.getShader(NormalMap) : NormalMap).scale__.x = e.scaleX;

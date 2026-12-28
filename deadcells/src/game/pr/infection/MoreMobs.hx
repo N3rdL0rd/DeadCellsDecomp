@@ -97,7 +97,7 @@ class MoreMobs extends pr.InfectionRule {
                 cp = new tool.CPoint(heroRoom.x + spot.cx, heroRoom.y + spot.cy);
                 return cp;
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(hero.cx, hero.cy, 20) : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(hero.cx, hero.cy, 20) : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var77 in 0...dhElementsCount) {
                 var var103: Bool;
@@ -236,7 +236,7 @@ class MoreMobs extends pr.InfectionRule {
                     var320 = item7.x + 0.5;
                     var var323: Float;
                     var323 = item7.y + 0.5;
-                    var var326: tool.DecisionHelper.DecisionElement;
+                    var var326: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var326 = dh.all[var291];
                     var326.score += Math.sqrt((var308 - var320) * (var308 - var320) + (var316 - var323) * (var316 - var323));
                 }
@@ -244,7 +244,7 @@ class MoreMobs extends pr.InfectionRule {
             var dhElementsCount7: Int = dh.elementsCount;
             for (var338 in 0...dhElementsCount7) {
                 if (!dh.all[var338].out) {
-                    var var347: tool.DecisionHelper.DecisionElement;
+                    var var347: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var347 = dh.all[var338];
                     var score2: Float;
                     score2 = var347.score;
@@ -295,7 +295,7 @@ class MoreMobs extends pr.InfectionRule {
             for (var417 in 0...dhElementsCount8) {
                 if (!dh.all[var417].out) {
                     dh.all[var417].item;
-                    var var433: tool.DecisionHelper.DecisionElement;
+                    var var433: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var433 = dh.all[var417];
                     var433.score += Math.random() * 3.0;
                 }

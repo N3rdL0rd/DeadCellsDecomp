@@ -127,8 +127,7 @@ class StompSkeleton extends en.Mob {
         this.hellStomp.dynOnExecute = function(_arg: Float) {
         this.stopMove();
         this.consecutiveStompCount = en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS;
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(142606336, 99999.0 * this.cd.baseFps, false);
+        this.cd._setF(142606336, 99999.0 * this.cd.baseFps, false);
         var play2: AnimManager = this.spr.get_anim().play("atkLoad", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.5;
@@ -144,7 +143,14 @@ class StompSkeleton extends en.Mob {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jump");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         a.addFrontRect(inf.radius, 3.0, null, null, null);
-        a.dynOnExecute = function(__lam0: Float): Void { __anon_28797(__ClosureCtx_14183.Ctx(this, inf, a), __lam0); };
+        a.dynOnExecute = function(__lam0: Float): Void {
+            a.playReleaseSfx(null, null);
+            var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
+            var aTarget2: Entity = this.aTarget;
+            mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf.props.distance, Float), 0.5, 1.2, false);
+            this.cd._setF(562036736, 2.0 * this.cd.baseFps, false);
+            this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
+        };
     }
 
     public override function fixedUpdate(): Void {

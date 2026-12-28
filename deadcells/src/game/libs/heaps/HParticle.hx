@@ -328,7 +328,7 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         this.r = this.g = this.b = 1.0;
     }
 
-    public function colorize(c: Int, ratio: Float = 1.0): Void {
+    public inline function colorize(c: Int, ratio: Float = 1.0): Void {
         var var6: Float = (16777215 >>> 16 : UInt);
         var var8: Float = var6 + ((c >>> 16 : UInt) - var6) * ratio;
         this.r = Std.int((var8 > 0.0 ? var8 + 0.5 : (var8 < 0.0 ? var8 - 0.5 : 0.0))) / 255.0;
@@ -388,7 +388,7 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         return (cast haxe.Unserializer.run(s.toString()) : HParticle);
     }
 
-    public function set_delayS(d: Float): Float {
+    public inline function set_delayS(d: Float): Float {
         var var2: Float = d * this.fps;
         var var8: Float = (var2 < 0.0 ? 0.0 : var2);
         this.visible = !this.killed && var8 <= 0.0;

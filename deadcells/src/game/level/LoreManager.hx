@@ -957,11 +957,7 @@ class LoreManager implements hxbit.Serializable {
                         }
                         var aid: String;
                         if (event.anim != null) {
-                            if (event.anim.indexOf(":", null) < 0) {
-                                aid = event.anim;
-                            } else {
-                                aid = event.anim.split(":")[0];
-                            }
+                            aid = (event.anim.indexOf(":", null) < 0 ? event.anim : event.anim.split(":")[0]);
                             var spd: Float = (event.anim.indexOf(":", null) < 0 ? 1.0 : Std.parseFloat(event.anim.split(":")[1]));
                             if (event.animMode == null) {
                                 events.push(LoreEvent.LE_Anim(aid, spd, false, false));
@@ -981,11 +977,7 @@ class LoreManager implements hxbit.Serializable {
                                 events.push(LoreEvent.LE_Pause(cast(event.pauseS, Float)));
                             } else {
                                 if (event.anim != null && event.animMode == null) {
-                                    if (event.anim.indexOf(":", null) < 0) {
-                                        aid = event.anim;
-                                    } else {
-                                        aid = event.anim.split(":")[0];
-                                    }
+                                    aid = (event.anim.indexOf(":", null) < 0 ? event.anim : event.anim.split(":")[0]);
                                     var heroLib: SpriteLib;
                                     heroLib = Assets.getHeroLib(pr.Game.ME.hero.getSkinInfo());
                                     var var37: LibGroup = (aid == null ? heroLib.currentGroup : heroLib.groups.get(aid));
@@ -1092,7 +1084,7 @@ class LoreManager implements hxbit.Serializable {
         if (var28) {
             xs.push(e.cx + 1);
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast xs : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast xs : Array<Dynamic>));
         if (e.examineFrom == 2) {
             var dhElementsCount: Int = dh.elementsCount;
             for (var175 in 0...dhElementsCount) {
@@ -1120,7 +1112,7 @@ class LoreManager implements hxbit.Serializable {
             if (!dh.all[var219].out) {
                 var var36: Float;
                 var36 = (cast(dh.all[var219].item, Int) : Int) - by.cx;
-                var var237: tool.DecisionHelper.DecisionElement;
+                var var237: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var237 = dh.all[var219];
                 var237.score += -(var36 < 0.0 ? -var36 : var36);
             }
@@ -1128,7 +1120,7 @@ class LoreManager implements hxbit.Serializable {
         var dhElementsCount4: Int = dh.elementsCount;
         for (var244 in 0...dhElementsCount4) {
             if (!dh.all[var244].out) {
-                var var253: tool.DecisionHelper.DecisionElement;
+                var var253: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var253 = dh.all[var244];
                 var253.score += (cast(dh.all[var244].item, Int) != e.cx ? 2.0 : 0.0);
             }
@@ -1988,7 +1980,8 @@ class LoreManager implements hxbit.Serializable {
             var var13: Array<String> = ([] : Array<String>);
             var keys2: { function hasNext(): Bool; function next(): String; } = allEvents2.keys();
             while (keys2.hasNext()) {
-                var13.push(keys2.next());
+                var sequenceValue = keys2.next();
+                var13.push(sequenceValue);
             }
             var var37: Int = var13.length + 1;
             if (var37 >= 0 && var37 < 128) {
@@ -2076,7 +2069,7 @@ class LoreManager implements hxbit.Serializable {
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
                 }
                 var get2: Array<LoreEvent>;
-                get2 = cast allEvents2.get(var70);
+                get2 = (cast allEvents2 : haxe.ds.StringMap<Array<LoreEvent>>).get(var70);
                 if (get2 == null) {
                     var out10: haxe.io.BytesBuffer;
                     out10 = __ctx.out;

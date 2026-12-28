@@ -267,18 +267,18 @@ class BootlegBowman extends en.mob.BootlegBase {
             teleJumpInfos = this.teleJump.infos;
             var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
             props2 = teleJumpInfos.props;
-            var chooser: tool.DecisionHelper;
+            var chooser: tool.DecisionHelper<Dynamic>;
             chooser = new tool.DecisionHelper((cast Bresenham.getDisc(jumpOrigin.cx, jumpOrigin.cy, Std.int(cast(teleJumpInfos.props.distance, Float))) : Array<Dynamic>));
             var chooserElementsCount: Int;
             chooserElementsCount = chooser.elementsCount;
             for (var87 in 0...chooserElementsCount) {
-                var chooserAll: Array<tool.DecisionHelper.DecisionElement>;
+                var chooserAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooserAll = cast chooser.all;
                 var var32: Bool;
                 if (!chooser.all[var87].out) {
-                    var chooserAll2: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooserAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooserAll2 = cast chooser.all;
-                    var var93: tool.DecisionHelper.DecisionElement;
+                    var var93: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var93 = chooser.all[var87];
                     var item3: Dynamic;
                     item3 = var93.item;
@@ -302,7 +302,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var32 = false;
                 }
                 if (var32) {
-                    var chooserAll3: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooserAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooserAll3 = cast chooser.all;
                     chooser.all[var87].out = true;
                 }
@@ -310,13 +310,13 @@ class BootlegBowman extends en.mob.BootlegBase {
             var chooserElementsCount2: Int;
             chooserElementsCount2 = chooser.elementsCount;
             for (var121 in 0...chooserElementsCount2) {
-                var chooserAll4: Array<tool.DecisionHelper.DecisionElement>;
+                var chooserAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooserAll4 = cast chooser.all;
                 var var160: Bool;
                 if (!chooser.all[var121].out) {
-                    var chooserAll5: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooserAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooserAll5 = cast chooser.all;
-                    var var130: tool.DecisionHelper.DecisionElement;
+                    var var130: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var130 = chooser.all[var121];
                     var item4: Dynamic;
                     item4 = var130.item;
@@ -341,7 +341,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var160 = false;
                 }
                 if (var160) {
-                    var chooserAll6: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooserAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooserAll6 = cast chooser.all;
                     chooser.all[var121].out = true;
                 }
@@ -349,13 +349,13 @@ class BootlegBowman extends en.mob.BootlegBase {
             var chooserElementsCount3: Int;
             chooserElementsCount3 = chooser.elementsCount;
             for (var169 in 0...chooserElementsCount3) {
-                var chooserAll7: Array<tool.DecisionHelper.DecisionElement>;
+                var chooserAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooserAll7 = cast chooser.all;
                 var var703: Bool;
                 if (!chooser.all[var169].out) {
-                    var chooserAll8: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooserAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooserAll8 = cast chooser.all;
-                    var var178: tool.DecisionHelper.DecisionElement;
+                    var var178: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var178 = chooser.all[var169];
                     var item6: Dynamic;
                     item6 = var178.item;
@@ -836,7 +836,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var703 = false;
                 }
                 if (var703) {
-                    var chooserAll9: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooserAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooserAll9 = cast chooser.all;
                     chooser.all[var169].out = true;
                 }
@@ -844,12 +844,12 @@ class BootlegBowman extends en.mob.BootlegBase {
             var chooserElementsCount4: Int;
             chooserElementsCount4 = chooser.elementsCount;
             for (var713 in 0...chooserElementsCount4) {
-                var chooserAll10: Array<tool.DecisionHelper.DecisionElement>;
+                var chooserAll10: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooserAll10 = cast chooser.all;
                 if (!chooser.all[var713].out) {
-                    var chooserAll11: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooserAll11: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooserAll11 = cast chooser.all;
-                    var var722: tool.DecisionHelper.DecisionElement;
+                    var var722: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var722 = chooser.all[var713];
                     var item8: Dynamic;
                     item8 = var722.item;
@@ -863,9 +863,9 @@ class BootlegBowman extends en.mob.BootlegBase {
                     y4 = item9.y;
                     var var734: Float;
                     var734 = jumpOrigin.cy - item9.y;
-                    var chooserAll12: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooserAll12: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooserAll12 = cast chooser.all;
-                    var var737: tool.DecisionHelper.DecisionElement;
+                    var var737: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var737 = chooser.all[var713];
                     var737.score += -Math.sqrt(var730 * var730 + var734 * var734);
                 }
@@ -873,34 +873,34 @@ class BootlegBowman extends en.mob.BootlegBase {
             var chooserElementsCount5: Int;
             chooserElementsCount5 = chooser.elementsCount;
             for (var746 in 0...chooserElementsCount5) {
-                var chooserAll13: Array<tool.DecisionHelper.DecisionElement>;
+                var chooserAll13: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooserAll13 = cast chooser.all;
                 if (!chooser.all[var746].out) {
-                    var chooserAll14: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooserAll14: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooserAll14 = cast chooser.all;
-                    var var755: tool.DecisionHelper.DecisionElement;
+                    var var755: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var755 = chooser.all[var746];
                     var item10: Dynamic;
                     item10 = var755.item;
                     var755.item;
-                    var chooserAll15: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooserAll15: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooserAll15 = cast chooser.all;
-                    var var762: tool.DecisionHelper.DecisionElement;
+                    var var762: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var762 = chooser.all[var746];
                     var762.score += Math.random() * 5.0;
                 }
             }
             jumpChoices.push({ jumpOrigin: jumpOrigin, jumpDest: chooser.getBest() });
         }
-        var chooser1: tool.DecisionHelper = new tool.DecisionHelper((cast jumpChoices : Array<Dynamic>));
+        var chooser1: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast jumpChoices : Array<Dynamic>));
         if (this.aTarget.get_pf() == pf) {
             for (var778 in 0...(chooser1.elementsCount)) {
-                var chooser1All: Array<tool.DecisionHelper.DecisionElement>;
+                var chooser1All: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooser1All = cast chooser1.all;
                 if (!chooser1.all[var778].out) {
-                    var chooser1All2: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooser1All2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooser1All2 = cast chooser1.all;
-                    var var787: tool.DecisionHelper.DecisionElement;
+                    var var787: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var787 = chooser1.all[var778];
                     var item11: Dynamic;
                     item11 = var787.item;
@@ -916,9 +916,9 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var795 = jumpOriginCx - this.aTarget.cx;
                     var aTarget4: Entity;
                     aTarget4 = this.aTarget;
-                    var chooser1All3: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooser1All3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooser1All3 = cast chooser1.all;
-                    var var799: tool.DecisionHelper.DecisionElement;
+                    var var799: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var799 = chooser1.all[var778];
                     var score2: Float;
                     score2 = var799.score;
@@ -948,12 +948,12 @@ class BootlegBowman extends en.mob.BootlegBase {
                 }
             }
             for (var823 in 0...(chooser1.elementsCount)) {
-                var chooser1All4: Array<tool.DecisionHelper.DecisionElement>;
+                var chooser1All4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooser1All4 = cast chooser1.all;
                 if (!chooser1.all[var823].out) {
-                    var chooser1All5: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooser1All5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooser1All5 = cast chooser1.all;
-                    var var832: tool.DecisionHelper.DecisionElement;
+                    var var832: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var832 = chooser1.all[var823];
                     var item13: Dynamic;
                     item13 = var832.item;
@@ -969,9 +969,9 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var840 = jumpOriginCx2 - this.cx;
                     var aTarget5: Entity;
                     aTarget5 = this.aTarget;
-                    var chooser1All6: Array<tool.DecisionHelper.DecisionElement>;
+                    var chooser1All6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     chooser1All6 = cast chooser1.all;
-                    var var844: tool.DecisionHelper.DecisionElement;
+                    var var844: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var844 = chooser1.all[var823];
                     var score3: Float;
                     score3 = var844.score;
@@ -1002,12 +1002,12 @@ class BootlegBowman extends en.mob.BootlegBase {
             }
         }
         for (var868 in 0...(chooser1.elementsCount)) {
-            var chooser1All7: Array<tool.DecisionHelper.DecisionElement>;
+            var chooser1All7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             chooser1All7 = cast chooser1.all;
             if (!chooser1.all[var868].out) {
-                var chooser1All8: Array<tool.DecisionHelper.DecisionElement>;
+                var chooser1All8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooser1All8 = cast chooser1.all;
-                var var877: tool.DecisionHelper.DecisionElement;
+                var var877: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var877 = chooser1.all[var868];
                 var item15: Dynamic;
                 item15 = var877.item;
@@ -1035,26 +1035,26 @@ class BootlegBowman extends en.mob.BootlegBase {
                 } else {
                     var899 = false;
                 }
-                var chooser1All9: Array<tool.DecisionHelper.DecisionElement>;
+                var chooser1All9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooser1All9 = cast chooser1.all;
-                var var902: tool.DecisionHelper.DecisionElement;
+                var var902: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var902 = chooser1.all[var868];
                 var902.score += (var899 ? 10.0 : 0.0);
             }
         }
         for (var910 in 0...(chooser1.elementsCount)) {
-            var chooser1All10: Array<tool.DecisionHelper.DecisionElement>;
+            var chooser1All10: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             chooser1All10 = cast chooser1.all;
             if (!chooser1.all[var910].out) {
-                var chooser1All11: Array<tool.DecisionHelper.DecisionElement>;
+                var chooser1All11: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooser1All11 = cast chooser1.all;
-                var var919: tool.DecisionHelper.DecisionElement;
+                var var919: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var919 = chooser1.all[var910];
                 var score4: Float;
                 score4 = var919.score;
-                var chooser1All12: Array<tool.DecisionHelper.DecisionElement>;
+                var chooser1All12: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooser1All12 = cast chooser1.all;
-                var var70: tool.DecisionHelper.DecisionElement;
+                var var70: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var70 = chooser1.all[var910];
                 var item17: Dynamic;
                 item17 = var70.item;
@@ -1062,19 +1062,19 @@ class BootlegBowman extends en.mob.BootlegBase {
             }
         }
         for (var934 in 0...(chooser1.elementsCount)) {
-            var chooser1All13: Array<tool.DecisionHelper.DecisionElement>;
+            var chooser1All13: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             chooser1All13 = cast chooser1.all;
             if (!chooser1.all[var934].out) {
-                var chooser1All14: Array<tool.DecisionHelper.DecisionElement>;
+                var chooser1All14: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooser1All14 = cast chooser1.all;
-                var var943: tool.DecisionHelper.DecisionElement;
+                var var943: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var943 = chooser1.all[var934];
                 var item18: Dynamic;
                 item18 = var943.item;
                 var943.item;
-                var chooser1All15: Array<tool.DecisionHelper.DecisionElement>;
+                var chooser1All15: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 chooser1All15 = cast chooser1.all;
-                var var950: tool.DecisionHelper.DecisionElement;
+                var var950: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var950 = chooser1.all[var934];
                 var950.score += Math.random();
             }

@@ -457,7 +457,7 @@ class Greenhouse extends level.LevelStruct {
         }
         var ghFarRight: Pkg_level_struct_Greenhouse_GreenhouseData = this.rightGreenhouses[this.rightGreenhouses.length - 1];
         var ghFarLeft: Pkg_level_struct_Greenhouse_GreenhouseData = this.leftGreenhouses[this.leftGreenhouses.length - 1];
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pool : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pool : Array<Dynamic>));
         for (var83 in 0...dh.elementsCount) {
             var var24: Bool;
             if (!dh.all[var83].out) {
@@ -533,7 +533,7 @@ class Greenhouse extends level.LevelStruct {
             if (!dh.all[var227].out) {
                 var item5: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
                 item5 = dh.all[var227].item;
-                var var243: tool.DecisionHelper.DecisionElement;
+                var var243: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var243 = dh.all[var227];
                 var243.score += item5.gh.getDepthOf(item5.gh.getMazeNode(item5.node)) * 10;
             }
@@ -542,7 +542,7 @@ class Greenhouse extends level.LevelStruct {
             if (!dh.all[var256].out) {
                 var item6: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
                 item6 = dh.all[var256].item;
-                var var272: tool.DecisionHelper.DecisionElement;
+                var var272: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var272 = dh.all[var256];
                 var272.score += (item6.gh == ghFarRight && item6.gh.get_rightRooms().indexOf(item6.node, null) != -1 ? 5.0 : 0.0);
             }
@@ -551,14 +551,14 @@ class Greenhouse extends level.LevelStruct {
             if (!dh.all[var286].out) {
                 var item7: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; };
                 item7 = dh.all[var286].item;
-                var var302: tool.DecisionHelper.DecisionElement;
+                var var302: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var302 = dh.all[var286];
                 var302.score += (item7.gh == ghFarLeft && item7.gh.get_leftRooms().indexOf(item7.node, null) != -1 ? 5.0 : 0.0);
             }
         }
         for (var317 in 0...dh.elementsCount) {
             if (!dh.all[var317].out) {
-                var var326: tool.DecisionHelper.DecisionElement;
+                var var326: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var326 = dh.all[var317];
                 var item9: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = dh.all[var317].item;
                 var rng2: Rand;
@@ -617,13 +617,14 @@ class Greenhouse extends level.LevelStruct {
     }
 
     public function replaceDeadEnd(type: String, scoreFunction: ((RoomNode) -> Float)): RoomNode {
+        var checkedSelf: level.LevelStruct = this;
         var toChoose: Array<RoomNode>;
         if (this.deadends.length > 0) {
             toChoose = cast this.deadends;
         } else {
             toChoose = ([] : Array<RoomNode>);
             for (var14 in this.all) {
-                if (var14 != super.getId("exit") && !var14.isInZBranch() && var14.rType == "Combat" && var14.group == 75 && var14.zChildren.length == 0) {
+                if (var14 != checkedSelf.getId("exit") && !var14.isInZBranch() && var14.rType == "Combat" && var14.group == 75 && var14.zChildren.length == 0) {
                     toChoose.push(var14);
                 }
             }
@@ -644,21 +645,12 @@ class Greenhouse extends level.LevelStruct {
         }
         score /= this.replacedRoom.length;
         var arg0Rng: Rand = this.rng;
-        var var26: Float = (arg0Rng.seed * 16807.0) % 2147483647.0;
-        arg0Rng.seed = var26;
-        score += ((Std.int(var26) & 1073741823) : Int) % 10007 / 10007.0;
+        score += arg0Rng.rand();
         return score;
     };
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast toChoose : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var61 in 0...dhElementsCount) {
-            if (!dh.all[var61].out) {
-                var var67: tool.DecisionHelper.DecisionElement;
-                var67 = dh.all[var61];
-                var67.score += scoreFunction(dh.all[var61].item);
-            }
-        }
+        var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast toChoose : Array<RoomNode>));
+        dh.score(function(element1) return scoreFunction(element1));
         var chosen: RoomNode = dh.getBest();
         chosen.rType = type;
         if (chosen.children.length == 0 && type == "HealPotion") {

@@ -526,15 +526,11 @@ class LootGen {
                         var var300: Int;
                         var300 = ceilY - 1;
                         var var50: Bool;
-                        if (cx1 >= 0 && cx1 < pfLMap11.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap11.hei) {
-                            if (pfLMap11.collisions[cx1 + var300 * pfLMap11.wid] & 8 != 0) {
-                                if (cx1 < 0 || cx1 >= pfLMap11.wid || var300 + 1 < 0 || var300 + 1 >= pfLMap11.hei || pfLMap11.collisions[cx1 + (var300 + 1) * pfLMap11.wid] & 1 != 0) {
-                                    var50 = cx1 >= 0 && cx1 < pfLMap11.wid && var300 - 1 >= 0 && var300 - 1 < pfLMap11.hei && pfLMap11.collisions[cx1 + (var300 - 1) * pfLMap11.wid] & 512 != 0;
-                                } else {
-                                    var50 = true;
-                                }
+                        if ((cx1 >= 0 && cx1 < pfLMap11.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap11.hei) && (pfLMap11.collisions[cx1 + var300 * pfLMap11.wid] & 8 != 0)) {
+                            if (pfLMap11.hasColl(cx1, var300 + 1)) {
+                                var50 = ({ var probeY: Int = var300 - 1; cx1 >= 0 && cx1 < pfLMap11.wid && probeY >= 0 && probeY < pfLMap11.hei && pfLMap11.collisions[cx1 + probeY * pfLMap11.wid] & 512 != 0; });
                             } else {
-                                var50 = false;
+                                var50 = true;
                             }
                         } else {
                             var50 = false;
@@ -547,15 +543,11 @@ class LootGen {
                             var353 = cx1 - 1;
                             var var355: Int;
                             var355 = ceilY - 1;
-                            if (var353 >= 0 && var353 < pfLMap5.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap5.hei) {
-                                if (pfLMap5.collisions[var353 + var355 * pfLMap5.wid] & 8 != 0) {
-                                    if (var353 < 0 || var353 >= pfLMap5.wid || var355 + 1 < 0 || var355 + 1 >= pfLMap5.hei || pfLMap5.collisions[var353 + (var355 + 1) * pfLMap5.wid] & 1 != 0) {
-                                        var54 = var353 >= 0 && var353 < pfLMap5.wid && var355 - 1 >= 0 && var355 - 1 < pfLMap5.hei && pfLMap5.collisions[var353 + (var355 - 1) * pfLMap5.wid] & 512 != 0;
-                                    } else {
-                                        var54 = true;
-                                    }
+                            if ((var353 >= 0 && var353 < pfLMap5.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap5.hei) && (pfLMap5.collisions[var353 + var355 * pfLMap5.wid] & 8 != 0)) {
+                                if (pfLMap5.hasColl(var353, var355 + 1)) {
+                                    var54 = ({ var probeY: Int = var355 - 1; var353 >= 0 && var353 < pfLMap5.wid && probeY >= 0 && probeY < pfLMap5.hei && pfLMap5.collisions[var353 + probeY * pfLMap5.wid] & 512 != 0; });
                                 } else {
-                                    var54 = false;
+                                    var54 = true;
                                 }
                             } else {
                                 var54 = false;
@@ -571,15 +563,11 @@ class LootGen {
                             var409 = cx1 + 1;
                             var var411: Int;
                             var411 = ceilY - 1;
-                            if (var409 >= 0 && var409 < pfLMap12.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap12.hei) {
-                                if (pfLMap12.collisions[var409 + var411 * pfLMap12.wid] & 8 != 0) {
-                                    if (var409 < 0 || var409 >= pfLMap12.wid || var411 + 1 < 0 || var411 + 1 >= pfLMap12.hei || pfLMap12.collisions[var409 + (var411 + 1) * pfLMap12.wid] & 1 != 0) {
-                                        var56 = var409 >= 0 && var409 < pfLMap12.wid && var411 - 1 >= 0 && var411 - 1 < pfLMap12.hei && pfLMap12.collisions[var409 + (var411 - 1) * pfLMap12.wid] & 512 != 0;
-                                    } else {
-                                        var56 = true;
-                                    }
+                            if ((var409 >= 0 && var409 < pfLMap12.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap12.hei) && (pfLMap12.collisions[var409 + var411 * pfLMap12.wid] & 8 != 0)) {
+                                if (pfLMap12.hasColl(var409, var411 + 1)) {
+                                    var56 = ({ var probeY: Int = var411 - 1; var409 >= 0 && var409 < pfLMap12.wid && probeY >= 0 && probeY < pfLMap12.hei && pfLMap12.collisions[var409 + probeY * pfLMap12.wid] & 512 != 0; });
                                 } else {
-                                    var56 = false;
+                                    var56 = true;
                                 }
                             } else {
                                 var56 = false;
@@ -598,15 +586,8 @@ class LootGen {
                         var var484: Int;
                         var var485: Int;
                         var var57: Bool;
-                        if (cx1 >= 0 && cx1 < pfLMap13.wid && pfWalkY3 >= 0 && pfWalkY3 < pfLMap13.hei) {
-                            if (pfLMap13.collisions[cx1 + pfWalkY3 * pfLMap13.wid] & 16 == 0) {
-                                var52 = pf.lMap;
-                                var484 = cx1 - 1;
-                                var485 = pf.walkY;
-                                var57 = var484 >= 0 && var484 < var52.wid && var485 >= 0 && var485 < var52.hei && var52.collisions[var484 + var485 * var52.wid] & 16 != 0;
-                            } else {
-                                var57 = true;
-                            }
+                        if ((cx1 >= 0 && cx1 < pfLMap13.wid && pfWalkY3 >= 0 && pfWalkY3 < pfLMap13.hei) && (pfLMap13.collisions[cx1 + pfWalkY3 * pfLMap13.wid] & 16 != 0)) {
+                            var57 = true;
                         } else {
                             var52 = pf.lMap;
                             var484 = cx1 - 1;
@@ -1634,43 +1615,43 @@ class LootGen {
     }
 
     public function addLevelDesignedLootOnMobs(): Void {
-        var dh: tool.DecisionHelper;
+        var dh: tool.DecisionHelper<Dynamic>;
         var item3: { var m: Mob; var r: Room; };
         var var58: Bool;
-        var var76: tool.DecisionHelper.DecisionElement;
+        var var76: tool.DecisionHelper.DecisionElement<Dynamic>;
         var rseed2: Rand;
         var var88: Float;
-        var var107: tool.DecisionHelper.DecisionElement;
+        var var107: tool.DecisionHelper.DecisionElement<Dynamic>;
         var mob: { var m: Mob; var r: Room; };
         var item: tool.InventItem;
-        var dh1: tool.DecisionHelper;
+        var dh1: tool.DecisionHelper<Dynamic>;
         var item4: { var m: Mob; var r: Room; };
         var var158: Bool;
-        var var176: tool.DecisionHelper.DecisionElement;
+        var var176: tool.DecisionHelper.DecisionElement<Dynamic>;
         var rseed3: Rand;
         var var191: Float;
-        var var213: tool.DecisionHelper.DecisionElement;
+        var var213: tool.DecisionHelper.DecisionElement<Dynamic>;
         var dh1ElementsCount4: Int;
         var item5: { var m: Mob; var r: Room; };
         var var280: Bool;
-        var var298: tool.DecisionHelper.DecisionElement;
+        var var298: tool.DecisionHelper.DecisionElement<Dynamic>;
         var rseed4: Rand;
         var var313: Float;
-        var var335: tool.DecisionHelper.DecisionElement;
+        var var335: tool.DecisionHelper.DecisionElement<Dynamic>;
         var dh11ElementsCount4: Int;
         var item6: { var m: Mob; var r: Room; };
         var var403: Bool;
-        var var421: tool.DecisionHelper.DecisionElement;
+        var var421: tool.DecisionHelper.DecisionElement<Dynamic>;
         var rseed5: Rand;
         var var436: Float;
-        var var458: tool.DecisionHelper.DecisionElement;
+        var var458: tool.DecisionHelper.DecisionElement<Dynamic>;
         var dhElementsCount7: Int;
         var item7: { var m: Mob; var r: Room; };
         var var542: Bool;
-        var var560: tool.DecisionHelper.DecisionElement;
+        var var560: tool.DecisionHelper.DecisionElement<Dynamic>;
         var rseed6: Rand;
         var var575: Float;
-        var var597: tool.DecisionHelper.DecisionElement;
+        var var597: tool.DecisionHelper.DecisionElement<Dynamic>;
         var selectedMob: { var m: Mob; var r: Room; };
         var dh1ElementsCount8: Int;
         if (this.lInfos.id == "PrisonDepths" || this.lInfos.id == "PrisonCorrupt") {
@@ -1758,7 +1739,7 @@ class LootGen {
                     }
                 }
             }
-            var dh11: tool.DecisionHelper = new tool.DecisionHelper((cast this.mobs : Array<Dynamic>));
+            var dh11: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.mobs : Array<Dynamic>));
             var dh11ElementsCount: Int = dh11.elementsCount;
             for (var261 in 0...dh11ElementsCount) {
                 if (!dh11.all[var261].out) {
@@ -1907,25 +1888,25 @@ class LootGen {
         var var20: String;
         var var22: ((Dynamic, Dynamic) -> Int);
         var var26: Bool;
-        var dhAll: Array<tool.DecisionHelper.DecisionElement>;
-        var dhAll2: Array<tool.DecisionHelper.DecisionElement>;
-        var var199: tool.DecisionHelper.DecisionElement;
+        var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var199: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item7: Dynamic;
         var item8: Room;
-        var dhAll3: Array<tool.DecisionHelper.DecisionElement>;
-        var dhAll4: Array<tool.DecisionHelper.DecisionElement>;
-        var dhAll5: Array<tool.DecisionHelper.DecisionElement>;
-        var var220: tool.DecisionHelper.DecisionElement;
+        var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var220: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item9: Dynamic;
         var item10: Room;
         var var36: Bool;
-        var dhAll6: Array<tool.DecisionHelper.DecisionElement>;
-        var var229: tool.DecisionHelper.DecisionElement;
-        var dhAll7: Array<tool.DecisionHelper.DecisionElement>;
-        var dhAll8: Array<tool.DecisionHelper.DecisionElement>;
-        var var242: tool.DecisionHelper.DecisionElement;
-        var dhAll9: Array<tool.DecisionHelper.DecisionElement>;
-        var var37: tool.DecisionHelper.DecisionElement;
+        var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var229: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var242: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var37: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item11: Dynamic;
         var rseed3: Rand;
         var seed2: Float;
@@ -2275,32 +2256,32 @@ class LootGen {
         var var1780: { var c: Int; var icon: h2d.Tile; var str: String; };
         var var39120: tool.InventItem;
         var var1819: Array<Room>;
-        var dh1: tool.DecisionHelper;
+        var dh1: tool.DecisionHelper<Dynamic>;
         var dh1ElementsCount: Int;
-        var dh1All: Array<tool.DecisionHelper.DecisionElement>;
-        var var1824: tool.DecisionHelper.DecisionElement;
+        var dh1All: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var1824: tool.DecisionHelper.DecisionElement<Dynamic>;
         var array3: hl.NativeArray<Dynamic>;
-        var dh1All2: Array<tool.DecisionHelper.DecisionElement>;
-        var var1829: tool.DecisionHelper.DecisionElement;
+        var dh1All2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var1829: tool.DecisionHelper.DecisionElement<Dynamic>;
         var array4: hl.NativeArray<Dynamic>;
         var item12: Dynamic;
         var item13: Room;
         var spawnDistance2: Int;
         var var1840: Bool;
-        var dh1All3: Array<tool.DecisionHelper.DecisionElement>;
-        var var1842: tool.DecisionHelper.DecisionElement;
+        var dh1All3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var1842: tool.DecisionHelper.DecisionElement<Dynamic>;
         var array5: hl.NativeArray<Dynamic>;
         var dh1ElementsCount2: Int;
-        var dh1All4: Array<tool.DecisionHelper.DecisionElement>;
-        var var1850: tool.DecisionHelper.DecisionElement;
+        var dh1All4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var1850: tool.DecisionHelper.DecisionElement<Dynamic>;
         var array6: hl.NativeArray<Dynamic>;
-        var dh1All5: Array<tool.DecisionHelper.DecisionElement>;
-        var var1855: tool.DecisionHelper.DecisionElement;
+        var dh1All5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var1855: tool.DecisionHelper.DecisionElement<Dynamic>;
         var array7: hl.NativeArray<Dynamic>;
         var item14: Dynamic;
         var item15: Room;
-        var dh1All6: Array<tool.DecisionHelper.DecisionElement>;
-        var var1861: tool.DecisionHelper.DecisionElement;
+        var dh1All6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var1861: tool.DecisionHelper.DecisionElement<Dynamic>;
         var array8: hl.NativeArray<Dynamic>;
         var score2: Float;
         var occupiedRooms2: haxe.ds.ObjectMap<Dynamic,Int>;
@@ -2310,14 +2291,14 @@ class LootGen {
         var var1871: Int;
         var var1872: Int;
         var dh1ElementsCount3: Int;
-        var dh1All7: Array<tool.DecisionHelper.DecisionElement>;
-        var var1879: tool.DecisionHelper.DecisionElement;
+        var dh1All7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var1879: tool.DecisionHelper.DecisionElement<Dynamic>;
         var array9: hl.NativeArray<Dynamic>;
-        var dh1All8: Array<tool.DecisionHelper.DecisionElement>;
-        var var1884: tool.DecisionHelper.DecisionElement;
+        var dh1All8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var1884: tool.DecisionHelper.DecisionElement<Dynamic>;
         var array10: hl.NativeArray<Dynamic>;
-        var dh1All9: Array<tool.DecisionHelper.DecisionElement>;
-        var var1888: tool.DecisionHelper.DecisionElement;
+        var dh1All9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var1888: tool.DecisionHelper.DecisionElement<Dynamic>;
         var array11: hl.NativeArray<Dynamic>;
         var item16: Dynamic;
         var rseed7: Rand;
@@ -2379,21 +2360,21 @@ class LootGen {
         var var2158: { var c: Int; var icon: h2d.Tile; var str: String; };
         var kind4: tool.InventItemKind;
         var var2236: Array<Room>;
-        var dh11: tool.DecisionHelper;
+        var dh11: tool.DecisionHelper<Dynamic>;
         var dh11ElementsCount: Int;
-        var dh11All2: Array<tool.DecisionHelper.DecisionElement>;
-        var dh11All3: Array<tool.DecisionHelper.DecisionElement>;
-        var var2246: tool.DecisionHelper.DecisionElement;
+        var dh11All2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var dh11All3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var2246: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item17: Dynamic;
-        var dh11All4: Array<tool.DecisionHelper.DecisionElement>;
+        var dh11All4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
         var dh11ElementsCount2: Int;
-        var dh11All5: Array<tool.DecisionHelper.DecisionElement>;
-        var dh11All6: Array<tool.DecisionHelper.DecisionElement>;
-        var var2267: tool.DecisionHelper.DecisionElement;
+        var dh11All5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var dh11All6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var2267: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item18: Dynamic;
         var item19: Room;
-        var dh11All7: Array<tool.DecisionHelper.DecisionElement>;
-        var var2273: tool.DecisionHelper.DecisionElement;
+        var dh11All7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var2273: tool.DecisionHelper.DecisionElement<Dynamic>;
         var score4: Float;
         var occupiedRooms4: haxe.ds.ObjectMap<Dynamic,Int>;
         var exists3: Bool;
@@ -2401,11 +2382,11 @@ class LootGen {
         var var2281: Null<Int>;
         var var2282: Float;
         var dh11ElementsCount3: Int;
-        var dh11All8: Array<tool.DecisionHelper.DecisionElement>;
-        var dh11All9: Array<tool.DecisionHelper.DecisionElement>;
-        var var2293: tool.DecisionHelper.DecisionElement;
-        var dh11All10: Array<tool.DecisionHelper.DecisionElement>;
-        var var2297: tool.DecisionHelper.DecisionElement;
+        var dh11All8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var dh11All9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var2293: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh11All10: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var2297: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item20: Dynamic;
         var rseed8: Rand;
         var seed6: Float;
@@ -2552,20 +2533,20 @@ class LootGen {
         var var2925: Dynamic;
         var id3: String;
         var var2929: Array<tool.InventItem>;
-        var dh11All: Array<tool.DecisionHelper.DecisionElement>;
-        var var2931: tool.DecisionHelper.DecisionElement;
-        var dh11All11: Array<tool.DecisionHelper.DecisionElement>;
-        var var2937: tool.DecisionHelper.DecisionElement;
+        var dh11All: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var2931: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh11All11: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var2937: tool.DecisionHelper.DecisionElement<Dynamic>;
         var score6: Float;
-        var dh11All12: Array<tool.DecisionHelper.DecisionElement>;
-        var var2943: tool.DecisionHelper.DecisionElement;
+        var dh11All12: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var2943: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item21: Dynamic;
-        var dh11All13: Array<tool.DecisionHelper.DecisionElement>;
-        var var2953: tool.DecisionHelper.DecisionElement;
-        var dh11All14: Array<tool.DecisionHelper.DecisionElement>;
-        var var2959: tool.DecisionHelper.DecisionElement;
-        var dh11All15: Array<tool.DecisionHelper.DecisionElement>;
-        var var2964: tool.DecisionHelper.DecisionElement;
+        var dh11All13: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var2953: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh11All14: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var2959: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh11All15: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var2964: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item22: Dynamic;
         var rseed13: Rand;
         var seed10: Float;
@@ -2663,20 +2644,20 @@ class LootGen {
         var var3312: Dynamic;
         var id4: String;
         var var3316: Array<tool.InventItem>;
-        var dh11All16: Array<tool.DecisionHelper.DecisionElement>;
-        var var3319: tool.DecisionHelper.DecisionElement;
-        var dh11All17: Array<tool.DecisionHelper.DecisionElement>;
-        var var3325: tool.DecisionHelper.DecisionElement;
+        var dh11All16: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3319: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh11All17: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3325: tool.DecisionHelper.DecisionElement<Dynamic>;
         var score7: Float;
-        var dh11All18: Array<tool.DecisionHelper.DecisionElement>;
-        var var3331: tool.DecisionHelper.DecisionElement;
+        var dh11All18: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3331: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item23: Dynamic;
-        var dh11All19: Array<tool.DecisionHelper.DecisionElement>;
-        var var3341: tool.DecisionHelper.DecisionElement;
-        var dh11All20: Array<tool.DecisionHelper.DecisionElement>;
-        var var3347: tool.DecisionHelper.DecisionElement;
-        var dh11All21: Array<tool.DecisionHelper.DecisionElement>;
-        var var3352: tool.DecisionHelper.DecisionElement;
+        var dh11All19: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3341: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh11All20: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3347: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh11All21: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3352: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item24: Dynamic;
         var rseed17: Rand;
         var seed14: Float;
@@ -2703,21 +2684,21 @@ class LootGen {
         var var3501: hl.NativeArray<Dynamic>;
         var var3502: Dynamic;
         var var3506: Array<tool.InventItem>;
-        var var3507: Array<tool.DecisionHelper.DecisionElement>;
-        var var3509: tool.DecisionHelper.DecisionElement;
-        var var3513: Array<tool.DecisionHelper.DecisionElement>;
-        var var3515: tool.DecisionHelper.DecisionElement;
+        var var3507: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3509: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var3513: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3515: tool.DecisionHelper.DecisionElement<Dynamic>;
         var var3518: Float;
-        var var3519: Array<tool.DecisionHelper.DecisionElement>;
-        var var3521: tool.DecisionHelper.DecisionElement;
+        var var3519: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3521: tool.DecisionHelper.DecisionElement<Dynamic>;
         var var3524: Dynamic;
         var var3525: tool.InventItem;
-        var var3529: Array<tool.DecisionHelper.DecisionElement>;
-        var var3531: tool.DecisionHelper.DecisionElement;
-        var var3535: Array<tool.DecisionHelper.DecisionElement>;
-        var var3537: tool.DecisionHelper.DecisionElement;
-        var var3540: Array<tool.DecisionHelper.DecisionElement>;
-        var var3542: tool.DecisionHelper.DecisionElement;
+        var var3529: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3531: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var3535: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3537: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var3540: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3542: tool.DecisionHelper.DecisionElement<Dynamic>;
         var var3545: Dynamic;
         var var3547: Rand;
         var var3548: Float;
@@ -2748,20 +2729,20 @@ class LootGen {
         var var3697: Dynamic;
         var id7: String;
         var var3700: Array<tool.InventItem>;
-        var dh11All22: Array<tool.DecisionHelper.DecisionElement>;
-        var var3703: tool.DecisionHelper.DecisionElement;
-        var dh11All23: Array<tool.DecisionHelper.DecisionElement>;
-        var var3709: tool.DecisionHelper.DecisionElement;
+        var dh11All22: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3703: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh11All23: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3709: tool.DecisionHelper.DecisionElement<Dynamic>;
         var score8: Float;
-        var dh11All24: Array<tool.DecisionHelper.DecisionElement>;
-        var var3715: tool.DecisionHelper.DecisionElement;
+        var dh11All24: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3715: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item25: Dynamic;
-        var dh11All25: Array<tool.DecisionHelper.DecisionElement>;
-        var var3724: tool.DecisionHelper.DecisionElement;
-        var dh11All26: Array<tool.DecisionHelper.DecisionElement>;
-        var var3730: tool.DecisionHelper.DecisionElement;
-        var dh11All27: Array<tool.DecisionHelper.DecisionElement>;
-        var var3735: tool.DecisionHelper.DecisionElement;
+        var dh11All25: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3724: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh11All26: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3730: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh11All27: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3735: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item26: Dynamic;
         var rseed18: Rand;
         var seed15: Float;
@@ -2791,21 +2772,21 @@ class LootGen {
         var var3894: hl.NativeArray<Dynamic>;
         var var3895: Dynamic;
         var var3899: Array<tool.InventItem>;
-        var var3900: Array<tool.DecisionHelper.DecisionElement>;
-        var var3902: tool.DecisionHelper.DecisionElement;
-        var var3906: Array<tool.DecisionHelper.DecisionElement>;
-        var var3908: tool.DecisionHelper.DecisionElement;
+        var var3900: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3902: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var3906: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3908: tool.DecisionHelper.DecisionElement<Dynamic>;
         var var3911: Float;
-        var var3912: Array<tool.DecisionHelper.DecisionElement>;
-        var var3914: tool.DecisionHelper.DecisionElement;
+        var var3912: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3914: tool.DecisionHelper.DecisionElement<Dynamic>;
         var var3917: Dynamic;
         var var3918: tool.InventItem;
-        var var3922: Array<tool.DecisionHelper.DecisionElement>;
-        var var3924: tool.DecisionHelper.DecisionElement;
-        var var3928: Array<tool.DecisionHelper.DecisionElement>;
-        var var3930: tool.DecisionHelper.DecisionElement;
-        var var3933: Array<tool.DecisionHelper.DecisionElement>;
-        var var3935: tool.DecisionHelper.DecisionElement;
+        var var3922: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3924: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var3928: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3930: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var3933: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var3935: tool.DecisionHelper.DecisionElement<Dynamic>;
         var var3938: Dynamic;
         var var3940: Rand;
         var var3941: Float;
@@ -2923,7 +2904,7 @@ class LootGen {
             var26 = false;
         }
         if (var26 && this.lInfos.group != 3 && this.lInfos.group != 4 && (pr.Game.ME == null || !pr.Game.ME.isBossRush())) {
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.rooms : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.rooms : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var193 in 0...dhElementsCount) {
                 dhAll = cast dh.all;
@@ -8014,8 +7995,8 @@ class LootGen {
         var prevIiKind2: tool.InventItemKind;
         var var27: Bool;
         var var101: CustomGameData;
-        var var131: tool.DecisionHelper.DecisionElement;
-        var var153: tool.DecisionHelper.DecisionElement;
+        var var131: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var153: tool.DecisionHelper.DecisionElement<Dynamic>;
         var rseed2: Rand;
         var var167: Float;
         var var200: CustomGameData;
@@ -8131,7 +8112,7 @@ class LootGen {
         for (var117 in all) {
             allItems.push(tool.InventItem.fromItem(var117.id, null));
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast allItems : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast allItems : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var125 in 0...dhElementsCount) {
             if (!dh.all[var125].out) {
@@ -9143,7 +9124,7 @@ class LootGen {
                 pts.push({ pf: pf, pt: new tool.CPoint(cx, pf.walkY) });
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var211 in 0...dhElementsCount) {
             if (!dh.all[var211].out) {
@@ -9155,7 +9136,7 @@ class LootGen {
                 ptCx = item2.pt.cx;
                 var ptCy: Int;
                 ptCy = item2.pt.cy;
-                var var231: tool.DecisionHelper.DecisionElement;
+                var var231: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var231 = dh.all[var211];
                 var score2: Float;
                 score2 = var231.score;
@@ -9166,7 +9147,7 @@ class LootGen {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var250 in 0...dhElementsCount2) {
             if (!dh.all[var250].out) {
-                var var259: tool.DecisionHelper.DecisionElement;
+                var var259: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var259 = dh.all[var250];
                 var259.score += -(cast dh.all[var250].item : { var pf: Platform; var pt: tool.CPoint; }).pf.occupiedCount * 10;
             }
@@ -9174,7 +9155,7 @@ class LootGen {
         var dhElementsCount3: Int = dh.elementsCount;
         for (var277 in 0...dhElementsCount3) {
             if (!dh.all[var277].out) {
-                var var286: tool.DecisionHelper.DecisionElement;
+                var var286: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var286 = dh.all[var277];
                 var286.score += ((cast dh.all[var277].item : { var pf: Platform; var pt: tool.CPoint; }).pf.wid <= 3 ? 1.0 : 0.0);
             }
@@ -9182,7 +9163,7 @@ class LootGen {
         var dhElementsCount4: Int = dh.elementsCount;
         for (var304 in 0...dhElementsCount4) {
             if (!dh.all[var304].out) {
-                var var313: tool.DecisionHelper.DecisionElement;
+                var var313: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var313 = dh.all[var304];
                 var313.score += ((cast dh.all[var304].item : { var pf: Platform; var pt: tool.CPoint; }).pf.wid <= 4 ? 1.0 : 0.0);
             }
@@ -9190,7 +9171,7 @@ class LootGen {
         var dhElementsCount5: Int = dh.elementsCount;
         for (var331 in 0...dhElementsCount5) {
             if (!dh.all[var331].out) {
-                var var340: tool.DecisionHelper.DecisionElement;
+                var var340: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var340 = dh.all[var331];
                 var340.score += ((cast dh.all[var331].item : { var pf: Platform; var pt: tool.CPoint; }).pf.wid <= 6 ? 1.0 : 0.0);
             }
@@ -11292,13 +11273,13 @@ class LootGen {
                     altarRooms.push(var22);
                 }
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast altarRooms : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast altarRooms : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var82 in 0...dhElementsCount) {
                 if (!dh.all[var82].out) {
                     var item2: Room;
                     item2 = dh.all[var82].item;
-                    var var95: tool.DecisionHelper.DecisionElement;
+                    var var95: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var95 = dh.all[var82];
                     var95.score += (item2.spawnDistance <= 3 ? -5.0 : (item2.spawnDistance <= 4 ? -1.0 : 0.0));
                 }
@@ -11308,7 +11289,7 @@ class LootGen {
                 if (!dh.all[var106].out) {
                     var item3: Room;
                     item3 = dh.all[var106].item;
-                    var var122: tool.DecisionHelper.DecisionElement;
+                    var var122: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var122 = dh.all[var106];
                     var score2: Float;
                     score2 = var122.score;
@@ -11319,7 +11300,7 @@ class LootGen {
             var dhElementsCount3: Int = dh.elementsCount;
             for (var138 in 0...dhElementsCount3) {
                 if (!dh.all[var138].out) {
-                    var var147: tool.DecisionHelper.DecisionElement;
+                    var var147: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var147 = dh.all[var138];
                     dh.all[var138].item;
                     var rseed3: Rand;
@@ -11400,7 +11381,7 @@ class LootGen {
                     }
                 }
                 if (pts.length > 0) {
-                    var dh1: tool.DecisionHelper;
+                    var dh1: tool.DecisionHelper<Dynamic>;
                     dh1 = new tool.DecisionHelper((cast pts : Array<Dynamic>));
                     var dh1ElementsCount: Int;
                     dh1ElementsCount = dh1.elementsCount;
@@ -11408,7 +11389,7 @@ class LootGen {
                         if (!dh1.all[var262].out) {
                             var item4: { var pf: Platform; var x: Int; };
                             item4 = dh1.all[var262].item;
-                            var var278: tool.DecisionHelper.DecisionElement;
+                            var var278: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var278 = dh1.all[var262];
                             var278.score += (item4.pf.wid >= 6 && item4.pf.wid <= 15 ? 5.0 : 0.0);
                         }
@@ -11427,7 +11408,7 @@ class LootGen {
                             var308 = x2 - pf2.left;
                             var var314: Int;
                             var314 = pf2.left + pf2.wid - 1 - x2;
-                            var var317: tool.DecisionHelper.DecisionElement;
+                            var var317: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var317 = dh1.all[var291];
                             var score3: Float;
                             score3 = var317.score;
@@ -11439,7 +11420,7 @@ class LootGen {
                     dh1ElementsCount3 = dh1.elementsCount;
                     for (var327 in 0...dh1ElementsCount3) {
                         if (!dh1.all[var327].out) {
-                            var var336: tool.DecisionHelper.DecisionElement;
+                            var var336: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var336 = dh1.all[var327];
                             dh1.all[var327].item;
                             var rseed4: Rand;
@@ -12336,7 +12317,7 @@ class LootGen {
 
     public static function __anon_32439(lootRooms: __ClosureCtx_18053): Bool {
         var var35: h2d.Tile = cast null;
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast (switch (lootRooms) { case __ClosureCtx_18053.Ctx(__param, _, _, _, _): __param; }) : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast (switch (lootRooms) { case __ClosureCtx_18053.Ctx(__param, _, _, _, _): __param; }) : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var7 in 0...dhElementsCount) {
             if (!dh.all[var7].out && !(switch (lootRooms) { case __ClosureCtx_18053.Ctx(_, _, _, __param, _): __param; })(dh.all[var7].item)) {
@@ -12368,7 +12349,7 @@ class LootGen {
             var dhElementsCount3: Int = dh.elementsCount;
             for (var86 in 0...dhElementsCount3) {
                 if (!dh.all[var86].out) {
-                    var var94: tool.DecisionHelper.DecisionElement;
+                    var var94: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var94 = dh.all[var86];
                     var score2: Float;
                     score2 = var94.score;
@@ -12383,7 +12364,7 @@ class LootGen {
             if (!dh.all[var107].out) {
                 var item3: Room;
                 item3 = dh.all[var107].item;
-                var var123: tool.DecisionHelper.DecisionElement;
+                var var123: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var123 = dh.all[var107];
                 var score3: Float;
                 score3 = var123.score;
@@ -12394,7 +12375,7 @@ class LootGen {
         var dhElementsCount5: Int = dh.elementsCount;
         for (var140 in 0...dhElementsCount5) {
             if (!dh.all[var140].out) {
-                var var149: tool.DecisionHelper.DecisionElement;
+                var var149: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var149 = dh.all[var140];
                 var149.score += ((dh.all[var140].item : Room).spawnDistance <= 4 ? -5.0 : 0.0);
             }
@@ -12402,7 +12383,7 @@ class LootGen {
         var dhElementsCount6: Int = dh.elementsCount;
         for (var166 in 0...dhElementsCount6) {
             if (!dh.all[var166].out) {
-                var var175: tool.DecisionHelper.DecisionElement;
+                var var175: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var175 = dh.all[var166];
                 dh.all[var166].item;
                 var rseed2: Rand;

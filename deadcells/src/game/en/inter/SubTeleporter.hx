@@ -69,9 +69,9 @@ class SubTeleporter extends en.Interactive {
         var var214: Int;
         var var220: Int;
         var var221: Int;
-        var var250: tool.DecisionHelper.DecisionElement;
+        var var250: tool.DecisionHelper.DecisionElement<Dynamic>;
         var var261: Float;
-        var var281: tool.DecisionHelper.DecisionElement;
+        var var281: tool.DecisionHelper.DecisionElement<Dynamic>;
         var score2: Float;
         var item2: tool.CPoint;
         var cx2: Null<Float>;
@@ -101,7 +101,7 @@ class SubTeleporter extends en.Interactive {
         var cy7: Float;
         var e1Cx3: Float;
         var e1Cy3: Float;
-        var var404: tool.DecisionHelper.DecisionElement;
+        var var404: tool.DecisionHelper.DecisionElement<Dynamic>;
         var var421: Int;
         var var423: LevelMap;
         var e2Cx: Int;
@@ -113,7 +113,7 @@ class SubTeleporter extends en.Interactive {
         var cy8: Float;
         var e2Cx2: Float;
         var e2Cy2: Float;
-        var var467: tool.DecisionHelper.DecisionElement;
+        var var467: tool.DecisionHelper.DecisionElement<Dynamic>;
         if (searchInLevel) {
             for (r in pr.Game.ME.curLevel.map.rooms) {
                 for (m in (cast r.markers : Array<Marker>)) {
@@ -252,7 +252,7 @@ class SubTeleporter extends en.Interactive {
                 pts.push(new tool.CPoint(x1, super.get_pf().walkY));
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var243 in 0...dhElementsCount) {
             if (!dh.all[var243].out) {

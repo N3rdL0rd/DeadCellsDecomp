@@ -51,35 +51,10 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     public function setAction(act: Int): Void {
         var var19: Null<Int> = null;
         var var21: tool.MainKey;
-        var var15: tool.Controller.BindingProfiles;
-        var var39: Int;
-        var var25: Null<Int>;
-        var var43: Int;
-        var var23: tool.Controller.BindingProfiles;
-        var var48: Int;
-        var var28: Null<Int>;
-        var var52: Int;
-        var var55: tool.Controller.BindingProfiles;
-        var var64: Null<Int>;
-        var var68: tool.Controller.BindingProfiles;
-        var var72: Int;
-        var var77: Null<Int>;
-        var var81: tool.Controller.BindingProfiles;
-        var var85: Int;
-        var var90: Null<Int>;
         this.act = act;
         var controller2: tool.Controller = Boot.ME.controller;
         if (controller2.mainMode == tool.MainMode.MM_Gamepad) {
-            var var11: tool.Controller.BindingProfiles;
-            if (null == null) {
-                var11 = controller2.get_bindings();
-            } else {
-                if (cast(null, Bool)) {
-                    var11 = controller2.normalBindings;
-                } else {
-                    var11 = controller2.customBindings;
-                }
-            }
+            var var11: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
             var var2: Int = var11.padA[act];
             var var33: Null<Int>;
             if (var2 < 0) {
@@ -92,105 +67,37 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             if (var34 >= 0 && var34 < 28) {
                 var21 = tool.MainKey.MK_Gamepad(var19);
             } else {
-                if (null == null) {
-                    var15 = controller2.get_bindings();
-                } else {
-                    if (cast(null, Bool)) {
-                        var15 = controller2.normalBindings;
-                    } else {
-                        var15 = controller2.customBindings;
-                    }
-                }
-                var39 = var15.padB[act];
-                if (var39 < 0) {
-                    var25 = null;
-                } else {
-                    var25 = var39;
-                }
-                var43 = cast(var25, Int);
+                var var15: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
+                var var39: Int = var15.padB[act];
+                var var25: Null<Int> = (var39 < 0 ? null : var39);
+                var var43: Int = cast(var25, Int);
                 if (var43 >= 0 && var43 < 28) {
                     var21 = tool.MainKey.MK_Gamepad(var25);
                 } else {
-                    if (null == null) {
-                        var23 = controller2.get_bindings();
-                    } else {
-                        if (cast(null, Bool)) {
-                            var23 = controller2.normalBindings;
-                        } else {
-                            var23 = controller2.customBindings;
-                        }
-                    }
-                    var48 = var23.padC[act];
-                    if (var48 < 0) {
-                        var28 = null;
-                    } else {
-                        var28 = var48;
-                    }
-                    var52 = cast(var28, Int);
-                    if (var52 >= 0 && var52 < 28) {
-                        var21 = tool.MainKey.MK_Gamepad(var28);
-                    } else {
-                        var21 = tool.MainKey.MK_Gamepad(var33);
-                    }
+                    var var23: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
+                    var var48: Int = var23.padC[act];
+                    var var28: Null<Int> = (var48 < 0 ? null : var48);
+                    var var52: Int = cast(var28, Int);
+                    var21 = (var52 >= 0 && var52 < 28 ? tool.MainKey.MK_Gamepad(var28) : tool.MainKey.MK_Gamepad(var33));
                 }
             }
         } else {
-            if (null == null) {
-                var55 = controller2.get_bindings();
-            } else {
-                if (cast(null, Bool)) {
-                    var55 = controller2.normalBindings;
-                } else {
-                    var55 = controller2.customBindings;
-                }
-            }
+            var var55: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
             var var59: Int = var55.primary[act];
-            if (var59 < 0) {
-                var64 = null;
-            } else {
-                var64 = var59;
-            }
+            var var64: Null<Int> = (var59 < 0 ? null : var59);
             if (cast(var64, Int) >= 0) {
                 var21 = tool.MainKey.MK_Keyboard(var64);
             } else {
-                if (null == null) {
-                    var68 = controller2.get_bindings();
-                } else {
-                    if (cast(null, Bool)) {
-                        var68 = controller2.normalBindings;
-                    } else {
-                        var68 = controller2.customBindings;
-                    }
-                }
-                var72 = var68.secondary[act];
-                if (var72 < 0) {
-                    var77 = null;
-                } else {
-                    var77 = var72;
-                }
+                var var68: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
+                var var72: Int = var68.secondary[act];
+                var var77: Null<Int> = (var72 < 0 ? null : var72);
                 if (cast(var77, Int) >= 0) {
                     var21 = tool.MainKey.MK_Keyboard(var77);
                 } else {
-                    if (null == null) {
-                        var81 = controller2.get_bindings();
-                    } else {
-                        if (cast(null, Bool)) {
-                            var81 = controller2.normalBindings;
-                        } else {
-                            var81 = controller2.customBindings;
-                        }
-                    }
-                    var85 = var81.third[act];
-                    if (var85 < 0) {
-                        var90 = null;
-                    } else {
-                        var90 = var85;
-                    }
-                    if (cast(var90, Int) >= 0) {
-                        var21 = tool.MainKey.MK_Keyboard(var90);
-                    } else {
-                        var21 = tool.MainKey.MK_Keyboard(var64);
-                    }
+                    var var81: tool.Controller.BindingProfiles = (null == null ? controller2.get_bindings() : (cast(null, Bool) ? controller2.normalBindings : controller2.customBindings));
+                    var var85: Int = var81.third[act];
+                    var var90: Null<Int> = (var85 < 0 ? null : var85);
+                    var21 = (cast(var90, Int) >= 0 ? tool.MainKey.MK_Keyboard(var90) : tool.MainKey.MK_Keyboard(var64));
                 }
             }
         }

@@ -180,13 +180,13 @@ class PressurePlate extends en.Interactive {
         var var34: Bool;
         var e: Entity;
         if (this.triggerId == null) {
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var4 : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var4 : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var89 in 0...dhElementsCount) {
                 if (!dh.all[var89].out) {
                     var var36: Float;
                     var36 = this.cx - (dh.all[var89].item : Entity).cx;
-                    var var105: tool.DecisionHelper.DecisionElement;
+                    var var105: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var105 = dh.all[var89];
                     var105.score += -(var36 < 0.0 ? -var36 : var36);
                 }
@@ -196,7 +196,7 @@ class PressurePlate extends en.Interactive {
                 if (!dh.all[var112].out) {
                     var var128: Float;
                     var128 = this.cy - (dh.all[var112].item : Entity).cy;
-                    var var131: tool.DecisionHelper.DecisionElement;
+                    var var131: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var131 = dh.all[var112];
                     var131.score += -(var128 < 0.0 ? -var128 : var128) * 0.05;
                 }

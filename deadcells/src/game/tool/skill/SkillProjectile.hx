@@ -53,13 +53,13 @@ class SkillProjectile extends tool.skill.SkillEvent {
     }
 
     public override function trigger(overrideDir: Null<Int>): Void {
-        var bullet: en.Bullet = cast null;
+        var bullet: en.Bullet;
         var dir: Null<Int> = (overrideDir != null ? overrideDir : this.skill.owner.dir);
         var angOffset: Float = this.ang * 0.017453292519943295 * cast(dir, Int);
         var realAng: Float = (this.skill.owner.dir == 1 ? 0.0 : 3.14) - angOffset;
         var skillData: tool.atk.AttackData = this.skill.createAttackData();
         var typeId: String = this.type.id;
-        switch (typeId) {
+        switch ((typeId : SwitchCases.IdCase2)) {
             case "Custom":
                 bullet = this.spawnCustomBullet(skillData, realAng);
             case "Default":

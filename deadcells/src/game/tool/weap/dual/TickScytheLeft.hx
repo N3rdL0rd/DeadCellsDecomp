@@ -36,64 +36,12 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                 dist = 5;
                 this.owner._level.viewport.bumpAng(Math.PI / 2.0, cast 4);
                 var owner3: en.Hero = this.owner;
-                if (owner3._level != null) {
-                    var var14: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                    if (var14 != null) {
-                        var var71: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                        var cx2: Int;
-                        cx2 = owner3.cx;
-                        var var74: Int;
-                        var74 = owner3.cy + 1;
-                        var var99: LevelMap;
-                        var var101: Int;
-                        var var102: Int;
-                        if (var71.hasColl(cx2, var74)) {
-                            var yr3: Float;
-                            yr3 = owner3.yr;
-                            var var18: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                            var groundYr: Float;
-                            groundYr = var18.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
-                            if (yr3 >= groundYr && owner3.dy == 0.0) {
-                                var25 = true;
-                            } else {
-                                if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                                    if (owner3._level == null) {
-                                        var99 = null;
-                                    } else {
-                                        var99 = owner3._level.map;
-                                    }
-                                    var101 = owner3.cx;
-                                    var102 = owner3.cy;
-                                    var25 = var101 >= 0 && var101 < var99.wid && var102 >= 0 && var102 < var99.hei && var99.collisions[var101 + var102 * var99.wid] & 512 != 0;
-                                } else {
-                                    var25 = false;
-                                }
-                            }
-                        } else {
-                            if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                                if (owner3._level == null) {
-                                    var99 = null;
-                                } else {
-                                    var99 = owner3._level.map;
-                                }
-                                var101 = owner3.cx;
-                                var102 = owner3.cy;
-                                var25 = var101 >= 0 && var101 < var99.wid && var102 >= 0 && var102 < var99.hei && var99.collisions[var101 + var102 * var99.wid] & 512 != 0;
-                            } else {
-                                var25 = false;
-                            }
-                        }
-                    } else {
-                        var25 = false;
-                    }
-                } else {
-                    var25 = false;
-                }
+                var25 = owner3._level != null && (owner3._level == null ? null : owner3._level.map) != null && ((owner3._level == null ? null : owner3._level.map).hasColl(owner3.cx, owner3.cy + 1) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0 || !owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1 && ({ var slopeMap: LevelMap = (owner3._level == null ? null : owner3._level.map); var slopeX: Int = owner3.cx; var slopeY: Int = owner3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (var25) {
                     var var119: Int;
                     var119 = dist + 1;
                     for (x in 1...var119) {
-                        if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, false, null)) {
+                        if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, (null : Null<Int>))) {
                             var owner4: en.Hero;
                             owner4 = this.owner;
                             var owner5: en.Hero;
@@ -117,7 +65,7 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                             fx2.groundStones(var140, var24, null, 0.5);
                         }
                     }
-                    if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, false, null)) {
+                    if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, (null : Null<Int>))) {
                         var owner6: en.Hero;
                         owner6 = this.owner;
                         var owner7: en.Hero;
@@ -129,59 +77,8 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                 dist = 4;
                 this.owner._level.viewport.bumpAng(Math.PI / 2.0, cast 4);
                 var owner8: en.Hero = this.owner;
-                if (owner8._level != null) {
-                    var var190: LevelMap = (owner8._level == null ? null : owner8._level.map);
-                    if (var190 != null) {
-                        var var193: LevelMap = (owner8._level == null ? null : owner8._level.map);
-                        var cx5: Int;
-                        cx5 = owner8.cx;
-                        var var198: Int;
-                        var198 = owner8.cy + 1;
-                        var var231: LevelMap;
-                        var var233: Int;
-                        var var234: Int;
-                        if (var193.hasColl(cx5, var198)) {
-                            var yr4: Float;
-                            yr4 = owner8.yr;
-                            var var218: LevelMap = (owner8._level == null ? null : owner8._level.map);
-                            var24 = var218.getGroundYr(owner8.cx, owner8.cy, owner8.xr, owner8.yr);
-                            if (yr4 >= var24 && owner8.dy == 0.0) {
-                                var251 = true;
-                            } else {
-                                if (!owner8.ignoreSlopes && Math.abs(owner8.dy) < 0.1) {
-                                    if (owner8._level == null) {
-                                        var231 = null;
-                                    } else {
-                                        var231 = owner8._level.map;
-                                    }
-                                    var233 = owner8.cx;
-                                    var234 = owner8.cy;
-                                    var251 = var233 >= 0 && var233 < var231.wid && var234 >= 0 && var234 < var231.hei && var231.collisions[var233 + var234 * var231.wid] & 512 != 0;
-                                } else {
-                                    var251 = false;
-                                }
-                            }
-                        } else {
-                            if (!owner8.ignoreSlopes && Math.abs(owner8.dy) < 0.1) {
-                                if (owner8._level == null) {
-                                    var231 = null;
-                                } else {
-                                    var231 = owner8._level.map;
-                                }
-                                var233 = owner8.cx;
-                                var234 = owner8.cy;
-                                var251 = var233 >= 0 && var233 < var231.wid && var234 >= 0 && var234 < var231.hei && var231.collisions[var233 + var234 * var231.wid] & 512 != 0;
-                            } else {
-                                var251 = false;
-                            }
-                        }
-                    } else {
-                        var251 = false;
-                    }
-                } else {
-                    var251 = false;
-                }
-                if (var251 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, false, null)) {
+                var251 = owner8._level != null && (owner8._level == null ? null : owner8._level.map) != null && ((owner8._level == null ? null : owner8._level.map).hasColl(owner8.cx, owner8.cy + 1) && owner8.yr >= (owner8._level == null ? null : owner8._level.map).getGroundYr(owner8.cx, owner8.cy, owner8.xr, owner8.yr) && owner8.dy == 0.0 || !owner8.ignoreSlopes && Math.abs(owner8.dy) < 0.1 && ({ var slopeMap: LevelMap = (owner8._level == null ? null : owner8._level.map); var slopeX: Int = owner8.cx; var slopeY: Int = owner8.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                if (var251 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, (null : Null<Int>))) {
                     var owner9: en.Hero;
                     owner9 = this.owner;
                     var owner10: en.Hero;

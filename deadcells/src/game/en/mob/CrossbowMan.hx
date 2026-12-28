@@ -428,6 +428,8 @@ class CrossbowMan extends en.Mob {
     }
 
     public function explode(b: en.Bullet, ta: tool.atk.AttackData, te: Entity, isCritical: Null<Bool> = false): Void {
+        var pickFlag0: Bool = false;
+        var pickLimit: Null<Int> = null;
         var range: Null<Int>;
         this._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 24 * (cast(super.getOldSkillInfos("shoot").props.range, Int) : Int), 16701503, 9717936);
         this._level.viewport.shakeS(0.6, 0.2, 0.5);
@@ -532,7 +534,7 @@ class CrossbowMan extends en.Mob {
                     var183 = e1.cx - 1;
                     var e1Cy4: Int;
                     e1Cy4 = e1.cy;
-                    var194 = super.sightCheckCase(var183, e1.cy, false, null) || super.sightCheckCase(e1.cx + 1, e1.cy, false, null);
+                    var194 = super.sightCheckCase(var183, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                 } else {
                     var cx2: Int;
                     cx2 = this.cx;
@@ -574,7 +576,7 @@ class CrossbowMan extends en.Mob {
                     e1Hei2 = e1.hei;
                     var var238: Int;
                     var238 = Std.int((var231 - e1.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (pickLimit != null) {
                         var var239: Int;
                         var239 = var203;
                         var var57: Int;
@@ -599,21 +601,17 @@ class CrossbowMan extends en.Mob {
                                 var wid5: Int;
                                 wid5 = var241.wid;
                                 if (var241.collisions[var203 + var216 * var241.wid] & 4 == 0) {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (this._level == null) {
                                             var51 = null;
                                         } else {
                                             var51 = this._level.map;
                                         }
-                                        if (var203 >= 0 && var203 < var51.wid && var216 >= 0 && var216 < var51.hei) {
-                                            if (var51.collisions[var203 + var216 * var51.wid] & 8 != 0) {
-                                                if (var51.hasColl(var203, var216 + 1)) {
-                                                    var65 = var203 >= 0 && var203 < var51.wid && var216 - 1 >= 0 && var216 - 1 < var51.hei && var51.collisions[var203 + (var216 - 1) * var51.wid] & 512 != 0;
-                                                } else {
-                                                    var65 = true;
-                                                }
+                                        if ((var203 >= 0 && var203 < var51.wid && var216 >= 0 && var216 < var51.hei) && (var51.collisions[var203 + var216 * var51.wid] & 8 != 0)) {
+                                            if (var51.hasColl(var203, var216 + 1)) {
+                                                var65 = ({ var probeY: Int = var216 - 1; var203 >= 0 && var203 < var51.wid && probeY >= 0 && probeY < var51.hei && var51.collisions[var203 + probeY * var51.wid] & 512 != 0; });
                                             } else {
-                                                var65 = false;
+                                                var65 = true;
                                             }
                                         } else {
                                             var65 = false;
@@ -628,21 +626,17 @@ class CrossbowMan extends en.Mob {
                                 var65 = true;
                             }
                         } else {
-                            if (false) {
+                            if (pickFlag0) {
                                 if (this._level == null) {
                                     var51 = null;
                                 } else {
                                     var51 = this._level.map;
                                 }
-                                if (var203 >= 0 && var203 < var51.wid && var216 >= 0 && var216 < var51.hei) {
-                                    if (var51.collisions[var203 + var216 * var51.wid] & 8 != 0) {
-                                        if (var51.hasColl(var203, var216 + 1)) {
-                                            var65 = var203 >= 0 && var203 < var51.wid && var216 - 1 >= 0 && var216 - 1 < var51.hei && var51.collisions[var203 + (var216 - 1) * var51.wid] & 512 != 0;
-                                        } else {
-                                            var65 = true;
-                                        }
+                                if ((var203 >= 0 && var203 < var51.wid && var216 >= 0 && var216 < var51.hei) && (var51.collisions[var203 + var216 * var51.wid] & 8 != 0)) {
+                                    if (var51.hasColl(var203, var216 + 1)) {
+                                        var65 = ({ var probeY: Int = var216 - 1; var203 >= 0 && var203 < var51.wid && probeY >= 0 && probeY < var51.hei && var51.collisions[var203 + probeY * var51.wid] & 512 != 0; });
                                     } else {
-                                        var65 = false;
+                                        var65 = true;
                                     }
                                 } else {
                                     var65 = false;
@@ -655,7 +649,7 @@ class CrossbowMan extends en.Mob {
                         if (!var65) {
                             var var327: LevelMap = (this._level == null ? null : this._level.map);
                             var var329: Int;
-                            var329 = cast(null, Int);
+                            var329 = cast(pickLimit, Int);
                             var wid6: Int;
                             wid6 = var327.wid;
                             var var332: Int;
@@ -688,21 +682,17 @@ class CrossbowMan extends en.Mob {
                                     var wid8: Int;
                                     wid8 = var343.wid;
                                     if (var343.collisions[var225 + var238 * var343.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var63 = null;
                                             } else {
                                                 var63 = this._level.map;
                                             }
-                                            if (var225 >= 0 && var225 < var63.wid && var238 >= 0 && var238 < var63.hei) {
-                                                if (var63.collisions[var225 + var238 * var63.wid] & 8 != 0) {
-                                                    if (var63.hasColl(var225, var238 + 1)) {
-                                                        var71 = var225 >= 0 && var225 < var63.wid && var238 - 1 >= 0 && var238 - 1 < var63.hei && var63.collisions[var225 + (var238 - 1) * var63.wid] & 512 != 0;
-                                                    } else {
-                                                        var71 = true;
-                                                    }
+                                            if ((var225 >= 0 && var225 < var63.wid && var238 >= 0 && var238 < var63.hei) && (var63.collisions[var225 + var238 * var63.wid] & 8 != 0)) {
+                                                if (var63.hasColl(var225, var238 + 1)) {
+                                                    var71 = ({ var probeY: Int = var238 - 1; var225 >= 0 && var225 < var63.wid && probeY >= 0 && probeY < var63.hei && var63.collisions[var225 + probeY * var63.wid] & 512 != 0; });
                                                 } else {
-                                                    var71 = false;
+                                                    var71 = true;
                                                 }
                                             } else {
                                                 var71 = false;
@@ -717,21 +707,17 @@ class CrossbowMan extends en.Mob {
                                     var71 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (this._level == null) {
                                         var63 = null;
                                     } else {
                                         var63 = this._level.map;
                                     }
-                                    if (var225 >= 0 && var225 < var63.wid && var238 >= 0 && var238 < var63.hei) {
-                                        if (var63.collisions[var225 + var238 * var63.wid] & 8 != 0) {
-                                            if (var63.hasColl(var225, var238 + 1)) {
-                                                var71 = var225 >= 0 && var225 < var63.wid && var238 - 1 >= 0 && var238 - 1 < var63.hei && var63.collisions[var225 + (var238 - 1) * var63.wid] & 512 != 0;
-                                            } else {
-                                                var71 = true;
-                                            }
+                                    if ((var225 >= 0 && var225 < var63.wid && var238 >= 0 && var238 < var63.hei) && (var63.collisions[var225 + var238 * var63.wid] & 8 != 0)) {
+                                        if (var63.hasColl(var225, var238 + 1)) {
+                                            var71 = ({ var probeY: Int = var238 - 1; var225 >= 0 && var225 < var63.wid && probeY >= 0 && probeY < var63.hei && var63.collisions[var225 + probeY * var63.wid] & 512 != 0; });
                                         } else {
-                                            var71 = false;
+                                            var71 = true;
                                         }
                                     } else {
                                         var71 = false;
@@ -744,7 +730,7 @@ class CrossbowMan extends en.Mob {
                             if (!var71) {
                                 var var434: LevelMap = (this._level == null ? null : this._level.map);
                                 var var436: Int;
-                                var436 = cast(null, Int);
+                                var436 = cast(pickLimit, Int);
                                 var wid9: Int;
                                 wid9 = var434.wid;
                                 var var439: Int;
@@ -776,7 +762,7 @@ class CrossbowMan extends en.Mob {
                             var461 = (var457 < 0 ? -var457 : var457);
                             var var462: Bool;
                             var462 = var459 > var461;
-                            if (var459 > var461) {
+                            if (var462) {
                                 var239 = var216;
                                 var57 = var203;
                                 var58 = var238;
@@ -827,21 +813,17 @@ class CrossbowMan extends en.Mob {
                                             var wid10: Int;
                                             wid10 = var476.wid;
                                             if (var476.collisions[var76 + var474 * var476.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var509 = null;
                                                     } else {
                                                         var509 = this._level.map;
                                                     }
-                                                    if (var76 >= 0 && var76 < var509.wid && var474 >= 0 && var474 < var509.hei) {
-                                                        if (var509.collisions[var76 + var474 * var509.wid] & 8 != 0) {
-                                                            if (var509.hasColl(var76, var474 + 1)) {
-                                                                var85 = var76 >= 0 && var76 < var509.wid && var474 - 1 >= 0 && var474 - 1 < var509.hei && var509.collisions[var76 + (var474 - 1) * var509.wid] & 512 != 0;
-                                                            } else {
-                                                                var85 = true;
-                                                            }
+                                                    if ((var76 >= 0 && var76 < var509.wid && var474 >= 0 && var474 < var509.hei) && (var509.collisions[var76 + var474 * var509.wid] & 8 != 0)) {
+                                                        if (var509.hasColl(var76, var474 + 1)) {
+                                                            var85 = ({ var probeY: Int = var474 - 1; var76 >= 0 && var76 < var509.wid && probeY >= 0 && probeY < var509.hei && var509.collisions[var76 + probeY * var509.wid] & 512 != 0; });
                                                         } else {
-                                                            var85 = false;
+                                                            var85 = true;
                                                         }
                                                     } else {
                                                         var85 = false;
@@ -856,21 +838,17 @@ class CrossbowMan extends en.Mob {
                                             var85 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var509 = null;
                                             } else {
                                                 var509 = this._level.map;
                                             }
-                                            if (var76 >= 0 && var76 < var509.wid && var474 >= 0 && var474 < var509.hei) {
-                                                if (var509.collisions[var76 + var474 * var509.wid] & 8 != 0) {
-                                                    if (var509.hasColl(var76, var474 + 1)) {
-                                                        var85 = var76 >= 0 && var76 < var509.wid && var474 - 1 >= 0 && var474 - 1 < var509.hei && var509.collisions[var76 + (var474 - 1) * var509.wid] & 512 != 0;
-                                                    } else {
-                                                        var85 = true;
-                                                    }
+                                            if ((var76 >= 0 && var76 < var509.wid && var474 >= 0 && var474 < var509.hei) && (var509.collisions[var76 + var474 * var509.wid] & 8 != 0)) {
+                                                if (var509.hasColl(var76, var474 + 1)) {
+                                                    var85 = ({ var probeY: Int = var474 - 1; var76 >= 0 && var76 < var509.wid && probeY >= 0 && probeY < var509.hei && var509.collisions[var76 + probeY * var509.wid] & 512 != 0; });
                                                 } else {
-                                                    var85 = false;
+                                                    var85 = true;
                                                 }
                                             } else {
                                                 var85 = false;
@@ -883,7 +861,7 @@ class CrossbowMan extends en.Mob {
                                     if (!var85) {
                                         var var563: LevelMap = (this._level == null ? null : this._level.map);
                                         var var565: Int;
-                                        var565 = cast(null, Int);
+                                        var565 = cast(pickLimit, Int);
                                         var wid11: Int;
                                         wid11 = var563.wid;
                                         var var568: Int;
@@ -930,21 +908,17 @@ class CrossbowMan extends en.Mob {
                                             var wid13: Int;
                                             wid13 = var592.wid;
                                             if (var592.collisions[var590 + var76 * var592.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var628 = null;
                                                     } else {
                                                         var628 = this._level.map;
                                                     }
-                                                    if (var590 >= 0 && var590 < var628.wid && var76 >= 0 && var76 < var628.hei) {
-                                                        if (var628.collisions[var590 + var76 * var628.wid] & 8 != 0) {
-                                                            if (var628.hasColl(var590, var76 + 1)) {
-                                                                var683 = var590 >= 0 && var590 < var628.wid && var76 - 1 >= 0 && var76 - 1 < var628.hei && var628.collisions[var590 + (var76 - 1) * var628.wid] & 512 != 0;
-                                                            } else {
-                                                                var683 = true;
-                                                            }
+                                                    if ((var590 >= 0 && var590 < var628.wid && var76 >= 0 && var76 < var628.hei) && (var628.collisions[var590 + var76 * var628.wid] & 8 != 0)) {
+                                                        if (var628.hasColl(var590, var76 + 1)) {
+                                                            var683 = ({ var probeY: Int = var76 - 1; var590 >= 0 && var590 < var628.wid && probeY >= 0 && probeY < var628.hei && var628.collisions[var590 + probeY * var628.wid] & 512 != 0; });
                                                         } else {
-                                                            var683 = false;
+                                                            var683 = true;
                                                         }
                                                     } else {
                                                         var683 = false;
@@ -959,21 +933,17 @@ class CrossbowMan extends en.Mob {
                                             var683 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var628 = null;
                                             } else {
                                                 var628 = this._level.map;
                                             }
-                                            if (var590 >= 0 && var590 < var628.wid && var76 >= 0 && var76 < var628.hei) {
-                                                if (var628.collisions[var590 + var76 * var628.wid] & 8 != 0) {
-                                                    if (var628.hasColl(var590, var76 + 1)) {
-                                                        var683 = var590 >= 0 && var590 < var628.wid && var76 - 1 >= 0 && var76 - 1 < var628.hei && var628.collisions[var590 + (var76 - 1) * var628.wid] & 512 != 0;
-                                                    } else {
-                                                        var683 = true;
-                                                    }
+                                            if ((var590 >= 0 && var590 < var628.wid && var76 >= 0 && var76 < var628.hei) && (var628.collisions[var590 + var76 * var628.wid] & 8 != 0)) {
+                                                if (var628.hasColl(var590, var76 + 1)) {
+                                                    var683 = ({ var probeY: Int = var76 - 1; var590 >= 0 && var590 < var628.wid && probeY >= 0 && probeY < var628.hei && var628.collisions[var590 + probeY * var628.wid] & 512 != 0; });
                                                 } else {
-                                                    var683 = false;
+                                                    var683 = true;
                                                 }
                                             } else {
                                                 var683 = false;
@@ -986,7 +956,7 @@ class CrossbowMan extends en.Mob {
                                     if (!var683) {
                                         var var685: LevelMap = (this._level == null ? null : this._level.map);
                                         var var687: Int;
-                                        var687 = cast(null, Int);
+                                        var687 = cast(pickLimit, Int);
                                         var wid14: Int;
                                         wid14 = var685.wid;
                                         var var690: Int;
@@ -1025,7 +995,7 @@ class CrossbowMan extends en.Mob {
                         var712 = var225;
                         var var713: Int;
                         var713 = var238;
-                        var var88: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                        var var88: ((Int, Int) -> Bool) = (pickFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var88(var203, var216) && var88(var225, var238)) {
                             var var717: Int;
                             var717 = var238 - var216;
@@ -1037,7 +1007,7 @@ class CrossbowMan extends en.Mob {
                             var722 = (var718 < 0 ? -var718 : var718);
                             var var723: Bool;
                             var723 = var720 > var722;
-                            if (var720 > var722) {
+                            if (var723) {
                                 var710 = var216;
                                 var711 = var203;
                                 var712 = var238;
@@ -1121,6 +1091,7 @@ class CrossbowMan extends en.Mob {
                 }
                 Std.downcast(oldSkill2, tool.skill.OldMobSkill).playHitSfx(null, null);
                 if (!Std.is(e1, en.Mob)) {
+                    var var783Checked: Int = e1.cx;
                     var var783: Int;
                     if (e1 == null) {
                         var783 = b.dir;
@@ -1139,7 +1110,11 @@ class CrossbowMan extends en.Mob {
                         e1Cx8 = e1.cx;
                         var e1Xr3: Float;
                         e1Xr3 = e1.xr;
-                        var783 = ((e1Cx8 + e1.xr) * 24.0 < var787 * 24.0 ? -1 : 1);
+                        if ((e1Cx8 + e1.xr) * 24.0 < var787 * 24.0) {
+                            var783 = -1;
+                        } else {
+                            var783 = 1;
+                        }
                     }
                     var var802: Float;
                     var802 = var783 * (0.4 + Math.random() * 0.19999999999999996);

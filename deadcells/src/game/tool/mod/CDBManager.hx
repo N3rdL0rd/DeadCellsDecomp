@@ -39,7 +39,15 @@ class CDBManager {
                 this.parseOverloadedCDB(function(_subDirName: String, _entry: hxd.fmt.pak.FileSystem.PakEntry, _additionalData: String): Bool {
         filesContent.set(_subDirName + _entry.name, { content: _entry.getBytes().toString(), additionalData: _additionalData });
         return true;
-    }, (__lam0: String, __lam1: hxd.fmt.pak.FileSystem.PakEntry) -> __anon_35997(__ClosureCtx_22254.Ctx(filesContent, fileTree), __lam0, __lam1), filesContent);
+    }, function(__lam0: String, __lam1: hxd.fmt.pak.FileSystem.PakEntry): Bool {
+        var key: String = (__lam0 == "" ? "" : __lam0.substring(0, __lam0.length - 1));
+        if (!fileTree.exists(key)) {
+            fileTree.set(key, ([] : Array<String>));
+        }
+        (cast fileTree : haxe.ds.StringMap<Array<String>>).get(key).push(__lam1.name);
+        filesContent.set((__lam0 + __lam1.name), { content: __lam1.getBytes().toString(), additionalData: "" });
+        return true;
+    }, filesContent);
                 jsonStr = this.collapse(filesContent, fileTree);
             } catch (var15:Dynamic) {
                 tool.ErrorHandler.reportError(var15);

@@ -236,7 +236,7 @@ class Pitcher extends en.Mob {
                 tiles.push(new tool.CPoint(this.cx + x, this.cy - y));
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast tiles : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast tiles : Array<Dynamic>));
         for (var61 in 0...(dh.elementsCount)) {
             var var36: Bool;
             if (!dh.all[var61].out) {
@@ -353,28 +353,28 @@ class Pitcher extends en.Mob {
         }
         for (var256 in 0...(dh.elementsCount)) {
             if (!dh.all[var256].out) {
-                var var265: tool.DecisionHelper.DecisionElement;
+                var var265: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var265 = dh.all[var256];
                 var265.score += (hasPlant(dh.all[var256].item) ? 5.0 : 0.0);
             }
         }
         for (var280 in 0...(dh.elementsCount)) {
             if (!dh.all[var280].out) {
-                var var289: tool.DecisionHelper.DecisionElement;
+                var var289: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var289 = dh.all[var280];
                 var289.score += (hasSpikerZone(dh.all[var280].item) ? 4.0 : 0.0);
             }
         }
         for (var305 in 0...(dh.elementsCount)) {
             if (!dh.all[var305].out) {
-                var var314: tool.DecisionHelper.DecisionElement;
+                var var314: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var314 = dh.all[var305];
                 var314.score += (this.getSpikedSatyrNearby(dh.all[var305].item) != null ? 3.0 : 0.0);
             }
         }
         for (var330 in 0...(dh.elementsCount)) {
             if (!dh.all[var330].out) {
-                var var339: tool.DecisionHelper.DecisionElement;
+                var var339: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var339 = dh.all[var330];
                 var339.score += (hasSpikes(dh.all[var330].item) ? 2.0 : 0.0);
             }
@@ -382,7 +382,7 @@ class Pitcher extends en.Mob {
         for (var355 in 0...(dh.elementsCount)) {
             if (!dh.all[var355].out) {
                 dh.all[var355].item;
-                var var371: tool.DecisionHelper.DecisionElement;
+                var var371: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var371 = dh.all[var355];
                 var371.score += Math.random() * 3.0;
             }
@@ -399,7 +399,7 @@ class Pitcher extends en.Mob {
                 var410 = item6.cx + 0.5;
                 var var414: Float;
                 var414 = item6.cy + 0.5;
-                var var417: tool.DecisionHelper.DecisionElement;
+                var var417: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var417 = dh.all[var381];
                 var417.score += Math.sqrt((var398 - var410) * (var398 - var410) + (var406 - var414) * (var406 - var414)) * 0.1;
             }
@@ -534,7 +534,7 @@ class Pitcher extends en.Mob {
         this.grabHardyAtk.dynOnChargeStart = function() {
         var item2: en.mob.ThrowableMushroom;
         var var53: Bool;
-        var var116: tool.DecisionHelper.DecisionElement;
+        var var116: tool.DecisionHelper.DecisionElement<Dynamic>;
         var score2: Float;
         var item3: en.mob.ThrowableMushroom;
         var var23: Float;
@@ -542,10 +542,10 @@ class Pitcher extends en.Mob {
         var var137: Float;
         var var143: Float;
         var var151: Float;
-        var var172: tool.DecisionHelper.DecisionElement;
-        var var206: tool.DecisionHelper.DecisionElement;
+        var var172: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var206: tool.DecisionHelper.DecisionElement<Dynamic>;
         var var216: Int;
-        var dHardy: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this._level.entitiesByClass, 55332) : Array<en.mob.ThrowableMushroom.NunchuckThrowableMushroom>));
+        var dHardy: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pr.Level.inlineL41(this._level.entitiesByClass, 55332) : Array<en.mob.ThrowableMushroom.NunchuckThrowableMushroom>));
         var dHardyElementsCount: Int = dHardy.elementsCount;
         for (var10 in 0...dHardyElementsCount) {
             if (!dHardy.all[var10].out) {

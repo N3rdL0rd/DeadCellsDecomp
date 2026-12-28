@@ -608,7 +608,7 @@ class BossCell extends en.Loot {
         }
         if (var236) {
             this.cd._setS(465567744, 3.0, false);
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, 8) : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, 8) : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var284 in 0...dhElementsCount) {
                 var var366: Bool;
@@ -670,7 +670,7 @@ class BossCell extends en.Loot {
                     var404 = item3.x + 0.5;
                     var var407: Float;
                     var407 = item3.y + 0.5;
-                    var var410: tool.DecisionHelper.DecisionElement;
+                    var var410: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var410 = dh.all[var376];
                     var410.score += -Math.sqrt((var393 - var404) * (var393 - var404) + (var400 - var407) * (var400 - var407));
                 }
@@ -680,7 +680,7 @@ class BossCell extends en.Loot {
                 if (!dh.all[var423].out) {
                     var item4: h2d.col.IPoint;
                     item4 = dh.all[var423].item;
-                    var var439: tool.DecisionHelper.DecisionElement;
+                    var var439: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var439 = dh.all[var423];
                     var439.score += (this._level.game.hero != null && this._level.game.hero.sightCheckCase(item4.x, item4.y, false, null) ? 3.0 : 0.0);
                 }

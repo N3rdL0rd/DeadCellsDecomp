@@ -6584,34 +6584,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         g.init();
         g.triggerOnGround = true;
         g.triggerOnTouchOpponent = true;
-        g.onTrigger = () -> {
+        g.onTrigger = function(): Void {
         var e: tool.Team.TeamIterator;
-        var e1: Entity;
         var var84: Float;
-        var var92: Float;
-        var var104: Float;
-        var var110: Float;
-        var var118: Float;
         var var28: Bool;
         var var132: Int;
-        var var138: Float;
         var var159: Float;
-        var var47: String;
-        var var42: Array<Float>;
-        var var176: Float;
         var var185: Float;
-        var var190: Float;
-        var var203: Float;
-        var var216: Float;
-        var var234: Float;
-        var var250: Float;
-        var var258: Float;
         var var293: Float;
         var var295: Float;
-        var var307: Float;
-        var var323: Float;
-        var var330: Float;
-        var var332: Bool;
         var r: Float = this.spitInf.radius * 24.0;
         g._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r, 65280, 3329342);
         g._level.viewport.shakeS(0.5, 0.5, 0.5);
@@ -6622,15 +6603,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e = var78.opponentsIterator.reset(var78);
         }
         while (e.hasNext()) {
-            e1 = e.next();
+            var e1: Entity = e.next();
             if (e1.canBeHitBy(g)) {
                 if (e1 == null) {
                     var84 = 99999.0;
                 } else {
-                    var92 = (g.cx + g.xr) * 24.0;
-                    var104 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                    var110 = (e1.cx + e1.xr) * 24.0;
-                    var118 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    var var92: Float = (g.cx + g.xr) * 24.0;
+                    var var104: Float = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                    var var110: Float = (e1.cx + e1.xr) * 24.0;
+                    var var118: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                     var84 = (var92 - var110) * (var92 - var110) + (var104 - var118) * (var104 - var118);
                 }
                 var28 = var84 <= r * r;
@@ -6646,8 +6627,12 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (e1 == null) {
                         var132 = g.dir;
                     } else {
-                        var138 = g.cx + g.xr;
-                        var132 = ((e1.cx + e1.xr) * 24.0 < var138 * 24.0 ? -1 : 1);
+                        var var138: Float = g.cx + g.xr;
+                        if ((e1.cx + e1.xr) * 24.0 < var138 * 24.0) {
+                            var132 = -1;
+                        } else {
+                            var132 = 1;
+                        }
                     }
                     e1.bump(var132 * 0.3, -0.2, null);
                 }
@@ -6655,6 +6640,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var spitInfRadius: Float = this.spitInf.radius;
         var spitInfPower: Dynamic = this.spitInf.power;
+        var rangeRng: libs.Rand = null;
+        var rangeDeterministic: Bool = false;
         if (spitInfPower == null) {
             var159 = 0.0;
         } else {
@@ -6669,46 +6656,38 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (var39 != String) {
                             var159 = 0.0;
                         } else {
-                            if (spitInfPower == null) {
-                                var47 = null;
-                            } else {
-                                var47 = Std.string(spitInfPower);
-                            }
-                            var159 = cast(Std.parseInt("0x" + var47.substr(1, 999)), Int);
+                            var159 = cast(Std.parseInt("0x" + ((spitInfPower == null ? null : Std.string(spitInfPower))).substr(1, 999)), Int);
                         }
                     } else {
-                        var42 = spitInfPower;
+                        var var42: Array<Float> = spitInfPower;
                         if (var42.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var176 = var42[0];
-                                if (null == null) {
+                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
+                                var var176: Float = var42[0];
+                                if (rangeRng == null) {
                                     var185 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var190 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var190;
+                                    var var190: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var190;
                                     var185 = 0.9 + ((Std.int(var190) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var203 = var176 * var185;
-                                if (Type.typeof(var42[0]) == Type.ValueType.TInt) {
-                                    var216 = Std.int((var203 > 0.0 ? var203 + 0.5 : (var203 < 0.0 ? var203 - 0.5 : 0.0)));
-                                } else {
-                                    var216 = var203;
-                                }
+                                var var203: Float = var176 * var185;
+                                var var216: Float = (Type.typeof(var42[0]) == Type.ValueType.TInt ? Std.int((var203 > 0.0 ? var203 + 0.5 : (var203 < 0.0 ? var203 - 0.5 : 0.0))) : var203);
                                 var159 = var216;
                             } else {
                                 var159 = var42[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic) {
                                 var159 = (var42[0] + var42[1]) * 0.5;
                             } else {
-                                if (null == null) {
-                                    var234 = var42[0];
-                                    var159 = var234 + Math.random() * (var42[1] - var234);
+                                if (rangeRng == null) {
+                                    var var234: Float = var42[0];
+                                    var rangeUpper: Float = var42[1];
+                                    var159 = var234 + Math.random() * (rangeUpper - var234);
                                 } else {
-                                    var250 = var42[0];
-                                    var258 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var258;
+                                    var var250: Float = var42[0];
+                                    var var258: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var258;
                                     var159 = var250 + ((Std.int(var258) & 1073741823) : Int) % 10007 / 10007.0 * (var42[1] - var250);
                                 }
                             }
@@ -6726,18 +6705,18 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (var21 == null) {
                         var295 = 99999.0;
                     } else {
-                        var307 = g.cx + g.xr - (var21.cx + var21.xr);
-                        var323 = g.cy + g.yr - 0.020833333333333332 * g.hei - (var21.cy + var21.yr - 0.020833333333333332 * var21.hei);
+                        var var307: Float = g.cx + g.xr - (var21.cx + var21.xr);
+                        var var323: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (var21.cy + var21.yr - 0.020833333333333332 * var21.hei);
                         var295 = var307 * var307 + var323 * var323;
                     }
                     var293 = Math.sqrt(var295);
                 }
                 if (var293 < spitInfRadius) {
-                    var330 = var159 * g.getIntensityFromDist(var21, spitInfRadius);
+                    var var330: Float = var159 * g.getIntensityFromDist(var21, spitInfRadius);
                     if (var330 <= 0.0) {
                         continue;
                     }
-                    var332 = true;
+                    var var332: Bool = true;
                     if (g.parent != null) {
                         var332 = Std.is(g.parent, en.Hero);
                     }
@@ -6749,7 +6728,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        return;
     };
         g.throwUsingFakePhysics(cx, cy);
         var mouthSpr2: HSprite = this.mouthSpr;
@@ -6769,9 +6747,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         arg0MouthSpr2.y = var10;
         return var10;
     };
-        var var35: (Void -> Void);
-        var35 = var14;
-        delayer2.addS(null, var35, cast(this.spitInf.props.delay, Float) - 0.1);
+        delayer2.addS(null, var14, cast(this.spitInf.props.delay, Float) - 0.1);
         var oldSkill: OldSkill = super.getOldSkill("spit");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "spit";
@@ -8118,7 +8094,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).socketEye.y = -92.0;
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).sprOffsetX = 0.0;
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).sprOffsetY = 610.0;
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast ((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).battleground) : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast ((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).battleground) : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var23 in 0...dhElementsCount) {
             if (!dh.all[var23].out) {

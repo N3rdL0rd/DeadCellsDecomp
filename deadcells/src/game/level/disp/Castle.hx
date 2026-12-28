@@ -844,8 +844,7 @@ class Castle extends BiomeDisp {
                     }
                 }
             }
-            var zXmax: Int = z.xmax;
-            for (cx in z.xmin...zXmax) {
+            for (cx in z.xmin...z.xmax) {
                 var tile: h2d.Tile;
                 tile = null;
                 var rng2: Rand;

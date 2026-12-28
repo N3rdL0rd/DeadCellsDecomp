@@ -145,7 +145,29 @@ class Curser extends en.Mob {
         super.initSkills();
         var projectileAtk: tool.skill.MobSkill = (cast super.getSkill("projectile") : tool.skill.MobSkill);
         var projectileSkill: tool.skill.SkillProjectile = projectileAtk.getProjectile("curse");
-        projectileSkill.spawnCustomBullet = (__lam0: tool.atk.AttackData, __lam1: Float) -> __anon_27742(__ClosureCtx_12769.Ctx(projectileAtk, projectileSkill, this), __lam0, __lam1);
+        projectileSkill.spawnCustomBullet = function(__lam0: tool.atk.AttackData, __lam1: Float): en.Bullet {
+                var var3: String = projectileSkill.sprite;
+                if (var3 == null) {
+                    var3 = "smallArrow";
+                }
+                var bullet: en.bu.HomingBullet = new en.bu.HomingBullet(this, this.aTarget, __lam0, __lam1, projectileSkill.speed, var3, cast(projectileAtk.infos.props.duration, Float));
+                bullet.init();
+                var bmp: Null<Float> = projectileAtk.infos.props.bump;
+                bullet.bump(cast(bmp, Float) * Math.cos(__lam1), cast(bmp, Float) * Math.sin(__lam1), null);
+                var loop2: AnimManager = bullet.spr.get_anim().play(projectileSkill.sprite, null, null).loop(null);
+                if (!loop2.destroyed && loop2.stack.length > 0) {
+                    loop2.stack[loop2.stack.length - 1].speed = 0.5;
+                }
+                bullet.beforeHit = function(__lam0: Entity, __lam1: tool.atk.AttackData) {
+                if (__lam1 != null && Std.is(__lam0, en.Hero)) {
+                    tool.atk.AttackUtils.hit(__lam1, __lam0);
+                    if (__lam1.hitResult != HitResult.Miss && __lam1.hitResult != HitResult.Block) {
+                        (cast __lam0 : en.Hero).curse(cast(projectileAtk.infos.props.count, Int), null, true);
+                    }
+                }
+            };
+                return bullet;
+        };
     }
 
     public override function inDetectArea(e: Entity): Bool {

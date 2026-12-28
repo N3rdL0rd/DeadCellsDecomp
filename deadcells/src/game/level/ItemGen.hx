@@ -46,7 +46,6 @@ class ItemGen {
 
     public function generateStats(i: tool.InventItem, u: User, realUpLevel: Int = 0, legendary: Bool = false, colorless: Bool = false, forceAdvanced: Bool = false, retry: Int = 0, keptAffixes: Array<String>): Bool {
         var var31: String;
-        var kept: Bool;
         var var40: Bool;
         var ok: Bool = true;
         i.affixes = ([] : Array<String>);
@@ -69,10 +68,8 @@ class ItemGen {
         }
         if (legendary) {
             if (i._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var iKind: tool.InventItemKind;
-                iKind = i.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var iKind: tool.InventItemKind = i.kind;
                 switch (iKind) {
                     case Weapon(enumParam115):
                         var31 = enumParam115;
@@ -107,7 +104,7 @@ class ItemGen {
             if (legendAffixes != null) {
                 for (affix in legendAffixes) {
                     if (keptAffixes != null) {
-                        kept = false;
+                        var kept: Bool = false;
                         for (keptAffix in keptAffixes) {
                             if (keptAffix == affix.affix) {
                                 kept = true;

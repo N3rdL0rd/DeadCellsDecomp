@@ -61,64 +61,7 @@ class Enforcer extends en.Mob {
         var var51: LevelMap;
         var var53: Int;
         var var54: Int;
-        if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
-            if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
-                }
-            } else {
-                var18 = false;
-            }
-        } else {
-            var18 = false;
-        }
+        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!var18 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
             return this.shielded;
         }
@@ -136,64 +79,7 @@ class Enforcer extends en.Mob {
         var var51: LevelMap;
         var var53: Int;
         var var54: Int;
-        if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
-            if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
-                }
-            } else {
-                var18 = false;
-            }
-        } else {
-            var18 = false;
-        }
+        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (var18 && this.cd.fastCheck.exists(65011712)) {
             return this.shielded;
         }
@@ -220,70 +106,12 @@ class Enforcer extends en.Mob {
         var var53: Int;
         var var54: Int;
         var var71: Bool;
-        if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
-            if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
-                }
-            } else {
-                var18 = false;
-            }
-        } else {
-            var18 = false;
-        }
+        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!var18) {
             var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
-        } else {
-            return false;
+            return !var71;
         }
-        return !var71;
+        return false;
     });
         this.spr.get_anim().registerStateAnim("land", 3, null, function(): Bool {
         var get2: LevelMap;
@@ -297,64 +125,7 @@ class Enforcer extends en.Mob {
         var var51: LevelMap;
         var var53: Int;
         var var54: Int;
-        if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
-            if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
-                }
-            } else {
-                var18 = false;
-            }
-        } else {
-            var18 = false;
-        }
+        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (var18) {
             return this.cd.fastCheck.exists(65011712);
         }
@@ -362,50 +133,60 @@ class Enforcer extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("run", 2, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        var var125_src = ["landSHIELD"];
-        var var28: Array<String> = ["idleSHIELD", "walkSHIELD"];
-        for (var125 in var125_src) {
-            for (var128 in var28) {
-                anim.registerTransition(var125, var128, "riseSHIELD", 1.0, false, null);
+        {
+            var anim: AnimManager = this.spr.get_anim();
+            var var125_src = ["landSHIELD"];
+            var var28: Array<String> = ["idleSHIELD", "walkSHIELD"];
+            for (var125 in var125_src) {
+                for (var128 in var28) {
+                    anim.registerTransition(var125, var128, "riseSHIELD", 1.0, false, null);
+                }
             }
         }
         this.spr.get_anim().registerTransition("stunSHIELD", "idleSHIELD", "stunIdleSHIELD", null, null, null);
-        var anim2: AnimManager = this.spr.get_anim();
-        var var162_src = ["land"];
-        var var158: Array<String> = ["idle", "walk"];
-        for (var162 in var162_src) {
-            for (var168 in var158) {
-                anim2.registerTransition(var162, var168, "rise", 1.0, false, null);
+        {
+            var anim2: AnimManager = this.spr.get_anim();
+            var var162_src = ["land"];
+            var var158: Array<String> = ["idle", "walk"];
+            for (var162 in var162_src) {
+                for (var168 in var158) {
+                    anim2.registerTransition(var162, var168, "rise", 1.0, false, null);
+                }
             }
         }
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var anim3: AnimManager = this.spr.get_anim();
-        var var204_src = ["idleSHIELD", "walkSHIELD"];
-        var var200: Array<String> = ["loadAtkASHIELD"];
-        for (var204 in var204_src) {
-            for (var210 in var200) {
-                anim3.registerTransition(var204, var210, "idleLoadAtkASHIELD", 1.0, false, null);
+        {
+            var anim3: AnimManager = this.spr.get_anim();
+            var var204_src = ["idleSHIELD", "walkSHIELD"];
+            var var200: Array<String> = ["loadAtkASHIELD"];
+            for (var204 in var204_src) {
+                for (var210 in var200) {
+                    anim3.registerTransition(var204, var210, "idleLoadAtkASHIELD", 1.0, false, null);
+                }
             }
         }
-        var anim4: AnimManager = this.spr.get_anim();
-        var var238_src = ["idleSHIELD", "walkSHIELD"];
-        var var234: Array<String> = ["loadAtkB"];
-        for (var238 in var238_src) {
-            for (var244 in var234) {
-                anim4.registerTransition(var238, var244, "idleLoadAtkB", 1.0, false, null);
+        {
+            var anim4: AnimManager = this.spr.get_anim();
+            var var238_src = ["idleSHIELD", "walkSHIELD"];
+            var var234: Array<String> = ["loadAtkB"];
+            for (var238 in var238_src) {
+                for (var244 in var234) {
+                    anim4.registerTransition(var238, var244, "idleLoadAtkB", 1.0, false, null);
+                }
             }
         }
-        var anim5: AnimManager = this.spr.get_anim();
-        var var268: Array<String> = ["loadAtkC1"];
-        var var271: Null<Float> = cast 2;
-        if (var271 == null) {
-            var271 = 1.0;
-        }
-        var var277_src = ["idle", "run"];
-        for (var277 in var277_src) {
-            for (var283 in var268) {
-                anim5.registerTransition(var277, var283, "idleLoadAtkC1", var271, false, null);
+        {
+            var anim5: AnimManager = this.spr.get_anim();
+            var var277_src = ["idle", "run"];
+            var var268: Array<String> = ["loadAtkC1"];
+            var var271: Null<Float> = cast 2;
+            if (var271 == null) {
+                var271 = 1.0;
+            }
+            for (var277 in var277_src) {
+                for (var283 in var268) {
+                    anim5.registerTransition(var277, var283, "idleLoadAtkC1", var271, false, null);
+                }
             }
         }
         this.spr.get_anim().registerTransition("atkC1", "loadAtkC2", "atkC1LoadAtkC2", null, null, null);

@@ -45,18 +45,20 @@ class SonicCrossbow extends tool.weap.BaseBow {
         var b: en.bu.SonicBolt = new en.bu.SonicBolt(this.owner, tool.atk.AttackUtils.createFromHeroWeapon(this, null), ang, 1.5, cast(super.get_curSkillInf().glowColor, Int), true);
         b.init();
         b.radius = 19.200000000000003;
-        b.shootFromWeapon(this, cast 0, Math.random() * 2.0 * (Std.random(2) * 2 - 1));
+        b.shootFromWeapon(this, 0, Math.random() * 2.0 * (Std.random(2) * 2 - 1));
         b.offsetOrigin(0.0, 3.0 * Math.sin(this.shootIdx * 2.1));
         b.maxDist = cast(super.get_curSkillInf().props.range, Float) * 24.0;
         var bSpr: HSprite = b.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var rtVisualLibrary13:SpriteLib = null;
+        var rtVisualFrame13:Int = 0;
+        if (rtVisualLibrary13 != null) {
+            if (rtVisualLibrary13.pages == null || rtVisualLibrary13.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (bSpr.allocated && bSpr.lib != null) {
                 bSpr.lib.removeChild(bSpr);
             }
-            bSpr.lib = null;
+            bSpr.lib = rtVisualLibrary13;
             if (bSpr.allocated) {
                 bSpr.lib.addChild(bSpr);
             }
@@ -69,7 +71,7 @@ class SonicCrossbow extends tool.weap.BaseBow {
                 pivot2.isUndefined = false;
             }
         }
-        if (bSpr.groupName != "smallBolt") {
+        if ("smallBolt" != bSpr.groupName) {
             bSpr.groupName = "smallBolt";
         }
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
@@ -80,10 +82,10 @@ class SonicCrossbow extends tool.weap.BaseBow {
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
             var var107: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var38: FrameData = (var107 == null ? null : var107.frames[0]);
+            var var38: FrameData = (var107 == null ? null : var107.frames[rtVisualFrame13]);
             bSpr.frameData = var38;
             if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${0})';
+                throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame13})';
             }
             if (bSpr.rawTile == null) {
                 bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
@@ -94,7 +96,7 @@ class SonicCrossbow extends tool.weap.BaseBow {
                 bSpr.onPageChange();
             }
             bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(0);
+            bSpr.setFrame(rtVisualFrame13);
         } else {
             bSpr.setEmptyTexture();
         }

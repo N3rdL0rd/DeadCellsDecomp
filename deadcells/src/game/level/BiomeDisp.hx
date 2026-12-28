@@ -143,32 +143,56 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function fillJunkDecks(): Void {
-        var type: String;
-        var decks: Array<Dynamic>;
         this.outsideJunkDeck = new RandDeck(this.rng.random);
         this.floorJunkDeck = new RandDeck(this.rng.random);
         this.floorWallJunkDeck = new RandDeck(this.rng.random);
         this.wallJunkDeck = new RandDeck(this.rng.random);
-        var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
-        var stringMap: haxe.ds.StringMap<Array<RandDeck>> = new haxe.ds.StringMap<Array<RandDeck>>();
-        stringMap.set("outsideJunk/", ([this.outsideJunkDeck] : Array<RandDeck>));
-        stringMap.set("floorJunk/", ([this.floorJunkDeck, this.floorWallJunkDeck] : Array<RandDeck>));
-        stringMap.set("floorWallJunk/", ([this.floorWallJunkDeck] : Array<RandDeck>));
-        stringMap.set("wallJunkOnce/", ([this.wallJunkDeck] : Array<RandDeck>));
-        stringMap.set("wallJunk/", ([this.wallJunkDeck] : Array<RandDeck>));
-        var types: haxe.ds.StringMap<Array<RandDeck>> = stringMap;
-        var group: { function hasNext(): Bool; function next(): String; } = groups.keys();
-        while (group.hasNext()) {
-            var group1: String = group.next();
-            var frames: Array<FrameData> = cast (groups.get(group1) : LibGroup).frames;
-            var addToJunkDeck: ((Array<Dynamic>, String, ?Null<Bool>) -> Bool) = (function(__a0: Array<Dynamic>, __a1: String, ?__a2: Bool): Bool { return __anon_31577(group1, frames, this, __a0, __a1, __a2); });
-            var mapKeyValueIterator: { function hasNext(): Bool; function next(): { var key: String; var value: Array<DynElem>; }; } = new haxe.iterators.MapKeyValueIterator<Dynamic, Dynamic>(types);
-            while (mapKeyValueIterator.hasNext()) {
-                var next2: { var key: String; var value: Array<DynElem>; } = mapKeyValueIterator.next();
-                type = next2.key;
-                decks = next2.value;
-                var once: Bool = type.indexOf("Once", null) >= 0;
-                if (addToJunkDeck(decks, type, once)) {
+        var groups = this.level.slib.groups;
+        var types: haxe.ds.StringMap<Array<RandDeck>> = [
+            "outsideJunk/" => [this.outsideJunkDeck],
+            "floorJunk/" => [this.floorJunkDeck, this.floorWallJunkDeck],
+            "floorWallJunk/" => [this.floorWallJunkDeck],
+            "wallJunkOnce/" => [this.wallJunkDeck],
+            "wallJunk/" => [this.wallJunkDeck]
+        ];
+        for (group in groups.keys()) {
+            var frames = groups.get(group).frames;
+            function addToJunkDeck(decks: Array<RandDeck>, type: String, once: Bool = false): Bool {
+                if (group.indexOf(type) < 0) {
+                    return false;
+                }
+                if (group.indexOf("_noblood") >= 0) {
+                    return false;
+                }
+                var isWall: Bool = type.indexOf("wall") == 0;
+                var rx: Float = isWall ? 0.5 : 0.0;
+                var ry: Float = isWall ? 0.0 : 1.0;
+                for (i in 0...frames.length) {
+                    if (frames[i] == null) {
+                        continue;
+                    }
+                    var tile: h2d.Tile = null;
+                    var noblood: Bool = (Main.ME == null || Main.ME.options.noBlood != false) && {
+                        var lib = this.level.slib;
+                        var k = group + "_noblood";
+                        if (k == null || i < 0 || !lib.groups.exists(k)) false else {
+                            var g = lib.groups.get(k);
+                            g.frames.length > i && g.frames[i] != null;
+                        }
+                    };
+                    if (noblood) {
+                        tile = this.level.slib.getTile(group + "_noblood", i, rx, ry);
+                    } else {
+                        tile = this.level.slib.getTile(group, i, rx, ry);
+                    }
+                    for (deck in decks) {
+                        deck.push({ tile: tile, name: group, once: once, id: i });
+                    }
+                }
+                return true;
+            }
+            for (type => decks in types) {
+                if (addToJunkDeck(decks, type, type.indexOf("Once") >= 0)) {
                     break;
                 }
             }
@@ -178,6 +202,7 @@ class BiomeDisp extends LevelDisp {
         this.floorWallJunkDeck.shuffle();
         this.wallJunkDeck.shuffle();
     }
+
 
     public function fillStampDecks(): Void {
         this.floorStampDecks = SizedTileDecks.fromGroup(this.level.slib, "floorStamp", 0.0, 0.0, this.rng.random);

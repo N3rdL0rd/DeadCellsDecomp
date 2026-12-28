@@ -3627,7 +3627,7 @@ class LevelMap implements hxbit.Serializable {
                 if (cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
                     if (this.collisions[cx + var39 * this.wid] & 8 != 0) {
                         if (this.hasColl(cx, var39 + 1)) {
-                            var14 = cx >= 0 && cx < this.wid && var39 - 1 >= 0 && var39 - 1 < this.hei && this.collisions[cx + (var39 - 1) * this.wid] & 512 != 0;
+                            var14 = ({ var probeY: Int = var39 - 1; cx >= 0 && cx < this.wid && probeY >= 0 && probeY < this.hei && this.collisions[cx + probeY * this.wid] & 512 != 0; });
                         } else {
                             var14 = true;
                         }
@@ -3646,6 +3646,7 @@ class LevelMap implements hxbit.Serializable {
         }
         var hasFakeCeil: Bool;
         if (!cast(ignoreFakeCeil, Bool)) {
+            var spotBit0: Int = 32;
             var var97: Int = cx + (cy - 1) * this.wid;
             if (var97 >= this.fastSpots.length) {
                 hasFakeCeil = false;
@@ -3654,8 +3655,8 @@ class LevelMap implements hxbit.Serializable {
                 var18 = this.fastSpots[var97];
                 var var108: Bool;
                 if (var18 != null) {
-                    var var103: Int = (31 < 32 ? var18.high : var18.low);
-                    var108 = var103 & 1 << 32 != 0;
+                    var var103: Int = (31 < spotBit0 ? var18.high : var18.low);
+                    var108 = var103 & 1 << spotBit0 != 0;
                 } else {
                     var108 = false;
                 }
@@ -3677,7 +3678,7 @@ class LevelMap implements hxbit.Serializable {
                     if (cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
                         if (this.collisions[cx + var131 * this.wid] & 8 != 0) {
                             if (this.hasColl(cx, var131 + 1)) {
-                                var21 = cx >= 0 && cx < this.wid && var131 - 1 >= 0 && var131 - 1 < this.hei && this.collisions[cx + (var131 - 1) * this.wid] & 512 != 0;
+                                var21 = ({ var probeY: Int = var131 - 1; cx >= 0 && cx < this.wid && probeY >= 0 && probeY < this.hei && this.collisions[cx + probeY * this.wid] & 512 != 0; });
                             } else {
                                 var21 = true;
                             }
@@ -3695,6 +3696,7 @@ class LevelMap implements hxbit.Serializable {
                 hasCollision = false;
             }
             if (!cast(ignoreFakeCeil, Bool)) {
+                var spotBit1: Int = 32;
                 var var192: Int = cx + (cy - 1) * this.wid;
                 if (var192 >= this.fastSpots.length) {
                     hasFakeCeil = false;
@@ -3703,8 +3705,8 @@ class LevelMap implements hxbit.Serializable {
                     var198 = this.fastSpots[var192];
                     var var207: Bool;
                     if (var198 != null) {
-                        var var202: Int = (31 < 32 ? var198.high : var198.low);
-                        var207 = var202 & 1 << 32 != 0;
+                        var var202: Int = (31 < spotBit1 ? var198.high : var198.low);
+                        var207 = var202 & 1 << spotBit1 != 0;
                     } else {
                         var207 = false;
                     }

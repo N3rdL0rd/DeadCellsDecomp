@@ -52,33 +52,27 @@ class GoldNugget extends en.Interactive {
         var var14: Array<HSprite> = ([] : Array<HSprite>);
         var14[9] = cast null;
         this.shards = var14;
-        var shardsLength: Int = this.shards.length;
-        for (i in 0...shardsLength) {
+        for (i in 0...this.shards.length) {
             var assetsCommon: SpriteLib;
             assetsCommon = Assets.common;
-            if (0 < 0 || !assetsCommon.groups.exists("goldNugget") || (assetsCommon.groups.get("goldNugget") : LibGroup).frames.length <= 0) {
+            var rtSpriteRandom11: ((Int) -> Int) = null;
+            var rtSpriteParent31: h2d.Object<Dynamic> = null;
+            var rtSpriteZero11: Int = 0;
+            if (rtSpriteZero11 < 0 || !assetsCommon.groups.exists("goldNugget") || (assetsCommon.groups.get("goldNugget") : LibGroup).frames.length <= rtSpriteZero11) {
                 throw "Unknown group " + "goldNugget";
             }
             var var31: ((Int) -> Int);
-            var31 = (null == null ? Std.random : null);
-            var groups2: haxe.ds.StringMap<LibGroup>;
-            groups2 = assetsCommon.groups;
-            var get2: LibGroup;
-            get2 = assetsCommon.groups.get("goldNugget");
-            var frames2: Array<Dynamic>;
-            frames2 = get2.frames;
-            var var25: Int;
-            var25 = get2.frames.length;
-            var25 = var31(get2.frames.length);
+            var31 = (rtSpriteRandom11 == null ? Std.random : rtSpriteRandom11);
             var var61: Null<Int>;
-            var61 = var25;
+            var61 = var31((assetsCommon.groups.get("goldNugget") : LibGroup).frames.length);
+            var rtSpriteSmooth31: Null<Bool> = null;
             if (var61 == null) {
                 var61 = 0;
             }
             var s: HSprite;
             s = new HSprite(assetsCommon, "goldNugget", var61);
-            if (null != null) {
-                null.addChild(s);
+            if (rtSpriteParent31 != null) {
+                rtSpriteParent31.addChild(s);
             }
             var sPivot: SpritePivot;
             sPivot = s.pivot;
@@ -86,8 +80,8 @@ class GoldNugget extends en.Interactive {
             sPivot.centerFactorY = 0.0;
             sPivot.usingFactor = true;
             sPivot.isUndefined = false;
-            if (null != null) {
-                s.smooth = null;
+            if (rtSpriteSmooth31 != null) {
+                s.smooth = rtSpriteSmooth31;
             }
             var sPivot2: SpritePivot;
             sPivot2 = s.pivot;

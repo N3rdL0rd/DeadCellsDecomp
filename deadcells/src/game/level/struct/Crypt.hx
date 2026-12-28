@@ -29,29 +29,9 @@ class Crypt extends level.LevelStruct {
         var branchBetween2: RoomNode = super.createNode("WallJumpGate", null, null, null).branchBetween("start", "exit", null, null);
         super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).set_parent(branchBetween2);
         var exit: RoomNode = super.getId("exit");
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var32 in 0...dhElementsCount) {
-            var var149: Bool;
-            if (!dh.all[var32].out) {
-                var item2: RoomNode;
-                item2 = dh.all[var32].item;
-                var149 = item2.isInZBranch() || item2.parent == null || item2.children.length == 0 || !item2.isParentOf(exit, null);
-            } else {
-                var149 = false;
-            }
-            if (var149) {
-                dh.all[var32].out = true;
-            }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var158 in 0...dhElementsCount2) {
-            if (!dh.all[var158].out) {
-                var var167: tool.DecisionHelper.DecisionElement;
-                var167 = dh.all[var158];
-                var167.score += (dh.all[var158].item : RoomNode).calcDistanceCond((var0) -> var0.rType == "Entrance" || var0.rType == "Exit" || var0.rType == "Special", true);
-            }
-        }
+        var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
+        dh.remove(function(element1) return element1.isInZBranch() || element1.parent == null || element1.children.length == 0 || !element1.isParentOf(exit, null));
+        dh.score(function(element2) return element2.calcDistanceCond((var0) -> var0.rType == "Entrance" || var0.rType == "Exit" || var0.rType == "Special", true));
         super.createNode(null, "CryptMidDoor", null, "midDoor").addBefore(dh.getBest(), null);
         var addBefore2: RoomNode = super.createNode("Corridor", null, null, "crossKey1").addBefore(super.getId("midDoor"), null);
         super.createNode("Special", null, 45, "key1").addToList(null, cast this.branches).set_parent(addBefore2);

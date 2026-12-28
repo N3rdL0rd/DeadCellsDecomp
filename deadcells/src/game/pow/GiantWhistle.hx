@@ -416,7 +416,7 @@ class GiantWhistle extends Power {
     }
 
     public function lockTarget(): en.Mob {
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var12 in 0...dhElementsCount) {
             var var101: Bool;
@@ -456,7 +456,7 @@ class GiantWhistle extends Power {
                 item3 = dh.all[var111].item;
                 var owner2: Entity;
                 owner2 = this.owner;
-                var var128: tool.DecisionHelper.DecisionElement;
+                var var128: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var128 = dh.all[var111];
                 var score2: Float;
                 score2 = var128.score;
@@ -473,7 +473,7 @@ class GiantWhistle extends Power {
                 item4 = dh.all[var150].item;
                 var owner3: Entity;
                 owner3 = this.owner;
-                var var167: tool.DecisionHelper.DecisionElement;
+                var var167: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var167 = dh.all[var150];
                 var score3: Float;
                 score3 = var167.score;
@@ -486,7 +486,7 @@ class GiantWhistle extends Power {
         var dhElementsCount4: Int = dh.elementsCount;
         for (var189 in 0...dhElementsCount4) {
             if (!dh.all[var189].out) {
-                var var198: tool.DecisionHelper.DecisionElement;
+                var var198: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var198 = dh.all[var189];
                 var198.score += (dh.all[var189].item : en.Mob).getLifeRatio() * 3.0;
             }
@@ -494,7 +494,7 @@ class GiantWhistle extends Power {
         var dhElementsCount5: Int = dh.elementsCount;
         for (var214 in 0...dhElementsCount5) {
             if (!dh.all[var214].out) {
-                var var223: tool.DecisionHelper.DecisionElement;
+                var var223: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var223 = dh.all[var214];
                 var223.score += ((dh.all[var214].item : en.Mob).isSideKick() ? -10.0 : 0.0);
             }
@@ -502,7 +502,7 @@ class GiantWhistle extends Power {
         var dhElementsCount6: Int = dh.elementsCount;
         for (var239 in 0...dhElementsCount6) {
             if (!dh.all[var239].out) {
-                var var248: tool.DecisionHelper.DecisionElement;
+                var var248: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var248 = dh.all[var239];
                 var248.score += ((dh.all[var239].item : en.Mob).elite ? 10.0 : 0.0);
             }
@@ -510,7 +510,7 @@ class GiantWhistle extends Power {
         var dhElementsCount7: Int = dh.elementsCount;
         for (var264 in 0...dhElementsCount7) {
             if (!dh.all[var264].out) {
-                var var273: tool.DecisionHelper.DecisionElement;
+                var var273: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var273 = dh.all[var264];
                 var273.score += ((dh.all[var264].item : en.Mob).aTarget == this.owner ? 5.0 : 0.0);
             }
@@ -518,7 +518,7 @@ class GiantWhistle extends Power {
         var dhElementsCount8: Int = dh.elementsCount;
         for (var289 in 0...dhElementsCount8) {
             if (!dh.all[var289].out) {
-                var var298: tool.DecisionHelper.DecisionElement;
+                var var298: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var298 = dh.all[var289];
                 var score4: Float;
                 score4 = var298.score;
@@ -600,7 +600,7 @@ class GiantWhistle extends Power {
         var dhElementsCount9: Int = dh.elementsCount;
         for (var442 in 0...dhElementsCount9) {
             if (!dh.all[var442].out) {
-                var var451: tool.DecisionHelper.DecisionElement;
+                var var451: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var451 = dh.all[var442];
                 var score5: Float;
                 score5 = var451.score;
@@ -632,7 +632,7 @@ class GiantWhistle extends Power {
             if (!dh.all[var501].out) {
                 var item7: en.Mob;
                 item7 = dh.all[var501].item;
-                var var517: tool.DecisionHelper.DecisionElement;
+                var var517: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var517 = dh.all[var501];
                 var score6: Float;
                 score6 = var517.score;
@@ -645,7 +645,7 @@ class GiantWhistle extends Power {
             if (!dh.all[var541].out) {
                 var item8: en.Mob;
                 item8 = dh.all[var541].item;
-                var var557: tool.DecisionHelper.DecisionElement;
+                var var557: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var557 = dh.all[var541];
                 var score7: Float;
                 score7 = var557.score;

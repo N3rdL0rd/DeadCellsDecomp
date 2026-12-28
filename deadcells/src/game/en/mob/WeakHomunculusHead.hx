@@ -2038,15 +2038,15 @@ class WeakHomunculusHead extends Entity {
                 var231 = body5._team;
                 var32 = var231.opponentsIterator.reset(var231);
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var32.toArray() : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var32.toArray() : Array<Dynamic>));
             for (var35 in 0...(dh.elementsCount)) {
-                var dhAll: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll = cast dh.all;
                 var var883: Bool;
                 if (!dh.all[var35].out) {
-                    var dhAll2: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll2 = cast dh.all;
-                    var var241: tool.DecisionHelper.DecisionElement;
+                    var var241: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var241 = dh.all[var35];
                     var item2: Dynamic;
                     item2 = var241.item;
@@ -2781,19 +2781,19 @@ class WeakHomunculusHead extends Entity {
                     var883 = false;
                 }
                 if (var883) {
-                    var dhAll3: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll3 = cast dh.all;
                     dh.all[var35].out = true;
                 }
             }
             for (var894 in 0...(dh.elementsCount)) {
-                var dhAll4: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll4 = cast dh.all;
                 var var957: Bool;
                 if (!dh.all[var894].out) {
-                    var dhAll5: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll5 = cast dh.all;
-                    var var903: tool.DecisionHelper.DecisionElement;
+                    var var903: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var903 = dh.all[var894];
                     var item4: Dynamic;
                     item4 = var903.item;
@@ -2820,19 +2820,19 @@ class WeakHomunculusHead extends Entity {
                     var957 = false;
                 }
                 if (var957) {
-                    var dhAll6: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll6 = cast dh.all;
                     dh.all[var894].out = true;
                 }
             }
             for (var966 in 0...(dh.elementsCount)) {
-                var dhAll7: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll7 = cast dh.all;
                 var var998: Bool;
                 if (!dh.all[var966].out) {
-                    var dhAll8: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll8 = cast dh.all;
-                    var var975: tool.DecisionHelper.DecisionElement;
+                    var var975: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var975 = dh.all[var966];
                     var item6: Dynamic;
                     item6 = var975.item;
@@ -2871,24 +2871,24 @@ class WeakHomunculusHead extends Entity {
                     var998 = false;
                 }
                 if (var998) {
-                    var dhAll9: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll9 = cast dh.all;
                     dh.all[var966].out = true;
                 }
             }
             for (var1007 in 0...(dh.elementsCount)) {
-                var dhAll10: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll10: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll10 = cast dh.all;
                 if (!dh.all[var1007].out) {
-                    var dhAll11: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll11: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll11 = cast dh.all;
-                    var var1016: tool.DecisionHelper.DecisionElement;
+                    var var1016: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var1016 = dh.all[var1007];
                     var score2: Float;
                     score2 = var1016.score;
-                    var dhAll12: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll12: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll12 = cast dh.all;
-                    var var86: tool.DecisionHelper.DecisionElement;
+                    var var86: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var86 = dh.all[var1007];
                     var item8: Dynamic;
                     item8 = var86.item;

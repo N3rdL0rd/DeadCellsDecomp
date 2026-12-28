@@ -397,102 +397,65 @@ class Necromant extends en.Mob {
             }
         }
         all = cast all.concat(cast var85);
-        var chooser: tool.DecisionHelper = new tool.DecisionHelper((cast all : Array<Dynamic>));
-        for (var99 in 0...(chooser.elementsCount)) {
-            var var37: Bool;
-            if (!chooser.all[var99].out) {
-                var item2: Entity;
-                item2 = chooser.all[var99].item;
-                var var29: Float;
-                if (item2 == null) {
-                    var29 = 99999.0;
-                } else {
-                    var var110: Float;
-                    if (item2 == null) {
-                        var110 = 99999.0;
-                    } else {
-                        var var116: Float;
-                        var116 = this.cx + this.xr - (item2.cx + item2.xr);
-                        var var129: Float;
-                        var129 = this.cy + this.yr - 0.020833333333333332 * this.hei - (item2.cy + item2.yr - 0.020833333333333332 * item2.hei);
-                        var110 = var116 * var116 + var129 * var129;
-                    }
-                    var29 = Math.sqrt(var110);
-                }
-                var37 = var29 > this.reviveSkillInf.radius;
+        var chooser: tool.DecisionHelper<Entity> = new tool.DecisionHelper<Entity>((cast all : Array<Entity>));
+        chooser.remove(function(element1) {
+            var var29: Float;
+            if (element1 == null) {
+                var29 = 99999.0;
             } else {
-                var37 = false;
-            }
-            if (var37) {
-                chooser.all[var99].out = true;
-            }
-        }
-        if (this.aTarget != null) {
-            for (var144 in 0...(chooser.elementsCount)) {
-                if (!chooser.all[var144].out) {
-                    var var153: tool.DecisionHelper.DecisionElement;
-                    var153 = chooser.all[var144];
-                    var score2: Float;
-                    score2 = var153.score;
-                    var item3: Entity;
-                    item3 = chooser.all[var144].item;
-                    var aTarget2: Entity;
-                    aTarget2 = this.aTarget;
-                    var var164: Float;
-                    if (aTarget2 == null) {
-                        var164 = 99999.0;
-                    } else {
-                        var var166: Float;
-                        if (aTarget2 == null) {
-                            var166 = 99999.0;
-                        } else {
-                            var var176: Float;
-                            var176 = item3.cx + item3.xr - (aTarget2.cx + aTarget2.xr);
-                            var var190: Float;
-                            var190 = item3.cy + item3.yr - 0.020833333333333332 * item3.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
-                            var166 = var176 * var176 + var190 * var190;
-                        }
-                        var164 = Math.sqrt(var166);
-                    }
-                    var153.score = score2 + -var164;
-                }
-            }
-        }
-        for (var199 in 0...(chooser.elementsCount)) {
-            if (!chooser.all[var199].out) {
-                var var208: tool.DecisionHelper.DecisionElement;
-                var208 = chooser.all[var199];
-                var score3: Float;
-                score3 = var208.score;
-                var item4: Entity;
-                item4 = chooser.all[var199].item;
-                var var220: Float;
-                if (item4 == null) {
-                    var220 = 99999.0;
+                var var110: Float;
+                if (element1 == null) {
+                    var110 = 99999.0;
                 } else {
-                    var var222: Float;
-                    if (item4 == null) {
-                        var222 = 99999.0;
-                    } else {
-                        var var232: Float;
-                        var232 = this.cx + this.xr - (item4.cx + item4.xr);
-                        var var247: Float;
-                        var247 = this.cy + this.yr - 0.020833333333333332 * this.hei - (item4.cy + item4.yr - 0.020833333333333332 * item4.hei);
-                        var222 = var232 * var232 + var247 * var247;
-                    }
-                    var220 = Math.sqrt(var222);
+                    var var116: Float = this.cx + this.xr - (element1.cx + element1.xr);
+                    var var129: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (element1.cy + element1.yr - 0.020833333333333332 * element1.hei);
+                    var110 = var116 * var116 + var129 * var129;
                 }
-                var208.score = score3 + -var220;
+                var29 = Math.sqrt(var110);
             }
+            return var29 > this.reviveSkillInf.radius;
+        });
+        if (this.aTarget != null) {
+            chooser.score(function(element2) {
+                var aTarget2: Entity = this.aTarget;
+                var var164: Float;
+                if (aTarget2 == null) {
+                    var164 = 99999.0;
+                } else {
+                    var var166: Float;
+                    if (aTarget2 == null) {
+                        var166 = 99999.0;
+                    } else {
+                        var var176: Float = element2.cx + element2.xr - (aTarget2.cx + aTarget2.xr);
+                        var var190: Float = element2.cy + element2.yr - 0.020833333333333332 * element2.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
+                        var166 = var176 * var176 + var190 * var190;
+                    }
+                    var164 = Math.sqrt(var166);
+                }
+                return -var164;
+            });
         }
-        for (var256 in 0...(chooser.elementsCount)) {
-            if (!chooser.all[var256].out) {
-                chooser.all[var256].item;
-                var var272: tool.DecisionHelper.DecisionElement;
-                var272 = chooser.all[var256];
-                var272.score += Math.random() * 3.0;
+        chooser.score(function(element3) {
+            var var220: Float;
+            if (element3 == null) {
+                var220 = 99999.0;
+            } else {
+                var var222: Float;
+                if (element3 == null) {
+                    var222 = 99999.0;
+                } else {
+                    var var232: Float = this.cx + this.xr - (element3.cx + element3.xr);
+                    var var247: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (element3.cy + element3.yr - 0.020833333333333332 * element3.hei);
+                    var222 = var232 * var232 + var247 * var247;
+                }
+                var220 = Math.sqrt(var222);
             }
-        }
+            return -var220;
+        });
+        chooser.score(function(element4) {
+            element4;
+            return Math.random() * 3.0;
+        });
         return chooser.getBest();
     }
 

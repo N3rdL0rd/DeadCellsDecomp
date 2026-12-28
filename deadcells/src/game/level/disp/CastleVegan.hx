@@ -16,13 +16,13 @@ class CastleVegan extends Castle {
     public override function decorateRoom(r: Room): Void {
         for (m in r.getMarkersOfType("CustomDeco")) {
             if (m.customId == "LandmarkVegan" && this.landmarksActivated) {
-                var rX: Int;
-                rX = r.x;
                 super.addTile(this.groupBackWallProps, "landmarkVegan", r.x + m.cx, r.y + m.cy, 0.0, 0.0, 0.0, 0.0, 262144, null, null, null, null, null);
                 var var48: Null<Float>;
                 var48 = 0.0;
                 var var50: Null<Float>;
-                var50 = cast 0;
+                var50 = 0;
+                var smooth: Null<Bool> = null;
+                var parent: h2d.Object<Dynamic> = null;
                 if (var50 == null) {
                     var50 = 0.0;
                 }
@@ -30,9 +30,9 @@ class CastleVegan extends Castle {
                     var48 = 0.0;
                 }
                 var glow: HSprite;
-                glow = new HSprite(this.level.slib, "landmarkVeganGlow");
-                if (null != null) {
-                    null.addChild(glow);
+                glow = new HSprite(this.level.slib, "landmarkVeganGlow", 0);
+                if (parent != null) {
+                    parent.addChild(glow);
                 }
                 var glowPivot: SpritePivot;
                 glowPivot = glow.pivot;
@@ -40,17 +40,13 @@ class CastleVegan extends Castle {
                 glowPivot.centerFactorY = cast(var50, Float);
                 glowPivot.usingFactor = true;
                 glowPivot.isUndefined = false;
-                if (null != null) {
-                    glow.smooth = null;
+                if (smooth != null) {
+                    glow.smooth = smooth;
                 }
                 glow.posChanged = true;
-                var var66: Int;
-                var66 = (r.x + m.cx) * 24;
-                glow.x = var66;
+                glow.x = (r.x + m.cx) * 24;
                 glow.posChanged = true;
-                var var73: Int;
-                var73 = (r.y + m.cy) * 24;
-                glow.y = var73;
+                glow.y = (r.y + m.cy) * 24;
                 glow.blendMode = h2d.BlendMode.Add;
                 this.level.scroller.addChildAt(glow, Const.DP_ROOM_WALLS_FX);
             }

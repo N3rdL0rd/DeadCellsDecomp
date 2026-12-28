@@ -45,29 +45,15 @@ class ClockTower extends level.LevelStruct {
 
     public function addInBranch(n: RoomNode): Void {
         var exit: RoomNode = super.getId("exit");
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.crosses : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var11 in 0...dhElementsCount) {
-            if (!dh.all[var11].out) {
-                var var33: tool.DecisionHelper.DecisionElement;
-                var33 = dh.all[var11];
-                dh.all[var11].item;
-                var rng2: Rand;
-                rng2 = this.rng;
-                var var43: Float;
-                var43 = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var43;
-                var33.score += ((Std.int(var43) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
-            }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var55 in 0...dhElementsCount2) {
-            if (!dh.all[var55].out) {
-                var var64: tool.DecisionHelper.DecisionElement;
-                var64 = dh.all[var55];
-                var64.score += -(dh.all[var55].item : RoomNode).countChildrenRec((var1) -> !var1.isParentOf(exit, null));
-            }
-        }
+        var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.crosses : Array<RoomNode>));
+        dh.score(function(element1) {
+            element1;
+            var owner317 = this.rng;
+            var var43: Float = (owner317.seed * 16807.0) % 2147483647.0;
+            owner317.seed = var43;
+            return ((Std.int(var43) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
+        });
+        dh.score(function(element2) return -element2.countChildrenRec((var1) -> !var1.isParentOf(exit, null)));
         var cross: RoomNode = dh.getBest();
         if (cross.children.length <= 1) {
             n.set_parent(cross);
@@ -75,10 +61,8 @@ class ClockTower extends level.LevelStruct {
             var exit1: RoomNode = super.getId("exit");
             for (c in cross.children) {
                 if (c != exit1 && !c.isParentOf(exit1, null)) {
-                    var rng3: Rand;
-                    rng3 = this.rng;
-                    var var96: Float;
-                    var96 = (rng3.seed * 16807.0) % 2147483647.0;
+                    var rng3: Rand = this.rng;
+                    var var96: Float = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = var96;
                     if (((Std.int(var96) & 1073741823) : Int) % 2 == 0) {
                         n.addBefore(c, null);
@@ -186,41 +170,24 @@ class ClockTower extends level.LevelStruct {
         }
         var teleports: Array<RoomNode> = var5;
         for (n in teleports) {
-            var targets: Array<RoomNode>;
-            targets = ([] : Array<RoomNode>);
+            var targets: Array<RoomNode> = ([] : Array<RoomNode>);
             for (var16 in this.all) {
                 if (!var16.isInZBranch() && var16.rType == "Combat" && var16.hasParent(n, null)) {
                     targets.push(var16);
                 }
             }
-            var dh: tool.DecisionHelper;
-            dh = new tool.DecisionHelper((cast targets : Array<Dynamic>));
-            var dhElementsCount: Int;
-            dhElementsCount = dh.elementsCount;
-            for (var67 in 0...dhElementsCount) {
-                if (!dh.all[var67].out) {
-                    var var73: tool.DecisionHelper.DecisionElement;
-                    var73 = dh.all[var67];
-                    dh.all[var67].item;
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var84: Float;
-                    var84 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var84;
-                    var73.score += ((Std.int(var84) & 1073741823) : Int) % 10007 / 10007.0;
-                }
-            }
-            var dhElementsCount2: Int;
-            dhElementsCount2 = dh.elementsCount;
-            for (var94 in 0...dhElementsCount2) {
-                if (!dh.all[var94].out) {
-                    var var110: Int;
-                    var110 = (dh.all[var94].item : RoomNode).spawnDistance - n.spawnDistance;
-                    var var112: tool.DecisionHelper.DecisionElement;
-                    var112 = dh.all[var94];
-                    var112.score += (var110 >= 3 ? -10.0 : (var110 >= 2 ? 0.0 : 10.0));
-                }
-            }
+            var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast targets : Array<RoomNode>));
+            dh.score(function(element1) {
+                element1;
+                var owner902 = this.rng;
+                var var84: Float = (owner902.seed * 16807.0) % 2147483647.0;
+                owner902.seed = var84;
+                return ((Std.int(var84) & 1073741823) : Int) % 10007 / 10007.0;
+            });
+            dh.score(function(element2) {
+                var var110: Int = element2.spawnDistance - n.spawnDistance;
+                return var110 >= 3 ? -10.0 : (var110 >= 2 ? 0.0 : 10.0);
+            });
             n.subTeleportTo = dh.getBest();
         }
         var r: RoomNode;
@@ -240,21 +207,21 @@ class ClockTower extends level.LevelStruct {
         var crosses: Array<RoomNode> = var140;
         r = this.rng.arraySplice((cast crosses : Array<Dynamic>));
         var upDone: Bool = false;
-        var c: RoomNode = null;
+        var c: RoomNode;
         for (c_it in (cast r.children : Array<RoomNode>)) {
             c = c_it;
-            if (c != exit && !c.isParentOf(exit, null)) {
+            if (!(c != exit && !c.isParentOf(exit, null))) {
+                c.setConstraint(LinkConstraint.HorizontalOnly);
+            } else {
                 if (upDone) {
                     c.setConstraint(LinkConstraint.HorizontalOnly);
                 } else {
                     c.setConstraint(LinkConstraint.UpOnly);
                     upDone = true;
                 }
-            } else {
-                c.setConstraint(LinkConstraint.HorizontalOnly);
             }
         }
-        var r1: RoomNode = null;
+        var r1: RoomNode;
         for (r1_it in crosses) {
             r1 = r1_it;
             for (c in r1.children) {
@@ -272,21 +239,21 @@ class ClockTower extends level.LevelStruct {
             }
         }
         var towerRooms: Array<RoomNode> = var189;
-        var r1: RoomNode = null;
+        var r1: RoomNode;
         for (r1_it in towerRooms.copy()) {
             r1 = r1_it;
             if (r1.parentLinkConstraint == LinkConstraint.HorizontalOnly) {
                 this.createNode("Teleport", null, 47, null).setConstraint(LinkConstraint.HorizontalOnly).addBefore(r1, null);
             }
         }
-        var r1: RoomNode = null;
+        var r1: RoomNode;
         for (r1_it in towerRooms) {
             r1 = r1_it;
             if (r1.isParentOf(exit, null)) {
                 r1.childPriority = 1;
             }
         }
-        var r1: RoomNode = null;
+        var r1: RoomNode;
         for (r1_it in towerRooms.copy()) {
             r1 = r1_it;
             if (r1.children.length == 0 && r1 != exit) {

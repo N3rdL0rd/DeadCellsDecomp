@@ -352,11 +352,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 this._level.fx.markerCase(pt.cx, pt.cy, 47615, cast 10);
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         if (!far) {
             for (var139 in 0...(dh.elementsCount)) {
                 if (!dh.all[var139].out) {
-                    var var146: tool.DecisionHelper.DecisionElement;
+                    var var146: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var146 = dh.all[var139];
                     var score2: Float;
                     score2 = var146.score;
@@ -394,7 +394,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         } else {
             for (var195 in 0...(dh.elementsCount)) {
                 if (!dh.all[var195].out) {
-                    var var203: tool.DecisionHelper.DecisionElement;
+                    var var203: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var203 = dh.all[var195];
                     var score3: Float;
                     score3 = var203.score;
@@ -433,7 +433,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         if (close) {
             for (var263 in 0...(dh.elementsCount)) {
                 if (!dh.all[var263].out) {
-                    var var271: tool.DecisionHelper.DecisionElement;
+                    var var271: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var271 = dh.all[var263];
                     var score4: Float;
                     score4 = var271.score;
@@ -477,7 +477,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     dhElementsCount4 = dh.elementsCount;
                     for (var337 in 0...dhElementsCount4) {
                         if (!dh.all[var337].out) {
-                            var var345: tool.DecisionHelper.DecisionElement;
+                            var var345: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var345 = dh.all[var337];
                             var score5: Float;
                             score5 = var345.score;
@@ -551,7 +551,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 var var458: LevelMap = (this._level == null ? null : this._level.map);
                 var var64: Platform;
                 var64 = var458.platformGrid[item6.cx + item6.cy * var458.wid];
-                var var471: tool.DecisionHelper.DecisionElement;
+                var var471: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var471 = dh.all[var443];
                 var471.score += (var64 != null && var64.wid > 1 ? 2.0 : 0.0);
             }
@@ -594,7 +594,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             }
             for (var505 in 0...(dh.elementsCount)) {
                 if (!dh.all[var505].out) {
-                    var var514: tool.DecisionHelper.DecisionElement;
+                    var var514: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var514 = dh.all[var505];
                     var514.score += (function(pt: tool.CPoint): Float {
         var mArray: Array<Dynamic>;
@@ -845,10 +845,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     pfCells.push(x2);
                 }
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
             for (var142 in 0...(dh.elementsCount)) {
                 if (!dh.all[var142].out) {
-                    var var149: tool.DecisionHelper.DecisionElement;
+                    var var149: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var149 = dh.all[var142];
                     var149.score += (cast(dh.all[var142].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
                 }
@@ -857,7 +857,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 if (!dh.all[var163].out) {
                     var var178: Int;
                     var178 = (cast(dh.all[var163].item, Int) : Int) - this.aTarget.cx;
-                    var var181: tool.DecisionHelper.DecisionElement;
+                    var var181: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var181 = dh.all[var163];
                     var181.score += ((var178 < 0 ? -var178 : var178) < 3 ? -10.0 : 0.0);
                 }
@@ -866,7 +866,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 if (!dh.all[var192].out) {
                     var item2: Int;
                     item2 = cast(dh.all[var192].item, Int);
-                    var var207: tool.DecisionHelper.DecisionElement;
+                    var var207: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var207 = dh.all[var192];
                     var207.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
                 }
@@ -885,7 +885,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                         var247 = item3 - this.aTarget.cx;
                         var244 = (var247 < 0 ? -var247 : var247) / 2.0;
                     }
-                    var var254: tool.DecisionHelper.DecisionElement;
+                    var var254: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var254 = dh.all[var225];
                     var254.score += var244;
                 }
@@ -933,7 +933,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                             var305 = item4 - (sis.amazon.cx : Int);
                             var var307: Int;
                             var307 = item4 - (sis.amazon.cx : Int);
-                            var var309: tool.DecisionHelper.DecisionElement;
+                            var var309: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var309 = dh.all[var290];
                             var309.score += 1.0 / ((var305 < 0 ? -var305 : var305) * (var307 < 0 ? -var307 : var307)) * (closeCombatServant ? -20 : -10);
                         }

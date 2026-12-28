@@ -604,7 +604,8 @@ class Game extends Process implements hxbit.Serializable {
                 var chicken: en.tpet.CaptainChicken;
                 chicken = en.tpet.CaptainChicken.getCurrent();
                 if (Main.ME.options.twitchChickenSpeak && (m.firstWordIs(this.twitch.playerUser) || m.firstWordIs("@" + this.twitch.playerUser) || m.firstWordIs(this.twitch.playerDisplayName) || m.firstWordIs("@" + this.twitch.playerDisplayName))) {
-                    chicken.say(Std.string(m.rawWithoutFirstWord()), null, null, null);
+                    var input1075 = Std.string(m.rawWithoutFirstWord());
+                    chicken.say(input1075, null, null, null);
                 }
                 var healSkill: tool.mainSkills.Heal;
                 healSkill = (cast this.hero.mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Heal) : tool.mainSkills.Heal);
@@ -3088,7 +3089,7 @@ class Game extends Process implements hxbit.Serializable {
         if (nextLevels.length <= 1) {
             return;
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast nextLevels : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast nextLevels : Array<Dynamic>));
         var maxReached: Int = 0;
         var maxDelta: Float = 0.0;
         for (lvl in nextLevels) {
@@ -3109,7 +3110,7 @@ class Game extends Process implements hxbit.Serializable {
             var dhElementsCount: Int = dh.elementsCount;
             for (var156 in 0...dhElementsCount) {
                 if (!dh.all[var156].out) {
-                    var var164: tool.DecisionHelper.DecisionElement;
+                    var var164: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var164 = dh.all[var156];
                     var164.score += 1.0 - cast(this.user.userStats.incentivizedBiomesStats.get(dh.all[var156].item), Float);
                 }
@@ -3118,7 +3119,7 @@ class Game extends Process implements hxbit.Serializable {
             var dhElementsCount2: Int = dh.elementsCount;
             for (var187 in 0...dhElementsCount2) {
                 if (!dh.all[var187].out) {
-                    var var196: tool.DecisionHelper.DecisionElement;
+                    var var196: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var196 = dh.all[var187];
                     dh.all[var187].item;
                     var var210: Float;

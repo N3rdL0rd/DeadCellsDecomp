@@ -252,11 +252,11 @@ class Mob extends Entity {
     }
 
     public static function create(k: String, level_: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int = -1): en.Mob {
-        var createFunc: ((pr.Level, Int, Int, Int, Int) -> en.Mob) = null;
+        var createFunc: ((pr.Level, Int, Int, Int, Int) -> en.Mob);
         if (lifeTier < 0) {
             lifeTier = dmgTier;
         }
-        switch (k) {
+        switch ((k : SwitchCases.KCase)) {
             case "AdeleScytheGhost":
                 throw "Cannot invoke adele scythe ghost like that";
             case "AggressiveZombie":
@@ -10157,6 +10157,8 @@ class Mob extends Entity {
     }
 
     public function fallSplashDamage(dmg: Float, radius: Float): Void {
+        var pickFlag0: Bool = false;
+        var pickLimit: Null<Int> = null;
         if (this._team != this._level.teamMob) {
             return;
         }
@@ -10243,7 +10245,7 @@ class Mob extends Entity {
                     var131 = e.cx - 1;
                     var eCy4: Int;
                     eCy4 = e.cy;
-                    var141 = this.sightCheckCase(var131, e.cy, false, null) || this.sightCheckCase(e.cx + 1, e.cy, false, null);
+                    var141 = this.sightCheckCase(var131, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx4: Int;
                     cx4 = this.cx;
@@ -10285,7 +10287,7 @@ class Mob extends Entity {
                     eHei2 = e.hei;
                     var var185: Int;
                     var185 = Std.int((var178 - e.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (pickLimit != null) {
                         var var186: Int;
                         var186 = var150;
                         var var40: Int;
@@ -10310,21 +10312,17 @@ class Mob extends Entity {
                                 var wid5: Int;
                                 wid5 = var188.wid;
                                 if (var188.collisions[var150 + var163 * var188.wid] & 4 == 0) {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (this._level == null) {
                                             var33 = null;
                                         } else {
                                             var33 = this._level.map;
                                         }
-                                        if (var150 >= 0 && var150 < var33.wid && var163 >= 0 && var163 < var33.hei) {
-                                            if (var33.collisions[var150 + var163 * var33.wid] & 8 != 0) {
-                                                if (var33.hasColl(var150, var163 + 1)) {
-                                                    var48 = var150 >= 0 && var150 < var33.wid && var163 - 1 >= 0 && var163 - 1 < var33.hei && var33.collisions[var150 + (var163 - 1) * var33.wid] & 512 != 0;
-                                                } else {
-                                                    var48 = true;
-                                                }
+                                        if ((var150 >= 0 && var150 < var33.wid && var163 >= 0 && var163 < var33.hei) && (var33.collisions[var150 + var163 * var33.wid] & 8 != 0)) {
+                                            if (var33.hasColl(var150, var163 + 1)) {
+                                                var48 = ({ var probeY: Int = var163 - 1; var150 >= 0 && var150 < var33.wid && probeY >= 0 && probeY < var33.hei && var33.collisions[var150 + probeY * var33.wid] & 512 != 0; });
                                             } else {
-                                                var48 = false;
+                                                var48 = true;
                                             }
                                         } else {
                                             var48 = false;
@@ -10339,21 +10337,17 @@ class Mob extends Entity {
                                 var48 = true;
                             }
                         } else {
-                            if (false) {
+                            if (pickFlag0) {
                                 if (this._level == null) {
                                     var33 = null;
                                 } else {
                                     var33 = this._level.map;
                                 }
-                                if (var150 >= 0 && var150 < var33.wid && var163 >= 0 && var163 < var33.hei) {
-                                    if (var33.collisions[var150 + var163 * var33.wid] & 8 != 0) {
-                                        if (var33.hasColl(var150, var163 + 1)) {
-                                            var48 = var150 >= 0 && var150 < var33.wid && var163 - 1 >= 0 && var163 - 1 < var33.hei && var33.collisions[var150 + (var163 - 1) * var33.wid] & 512 != 0;
-                                        } else {
-                                            var48 = true;
-                                        }
+                                if ((var150 >= 0 && var150 < var33.wid && var163 >= 0 && var163 < var33.hei) && (var33.collisions[var150 + var163 * var33.wid] & 8 != 0)) {
+                                    if (var33.hasColl(var150, var163 + 1)) {
+                                        var48 = ({ var probeY: Int = var163 - 1; var150 >= 0 && var150 < var33.wid && probeY >= 0 && probeY < var33.hei && var33.collisions[var150 + probeY * var33.wid] & 512 != 0; });
                                     } else {
-                                        var48 = false;
+                                        var48 = true;
                                     }
                                 } else {
                                     var48 = false;
@@ -10366,7 +10360,7 @@ class Mob extends Entity {
                         if (!var48) {
                             var var274: LevelMap = (this._level == null ? null : this._level.map);
                             var var276: Int;
-                            var276 = cast(null, Int);
+                            var276 = cast(pickLimit, Int);
                             var wid6: Int;
                             wid6 = var274.wid;
                             var var279: Int;
@@ -10399,21 +10393,17 @@ class Mob extends Entity {
                                     var wid8: Int;
                                     wid8 = var292.wid;
                                     if (var292.collisions[var172 + var185 * var292.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var46 = null;
                                             } else {
                                                 var46 = this._level.map;
                                             }
-                                            if (var172 >= 0 && var172 < var46.wid && var185 >= 0 && var185 < var46.hei) {
-                                                if (var46.collisions[var172 + var185 * var46.wid] & 8 != 0) {
-                                                    if (var46.hasColl(var172, var185 + 1)) {
-                                                        var52 = var172 >= 0 && var172 < var46.wid && var185 - 1 >= 0 && var185 - 1 < var46.hei && var46.collisions[var172 + (var185 - 1) * var46.wid] & 512 != 0;
-                                                    } else {
-                                                        var52 = true;
-                                                    }
+                                            if ((var172 >= 0 && var172 < var46.wid && var185 >= 0 && var185 < var46.hei) && (var46.collisions[var172 + var185 * var46.wid] & 8 != 0)) {
+                                                if (var46.hasColl(var172, var185 + 1)) {
+                                                    var52 = ({ var probeY: Int = var185 - 1; var172 >= 0 && var172 < var46.wid && probeY >= 0 && probeY < var46.hei && var46.collisions[var172 + probeY * var46.wid] & 512 != 0; });
                                                 } else {
-                                                    var52 = false;
+                                                    var52 = true;
                                                 }
                                             } else {
                                                 var52 = false;
@@ -10428,21 +10418,17 @@ class Mob extends Entity {
                                     var52 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (this._level == null) {
                                         var46 = null;
                                     } else {
                                         var46 = this._level.map;
                                     }
-                                    if (var172 >= 0 && var172 < var46.wid && var185 >= 0 && var185 < var46.hei) {
-                                        if (var46.collisions[var172 + var185 * var46.wid] & 8 != 0) {
-                                            if (var46.hasColl(var172, var185 + 1)) {
-                                                var52 = var172 >= 0 && var172 < var46.wid && var185 - 1 >= 0 && var185 - 1 < var46.hei && var46.collisions[var172 + (var185 - 1) * var46.wid] & 512 != 0;
-                                            } else {
-                                                var52 = true;
-                                            }
+                                    if ((var172 >= 0 && var172 < var46.wid && var185 >= 0 && var185 < var46.hei) && (var46.collisions[var172 + var185 * var46.wid] & 8 != 0)) {
+                                        if (var46.hasColl(var172, var185 + 1)) {
+                                            var52 = ({ var probeY: Int = var185 - 1; var172 >= 0 && var172 < var46.wid && probeY >= 0 && probeY < var46.hei && var46.collisions[var172 + probeY * var46.wid] & 512 != 0; });
                                         } else {
-                                            var52 = false;
+                                            var52 = true;
                                         }
                                     } else {
                                         var52 = false;
@@ -10455,7 +10441,7 @@ class Mob extends Entity {
                             if (!var52) {
                                 var var383: LevelMap = (this._level == null ? null : this._level.map);
                                 var var385: Int;
-                                var385 = cast(null, Int);
+                                var385 = cast(pickLimit, Int);
                                 var wid9: Int;
                                 wid9 = var383.wid;
                                 var var388: Int;
@@ -10487,7 +10473,7 @@ class Mob extends Entity {
                             var410 = (var406 < 0 ? -var406 : var406);
                             var var411: Bool;
                             var411 = var408 > var410;
-                            if (var408 > var410) {
+                            if (var411) {
                                 var186 = var163;
                                 var40 = var150;
                                 var41 = var185;
@@ -10538,21 +10524,17 @@ class Mob extends Entity {
                                             var wid10: Int;
                                             wid10 = var425.wid;
                                             if (var425.collisions[var57 + var423 * var425.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var458 = null;
                                                     } else {
                                                         var458 = this._level.map;
                                                     }
-                                                    if (var57 >= 0 && var57 < var458.wid && var423 >= 0 && var423 < var458.hei) {
-                                                        if (var458.collisions[var57 + var423 * var458.wid] & 8 != 0) {
-                                                            if (var458.hasColl(var57, var423 + 1)) {
-                                                                var66 = var57 >= 0 && var57 < var458.wid && var423 - 1 >= 0 && var423 - 1 < var458.hei && var458.collisions[var57 + (var423 - 1) * var458.wid] & 512 != 0;
-                                                            } else {
-                                                                var66 = true;
-                                                            }
+                                                    if ((var57 >= 0 && var57 < var458.wid && var423 >= 0 && var423 < var458.hei) && (var458.collisions[var57 + var423 * var458.wid] & 8 != 0)) {
+                                                        if (var458.hasColl(var57, var423 + 1)) {
+                                                            var66 = ({ var probeY: Int = var423 - 1; var57 >= 0 && var57 < var458.wid && probeY >= 0 && probeY < var458.hei && var458.collisions[var57 + probeY * var458.wid] & 512 != 0; });
                                                         } else {
-                                                            var66 = false;
+                                                            var66 = true;
                                                         }
                                                     } else {
                                                         var66 = false;
@@ -10567,21 +10549,17 @@ class Mob extends Entity {
                                             var66 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var458 = null;
                                             } else {
                                                 var458 = this._level.map;
                                             }
-                                            if (var57 >= 0 && var57 < var458.wid && var423 >= 0 && var423 < var458.hei) {
-                                                if (var458.collisions[var57 + var423 * var458.wid] & 8 != 0) {
-                                                    if (var458.hasColl(var57, var423 + 1)) {
-                                                        var66 = var57 >= 0 && var57 < var458.wid && var423 - 1 >= 0 && var423 - 1 < var458.hei && var458.collisions[var57 + (var423 - 1) * var458.wid] & 512 != 0;
-                                                    } else {
-                                                        var66 = true;
-                                                    }
+                                            if ((var57 >= 0 && var57 < var458.wid && var423 >= 0 && var423 < var458.hei) && (var458.collisions[var57 + var423 * var458.wid] & 8 != 0)) {
+                                                if (var458.hasColl(var57, var423 + 1)) {
+                                                    var66 = ({ var probeY: Int = var423 - 1; var57 >= 0 && var57 < var458.wid && probeY >= 0 && probeY < var458.hei && var458.collisions[var57 + probeY * var458.wid] & 512 != 0; });
                                                 } else {
-                                                    var66 = false;
+                                                    var66 = true;
                                                 }
                                             } else {
                                                 var66 = false;
@@ -10594,7 +10572,7 @@ class Mob extends Entity {
                                     if (!var66) {
                                         var var512: LevelMap = (this._level == null ? null : this._level.map);
                                         var var514: Int;
-                                        var514 = cast(null, Int);
+                                        var514 = cast(pickLimit, Int);
                                         var wid11: Int;
                                         wid11 = var512.wid;
                                         var var517: Int;
@@ -10641,21 +10619,17 @@ class Mob extends Entity {
                                             var wid13: Int;
                                             wid13 = var541.wid;
                                             if (var541.collisions[var539 + var57 * var541.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var577 = null;
                                                     } else {
                                                         var577 = this._level.map;
                                                     }
-                                                    if (var539 >= 0 && var539 < var577.wid && var57 >= 0 && var57 < var577.hei) {
-                                                        if (var577.collisions[var539 + var57 * var577.wid] & 8 != 0) {
-                                                            if (var577.hasColl(var539, var57 + 1)) {
-                                                                var632 = var539 >= 0 && var539 < var577.wid && var57 - 1 >= 0 && var57 - 1 < var577.hei && var577.collisions[var539 + (var57 - 1) * var577.wid] & 512 != 0;
-                                                            } else {
-                                                                var632 = true;
-                                                            }
+                                                    if ((var539 >= 0 && var539 < var577.wid && var57 >= 0 && var57 < var577.hei) && (var577.collisions[var539 + var57 * var577.wid] & 8 != 0)) {
+                                                        if (var577.hasColl(var539, var57 + 1)) {
+                                                            var632 = ({ var probeY: Int = var57 - 1; var539 >= 0 && var539 < var577.wid && probeY >= 0 && probeY < var577.hei && var577.collisions[var539 + probeY * var577.wid] & 512 != 0; });
                                                         } else {
-                                                            var632 = false;
+                                                            var632 = true;
                                                         }
                                                     } else {
                                                         var632 = false;
@@ -10670,21 +10644,17 @@ class Mob extends Entity {
                                             var632 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var577 = null;
                                             } else {
                                                 var577 = this._level.map;
                                             }
-                                            if (var539 >= 0 && var539 < var577.wid && var57 >= 0 && var57 < var577.hei) {
-                                                if (var577.collisions[var539 + var57 * var577.wid] & 8 != 0) {
-                                                    if (var577.hasColl(var539, var57 + 1)) {
-                                                        var632 = var539 >= 0 && var539 < var577.wid && var57 - 1 >= 0 && var57 - 1 < var577.hei && var577.collisions[var539 + (var57 - 1) * var577.wid] & 512 != 0;
-                                                    } else {
-                                                        var632 = true;
-                                                    }
+                                            if ((var539 >= 0 && var539 < var577.wid && var57 >= 0 && var57 < var577.hei) && (var577.collisions[var539 + var57 * var577.wid] & 8 != 0)) {
+                                                if (var577.hasColl(var539, var57 + 1)) {
+                                                    var632 = ({ var probeY: Int = var57 - 1; var539 >= 0 && var539 < var577.wid && probeY >= 0 && probeY < var577.hei && var577.collisions[var539 + probeY * var577.wid] & 512 != 0; });
                                                 } else {
-                                                    var632 = false;
+                                                    var632 = true;
                                                 }
                                             } else {
                                                 var632 = false;
@@ -10697,7 +10667,7 @@ class Mob extends Entity {
                                     if (!var632) {
                                         var var634: LevelMap = (this._level == null ? null : this._level.map);
                                         var var636: Int;
-                                        var636 = cast(null, Int);
+                                        var636 = cast(pickLimit, Int);
                                         var wid14: Int;
                                         wid14 = var634.wid;
                                         var var639: Int;
@@ -10736,7 +10706,7 @@ class Mob extends Entity {
                         var661 = var172;
                         var var662: Int;
                         var662 = var185;
-                        var var69: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                        var var69: ((Int, Int) -> Bool) = (pickFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var69(var150, var163) && var69(var172, var185)) {
                             var var666: Int;
                             var666 = var185 - var163;
@@ -10748,7 +10718,7 @@ class Mob extends Entity {
                             var671 = (var667 < 0 ? -var667 : var667);
                             var var672: Bool;
                             var672 = var669 > var671;
-                            if (var669 > var671) {
+                            if (var672) {
                                 var659 = var163;
                                 var660 = var150;
                                 var661 = var185;
@@ -11854,11 +11824,11 @@ class Mob extends Entity {
                 x2 = x.next();
                 pfCells.push(x2);
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var225 in 0...dhElementsCount) {
                 if (!dh.all[var225].out) {
-                    var var232: tool.DecisionHelper.DecisionElement;
+                    var var232: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var232 = dh.all[var225];
                     var score2: Float;
                     score2 = var232.score;
@@ -11878,7 +11848,7 @@ class Mob extends Entity {
             var dhElementsCount2: Int = dh.elementsCount;
             for (var262 in 0...dhElementsCount2) {
                 if (!dh.all[var262].out) {
-                    var var271: tool.DecisionHelper.DecisionElement;
+                    var var271: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var271 = dh.all[var262];
                     var271.score += (cast(dh.all[var262].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
                 }
@@ -11888,7 +11858,7 @@ class Mob extends Entity {
                 if (!dh.all[var288].out) {
                     var var304: Int;
                     var304 = (cast(dh.all[var288].item, Int) : Int) - this.aTarget.cx;
-                    var var307: tool.DecisionHelper.DecisionElement;
+                    var var307: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var307 = dh.all[var288];
                     var307.score += ((var304 < 0 ? -var304 : var304) < 3 ? -5.0 : 0.0);
                 }
@@ -11898,7 +11868,7 @@ class Mob extends Entity {
                 if (!dh.all[var318].out) {
                     var item2: Int;
                     item2 = cast(dh.all[var318].item, Int);
-                    var var334: tool.DecisionHelper.DecisionElement;
+                    var var334: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var334 = dh.all[var318];
                     var334.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
                 }
@@ -11908,7 +11878,7 @@ class Mob extends Entity {
                 if (!dh.all[var352].out) {
                     var var368: Int;
                     var368 = (cast(dh.all[var352].item, Int) : Int) - this.aTarget.cx;
-                    var var371: tool.DecisionHelper.DecisionElement;
+                    var var371: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var371 = dh.all[var352];
                     var371.score += -(var368 < 0 ? -var368 : var368);
                 }
@@ -12125,46 +12095,42 @@ class Mob extends Entity {
                 x2 = x.next();
                 pfCells.push(x2);
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var122 in 0...dhElementsCount) {
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
+            for (var122 in 0...dh.elementsCount) {
                 if (!dh.all[var122].out) {
-                    var var128: tool.DecisionHelper.DecisionElement;
+                    var var128: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var128 = dh.all[var122];
                     var128.score += (cast(dh.all[var122].item, Int) == var1.aTarget.cx ? -10.0 : 0.0);
                 }
             }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var143 in 0...dhElementsCount2) {
+            for (var143 in 0...dh.elementsCount) {
                 if (!dh.all[var143].out) {
                     var var159: Int;
                     var159 = (cast(dh.all[var143].item, Int) : Int) - var1.aTarget.cx;
-                    var var161: tool.DecisionHelper.DecisionElement;
+                    var var161: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var161 = dh.all[var143];
                     var161.score += ((var159 < 0 ? -var159 : var159) < 3 ? -5.0 : 0.0);
                 }
             }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var172 in 0...dhElementsCount3) {
+            for (var172 in 0...dh.elementsCount) {
                 if (!dh.all[var172].out) {
                     var item2: Int;
                     item2 = cast(dh.all[var172].item, Int);
-                    var var188: tool.DecisionHelper.DecisionElement;
+                    var var188: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var188 = dh.all[var172];
                     var188.score += (var1.aTarget.dir == -1 && var1.aTarget.cx < item2 || var1.aTarget.dir == 1 && item2 < var1.aTarget.cx ? 3.0 : 0.0);
                 }
             }
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var206 in 0...dhElementsCount4) {
+            for (var206 in 0...dh.elementsCount) {
                 if (!dh.all[var206].out) {
                     var var222: Int;
                     var222 = (cast(dh.all[var206].item, Int) : Int) - var1.aTarget.cx;
-                    var var225: tool.DecisionHelper.DecisionElement;
+                    var var225: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var225 = dh.all[var206];
                     var225.score += -(var222 < 0 ? -var222 : var222);
                 }
             }
-            var x1: Null<Int> = dh.getBest();
+            var x1: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
             if (x1 != null) {
                 if (this.etTarget == null) {
                     this.etTarget = new tool.CPoint(0, 0);
@@ -12295,11 +12261,11 @@ class Mob extends Entity {
                 x2 = x.next();
                 pfCells.push(x2);
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var214 in 0...dhElementsCount) {
                 if (!dh.all[var214].out) {
-                    var var221: tool.DecisionHelper.DecisionElement;
+                    var var221: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var221 = dh.all[var214];
                     var score2: Float;
                     score2 = var221.score;
@@ -12319,7 +12285,7 @@ class Mob extends Entity {
             var dhElementsCount2: Int = dh.elementsCount;
             for (var252 in 0...dhElementsCount2) {
                 if (!dh.all[var252].out) {
-                    var var261: tool.DecisionHelper.DecisionElement;
+                    var var261: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var261 = dh.all[var252];
                     var261.score += (cast(dh.all[var252].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
                 }
@@ -12329,7 +12295,7 @@ class Mob extends Entity {
                 if (!dh.all[var278].out) {
                     var var294: Int;
                     var294 = (cast(dh.all[var278].item, Int) : Int) - this.aTarget.cx;
-                    var var297: tool.DecisionHelper.DecisionElement;
+                    var var297: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var297 = dh.all[var278];
                     var297.score += ((var294 < 0 ? -var294 : var294) < 3 ? -5.0 : 0.0);
                 }
@@ -12339,7 +12305,7 @@ class Mob extends Entity {
                 if (!dh.all[var308].out) {
                     var item2: Int;
                     item2 = cast(dh.all[var308].item, Int);
-                    var var324: tool.DecisionHelper.DecisionElement;
+                    var var324: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var324 = dh.all[var308];
                     var324.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
                 }
@@ -12349,7 +12315,7 @@ class Mob extends Entity {
                 if (!dh.all[var342].out) {
                     var var358: Int;
                     var358 = (cast(dh.all[var342].item, Int) : Int) - this.aTarget.cx;
-                    var var361: tool.DecisionHelper.DecisionElement;
+                    var var361: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var361 = dh.all[var342];
                     var361.score += -(var358 < 0 ? -var358 : var358);
                 }
@@ -13680,7 +13646,7 @@ class Mob extends Entity {
         }
         var dirVector: tool.FPoint = new tool.FPoint(Math.cos(cast(ang, Float)), Math.sin(cast(ang, Float)));
         dirVector.normalize();
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var220 in 0...dhElementsCount) {
             var var244: Bool;
@@ -13698,7 +13664,7 @@ class Mob extends Entity {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var253 in 0...dhElementsCount2) {
             if (!dh.all[var253].out) {
-                var var262: tool.DecisionHelper.DecisionElement;
+                var var262: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var262 = dh.all[var253];
                 var score2: Float;
                 score2 = var262.score;
@@ -13739,7 +13705,7 @@ class Mob extends Entity {
         var var151: Bool;
         var item2: h2d.col.IPoint;
         var var185: Bool;
-        var var210: tool.DecisionHelper.DecisionElement;
+        var var210: tool.DecisionHelper.DecisionElement<Dynamic>;
         var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
         for (var13 in Bresenham.getDisc(this.cx, this.cy, pawRadius)) {
             if (this.sightCheckCase(var13.x, var13.y, false, null)) {
@@ -13805,7 +13771,7 @@ class Mob extends Entity {
                 pts.push(var13);
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var157 in 0...dhElementsCount) {
             if (!dh.all[var157].out) {
@@ -15239,7 +15205,7 @@ class Mob extends Entity {
                         }
                         var var40: Array<Int>;
                         var40 = cast var168;
-                        var dh: tool.DecisionHelper;
+                        var dh: tool.DecisionHelper<Dynamic>;
                         dh = new tool.DecisionHelper(var40);
                         var dhElementsCount: Int;
                         dhElementsCount = dh.elementsCount;
@@ -15262,7 +15228,7 @@ class Mob extends Entity {
                             if (!dh.all[var211].out) {
                                 var var228: Float;
                                 var228 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cx - (cast(dh.all[var211].item, Int) : Int);
-                                var var231: tool.DecisionHelper.DecisionElement;
+                                var var231: tool.DecisionHelper.DecisionElement<Dynamic>;
                                 var231 = dh.all[var211];
                                 var231.score += (var228 < 0.0 ? -var228 : var228) * 0.5;
                             }
@@ -15273,7 +15239,7 @@ class Mob extends Entity {
                             if (!dh.all[var241].out) {
                                 var var259: Float;
                                 var259 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).aTarget.cx - (cast(dh.all[var241].item, Int) : Int);
-                                var var262: tool.DecisionHelper.DecisionElement;
+                                var var262: tool.DecisionHelper.DecisionElement<Dynamic>;
                                 var262 = dh.all[var241];
                                 var262.score += (var259 < 0.0 ? -var259 : var259);
                             }
@@ -15297,7 +15263,7 @@ class Mob extends Entity {
                                     if (!dh.all[var285].out) {
                                         var var299: Float;
                                         var299 = e.cx - (cast(dh.all[var285].item, Int) : Int);
-                                        var var302: tool.DecisionHelper.DecisionElement;
+                                        var var302: tool.DecisionHelper.DecisionElement<Dynamic>;
                                         var302 = dh.all[var285];
                                         var302.score += (var299 < 0.0 ? -var299 : var299) * 1.5;
                                     }

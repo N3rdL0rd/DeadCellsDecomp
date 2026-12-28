@@ -269,7 +269,7 @@ class S_HeroWorm extends en.Mob {
         } else {
             if (t == this.parent) {
                 if (t.get_pf() != null && t.get_pf() != super.get_pf() && super.canTeleportNow() && this.teleport.isReady() && !super.moveBlocked()) {
-                    var h: tool.DecisionHelper;
+                    var h: tool.DecisionHelper<Dynamic>;
                     h = new tool.DecisionHelper((cast t.get_pf().getPoints() : Array<Dynamic>));
                     var hElementsCount: Int;
                     hElementsCount = h.elementsCount;
@@ -285,7 +285,7 @@ class S_HeroWorm extends en.Mob {
                             var156 = item2.cx + 0.5;
                             var var160: Float;
                             var160 = item2.cy + 0.5;
-                            var var163: tool.DecisionHelper.DecisionElement;
+                            var var163: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var163 = h.all[var28];
                             var163.score += -Math.sqrt((var144 - var156) * (var144 - var156) + (var152 - var160) * (var152 - var160));
                         }
@@ -295,7 +295,7 @@ class S_HeroWorm extends en.Mob {
                     for (var178 in 0...hElementsCount2) {
                         if (!h.all[var178].out) {
                             h.all[var178].item;
-                            var var194: tool.DecisionHelper.DecisionElement;
+                            var var194: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var194 = h.all[var178];
                             var194.score += Math.random() * 2.0;
                         }

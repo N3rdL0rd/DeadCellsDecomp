@@ -120,6 +120,8 @@ class SmokeBomb extends Power {
     }
 
     public function finishCast(): Void {
+        var pickFlag0: Bool = false;
+        var pickLimit: Null<Int> = null;
         var owner2: Entity = this.owner;
         var owner3: Entity = this.owner;
         this.owner._level.fx.smokeBombGrenade((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, 48.0, 15132390);
@@ -955,7 +957,7 @@ class SmokeBomb extends Power {
                         var883 = e1.cx - 1;
                         var e1Cy17: Int;
                         e1Cy17 = e1.cy;
-                        var893 = owner12.sightCheckCase(var883, e1.cy, false, null) || owner12.sightCheckCase(e1.cx + 1, e1.cy, false, null);
+                        var893 = owner12.sightCheckCase(var883, e1.cy, (null : Null<Int>)) || owner12.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                     } else {
                         var cx16: Int;
                         cx16 = owner12.cx;
@@ -997,7 +999,7 @@ class SmokeBomb extends Power {
                         e1Hei12 = e1.hei;
                         var var937: Int;
                         var937 = Std.int((var930 - e1.hei * 0.5) / 24.0);
-                        if (null != null) {
+                        if (pickLimit != null) {
                             var var938: Int;
                             var938 = var902;
                             var var73: Int;
@@ -1026,7 +1028,7 @@ class SmokeBomb extends Power {
                                     var wid6: Int;
                                     wid6 = var940.wid;
                                     if (var940.collisions[var902 + var915 * var940.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (owner12._level == null) {
                                                 var68 = null;
                                             } else {
@@ -1039,7 +1041,7 @@ class SmokeBomb extends Power {
                                                 var983 = var978[var981];
                                                 if (var983 & 8 != 0) {
                                                     if (var68.hasColl(var902, var915 + 1)) {
-                                                        var81 = var902 >= 0 && var902 < var68.wid && var915 - 1 >= 0 && var915 - 1 < var68.hei && var68.collisions[var902 + (var915 - 1) * var68.wid] & 512 != 0;
+                                                        var81 = ({ var probeY: Int = var915 - 1; var902 >= 0 && var902 < var68.wid && probeY >= 0 && probeY < var68.hei && var68.collisions[var902 + probeY * var68.wid] & 512 != 0; });
                                                     } else {
                                                         var81 = true;
                                                     }
@@ -1059,7 +1061,7 @@ class SmokeBomb extends Power {
                                     var81 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (owner12._level == null) {
                                         var68 = null;
                                     } else {
@@ -1072,7 +1074,7 @@ class SmokeBomb extends Power {
                                         var983 = var978[var981];
                                         if (var983 & 8 != 0) {
                                             if (var68.hasColl(var902, var915 + 1)) {
-                                                var81 = var902 >= 0 && var902 < var68.wid && var915 - 1 >= 0 && var915 - 1 < var68.hei && var68.collisions[var902 + (var915 - 1) * var68.wid] & 512 != 0;
+                                                var81 = ({ var probeY: Int = var915 - 1; var902 >= 0 && var902 < var68.wid && probeY >= 0 && probeY < var68.hei && var68.collisions[var902 + probeY * var68.wid] & 512 != 0; });
                                             } else {
                                                 var81 = true;
                                             }
@@ -1090,7 +1092,7 @@ class SmokeBomb extends Power {
                             if (!var81) {
                                 var var1026: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                 var var1028: Int;
-                                var1028 = cast(null, Int);
+                                var1028 = cast(pickLimit, Int);
                                 var wid7: Int;
                                 wid7 = var1026.wid;
                                 var var1031: Int;
@@ -1129,7 +1131,7 @@ class SmokeBomb extends Power {
                                         var wid9: Int;
                                         wid9 = var1045.wid;
                                         if (var1045.collisions[var924 + var937 * var1045.wid] & 4 == 0) {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (owner12._level == null) {
                                                     var79 = null;
                                                 } else {
@@ -1142,7 +1144,7 @@ class SmokeBomb extends Power {
                                                     var1091 = var1086[var1089];
                                                     if (var1091 & 8 != 0) {
                                                         if (var79.hasColl(var924, var937 + 1)) {
-                                                            var85 = var924 >= 0 && var924 < var79.wid && var937 - 1 >= 0 && var937 - 1 < var79.hei && var79.collisions[var924 + (var937 - 1) * var79.wid] & 512 != 0;
+                                                            var85 = ({ var probeY: Int = var937 - 1; var924 >= 0 && var924 < var79.wid && probeY >= 0 && probeY < var79.hei && var79.collisions[var924 + probeY * var79.wid] & 512 != 0; });
                                                         } else {
                                                             var85 = true;
                                                         }
@@ -1162,7 +1164,7 @@ class SmokeBomb extends Power {
                                         var85 = true;
                                     }
                                 } else {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (owner12._level == null) {
                                             var79 = null;
                                         } else {
@@ -1175,7 +1177,7 @@ class SmokeBomb extends Power {
                                             var1091 = var1086[var1089];
                                             if (var1091 & 8 != 0) {
                                                 if (var79.hasColl(var924, var937 + 1)) {
-                                                    var85 = var924 >= 0 && var924 < var79.wid && var937 - 1 >= 0 && var937 - 1 < var79.hei && var79.collisions[var924 + (var937 - 1) * var79.wid] & 512 != 0;
+                                                    var85 = ({ var probeY: Int = var937 - 1; var924 >= 0 && var924 < var79.wid && probeY >= 0 && probeY < var79.hei && var79.collisions[var924 + probeY * var79.wid] & 512 != 0; });
                                                 } else {
                                                     var85 = true;
                                                 }
@@ -1193,7 +1195,7 @@ class SmokeBomb extends Power {
                                 if (!var85) {
                                     var var1136: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                     var var1138: Int;
-                                    var1138 = cast(null, Int);
+                                    var1138 = cast(pickLimit, Int);
                                     var wid10: Int;
                                     wid10 = var1136.wid;
                                     var var1141: Int;
@@ -1227,7 +1229,7 @@ class SmokeBomb extends Power {
                                 var1163 = (var1159 < 0 ? -var1159 : var1159);
                                 var var1164: Bool;
                                 var1164 = var1161 > var1163;
-                                if (var1161 > var1163) {
+                                if (var1164) {
                                     var938 = var915;
                                     var73 = var902;
                                     var74 = var937;
@@ -1282,7 +1284,7 @@ class SmokeBomb extends Power {
                                                 var wid11: Int;
                                                 wid11 = var1178.wid;
                                                 if (var1178.collisions[var90 + var1176 * var1178.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (owner12._level == null) {
                                                             var1211 = null;
                                                         } else {
@@ -1295,7 +1297,7 @@ class SmokeBomb extends Power {
                                                             var1222 = var1217[var1220];
                                                             if (var1222 & 8 != 0) {
                                                                 if (var1211.hasColl(var90, var1176 + 1)) {
-                                                                    var99 = var90 >= 0 && var90 < var1211.wid && var1176 - 1 >= 0 && var1176 - 1 < var1211.hei && var1211.collisions[var90 + (var1176 - 1) * var1211.wid] & 512 != 0;
+                                                                    var99 = ({ var probeY: Int = var1176 - 1; var90 >= 0 && var90 < var1211.wid && probeY >= 0 && probeY < var1211.hei && var1211.collisions[var90 + probeY * var1211.wid] & 512 != 0; });
                                                                 } else {
                                                                     var99 = true;
                                                                 }
@@ -1315,7 +1317,7 @@ class SmokeBomb extends Power {
                                                 var99 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (owner12._level == null) {
                                                     var1211 = null;
                                                 } else {
@@ -1328,7 +1330,7 @@ class SmokeBomb extends Power {
                                                     var1222 = var1217[var1220];
                                                     if (var1222 & 8 != 0) {
                                                         if (var1211.hasColl(var90, var1176 + 1)) {
-                                                            var99 = var90 >= 0 && var90 < var1211.wid && var1176 - 1 >= 0 && var1176 - 1 < var1211.hei && var1211.collisions[var90 + (var1176 - 1) * var1211.wid] & 512 != 0;
+                                                            var99 = ({ var probeY: Int = var1176 - 1; var90 >= 0 && var90 < var1211.wid && probeY >= 0 && probeY < var1211.hei && var1211.collisions[var90 + probeY * var1211.wid] & 512 != 0; });
                                                         } else {
                                                             var99 = true;
                                                         }
@@ -1346,7 +1348,7 @@ class SmokeBomb extends Power {
                                         if (!var99) {
                                             var var1265: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                             var var1267: Int;
-                                            var1267 = cast(null, Int);
+                                            var1267 = cast(pickLimit, Int);
                                             var wid12: Int;
                                             wid12 = var1265.wid;
                                             var var1270: Int;
@@ -1399,7 +1401,7 @@ class SmokeBomb extends Power {
                                                 var wid14: Int;
                                                 wid14 = var1294.wid;
                                                 if (var1294.collisions[var1292 + var90 * var1294.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (owner12._level == null) {
                                                             var1330 = null;
                                                         } else {
@@ -1412,7 +1414,7 @@ class SmokeBomb extends Power {
                                                             var1341 = var1336[var1339];
                                                             if (var1341 & 8 != 0) {
                                                                 if (var1330.hasColl(var1292, var90 + 1)) {
-                                                                    var1385 = var1292 >= 0 && var1292 < var1330.wid && var90 - 1 >= 0 && var90 - 1 < var1330.hei && var1330.collisions[var1292 + (var90 - 1) * var1330.wid] & 512 != 0;
+                                                                    var1385 = ({ var probeY: Int = var90 - 1; var1292 >= 0 && var1292 < var1330.wid && probeY >= 0 && probeY < var1330.hei && var1330.collisions[var1292 + probeY * var1330.wid] & 512 != 0; });
                                                                 } else {
                                                                     var1385 = true;
                                                                 }
@@ -1432,7 +1434,7 @@ class SmokeBomb extends Power {
                                                 var1385 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (owner12._level == null) {
                                                     var1330 = null;
                                                 } else {
@@ -1445,7 +1447,7 @@ class SmokeBomb extends Power {
                                                     var1341 = var1336[var1339];
                                                     if (var1341 & 8 != 0) {
                                                         if (var1330.hasColl(var1292, var90 + 1)) {
-                                                            var1385 = var1292 >= 0 && var1292 < var1330.wid && var90 - 1 >= 0 && var90 - 1 < var1330.hei && var1330.collisions[var1292 + (var90 - 1) * var1330.wid] & 512 != 0;
+                                                            var1385 = ({ var probeY: Int = var90 - 1; var1292 >= 0 && var1292 < var1330.wid && probeY >= 0 && probeY < var1330.hei && var1330.collisions[var1292 + probeY * var1330.wid] & 512 != 0; });
                                                         } else {
                                                             var1385 = true;
                                                         }
@@ -1463,7 +1465,7 @@ class SmokeBomb extends Power {
                                         if (!var1385) {
                                             var var1387: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                             var var1389: Int;
-                                            var1389 = cast(null, Int);
+                                            var1389 = cast(pickLimit, Int);
                                             var wid15: Int;
                                             wid15 = var1387.wid;
                                             var var1392: Int;
@@ -1504,7 +1506,7 @@ class SmokeBomb extends Power {
                             var1414 = var924;
                             var var1415: Int;
                             var1415 = var937;
-                            var var102: ((Int, Int) -> Bool) = (false ? owner12.isPositionEmptyWithoutOneWay : owner12.isPositionEmpty);
+                            var var102: ((Int, Int) -> Bool) = (pickFlag0 ? owner12.isPositionEmptyWithoutOneWay : owner12.isPositionEmpty);
                             if (var102(var902, var915) && var102(var924, var937)) {
                                 var var1419: Int;
                                 var1419 = var937 - var915;
@@ -1516,7 +1518,7 @@ class SmokeBomb extends Power {
                                 var1424 = (var1420 < 0 ? -var1420 : var1420);
                                 var var1425: Bool;
                                 var1425 = var1422 > var1424;
-                                if (var1422 > var1424) {
+                                if (var1425) {
                                     var1412 = var915;
                                     var1413 = var902;
                                     var1414 = var937;
@@ -1649,6 +1651,7 @@ class SmokeBomb extends Power {
                     e1.setAffectS(8, cast(var103.props.duration2, Float));
                     var owner13: Entity;
                     owner13 = this.owner;
+                    var var1492Checked: Int = e1.cx;
                     var var1492: Int;
                     if (e1 == null) {
                         var1492 = owner13.dir;
@@ -1667,7 +1670,11 @@ class SmokeBomb extends Power {
                         e1Cx21 = e1.cx;
                         var e1Xr9: Float;
                         e1Xr9 = e1.xr;
-                        var1492 = ((e1Cx21 + e1.xr) * 24.0 < var1496 * 24.0 ? -1 : 1);
+                        if ((e1Cx21 + e1.xr) * 24.0 < var1496 * 24.0) {
+                            var1492 = -1;
+                        } else {
+                            var1492 = 1;
+                        }
                     }
                     var var106: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
                     if (this.item == null) {

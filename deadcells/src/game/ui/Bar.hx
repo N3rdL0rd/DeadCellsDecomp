@@ -33,11 +33,12 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.wrapperBar = new h2d.Object<Dynamic>(this);
         this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxMain"), 3, 3, this.wrapperBar);
         var bgColor: h3d.Vector = this.bg.color;
-        var var14: Int = Std.int(255.0) << 24 | 0;
-        bgColor.x = (var14 >> 16 & 255) / 255.0;
-        bgColor.y = (var14 >> 8 & 255) / 255.0;
-        bgColor.z = (var14 & 255) / 255.0;
-        bgColor.w = (var14 >>> 24) / 255.0;
+        var shared255_0: Float = 255.0;
+        var var14: Int = Std.int(shared255_0) << 24 | 0;
+        bgColor.x = (var14 >> 16 & 255) / shared255_0;
+        bgColor.y = (var14 >> 8 & 255) / shared255_0;
+        bgColor.z = (var14 & 255) / shared255_0;
+        bgColor.w = (var14 >>> 24) / shared255_0;
         this.bg.alpha = 0.5;
         var var20: Null<Int> = 0;
         var var21: Null<Float> = cast 1;
@@ -87,7 +88,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         }
         this.primaryRight = hSprite2;
         this.wrapperBar.addChild(this.primaryRight);
-        var hSprite3: HSprite = new HSprite(Assets.ui, idPrimary + "Full");
+        var hSprite3: HSprite = new HSprite(Assets.ui, idPrimary + "Full", 0);
         var zzParent2: h2d.Object<Dynamic> = null;
         if (zzParent2 != null) {
             zzParent2.addChild(hSprite3);
@@ -151,7 +152,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         }
         this.secondaryRight = hSprite5;
         this.wrapperBar.addChild(this.secondaryRight);
-        var hSprite6: HSprite = new HSprite(Assets.ui, "lifeFullBoss");
+        var hSprite6: HSprite = new HSprite(Assets.ui, "lifeFullBoss", 0);
         var zzParent5: h2d.Object<Dynamic> = null;
         if (zzParent5 != null) {
             zzParent5.addChild(hSprite6);

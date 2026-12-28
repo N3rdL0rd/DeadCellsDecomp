@@ -22,6 +22,8 @@ class AreaShield extends tool.weap.BaseShield {
     }
 
     public function areaEffect(excluded: Entity, crit: Bool): Void {
+        var pickFlag0: Bool = false;
+        var pickLimit: Null<Int> = null;
         var owner2: en.Hero = this.owner;
         var owner3: en.Hero = this.owner;
         this.owner._level.fx.radiusExplosion((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, cast(super.get_curSkillInf().props.range, Float), 33023);
@@ -127,7 +129,7 @@ class AreaShield extends tool.weap.BaseShield {
                     var157 = e1.cx - 1;
                     var e1Cy4: Int;
                     e1Cy4 = e1.cy;
-                    var167 = owner6.sightCheckCase(var157, e1.cy, false, null) || owner6.sightCheckCase(e1.cx + 1, e1.cy, false, null);
+                    var167 = owner6.sightCheckCase(var157, e1.cy, (null : Null<Int>)) || owner6.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                 } else {
                     var cx4: Int;
                     cx4 = owner6.cx;
@@ -169,7 +171,7 @@ class AreaShield extends tool.weap.BaseShield {
                     e1Hei2 = e1.hei;
                     var var211: Int;
                     var211 = Std.int((var204 - e1.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (pickLimit != null) {
                         var var212: Int;
                         var212 = var176;
                         var var48: Int;
@@ -194,21 +196,17 @@ class AreaShield extends tool.weap.BaseShield {
                                 var wid5: Int;
                                 wid5 = var214.wid;
                                 if (var214.collisions[var176 + var189 * var214.wid] & 4 == 0) {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (owner6._level == null) {
                                             var41 = null;
                                         } else {
                                             var41 = owner6._level.map;
                                         }
-                                        if (var176 >= 0 && var176 < var41.wid && var189 >= 0 && var189 < var41.hei) {
-                                            if (var41.collisions[var176 + var189 * var41.wid] & 8 != 0) {
-                                                if (var41.hasColl(var176, var189 + 1)) {
-                                                    var56 = var176 >= 0 && var176 < var41.wid && var189 - 1 >= 0 && var189 - 1 < var41.hei && var41.collisions[var176 + (var189 - 1) * var41.wid] & 512 != 0;
-                                                } else {
-                                                    var56 = true;
-                                                }
+                                        if ((var176 >= 0 && var176 < var41.wid && var189 >= 0 && var189 < var41.hei) && (var41.collisions[var176 + var189 * var41.wid] & 8 != 0)) {
+                                            if (var41.hasColl(var176, var189 + 1)) {
+                                                var56 = ({ var probeY: Int = var189 - 1; var176 >= 0 && var176 < var41.wid && probeY >= 0 && probeY < var41.hei && var41.collisions[var176 + probeY * var41.wid] & 512 != 0; });
                                             } else {
-                                                var56 = false;
+                                                var56 = true;
                                             }
                                         } else {
                                             var56 = false;
@@ -223,21 +221,17 @@ class AreaShield extends tool.weap.BaseShield {
                                 var56 = true;
                             }
                         } else {
-                            if (false) {
+                            if (pickFlag0) {
                                 if (owner6._level == null) {
                                     var41 = null;
                                 } else {
                                     var41 = owner6._level.map;
                                 }
-                                if (var176 >= 0 && var176 < var41.wid && var189 >= 0 && var189 < var41.hei) {
-                                    if (var41.collisions[var176 + var189 * var41.wid] & 8 != 0) {
-                                        if (var41.hasColl(var176, var189 + 1)) {
-                                            var56 = var176 >= 0 && var176 < var41.wid && var189 - 1 >= 0 && var189 - 1 < var41.hei && var41.collisions[var176 + (var189 - 1) * var41.wid] & 512 != 0;
-                                        } else {
-                                            var56 = true;
-                                        }
+                                if ((var176 >= 0 && var176 < var41.wid && var189 >= 0 && var189 < var41.hei) && (var41.collisions[var176 + var189 * var41.wid] & 8 != 0)) {
+                                    if (var41.hasColl(var176, var189 + 1)) {
+                                        var56 = ({ var probeY: Int = var189 - 1; var176 >= 0 && var176 < var41.wid && probeY >= 0 && probeY < var41.hei && var41.collisions[var176 + probeY * var41.wid] & 512 != 0; });
                                     } else {
-                                        var56 = false;
+                                        var56 = true;
                                     }
                                 } else {
                                     var56 = false;
@@ -250,7 +244,7 @@ class AreaShield extends tool.weap.BaseShield {
                         if (!var56) {
                             var var300: LevelMap = (owner6._level == null ? null : owner6._level.map);
                             var var302: Int;
-                            var302 = cast(null, Int);
+                            var302 = cast(pickLimit, Int);
                             var wid6: Int;
                             wid6 = var300.wid;
                             var var305: Int;
@@ -285,21 +279,17 @@ class AreaShield extends tool.weap.BaseShield {
                                     var wid8: Int;
                                     wid8 = var316.wid;
                                     if (var316.collisions[var198 + var211 * var316.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (owner6._level == null) {
                                                 var54 = null;
                                             } else {
                                                 var54 = owner6._level.map;
                                             }
-                                            if (var198 >= 0 && var198 < var54.wid && var211 >= 0 && var211 < var54.hei) {
-                                                if (var54.collisions[var198 + var211 * var54.wid] & 8 != 0) {
-                                                    if (var54.hasColl(var198, var211 + 1)) {
-                                                        var63 = var198 >= 0 && var198 < var54.wid && var211 - 1 >= 0 && var211 - 1 < var54.hei && var54.collisions[var198 + (var211 - 1) * var54.wid] & 512 != 0;
-                                                    } else {
-                                                        var63 = true;
-                                                    }
+                                            if ((var198 >= 0 && var198 < var54.wid && var211 >= 0 && var211 < var54.hei) && (var54.collisions[var198 + var211 * var54.wid] & 8 != 0)) {
+                                                if (var54.hasColl(var198, var211 + 1)) {
+                                                    var63 = ({ var probeY: Int = var211 - 1; var198 >= 0 && var198 < var54.wid && probeY >= 0 && probeY < var54.hei && var54.collisions[var198 + probeY * var54.wid] & 512 != 0; });
                                                 } else {
-                                                    var63 = false;
+                                                    var63 = true;
                                                 }
                                             } else {
                                                 var63 = false;
@@ -314,21 +304,17 @@ class AreaShield extends tool.weap.BaseShield {
                                     var63 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (owner6._level == null) {
                                         var54 = null;
                                     } else {
                                         var54 = owner6._level.map;
                                     }
-                                    if (var198 >= 0 && var198 < var54.wid && var211 >= 0 && var211 < var54.hei) {
-                                        if (var54.collisions[var198 + var211 * var54.wid] & 8 != 0) {
-                                            if (var54.hasColl(var198, var211 + 1)) {
-                                                var63 = var198 >= 0 && var198 < var54.wid && var211 - 1 >= 0 && var211 - 1 < var54.hei && var54.collisions[var198 + (var211 - 1) * var54.wid] & 512 != 0;
-                                            } else {
-                                                var63 = true;
-                                            }
+                                    if ((var198 >= 0 && var198 < var54.wid && var211 >= 0 && var211 < var54.hei) && (var54.collisions[var198 + var211 * var54.wid] & 8 != 0)) {
+                                        if (var54.hasColl(var198, var211 + 1)) {
+                                            var63 = ({ var probeY: Int = var211 - 1; var198 >= 0 && var198 < var54.wid && probeY >= 0 && probeY < var54.hei && var54.collisions[var198 + probeY * var54.wid] & 512 != 0; });
                                         } else {
-                                            var63 = false;
+                                            var63 = true;
                                         }
                                     } else {
                                         var63 = false;
@@ -341,7 +327,7 @@ class AreaShield extends tool.weap.BaseShield {
                             if (!var63) {
                                 var var407: LevelMap = (owner6._level == null ? null : owner6._level.map);
                                 var var409: Int;
-                                var409 = cast(null, Int);
+                                var409 = cast(pickLimit, Int);
                                 var wid9: Int;
                                 wid9 = var407.wid;
                                 var var412: Int;
@@ -375,7 +361,7 @@ class AreaShield extends tool.weap.BaseShield {
                             var434 = (var430 < 0 ? -var430 : var430);
                             var var435: Bool;
                             var435 = var432 > var434;
-                            if (var432 > var434) {
+                            if (var435) {
                                 var212 = var189;
                                 var48 = var176;
                                 var49 = var211;
@@ -426,21 +412,17 @@ class AreaShield extends tool.weap.BaseShield {
                                             var wid10: Int;
                                             wid10 = var449.wid;
                                             if (var449.collisions[var68 + var447 * var449.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (owner6._level == null) {
                                                         var482 = null;
                                                     } else {
                                                         var482 = owner6._level.map;
                                                     }
-                                                    if (var68 >= 0 && var68 < var482.wid && var447 >= 0 && var447 < var482.hei) {
-                                                        if (var482.collisions[var68 + var447 * var482.wid] & 8 != 0) {
-                                                            if (var482.hasColl(var68, var447 + 1)) {
-                                                                var77 = var68 >= 0 && var68 < var482.wid && var447 - 1 >= 0 && var447 - 1 < var482.hei && var482.collisions[var68 + (var447 - 1) * var482.wid] & 512 != 0;
-                                                            } else {
-                                                                var77 = true;
-                                                            }
+                                                    if ((var68 >= 0 && var68 < var482.wid && var447 >= 0 && var447 < var482.hei) && (var482.collisions[var68 + var447 * var482.wid] & 8 != 0)) {
+                                                        if (var482.hasColl(var68, var447 + 1)) {
+                                                            var77 = ({ var probeY: Int = var447 - 1; var68 >= 0 && var68 < var482.wid && probeY >= 0 && probeY < var482.hei && var482.collisions[var68 + probeY * var482.wid] & 512 != 0; });
                                                         } else {
-                                                            var77 = false;
+                                                            var77 = true;
                                                         }
                                                     } else {
                                                         var77 = false;
@@ -455,21 +437,17 @@ class AreaShield extends tool.weap.BaseShield {
                                             var77 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (owner6._level == null) {
                                                 var482 = null;
                                             } else {
                                                 var482 = owner6._level.map;
                                             }
-                                            if (var68 >= 0 && var68 < var482.wid && var447 >= 0 && var447 < var482.hei) {
-                                                if (var482.collisions[var68 + var447 * var482.wid] & 8 != 0) {
-                                                    if (var482.hasColl(var68, var447 + 1)) {
-                                                        var77 = var68 >= 0 && var68 < var482.wid && var447 - 1 >= 0 && var447 - 1 < var482.hei && var482.collisions[var68 + (var447 - 1) * var482.wid] & 512 != 0;
-                                                    } else {
-                                                        var77 = true;
-                                                    }
+                                            if ((var68 >= 0 && var68 < var482.wid && var447 >= 0 && var447 < var482.hei) && (var482.collisions[var68 + var447 * var482.wid] & 8 != 0)) {
+                                                if (var482.hasColl(var68, var447 + 1)) {
+                                                    var77 = ({ var probeY: Int = var447 - 1; var68 >= 0 && var68 < var482.wid && probeY >= 0 && probeY < var482.hei && var482.collisions[var68 + probeY * var482.wid] & 512 != 0; });
                                                 } else {
-                                                    var77 = false;
+                                                    var77 = true;
                                                 }
                                             } else {
                                                 var77 = false;
@@ -482,7 +460,7 @@ class AreaShield extends tool.weap.BaseShield {
                                     if (!var77) {
                                         var var536: LevelMap = (owner6._level == null ? null : owner6._level.map);
                                         var var538: Int;
-                                        var538 = cast(null, Int);
+                                        var538 = cast(pickLimit, Int);
                                         var wid11: Int;
                                         wid11 = var536.wid;
                                         var var541: Int;
@@ -531,21 +509,17 @@ class AreaShield extends tool.weap.BaseShield {
                                             var wid13: Int;
                                             wid13 = var565.wid;
                                             if (var565.collisions[var563 + var68 * var565.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (owner6._level == null) {
                                                         var601 = null;
                                                     } else {
                                                         var601 = owner6._level.map;
                                                     }
-                                                    if (var563 >= 0 && var563 < var601.wid && var68 >= 0 && var68 < var601.hei) {
-                                                        if (var601.collisions[var563 + var68 * var601.wid] & 8 != 0) {
-                                                            if (var601.hasColl(var563, var68 + 1)) {
-                                                                var656 = var563 >= 0 && var563 < var601.wid && var68 - 1 >= 0 && var68 - 1 < var601.hei && var601.collisions[var563 + (var68 - 1) * var601.wid] & 512 != 0;
-                                                            } else {
-                                                                var656 = true;
-                                                            }
+                                                    if ((var563 >= 0 && var563 < var601.wid && var68 >= 0 && var68 < var601.hei) && (var601.collisions[var563 + var68 * var601.wid] & 8 != 0)) {
+                                                        if (var601.hasColl(var563, var68 + 1)) {
+                                                            var656 = ({ var probeY: Int = var68 - 1; var563 >= 0 && var563 < var601.wid && probeY >= 0 && probeY < var601.hei && var601.collisions[var563 + probeY * var601.wid] & 512 != 0; });
                                                         } else {
-                                                            var656 = false;
+                                                            var656 = true;
                                                         }
                                                     } else {
                                                         var656 = false;
@@ -560,21 +534,17 @@ class AreaShield extends tool.weap.BaseShield {
                                             var656 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (owner6._level == null) {
                                                 var601 = null;
                                             } else {
                                                 var601 = owner6._level.map;
                                             }
-                                            if (var563 >= 0 && var563 < var601.wid && var68 >= 0 && var68 < var601.hei) {
-                                                if (var601.collisions[var563 + var68 * var601.wid] & 8 != 0) {
-                                                    if (var601.hasColl(var563, var68 + 1)) {
-                                                        var656 = var563 >= 0 && var563 < var601.wid && var68 - 1 >= 0 && var68 - 1 < var601.hei && var601.collisions[var563 + (var68 - 1) * var601.wid] & 512 != 0;
-                                                    } else {
-                                                        var656 = true;
-                                                    }
+                                            if ((var563 >= 0 && var563 < var601.wid && var68 >= 0 && var68 < var601.hei) && (var601.collisions[var563 + var68 * var601.wid] & 8 != 0)) {
+                                                if (var601.hasColl(var563, var68 + 1)) {
+                                                    var656 = ({ var probeY: Int = var68 - 1; var563 >= 0 && var563 < var601.wid && probeY >= 0 && probeY < var601.hei && var601.collisions[var563 + probeY * var601.wid] & 512 != 0; });
                                                 } else {
-                                                    var656 = false;
+                                                    var656 = true;
                                                 }
                                             } else {
                                                 var656 = false;
@@ -587,7 +557,7 @@ class AreaShield extends tool.weap.BaseShield {
                                     if (!var656) {
                                         var var658: LevelMap = (owner6._level == null ? null : owner6._level.map);
                                         var var660: Int;
-                                        var660 = cast(null, Int);
+                                        var660 = cast(pickLimit, Int);
                                         var wid14: Int;
                                         wid14 = var658.wid;
                                         var var663: Int;
@@ -628,7 +598,7 @@ class AreaShield extends tool.weap.BaseShield {
                         var685 = var198;
                         var var686: Int;
                         var686 = var211;
-                        var var80: ((Int, Int) -> Bool) = (false ? owner6.isPositionEmptyWithoutOneWay : owner6.isPositionEmpty);
+                        var var80: ((Int, Int) -> Bool) = (pickFlag0 ? owner6.isPositionEmptyWithoutOneWay : owner6.isPositionEmpty);
                         if (var80(var176, var189) && var80(var198, var211)) {
                             var var690: Int;
                             var690 = var211 - var189;
@@ -640,7 +610,7 @@ class AreaShield extends tool.weap.BaseShield {
                             var695 = (var691 < 0 ? -var691 : var691);
                             var var696: Bool;
                             var696 = var693 > var695;
-                            if (var693 > var695) {
+                            if (var696) {
                                 var683 = var189;
                                 var684 = var176;
                                 var685 = var211;
@@ -762,6 +732,7 @@ class AreaShield extends tool.weap.BaseShield {
                 if (a.isSuccess()) {
                     var owner8: en.Hero;
                     owner8 = this.owner;
+                    var var782Checked: Int = e1.cx;
                     var var782: Int;
                     if (e1 == null) {
                         var782 = owner8.dir;
@@ -780,7 +751,11 @@ class AreaShield extends tool.weap.BaseShield {
                         e1Cx12 = e1.cx;
                         var e1Xr5: Float;
                         e1Xr5 = e1.xr;
-                        var782 = ((e1Cx12 + e1.xr) * 24.0 < var786 * 24.0 ? -1 : 1);
+                        if ((e1Cx12 + e1.xr) * 24.0 < var786 * 24.0) {
+                            var782 = -1;
+                        } else {
+                            var782 = 1;
+                        }
                     }
                     var curSkillInf2: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
                     curSkillInf2 = super.get_curSkillInf();

@@ -1545,10 +1545,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 x2 = x.next();
                 pfCells.push(x2);
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
             for (var53 in 0...(dh.elementsCount)) {
                 if (!dh.all[var53].out) {
-                    var var57: tool.DecisionHelper.DecisionElement;
+                    var var57: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var57 = dh.all[var53];
                     var57.score += (cast(dh.all[var53].item, Int) == amazon.aTarget.cx ? -10.0 : 0.0);
                 }
@@ -1557,7 +1557,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (!dh.all[var70].out) {
                     var var86: Int;
                     var86 = (cast(dh.all[var70].item, Int) : Int) - amazon.aTarget.cx;
-                    var var88: tool.DecisionHelper.DecisionElement;
+                    var var88: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var88 = dh.all[var70];
                     var88.score += ((var86 < 0 ? -var86 : var86) < 3 ? -5.0 : 0.0);
                 }
@@ -1566,7 +1566,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (!dh.all[var99].out) {
                     var item2: Int;
                     item2 = cast(dh.all[var99].item, Int);
-                    var var115: tool.DecisionHelper.DecisionElement;
+                    var var115: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var115 = dh.all[var99];
                     var115.score += (amazon.aTarget.dir == -1 && amazon.aTarget.cx < item2 || amazon.aTarget.dir == 1 && item2 < amazon.aTarget.cx ? 3.0 : 0.0);
                 }
@@ -1575,7 +1575,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (!dh.all[var133].out) {
                     var var149: Int;
                     var149 = (cast(dh.all[var133].item, Int) : Int) - amazon.aTarget.cx;
-                    var var152: tool.DecisionHelper.DecisionElement;
+                    var var152: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var152 = dh.all[var133];
                     var152.score += -(var149 < 0 ? -var149 : var149);
                 }
@@ -1590,14 +1590,14 @@ class AmazonBrutal extends en.mob.AmazonBase {
                             var183 = item3 - (sis.amazon.cx : Int);
                             var var185: Int;
                             var185 = item3 - (sis.amazon.cx : Int);
-                            var var187: tool.DecisionHelper.DecisionElement;
+                            var var187: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var187 = dh.all[var169];
                             var187.score += 1.0 / ((var183 < 0 ? -var183 : var183) * (var185 < 0 ? -var185 : var185)) * -35.0;
                         }
                     }
                 }
             }
-            var x1: Null<Int> = dh.getBest();
+            var x1: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
             if (x1 != null) {
                 this.walking = false;
                 if (this.teleportTo == null) {

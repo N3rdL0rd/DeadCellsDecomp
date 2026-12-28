@@ -16,15 +16,15 @@ class Pokecharge extends Power {
 
     public function new(owner: Entity, i: tool.InventItem) {
         super(owner, i);
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var15 in 0...dhElementsCount) {
-            var dhAll: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll = cast dh.all;
             if (!dh.all[var15].out) {
-                var dhAll2: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll2 = cast dh.all;
-                var var117: tool.DecisionHelper.DecisionElement;
+                var var117: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var117 = dh.all[var15];
                 var item4: Dynamic;
                 item4 = var117.item;
@@ -33,7 +33,7 @@ class Pokecharge extends Power {
                 var affects2: Array<Dynamic>;
                 affects2 = item3.affects;
                 if (item3.affects[60].length <= 0) {
-                    var dhAll3: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll3 = cast dh.all;
                     dh.all[var15].out = true;
                 }
@@ -42,13 +42,13 @@ class Pokecharge extends Power {
         var dhElementsCount2: Int = dh.elementsCount;
         var var80: String;
         for (var136 in 0...dhElementsCount2) {
-            var dhAll4: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll4 = cast dh.all;
             var var795: Bool;
             if (!dh.all[var136].out) {
-                var dhAll5: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll5 = cast dh.all;
-                var var145: tool.DecisionHelper.DecisionElement;
+                var var145: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var145 = dh.all[var136];
                 var item5: Dynamic;
                 item5 = var145.item;
@@ -826,25 +826,25 @@ class Pokecharge extends Power {
                 var795 = false;
             }
             if (var795) {
-                var dhAll6: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll6 = cast dh.all;
                 dh.all[var136].out = true;
             }
         }
         var dhElementsCount3: Int = dh.elementsCount;
         for (var805 in 0...dhElementsCount3) {
-            var dhAll7: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll7 = cast dh.all;
             if (!dh.all[var805].out) {
-                var dhAll8: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll8 = cast dh.all;
-                var var814: tool.DecisionHelper.DecisionElement;
+                var var814: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var814 = dh.all[var805];
                 var score2: Float;
                 score2 = var814.score;
-                var dhAll9: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll9 = cast dh.all;
-                var var84: tool.DecisionHelper.DecisionElement;
+                var var84: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var84 = dh.all[var805];
                 var item8: Dynamic;
                 item8 = var84.item;

@@ -619,6 +619,8 @@ class Taunt extends Power {
     }
 
     public function getAllTauntedEnnemies(): Array<en.Mob> {
+        var pickFlag0: Bool = false;
+        var pickLimit: Null<Int> = null;
         var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
         var troll: Bool = this.item.hasAffix("Troll");
         for (m in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
@@ -766,7 +768,11 @@ class Taunt extends Power {
                     mCx4 = m.cx;
                     var mXr2: Float;
                     mXr2 = m.xr;
-                    var149 = ((mCx4 + m.xr) * 24.0 < var153 * 24.0 ? -1 : 1);
+                    if ((mCx4 + m.xr) * 24.0 < var153 * 24.0) {
+                        var149 = -1;
+                    } else {
+                        var149 = 1;
+                    }
                 }
                 var38 = var149 == this.owner.dir || troll;
             } else {
@@ -850,7 +856,7 @@ class Taunt extends Power {
                     var219 = m.cx - 1;
                     var mCy6: Int;
                     mCy6 = m.cy;
-                    var229 = owner5.sightCheckCase(var219, m.cy, false, null) || owner5.sightCheckCase(m.cx + 1, m.cy, false, null);
+                    var229 = owner5.sightCheckCase(var219, m.cy, (null : Null<Int>)) || owner5.sightCheckCase(m.cx + 1, m.cy, (null : Null<Int>));
                 } else {
                     var cx6: Int;
                     cx6 = owner5.cx;
@@ -892,7 +898,7 @@ class Taunt extends Power {
                     mHei3 = m.hei;
                     var var273: Int;
                     var273 = Std.int((var266 - m.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (pickLimit != null) {
                         var var274: Int;
                         var274 = var238;
                         var var56: Int;
@@ -917,21 +923,17 @@ class Taunt extends Power {
                                 var wid6: Int;
                                 wid6 = var276.wid;
                                 if (var276.collisions[var238 + var251 * var276.wid] & 4 == 0) {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (owner5._level == null) {
                                             var49 = null;
                                         } else {
                                             var49 = owner5._level.map;
                                         }
-                                        if (var238 >= 0 && var238 < var49.wid && var251 >= 0 && var251 < var49.hei) {
-                                            if (var49.collisions[var238 + var251 * var49.wid] & 8 != 0) {
-                                                if (var49.hasColl(var238, var251 + 1)) {
-                                                    var64 = var238 >= 0 && var238 < var49.wid && var251 - 1 >= 0 && var251 - 1 < var49.hei && var49.collisions[var238 + (var251 - 1) * var49.wid] & 512 != 0;
-                                                } else {
-                                                    var64 = true;
-                                                }
+                                        if ((var238 >= 0 && var238 < var49.wid && var251 >= 0 && var251 < var49.hei) && (var49.collisions[var238 + var251 * var49.wid] & 8 != 0)) {
+                                            if (var49.hasColl(var238, var251 + 1)) {
+                                                var64 = ({ var probeY: Int = var251 - 1; var238 >= 0 && var238 < var49.wid && probeY >= 0 && probeY < var49.hei && var49.collisions[var238 + probeY * var49.wid] & 512 != 0; });
                                             } else {
-                                                var64 = false;
+                                                var64 = true;
                                             }
                                         } else {
                                             var64 = false;
@@ -946,21 +948,17 @@ class Taunt extends Power {
                                 var64 = true;
                             }
                         } else {
-                            if (false) {
+                            if (pickFlag0) {
                                 if (owner5._level == null) {
                                     var49 = null;
                                 } else {
                                     var49 = owner5._level.map;
                                 }
-                                if (var238 >= 0 && var238 < var49.wid && var251 >= 0 && var251 < var49.hei) {
-                                    if (var49.collisions[var238 + var251 * var49.wid] & 8 != 0) {
-                                        if (var49.hasColl(var238, var251 + 1)) {
-                                            var64 = var238 >= 0 && var238 < var49.wid && var251 - 1 >= 0 && var251 - 1 < var49.hei && var49.collisions[var238 + (var251 - 1) * var49.wid] & 512 != 0;
-                                        } else {
-                                            var64 = true;
-                                        }
+                                if ((var238 >= 0 && var238 < var49.wid && var251 >= 0 && var251 < var49.hei) && (var49.collisions[var238 + var251 * var49.wid] & 8 != 0)) {
+                                    if (var49.hasColl(var238, var251 + 1)) {
+                                        var64 = ({ var probeY: Int = var251 - 1; var238 >= 0 && var238 < var49.wid && probeY >= 0 && probeY < var49.hei && var49.collisions[var238 + probeY * var49.wid] & 512 != 0; });
                                     } else {
-                                        var64 = false;
+                                        var64 = true;
                                     }
                                 } else {
                                     var64 = false;
@@ -973,7 +971,7 @@ class Taunt extends Power {
                         if (!var64) {
                             var var362: LevelMap = (owner5._level == null ? null : owner5._level.map);
                             var var364: Int;
-                            var364 = cast(null, Int);
+                            var364 = cast(pickLimit, Int);
                             var wid7: Int;
                             wid7 = var362.wid;
                             var var367: Int;
@@ -1008,21 +1006,17 @@ class Taunt extends Power {
                                     var wid9: Int;
                                     wid9 = var380.wid;
                                     if (var380.collisions[var260 + var273 * var380.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (owner5._level == null) {
                                                 var62 = null;
                                             } else {
                                                 var62 = owner5._level.map;
                                             }
-                                            if (var260 >= 0 && var260 < var62.wid && var273 >= 0 && var273 < var62.hei) {
-                                                if (var62.collisions[var260 + var273 * var62.wid] & 8 != 0) {
-                                                    if (var62.hasColl(var260, var273 + 1)) {
-                                                        var68 = var260 >= 0 && var260 < var62.wid && var273 - 1 >= 0 && var273 - 1 < var62.hei && var62.collisions[var260 + (var273 - 1) * var62.wid] & 512 != 0;
-                                                    } else {
-                                                        var68 = true;
-                                                    }
+                                            if ((var260 >= 0 && var260 < var62.wid && var273 >= 0 && var273 < var62.hei) && (var62.collisions[var260 + var273 * var62.wid] & 8 != 0)) {
+                                                if (var62.hasColl(var260, var273 + 1)) {
+                                                    var68 = ({ var probeY: Int = var273 - 1; var260 >= 0 && var260 < var62.wid && probeY >= 0 && probeY < var62.hei && var62.collisions[var260 + probeY * var62.wid] & 512 != 0; });
                                                 } else {
-                                                    var68 = false;
+                                                    var68 = true;
                                                 }
                                             } else {
                                                 var68 = false;
@@ -1037,21 +1031,17 @@ class Taunt extends Power {
                                     var68 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (owner5._level == null) {
                                         var62 = null;
                                     } else {
                                         var62 = owner5._level.map;
                                     }
-                                    if (var260 >= 0 && var260 < var62.wid && var273 >= 0 && var273 < var62.hei) {
-                                        if (var62.collisions[var260 + var273 * var62.wid] & 8 != 0) {
-                                            if (var62.hasColl(var260, var273 + 1)) {
-                                                var68 = var260 >= 0 && var260 < var62.wid && var273 - 1 >= 0 && var273 - 1 < var62.hei && var62.collisions[var260 + (var273 - 1) * var62.wid] & 512 != 0;
-                                            } else {
-                                                var68 = true;
-                                            }
+                                    if ((var260 >= 0 && var260 < var62.wid && var273 >= 0 && var273 < var62.hei) && (var62.collisions[var260 + var273 * var62.wid] & 8 != 0)) {
+                                        if (var62.hasColl(var260, var273 + 1)) {
+                                            var68 = ({ var probeY: Int = var273 - 1; var260 >= 0 && var260 < var62.wid && probeY >= 0 && probeY < var62.hei && var62.collisions[var260 + probeY * var62.wid] & 512 != 0; });
                                         } else {
-                                            var68 = false;
+                                            var68 = true;
                                         }
                                     } else {
                                         var68 = false;
@@ -1064,7 +1054,7 @@ class Taunt extends Power {
                             if (!var68) {
                                 var var471: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                 var var473: Int;
-                                var473 = cast(null, Int);
+                                var473 = cast(pickLimit, Int);
                                 var wid10: Int;
                                 wid10 = var471.wid;
                                 var var476: Int;
@@ -1098,7 +1088,7 @@ class Taunt extends Power {
                             var498 = (var494 < 0 ? -var494 : var494);
                             var var499: Bool;
                             var499 = var496 > var498;
-                            if (var496 > var498) {
+                            if (var499) {
                                 var274 = var251;
                                 var56 = var238;
                                 var57 = var273;
@@ -1149,21 +1139,17 @@ class Taunt extends Power {
                                             var wid11: Int;
                                             wid11 = var513.wid;
                                             if (var513.collisions[var73 + var511 * var513.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (owner5._level == null) {
                                                         var546 = null;
                                                     } else {
                                                         var546 = owner5._level.map;
                                                     }
-                                                    if (var73 >= 0 && var73 < var546.wid && var511 >= 0 && var511 < var546.hei) {
-                                                        if (var546.collisions[var73 + var511 * var546.wid] & 8 != 0) {
-                                                            if (var546.hasColl(var73, var511 + 1)) {
-                                                                var82 = var73 >= 0 && var73 < var546.wid && var511 - 1 >= 0 && var511 - 1 < var546.hei && var546.collisions[var73 + (var511 - 1) * var546.wid] & 512 != 0;
-                                                            } else {
-                                                                var82 = true;
-                                                            }
+                                                    if ((var73 >= 0 && var73 < var546.wid && var511 >= 0 && var511 < var546.hei) && (var546.collisions[var73 + var511 * var546.wid] & 8 != 0)) {
+                                                        if (var546.hasColl(var73, var511 + 1)) {
+                                                            var82 = ({ var probeY: Int = var511 - 1; var73 >= 0 && var73 < var546.wid && probeY >= 0 && probeY < var546.hei && var546.collisions[var73 + probeY * var546.wid] & 512 != 0; });
                                                         } else {
-                                                            var82 = false;
+                                                            var82 = true;
                                                         }
                                                     } else {
                                                         var82 = false;
@@ -1178,21 +1164,17 @@ class Taunt extends Power {
                                             var82 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (owner5._level == null) {
                                                 var546 = null;
                                             } else {
                                                 var546 = owner5._level.map;
                                             }
-                                            if (var73 >= 0 && var73 < var546.wid && var511 >= 0 && var511 < var546.hei) {
-                                                if (var546.collisions[var73 + var511 * var546.wid] & 8 != 0) {
-                                                    if (var546.hasColl(var73, var511 + 1)) {
-                                                        var82 = var73 >= 0 && var73 < var546.wid && var511 - 1 >= 0 && var511 - 1 < var546.hei && var546.collisions[var73 + (var511 - 1) * var546.wid] & 512 != 0;
-                                                    } else {
-                                                        var82 = true;
-                                                    }
+                                            if ((var73 >= 0 && var73 < var546.wid && var511 >= 0 && var511 < var546.hei) && (var546.collisions[var73 + var511 * var546.wid] & 8 != 0)) {
+                                                if (var546.hasColl(var73, var511 + 1)) {
+                                                    var82 = ({ var probeY: Int = var511 - 1; var73 >= 0 && var73 < var546.wid && probeY >= 0 && probeY < var546.hei && var546.collisions[var73 + probeY * var546.wid] & 512 != 0; });
                                                 } else {
-                                                    var82 = false;
+                                                    var82 = true;
                                                 }
                                             } else {
                                                 var82 = false;
@@ -1205,7 +1187,7 @@ class Taunt extends Power {
                                     if (!var82) {
                                         var var600: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                         var var602: Int;
-                                        var602 = cast(null, Int);
+                                        var602 = cast(pickLimit, Int);
                                         var wid12: Int;
                                         wid12 = var600.wid;
                                         var var605: Int;
@@ -1254,21 +1236,17 @@ class Taunt extends Power {
                                             var wid14: Int;
                                             wid14 = var629.wid;
                                             if (var629.collisions[var627 + var73 * var629.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (owner5._level == null) {
                                                         var665 = null;
                                                     } else {
                                                         var665 = owner5._level.map;
                                                     }
-                                                    if (var627 >= 0 && var627 < var665.wid && var73 >= 0 && var73 < var665.hei) {
-                                                        if (var665.collisions[var627 + var73 * var665.wid] & 8 != 0) {
-                                                            if (var665.hasColl(var627, var73 + 1)) {
-                                                                var720 = var627 >= 0 && var627 < var665.wid && var73 - 1 >= 0 && var73 - 1 < var665.hei && var665.collisions[var627 + (var73 - 1) * var665.wid] & 512 != 0;
-                                                            } else {
-                                                                var720 = true;
-                                                            }
+                                                    if ((var627 >= 0 && var627 < var665.wid && var73 >= 0 && var73 < var665.hei) && (var665.collisions[var627 + var73 * var665.wid] & 8 != 0)) {
+                                                        if (var665.hasColl(var627, var73 + 1)) {
+                                                            var720 = ({ var probeY: Int = var73 - 1; var627 >= 0 && var627 < var665.wid && probeY >= 0 && probeY < var665.hei && var665.collisions[var627 + probeY * var665.wid] & 512 != 0; });
                                                         } else {
-                                                            var720 = false;
+                                                            var720 = true;
                                                         }
                                                     } else {
                                                         var720 = false;
@@ -1283,21 +1261,17 @@ class Taunt extends Power {
                                             var720 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (owner5._level == null) {
                                                 var665 = null;
                                             } else {
                                                 var665 = owner5._level.map;
                                             }
-                                            if (var627 >= 0 && var627 < var665.wid && var73 >= 0 && var73 < var665.hei) {
-                                                if (var665.collisions[var627 + var73 * var665.wid] & 8 != 0) {
-                                                    if (var665.hasColl(var627, var73 + 1)) {
-                                                        var720 = var627 >= 0 && var627 < var665.wid && var73 - 1 >= 0 && var73 - 1 < var665.hei && var665.collisions[var627 + (var73 - 1) * var665.wid] & 512 != 0;
-                                                    } else {
-                                                        var720 = true;
-                                                    }
+                                            if ((var627 >= 0 && var627 < var665.wid && var73 >= 0 && var73 < var665.hei) && (var665.collisions[var627 + var73 * var665.wid] & 8 != 0)) {
+                                                if (var665.hasColl(var627, var73 + 1)) {
+                                                    var720 = ({ var probeY: Int = var73 - 1; var627 >= 0 && var627 < var665.wid && probeY >= 0 && probeY < var665.hei && var665.collisions[var627 + probeY * var665.wid] & 512 != 0; });
                                                 } else {
-                                                    var720 = false;
+                                                    var720 = true;
                                                 }
                                             } else {
                                                 var720 = false;
@@ -1310,7 +1284,7 @@ class Taunt extends Power {
                                     if (!var720) {
                                         var var722: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                         var var724: Int;
-                                        var724 = cast(null, Int);
+                                        var724 = cast(pickLimit, Int);
                                         var wid15: Int;
                                         wid15 = var722.wid;
                                         var var727: Int;
@@ -1351,7 +1325,7 @@ class Taunt extends Power {
                         var749 = var260;
                         var var750: Int;
                         var750 = var273;
-                        var var85: ((Int, Int) -> Bool) = (false ? owner5.isPositionEmptyWithoutOneWay : owner5.isPositionEmpty);
+                        var var85: ((Int, Int) -> Bool) = (pickFlag0 ? owner5.isPositionEmptyWithoutOneWay : owner5.isPositionEmpty);
                         if (var85(var238, var251) && var85(var260, var273)) {
                             var var754: Int;
                             var754 = var273 - var251;
@@ -1363,7 +1337,7 @@ class Taunt extends Power {
                             var759 = (var755 < 0 ? -var755 : var755);
                             var var760: Bool;
                             var760 = var757 > var759;
-                            if (var757 > var759) {
+                            if (var760) {
                                 var747 = var251;
                                 var748 = var238;
                                 var749 = var273;

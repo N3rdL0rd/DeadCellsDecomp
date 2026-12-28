@@ -17,7 +17,7 @@ class DookuInteractionsManager extends Entity {
     public var hero: en.Hero;
     public var allInteractions: Array<en.dookuInteractions.DookuInteraction>;
     public var interactionList: Array<en.dookuInteractions.DookuInteraction>;
-    public var interactionDh: tool.DecisionHelper;
+    public var interactionDh: tool.DecisionHelper<Dynamic>;
     public var ignoreCdInteractionList: Array<en.dookuInteractions.DookuInteraction>;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, hero: en.Hero) {
@@ -84,11 +84,11 @@ class DookuInteractionsManager extends Entity {
             }
         }
         this.interactionDh = new tool.DecisionHelper((cast this.interactionList : Array<Dynamic>));
-        var interactionDh2: tool.DecisionHelper = this.interactionDh;
+        var interactionDh2: tool.DecisionHelper<Dynamic> = this.interactionDh;
         var elementsCount2: Int = interactionDh2.elementsCount;
         for (var57 in 0...elementsCount2) {
             if (!interactionDh2.all[var57].out) {
-                var var64: tool.DecisionHelper.DecisionElement;
+                var var64: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var64 = interactionDh2.all[var57];
                 var64.score += (cast Data.dookuInteraction.byId.get((interactionDh2.all[var57].item : en.dookuInteractions.DookuInteraction).type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).chance;
             }
@@ -126,7 +126,7 @@ class DookuInteractionsManager extends Entity {
         var chosenInteraction: en.dookuInteractions.DookuInteraction = null;
         while (true) {
             if (this.interactionDh != null) {
-                var interactionDh2: tool.DecisionHelper = this.interactionDh;
+                var interactionDh2: tool.DecisionHelper<Dynamic> = this.interactionDh;
                 var var56: Int = 0;
                 var elementsCount2: Int = interactionDh2.elementsCount;
                 for (var29 in 0...elementsCount2) {
@@ -151,7 +151,7 @@ class DookuInteractionsManager extends Entity {
                 canTriggerAnInteraction = true;
                 this.triggerInteraction(scoredRandom);
             } else {
-                var interactionDh3: tool.DecisionHelper = this.interactionDh;
+                var interactionDh3: tool.DecisionHelper<Dynamic> = this.interactionDh;
                 var elementsCount3: Int = interactionDh3.elementsCount;
                 for (var71 in 0...elementsCount3) {
                     if (!interactionDh3.all[var71].out) {

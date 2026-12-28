@@ -505,22 +505,15 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.queenCutLine(cutLine);
         this.delayer.addS("cutScreen", () -> {
         var var14: Float;
-        var var35: String;
-        var var23: Array<Float>;
-        var var55: Float;
         var var27: Float;
-        var var65: Float;
-        var var77: Float;
-        var var90: Float;
-        var var108: Float;
-        var var124: Float;
-        var var132: Float;
         if (this.cd.fastCheck.exists(1405091840)) {
             cutLine.isActive = false;
             return;
         }
         var propsWidth: Null<Float> = inf.props.width;
         var power2: Dynamic = inf.power;
+        var rangeRng: libs.Rand = null;
+        var rangeDeterministic: Bool = false;
         if (power2 == null) {
             var14 = 0.0;
         } else {
@@ -531,53 +524,46 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 case TBool:
                     var14 = (cast(power2, Bool) == true ? 1.0 : 0.0);
                 case TClass(var20):
-                    if (var20 != hl.types.ArrayBase) {
-                        if (var20 != String) {
-                            var14 = 0.0;
-                        } else {
-                            if (power2 == null) {
-                                var35 = null;
-                            } else {
-                                var35 = Std.string(power2);
-                            }
-                            var14 = cast(Std.parseInt("0x" + var35.substr(1, 999)), Int);
-                        }
-                    } else {
-                        var23 = power2;
+                    if (!(var20 != hl.types.ArrayBase)) {
+                        var var23: Array<Float> = power2;
                         if (var23.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var55 = var23[0];
-                                if (null == null) {
+                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
+                                var var55: Float = var23[0];
+                                if (rangeRng == null) {
                                     var27 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var65 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var65;
+                                    var var65: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var65;
                                     var27 = 0.9 + ((Std.int(var65) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var77 = var55 * var27;
-                                if (Type.typeof(var23[0]) == Type.ValueType.TInt) {
-                                    var90 = Std.int((var77 > 0.0 ? var77 + 0.5 : (var77 < 0.0 ? var77 - 0.5 : 0.0)));
-                                } else {
-                                    var90 = var77;
-                                }
+                                var var77: Float = var55 * var27;
+                                var var90: Float = (Type.typeof(var23[0]) == Type.ValueType.TInt ? Std.int((var77 > 0.0 ? var77 + 0.5 : (var77 < 0.0 ? var77 - 0.5 : 0.0))) : var77);
                                 var14 = var90;
                             } else {
                                 var14 = var23[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic) {
                                 var14 = (var23[0] + var23[1]) * 0.5;
                             } else {
-                                if (null == null) {
-                                    var108 = var23[0];
-                                    var14 = var108 + Math.random() * (var23[1] - var108);
+                                if (rangeRng == null) {
+                                    var var108: Float = var23[0];
+                                    var rangeUpper: Float = var23[1];
+                                    var14 = var108 + Math.random() * (rangeUpper - var108);
                                 } else {
-                                    var124 = var23[0];
-                                    var132 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var132;
+                                    var var124: Float = var23[0];
+                                    var var132: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var132;
                                     var14 = var124 + ((Std.int(var132) & 1073741823) : Int) % 10007 / 10007.0 * (var23[1] - var124);
                                 }
                             }
+                        }
+                    } else {
+                        if (var20 != String) {
+                            var14 = 0.0;
+                        } else {
+                            var var35: String = (power2 == null ? null : Std.string(power2));
+                            var14 = cast(Std.parseInt("0x" + var35.substr(1, 999)), Int);
                         }
                     }
                 default:

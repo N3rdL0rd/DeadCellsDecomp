@@ -24,7 +24,7 @@ class MariaCat extends en.Mob {
     public var lastJumpPos: tool.CPoint;
     public var maria: en.inter.npc.Maria;
     public var maxJumpDistance: Float;
-    public var positionDecisionHelper: tool.DecisionHelper;
+    public var positionDecisionHelper: tool.DecisionHelper<Dynamic>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "MariaCat", dmgTier, lifeTier);
@@ -229,7 +229,7 @@ class MariaCat extends en.Mob {
         }
         this.positionDecisionHelper.resetWithItems((cast fleeCandidatePositions : Array<Dynamic>));
         if (this.lastJumpPos != null) {
-            var positionDecisionHelper2: tool.DecisionHelper = this.positionDecisionHelper;
+            var positionDecisionHelper2: tool.DecisionHelper<Dynamic> = this.positionDecisionHelper;
             for (var169 in 0...(positionDecisionHelper2.elementsCount)) {
                 if (!positionDecisionHelper2.all[var169].out) {
                     var item2: h2d.col.IPoint;
@@ -242,7 +242,7 @@ class MariaCat extends en.Mob {
                     lastJumpPosCx = this.lastJumpPos.cx;
                     var lastJumpPosCy: Float;
                     lastJumpPosCy = this.lastJumpPos.cy;
-                    var var189: tool.DecisionHelper.DecisionElement;
+                    var var189: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var189 = positionDecisionHelper2.all[var169];
                     var189.score += Math.sqrt((x2 - lastJumpPosCx) * (x2 - lastJumpPosCx) + (y2 - lastJumpPosCy) * (y2 - lastJumpPosCy)) * 1.5;
                 }
@@ -254,10 +254,10 @@ class MariaCat extends en.Mob {
             }
         }
         if (this.maria != null) {
-            var positionDecisionHelper3: tool.DecisionHelper = this.positionDecisionHelper;
+            var positionDecisionHelper3: tool.DecisionHelper<Dynamic> = this.positionDecisionHelper;
             for (var213 in 0...(positionDecisionHelper3.elementsCount)) {
                 if (!positionDecisionHelper3.all[var213].out) {
-                    var var222: tool.DecisionHelper.DecisionElement;
+                    var var222: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var222 = positionDecisionHelper3.all[var213];
                     var score2: Float;
                     score2 = var222.score;
@@ -277,23 +277,23 @@ class MariaCat extends en.Mob {
                 }
             }
         }
-        var positionDecisionHelper4: tool.DecisionHelper = this.positionDecisionHelper;
+        var positionDecisionHelper4: tool.DecisionHelper<Dynamic> = this.positionDecisionHelper;
         for (var256 in 0...(positionDecisionHelper4.elementsCount)) {
             if (!positionDecisionHelper4.all[var256].out) {
                 var item4: h2d.col.IPoint;
                 item4 = positionDecisionHelper4.all[var256].item;
                 var var271: LevelMap = (this._level == null ? null : this._level.map);
-                var var275: tool.DecisionHelper.DecisionElement;
+                var var275: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var275 = positionDecisionHelper4.all[var256];
                 var275.score += (var271.platformGrid[item4.x + (item4.y + 1) * var271.wid] != super.get_pf() ? 35.0 : 0.0);
             }
         }
-        var positionDecisionHelper5: tool.DecisionHelper = this.positionDecisionHelper;
+        var positionDecisionHelper5: tool.DecisionHelper<Dynamic> = this.positionDecisionHelper;
         for (var295 in 0...(positionDecisionHelper5.elementsCount)) {
             if (!positionDecisionHelper5.all[var295].out) {
                 var item5: h2d.col.IPoint;
                 item5 = positionDecisionHelper5.all[var295].item;
-                var var311: tool.DecisionHelper.DecisionElement;
+                var var311: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var311 = positionDecisionHelper5.all[var295];
                 var score3: Float;
                 score3 = var311.score;
@@ -301,11 +301,11 @@ class MariaCat extends en.Mob {
                 var311.score = score3 + (var316.getRoomAt(item5.x, item5.y).rType == "Lore" ? -10000.0 : 0.0);
             }
         }
-        var positionDecisionHelper6: tool.DecisionHelper = this.positionDecisionHelper;
+        var positionDecisionHelper6: tool.DecisionHelper<Dynamic> = this.positionDecisionHelper;
         for (var326 in 0...(positionDecisionHelper6.elementsCount)) {
             if (!positionDecisionHelper6.all[var326].out) {
                 positionDecisionHelper6.all[var326].item;
-                var var342: tool.DecisionHelper.DecisionElement;
+                var var342: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var342 = positionDecisionHelper6.all[var326];
                 var342.score += Math.random() * 40.0;
             }

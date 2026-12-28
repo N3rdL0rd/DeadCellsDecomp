@@ -89,7 +89,7 @@ class Cliff extends level.LevelStruct {
 	}
 
     public function createCliffEnigma(): Void {
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.zDoorHost : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.zDoorHost : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var8 in 0...dhElementsCount) {
             var var16: Bool;
@@ -107,7 +107,7 @@ class Cliff extends level.LevelStruct {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var51 in 0...dhElementsCount2) {
             if (!dh.all[var51].out) {
-                var var60: tool.DecisionHelper.DecisionElement;
+                var var60: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var60 = dh.all[var51];
                 dh.all[var51].item;
                 var rng2: Rand;
@@ -126,37 +126,16 @@ class Cliff extends level.LevelStruct {
     }
 
     public function addInside(roomNode: RoomNode): Void {
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.verticalSpacers : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var9 in 0...dhElementsCount) {
-            if (!dh.all[var9].out) {
-                if ((dh.all[var9].item : RoomNode).children.length >= 4) {
-                    dh.all[var9].out = true;
-                }
-            }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var43 in 0...dhElementsCount2) {
-            if (!dh.all[var43].out) {
-                var var52: tool.DecisionHelper.DecisionElement;
-                var52 = dh.all[var43];
-                var52.score += -(dh.all[var43].item : RoomNode).children.length;
-            }
-        }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var67 in 0...dhElementsCount3) {
-            if (!dh.all[var67].out) {
-                var var76: tool.DecisionHelper.DecisionElement;
-                var76 = dh.all[var67];
-                dh.all[var67].item;
-                var rng2: Rand;
-                rng2 = this.rng;
-                var var90: Float;
-                var90 = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var90;
-                var76.score += ((Std.int(var90) & 1073741823) : Int) % 10007 / 10007.0;
-            }
-        }
+        var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.verticalSpacers : Array<RoomNode>));
+        dh.remove(function(element1) return element1.children.length >= 4);
+        dh.score(function(element2) return -element2.children.length);
+        dh.score(function(element3) {
+            element3;
+            var rng2: Rand = this.rng;
+            var var90: Float = (rng2.seed * 16807.0) % 2147483647.0;
+            rng2.seed = var90;
+            return ((Std.int(var90) & 1073741823) : Int) % 10007 / 10007.0;
+        });
         var parent: RoomNode = dh.getBest();
         if (parent != null) {
             roomNode.set_parent(parent).addToList(cast this.loreHost, null);

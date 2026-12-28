@@ -2285,7 +2285,7 @@ class Comboter extends en.Mob {
         var item2: tool.CPoint;
         var var133: Bool;
         var var161: Float;
-        var var164: tool.DecisionHelper.DecisionElement;
+        var var164: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item3: tool.CPoint;
         var aTarget3: Entity;
         var var190: Int;
@@ -2296,8 +2296,8 @@ class Comboter extends en.Mob {
         var var212: Int;
         var var218: Float;
         var var231: Bool;
-        var var234: tool.DecisionHelper.DecisionElement;
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.aTarget.get_pf().getPoints() : Array<Dynamic>));
+        var var234: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.aTarget.get_pf().getPoints() : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var10 in 0...dhElementsCount) {
             if (!dh.all[var10].out) {

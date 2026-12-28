@@ -14,55 +14,31 @@ class JumpBeheaded extends tool.mainSkills.Jump {
     }
 
     public override function passiveFixedUpdate(): Void {
-        var parent2: tool.Controller;
-        var var64: Int;
-        var var72: Bool;
-        var var76: Int;
         var var19: Bool;
-        var var88: Int;
-        var var21: Bool;
         var jumpKeyDown: Bool;
-        var var26: LevelMap;
-        var var115: LevelMap;
-        var cx2: Int;
-        var var120: Int;
-        var yr2: Float;
-        var var27: LevelMap;
-        var groundYr: Float;
         var var167: Bool;
-        var var149: LevelMap;
-        var var151: Int;
-        var var152: Int;
         super.passiveFixedUpdate();
         if (!this.hero.controlsLocked()) {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
+            var rtInputAction358: Int = 0;
             if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
-                parent2 = heroController.parent;
-                if (!parent2.padIsDown(parent2.get_bindings().padA[0]) && !parent2.padIsDown(parent2.get_bindings().padB[0]) && !parent2.padIsDown(parent2.get_bindings().padC[0])) {
-                    var64 = parent2.get_bindings().primary[0];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var64 >= 0) {
-                        var72 = hxd.Key.isDown(var64);
-                    } else {
-                        var72 = false;
-                    }
+                var parent2: tool.Controller = heroController.parent;
+                if (!parent2.padIsDown(parent2.get_bindings().padA[rtInputAction358]) && !parent2.padIsDown(parent2.get_bindings().padB[rtInputAction358]) && !parent2.padIsDown(parent2.get_bindings().padC[rtInputAction358])) {
+                    var var64: Int = parent2.get_bindings().primary[rtInputAction358];
+                    var var72: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var64 < 0 ? false : hxd.Key.isDown(var64));
                     if (!var72) {
-                        var76 = parent2.get_bindings().secondary[0];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var76 >= 0) {
-                            var19 = hxd.Key.isDown(var76);
-                        } else {
+                        var var76: Int = parent2.get_bindings().secondary[rtInputAction358];
+                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var76 < 0) {
                             var19 = false;
+                        } else {
+                            var19 = hxd.Key.isDown(var76);
                         }
                     } else {
                         var19 = true;
                     }
                     if (!var19) {
-                        var88 = parent2.get_bindings().third[0];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var88 >= 0) {
-                            var21 = hxd.Key.isDown(var88);
-                        } else {
-                            var21 = false;
-                        }
-                        jumpKeyDown = var21;
+                        var var88: Int = parent2.get_bindings().third[rtInputAction358];
+                        jumpKeyDown = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var88 < 0 ? false : hxd.Key.isDown(var88));
                     } else {
                         jumpKeyDown = true;
                     }
@@ -82,60 +58,21 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         }
         if (this.jumpExtra > 0) {
             var hero3: en.Hero = this.hero;
-            if (hero3._level != null) {
-                if (hero3._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = hero3._level.map;
-                }
-                if (var26 != null) {
-                    if (hero3._level == null) {
-                        var115 = null;
+            if (hero3._level != null && (hero3._level == null ? null : hero3._level.map) != null) {
+                var var115: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                var cx2: Int = hero3.cx;
+                var var120: Int = hero3.cy + 1;
+                if (!(var115.hasColl(cx2, var120) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0)) {
+                    if (!hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1) {
+                        var var149: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                        var var151: Int = hero3.cx;
+                        var var152: Int = hero3.cy;
+                        var167 = var151 >= 0 && var151 < var149.wid && var152 >= 0 && var152 < var149.hei && var149.collisions[var151 + var152 * var149.wid] & 512 != 0;
                     } else {
-                        var115 = hero3._level.map;
-                    }
-                    cx2 = hero3.cx;
-                    var120 = hero3.cy + 1;
-                    if (var115.hasColl(cx2, var120)) {
-                        yr2 = hero3.yr;
-                        if (hero3._level == null) {
-                            var27 = null;
-                        } else {
-                            var27 = hero3._level.map;
-                        }
-                        groundYr = var27.getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr);
-                        if (yr2 >= groundYr && hero3.dy == 0.0) {
-                            var167 = true;
-                        } else {
-                            if (!hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1) {
-                                if (hero3._level == null) {
-                                    var149 = null;
-                                } else {
-                                    var149 = hero3._level.map;
-                                }
-                                var151 = hero3.cx;
-                                var152 = hero3.cy;
-                                var167 = var151 >= 0 && var151 < var149.wid && var152 >= 0 && var152 < var149.hei && var149.collisions[var151 + var152 * var149.wid] & 512 != 0;
-                            } else {
-                                var167 = false;
-                            }
-                        }
-                    } else {
-                        if (!hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1) {
-                            if (hero3._level == null) {
-                                var149 = null;
-                            } else {
-                                var149 = hero3._level.map;
-                            }
-                            var151 = hero3.cx;
-                            var152 = hero3.cy;
-                            var167 = var151 >= 0 && var151 < var149.wid && var152 >= 0 && var152 < var149.hei && var149.collisions[var151 + var152 * var149.wid] & 512 != 0;
-                        } else {
-                            var167 = false;
-                        }
+                        var167 = false;
                     }
                 } else {
-                    var167 = false;
+                    var167 = true;
                 }
             } else {
                 var167 = false;

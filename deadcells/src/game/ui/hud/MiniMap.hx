@@ -1289,129 +1289,75 @@ class MiniMap extends Process {
         if (ref == null) {
             ref = this.target.origin;
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.target.targets : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var28 in 0...dhElementsCount) {
-            if (!dh.all[var28].out) {
-                if (dh.all[var28].item == this.target.current) {
-                    dh.all[var28].out = true;
-                }
+        var dh: tool.DecisionHelper<Entity> = new tool.DecisionHelper<Entity>((cast this.target.targets : Array<Entity>));
+        dh.remove(function(element1) return element1 == this.target.current);
+        dh.remove(function(element2) {
+            var var112: Float = (element2 == null ? 0.0 : Math.atan2((element2.cy + element2.yr) * 24.0 - element2.hei * 0.5 - ((ref.cy + ref.yr) * 24.0 - ref.hei * 0.5), (element2.cx + element2.xr) * 24.0 - (ref.cx + ref.xr) * 24.0));
+            var var144: Float = ta;
+            while (var144 < -3.141592653589793) {
+                var144 += 6.283185307179586;
             }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var98 in 0...dhElementsCount2) {
-            var var38: Bool;
-            if (!dh.all[var98].out) {
-                var item2: Entity;
-                item2 = dh.all[var98].item;
-                var var112: Float;
-                if (item2 == null) {
-                    var112 = 0.0;
-                } else {
-                    var112 = Math.atan2((item2.cy + item2.yr) * 24.0 - item2.hei * 0.5 - ((ref.cy + ref.yr) * 24.0 - ref.hei * 0.5), (item2.cx + item2.xr) * 24.0 - (ref.cx + ref.xr) * 24.0);
-                }
-                var var144: Float;
-                var144 = ta;
-                while (var144 < -3.141592653589793) {
-                    var144 += 6.283185307179586;
-                }
-                while (var144 > 3.141592653589793) {
-                    var144 -= 6.283185307179586;
-                }
-                var var152: Float;
-                var152 = var112;
-                while (var152 < -3.141592653589793) {
-                    var152 += 6.283185307179586;
-                }
-                while (var152 > 3.141592653589793) {
-                    var152 -= 6.283185307179586;
-                }
-                var var158: Float;
-                var158 = var144 - var152;
-                while (var158 < -3.141592653589793) {
-                    var158 += 6.283185307179586;
-                }
-                while (var158 > 3.141592653589793) {
-                    var158 -= 6.283185307179586;
-                }
-                var38 = (var158 < 0.0 ? -var158 : var158) > 1.57;
+            while (var144 > 3.141592653589793) {
+                var144 -= 6.283185307179586;
+            }
+            var var152: Float = var112;
+            while (var152 < -3.141592653589793) {
+                var152 += 6.283185307179586;
+            }
+            while (var152 > 3.141592653589793) {
+                var152 -= 6.283185307179586;
+            }
+            var var158: Float = var144 - var152;
+            while (var158 < -3.141592653589793) {
+                var158 += 6.283185307179586;
+            }
+            while (var158 > 3.141592653589793) {
+                var158 -= 6.283185307179586;
+            }
+            return (var158 < 0.0 ? -var158 : var158) > 1.57;
+        });
+        dh.score(function(element3) {
+            var var193: Float = (element3 == null ? 0.0 : Math.atan2((element3.cy + element3.yr) * 24.0 - element3.hei * 0.5 - ((ref.cy + ref.yr) * 24.0 - ref.hei * 0.5), (element3.cx + element3.xr) * 24.0 - (ref.cx + ref.xr) * 24.0));
+            var var228: Float = ta;
+            while (var228 < -3.141592653589793) {
+                var228 += 6.283185307179586;
+            }
+            while (var228 > 3.141592653589793) {
+                var228 -= 6.283185307179586;
+            }
+            var var236: Float = var193;
+            while (var236 < -3.141592653589793) {
+                var236 += 6.283185307179586;
+            }
+            while (var236 > 3.141592653589793) {
+                var236 -= 6.283185307179586;
+            }
+            var var243: Float = var228 - var236;
+            while (var243 < -3.141592653589793) {
+                var243 += 6.283185307179586;
+            }
+            while (var243 > 3.141592653589793) {
+                var243 -= 6.283185307179586;
+            }
+            return -(var243 < 0.0 ? -var243 : var243) * 20.0;
+        });
+        dh.score(function(element4) {
+            var var277: Float;
+            if (element4 == null) {
+                var277 = 99999.0;
             } else {
-                var38 = false;
-            }
-            if (var38) {
-                dh.all[var98].out = true;
-            }
-        }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var174 in 0...dhElementsCount3) {
-            if (!dh.all[var174].out) {
-                var var183: tool.DecisionHelper.DecisionElement;
-                var183 = dh.all[var174];
-                var score2: Float;
-                score2 = var183.score;
-                var item3: Entity;
-                item3 = dh.all[var174].item;
-                var var193: Float;
-                if (item3 == null) {
-                    var193 = 0.0;
+                var var279: Float;
+                if (element4 == null) {
+                    var279 = 99999.0;
                 } else {
-                    var193 = Math.atan2((item3.cy + item3.yr) * 24.0 - item3.hei * 0.5 - ((ref.cy + ref.yr) * 24.0 - ref.hei * 0.5), (item3.cx + item3.xr) * 24.0 - (ref.cx + ref.xr) * 24.0);
+                    var var289: Float = ref.cx + ref.xr - (element4.cx + element4.xr);
+                    var var304: Float = ref.cy + ref.yr - 0.020833333333333332 * ref.hei - (element4.cy + element4.yr - 0.020833333333333332 * element4.hei);
+                    var279 = var289 * var289 + var304 * var304;
                 }
-                var var228: Float;
-                var228 = ta;
-                while (var228 < -3.141592653589793) {
-                    var228 += 6.283185307179586;
-                }
-                while (var228 > 3.141592653589793) {
-                    var228 -= 6.283185307179586;
-                }
-                var var236: Float;
-                var236 = var193;
-                while (var236 < -3.141592653589793) {
-                    var236 += 6.283185307179586;
-                }
-                while (var236 > 3.141592653589793) {
-                    var236 -= 6.283185307179586;
-                }
-                var var243: Float;
-                var243 = var228 - var236;
-                while (var243 < -3.141592653589793) {
-                    var243 += 6.283185307179586;
-                }
-                while (var243 > 3.141592653589793) {
-                    var243 -= 6.283185307179586;
-                }
-                var183.score = score2 + -(var243 < 0.0 ? -var243 : var243) * 20.0;
+                var277 = Math.sqrt(var279);
             }
-        }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var256 in 0...dhElementsCount4) {
-            if (!dh.all[var256].out) {
-                var var265: tool.DecisionHelper.DecisionElement;
-                var265 = dh.all[var256];
-                var score3: Float;
-                score3 = var265.score;
-                var item4: Entity;
-                item4 = dh.all[var256].item;
-                var var277: Float;
-                if (item4 == null) {
-                    var277 = 99999.0;
-                } else {
-                    var var279: Float;
-                    if (item4 == null) {
-                        var279 = 99999.0;
-                    } else {
-                        var var289: Float;
-                        var289 = ref.cx + ref.xr - (item4.cx + item4.xr);
-                        var var304: Float;
-                        var304 = ref.cy + ref.yr - 0.020833333333333332 * ref.hei - (item4.cy + item4.yr - 0.020833333333333332 * item4.hei);
-                        var279 = var289 * var289 + var304 * var304;
-                    }
-                    var277 = Math.sqrt(var279);
-                }
-                var265.score = score3 + -var277 * 0.3;
-            }
-        }
+            return -var277 * 0.3;
+        });
         var best: Entity = dh.getBest();
         if (best != null) {
             this.setCurTarget(best);

@@ -1,6 +1,10 @@
 package hxd;
 
 class Math {
+
+    public static inline function abs(f: Float): Float {
+        return (f < 0.0 ? -f : f);
+    }
     public static function fmt(v: Float): Float {
         var neg: Float;
         if (v < 0.0) {

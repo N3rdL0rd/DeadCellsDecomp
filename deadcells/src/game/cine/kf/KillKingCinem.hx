@@ -139,147 +139,91 @@ class KillKingCinem extends KeyframesCinematic {
             d = Math.random() * 300.0;
             x = Math.cos(-0.6) * d;
             var var54: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var55: Float;
-            var55 = var54 / this.fxSbAdd.scaleY;
+            var var55: Float = var54 / this.fxSbAdd.scaleY;
             var var60: Int;
             if (var55 > 0.0) {
-                var var58: Int;
-                var58 = Std.int(var55 + 0.5);
+                var var58: Int = Std.int(var55 + 0.5);
                 var60 = (var58 < var55 ? var58 + 1 : var58);
             } else {
                 if (var55 < 0.0) {
-                    var var64: Int;
-                    var64 = Std.int(var55 - 0.5);
+                    var var64: Int = Std.int(var55 - 0.5);
                     var60 = (var64 < var55 ? var64 + 1 : var64);
                 } else {
                     var60 = 0;
                 }
             }
             y = var60 * 0.9 + Math.sin(-0.6) * d;
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var var22: Array<tool.FxTileCache.FxTile>;
-            var22 = cast assetsFxTile._rockPart;
-            var var23: tool.FxTileCache.FxTile;
-            var23 = assetsFxTile._rockPart[Std.random(assetsFxTile._rockPart.length)];
-            var var79: Float;
-            var79 = Math.random() * 150.0;
-            p = this.fxPool.alloc(this.fxSbNormal, var23, x, y + var79, false, null, null);
-            var pX: Float;
-            pX = p.x;
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
+            var var22: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._rockPart;
+            var var23: tool.FxTileCache.FxTile = assetsFxTile._rockPart[Std.random(assetsFxTile._rockPart.length)];
+            var var79: Float = Math.random() * 150.0;
+            p = this.fxPool.alloc(this.fxSbNormal, var23, x, y + var79, (null : { var __alloc: Int; }), null);
+            var pX: Float = p.x;
             var var86: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var90: Float;
-            var90 = var86 / this.fxSbAdd.scaleX;
+            var var90: Float = var86 / this.fxSbAdd.scaleX;
             var var96: Int;
             if (var90 > 0.0) {
-                var var93: Int;
-                var93 = Std.int(var90 + 0.5);
+                var var93: Int = Std.int(var90 + 0.5);
                 var96 = (var93 < var90 ? var93 + 1 : var93);
             } else {
                 if (var90 < 0.0) {
-                    var var100: Int;
-                    var100 = Std.int(var90 - 0.5);
+                    var var100: Int = Std.int(var90 - 0.5);
                     var96 = (var100 < var90 ? var100 + 1 : var100);
                 } else {
                     var96 = 0;
                 }
             }
-            var var107: Float;
-            var107 = pX / (var96 * 0.6);
-            var var108: Float;
-            var108 = 1.0 - var107;
+            var var107: Float = pX / (var96 * 0.6);
+            var var108: Float = 1.0 - var107;
             z = (1.0 - var107 < 0.0 ? 0.0 : (var108 > 1.0 ? 1.0 : var108));
-            var var115: Float;
-            var115 = 16777215 >>> 16;
-            var var120: Float;
-            var120 = ((5195126 >>> 16) - var115) * 1.0;
-            var var39: Float;
-            var39 = var115 + var120;
-            p.r = Std.int((var115 + var120 > 0.0 ? var39 + 0.5 : (var39 < 0.0 ? var39 - 0.5 : 0.0))) / 255.0;
-            var var134: Float;
-            var134 = 16777215 >>> 8 & 255;
-            var var142: Float;
-            var142 = var134 + ((5195126 >>> 8 & 255) - var134) * 1.0;
-            p.g = Std.int((var142 > 0.0 ? var142 + 0.5 : (var142 < 0.0 ? var142 - 0.5 : 0.0))) / 255.0;
-            var var154: Float;
-            var154 = 16777215 & 255;
-            var var159: Float;
-            var159 = ((5195126 & 255) - var154) * 1.0;
-            var var160: Float;
-            var160 = var154 + var159;
-            p.b = Std.int((var154 + var159 > 0.0 ? var160 + 0.5 : (var160 < 0.0 ? var160 - 0.5 : 0.0))) / 255.0;
+            p.colorize(5195126);
             p.setFadeS(0.7 + Math.random() * 0.20000000000000007, 0.7 + Math.random() * 0.8, 1.0 + Math.random());
-            var var188: Float;
-            var188 = z * (0.3 + Math.random() * 0.2);
+            var var188: Float = z * (0.3 + Math.random() * 0.2);
             p.scaleX = p.scaleY = 0.1 + var188;
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
             var var199: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var204: Float;
-            var204 = var199 / this.fxSbAdd.scaleX;
+            var var204: Float = var199 / this.fxSbAdd.scaleX;
             var var211: Int;
             if (var204 > 0.0) {
-                var var208: Int;
-                var208 = Std.int(var204 + 0.5);
+                var var208: Int = Std.int(var204 + 0.5);
                 var211 = (var208 < var204 ? var208 + 1 : var208);
             } else {
                 if (var204 < 0.0) {
-                    var var215: Int;
-                    var215 = Std.int(var204 - 0.5);
+                    var var215: Int = Std.int(var204 - 0.5);
                     var211 = (var215 < var204 ? var215 + 1 : var215);
                 } else {
                     var211 = 0;
                 }
             }
             var var224: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var229: Float;
-            var229 = var224 / this.fxSbAdd.scaleY;
+            var var229: Float = var224 / this.fxSbAdd.scaleY;
             var var236: Int;
             if (var229 > 0.0) {
-                var var233: Int;
-                var233 = Std.int(var229 + 0.5);
+                var var233: Int = Std.int(var229 + 0.5);
                 var236 = (var233 < var229 ? var233 + 1 : var233);
             } else {
                 if (var229 < 0.0) {
-                    var var240: Int;
-                    var240 = Std.int(var229 - 0.5);
+                    var var240: Int = Std.int(var229 - 0.5);
                     var236 = (var240 < var229 ? var240 + 1 : var240);
                 } else {
                     var236 = 0;
                 }
             }
-            var var247: Float;
-            var247 = Math.random() * 0.2;
-            var var253: Float;
-            var253 = (0.3 + Math.random() * 0.8999999999999999) * z;
-            var var255: Float;
-            var255 = var236 * var247;
-            var pY: Float;
-            pY = p.y;
-            var var257: Float;
-            var257 = var255 - p.y;
-            var var260: Float;
-            var260 = var211 * 0.25;
-            var pX2: Float;
-            pX2 = p.x;
-            var var263: Float;
-            var263 = Math.atan2(var257, var260 - p.x);
+            var var247: Float = Math.random() * 0.2;
+            var var253: Float = (0.3 + Math.random() * 0.8999999999999999) * z;
+            var var255: Float = var236 * var247;
+            var pY: Float = p.y;
+            var var257: Float = var255 - p.y;
+            var var260: Float = var211 * 0.25;
+            var pX2: Float = p.x;
+            var var263: Float = Math.atan2(var257, var260 - p.x);
             p.moveAng(var263, var253);
             p.gy = -(0.015 + Math.random() * 0.005000000000000001) * (0.3 + 0.7 * z);
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             p.set_lifeS(1.0 + Math.random() * 2.0);
-            var var317: Float;
-            var317 = Math.random() * 0.3 * (Std.random(2) * 2 - 1) + 2 * i / (n - 1);
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var320: Float;
-            var320 = var317 * pFps2;
-            var var322: Float;
-            var322 = (var317 * pFps2 < 0.0 ? 0.0 : var320);
-            p.visible = !p.killed && var322 <= 0.0;
-            p.delayF = var322;
+            var var317: Float = Math.random() * 0.3 * (Std.random(2) * 2 - 1) + 2 * i / (n - 1);
+            p.set_delayS(var317);
             p.data0 = Math.random() * 6.28;
             p.data1 = 0.2 + Math.random() * 0.2;
             p.data2 = 0.1 + Math.random() * 0.19999999999999998;
@@ -289,17 +233,14 @@ class KillKingCinem extends KeyframesCinematic {
         for (i in 0...n) {
             d = Math.random() * 300.0;
             var var345: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var350: Float;
-            var350 = var345 / this.fxSbAdd.scaleX;
+            var var350: Float = var345 / this.fxSbAdd.scaleX;
             var var358: Int;
             if (var350 > 0.0) {
-                var var354: Int;
-                var354 = Std.int(var350 + 0.5);
+                var var354: Int = Std.int(var350 + 0.5);
                 var358 = (var354 < var350 ? var354 + 1 : var354);
             } else {
                 if (var350 < 0.0) {
-                    var var362: Int;
-                    var362 = Std.int(var350 - 0.5);
+                    var var362: Int = Std.int(var350 - 0.5);
                     var358 = (var362 < var350 ? var362 + 1 : var362);
                 } else {
                     var358 = 0;
@@ -307,124 +248,74 @@ class KillKingCinem extends KeyframesCinematic {
             }
             x = var358 * 0.7 + Math.cos(-1.0) * d;
             var var377: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var382: Float;
-            var382 = var377 / this.fxSbAdd.scaleY;
+            var var382: Float = var377 / this.fxSbAdd.scaleY;
             var var390: Int;
             if (var382 > 0.0) {
-                var var386: Int;
-                var386 = Std.int(var382 + 0.5);
+                var var386: Int = Std.int(var382 + 0.5);
                 var390 = (var386 < var382 ? var386 + 1 : var386);
             } else {
                 if (var382 < 0.0) {
-                    var var394: Int;
-                    var394 = Std.int(var382 - 0.5);
+                    var var394: Int = Std.int(var382 - 0.5);
                     var390 = (var394 < var382 ? var394 + 1 : var394);
                 } else {
                     var390 = 0;
                 }
             }
             y = var390 + Math.sin(-1.0) * d;
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var406: Array<tool.FxTileCache.FxTile>;
-            var406 = cast assetsFxTile2._rockPart;
-            var var410: tool.FxTileCache.FxTile;
-            var410 = assetsFxTile2._rockPart[Std.random(assetsFxTile2._rockPart.length)];
-            var var415: Float;
-            var415 = Math.random() * 100.0;
-            p = this.fxPool.alloc(this.fxSbNormal, var410, x, y + var415, false, null, null);
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
+            var var406: Array<tool.FxTileCache.FxTile> = cast assetsFxTile2._rockPart;
+            var var410: tool.FxTileCache.FxTile = assetsFxTile2._rockPart[Std.random(assetsFxTile2._rockPart.length)];
+            var var415: Float = Math.random() * 100.0;
+            p = this.fxPool.alloc(this.fxSbNormal, var410, x, y + var415, (null : { var __alloc: Int; }), null);
             z = 0.5 + Math.random() * 0.5;
-            var var432: Float;
-            var432 = 16777215 >>> 16;
-            var var438: Float;
-            var438 = ((6174546 >>> 16) - var432) * 1.0;
-            var var439: Float;
-            var439 = var432 + var438;
-            p.r = Std.int((var432 + var438 > 0.0 ? var439 + 0.5 : (var439 < 0.0 ? var439 - 0.5 : 0.0))) / 255.0;
-            var var454: Float;
-            var454 = 16777215 >>> 8 & 255;
-            var var463: Float;
-            var463 = var454 + ((6174546 >>> 8 & 255) - var454) * 1.0;
-            p.g = Std.int((var463 > 0.0 ? var463 + 0.5 : (var463 < 0.0 ? var463 - 0.5 : 0.0))) / 255.0;
-            var var476: Float;
-            var476 = 16777215 & 255;
-            var var482: Float;
-            var482 = ((6174546 & 255) - var476) * 1.0;
-            var var483: Float;
-            var483 = var476 + var482;
-            p.b = Std.int((var476 + var482 > 0.0 ? var483 + 0.5 : (var483 < 0.0 ? var483 - 0.5 : 0.0))) / 255.0;
+            p.colorize(6174546);
             p.setFadeS(1.0, 0.7 + Math.random() * 0.8, 1.0 + Math.random());
-            var var508: Float;
-            var508 = z * (0.3 + Math.random() * 0.3);
+            var var508: Float = z * (0.3 + Math.random() * 0.3);
             p.scaleX = p.scaleY = 0.2 + var508;
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
             var var519: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var524: Float;
-            var524 = var519 / this.fxSbAdd.scaleX;
+            var var524: Float = var519 / this.fxSbAdd.scaleX;
             var var532: Int;
             if (var524 > 0.0) {
-                var var528: Int;
-                var528 = Std.int(var524 + 0.5);
+                var var528: Int = Std.int(var524 + 0.5);
                 var532 = (var528 < var524 ? var528 + 1 : var528);
             } else {
                 if (var524 < 0.0) {
-                    var var536: Int;
-                    var536 = Std.int(var524 - 0.5);
+                    var var536: Int = Std.int(var524 - 0.5);
                     var532 = (var536 < var524 ? var536 + 1 : var536);
                 } else {
                     var532 = 0;
                 }
             }
             var var545: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var550: Float;
-            var550 = var545 / this.fxSbAdd.scaleY;
+            var var550: Float = var545 / this.fxSbAdd.scaleY;
             var var557: Int;
             if (var550 > 0.0) {
-                var var554: Int;
-                var554 = Std.int(var550 + 0.5);
+                var var554: Int = Std.int(var550 + 0.5);
                 var557 = (var554 < var550 ? var554 + 1 : var554);
             } else {
                 if (var550 < 0.0) {
-                    var var561: Int;
-                    var561 = Std.int(var550 - 0.5);
+                    var var561: Int = Std.int(var550 - 0.5);
                     var557 = (var561 < var550 ? var561 + 1 : var561);
                 } else {
                     var557 = 0;
                 }
             }
-            var var568: Float;
-            var568 = Math.random() * 0.2;
-            var var574: Float;
-            var574 = (0.3 + Math.random() * 0.8999999999999999) * z;
-            var var576: Float;
-            var576 = var557 * var568;
-            var pY2: Float;
-            pY2 = p.y;
-            var var578: Float;
-            var578 = var576 - p.y;
-            var var581: Float;
-            var581 = var532 * 0.25;
-            var pX3: Float;
-            pX3 = p.x;
-            var var584: Float;
-            var584 = Math.atan2(var578, var581 - p.x);
+            var var568: Float = Math.random() * 0.2;
+            var var574: Float = (0.3 + Math.random() * 0.8999999999999999) * z;
+            var var576: Float = var557 * var568;
+            var pY2: Float = p.y;
+            var var578: Float = var576 - p.y;
+            var var581: Float = var532 * 0.25;
+            var pX3: Float = p.x;
+            var var584: Float = Math.atan2(var578, var581 - p.x);
             p.moveAng(var584, var574);
             p.gy = -(0.015 + Math.random() * 0.010000000000000002) * (0.3 + 0.7 * z);
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             p.set_lifeS(1.0 + Math.random() * 2.0);
-            var var638: Float;
-            var638 = Math.random() * 0.3 * (Std.random(2) * 2 - 1) + 2 * i / (n - 1);
-            var pFps3: Int;
-            pFps3 = p.fps;
-            var pFps4: Float;
-            pFps4 = p.fps;
-            var var641: Float;
-            var641 = var638 * pFps4;
-            var var643: Float;
-            var643 = (var638 * pFps4 < 0.0 ? 0.0 : var641);
-            p.visible = !p.killed && var643 <= 0.0;
-            p.delayF = var643;
+            var var638: Float = Math.random() * 0.3 * (Std.random(2) * 2 - 1) + 2 * i / (n - 1);
+            p.set_delayS(var638);
             p.data0 = Math.random() * 6.28;
             p.data1 = 0.2 + Math.random() * 0.2;
             p.data2 = 0.02 + Math.random() * 0.030000000000000002;

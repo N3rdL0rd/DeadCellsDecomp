@@ -73,7 +73,7 @@ class ImpAltar extends en.Interactive {
     }
 
     public function getSpawnPosition(m: en.mob.Imp): { var x: Int; var y: Int; } {
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(m.cx, m.cy, 3) : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(m.cx, m.cy, 3) : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var45 in 0...dhElementsCount) {
             var var111: Bool;
@@ -130,7 +130,7 @@ class ImpAltar extends en.Interactive {
                 var147 = item3.x + 0.5;
                 var var150: Float;
                 var150 = item3.y + 0.5;
-                var var153: tool.DecisionHelper.DecisionElement;
+                var var153: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var153 = dh.all[var121];
                 var153.score += Math.sqrt((var137 - var147) * (var137 - var147) + (var143 - var150) * (var143 - var150)) * 5.0;
             }
@@ -141,7 +141,7 @@ class ImpAltar extends en.Interactive {
                 var item4: h2d.col.IPoint;
                 item4 = dh.all[var167].item;
                 var var182: LevelMap = (this._level == null ? null : this._level.map);
-                var var186: tool.DecisionHelper.DecisionElement;
+                var var186: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var186 = dh.all[var167];
                 var186.score += (var182.platformGrid[item4.x + (item4.y + 1) * var182.wid] != m.get_pf() ? 10.0 : 0.0);
             }
@@ -150,7 +150,7 @@ class ImpAltar extends en.Interactive {
         for (var205 in 0...dhElementsCount4) {
             if (!dh.all[var205].out) {
                 dh.all[var205].item;
-                var var221: tool.DecisionHelper.DecisionElement;
+                var var221: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var221 = dh.all[var205];
                 var221.score += 10.0 + Math.random() * 20.0;
             }

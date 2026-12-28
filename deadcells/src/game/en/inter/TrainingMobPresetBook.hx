@@ -115,13 +115,13 @@ class TrainingMobPresetBook extends en.Interactive {
                 possibleMobsClone = cast possibleMobs.copy();
                 spawnedMobs = new haxe.ds.StringMap<Dynamic>();
             }
-            var decisionHelper: tool.DecisionHelper;
+            var decisionHelper: tool.DecisionHelper<Dynamic>;
             decisionHelper = new tool.DecisionHelper((cast possibleMobsClone : Array<Dynamic>));
             var decisionHelperElementsCount: Int;
             decisionHelperElementsCount = decisionHelper.elementsCount;
             for (var93 in 0...decisionHelperElementsCount) {
                 if (!decisionHelper.all[var93].out) {
-                    var var99: tool.DecisionHelper.DecisionElement;
+                    var var99: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var99 = decisionHelper.all[var93];
                     var quantityFactor2: Float;
                     quantityFactor2 = (cast decisionHelper.all[var93].item : { @:optional var maxCombatRoomsBefore: Null<Int>; @:optional var maxDifficulty: Null<Int>; @:optional var maxSpawn: Null<Int>; var minCombatRoomsBefore: Int; var minDifficulty: Int; @:optional var mob: String; @:optional var packSize: Dynamic; @:optional var props: { @:optional var inDoor: Null<Bool>; @:optional var inEgg: Null<Bool>; @:optional var inStone: Null<Bool>; @:optional var minDistBetweenThem: Null<Float>; @:optional var outOfStoneInstantly: Null<Bool>; @:optional var spawnChance: Null<Float>; }; var quantityFactor: Float; @:optional var requiredDepth: Dynamic; @:optional var requiredLevel: String; var singleRoom: Bool; @:optional var singleRoomRatio: Null<Float>; @:optional var spawnWith: Array<DynElem>; }).quantityFactor;

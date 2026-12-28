@@ -1235,7 +1235,7 @@ class Demon extends en.Mob {
                 var81 = true;
             }
             var all: Array<h2d.col.IPoint>;
-            var dh: tool.DecisionHelper;
+            var dh: tool.DecisionHelper<Dynamic>;
             var var11: Float;
             var t: h2d.col.IPoint;
             if (var81) {
@@ -1281,13 +1281,13 @@ class Demon extends en.Mob {
                     var dhElementsCount: Int;
                     dhElementsCount = dh.elementsCount;
                     for (var105 in 0...dhElementsCount) {
-                        var dhAll: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll = cast dh.all;
                         var var171: Bool;
                         if (!dh.all[var105].out) {
-                            var dhAll2: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll2 = cast dh.all;
-                            var var109: tool.DecisionHelper.DecisionElement;
+                            var var109: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var109 = dh.all[var105];
                             var item3: Dynamic;
                             item3 = var109.item;
@@ -1351,7 +1351,7 @@ class Demon extends en.Mob {
                             var171 = false;
                         }
                         if (var171) {
-                            var dhAll3: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll3 = cast dh.all;
                             dh.all[var105].out = true;
                         }
@@ -1359,12 +1359,12 @@ class Demon extends en.Mob {
                     var dhElementsCount2: Int;
                     dhElementsCount2 = dh.elementsCount;
                     for (var181 in 0...dhElementsCount2) {
-                        var dhAll4: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll4 = cast dh.all;
                         if (!dh.all[var181].out) {
-                            var dhAll5: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll5 = cast dh.all;
-                            var var190: tool.DecisionHelper.DecisionElement;
+                            var var190: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var190 = dh.all[var181];
                             var item4: Dynamic;
                             item4 = var190.item;
@@ -1396,9 +1396,9 @@ class Demon extends en.Mob {
                             y5 = item5.y;
                             var var205: Float;
                             var205 = item5.y + 0.5;
-                            var dhAll6: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll6 = cast dh.all;
-                            var var208: tool.DecisionHelper.DecisionElement;
+                            var var208: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var208 = dh.all[var181];
                             var49 = var208.score;
                             var var213: Float;
@@ -1410,19 +1410,19 @@ class Demon extends en.Mob {
                     var dhElementsCount3: Int;
                     dhElementsCount3 = dh.elementsCount;
                     for (var217 in 0...dhElementsCount3) {
-                        var dhAll7: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll7 = cast dh.all;
                         if (!dh.all[var217].out) {
-                            var dhAll8: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll8 = cast dh.all;
-                            var var226: tool.DecisionHelper.DecisionElement;
+                            var var226: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var226 = dh.all[var217];
                             var item6: Dynamic;
                             item6 = var226.item;
                             var226.item;
-                            var dhAll9: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll9 = cast dh.all;
-                            var var233: tool.DecisionHelper.DecisionElement;
+                            var var233: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var233 = dh.all[var217];
                             var11 = var233.score;
                             var random2: Float;
@@ -1578,13 +1578,13 @@ class Demon extends en.Mob {
                     var dhElementsCount4: Int;
                     dhElementsCount4 = dh.elementsCount;
                     for (var411 in 0...dhElementsCount4) {
-                        var dhAll10: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll10: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll10 = cast dh.all;
                         var var543: Bool;
                         if (!dh.all[var411].out) {
-                            var dhAll11: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll11: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll11 = cast dh.all;
-                            var var420: tool.DecisionHelper.DecisionElement;
+                            var var420: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var420 = dh.all[var411];
                             var item7: Dynamic;
                             item7 = var420.item;
@@ -1690,7 +1690,7 @@ class Demon extends en.Mob {
                             var543 = false;
                         }
                         if (var543) {
-                            var dhAll12: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll12: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll12 = cast dh.all;
                             dh.all[var411].out = true;
                         }
@@ -1698,13 +1698,13 @@ class Demon extends en.Mob {
                     var dhElementsCount5: Int;
                     dhElementsCount5 = dh.elementsCount;
                     for (var553 in 0...dhElementsCount5) {
-                        var dhAll13: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll13: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll13 = cast dh.all;
                         var var571: Bool;
                         if (!dh.all[var553].out) {
-                            var dhAll14: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll14: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll14 = cast dh.all;
-                            var var562: tool.DecisionHelper.DecisionElement;
+                            var var562: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var562 = dh.all[var553];
                             var item9: Dynamic;
                             item9 = var562.item;
@@ -1717,7 +1717,7 @@ class Demon extends en.Mob {
                             var571 = false;
                         }
                         if (var571) {
-                            var dhAll15: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll15: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll15 = cast dh.all;
                             dh.all[var553].out = true;
                         }
@@ -1725,21 +1725,21 @@ class Demon extends en.Mob {
                     var dhElementsCount6: Int;
                     dhElementsCount6 = dh.elementsCount;
                     for (var580 in 0...dhElementsCount6) {
-                        var dhAll16: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll16: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll16 = cast dh.all;
                         if (!dh.all[var580].out) {
-                            var dhAll17: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll17: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll17 = cast dh.all;
-                            var var589: tool.DecisionHelper.DecisionElement;
+                            var var589: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var589 = dh.all[var580];
                             var item11: Dynamic;
                             item11 = var589.item;
                             var item12: h2d.col.IPoint;
                             item12 = var589.item;
                             var var595: LevelMap = (this._level == null ? null : this._level.map);
-                            var dhAll18: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll18: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll18 = cast dh.all;
-                            var var599: tool.DecisionHelper.DecisionElement;
+                            var var599: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var599 = dh.all[var580];
                             var score2: Float;
                             score2 = var599.score;
@@ -1762,20 +1762,20 @@ class Demon extends en.Mob {
                     var dhElementsCount7: Int;
                     dhElementsCount7 = dh.elementsCount;
                     for (var618 in 0...dhElementsCount7) {
-                        var dhAll19: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll19: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll19 = cast dh.all;
                         if (!dh.all[var618].out) {
-                            var dhAll20: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll20: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll20 = cast dh.all;
-                            var var627: tool.DecisionHelper.DecisionElement;
+                            var var627: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var627 = dh.all[var618];
                             var item13: Dynamic;
                             item13 = var627.item;
                             var item14: h2d.col.IPoint;
                             item14 = var627.item;
-                            var dhAll21: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll21: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll21 = cast dh.all;
-                            var var634: tool.DecisionHelper.DecisionElement;
+                            var var634: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var634 = dh.all[var618];
                             var score3: Float;
                             score3 = var634.score;
@@ -1788,12 +1788,12 @@ class Demon extends en.Mob {
                     var dhElementsCount8: Int;
                     dhElementsCount8 = dh.elementsCount;
                     for (var649 in 0...dhElementsCount8) {
-                        var dhAll22: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll22: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll22 = cast dh.all;
                         if (!dh.all[var649].out) {
-                            var dhAll23: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll23: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll23 = cast dh.all;
-                            var var658: tool.DecisionHelper.DecisionElement;
+                            var var658: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var658 = dh.all[var649];
                             var item15: Dynamic;
                             item15 = var658.item;
@@ -1822,9 +1822,9 @@ class Demon extends en.Mob {
                             y13 = item16.y;
                             var49 = item16.y;
                             var49 += 0.5;
-                            var dhAll24: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll24: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll24 = cast dh.all;
-                            var var677: tool.DecisionHelper.DecisionElement;
+                            var var677: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var677 = dh.all[var649];
                             var score4: Float;
                             score4 = var677.score;
@@ -1837,12 +1837,12 @@ class Demon extends en.Mob {
                     var dhElementsCount9: Int;
                     dhElementsCount9 = dh.elementsCount;
                     for (var688 in 0...dhElementsCount9) {
-                        var dhAll25: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll25: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll25 = cast dh.all;
                         if (!dh.all[var688].out) {
-                            var dhAll26: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll26: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll26 = cast dh.all;
-                            var var697: tool.DecisionHelper.DecisionElement;
+                            var var697: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var697 = dh.all[var688];
                             var item17: Dynamic;
                             item17 = var697.item;
@@ -1873,9 +1873,9 @@ class Demon extends en.Mob {
                             y14 = item18.y;
                             var49 = item18.y;
                             var49 += 0.5;
-                            var dhAll27: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll27: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll27 = cast dh.all;
-                            var var717: tool.DecisionHelper.DecisionElement;
+                            var var717: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var717 = dh.all[var688];
                             var score5: Float;
                             score5 = var717.score;
@@ -1887,12 +1887,12 @@ class Demon extends en.Mob {
                     var dhElementsCount10: Int;
                     dhElementsCount10 = dh.elementsCount;
                     for (var729 in 0...dhElementsCount10) {
-                        var dhAll28: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll28: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll28 = cast dh.all;
                         if (!dh.all[var729].out) {
-                            var dhAll29: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll29: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll29 = cast dh.all;
-                            var var738: tool.DecisionHelper.DecisionElement;
+                            var var738: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var738 = dh.all[var729];
                             var item19: Dynamic;
                             item19 = var738.item;
@@ -1900,9 +1900,9 @@ class Demon extends en.Mob {
                             item20 = var738.item;
                             var y15: Int;
                             y15 = item20.y;
-                            var dhAll30: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll30: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll30 = cast dh.all;
-                            var var746: tool.DecisionHelper.DecisionElement;
+                            var var746: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var746 = dh.all[var729];
                             var score6: Float;
                             score6 = var746.score;
@@ -1918,18 +1918,18 @@ class Demon extends en.Mob {
                     var dhElementsCount11: Int;
                     dhElementsCount11 = dh.elementsCount;
                     for (var760 in 0...dhElementsCount11) {
-                        var dhAll31: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll31: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll31 = cast dh.all;
                         if (!dh.all[var760].out) {
-                            var dhAll32: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll32: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll32 = cast dh.all;
-                            var var769: tool.DecisionHelper.DecisionElement;
+                            var var769: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var769 = dh.all[var760];
                             var score7: Float;
                             score7 = var769.score;
-                            var dhAll33: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll33: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll33 = cast dh.all;
-                            var var66: tool.DecisionHelper.DecisionElement;
+                            var var66: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var66 = dh.all[var760];
                             var item21: Dynamic;
                             item21 = var66.item;
@@ -1973,19 +1973,19 @@ class Demon extends en.Mob {
                     var dhElementsCount12: Int;
                     dhElementsCount12 = dh.elementsCount;
                     for (var824 in 0...dhElementsCount12) {
-                        var dhAll34: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll34: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll34 = cast dh.all;
                         if (!dh.all[var824].out) {
-                            var dhAll35: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll35: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll35 = cast dh.all;
-                            var var833: tool.DecisionHelper.DecisionElement;
+                            var var833: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var833 = dh.all[var824];
                             var item23: Dynamic;
                             item23 = var833.item;
                             var833.item;
-                            var dhAll36: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll36: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll36 = cast dh.all;
-                            var var840: tool.DecisionHelper.DecisionElement;
+                            var var840: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var840 = dh.all[var824];
                             var score8: Float;
                             score8 = var840.score;

@@ -549,17 +549,17 @@ class S_Worm extends en.Mob {
                         x2 = x.next();
                         pfCells.push(x2);
                     }
-                    var dh: tool.DecisionHelper;
+                    var dh: tool.DecisionHelper<Dynamic>;
                     dh = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
                     var dhElementsCount: Int;
                     dhElementsCount = dh.elementsCount;
                     for (var265 in 0...dhElementsCount) {
                         if (!dh.all[var265].out) {
-                            var var272: tool.DecisionHelper.DecisionElement;
+                            var var272: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var272 = dh.all[var265];
                             var score2: Float;
                             score2 = var272.score;
-                            var var56: tool.DecisionHelper.DecisionElement;
+                            var var56: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var56 = dh.all[var265];
                             var item2: Dynamic;
                             item2 = var56.item;
@@ -570,7 +570,7 @@ class S_Worm extends en.Mob {
                     dhElementsCount2 = dh.elementsCount;
                     for (var287 in 0...dhElementsCount2) {
                         if (!dh.all[var287].out) {
-                            var var296: tool.DecisionHelper.DecisionElement;
+                            var var296: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var296 = dh.all[var287];
                             var item3: Dynamic;
                             item3 = var296.item;
@@ -580,7 +580,7 @@ class S_Worm extends en.Mob {
                             aTarget4 = this.aTarget;
                             var var303: Int;
                             var303 = item4 - this.aTarget.cx;
-                            var var306: tool.DecisionHelper.DecisionElement;
+                            var var306: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var306 = dh.all[var287];
                             var306.score += ((var303 < 0 ? -var303 : var303) <= 5 ? -5.0 : 0.0);
                         }
@@ -589,7 +589,7 @@ class S_Worm extends en.Mob {
                     dhElementsCount3 = dh.elementsCount;
                     for (var316 in 0...dhElementsCount3) {
                         if (!dh.all[var316].out) {
-                            var var325: tool.DecisionHelper.DecisionElement;
+                            var var325: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var325 = dh.all[var316];
                             var item5: Dynamic;
                             item5 = var325.item;
@@ -655,7 +655,7 @@ class S_Worm extends en.Mob {
                             } else {
                                 var57 = true;
                             }
-                            var var357: tool.DecisionHelper.DecisionElement;
+                            var var357: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var357 = dh.all[var316];
                             var357.score += (var57 ? 3.0 : 0.0);
                         }
@@ -664,7 +664,7 @@ class S_Worm extends en.Mob {
                     dhElementsCount4 = dh.elementsCount;
                     for (var364 in 0...dhElementsCount4) {
                         if (!dh.all[var364].out) {
-                            var var373: tool.DecisionHelper.DecisionElement;
+                            var var373: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var373 = dh.all[var364];
                             var item7: Dynamic;
                             item7 = var373.item;
@@ -674,7 +674,7 @@ class S_Worm extends en.Mob {
                             aTarget7 = this.aTarget;
                             var var380: Int;
                             var380 = item8 - this.aTarget.cx;
-                            var var383: tool.DecisionHelper.DecisionElement;
+                            var var383: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var383 = dh.all[var364];
                             var383.score += -(var380 < 0 ? -var380 : var380);
                         }

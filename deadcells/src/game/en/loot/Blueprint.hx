@@ -672,7 +672,7 @@ class Blueprint extends en.Loot {
                     }
                 }
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, 15) : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, 15) : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var100 in 0...dhElementsCount) {
                 var var127: Bool;
@@ -702,7 +702,7 @@ class Blueprint extends en.Loot {
                     x3 = item3.x;
                     var var156: Int;
                     var156 = item3.y + 1;
-                    var var159: tool.DecisionHelper.DecisionElement;
+                    var var159: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var159 = dh.all[var136];
                     var159.score += (var151.hasColl(x3, var156) ? 5.0 : 0.0);
                 }
@@ -725,7 +725,7 @@ class Blueprint extends en.Loot {
                     y3 = item4.y;
                     var36 = item4.y;
                     var36 += 0.5;
-                    var var210: tool.DecisionHelper.DecisionElement;
+                    var var210: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var210 = dh.all[var183];
                     var210.score += -Math.sqrt((var199 - var206) * (var199 - var206) + (var18 - var36) * (var18 - var36));
                 }
@@ -735,7 +735,7 @@ class Blueprint extends en.Loot {
                 if (!dh.all[var223].out) {
                     var item5: h2d.col.IPoint;
                     item5 = dh.all[var223].item;
-                    var var239: tool.DecisionHelper.DecisionElement;
+                    var var239: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var239 = dh.all[var223];
                     var239.score += (this._level.game.hero != null && this._level.game.hero.sightCheckCase(item5.x, item5.y, false, null) ? 3.0 : 0.0);
                 }
@@ -909,7 +909,7 @@ class Blueprint extends en.Loot {
             if (var56 != null && (spotK > 31 ? var56.high : var56.low) & 1 << spotK != 0) { var530 = true; } else { var530 = false; }
         }
         if (var530) {
-            var dh1: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<Dynamic>));
+            var dh1: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<Dynamic>));
             var dh1ElementsCount: Int = dh1.elementsCount;
             for (var549 in 0...dh1ElementsCount) {
                 var var584: Bool;
@@ -942,7 +942,7 @@ class Blueprint extends en.Loot {
                     var622 = item7.x + 0.5;
                     var var625: Float;
                     var625 = item7.y + 0.5;
-                    var var628: tool.DecisionHelper.DecisionElement;
+                    var var628: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var628 = dh1.all[var593];
                     var628.score += -Math.sqrt((var610 - var622) * (var610 - var622) + (var618 - var625) * (var618 - var625));
                 }
@@ -957,7 +957,7 @@ class Blueprint extends en.Loot {
                     x6 = item8.x;
                     var var661: Int;
                     var661 = item8.y + 1;
-                    var var664: tool.DecisionHelper.DecisionElement;
+                    var var664: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var664 = dh1.all[var641];
                     var664.score += (var656.hasColl(x6, var661) ? 10.0 : 0.0);
                 }
@@ -966,7 +966,7 @@ class Blueprint extends en.Loot {
             for (var689 in 0...dh1ElementsCount4) {
                 if (!dh1.all[var689].out) {
                     dh1.all[var689].item;
-                    var var705: tool.DecisionHelper.DecisionElement;
+                    var var705: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var705 = dh1.all[var689];
                     var705.score += Math.random() * 2.0;
                 }

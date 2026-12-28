@@ -50,70 +50,12 @@ class SpikedSatyr extends en.Mob {
         var var53: Int;
         var var54: Int;
         var var71: Bool;
-        if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
-            if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
-                }
-            } else {
-                var18 = false;
-            }
-        } else {
-            var18 = false;
-        }
+        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!var18) {
             var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
-        } else {
-            return false;
+            return !var71;
         }
-        return !var71;
+        return false;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280));
@@ -129,64 +71,7 @@ class SpikedSatyr extends en.Mob {
         var var51: LevelMap;
         var var53: Int;
         var var54: Int;
-        if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
-            if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
-                }
-            } else {
-                var18 = false;
-            }
-        } else {
-            var18 = false;
-        }
+        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (var18) {
             return this.cd.fastCheck.exists(65011712);
         }
@@ -195,11 +80,14 @@ class SpikedSatyr extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 4, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("defend", 2, null, () -> this.cd.fastCheck.exists(2113929216) && this.delayedVolte == null);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        var var114_src = ["land"];
-        var var29: Array<String> = ["idle"];
-        for (var114 in var114_src) {
-            for (var117 in var29) {
-                this.spr.get_anim().registerTransition(var114, var117, "rise", 1.0, false, null);
+        {
+            var groupAnim0: AnimManager = this.spr.get_anim();
+            var var114_src = ["land"];
+            var var29: Array<String> = ["idle"];
+            for (var114 in var114_src) {
+                for (var117 in var29) {
+                    groupAnim0.registerTransition(var114, var117, "rise", 1.0, false, null);
+                }
             }
         }
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);

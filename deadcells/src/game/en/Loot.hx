@@ -354,6 +354,9 @@ class Loot extends Entity {
     }
 
     public function pickUpdate(): Void {
+        var pickFlag0: Bool = false;
+        var pickFlag1: Bool = false;
+        var pickLimit: Null<Int> = null;
         for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
             var var12: Float;
             if (h == null) {
@@ -429,7 +432,7 @@ class Loot extends Entity {
                     var114 = h.cx - 1;
                     var hCy4: Int;
                     hCy4 = h.cy;
-                    var124 = super.sightCheckCase(var114, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
+                    var124 = super.sightCheckCase(var114, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
                 } else {
                     var cx4: Int;
                     cx4 = this.cx;
@@ -471,7 +474,7 @@ class Loot extends Entity {
                     hHei2 = h.hei;
                     var var168: Int;
                     var168 = Std.int((var161 - h.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (pickLimit != null) {
                         var var169: Int;
                         var169 = var133;
                         var var36: Int;
@@ -500,7 +503,7 @@ class Loot extends Entity {
                                 var wid5: Int;
                                 wid5 = var171.wid;
                                 if (var171.collisions[var133 + var146 * var171.wid] & 4 == 0) {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (this._level == null) {
                                             var29 = null;
                                         } else {
@@ -513,7 +516,7 @@ class Loot extends Entity {
                                             var214 = var209[var212];
                                             if (var214 & 8 != 0) {
                                                 if (var29.hasColl(var133, var146 + 1)) {
-                                                    var44 = var133 >= 0 && var133 < var29.wid && var146 - 1 >= 0 && var146 - 1 < var29.hei && var29.collisions[var133 + (var146 - 1) * var29.wid] & 512 != 0;
+                                                    var44 = ({ var probeY: Int = var146 - 1; var133 >= 0 && var133 < var29.wid && probeY >= 0 && probeY < var29.hei && var29.collisions[var133 + probeY * var29.wid] & 512 != 0; });
                                                 } else {
                                                     var44 = true;
                                                 }
@@ -533,7 +536,7 @@ class Loot extends Entity {
                                 var44 = true;
                             }
                         } else {
-                            if (false) {
+                            if (pickFlag0) {
                                 if (this._level == null) {
                                     var29 = null;
                                 } else {
@@ -546,7 +549,7 @@ class Loot extends Entity {
                                     var214 = var209[var212];
                                     if (var214 & 8 != 0) {
                                         if (var29.hasColl(var133, var146 + 1)) {
-                                            var44 = var133 >= 0 && var133 < var29.wid && var146 - 1 >= 0 && var146 - 1 < var29.hei && var29.collisions[var133 + (var146 - 1) * var29.wid] & 512 != 0;
+                                            var44 = ({ var probeY: Int = var146 - 1; var133 >= 0 && var133 < var29.wid && probeY >= 0 && probeY < var29.hei && var29.collisions[var133 + probeY * var29.wid] & 512 != 0; });
                                         } else {
                                             var44 = true;
                                         }
@@ -564,7 +567,7 @@ class Loot extends Entity {
                         if (!var44) {
                             var var257: LevelMap = (this._level == null ? null : this._level.map);
                             var var259: Int;
-                            var259 = cast(null, Int);
+                            var259 = cast(pickLimit, Int);
                             var wid6: Int;
                             wid6 = var257.wid;
                             var var262: Int;
@@ -603,7 +606,7 @@ class Loot extends Entity {
                                     var wid8: Int;
                                     wid8 = var275.wid;
                                     if (var275.collisions[var155 + var168 * var275.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var42 = null;
                                             } else {
@@ -616,7 +619,7 @@ class Loot extends Entity {
                                                 var321 = var316[var319];
                                                 if (var321 & 8 != 0) {
                                                     if (var42.hasColl(var155, var168 + 1)) {
-                                                        var48 = var155 >= 0 && var155 < var42.wid && var168 - 1 >= 0 && var168 - 1 < var42.hei && var42.collisions[var155 + (var168 - 1) * var42.wid] & 512 != 0;
+                                                        var48 = ({ var probeY: Int = var168 - 1; var155 >= 0 && var155 < var42.wid && probeY >= 0 && probeY < var42.hei && var42.collisions[var155 + probeY * var42.wid] & 512 != 0; });
                                                     } else {
                                                         var48 = true;
                                                     }
@@ -636,7 +639,7 @@ class Loot extends Entity {
                                     var48 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (this._level == null) {
                                         var42 = null;
                                     } else {
@@ -649,7 +652,7 @@ class Loot extends Entity {
                                         var321 = var316[var319];
                                         if (var321 & 8 != 0) {
                                             if (var42.hasColl(var155, var168 + 1)) {
-                                                var48 = var155 >= 0 && var155 < var42.wid && var168 - 1 >= 0 && var168 - 1 < var42.hei && var42.collisions[var155 + (var168 - 1) * var42.wid] & 512 != 0;
+                                                var48 = ({ var probeY: Int = var168 - 1; var155 >= 0 && var155 < var42.wid && probeY >= 0 && probeY < var42.hei && var42.collisions[var155 + probeY * var42.wid] & 512 != 0; });
                                             } else {
                                                 var48 = true;
                                             }
@@ -667,7 +670,7 @@ class Loot extends Entity {
                             if (!var48) {
                                 var var366: LevelMap = (this._level == null ? null : this._level.map);
                                 var var368: Int;
-                                var368 = cast(null, Int);
+                                var368 = cast(pickLimit, Int);
                                 var wid9: Int;
                                 wid9 = var366.wid;
                                 var var371: Int;
@@ -701,7 +704,7 @@ class Loot extends Entity {
                             var393 = (var389 < 0 ? -var389 : var389);
                             var var394: Bool;
                             var394 = var391 > var393;
-                            if (var391 > var393) {
+                            if (var394) {
                                 var169 = var146;
                                 var36 = var133;
                                 var37 = var168;
@@ -756,7 +759,7 @@ class Loot extends Entity {
                                             var wid10: Int;
                                             wid10 = var408.wid;
                                             if (var408.collisions[var53 + var406 * var408.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var441 = null;
                                                     } else {
@@ -769,7 +772,7 @@ class Loot extends Entity {
                                                         var452 = var447[var450];
                                                         if (var452 & 8 != 0) {
                                                             if (var441.hasColl(var53, var406 + 1)) {
-                                                                var62 = var53 >= 0 && var53 < var441.wid && var406 - 1 >= 0 && var406 - 1 < var441.hei && var441.collisions[var53 + (var406 - 1) * var441.wid] & 512 != 0;
+                                                                var62 = ({ var probeY: Int = var406 - 1; var53 >= 0 && var53 < var441.wid && probeY >= 0 && probeY < var441.hei && var441.collisions[var53 + probeY * var441.wid] & 512 != 0; });
                                                             } else {
                                                                 var62 = true;
                                                             }
@@ -789,7 +792,7 @@ class Loot extends Entity {
                                             var62 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var441 = null;
                                             } else {
@@ -802,7 +805,7 @@ class Loot extends Entity {
                                                 var452 = var447[var450];
                                                 if (var452 & 8 != 0) {
                                                     if (var441.hasColl(var53, var406 + 1)) {
-                                                        var62 = var53 >= 0 && var53 < var441.wid && var406 - 1 >= 0 && var406 - 1 < var441.hei && var441.collisions[var53 + (var406 - 1) * var441.wid] & 512 != 0;
+                                                        var62 = ({ var probeY: Int = var406 - 1; var53 >= 0 && var53 < var441.wid && probeY >= 0 && probeY < var441.hei && var441.collisions[var53 + probeY * var441.wid] & 512 != 0; });
                                                     } else {
                                                         var62 = true;
                                                     }
@@ -820,7 +823,7 @@ class Loot extends Entity {
                                     if (!var62) {
                                         var var495: LevelMap = (this._level == null ? null : this._level.map);
                                         var var497: Int;
-                                        var497 = cast(null, Int);
+                                        var497 = cast(pickLimit, Int);
                                         var wid11: Int;
                                         wid11 = var495.wid;
                                         var var500: Int;
@@ -873,7 +876,7 @@ class Loot extends Entity {
                                             var wid13: Int;
                                             wid13 = var524.wid;
                                             if (var524.collisions[var522 + var53 * var524.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var560 = null;
                                                     } else {
@@ -886,7 +889,7 @@ class Loot extends Entity {
                                                         var571 = var566[var569];
                                                         if (var571 & 8 != 0) {
                                                             if (var560.hasColl(var522, var53 + 1)) {
-                                                                var615 = var522 >= 0 && var522 < var560.wid && var53 - 1 >= 0 && var53 - 1 < var560.hei && var560.collisions[var522 + (var53 - 1) * var560.wid] & 512 != 0;
+                                                                var615 = ({ var probeY: Int = var53 - 1; var522 >= 0 && var522 < var560.wid && probeY >= 0 && probeY < var560.hei && var560.collisions[var522 + probeY * var560.wid] & 512 != 0; });
                                                             } else {
                                                                 var615 = true;
                                                             }
@@ -906,7 +909,7 @@ class Loot extends Entity {
                                             var615 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var560 = null;
                                             } else {
@@ -919,7 +922,7 @@ class Loot extends Entity {
                                                 var571 = var566[var569];
                                                 if (var571 & 8 != 0) {
                                                     if (var560.hasColl(var522, var53 + 1)) {
-                                                        var615 = var522 >= 0 && var522 < var560.wid && var53 - 1 >= 0 && var53 - 1 < var560.hei && var560.collisions[var522 + (var53 - 1) * var560.wid] & 512 != 0;
+                                                        var615 = ({ var probeY: Int = var53 - 1; var522 >= 0 && var522 < var560.wid && probeY >= 0 && probeY < var560.hei && var560.collisions[var522 + probeY * var560.wid] & 512 != 0; });
                                                     } else {
                                                         var615 = true;
                                                     }
@@ -937,7 +940,7 @@ class Loot extends Entity {
                                     if (!var615) {
                                         var var617: LevelMap = (this._level == null ? null : this._level.map);
                                         var var619: Int;
-                                        var619 = cast(null, Int);
+                                        var619 = cast(pickLimit, Int);
                                         var wid14: Int;
                                         wid14 = var617.wid;
                                         var var622: Int;
@@ -978,7 +981,7 @@ class Loot extends Entity {
                         var644 = var155;
                         var var645: Int;
                         var645 = var168;
-                        var var65: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                        var var65: ((Int, Int) -> Bool) = (pickFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var65(var133, var146) && var65(var155, var168)) {
                             var var649: Int;
                             var649 = var168 - var146;
@@ -990,7 +993,7 @@ class Loot extends Entity {
                             var654 = (var650 < 0 ? -var650 : var650);
                             var var655: Bool;
                             var655 = var652 > var654;
-                            if (var652 > var654) {
+                            if (var655) {
                                 var642 = var146;
                                 var643 = var133;
                                 var644 = var168;
@@ -1148,7 +1151,7 @@ class Loot extends Entity {
                     var770 = m.cx - 1;
                     var mCy4: Int;
                     mCy4 = m.cy;
-                    var783 = super.sightCheckCase(var770, m.cy, false, null) || super.sightCheckCase(m.cx + 1, m.cy, false, null);
+                    var783 = super.sightCheckCase(var770, m.cy, (null : Null<Int>)) || super.sightCheckCase(m.cx + 1, m.cy, (null : Null<Int>));
                 } else {
                     var cx8: Int;
                     cx8 = this.cx;
@@ -1190,7 +1193,7 @@ class Loot extends Entity {
                     mHei2 = m.hei;
                     var var827: Int;
                     var827 = Std.int((var820 - m.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (pickLimit != null) {
                         var var828: Int;
                         var828 = var792;
                         var var829: Int;
@@ -1219,7 +1222,7 @@ class Loot extends Entity {
                                 var wid17: Int;
                                 wid17 = var833.wid;
                                 if (var833.collisions[var792 + var805 * var833.wid] & 4 == 0) {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (this._level == null) {
                                             var869 = null;
                                         } else {
@@ -1232,7 +1235,7 @@ class Loot extends Entity {
                                             var880 = var875[var878];
                                             if (var880 & 8 != 0) {
                                                 if (var869.hasColl(var792, var805 + 1)) {
-                                                    var924 = var792 >= 0 && var792 < var869.wid && var805 - 1 >= 0 && var805 - 1 < var869.hei && var869.collisions[var792 + (var805 - 1) * var869.wid] & 512 != 0;
+                                                    var924 = ({ var probeY: Int = var805 - 1; var792 >= 0 && var792 < var869.wid && probeY >= 0 && probeY < var869.hei && var869.collisions[var792 + probeY * var869.wid] & 512 != 0; });
                                                 } else {
                                                     var924 = true;
                                                 }
@@ -1252,7 +1255,7 @@ class Loot extends Entity {
                                 var924 = true;
                             }
                         } else {
-                            if (false) {
+                            if (pickFlag0) {
                                 if (this._level == null) {
                                     var869 = null;
                                 } else {
@@ -1265,7 +1268,7 @@ class Loot extends Entity {
                                     var880 = var875[var878];
                                     if (var880 & 8 != 0) {
                                         if (var869.hasColl(var792, var805 + 1)) {
-                                            var924 = var792 >= 0 && var792 < var869.wid && var805 - 1 >= 0 && var805 - 1 < var869.hei && var869.collisions[var792 + (var805 - 1) * var869.wid] & 512 != 0;
+                                            var924 = ({ var probeY: Int = var805 - 1; var792 >= 0 && var792 < var869.wid && probeY >= 0 && probeY < var869.hei && var869.collisions[var792 + probeY * var869.wid] & 512 != 0; });
                                         } else {
                                             var924 = true;
                                         }
@@ -1283,7 +1286,7 @@ class Loot extends Entity {
                         if (!var924) {
                             var var926: LevelMap = (this._level == null ? null : this._level.map);
                             var var928: Int;
-                            var928 = cast(null, Int);
+                            var928 = cast(pickLimit, Int);
                             var wid18: Int;
                             wid18 = var926.wid;
                             var var931: Int;
@@ -1322,7 +1325,7 @@ class Loot extends Entity {
                                     var wid20: Int;
                                     wid20 = var947.wid;
                                     if (var947.collisions[var814 + var827 * var947.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var983 = null;
                                             } else {
@@ -1335,7 +1338,7 @@ class Loot extends Entity {
                                                 var994 = var989[var992];
                                                 if (var994 & 8 != 0) {
                                                     if (var983.hasColl(var814, var827 + 1)) {
-                                                        var1038 = var814 >= 0 && var814 < var983.wid && var827 - 1 >= 0 && var827 - 1 < var983.hei && var983.collisions[var814 + (var827 - 1) * var983.wid] & 512 != 0;
+                                                        var1038 = ({ var probeY: Int = var827 - 1; var814 >= 0 && var814 < var983.wid && probeY >= 0 && probeY < var983.hei && var983.collisions[var814 + probeY * var983.wid] & 512 != 0; });
                                                     } else {
                                                         var1038 = true;
                                                     }
@@ -1355,7 +1358,7 @@ class Loot extends Entity {
                                     var1038 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (this._level == null) {
                                         var983 = null;
                                     } else {
@@ -1368,7 +1371,7 @@ class Loot extends Entity {
                                         var994 = var989[var992];
                                         if (var994 & 8 != 0) {
                                             if (var983.hasColl(var814, var827 + 1)) {
-                                                var1038 = var814 >= 0 && var814 < var983.wid && var827 - 1 >= 0 && var827 - 1 < var983.hei && var983.collisions[var814 + (var827 - 1) * var983.wid] & 512 != 0;
+                                                var1038 = ({ var probeY: Int = var827 - 1; var814 >= 0 && var814 < var983.wid && probeY >= 0 && probeY < var983.hei && var983.collisions[var814 + probeY * var983.wid] & 512 != 0; });
                                             } else {
                                                 var1038 = true;
                                             }
@@ -1386,7 +1389,7 @@ class Loot extends Entity {
                             if (!var1038) {
                                 var var1040: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1042: Int;
-                                var1042 = cast(null, Int);
+                                var1042 = cast(pickLimit, Int);
                                 var wid21: Int;
                                 wid21 = var1040.wid;
                                 var var1045: Int;
@@ -1420,7 +1423,7 @@ class Loot extends Entity {
                             var1069 = (var1065 < 0 ? -var1065 : var1065);
                             var var1070: Bool;
                             var1070 = var1067 > var1069;
-                            if (var1067 > var1069) {
+                            if (var1070) {
                                 var828 = var805;
                                 var829 = var792;
                                 var830 = var827;
@@ -1475,7 +1478,7 @@ class Loot extends Entity {
                                             var wid23: Int;
                                             wid23 = var1091.wid;
                                             if (var1091.collisions[var1083 + var1089 * var1091.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var1127 = null;
                                                     } else {
@@ -1488,7 +1491,7 @@ class Loot extends Entity {
                                                         var1138 = var1133[var1136];
                                                         if (var1138 & 8 != 0) {
                                                             if (var1127.hasColl(var1083, var1089 + 1)) {
-                                                                var1182 = var1083 >= 0 && var1083 < var1127.wid && var1089 - 1 >= 0 && var1089 - 1 < var1127.hei && var1127.collisions[var1083 + (var1089 - 1) * var1127.wid] & 512 != 0;
+                                                                var1182 = ({ var probeY: Int = var1089 - 1; var1083 >= 0 && var1083 < var1127.wid && probeY >= 0 && probeY < var1127.hei && var1127.collisions[var1083 + probeY * var1127.wid] & 512 != 0; });
                                                             } else {
                                                                 var1182 = true;
                                                             }
@@ -1508,7 +1511,7 @@ class Loot extends Entity {
                                             var1182 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var1127 = null;
                                             } else {
@@ -1521,7 +1524,7 @@ class Loot extends Entity {
                                                 var1138 = var1133[var1136];
                                                 if (var1138 & 8 != 0) {
                                                     if (var1127.hasColl(var1083, var1089 + 1)) {
-                                                        var1182 = var1083 >= 0 && var1083 < var1127.wid && var1089 - 1 >= 0 && var1089 - 1 < var1127.hei && var1127.collisions[var1083 + (var1089 - 1) * var1127.wid] & 512 != 0;
+                                                        var1182 = ({ var probeY: Int = var1089 - 1; var1083 >= 0 && var1083 < var1127.wid && probeY >= 0 && probeY < var1127.hei && var1127.collisions[var1083 + probeY * var1127.wid] & 512 != 0; });
                                                     } else {
                                                         var1182 = true;
                                                     }
@@ -1539,7 +1542,7 @@ class Loot extends Entity {
                                     if (!var1182) {
                                         var var1184: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1186: Int;
-                                        var1186 = cast(null, Int);
+                                        var1186 = cast(pickLimit, Int);
                                         var wid24: Int;
                                         wid24 = var1184.wid;
                                         var var1189: Int;
@@ -1592,7 +1595,7 @@ class Loot extends Entity {
                                             var wid26: Int;
                                             wid26 = var1214.wid;
                                             if (var1214.collisions[var1212 + var1083 * var1214.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var1250 = null;
                                                     } else {
@@ -1605,7 +1608,7 @@ class Loot extends Entity {
                                                         var1261 = var1256[var1259];
                                                         if (var1261 & 8 != 0) {
                                                             if (var1250.hasColl(var1212, var1083 + 1)) {
-                                                                var1305 = var1212 >= 0 && var1212 < var1250.wid && var1083 - 1 >= 0 && var1083 - 1 < var1250.hei && var1250.collisions[var1212 + (var1083 - 1) * var1250.wid] & 512 != 0;
+                                                                var1305 = ({ var probeY: Int = var1083 - 1; var1212 >= 0 && var1212 < var1250.wid && probeY >= 0 && probeY < var1250.hei && var1250.collisions[var1212 + probeY * var1250.wid] & 512 != 0; });
                                                             } else {
                                                                 var1305 = true;
                                                             }
@@ -1625,7 +1628,7 @@ class Loot extends Entity {
                                             var1305 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var1250 = null;
                                             } else {
@@ -1638,7 +1641,7 @@ class Loot extends Entity {
                                                 var1261 = var1256[var1259];
                                                 if (var1261 & 8 != 0) {
                                                     if (var1250.hasColl(var1212, var1083 + 1)) {
-                                                        var1305 = var1212 >= 0 && var1212 < var1250.wid && var1083 - 1 >= 0 && var1083 - 1 < var1250.hei && var1250.collisions[var1212 + (var1083 - 1) * var1250.wid] & 512 != 0;
+                                                        var1305 = ({ var probeY: Int = var1083 - 1; var1212 >= 0 && var1212 < var1250.wid && probeY >= 0 && probeY < var1250.hei && var1250.collisions[var1212 + probeY * var1250.wid] & 512 != 0; });
                                                     } else {
                                                         var1305 = true;
                                                     }
@@ -1656,7 +1659,7 @@ class Loot extends Entity {
                                     if (!var1305) {
                                         var var1307: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1309: Int;
-                                        var1309 = cast(null, Int);
+                                        var1309 = cast(pickLimit, Int);
                                         var wid27: Int;
                                         wid27 = var1307.wid;
                                         var var1312: Int;
@@ -1697,7 +1700,7 @@ class Loot extends Entity {
                         var1334 = var814;
                         var var1335: Int;
                         var1335 = var827;
-                        var var1336: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                        var var1336: ((Int, Int) -> Bool) = (pickFlag1 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var1336(var792, var805) && var1336(var814, var827)) {
                             var var1340: Int;
                             var1340 = var827 - var805;
@@ -1709,7 +1712,7 @@ class Loot extends Entity {
                             var1345 = (var1341 < 0 ? -var1341 : var1341);
                             var var1346: Bool;
                             var1346 = var1343 > var1345;
-                            if (var1343 > var1345) {
+                            if (var1346) {
                                 var1332 = var805;
                                 var1333 = var792;
                                 var1334 = var827;

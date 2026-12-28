@@ -906,7 +906,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
 
     public function chooseDestination(): { var x: Int; var y: Int; } {
         var me = this;
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, 20) : Array<Dynamic>));
+        var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, 20) : Array<h2d.col.IPoint>));
         for (var45 in 0...(dh.elementsCount)) {
             var var111: Bool;
             if (!dh.all[var45].out) {
@@ -926,9 +926,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var var27: Bool;
                 if (var87) {
                     var var89: LevelMap = (me._level == null ? null : me._level.map);
-                    var x4: Int = item2.x;
-                    var var94: Int = item2.y + 1;
-                    var27 = var89.hasColl(x4, var94);
+                    var27 = var89.hasColl((item2.x), (item2.y + 1));
                 } else {
                     var27 = false;
                 }
@@ -966,7 +964,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 } else {
                     var231 = true;
                 }
-                var var234: tool.DecisionHelper.DecisionElement = dh.all[var165];
+                var var234: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var165];
                 var234.score += (var231 ? -5.0 : 0.0);
             }
         }
@@ -985,7 +983,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (!dh.all[var296].out) {
                 var item6: h2d.col.IPoint = untyped dh.all[var296].item;
                 var var311: LevelMap = (me._level == null ? null : me._level.map);
-                var var315: tool.DecisionHelper.DecisionElement = dh.all[var296];
+                var var315: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var296];
                 var315.score += (var311.platformGrid[item6.x + (item6.y + 1) * var311.wid] != me.get_pf() ? 3.0 : 0.0);
             }
         }
@@ -993,13 +991,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (!dh.all[var334].out) {
                 var item7: h2d.col.IPoint = untyped dh.all[var334].item;
                 var var349: LevelMap = (me._level == null ? null : me._level.map);
-                var var353: tool.DecisionHelper.DecisionElement = dh.all[var334];
+                var var353: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var334];
                 var353.score += (var349.platformGrid[item7.x + (item7.y + 1) * var349.wid] == me.aTarget.get_pf() ? 15.0 : 0.0);
             }
         }
         for (var375 in 0...(dh.elementsCount)) {
             if (!dh.all[var375].out) {
-                var var384: tool.DecisionHelper.DecisionElement = dh.all[var375];
+                var var384: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var375];
                 var score2: Float = var384.score;
                 var item8: h2d.col.IPoint = untyped dh.all[var375].item;
                 var var395: LevelMap = (me._level == null ? null : me._level.map);
@@ -1023,7 +1021,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         for (var439 in 0...(dh.elementsCount)) {
             if (!dh.all[var439].out) {
                 var item9: h2d.col.IPoint = untyped dh.all[var439].item;
-                var var455: tool.DecisionHelper.DecisionElement = dh.all[var439];
+                var var455: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var439];
                 var455.score += Math.random();
             }
         }

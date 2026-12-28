@@ -293,7 +293,7 @@ class S_LilStaphy extends en.pet.PetMob {
         for (var16 in points) {
             var10.push({ x: var16.cx, y: var16.cy });
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var10 : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var10 : Array<Dynamic>));
         for (var48 in 0...(dh.elementsCount)) {
             if (!dh.all[var48].out) {
                 var var62: Float;
@@ -319,7 +319,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 } else {
                     var31 = false;
                 }
-                var var113: tool.DecisionHelper.DecisionElement;
+                var var113: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var113 = dh.all[var72];
                 var113.score += (var31 ? 2.0 : 0.0);
             }
@@ -327,7 +327,7 @@ class S_LilStaphy extends en.pet.PetMob {
         for (var121 in 0...(dh.elementsCount)) {
             if (!dh.all[var121].out) {
                 dh.all[var121].item;
-                var var137: tool.DecisionHelper.DecisionElement;
+                var var137: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var137 = dh.all[var121];
                 var137.score += Math.random();
             }

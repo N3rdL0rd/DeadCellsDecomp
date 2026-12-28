@@ -31,7 +31,7 @@ class BipartiteGraph {
         this.edges.push(new Edge(u, v));
     }
 
-    public function maximumMatching(): Array<Dynamic> {
+    public function maximumMatching(): Array<Edge> {
         var n2: Int = this.n;
         var var3: Array<Int> = ([] : Array<Int>);
         if (n2 > 0) {
@@ -56,29 +56,20 @@ class BipartiteGraph {
             var15[m2 - 1] = cast(null, Int);
         }
         this.pairV = var15;
-        var n6: Int = this.n;
-        for (u1 in 0...n6) {
-            var adj2: Array<Array<Int>>;
-            adj2 = cast this.adj;
-            var var17: Array<Int>;
-            var17 = ([] : Array<Int>);
-            adj2[u1] = var17;
+        for (u1 in 0...this.n) {
+            this.adj[u1] = ([] : Array<Int>);
             this.pairU[u1] = libs.graph.BipartiteGraph.NIL;
             this._dist[u1] = libs.graph.BipartiteGraph.INF;
         }
-        var m3: Int = this.m;
-        for (v in 0...m3) {
+        for (v in 0...this.m) {
             this.pairV[v] = libs.graph.BipartiteGraph.NIL;
         }
         for (e in this.edges) {
-            var eU: Int;
-            eU = e.u;
             this.adj[e.u].push(e.v);
         }
         var nmatches: Int = 0;
         while (this.bfs()) {
-            var n7: Int = this.n;
-            for (u in 0...n7) {
+            for (u in 0...this.n) {
                 if (this.pairU[u] < 0 && this.dfs(u)) {
                     nmatches++;
                 }
@@ -90,23 +81,17 @@ class BipartiteGraph {
         }
         var result: Array<Edge> = var125;
         var index: Int = 0;
-        var n3: Int = this.n;
-        for (u in 0...n3) {
+        for (u in 0...this.n) {
             if (this.pairU[u] < 0) {
                 continue;
             }
-            var var139: Int;
-            var139 = index;
-            index++;
-            var edge: Edge;
-            edge = new Edge(u, this.pairU[u]);
-            result[var139] = edge;
+            result[index++] = new Edge(u, this.pairU[u]);
         }
         return result;
     }
 
     public function minimumVertexCover(): Array<Array<Int>> {
-        var matches: Array<Edge> = cast this.maximumMatching();
+        var matches: Array<Edge> = this.maximumMatching();
         var n2: Int = this.n;
         var var4: Array<Array<Int>> = ([] : Array<Array<Int>>);
         if (n2 > 0) {
@@ -131,11 +116,8 @@ class BipartiteGraph {
             var19[n5 - 1] = cast(null, Bool);
         }
         var coverU: Array<Bool> = var19;
-        var n6: Int = this.n;
-        for (u in 0...n6) {
-            var var25: Array<Int>;
-            var25 = ([] : Array<Int>);
-            adjU[u] = var25;
+        for (u in 0...this.n) {
+            adjU[u] = ([] : Array<Int>);
             matchU[u] = -1;
             matchCount[u] = 0;
             coverU[u] = false;
@@ -158,11 +140,8 @@ class BipartiteGraph {
             var30[m4 - 1] = cast(null, Bool);
         }
         var coverV: Array<Bool> = var30;
-        var m5: Int = this.m;
-        for (v in 0...m5) {
-            var var34: Array<Int>;
-            var34 = ([] : Array<Int>);
-            adjV[v] = var34;
+        for (v in 0...this.m) {
+            adjV[v] = ([] : Array<Int>);
             matchV[v] = -1;
             coverV[v] = false;
         }
@@ -181,28 +160,22 @@ class BipartiteGraph {
                     continue;
                 }
             }
-            var eU2: Int;
-            eU2 = e.u;
             adjU[e.u].push(e.v);
-            var eV: Int;
-            eV = e.v;
             adjV[e.v].push(e.u);
         }
         var left: Array<Int> = new Array<Int>();
         var right: Array<Int> = new Array<Int>();
-        var n7: Int = this.n;
-        for (i in 0...n7) {
+        for (i in 0...this.n) {
             this.walk(right, i, adjU, matchU, coverU, matchV, coverV);
         }
-        var m6: Int = this.m;
-        for (i in 0...m6) {
+        for (i in 0...this.m) {
             this.walk(left, i, adjV, matchV, coverV, matchU, coverU);
         }
-        var n8: Int = this.n;
-        for (u in 0...n8) {
+        for (u in 0...this.n) {
             if (!coverU[u] && matchU[u] != libs.graph.BipartiteGraph.NIL) {
-                coverU[u] = true;
-                coverV[matchU[u]] = true;
+                var covered = true;
+                coverU[u] = covered;
+                coverV[matchU[u]] = covered;
                 left.push(u);
             }
         }

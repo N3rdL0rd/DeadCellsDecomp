@@ -42,25 +42,25 @@ class Cavern extends level.LevelStruct {
     public override function buildSecondaryRooms(): Void {
         var item2: RoomNode;
         var var125: Bool;
-        var var143: tool.DecisionHelper.DecisionElement;
-        var var168: tool.DecisionHelper.DecisionElement;
+        var var143: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var168: tool.DecisionHelper.DecisionElement<Dynamic>;
         var rng3: Rand;
         var var183: Float;
         var item3: RoomNode;
         var var225: Bool;
-        var var243: tool.DecisionHelper.DecisionElement;
-        var var272: tool.DecisionHelper.DecisionElement;
+        var var243: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var272: tool.DecisionHelper.DecisionElement<Dynamic>;
         var rng4: Rand;
         var var287: Float;
         var item4: RoomNode;
         var var342: Bool;
-        var var360: tool.DecisionHelper.DecisionElement;
-        var var388: tool.DecisionHelper.DecisionElement;
+        var var360: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var388: tool.DecisionHelper.DecisionElement<Dynamic>;
         var rng2: Rand;
         var var402: Float;
         var item5: RoomNode;
         var var445: Bool;
-        var var463: tool.DecisionHelper.DecisionElement;
+        var var463: tool.DecisionHelper.DecisionElement<Dynamic>;
         var rng6: Rand;
         var var478: Float;
         super.buildSecondaryRooms();
@@ -82,7 +82,7 @@ class Cavern extends level.LevelStruct {
         super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
         super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
         super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var108 in 0...dhElementsCount) {
             if (!dh.all[var108].out) {
@@ -117,7 +117,7 @@ class Cavern extends level.LevelStruct {
         if (t != null) {
             super.createNode("Combat", null, 63, null).addBefore(t, null);
         }
-        var dh1: tool.DecisionHelper = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
+        var dh1: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
         var dh1ElementsCount: Int = dh1.elementsCount;
         for (var205 in 0...dh1ElementsCount) {
             if (!dh1.all[var205].out) {
@@ -159,7 +159,7 @@ class Cavern extends level.LevelStruct {
         var var319: Int = 2 + ((Std.int(var312) & 1073741823) : Int) % 2;
         while (i < var319) {
             i++;
-            var dh11: tool.DecisionHelper = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
+            var dh11: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
             var dh11ElementsCount: Int = dh11.elementsCount;
             for (var35 in 0...dh11ElementsCount) {
                 if (!dh11.all[var35].out) {
@@ -275,17 +275,8 @@ class Cavern extends level.LevelStruct {
             }
         }
         var dr: RoomNode = this.rng.arraySplice((cast targets : Array<Dynamic>));
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast targets : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var44 in 0...dhElementsCount) {
-            if (!dh.all[var44].out) {
-                var item2: RoomNode;
-                item2 = dh.all[var44].item;
-                var var57: tool.DecisionHelper.DecisionElement;
-                var57 = dh.all[var44];
-                var57.score += dr.calcDistanceCond((var1) -> var1 == item2, true);
-            }
-        }
+        var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast targets : Array<RoomNode>));
+        dh.score(function(element1) return dr.calcDistanceCond((var1) -> var1 == element1, true));
         var kr: RoomNode = dh.getBest();
         var r: RoomNode;
         if (kr != null && dr != null) {

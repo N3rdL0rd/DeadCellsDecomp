@@ -231,7 +231,7 @@ class FlyingShooter extends en.Mob {
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(2141192192, (1.0 + Math.random()) * this.cd.baseFps, false);
             var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.aTarget.cx, this.aTarget.cy, 12);
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
             for (var206 in 0...(dh.elementsCount)) {
                 var var311: Bool;
                 if (!dh.all[var206].out) {
@@ -296,7 +296,7 @@ class FlyingShooter extends en.Mob {
             for (var321 in 0...(dh.elementsCount)) {
                 if (!dh.all[var321].out) {
                     dh.all[var321].item;
-                    var var337: tool.DecisionHelper.DecisionElement;
+                    var var337: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var337 = dh.all[var321];
                     var337.score += Math.random() * 3.0;
                 }
@@ -305,7 +305,7 @@ class FlyingShooter extends en.Mob {
                 if (!dh.all[var347].out) {
                     var item3: h2d.col.IPoint;
                     item3 = dh.all[var347].item;
-                    var var363: tool.DecisionHelper.DecisionElement;
+                    var var363: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var363 = dh.all[var347];
                     var363.score += (this.aTarget.sightCheckCase(item3.x, item3.y, false, null) ? 4.0 : 0.0);
                 }
@@ -324,14 +324,14 @@ class FlyingShooter extends en.Mob {
                     var405 = item4.x + 0.5;
                     var var409: Float;
                     var409 = item4.y + 0.5;
-                    var var412: tool.DecisionHelper.DecisionElement;
+                    var var412: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var412 = dh.all[var375];
                     var412.score += (Math.sqrt((var393 - var405) * (var393 - var405) + (var401 - var409) * (var401 - var409)) <= 6.0 ? -10.0 : 0.0);
                 }
             }
             for (var429 in 0...(dh.elementsCount)) {
                 if (!dh.all[var429].out) {
-                    var var438: tool.DecisionHelper.DecisionElement;
+                    var var438: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var438 = dh.all[var429];
                     var score2: Float;
                     score2 = var438.score;

@@ -1774,13 +1774,13 @@ class U28_VacuumCleaner extends en.Mob {
                         pts.push(var62);
                     }
                 }
-                var h: tool.DecisionHelper;
+                var h: tool.DecisionHelper<Dynamic>;
                 h = new tool.DecisionHelper((cast pts : Array<Dynamic>));
                 var hElementsCount: Int;
                 hElementsCount = h.elementsCount;
                 for (var361 in 0...hElementsCount) {
                     if (!h.all[var361].out) {
-                        var var369: tool.DecisionHelper.DecisionElement;
+                        var var369: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var369 = h.all[var361];
                         var score2: Float;
                         score2 = var369.score;
@@ -1809,7 +1809,7 @@ class U28_VacuumCleaner extends en.Mob {
                         item3 = h.all[var414].item;
                         var var432: Float;
                         var432 = item3.x - this.aTarget.cx;
-                        var var435: tool.DecisionHelper.DecisionElement;
+                        var var435: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var435 = h.all[var414];
                         var435.score += ((var432 < 0.0 ? -var432 : var432) == 1.0 && item3.y == this.aTarget.cy ? 8.0 : 0.0);
                     }
@@ -1818,7 +1818,7 @@ class U28_VacuumCleaner extends en.Mob {
                 hElementsCount3 = h.elementsCount;
                 for (var449 in 0...hElementsCount3) {
                     if (!h.all[var449].out) {
-                        var var458: tool.DecisionHelper.DecisionElement;
+                        var var458: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var458 = h.all[var449];
                         var score3: Float;
                         score3 = var458.score;
@@ -1835,7 +1835,7 @@ class U28_VacuumCleaner extends en.Mob {
                 hElementsCount4 = h.elementsCount;
                 for (var484 in 0...hElementsCount4) {
                     if (!h.all[var484].out) {
-                        var var493: tool.DecisionHelper.DecisionElement;
+                        var var493: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var493 = h.all[var484];
                         var score4: Float;
                         score4 = var493.score;

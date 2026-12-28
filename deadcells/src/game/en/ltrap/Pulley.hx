@@ -1343,11 +1343,13 @@ class Pulley extends en.LevelTrap {
                         var realHei2: Float;
                         realHei2 = frameData2.realHei;
                         var36 = new h2d.col.IPoint();
-                        if (!gearRight2.pivot.isUndefined && !gearRight2.pivot.usingFactor) {
+                        var checkedPivot = gearRight2.pivot;
+                        if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                             var36.x = -Std.int(gearRight2.pivot.coordX + realX2);
                             var36.y = -Std.int(gearRight2.pivot.coordY + realY2);
                         } else {
-                            if (!gearRight2.pivot.isUndefined && gearRight2.pivot.usingFactor) {
+                            var checkedPivot2 = gearRight2.pivot;
+                            if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                                 var36.x = -Std.int(realWid2 * gearRight2.pivot.centerFactorX + realX2);
                                 var36.y = -Std.int(realHei2 * gearRight2.pivot.centerFactorY + realY2);
                             }
@@ -1358,11 +1360,13 @@ class Pulley extends en.LevelTrap {
                         var rawTileHeight: Float;
                         rawTileHeight = gearRight2.rawTile.height;
                         var36 = new h2d.col.IPoint();
-                        if (!gearRight2.pivot.isUndefined && !gearRight2.pivot.usingFactor) {
+                        var checkedPivot3 = gearRight2.pivot;
+                        if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                             var36.x = -Std.int(gearRight2.pivot.coordX);
                             var36.y = -Std.int(gearRight2.pivot.coordY);
                         } else {
-                            if (!gearRight2.pivot.isUndefined && gearRight2.pivot.usingFactor) {
+                            var checkedPivot4 = gearRight2.pivot;
+                            if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                                 var36.x = -Std.int(rawTileWidth * gearRight2.pivot.centerFactorX);
                                 var36.y = -Std.int(rawTileHeight * gearRight2.pivot.centerFactorY);
                             }
@@ -1391,11 +1395,13 @@ class Pulley extends en.LevelTrap {
                         var realHei3: Float;
                         realHei3 = frameData3.realHei;
                         var272 = new h2d.col.IPoint();
-                        if (!gearLeft2.pivot.isUndefined && !gearLeft2.pivot.usingFactor) {
+                        var checkedPivot5 = gearLeft2.pivot;
+                        if (!checkedPivot5.isUndefined && !checkedPivot5.usingFactor) {
                             var272.x = -Std.int(gearLeft2.pivot.coordX + realX3);
                             var272.y = -Std.int(gearLeft2.pivot.coordY + realY3);
                         } else {
-                            if (!gearLeft2.pivot.isUndefined && gearLeft2.pivot.usingFactor) {
+                            var checkedPivot6 = gearLeft2.pivot;
+                            if (!checkedPivot6.isUndefined && checkedPivot6.usingFactor) {
                                 var272.x = -Std.int(realWid3 * gearLeft2.pivot.centerFactorX + realX3);
                                 var272.y = -Std.int(realHei3 * gearLeft2.pivot.centerFactorY + realY3);
                             }
@@ -1406,11 +1412,13 @@ class Pulley extends en.LevelTrap {
                         var rawTileHeight2: Float;
                         rawTileHeight2 = gearLeft2.rawTile.height;
                         var272 = new h2d.col.IPoint();
-                        if (!gearLeft2.pivot.isUndefined && !gearLeft2.pivot.usingFactor) {
+                        var checkedPivot7 = gearLeft2.pivot;
+                        if (!checkedPivot7.isUndefined && !checkedPivot7.usingFactor) {
                             var272.x = -Std.int(gearLeft2.pivot.coordX);
                             var272.y = -Std.int(gearLeft2.pivot.coordY);
                         } else {
-                            if (!gearLeft2.pivot.isUndefined && gearLeft2.pivot.usingFactor) {
+                            var checkedPivot8 = gearLeft2.pivot;
+                            if (!checkedPivot8.isUndefined && checkedPivot8.usingFactor) {
                                 var272.x = -Std.int(rawTileWidth2 * gearLeft2.pivot.centerFactorX);
                                 var272.y = -Std.int(rawTileHeight2 * gearLeft2.pivot.centerFactorY);
                             }
@@ -1422,8 +1430,7 @@ class Pulley extends en.LevelTrap {
                 }
                 var var345: Float;
                 var345 = var249;
-                var var352: Float = (this.directionPlacement == 1 ? this.get_chainRightStartPointY() + this.startWeightChainLenght * 24.0 : this.get_chainLeftStartPointY() + this.startWeightChainLenght * 24.0);
-                ball2.setPosPixel(var345, var352 + this.ball.hei);
+                ball2.setPosPixel(var345, ((this.directionPlacement == 1 ? this.get_chainRightStartPointY() + this.startWeightChainLenght * 24.0 : this.get_chainLeftStartPointY() + this.startWeightChainLenght * 24.0)) + this.ball.hei);
             } else {
                 var ball3: en.SuspendedWeight;
                 ball3 = this.ball;
@@ -1448,11 +1455,13 @@ class Pulley extends en.LevelTrap {
                         var realHei4: Float;
                         realHei4 = frameData4.realHei;
                         var384 = new h2d.col.IPoint();
-                        if (!gearRight3.pivot.isUndefined && !gearRight3.pivot.usingFactor) {
+                        var checkedPivot9 = gearRight3.pivot;
+                        if (!checkedPivot9.isUndefined && !checkedPivot9.usingFactor) {
                             var384.x = -Std.int(gearRight3.pivot.coordX + realX4);
                             var384.y = -Std.int(gearRight3.pivot.coordY + realY4);
                         } else {
-                            if (!gearRight3.pivot.isUndefined && gearRight3.pivot.usingFactor) {
+                            var checkedPivot10 = gearRight3.pivot;
+                            if (!checkedPivot10.isUndefined && checkedPivot10.usingFactor) {
                                 var384.x = -Std.int(realWid4 * gearRight3.pivot.centerFactorX + realX4);
                                 var384.y = -Std.int(realHei4 * gearRight3.pivot.centerFactorY + realY4);
                             }
@@ -1463,11 +1472,13 @@ class Pulley extends en.LevelTrap {
                         var rawTileHeight3: Float;
                         rawTileHeight3 = gearRight3.rawTile.height;
                         var384 = new h2d.col.IPoint();
-                        if (!gearRight3.pivot.isUndefined && !gearRight3.pivot.usingFactor) {
+                        var checkedPivot11 = gearRight3.pivot;
+                        if (!checkedPivot11.isUndefined && !checkedPivot11.usingFactor) {
                             var384.x = -Std.int(gearRight3.pivot.coordX);
                             var384.y = -Std.int(gearRight3.pivot.coordY);
                         } else {
-                            if (!gearRight3.pivot.isUndefined && gearRight3.pivot.usingFactor) {
+                            var checkedPivot12 = gearRight3.pivot;
+                            if (!checkedPivot12.isUndefined && checkedPivot12.usingFactor) {
                                 var384.x = -Std.int(rawTileWidth3 * gearRight3.pivot.centerFactorX);
                                 var384.y = -Std.int(rawTileHeight3 * gearRight3.pivot.centerFactorY);
                             }
@@ -1496,11 +1507,13 @@ class Pulley extends en.LevelTrap {
                         var realHei5: Float;
                         realHei5 = frameData5.realHei;
                         var481 = new h2d.col.IPoint();
-                        if (!gearLeft3.pivot.isUndefined && !gearLeft3.pivot.usingFactor) {
+                        var checkedPivot13 = gearLeft3.pivot;
+                        if (!checkedPivot13.isUndefined && !checkedPivot13.usingFactor) {
                             var481.x = -Std.int(gearLeft3.pivot.coordX + realX5);
                             var481.y = -Std.int(gearLeft3.pivot.coordY + realY5);
                         } else {
-                            if (!gearLeft3.pivot.isUndefined && gearLeft3.pivot.usingFactor) {
+                            var checkedPivot14 = gearLeft3.pivot;
+                            if (!checkedPivot14.isUndefined && checkedPivot14.usingFactor) {
                                 var481.x = -Std.int(realWid5 * gearLeft3.pivot.centerFactorX + realX5);
                                 var481.y = -Std.int(realHei5 * gearLeft3.pivot.centerFactorY + realY5);
                             }
@@ -1511,11 +1524,13 @@ class Pulley extends en.LevelTrap {
                         var rawTileHeight4: Float;
                         rawTileHeight4 = gearLeft3.rawTile.height;
                         var481 = new h2d.col.IPoint();
-                        if (!gearLeft3.pivot.isUndefined && !gearLeft3.pivot.usingFactor) {
+                        var checkedPivot15 = gearLeft3.pivot;
+                        if (!checkedPivot15.isUndefined && !checkedPivot15.usingFactor) {
                             var481.x = -Std.int(gearLeft3.pivot.coordX);
                             var481.y = -Std.int(gearLeft3.pivot.coordY);
                         } else {
-                            if (!gearLeft3.pivot.isUndefined && gearLeft3.pivot.usingFactor) {
+                            var checkedPivot16 = gearLeft3.pivot;
+                            if (!checkedPivot16.isUndefined && checkedPivot16.usingFactor) {
                                 var481.x = -Std.int(rawTileWidth4 * gearLeft3.pivot.centerFactorX);
                                 var481.y = -Std.int(rawTileHeight4 * gearLeft3.pivot.centerFactorY);
                             }
@@ -1527,8 +1542,7 @@ class Pulley extends en.LevelTrap {
                 }
                 var var555: Float;
                 var555 = var458;
-                var var562: Float = (this.directionPlacement == 1 ? this.get_chainRightStartPointY() + this.startWeightChainLenght * 24.0 : this.get_chainLeftStartPointY() + this.startWeightChainLenght * 24.0);
-                ball3.setPosPixel(var555, var562 + this.ball.hei);
+                ball3.setPosPixel(var555, ((this.directionPlacement == 1 ? this.get_chainRightStartPointY() + this.startWeightChainLenght * 24.0 : this.get_chainLeftStartPointY() + this.startWeightChainLenght * 24.0)) + this.ball.hei);
             }
         }
         var gearLeft4: HSprite = this.gearLeft;

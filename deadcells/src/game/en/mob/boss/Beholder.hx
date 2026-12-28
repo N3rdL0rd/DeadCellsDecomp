@@ -1382,8 +1382,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
             var var73: Float;
             var73 = Math.PI * 2.0 / num * i;
-            var var80: Float = (hasOffset ? Math.PI * 2.0 / num / 2.0 : 0.0);
-            (new en.bu.BeholderSpike(this, atk, var73 + var80)).init();
+            (new en.bu.BeholderSpike(this, atk, var73 + ((hasOffset ? Math.PI * 2.0 / num / 2.0 : 0.0)))).init();
         }
         if (this.curNumShootSpikes == 0) {
             super.lockAiS(inf.lockAiAfter);

@@ -43,7 +43,7 @@ class Scoring extends level.LevelStruct {
         }
         cast(var123, Int) - 1;
         while (branchs.length > 0) {
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var26 in 0...dhElementsCount) {
                 if (!dh.all[var26].out) {
@@ -111,51 +111,18 @@ class Scoring extends level.LevelStruct {
 
     public override function finalize(): Void {
         super.finalize();
-        var rng2: Rand = this.rng;
-        var var32: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var32;
+        var owner102 = this.rng;
+        var var32: Float = (owner102.seed * 16807.0) % 2147483647.0;
+        owner102.seed = var32;
         var nChoiceTreasure: Int = 2 + ((Std.int(var32) & 1073741823) : Int) % 2;
         var i: Int = 0;
         while (i < nChoiceTreasure) {
             i++;
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var14 in 0...dhElementsCount) {
-                var var22: Bool;
-                if (!dh.all[var14].out) {
-                    var item2: RoomNode;
-                    item2 = dh.all[var14].item;
-                    var22 = item2.parent == null || item2.children.length == 0;
-                } else {
-                    var22 = false;
-                }
-                if (var22) {
-                    dh.all[var14].out = true;
-                }
-            }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var54 in 0...dhElementsCount2) {
-                var var71: Bool;
-                if (!dh.all[var54].out) {
-                    var item3: RoomNode;
-                    item3 = dh.all[var54].item;
-                    var71 = item3.hasParentType("Boss") || item3.hasParentType("BasicKeyDoor");
-                } else {
-                    var71 = false;
-                }
-                if (var71) {
-                    dh.all[var54].out = true;
-                }
-            }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var80 in 0...dhElementsCount3) {
-                if (!dh.all[var80].out && (dh.all[var80].item : RoomNode).calcTypeDistance("ScoringTreasure", true) < 3) {
-                    dh.all[var80].out = true;
-                }
-            }
-            var remainingRandom: Dynamic = dh.getRemainingRandom(this.rng.random);
-            var pn: RoomNode;
-            pn = remainingRandom;
+            var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
+            dh.remove(function(element1) return element1.parent == null || element1.children.length == 0);
+            dh.remove(function(element2) return element2.hasParentType("Boss") || element2.hasParentType("BasicKeyDoor"));
+            dh.remove(function(element3) return element3.calcTypeDistance("ScoringTreasure", true) < 3);
+            var pn: RoomNode = dh.getRemainingRandom(this.rng.random);
             if (pn != null) {
                 super.createNode("ScoringTreasure", null, null, null).addBefore(pn, null);
             }

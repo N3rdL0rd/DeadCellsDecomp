@@ -174,10 +174,7 @@ class SoreLooser extends en.Mob {
         this.teleJump.chooseDestination = this.getJumpingSpot;
         this.teleJump.onJumpEnd = function() {
         var var51: Float;
-        var var55: Float;
         var var57: Int;
-        var pf: Platform;
-        var var64: Float;
         this.setPosPixel(this.jumpData.jumpTo.x, this.jumpData.jumpTo.y);
         var var39: Float = 0.15 * this.dir;
         if (this.life > 0 && !this.destroyed) {
@@ -186,14 +183,14 @@ class SoreLooser extends en.Mob {
             if (this.get_pf() == null) {
                 var51 = 0.0;
             } else {
-                var55 = this.cx + this.xr;
+                var var55: Float = this.cx + this.xr;
                 if (var41 == -1) {
                     var57 = this.get_pf().left;
                 } else {
-                    pf = this.get_pf();
+                    var pf: Platform = this.get_pf();
                     var57 = pf.left + pf.wid - 1 + 1;
                 }
-                var64 = var55 - var57;
+                var var64: Float = var55 - var57;
                 var51 = (var64 < 0.0 ? -var64 : var64);
             }
             if (var49 < var51) {
@@ -239,7 +236,7 @@ class SoreLooser extends en.Mob {
             for (var12 in this.aTarget.get_pf().getPoints()) {
                 var5.push({ x: var12.cx, y: var12.cy });
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
             for (var35 in 0...(dh.elementsCount)) {
                 var var57: Bool;
                 if (!dh.all[var35].out) {
@@ -255,7 +252,7 @@ class SoreLooser extends en.Mob {
             }
             for (var66 in 0...(dh.elementsCount)) {
                 if (!dh.all[var66].out) {
-                    var var75: tool.DecisionHelper.DecisionElement;
+                    var var75: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var75 = dh.all[var66];
                     var75.score += (((mob.aTarget.cx > (cast dh.all[var66].item : { var x: Int; var y: Int; }).x ? -1 : 1) == mob.aTarget.dir ? 5.0 : 0.0));
                 }
@@ -264,7 +261,7 @@ class SoreLooser extends en.Mob {
                 if (!dh.all[var94].out) {
                     var item3: { var x: Int; var y: Int; };
                     item3 = dh.all[var94].item;
-                    var var110: tool.DecisionHelper.DecisionElement;
+                    var var110: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var110 = dh.all[var94];
                     var110.score += Math.random();
                 }

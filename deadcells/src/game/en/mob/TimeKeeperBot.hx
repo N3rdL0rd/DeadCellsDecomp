@@ -195,7 +195,7 @@ class TimeKeeperBot extends en.Mob {
                 }
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pfs : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pfs : Array<Dynamic>));
         for (var12 in 0...(dh.elementsCount)) {
             var var31: Bool;
             if (!dh.all[var12].out) {
@@ -211,7 +211,7 @@ class TimeKeeperBot extends en.Mob {
         }
         for (var77 in 0...(dh.elementsCount)) {
             if (!dh.all[var77].out) {
-                var var86: tool.DecisionHelper.DecisionElement;
+                var var86: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var86 = dh.all[var77];
                 var86.score += (!(dh.all[var77].item : Platform).hasRoomType("Combat") ? -40.0 : 0.0);
             }
@@ -220,7 +220,7 @@ class TimeKeeperBot extends en.Mob {
             if (!dh.all[var101].out) {
                 var var118: Float;
                 var118 = this.cy - (dh.all[var101].item : Platform).walkY;
-                var var121: tool.DecisionHelper.DecisionElement;
+                var var121: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var121 = dh.all[var101];
                 var121.score += (var118 < 0.0 ? -var118 : var118);
             }
@@ -229,21 +229,21 @@ class TimeKeeperBot extends en.Mob {
             if (!dh.all[var130].out) {
                 var item3: Platform;
                 item3 = dh.all[var130].item;
-                var var146: tool.DecisionHelper.DecisionElement;
+                var var146: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var146 = dh.all[var130];
                 var146.score += (this.aTarget != null && this.aTarget.get_pf() != null && item3.walkY == this.aTarget.get_pf().walkY ? -20.0 : 0.0);
             }
         }
         for (var159 in 0...(dh.elementsCount)) {
             if (!dh.all[var159].out) {
-                var var168: tool.DecisionHelper.DecisionElement;
+                var var168: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var168 = dh.all[var159];
                 var168.score += (dh.all[var159].item : Platform).wid - 10;
             }
         }
         for (var186 in 0...(dh.elementsCount)) {
             if (!dh.all[var186].out) {
-                var var195: tool.DecisionHelper.DecisionElement;
+                var var195: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var195 = dh.all[var186];
                 var score2: Float;
                 score2 = var195.score;
@@ -254,7 +254,7 @@ class TimeKeeperBot extends en.Mob {
         for (var214 in 0...(dh.elementsCount)) {
             if (!dh.all[var214].out) {
                 dh.all[var214].item;
-                var var230: tool.DecisionHelper.DecisionElement;
+                var var230: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var230 = dh.all[var214];
                 var230.score += Std.random(4);
             }

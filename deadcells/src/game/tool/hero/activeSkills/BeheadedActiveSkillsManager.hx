@@ -1238,9 +1238,8 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             return false;
         }
         var i: tool.InventItem = this.hero.inventory.getActiveOn(id);
-        var iKind: tool.InventItemKind = i.kind;
         var var11: String;
-        switch (iKind) {
+        switch (i.kind) {
             case Weapon(enumParam261):
                 var11 = enumParam261;
             case Active(enumParam262):
@@ -1270,8 +1269,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         }
         var var12: String = "CollectorSpin";
         if (var11 == "CollectorSpin" && this.hero._level != null && this.hero._level.getRunningPowers(pow.CollectorSpin, this.hero, i, cast this.__atkRunningPowers).length > 0) {
-            var heroCells: Int = this.hero.cells;
-            if (pow.CollectorSpin.getCellsNeeded() >= heroCells) {
+            if (this.hero.cells <= pow.CollectorSpin.getCellsNeeded()) {
                 var hero3: en.Hero;
                 hero3 = this.hero;
                 var hero2: en.Hero;
@@ -1280,8 +1278,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 return false;
             }
         }
-        var iKind2: tool.InventItemKind = i.kind;
-        switch (iKind2) {
+        switch (i.kind) {
             case Weapon(enumParam273):
                 var12 = enumParam273;
             case Active(enumParam274):
@@ -1316,8 +1313,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             this.hero._level.fx.refusal((hero4.cx + hero4.xr) * 24.0, (hero5.cy + hero5.yr) * 24.0 - hero5.hei * 0.5, null);
             return false;
         }
-        var iKind3: tool.InventItemKind = i.kind;
-        switch (iKind3) {
+        switch (i.kind) {
             case Weapon(enumParam285):
                 var26 = enumParam285;
             case Active(enumParam286):
@@ -1352,8 +1348,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             this.hero._level.fx.refusal((hero6.cx + hero6.xr) * 24.0, (hero7.cy + hero7.yr) * 24.0 - hero7.hei * 0.5, null);
             return false;
         }
-        var iKind4: tool.InventItemKind = i.kind;
-        switch (iKind4) {
+        switch (i.kind) {
             case Weapon(enumParam297):
                 var29 = enumParam297;
             case Active(enumParam298):
@@ -1388,8 +1383,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             this.hero._level.fx.refusal((hero8.cx + hero8.xr) * 24.0, (hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5, null);
             return false;
         }
-        var iKind5: tool.InventItemKind = i.kind;
-        switch (iKind5) {
+        switch (i.kind) {
             case Weapon(enumParam309):
                 var31 = enumParam309;
             case Active(enumParam310):
@@ -1424,8 +1418,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             this.hero._level.fx.refusal((hero10.cx + hero10.xr) * 24.0, (hero11.cy + hero11.yr) * 24.0 - hero11.hei * 0.5, null);
             return false;
         }
-        var iKind6: tool.InventItemKind = i.kind;
-        switch (iKind6) {
+        switch (i.kind) {
             case Weapon(enumParam321):
                 var34 = enumParam321;
             case Active(enumParam322):

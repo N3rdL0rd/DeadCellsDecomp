@@ -683,17 +683,17 @@ class S_Cat extends en.pet.PetMob {
             return;
         }
         if (this.parent.get_pf() != null && this.parent.get_pf() != super.get_pf() && !this.attached) {
-            if (this.aTarget != null && this.aTarget.get_pf() == super.get_pf()) {
+            if (!(this.aTarget != null && this.aTarget.get_pf() == super.get_pf())) {
+                var cd2: tool.Cooldown;
+                cd2 = this.cd;
+                cd2._unsetK(1212153856);
+                this.teleJump.prepare(null);
+            } else {
                 if (!this.cd.fastCheck.exists(1212153856)) {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
                     cd3._setF(1212153856, this.cd.baseFps, false);
                 }
-            } else {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                cd2._unsetK(1212153856);
-                this.teleJump.prepare(null);
             }
         } else {
             if (this.parent.get_pf() == super.get_pf()) {
@@ -715,8 +715,6 @@ class S_Cat extends en.pet.PetMob {
             while (e.hasNext()) {
                 var e1: Entity;
                 e1 = e.next();
-                var e1Affects: Array<Dynamic>;
-                e1Affects = e1.affects;
                 if (e1.affects[76].length > 0) {
                     continue;
                 }

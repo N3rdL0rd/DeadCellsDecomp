@@ -77,25 +77,24 @@ class DancingGhosts extends en.Interactive {
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> by.cancelVelocities(), 0, null);
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-        gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - this.dir * 6 * 24 * 0.5, -this.dir, 2.0, null), 0, null);
+        gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - this.dir * 6 * 24 * 0.5, -this.dir, (null : Null<Float>), null), 0, null);
         gc.cm.__add(function() {}, 0, "walk");
         gc.cm.__add(() -> by.lookAt(this), 0, null);
         gc.cm.__add(function() {}, 500, null);
-        gc.cm.__add(function() { by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true); }, 0, null);
+        gc.cm.__add(function(): Void { by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true); }, 0, null);
         gc.cm.__add(function() {}, 2500, null);
         gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null); }, 0, null);
         gc.cm.__add(function() {}, 500, null);
         gc.cm.__add(() -> Audio.ME.overrideMusic(tool.MusicManager.get("ghost_dance", null), null, 1.5), 0, null);
         gc.cm.__add(function() { by.spr.get_anim().play("sit", null, null).stopOnLastFrame(); }, 0, null);
         gc.cm.__add(function() {}, 2000, null);
-        gc.cm.__add(function() {
+        gc.cm.__add(function(): Void {
         
-        var arg0Tw: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { this.setPosPixel((this.cx + this.xr) * 24.0, cast(_setV, Float)); }, null, this.baseY - this.yOffsetToRoomCenter, TType.TEase, cast 3000);
+        this.tw.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { var rtValue: Float = cast(_setV, Float); this.setPosPixel((this.cx + this.xr) * 24.0, rtValue); }, null, this.baseY - this.yOffsetToRoomCenter, TType.TEase, cast 3000);
     }, 0, null);
         gc.cm.__add(() -> this._level.fx.surprise(by, null), 0, null);
         gc.cm.__add(function() {}, 4000, null);

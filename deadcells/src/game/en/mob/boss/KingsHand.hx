@@ -1684,11 +1684,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (cx in var70...var80) {
             xs.push(cx);
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast xs : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast xs : Array<Dynamic>));
         for (var83 in 0...(dh.elementsCount)) {
             if (!dh.all[var83].out) {
                 cast(dh.all[var83].item, Int);
-                var var96: tool.DecisionHelper.DecisionElement;
+                var var96: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var96 = dh.all[var83];
                 var96.score += Std.random(4);
             }
@@ -1731,7 +1731,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (!dh.all[var152].out) {
                         var var167: Float;
                         var167 = (cast(dh.all[var152].item, Int) : Int) - (e.cx : Int);
-                        var var170: tool.DecisionHelper.DecisionElement;
+                        var var170: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var170 = dh.all[var152];
                         var var35: Float;
                         var35 = var170.score;

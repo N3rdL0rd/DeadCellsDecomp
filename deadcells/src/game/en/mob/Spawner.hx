@@ -17,7 +17,7 @@ class Spawner extends en.Mob {
     public var minPfWid: Int;
     public var range: Int;
     public var dr: Float;
-    public var dh: tool.DecisionHelper;
+    public var dh: tool.DecisionHelper<Dynamic>;
     public var bar: HSprite;
     public var barBottom: HSprite;
     public var barTop: HSprite;
@@ -522,7 +522,7 @@ class Spawner extends en.Mob {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         cd3._setF(-2082471936, 5.0 * this.cd.baseFps, false);
-                        var dh2: tool.DecisionHelper;
+                        var dh2: tool.DecisionHelper<Dynamic>;
                         dh2 = this.dh;
                         var elementsCount2: Int;
                         elementsCount2 = dh2.elementsCount;
@@ -539,7 +539,7 @@ class Spawner extends en.Mob {
                                 dh2.all[var59].out = true;
                             }
                         }
-                        var dh3: tool.DecisionHelper;
+                        var dh3: tool.DecisionHelper<Dynamic>;
                         dh3 = this.dh;
                         var elementsCount3: Int;
                         elementsCount3 = dh3.elementsCount;
@@ -547,18 +547,18 @@ class Spawner extends en.Mob {
                             if (!dh3.all[var338].out) {
                                 var var355: Float;
                                 var355 = (dh3.all[var338].item : tool.CPoint).cx - e1.cx;
-                                var var358: tool.DecisionHelper.DecisionElement;
+                                var var358: tool.DecisionHelper.DecisionElement<Dynamic>;
                                 var358 = dh3.all[var338];
                                 var358.score += -(var355 < 0.0 ? -var355 : var355) + Std.random(3);
                             }
                         }
-                        var dh4: tool.DecisionHelper;
+                        var dh4: tool.DecisionHelper<Dynamic>;
                         dh4 = this.dh;
                         var elementsCount4: Int;
                         elementsCount4 = dh4.elementsCount;
                         for (var373 in 0...elementsCount4) {
                             if (!dh4.all[var373].out) {
-                                var var382: tool.DecisionHelper.DecisionElement;
+                                var var382: tool.DecisionHelper.DecisionElement<Dynamic>;
                                 var382 = dh4.all[var373];
                                 var382.score += (this.cd.fastCheck.exists(436207616 | ((dh4.all[var373].item : tool.CPoint).cx & 2097151)) ? -6.0 : 0.0);
                             }

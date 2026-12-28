@@ -356,15 +356,15 @@ class Defender extends en.Mob {
             while (intIterator.hasNext()) {
                 var291.push(intIterator.next());
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var291 : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var291 : Array<Dynamic>));
             for (var305 in 0...(dh.elementsCount)) {
-                var dhAll: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll = cast dh.all;
                 var var326: Bool;
                 if (!dh.all[var305].out) {
-                    var dhAll2: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll2 = cast dh.all;
-                    var var312: tool.DecisionHelper.DecisionElement;
+                    var var312: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var312 = dh.all[var305];
                     var item2: Dynamic;
                     item2 = var312.item;
@@ -383,18 +383,18 @@ class Defender extends en.Mob {
                     var326 = false;
                 }
                 if (var326) {
-                    var dhAll3: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll3 = cast dh.all;
                     dh.all[var305].out = true;
                 }
             }
             for (var335 in 0...(dh.elementsCount)) {
-                var dhAll4: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll4 = cast dh.all;
                 if (!dh.all[var335].out) {
-                    var dhAll5: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll5 = cast dh.all;
-                    var var344: tool.DecisionHelper.DecisionElement;
+                    var var344: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var344 = dh.all[var335];
                     var item4: Dynamic;
                     item4 = var344.item;
@@ -404,9 +404,9 @@ class Defender extends en.Mob {
                     protege3 = this.protege;
                     var var352: Float;
                     var352 = item5 - this.protege.cx;
-                    var dhAll6: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll6 = cast dh.all;
-                    var var355: tool.DecisionHelper.DecisionElement;
+                    var var355: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var355 = dh.all[var335];
                     var score2: Float;
                     score2 = var355.score;
@@ -418,12 +418,12 @@ class Defender extends en.Mob {
                 }
             }
             for (var369 in 0...(dh.elementsCount)) {
-                var dhAll7: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll7 = cast dh.all;
                 if (!dh.all[var369].out) {
-                    var dhAll8: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll8 = cast dh.all;
-                    var var378: tool.DecisionHelper.DecisionElement;
+                    var var378: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var378 = dh.all[var369];
                     var item6: Dynamic;
                     item6 = var378.item;
@@ -433,26 +433,26 @@ class Defender extends en.Mob {
                     protege4 = this.protege;
                     var var386: Float;
                     var386 = item7 - this.protege.cx;
-                    var dhAll9: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll9 = cast dh.all;
-                    var var389: tool.DecisionHelper.DecisionElement;
+                    var var389: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var389 = dh.all[var369];
                     var389.score += (var386 < 0.0 ? -var386 : var386) * 0.2;
                 }
             }
             for (var400 in 0...(dh.elementsCount)) {
-                var dhAll10: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll10: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll10 = cast dh.all;
                 if (!dh.all[var400].out) {
-                    var dhAll11: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll11: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll11 = cast dh.all;
-                    var var409: tool.DecisionHelper.DecisionElement;
+                    var var409: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var409 = dh.all[var400];
                     var score3: Float;
                     score3 = var409.score;
-                    var dhAll12: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll12: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll12 = cast dh.all;
-                    var var56: tool.DecisionHelper.DecisionElement;
+                    var var56: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var56 = dh.all[var400];
                     var item8: Dynamic;
                     item8 = var56.item;
@@ -1140,39 +1140,39 @@ class Defender extends en.Mob {
                 }
             }
             for (var1038 in 0...(dh.elementsCount)) {
-                var dhAll13: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll13: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll13 = cast dh.all;
                 if (!dh.all[var1038].out) {
-                    var dhAll14: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll14: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll14 = cast dh.all;
-                    var var1047: tool.DecisionHelper.DecisionElement;
+                    var var1047: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var1047 = dh.all[var1038];
                     var item10: Dynamic;
                     item10 = var1047.item;
                     var item11: Int;
                     item11 = cast(var1047.item, Int);
-                    var dhAll15: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll15: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll15 = cast dh.all;
-                    var var1054: tool.DecisionHelper.DecisionElement;
+                    var var1054: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var1054 = dh.all[var1038];
                     var1054.score += (this.cx < this.protege.cx && item11 < this.protege.cx || this.protege.cx < this.cx && this.protege.cx < item11 ? 1.0 : 0.0);
                 }
             }
             for (var1072 in 0...(dh.elementsCount)) {
-                var dhAll16: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll16: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll16 = cast dh.all;
                 if (!dh.all[var1072].out) {
-                    var dhAll17: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll17: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll17 = cast dh.all;
-                    var var1081: tool.DecisionHelper.DecisionElement;
+                    var var1081: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var1081 = dh.all[var1072];
                     var item12: Dynamic;
                     item12 = var1081.item;
                     var item13: Int;
                     item13 = cast(var1081.item, Int);
-                    var dhAll18: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll18: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll18 = cast dh.all;
-                    var var1088: tool.DecisionHelper.DecisionElement;
+                    var var1088: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var1088 = dh.all[var1072];
                     var score4: Float;
                     score4 = var1088.score;
@@ -1185,12 +1185,12 @@ class Defender extends en.Mob {
                 var dhElementsCount7: Int;
                 dhElementsCount7 = dh.elementsCount;
                 for (var1107 in 0...dhElementsCount7) {
-                    var dhAll19: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll19: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll19 = cast dh.all;
                     if (!dh.all[var1107].out) {
-                        var dhAll20: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll20: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll20 = cast dh.all;
-                        var var1116: tool.DecisionHelper.DecisionElement;
+                        var var1116: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var1116 = dh.all[var1107];
                         var item14: Dynamic;
                         item14 = var1116.item;
@@ -1200,9 +1200,9 @@ class Defender extends en.Mob {
                         aTarget6 = this.aTarget;
                         var var1124: Float;
                         var1124 = item15 - this.aTarget.cx;
-                        var dhAll21: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll21: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll21 = cast dh.all;
-                        var var1127: tool.DecisionHelper.DecisionElement;
+                        var var1127: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var1127 = dh.all[var1107];
                         var1127.score += (var1124 < 0.0 ? -var1124 : var1124) * 0.75;
                     }
@@ -1210,12 +1210,12 @@ class Defender extends en.Mob {
                 var dhElementsCount8: Int;
                 dhElementsCount8 = dh.elementsCount;
                 for (var1138 in 0...dhElementsCount8) {
-                    var dhAll22: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll22: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll22 = cast dh.all;
                     if (!dh.all[var1138].out) {
-                        var dhAll23: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll23: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll23 = cast dh.all;
-                        var var1147: tool.DecisionHelper.DecisionElement;
+                        var var1147: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var1147 = dh.all[var1138];
                         var item16: Dynamic;
                         item16 = var1147.item;
@@ -1271,9 +1271,9 @@ class Defender extends en.Mob {
                             }
                             var1186 = var1170 == -1 && this.protege.cx < item17;
                         }
-                        var dhAll24: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll24: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll24 = cast dh.all;
-                        var var1189: tool.DecisionHelper.DecisionElement;
+                        var var1189: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var1189 = dh.all[var1138];
                         var1189.score += (var1186 ? 10.0 : 0.0);
                     }
@@ -1288,6 +1288,9 @@ class Defender extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
+        var pickFlag0: Bool = false;
+        var pickFlag1: Bool = false;
+        var pickLimit: Null<Int> = null;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(199229440)) {
             super.disableRepellingForS(0.1, true);
@@ -1311,7 +1314,7 @@ class Defender extends en.Mob {
                 }
                 var var118: Bool;
                 if (var19) {
-                    var118 = super.sightCheckCase(protege2.cx - 1, protege2.cy, false, null) || super.sightCheckCase(protege2.cx + 1, protege2.cy, false, null);
+                    var118 = super.sightCheckCase(protege2.cx - 1, protege2.cy, (null : Null<Int>)) || super.sightCheckCase(protege2.cx + 1, protege2.cy, (null : Null<Int>));
                 } else {
                     var var126: Int;
                     var126 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -1321,7 +1324,7 @@ class Defender extends en.Mob {
                     var146 = Std.int((protege2.cx + protege2.xr) * 24.0 / 24.0);
                     var var157: Int;
                     var157 = Std.int(((protege2.cy + protege2.yr) * 24.0 - protege2.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (pickLimit != null) {
                         var var158: Int;
                         var158 = var126;
                         var var34: Int;
@@ -1333,49 +1336,20 @@ class Defender extends en.Mob {
                         var var160: LevelMap = (this._level == null ? null : this._level.map);
                         var var22: LevelMap;
                         var var42: Bool;
-                        if (var126 >= 0 && var126 < var160.wid && var137 >= 0 && var137 < var160.hei) {
-                            if (var160.hasColl(var126, var137) && var160.collisions[var126 + var137 * var160.wid] & 4 == 0) {
-                                if (false) {
-                                    if (this._level == null) {
-                                        var22 = null;
-                                    } else {
-                                        var22 = this._level.map;
-                                    }
-                                    if (var126 >= 0 && var126 < var22.wid && var137 >= 0 && var137 < var22.hei) {
-                                        if (var22.collisions[var126 + var137 * var22.wid] & 8 != 0) {
-                                            if (var22.hasColl(var126, var137 + 1)) {
-                                                var42 = var126 >= 0 && var126 < var22.wid && var137 - 1 >= 0 && var137 - 1 < var22.hei && var22.collisions[var126 + (var137 - 1) * var22.wid] & 512 != 0;
-                                            } else {
-                                                var42 = true;
-                                            }
-                                        } else {
-                                            var42 = false;
-                                        }
-                                    } else {
-                                        var42 = false;
-                                    }
-                                } else {
-                                    var42 = false;
-                                }
-                            } else {
-                                var42 = true;
-                            }
+                        if ((var126 >= 0 && var126 < var160.wid && var137 >= 0 && var137 < var160.hei) && (!(var160.hasColl(var126, var137) && var160.collisions[var126 + var137 * var160.wid] & 4 == 0))) {
+                            var42 = true;
                         } else {
-                            if (false) {
+                            if (pickFlag0) {
                                 if (this._level == null) {
                                     var22 = null;
                                 } else {
                                     var22 = this._level.map;
                                 }
-                                if (var126 >= 0 && var126 < var22.wid && var137 >= 0 && var137 < var22.hei) {
-                                    if (var22.collisions[var126 + var137 * var22.wid] & 8 != 0) {
-                                        if (var22.hasColl(var126, var137 + 1)) {
-                                            var42 = var126 >= 0 && var126 < var22.wid && var137 - 1 >= 0 && var137 - 1 < var22.hei && var22.collisions[var126 + (var137 - 1) * var22.wid] & 512 != 0;
-                                        } else {
-                                            var42 = true;
-                                        }
+                                if ((var126 >= 0 && var126 < var22.wid && var137 >= 0 && var137 < var22.hei) && (var22.collisions[var126 + var137 * var22.wid] & 8 != 0)) {
+                                    if (var22.hasColl(var126, var137 + 1)) {
+                                        var42 = ({ var probeY: Int = var137 - 1; var126 >= 0 && var126 < var22.wid && probeY >= 0 && probeY < var22.hei && var22.collisions[var126 + probeY * var22.wid] & 512 != 0; });
                                     } else {
-                                        var42 = false;
+                                        var42 = true;
                                     }
                                 } else {
                                     var42 = false;
@@ -1388,7 +1362,7 @@ class Defender extends en.Mob {
                         if (!var42) {
                             var var246: LevelMap = (this._level == null ? null : this._level.map);
                             var var248: Int;
-                            var248 = cast(null, Int);
+                            var248 = cast(pickLimit, Int);
                             var var251: Int;
                             var251 = var126 + var137 * var246.wid;
                             if (var251 >= var246.fastSpots.length) {
@@ -1406,49 +1380,20 @@ class Defender extends en.Mob {
                             var var262: LevelMap = (this._level == null ? null : this._level.map);
                             var var40: LevelMap;
                             var var49: Bool;
-                            if (var146 >= 0 && var146 < var262.wid && var157 >= 0 && var157 < var262.hei) {
-                                if (var262.hasColl(var146, var157) && var262.collisions[var146 + var157 * var262.wid] & 4 == 0) {
-                                    if (false) {
-                                        if (this._level == null) {
-                                            var40 = null;
-                                        } else {
-                                            var40 = this._level.map;
-                                        }
-                                        if (var146 >= 0 && var146 < var40.wid && var157 >= 0 && var157 < var40.hei) {
-                                            if (var40.collisions[var146 + var157 * var40.wid] & 8 != 0) {
-                                                if (var40.hasColl(var146, var157 + 1)) {
-                                                    var49 = var146 >= 0 && var146 < var40.wid && var157 - 1 >= 0 && var157 - 1 < var40.hei && var40.collisions[var146 + (var157 - 1) * var40.wid] & 512 != 0;
-                                                } else {
-                                                    var49 = true;
-                                                }
-                                            } else {
-                                                var49 = false;
-                                            }
-                                        } else {
-                                            var49 = false;
-                                        }
-                                    } else {
-                                        var49 = false;
-                                    }
-                                } else {
-                                    var49 = true;
-                                }
+                            if ((var146 >= 0 && var146 < var262.wid && var157 >= 0 && var157 < var262.hei) && (!(var262.hasColl(var146, var157) && var262.collisions[var146 + var157 * var262.wid] & 4 == 0))) {
+                                var49 = true;
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (this._level == null) {
                                         var40 = null;
                                     } else {
                                         var40 = this._level.map;
                                     }
-                                    if (var146 >= 0 && var146 < var40.wid && var157 >= 0 && var157 < var40.hei) {
-                                        if (var40.collisions[var146 + var157 * var40.wid] & 8 != 0) {
-                                            if (var40.hasColl(var146, var157 + 1)) {
-                                                var49 = var146 >= 0 && var146 < var40.wid && var157 - 1 >= 0 && var157 - 1 < var40.hei && var40.collisions[var146 + (var157 - 1) * var40.wid] & 512 != 0;
-                                            } else {
-                                                var49 = true;
-                                            }
+                                    if ((var146 >= 0 && var146 < var40.wid && var157 >= 0 && var157 < var40.hei) && (var40.collisions[var146 + var157 * var40.wid] & 8 != 0)) {
+                                        if (var40.hasColl(var146, var157 + 1)) {
+                                            var49 = ({ var probeY: Int = var157 - 1; var146 >= 0 && var146 < var40.wid && probeY >= 0 && probeY < var40.hei && var40.collisions[var146 + probeY * var40.wid] & 512 != 0; });
                                         } else {
-                                            var49 = false;
+                                            var49 = true;
                                         }
                                     } else {
                                         var49 = false;
@@ -1461,7 +1406,7 @@ class Defender extends en.Mob {
                             if (!var49) {
                                 var var353: LevelMap = (this._level == null ? null : this._level.map);
                                 var var355: Int;
-                                var355 = cast(null, Int);
+                                var355 = cast(pickLimit, Int);
                                 var var358: Int;
                                 var358 = var146 + var157 * var353.wid;
                                 if (var358 >= var353.fastSpots.length) {
@@ -1491,7 +1436,7 @@ class Defender extends en.Mob {
                             var380 = (var376 < 0 ? -var376 : var376);
                             var var381: Bool;
                             var381 = var378 > var380;
-                            if (var378 > var380) {
+                            if (var381) {
                                 var158 = var137;
                                 var34 = var126;
                                 var35 = var157;
@@ -1546,7 +1491,7 @@ class Defender extends en.Mob {
                                             var wid3: Int;
                                             wid3 = var395.wid;
                                             if (var395.collisions[var54 + var393 * var395.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var428 = null;
                                                     } else {
@@ -1559,7 +1504,7 @@ class Defender extends en.Mob {
                                                         var439 = var434[var437];
                                                         if (var439 & 8 != 0) {
                                                             if (var428.hasColl(var54, var393 + 1)) {
-                                                                var63 = var54 >= 0 && var54 < var428.wid && var393 - 1 >= 0 && var393 - 1 < var428.hei && var428.collisions[var54 + (var393 - 1) * var428.wid] & 512 != 0;
+                                                                var63 = ({ var probeY: Int = var393 - 1; var54 >= 0 && var54 < var428.wid && probeY >= 0 && probeY < var428.hei && var428.collisions[var54 + probeY * var428.wid] & 512 != 0; });
                                                             } else {
                                                                 var63 = true;
                                                             }
@@ -1579,7 +1524,7 @@ class Defender extends en.Mob {
                                             var63 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var428 = null;
                                             } else {
@@ -1592,7 +1537,7 @@ class Defender extends en.Mob {
                                                 var439 = var434[var437];
                                                 if (var439 & 8 != 0) {
                                                     if (var428.hasColl(var54, var393 + 1)) {
-                                                        var63 = var54 >= 0 && var54 < var428.wid && var393 - 1 >= 0 && var393 - 1 < var428.hei && var428.collisions[var54 + (var393 - 1) * var428.wid] & 512 != 0;
+                                                        var63 = ({ var probeY: Int = var393 - 1; var54 >= 0 && var54 < var428.wid && probeY >= 0 && probeY < var428.hei && var428.collisions[var54 + probeY * var428.wid] & 512 != 0; });
                                                     } else {
                                                         var63 = true;
                                                     }
@@ -1610,7 +1555,7 @@ class Defender extends en.Mob {
                                     if (!var63) {
                                         var var482: LevelMap = (this._level == null ? null : this._level.map);
                                         var var484: Int;
-                                        var484 = cast(null, Int);
+                                        var484 = cast(pickLimit, Int);
                                         var wid4: Int;
                                         wid4 = var482.wid;
                                         var var487: Int;
@@ -1663,7 +1608,7 @@ class Defender extends en.Mob {
                                             var wid6: Int;
                                             wid6 = var511.wid;
                                             if (var511.collisions[var509 + var54 * var511.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (this._level == null) {
                                                         var547 = null;
                                                     } else {
@@ -1676,7 +1621,7 @@ class Defender extends en.Mob {
                                                         var558 = var553[var556];
                                                         if (var558 & 8 != 0) {
                                                             if (var547.hasColl(var509, var54 + 1)) {
-                                                                var602 = var509 >= 0 && var509 < var547.wid && var54 - 1 >= 0 && var54 - 1 < var547.hei && var547.collisions[var509 + (var54 - 1) * var547.wid] & 512 != 0;
+                                                                var602 = ({ var probeY: Int = var54 - 1; var509 >= 0 && var509 < var547.wid && probeY >= 0 && probeY < var547.hei && var547.collisions[var509 + probeY * var547.wid] & 512 != 0; });
                                                             } else {
                                                                 var602 = true;
                                                             }
@@ -1696,7 +1641,7 @@ class Defender extends en.Mob {
                                             var602 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var547 = null;
                                             } else {
@@ -1709,7 +1654,7 @@ class Defender extends en.Mob {
                                                 var558 = var553[var556];
                                                 if (var558 & 8 != 0) {
                                                     if (var547.hasColl(var509, var54 + 1)) {
-                                                        var602 = var509 >= 0 && var509 < var547.wid && var54 - 1 >= 0 && var54 - 1 < var547.hei && var547.collisions[var509 + (var54 - 1) * var547.wid] & 512 != 0;
+                                                        var602 = ({ var probeY: Int = var54 - 1; var509 >= 0 && var509 < var547.wid && probeY >= 0 && probeY < var547.hei && var547.collisions[var509 + probeY * var547.wid] & 512 != 0; });
                                                     } else {
                                                         var602 = true;
                                                     }
@@ -1727,7 +1672,7 @@ class Defender extends en.Mob {
                                     if (!var602) {
                                         var var604: LevelMap = (this._level == null ? null : this._level.map);
                                         var var606: Int;
-                                        var606 = cast(null, Int);
+                                        var606 = cast(pickLimit, Int);
                                         var wid7: Int;
                                         wid7 = var604.wid;
                                         var var609: Int;
@@ -1768,7 +1713,7 @@ class Defender extends en.Mob {
                         var631 = var146;
                         var var632: Int;
                         var632 = var157;
-                        var var66: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                        var var66: ((Int, Int) -> Bool) = (pickFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var66(var126, var137) && var66(var146, var157)) {
                             var var636: Int;
                             var636 = var157 - var137;
@@ -1780,7 +1725,7 @@ class Defender extends en.Mob {
                             var641 = (var637 < 0 ? -var637 : var637);
                             var var642: Bool;
                             var642 = var639 > var641;
-                            if (var639 > var641) {
+                            if (var642) {
                                 var629 = var137;
                                 var630 = var126;
                                 var631 = var157;
@@ -1865,23 +1810,19 @@ class Defender extends en.Mob {
             this.protege = null;
         }
         var var725: Bool;
-        if (this.protege == null && !this.isOutOfGame && !super.isUnconscious()) {
-            if (this.affects[23].length <= 0) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var var697: Float;
-                var697 = cast(this.shieldInfos.props.tick, Float) * this.cd.baseFps;
-                var var701: Bool;
-                if (cd2.fastCheck.exists(601882624)) {
-                    var701 = true;
-                } else {
-                    cd2._setF(601882624, var697, false);
-                    var701 = false;
-                }
-                var725 = !var701;
+        if ((this.protege == null && !this.isOutOfGame && !super.isUnconscious()) && (this.affects[23].length <= 0)) {
+            var cd2: tool.Cooldown;
+            cd2 = this.cd;
+            var var697: Float;
+            var697 = cast(this.shieldInfos.props.tick, Float) * this.cd.baseFps;
+            var var701: Bool;
+            if (cd2.fastCheck.exists(601882624)) {
+                var701 = true;
             } else {
-                var725 = false;
+                cd2._setF(601882624, var697, false);
+                var701 = false;
             }
+            var725 = !var701;
         } else {
             var725 = false;
         }
@@ -1974,7 +1915,7 @@ class Defender extends en.Mob {
                         var805 = e.cx - 1;
                         var eCy4: Int;
                         eCy4 = e.cy;
-                        var818 = super.sightCheckCase(var805, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
+                        var818 = super.sightCheckCase(var805, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var cx5: Int;
                         cx5 = this.cx;
@@ -2016,7 +1957,7 @@ class Defender extends en.Mob {
                         eHei2 = e.hei;
                         var var862: Int;
                         var862 = Std.int((var855 - e.hei * 0.5) / 24.0);
-                        if (null != null) {
+                        if (pickLimit != null) {
                             var var863: Int;
                             var863 = var827;
                             var var864: Int;
@@ -2045,7 +1986,7 @@ class Defender extends en.Mob {
                                     var wid10: Int;
                                     wid10 = var868.wid;
                                     if (var868.collisions[var827 + var840 * var868.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var904 = null;
                                             } else {
@@ -2058,7 +1999,7 @@ class Defender extends en.Mob {
                                                 var915 = var910[var913];
                                                 if (var915 & 8 != 0) {
                                                     if (var904.hasColl(var827, var840 + 1)) {
-                                                        var959 = var827 >= 0 && var827 < var904.wid && var840 - 1 >= 0 && var840 - 1 < var904.hei && var904.collisions[var827 + (var840 - 1) * var904.wid] & 512 != 0;
+                                                        var959 = ({ var probeY: Int = var840 - 1; var827 >= 0 && var827 < var904.wid && probeY >= 0 && probeY < var904.hei && var904.collisions[var827 + probeY * var904.wid] & 512 != 0; });
                                                     } else {
                                                         var959 = true;
                                                     }
@@ -2078,7 +2019,7 @@ class Defender extends en.Mob {
                                     var959 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (this._level == null) {
                                         var904 = null;
                                     } else {
@@ -2091,7 +2032,7 @@ class Defender extends en.Mob {
                                         var915 = var910[var913];
                                         if (var915 & 8 != 0) {
                                             if (var904.hasColl(var827, var840 + 1)) {
-                                                var959 = var827 >= 0 && var827 < var904.wid && var840 - 1 >= 0 && var840 - 1 < var904.hei && var904.collisions[var827 + (var840 - 1) * var904.wid] & 512 != 0;
+                                                var959 = ({ var probeY: Int = var840 - 1; var827 >= 0 && var827 < var904.wid && probeY >= 0 && probeY < var904.hei && var904.collisions[var827 + probeY * var904.wid] & 512 != 0; });
                                             } else {
                                                 var959 = true;
                                             }
@@ -2109,7 +2050,7 @@ class Defender extends en.Mob {
                             if (!var959) {
                                 var var961: LevelMap = (this._level == null ? null : this._level.map);
                                 var var963: Int;
-                                var963 = cast(null, Int);
+                                var963 = cast(pickLimit, Int);
                                 var wid11: Int;
                                 wid11 = var961.wid;
                                 var var966: Int;
@@ -2148,7 +2089,7 @@ class Defender extends en.Mob {
                                         var wid13: Int;
                                         wid13 = var981.wid;
                                         if (var981.collisions[var849 + var862 * var981.wid] & 4 == 0) {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (this._level == null) {
                                                     var1017 = null;
                                                 } else {
@@ -2161,7 +2102,7 @@ class Defender extends en.Mob {
                                                     var1028 = var1023[var1026];
                                                     if (var1028 & 8 != 0) {
                                                         if (var1017.hasColl(var849, var862 + 1)) {
-                                                            var1072 = var849 >= 0 && var849 < var1017.wid && var862 - 1 >= 0 && var862 - 1 < var1017.hei && var1017.collisions[var849 + (var862 - 1) * var1017.wid] & 512 != 0;
+                                                            var1072 = ({ var probeY: Int = var862 - 1; var849 >= 0 && var849 < var1017.wid && probeY >= 0 && probeY < var1017.hei && var1017.collisions[var849 + probeY * var1017.wid] & 512 != 0; });
                                                         } else {
                                                             var1072 = true;
                                                         }
@@ -2181,7 +2122,7 @@ class Defender extends en.Mob {
                                         var1072 = true;
                                     }
                                 } else {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (this._level == null) {
                                             var1017 = null;
                                         } else {
@@ -2194,7 +2135,7 @@ class Defender extends en.Mob {
                                             var1028 = var1023[var1026];
                                             if (var1028 & 8 != 0) {
                                                 if (var1017.hasColl(var849, var862 + 1)) {
-                                                    var1072 = var849 >= 0 && var849 < var1017.wid && var862 - 1 >= 0 && var862 - 1 < var1017.hei && var1017.collisions[var849 + (var862 - 1) * var1017.wid] & 512 != 0;
+                                                    var1072 = ({ var probeY: Int = var862 - 1; var849 >= 0 && var849 < var1017.wid && probeY >= 0 && probeY < var1017.hei && var1017.collisions[var849 + probeY * var1017.wid] & 512 != 0; });
                                                 } else {
                                                     var1072 = true;
                                                 }
@@ -2212,7 +2153,7 @@ class Defender extends en.Mob {
                                 if (!var1072) {
                                     var var1074: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1076: Int;
-                                    var1076 = cast(null, Int);
+                                    var1076 = cast(pickLimit, Int);
                                     var wid14: Int;
                                     wid14 = var1074.wid;
                                     var var1079: Int;
@@ -2246,7 +2187,7 @@ class Defender extends en.Mob {
                                 var1102 = (var1098 < 0 ? -var1098 : var1098);
                                 var var1103: Bool;
                                 var1103 = var1100 > var1102;
-                                if (var1100 > var1102) {
+                                if (var1103) {
                                     var863 = var840;
                                     var864 = var827;
                                     var865 = var862;
@@ -2301,7 +2242,7 @@ class Defender extends en.Mob {
                                                 var wid16: Int;
                                                 wid16 = var1124.wid;
                                                 if (var1124.collisions[var1116 + var1122 * var1124.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (this._level == null) {
                                                             var1160 = null;
                                                         } else {
@@ -2314,7 +2255,7 @@ class Defender extends en.Mob {
                                                             var1171 = var1166[var1169];
                                                             if (var1171 & 8 != 0) {
                                                                 if (var1160.hasColl(var1116, var1122 + 1)) {
-                                                                    var78 = var1116 >= 0 && var1116 < var1160.wid && var1122 - 1 >= 0 && var1122 - 1 < var1160.hei && var1160.collisions[var1116 + (var1122 - 1) * var1160.wid] & 512 != 0;
+                                                                    var78 = ({ var probeY: Int = var1122 - 1; var1116 >= 0 && var1116 < var1160.wid && probeY >= 0 && probeY < var1160.hei && var1160.collisions[var1116 + probeY * var1160.wid] & 512 != 0; });
                                                                 } else {
                                                                     var78 = true;
                                                                 }
@@ -2334,7 +2275,7 @@ class Defender extends en.Mob {
                                                 var78 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (this._level == null) {
                                                     var1160 = null;
                                                 } else {
@@ -2347,7 +2288,7 @@ class Defender extends en.Mob {
                                                     var1171 = var1166[var1169];
                                                     if (var1171 & 8 != 0) {
                                                         if (var1160.hasColl(var1116, var1122 + 1)) {
-                                                            var78 = var1116 >= 0 && var1116 < var1160.wid && var1122 - 1 >= 0 && var1122 - 1 < var1160.hei && var1160.collisions[var1116 + (var1122 - 1) * var1160.wid] & 512 != 0;
+                                                            var78 = ({ var probeY: Int = var1122 - 1; var1116 >= 0 && var1116 < var1160.wid && probeY >= 0 && probeY < var1160.hei && var1160.collisions[var1116 + probeY * var1160.wid] & 512 != 0; });
                                                         } else {
                                                             var78 = true;
                                                         }
@@ -2365,7 +2306,7 @@ class Defender extends en.Mob {
                                         if (!var78) {
                                             var var1215: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1217: Int;
-                                            var1217 = cast(null, Int);
+                                            var1217 = cast(pickLimit, Int);
                                             var wid17: Int;
                                             wid17 = var1215.wid;
                                             var var1220: Int;
@@ -2418,7 +2359,7 @@ class Defender extends en.Mob {
                                                 var wid19: Int;
                                                 wid19 = var1244.wid;
                                                 if (var1244.collisions[var1242 + var1116 * var1244.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (this._level == null) {
                                                             var1280 = null;
                                                         } else {
@@ -2431,7 +2372,7 @@ class Defender extends en.Mob {
                                                             var1291 = var1286[var1289];
                                                             if (var1291 & 8 != 0) {
                                                                 if (var1280.hasColl(var1242, var1116 + 1)) {
-                                                                    var1335 = var1242 >= 0 && var1242 < var1280.wid && var1116 - 1 >= 0 && var1116 - 1 < var1280.hei && var1280.collisions[var1242 + (var1116 - 1) * var1280.wid] & 512 != 0;
+                                                                    var1335 = ({ var probeY: Int = var1116 - 1; var1242 >= 0 && var1242 < var1280.wid && probeY >= 0 && probeY < var1280.hei && var1280.collisions[var1242 + probeY * var1280.wid] & 512 != 0; });
                                                                 } else {
                                                                     var1335 = true;
                                                                 }
@@ -2451,7 +2392,7 @@ class Defender extends en.Mob {
                                                 var1335 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (this._level == null) {
                                                     var1280 = null;
                                                 } else {
@@ -2464,7 +2405,7 @@ class Defender extends en.Mob {
                                                     var1291 = var1286[var1289];
                                                     if (var1291 & 8 != 0) {
                                                         if (var1280.hasColl(var1242, var1116 + 1)) {
-                                                            var1335 = var1242 >= 0 && var1242 < var1280.wid && var1116 - 1 >= 0 && var1116 - 1 < var1280.hei && var1280.collisions[var1242 + (var1116 - 1) * var1280.wid] & 512 != 0;
+                                                            var1335 = ({ var probeY: Int = var1116 - 1; var1242 >= 0 && var1242 < var1280.wid && probeY >= 0 && probeY < var1280.hei && var1280.collisions[var1242 + probeY * var1280.wid] & 512 != 0; });
                                                         } else {
                                                             var1335 = true;
                                                         }
@@ -2482,7 +2423,7 @@ class Defender extends en.Mob {
                                         if (!var1335) {
                                             var var1337: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1339: Int;
-                                            var1339 = cast(null, Int);
+                                            var1339 = cast(pickLimit, Int);
                                             var wid20: Int;
                                             wid20 = var1337.wid;
                                             var var1342: Int;
@@ -2523,7 +2464,7 @@ class Defender extends en.Mob {
                             var1364 = var849;
                             var var1365: Int;
                             var1365 = var862;
-                            var var1366: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                            var var1366: ((Int, Int) -> Bool) = (pickFlag1 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var1366(var827, var840) && var1366(var849, var862)) {
                                 var var1370: Int;
                                 var1370 = var862 - var840;
@@ -2535,7 +2476,7 @@ class Defender extends en.Mob {
                                 var1375 = (var1371 < 0 ? -var1371 : var1371);
                                 var var1376: Bool;
                                 var1376 = var1373 > var1375;
-                                if (var1373 > var1375) {
+                                if (var1376) {
                                     var1362 = var840;
                                     var1363 = var827;
                                     var1364 = var862;

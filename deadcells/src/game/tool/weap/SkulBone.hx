@@ -212,33 +212,25 @@ class SkulBone extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
+        var var27: libs.Rand = null;
+        var var57: Bool = false;
         var dur: Float;
-        var typeof2: Type.ValueType;
         var var46: String;
-        var var36: Array<Float>;
-        var var74: Float;
         var var39: Float;
-        var var84: Float;
-        var var96: Float;
         var var109: Float;
-        var var127: Float;
-        var var143: Float;
-        var var151: Float;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.isLastCycle());
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.hitResult != HitResult.Miss) {
-            var ownerDir: Int = this.owner.dir;
-            var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            e.bump(ownerDir * propsBump, 0.0, null);
+            e.bump(this.owner.dir * (cast(super.get_curSkillInf().props.bump, Float)), 0.0, null);
         }
         if (this.item.hasAffix("Whirlwind") && super.isLastCycle() && atk.isSuccess() && e.life <= 0) {
             var propsDuration: Null<Float> = (cast Data.affix.byId.get("Whirlwind") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.duration;
             if (propsDuration == null) {
                 dur = 0.0;
             } else {
-                typeof2 = Type.typeof(propsDuration);
+                var typeof2: Type.ValueType = Type.typeof(propsDuration);
                 switch (typeof2) {
                     case TInt, TFloat:
                         dur = cast(propsDuration, Float);
@@ -249,47 +241,36 @@ class SkulBone extends tool.Cooldown.Weapon {
                             if (var33 != String) {
                                 dur = 0.0;
                             } else {
-                                if (propsDuration == null) {
-                                    var46 = null;
-                                } else {
-                                    var46 = Std.string(propsDuration);
-                                }
+                                var46 = (propsDuration == null ? null : Std.string(propsDuration));
                                 dur = cast(Std.parseInt("0x" + var46.substr(1, 999)), Int);
                             }
                         } else {
-                            var36 = cast cast propsDuration;
+                            var var36: Array<Float> = cast cast propsDuration;
                             if (var36.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var74 = var36[0];
-                                    if (null == null) {
+                                if (var57 || Cdb.NO_RANDOM) {
+                                    dur = var36[0];
+                                } else {
+                                    var var74: Float = var36[0];
+                                    if (var27 == null) {
                                         var39 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var84 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var84;
-                                        var39 = 0.9 + ((Std.int(var84) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var39 = 0.9 + var27.rand() * 0.20000000000000007;
                                     }
-                                    var96 = var74 * var39;
-                                    if (Type.typeof(var36[0]) == Type.ValueType.TInt) {
-                                        var109 = Std.int((var96 > 0.0 ? var96 + 0.5 : (var96 < 0.0 ? var96 - 0.5 : 0.0)));
-                                    } else {
-                                        var109 = var96;
-                                    }
+                                    var var96: Float = var74 * var39;
+                                    var109 = (Type.typeof(var36[0]) == Type.ValueType.TInt ? Std.int((var96 > 0.0 ? var96 + 0.5 : (var96 < 0.0 ? var96 - 0.5 : 0.0))) : var96);
                                     dur = var109;
-                                } else {
-                                    dur = var36[0];
                                 }
                             } else {
-                                if (false) {
+                                if (var57) {
                                     dur = (var36[0] + var36[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
-                                        var127 = var36[0];
-                                        dur = var127 + Math.random() * (var36[1] - var127);
+                                    if (var27 == null) {
+                                        var var127: Float = var36[0];
+                                        var var133: Float = var36[1];
+                                        dur = var127 + Math.random() * (var133 - var127);
                                     } else {
-                                        var143 = var36[0];
-                                        var151 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var151;
-                                        dur = var143 + ((Std.int(var151) & 1073741823) : Int) % 10007 / 10007.0 * (var36[1] - var143);
+                                        var var143: Float = var36[0];
+                                        dur = var143 + var27.rand() * (var36[1] - var143);
                                     }
                                 }
                             }

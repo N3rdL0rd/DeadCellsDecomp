@@ -84,7 +84,7 @@ class RandomWeaponSpawner extends Entity {
         this.rseed = new Rand(this.baseSeed + random2);
         var possibleWeapons: { var map(default, never): (((({ var id: String; }) -> tool.InventItem)) -> Array<Dynamic>); } = this.getPossibleWeapons();
         var possibleItems: Array<Dynamic> = possibleWeapons.map((i) -> tool.InventItem.fromItem(i.id, null));
-        var decisionHelper: tool.DecisionHelper = new tool.DecisionHelper((cast possibleItems : Array<Dynamic>));
+        var decisionHelper: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast possibleItems : Array<Dynamic>));
         var decisionHelperElementsCount: Int = decisionHelper.elementsCount;
         for (var7 in 0...decisionHelperElementsCount) {
             if (!decisionHelper.all[var7].out && !this.isUnique(decisionHelper.all[var7].item)) {
@@ -94,7 +94,7 @@ class RandomWeaponSpawner extends Entity {
         var decisionHelperElementsCount2: Int = decisionHelper.elementsCount;
         for (var58 in 0...decisionHelperElementsCount2) {
             if (!decisionHelper.all[var58].out) {
-                var var67: tool.DecisionHelper.DecisionElement;
+                var var67: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var67 = decisionHelper.all[var58];
                 decisionHelper.all[var58].item;
                 var rseed2: Rand;

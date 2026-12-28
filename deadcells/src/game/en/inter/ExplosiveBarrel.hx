@@ -75,29 +75,9 @@ class ExplosiveBarrel extends en.Interactive {
 
     public override function init(): Void {
         var var54: Float;
-        var typeof2: Type.ValueType;
-        var var170: String;
-        var var29: Array<Float>;
-        var var74: Float;
         var var32: Float;
-        var var84: Float;
-        var var96: Float;
-        var var109: Float;
-        var var127: Float;
-        var var143: Float;
-        var var151: Float;
         var var185: Float;
-        var typeof3: Type.ValueType;
-        var var313: String;
-        var var197: Array<Float>;
-        var var210: Float;
         var var219: Float;
-        var var224: Float;
-        var var236: Float;
-        var var252: Float;
-        var var270: Float;
-        var var286: Float;
-        var var294: Float;
         super.init();
         var mobInfo: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get("ExplosiveBarrel");
         this.explosionInf = null;
@@ -116,10 +96,12 @@ class ExplosiveBarrel extends en.Interactive {
             var54 = 0.0;
         } else {
             var explosionInfPower: Dynamic = this.explosionInf.power;
+            var var20: libs.Rand = null;
+            var var57: Bool = false;
             if (explosionInfPower == null) {
                 var54 = 0.0;
             } else {
-                typeof2 = Type.typeof(explosionInfPower);
+                var typeof2: Type.ValueType = Type.typeof(explosionInfPower);
                 switch (typeof2) {
                     case TInt, TFloat:
                         var54 = cast(explosionInfPower, Float);
@@ -130,47 +112,36 @@ class ExplosiveBarrel extends en.Interactive {
                             if (var26 != String) {
                                 var54 = 0.0;
                             } else {
-                                if (explosionInfPower == null) {
-                                    var170 = null;
-                                } else {
-                                    var170 = Std.string(explosionInfPower);
-                                }
+                                var var170: String = (explosionInfPower == null ? null : Std.string(explosionInfPower));
                                 var54 = cast(Std.parseInt("0x" + var170.substr(1, 999)), Int);
                             }
                         } else {
-                            var29 = explosionInfPower;
+                            var var29: Array<Float> = explosionInfPower;
                             if (var29.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var74 = var29[0];
-                                    if (null == null) {
+                                if (var57 || Cdb.NO_RANDOM) {
+                                    var54 = var29[0];
+                                } else {
+                                    var var74: Float = var29[0];
+                                    if (var20 == null) {
                                         var32 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var84 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var84;
-                                        var32 = 0.9 + ((Std.int(var84) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var32 = 0.9 + var20.rand() * 0.20000000000000007;
                                     }
-                                    var96 = var74 * var32;
-                                    if (Type.typeof(var29[0]) == Type.ValueType.TInt) {
-                                        var109 = Std.int((var96 > 0.0 ? var96 + 0.5 : (var96 < 0.0 ? var96 - 0.5 : 0.0)));
-                                    } else {
-                                        var109 = var96;
-                                    }
+                                    var var96: Float = var74 * var32;
+                                    var var109: Float = (Type.typeof(var29[0]) == Type.ValueType.TInt ? Std.int((var96 > 0.0 ? var96 + 0.5 : (var96 < 0.0 ? var96 - 0.5 : 0.0))) : var96);
                                     var54 = var109;
-                                } else {
-                                    var54 = var29[0];
                                 }
                             } else {
-                                if (false) {
+                                if (var57) {
                                     var54 = (var29[0] + var29[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
-                                        var127 = var29[0];
-                                        var54 = var127 + Math.random() * (var29[1] - var127);
+                                    if (var20 == null) {
+                                        var var127: Float = var29[0];
+                                        var var133: Float = var29[1];
+                                        var54 = var127 + Math.random() * (var133 - var127);
                                     } else {
-                                        var143 = var29[0];
-                                        var151 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var151;
-                                        var54 = var143 + ((Std.int(var151) & 1073741823) : Int) % 10007 / 10007.0 * (var29[1] - var143);
+                                        var var143: Float = var29[0];
+                                        var54 = var143 + var20.rand() * (var29[1] - var143);
                                     }
                                 }
                             }
@@ -183,10 +154,12 @@ class ExplosiveBarrel extends en.Interactive {
         this.damage = var54;
         if (this.activatedByHero) {
             var propsPower2: Dynamic = this.explosionInf.props.power2;
+            var var182: libs.Rand = null;
+            var var183: Bool = false;
             if (propsPower2 == null) {
                 var185 = 0.0;
             } else {
-                typeof3 = Type.typeof(propsPower2);
+                var typeof3: Type.ValueType = Type.typeof(propsPower2);
                 switch (typeof3) {
                     case TInt, TFloat:
                         var185 = cast(propsPower2, Float);
@@ -197,47 +170,36 @@ class ExplosiveBarrel extends en.Interactive {
                             if (var193 != String) {
                                 var185 = 0.0;
                             } else {
-                                if (propsPower2 == null) {
-                                    var313 = null;
-                                } else {
-                                    var313 = Std.string(propsPower2);
-                                }
+                                var var313: String = (propsPower2 == null ? null : Std.string(propsPower2));
                                 var185 = cast(Std.parseInt("0x" + var313.substr(1, 999)), Int);
                             }
                         } else {
-                            var197 = propsPower2;
+                            var var197: Array<Float> = propsPower2;
                             if (var197.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var210 = var197[0];
-                                    if (null == null) {
+                                if (var183 || Cdb.NO_RANDOM) {
+                                    var185 = var197[0];
+                                } else {
+                                    var var210: Float = var197[0];
+                                    if (var182 == null) {
                                         var219 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var224 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var224;
-                                        var219 = 0.9 + ((Std.int(var224) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var219 = 0.9 + var182.rand() * 0.20000000000000007;
                                     }
-                                    var236 = var210 * var219;
-                                    if (Type.typeof(var197[0]) == Type.ValueType.TInt) {
-                                        var252 = Std.int((var236 > 0.0 ? var236 + 0.5 : (var236 < 0.0 ? var236 - 0.5 : 0.0)));
-                                    } else {
-                                        var252 = var236;
-                                    }
+                                    var var236: Float = var210 * var219;
+                                    var var252: Float = (Type.typeof(var197[0]) == Type.ValueType.TInt ? Std.int((var236 > 0.0 ? var236 + 0.5 : (var236 < 0.0 ? var236 - 0.5 : 0.0))) : var236);
                                     var185 = var252;
-                                } else {
-                                    var185 = var197[0];
                                 }
                             } else {
-                                if (false) {
+                                if (var183) {
                                     var185 = (var197[0] + var197[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
-                                        var270 = var197[0];
-                                        var185 = var270 + Math.random() * (var197[1] - var270);
+                                    if (var182 == null) {
+                                        var var270: Float = var197[0];
+                                        var var276: Float = var197[1];
+                                        var185 = var270 + Math.random() * (var276 - var270);
                                     } else {
-                                        var286 = var197[0];
-                                        var294 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var294;
-                                        var185 = var286 + ((Std.int(var294) & 1073741823) : Int) % 10007 / 10007.0 * (var197[1] - var286);
+                                        var var286: Float = var197[0];
+                                        var185 = var286 + var182.rand() * (var197[1] - var286);
                                     }
                                 }
                             }

@@ -44,11 +44,10 @@ class Magnet extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var var36: Float = 0.06 * this.cd.baseFps;
         var var9: Bool;
-        var var10: Float;
         if (cd2.fastCheck.exists(-1866465280)) {
             var9 = true;
         } else {
-            var10 = Math.ffloor(var36 * 1000.0);
+            var var10: Float = Math.ffloor(var36 * 1000.0);
             var10 /= 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1866465280);
             if (get2 == null || !(var10 < get2.frames) || !false) {
@@ -62,8 +61,7 @@ class Magnet extends en.Interactive {
                     if (get2 != null) {
                         get2.frames = var10;
                     } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(-1866465280, var10);
+                        var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(-1866465280, var10);
                         cd2.fastCheck.set(-1866465280, cdInst);
                         cd2.cdList.push(cdInst);
                     }

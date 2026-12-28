@@ -1029,7 +1029,7 @@ class AxeStatue extends en.Mob {
         }
         this.isRevealed = true;
         this._level.cm.__beginNewQueue();
-        this._level.cm.__add(() -> this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_statue_wake.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null), 0, null);
+        this._level.cm.__add(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_statue_wake.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null); }, 0, null);
         this._level.cm.__add(function() {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
@@ -1050,7 +1050,8 @@ class AxeStatue extends en.Mob {
         fx2.lightningBolt(var20 * 24.0, var28, (this.cx + this.xr) * 24.0 + Math.random() * var30 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50), 0, null);
-        this._level.cm.__add(__anon_27376, 400, null);
+        this._level.cm.__add(function(): Void {
+        }, 400, null);
         this._level.cm.__add(function() {
         var fx2: Fx = this._level.fx;
         var var20: Float = this.cx + this.xr;
@@ -1060,7 +1061,8 @@ class AxeStatue extends en.Mob {
         fx2.lightningBolt(var20 * 24.0, var28, (this.cx + this.xr) * 24.0 + Math.random() * var30 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50), 0, null);
-        this._level.cm.__add(__anon_27379, 400, null);
+        this._level.cm.__add(function(): Void {
+        }, 400, null);
         this._level.cm.__add(function() {
         var fx2: Fx = this._level.fx;
         var var20: Float = this.cx + this.xr;
@@ -1070,24 +1072,21 @@ class AxeStatue extends en.Mob {
         fx2.lightningBolt(var20 * 24.0, var28, (this.cx + this.xr) * 24.0 + Math.random() * var30 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50), 0, null);
-        this._level.cm.__add(__anon_27382, 400, null);
+        this._level.cm.__add(function(): Void {
+        }, 400, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 200), 0, null);
-        this._level.cm.__add(function() {
+        this._level.cm.__add(function(): Void {
         var var6: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.hideSpr.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.hideSpr.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 400.0);
+        this.tw.create_(function():Dynamic { return this.hideSpr.alpha; }, function(_setV:Dynamic) { this.hideSpr.alpha = cast(_setV, Float); }, null, 0.0, null, 400.0);
     }, 0, null);
-        this._level.cm.__add(__anon_27387, 200, null);
-        this._level.cm.__add(() -> this.hidden = false, 0, null);
+        this._level.cm.__add(function(): Void {
+        }, 200, null);
+        this._level.cm.__add(function(): Void { this.hidden = false; }, 0, null);
         this._level.cm.__add(() -> this.enableRepelling(), 0, null);
         if (this.revealer != null) {
             this._level.cm.__add(function() {
         var arg0Revealer: Entity = this.revealer;
-        var var3: Int = (arg0Revealer == null ? this.dir : ((arg0Revealer.cx + arg0Revealer.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var var3: Int = (arg0Revealer == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0Revealer.cx + arg0Revealer.xr) * 24.0 ? -1 : 1));
         var var18: Int = (var3 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var18) {
             this.onDirChange(var18);
@@ -1096,16 +1095,15 @@ class AxeStatue extends en.Mob {
     }, 0, null);
             this._level.cm.__add(() -> this.addThreat(this.revealer, 100.0), 0, null);
         }
-        this._level.cm.__add(() -> this.visible = true, 0, null);
+        this._level.cm.__add(function(): Void { this.visible = true; }, 0, null);
         this._level.cm.__add(() -> this.lockAiS(this.revealDurationS), 0, null);
         this._level.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
         var arg0Cd2: tool.Cooldown = this.cd;
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(262144000);
-        var var9: Float = (get2 == null ? 0.0 : get2.frames);
-        arg0Cd._setF(260046848, var9 / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
+        arg0Cd._setF(260046848, ((get2 == null ? 0.0 : get2.frames)) / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
     }, 0, null);
-        this._level.cm.__add(() -> this.isAwake = true, 0, null);
+        this._level.cm.__add(function(): Void { this.isAwake = true; }, 0, null);
         this._level.cm.__add(() -> this.enablePhysics(), 0, null);
     }
 

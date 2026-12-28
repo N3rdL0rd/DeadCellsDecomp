@@ -675,8 +675,7 @@ class HookChainTimeKeeper extends Process {
         this.lastX = 0.0;
         this.lastY = 0.0;
         this.curve = (1.0 - this.cr) * this.maxChainLength * 0.3;
-        var partsLength: Int = this.parts.length;
-        for (i in 0...partsLength) {
+        for (i in 0...this.parts.length) {
             var cur: HSprite;
             cur = this.parts[i];
             var r: Float;
@@ -719,11 +718,13 @@ class HookChainTimeKeeper extends Process {
                     var realHei2: Float;
                     realHei2 = curFrameData.realHei;
                     var32 = new h2d.col.IPoint();
-                    if (!cur.pivot.isUndefined && !cur.pivot.usingFactor) {
+                    var checkedPivot = cur.pivot;
+                    if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                         var32.x = -Std.int(cur.pivot.coordX + realX2);
                         var32.y = -Std.int(cur.pivot.coordY + realY2);
                     } else {
-                        if (!cur.pivot.isUndefined && cur.pivot.usingFactor) {
+                        var checkedPivot2 = cur.pivot;
+                        if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                             var32.x = -Std.int(realWid2 * cur.pivot.centerFactorX + realX2);
                             var32.y = -Std.int(realHei2 * cur.pivot.centerFactorY + realY2);
                         }
@@ -734,11 +735,13 @@ class HookChainTimeKeeper extends Process {
                     var rawTileHeight: Float;
                     rawTileHeight = cur.rawTile.height;
                     var32 = new h2d.col.IPoint();
-                    if (!cur.pivot.isUndefined && !cur.pivot.usingFactor) {
+                    var checkedPivot3 = cur.pivot;
+                    if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                         var32.x = -Std.int(cur.pivot.coordX);
                         var32.y = -Std.int(cur.pivot.coordY);
                     } else {
-                        if (!cur.pivot.isUndefined && cur.pivot.usingFactor) {
+                        var checkedPivot4 = cur.pivot;
+                        if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                             var32.x = -Std.int(rawTileWidth * cur.pivot.centerFactorX);
                             var32.y = -Std.int(rawTileHeight * cur.pivot.centerFactorY);
                         }

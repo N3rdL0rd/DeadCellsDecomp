@@ -45,23 +45,25 @@ class SideDoor extends en.inter.Exit {
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         var var105: Null<Float> = 0.5;
         var var107: Null<Float> = cast 1;
+        var rtSpriteSmooth14: Null<Bool> = null;
+        var rtSpriteParent14: h2d.Object<Dynamic> = null;
         if (var107 == null) {
             var107 = 0.0;
         }
         if (var105 == null) {
             var105 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "enterDoorFront");
-        if (null != null) {
-            null.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(this._level.slib, "enterDoorFront", 0);
+        if (rtSpriteParent14 != null) {
+            rtSpriteParent14.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var105, Float);
         pivot2.centerFactorY = cast(var107, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSpriteSmooth14 != null) {
+            hSprite.smooth = rtSpriteSmooth14;
         }
         this.front = hSprite;
         (cast this.front.addShader(new DefLighted(0.85)) : DefLighted);
@@ -77,23 +79,25 @@ class SideDoor extends en.inter.Exit {
         this._level.lDisp.applyLayerConf(this.front, "MainBackWalls");
         var var144: Null<Float> = 0.5;
         var var35: Null<Float> = cast 1;
+        var rtSpriteSmooth46: Null<Bool> = null;
+        var rtSpriteParent46: h2d.Object<Dynamic> = null;
         if (var35 == null) {
             var35 = 0.0;
         }
         if (var144 == null) {
             var144 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "enterDoorGrid");
-        if (null != null) {
-            null.addChild(hSprite2);
+        var hSprite2: HSprite = new HSprite(this._level.slib, "enterDoorGrid", 0);
+        if (rtSpriteParent46 != null) {
+            rtSpriteParent46.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var144, Float);
         pivot3.centerFactorY = cast(var35, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (rtSpriteSmooth46 != null) {
+            hSprite2.smooth = rtSpriteSmooth46;
         }
         this.grid = hSprite2;
         nrmShader = new NormalMap(this._level.norm);
@@ -112,10 +116,11 @@ class SideDoor extends en.inter.Exit {
             light_.invalidateDebug = true;
             light_.l.setColor(destColor2);
             var destColor3: Int = cast(this.destColor, Int);
-            var var192: Float = (destColor3 >> 16 & 255) * 0.00392156862745098;
-            var var197: Float = (destColor3 >> 8 & 255) * 0.00392156862745098;
-            var var200: Float = (destColor3 & 255) * 0.00392156862745098;
-            var var203: Float = (destColor3 >>> 24) * 0.00392156862745098;
+            var rtChannelScale3538: Float = 0.00392156862745098;
+            var var192: Float = (destColor3 >> 16 & 255) * rtChannelScale3538;
+            var var197: Float = (destColor3 >> 8 & 255) * rtChannelScale3538;
+            var var200: Float = (destColor3 & 255) * rtChannelScale3538;
+            var var203: Float = (destColor3 >>> 24) * rtChannelScale3538;
             var var204: Float = var192 * 0.3;
             var var207: Float = var197 * 0.3;
             var var210: Float = var200 * 0.3;
@@ -131,14 +136,14 @@ class SideDoor extends en.inter.Exit {
             }
             var var217: Int = Std.int(var52 * 255.0 + 0.499) << 24;
             var var56: Float;
-            if (var204 < 0.0) {
-                var56 = 0.0;
-            } else {
+            if (!(var204 < 0.0)) {
                 if (var204 > 1.0) {
                     var56 = 1.0;
                 } else {
                     var56 = var204;
                 }
+            } else {
+                var56 = 0.0;
             }
             var var222: Int = var217 | Std.int(var56 * 255.0 + 0.499) << 16;
             var var62: Float;
@@ -197,15 +202,13 @@ class SideDoor extends en.inter.Exit {
             gadd2.y = (this.cy + this.yr) * 24.0;
             var gadd3: HSpriteBE = this.gadd;
             var destColor4: Int = cast(this.destColor, Int);
-            var var272: Float = 16777215 >>> 16;
-            var var90: Float = var272 + ((destColor4 >>> 16) - var272) * 1.0;
-            gadd3.r = Std.int((var90 > 0.0 ? var90 + 0.5 : (var90 < 0.0 ? var90 - 0.5 : 0.0))) / 255.0;
-            var var290: Float = 16777215 >>> 8 & 255;
-            var var297: Float = var290 + ((destColor4 >>> 8 & 255) - var290) * 1.0;
-            gadd3.g = Std.int((var297 > 0.0 ? var297 + 0.5 : (var297 < 0.0 ? var297 - 0.5 : 0.0))) / 255.0;
-            var var309: Float = 16777215 & 255;
-            var var314: Float = var309 + ((destColor4 & 255) - var309) * 1.0;
-            gadd3.b = Std.int((var314 > 0.0 ? var314 + 0.5 : (var314 < 0.0 ? var314 - 0.5 : 0.0))) / 255.0;
+            var rtChannelWeight164: Float = 1.0;
+            var var272: Float = (((16777215 : UInt) >>> 16) : UInt);
+            gadd3.r = libs.MLib.round(var272 + (((destColor4 >>> 16) : UInt) - var272) * rtChannelWeight164) / 255.0;
+            var var290: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            gadd3.g = libs.MLib.round(var290 + (((destColor4 >>> 8 & 255) : UInt) - var290) * rtChannelWeight164) / 255.0;
+            var var309: Float = (((16777215 : UInt) & 255) : UInt);
+            gadd3.b = libs.MLib.round(var309 + (((destColor4 & 255) : UInt) - var309) * rtChannelWeight164) / 255.0;
             this.gadd.a = 1.0;
         }
     }

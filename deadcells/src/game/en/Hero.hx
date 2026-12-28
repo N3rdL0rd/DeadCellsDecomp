@@ -534,8 +534,7 @@ class Hero extends Entity {
             return;
         }
         this.speedComboRun = 0.4;
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(773849088, this.cd.baseFps, false);
+        this.cd._setF(773849088, this.cd.baseFps, false);
         this.controller = Boot.ME.controller.createAccess("hero", null);
         this.controller.rightDeadZone = cast 0;
         this.onEquipedItemsChange(false, true);
@@ -573,35 +572,33 @@ class Hero extends Entity {
             } else {
                 var5 = this._level.map;
             }
-        } else {
-            return false;
-        }
-        var var8: Null<Int> = 3;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var5.infos.flagsProps;
-        if (null != null) {
-            var25 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-        } else {
+            var var8: Null<Int> = 3;
+            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var5.infos.flagsProps;
             if (null != null) {
-                var25 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                var25 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
-                if (var8 != null) {
-                    var25 = infosFlagsProps.gameplayFlags & 1 << cast(var8, Int) != 0;
+                if (null != null) {
+                    var25 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
-                    if (null != null) {
-                        var25 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                    if (var8 != null) {
+                        var25 = infosFlagsProps.gameplayFlags & 1 << cast(var8, Int) != 0;
                     } else {
-                        var25 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        if (null != null) {
+                            var25 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        } else {
+                            var25 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        }
                     }
                 }
             }
+            if (!var25) {
+                return pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && var5.infos.group != 3 && var5.infos.group != 1;
+            }
+            return true;
         }
-        if (!var25) {
-            return pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && var5.infos.group != 3 && var5.infos.group != 1;
-        }
-        return true;
+        return false;
     };
-            var e: Event = this._level.lAudio.playEventOn(tool.MusicManager.get("crypt_loop", null), this, null, null, null);
-            e.holdWhile(keepSfx, true, 0.25, function(chan: hxd.snd.Channel) {
+            (this._level.lAudio.playEventOn(tool.MusicManager.get("crypt_loop", null), this, null, null, null)).holdWhile(keepSfx, true, 0.25, function(chan: hxd.snd.Channel) {
         var var7: Float = this.darknessCounter / this.get_darknessCounterMax();
         chan.set_volume(1.2 * (var7 < 0.0 ? 0.0 : (var7 > 1.0 ? 1.0 : var7)));
     });
@@ -610,12 +607,8 @@ class Hero extends Entity {
             this.setAffectS(32, 99999.0);
         }
         this.oldTime = -1.0;
-        var var54: User = (this._level == null ? null : this._level.game.user);
-        if (var54.userStats.bossRushData != null) {
-            var var134: User = (this._level == null ? null : this._level.game.user);
-            var userStatsBossRushData: tool.bossRush.BossRushData = var134.userStats.bossRushData;
-            var var140: User = (this._level == null ? null : this._level.game.user);
-            userStatsBossRushData.giveMissingBlueprints(this, var140.itemMeta);
+        if (((this._level == null ? null : this._level.game.user)).userStats.bossRushData != null) {
+            (((this._level == null ? null : this._level.game.user)).userStats.bossRushData).giveMissingBlueprints(this, ((this._level == null ? null : this._level.game.user)).itemMeta);
         }
         this.onSprAlphaChanged = this.onHeroAlphaChanged;
         if (this._level.game.hud != null) {
@@ -8283,11 +8276,11 @@ this.applyHudLockFade();
         if (this.lastStablePt != null && !this.cd.fastCheck.exists(182452224)) {
             pts.push(this.lastStablePt);
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var209 in 0...dhElementsCount) {
             if (!dh.all[var209].out) {
-                var var217: tool.DecisionHelper.DecisionElement;
+                var var217: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var217 = dh.all[var209];
                 var score2: Float;
                 score2 = var217.score;
@@ -8325,7 +8318,7 @@ this.applyHudLockFade();
         var dhElementsCount2: Int = dh.elementsCount;
         for (var260 in 0...dhElementsCount2) {
             if (!dh.all[var260].out) {
-                var var269: tool.DecisionHelper.DecisionElement;
+                var var269: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var269 = dh.all[var260];
                 var score3: Float;
                 score3 = var269.score;
@@ -8397,7 +8390,7 @@ this.applyHudLockFade();
                 } else {
                     var390 = true;
                 }
-                var var393: tool.DecisionHelper.DecisionElement;
+                var var393: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var393 = dh.all[var326];
                 var393.score += (var390 ? 2.0 : 0.0);
             }
@@ -8406,7 +8399,7 @@ this.applyHudLockFade();
             var dhElementsCount4: Int = dh.elementsCount;
             for (var405 in 0...dhElementsCount4) {
                 if (!dh.all[var405].out) {
-                    var var414: tool.DecisionHelper.DecisionElement;
+                    var var414: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var414 = dh.all[var405];
                     var414.score += ((dh.all[var405].item : tool.CPoint).cy < this.cy - 6 ? 20.0 : 0.0);
                 }
@@ -8425,7 +8418,7 @@ this.applyHudLockFade();
                 }
                 var var54: Platform;
                 var54 = var448.platformGrid[item5.cx + item5.cy * var448.wid];
-                var var461: tool.DecisionHelper.DecisionElement;
+                var var461: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var461 = dh.all[var433];
                 var461.score += (var54 != null && var54.wid > 2 ? 2.0 : 0.0);
             }
@@ -8458,9 +8451,9 @@ this.applyHudLockFade();
     public function respawnOnLastStable(hasClimbAnim: Bool, immunityS: Float): Void {
         var var13: LevelMap;
         var var122: Bool;
-        var dhAll: Array<tool.DecisionHelper.DecisionElement>;
-        var dhAll2: Array<tool.DecisionHelper.DecisionElement>;
-        var var136: tool.DecisionHelper.DecisionElement;
+        var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var136: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item3: Dynamic;
         var item2: h2d.col.IPoint;
         var var141: LevelMap;
@@ -8475,13 +8468,13 @@ this.applyHudLockFade();
         var wid3: Int;
         var var31: Bool;
         var var179: Bool;
-        var dhAll3: Array<tool.DecisionHelper.DecisionElement>;
-        var dhAll4: Array<tool.DecisionHelper.DecisionElement>;
-        var dhAll5: Array<tool.DecisionHelper.DecisionElement>;
-        var var198: tool.DecisionHelper.DecisionElement;
+        var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var198: tool.DecisionHelper.DecisionElement<Dynamic>;
         var score2: Float;
-        var dhAll6: Array<tool.DecisionHelper.DecisionElement>;
-        var var36: tool.DecisionHelper.DecisionElement;
+        var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var36: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item4: Dynamic;
         var item5: h2d.col.IPoint;
         var lastStablePt2: tool.CPoint;
@@ -8504,12 +8497,12 @@ this.applyHudLockFade();
         var cy7: Float;
         var var225: Float;
         var var226: Float;
-        var dhAll7: Array<tool.DecisionHelper.DecisionElement>;
-        var dhAll8: Array<tool.DecisionHelper.DecisionElement>;
-        var var249: tool.DecisionHelper.DecisionElement;
+        var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var249: tool.DecisionHelper.DecisionElement<Dynamic>;
         var score3: Float;
-        var dhAll9: Array<tool.DecisionHelper.DecisionElement>;
-        var var255: tool.DecisionHelper.DecisionElement;
+        var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
+        var var255: tool.DecisionHelper.DecisionElement<Dynamic>;
         var item6: Dynamic;
         var item7: h2d.col.IPoint;
         var lastStablePt3: tool.CPoint;
@@ -8625,7 +8618,7 @@ this.applyHudLockFade();
             var122 = true;
         }
         if (var122) {
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 20) : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 20) : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var130 in 0...dhElementsCount) {
                 dhAll = cast dh.all;
@@ -11206,6 +11199,9 @@ this.applyHudLockFade();
     }
 
     public function triggerOnStopAffixes(i: tool.InventItem): Void {
+        var pickFlag0: Bool = false;
+        var pickFlag1: Bool = false;
+        var pickLimit: Null<Int> = null;
         var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
         var e: tool.Team.TeamIterator;
         var e1: Entity;
@@ -11303,7 +11299,7 @@ this.applyHudLockFade();
                         var153 = e1.cx - 1;
                         var e1Cy4: Int;
                         e1Cy4 = e1.cy;
-                        var163 = super.sightCheckCase(var153, e1.cy, false, null) || super.sightCheckCase(e1.cx + 1, e1.cy, false, null);
+                        var163 = super.sightCheckCase(var153, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                     } else {
                         var cx4: Int;
                         cx4 = this.cx;
@@ -11345,7 +11341,7 @@ this.applyHudLockFade();
                         e1Hei2 = e1.hei;
                         var var207: Int;
                         var207 = Std.int((var200 - e1.hei * 0.5) / 24.0);
-                        if (null != null) {
+                        if (pickLimit != null) {
                             var var208: Int;
                             var208 = var172;
                             var var45: Int;
@@ -11374,7 +11370,7 @@ this.applyHudLockFade();
                                     var wid5: Int;
                                     wid5 = var210.wid;
                                     if (var210.collisions[var172 + var185 * var210.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var38 = null;
                                             } else {
@@ -11387,7 +11383,7 @@ this.applyHudLockFade();
                                                 var253 = var248[var251];
                                                 if (var253 & 8 != 0) {
                                                     if (var38.hasColl(var172, var185 + 1)) {
-                                                        var53 = var172 >= 0 && var172 < var38.wid && var185 - 1 >= 0 && var185 - 1 < var38.hei && var38.collisions[var172 + (var185 - 1) * var38.wid] & 512 != 0;
+                                                        var53 = ({ var probeY: Int = var185 - 1; var172 >= 0 && var172 < var38.wid && probeY >= 0 && probeY < var38.hei && var38.collisions[var172 + probeY * var38.wid] & 512 != 0; });
                                                     } else {
                                                         var53 = true;
                                                     }
@@ -11407,7 +11403,7 @@ this.applyHudLockFade();
                                     var53 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (this._level == null) {
                                         var38 = null;
                                     } else {
@@ -11420,7 +11416,7 @@ this.applyHudLockFade();
                                         var253 = var248[var251];
                                         if (var253 & 8 != 0) {
                                             if (var38.hasColl(var172, var185 + 1)) {
-                                                var53 = var172 >= 0 && var172 < var38.wid && var185 - 1 >= 0 && var185 - 1 < var38.hei && var38.collisions[var172 + (var185 - 1) * var38.wid] & 512 != 0;
+                                                var53 = ({ var probeY: Int = var185 - 1; var172 >= 0 && var172 < var38.wid && probeY >= 0 && probeY < var38.hei && var38.collisions[var172 + probeY * var38.wid] & 512 != 0; });
                                             } else {
                                                 var53 = true;
                                             }
@@ -11438,7 +11434,7 @@ this.applyHudLockFade();
                             if (!var53) {
                                 var var296: LevelMap = (this._level == null ? null : this._level.map);
                                 var var298: Int;
-                                var298 = cast(null, Int);
+                                var298 = cast(pickLimit, Int);
                                 var wid6: Int;
                                 wid6 = var296.wid;
                                 var var301: Int;
@@ -11477,7 +11473,7 @@ this.applyHudLockFade();
                                         var wid8: Int;
                                         wid8 = var313.wid;
                                         if (var313.collisions[var194 + var207 * var313.wid] & 4 == 0) {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (this._level == null) {
                                                     var51 = null;
                                                 } else {
@@ -11490,7 +11486,7 @@ this.applyHudLockFade();
                                                     var359 = var354[var357];
                                                     if (var359 & 8 != 0) {
                                                         if (var51.hasColl(var194, var207 + 1)) {
-                                                            var59 = var194 >= 0 && var194 < var51.wid && var207 - 1 >= 0 && var207 - 1 < var51.hei && var51.collisions[var194 + (var207 - 1) * var51.wid] & 512 != 0;
+                                                            var59 = ({ var probeY: Int = var207 - 1; var194 >= 0 && var194 < var51.wid && probeY >= 0 && probeY < var51.hei && var51.collisions[var194 + probeY * var51.wid] & 512 != 0; });
                                                         } else {
                                                             var59 = true;
                                                         }
@@ -11510,7 +11506,7 @@ this.applyHudLockFade();
                                         var59 = true;
                                     }
                                 } else {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (this._level == null) {
                                             var51 = null;
                                         } else {
@@ -11523,7 +11519,7 @@ this.applyHudLockFade();
                                             var359 = var354[var357];
                                             if (var359 & 8 != 0) {
                                                 if (var51.hasColl(var194, var207 + 1)) {
-                                                    var59 = var194 >= 0 && var194 < var51.wid && var207 - 1 >= 0 && var207 - 1 < var51.hei && var51.collisions[var194 + (var207 - 1) * var51.wid] & 512 != 0;
+                                                    var59 = ({ var probeY: Int = var207 - 1; var194 >= 0 && var194 < var51.wid && probeY >= 0 && probeY < var51.hei && var51.collisions[var194 + probeY * var51.wid] & 512 != 0; });
                                                 } else {
                                                     var59 = true;
                                                 }
@@ -11541,7 +11537,7 @@ this.applyHudLockFade();
                                 if (!var59) {
                                     var var404: LevelMap = (this._level == null ? null : this._level.map);
                                     var var406: Int;
-                                    var406 = cast(null, Int);
+                                    var406 = cast(pickLimit, Int);
                                     var wid9: Int;
                                     wid9 = var404.wid;
                                     var var409: Int;
@@ -11575,7 +11571,7 @@ this.applyHudLockFade();
                                 var431 = (var427 < 0 ? -var427 : var427);
                                 var var432: Bool;
                                 var432 = var429 > var431;
-                                if (var429 > var431) {
+                                if (var432) {
                                     var208 = var185;
                                     var45 = var172;
                                     var46 = var207;
@@ -11630,7 +11626,7 @@ this.applyHudLockFade();
                                                 var wid10: Int;
                                                 wid10 = var446.wid;
                                                 if (var446.collisions[var64 + var444 * var446.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (this._level == null) {
                                                             var479 = null;
                                                         } else {
@@ -11643,7 +11639,7 @@ this.applyHudLockFade();
                                                             var490 = var485[var488];
                                                             if (var490 & 8 != 0) {
                                                                 if (var479.hasColl(var64, var444 + 1)) {
-                                                                    var73 = var64 >= 0 && var64 < var479.wid && var444 - 1 >= 0 && var444 - 1 < var479.hei && var479.collisions[var64 + (var444 - 1) * var479.wid] & 512 != 0;
+                                                                    var73 = ({ var probeY: Int = var444 - 1; var64 >= 0 && var64 < var479.wid && probeY >= 0 && probeY < var479.hei && var479.collisions[var64 + probeY * var479.wid] & 512 != 0; });
                                                                 } else {
                                                                     var73 = true;
                                                                 }
@@ -11663,7 +11659,7 @@ this.applyHudLockFade();
                                                 var73 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (this._level == null) {
                                                     var479 = null;
                                                 } else {
@@ -11676,7 +11672,7 @@ this.applyHudLockFade();
                                                     var490 = var485[var488];
                                                     if (var490 & 8 != 0) {
                                                         if (var479.hasColl(var64, var444 + 1)) {
-                                                            var73 = var64 >= 0 && var64 < var479.wid && var444 - 1 >= 0 && var444 - 1 < var479.hei && var479.collisions[var64 + (var444 - 1) * var479.wid] & 512 != 0;
+                                                            var73 = ({ var probeY: Int = var444 - 1; var64 >= 0 && var64 < var479.wid && probeY >= 0 && probeY < var479.hei && var479.collisions[var64 + probeY * var479.wid] & 512 != 0; });
                                                         } else {
                                                             var73 = true;
                                                         }
@@ -11694,7 +11690,7 @@ this.applyHudLockFade();
                                         if (!var73) {
                                             var var533: LevelMap = (this._level == null ? null : this._level.map);
                                             var var535: Int;
-                                            var535 = cast(null, Int);
+                                            var535 = cast(pickLimit, Int);
                                             var wid11: Int;
                                             wid11 = var533.wid;
                                             var var538: Int;
@@ -11747,7 +11743,7 @@ this.applyHudLockFade();
                                                 var wid13: Int;
                                                 wid13 = var562.wid;
                                                 if (var562.collisions[var560 + var64 * var562.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (this._level == null) {
                                                             var598 = null;
                                                         } else {
@@ -11760,7 +11756,7 @@ this.applyHudLockFade();
                                                             var609 = var604[var607];
                                                             if (var609 & 8 != 0) {
                                                                 if (var598.hasColl(var560, var64 + 1)) {
-                                                                    var653 = var560 >= 0 && var560 < var598.wid && var64 - 1 >= 0 && var64 - 1 < var598.hei && var598.collisions[var560 + (var64 - 1) * var598.wid] & 512 != 0;
+                                                                    var653 = ({ var probeY: Int = var64 - 1; var560 >= 0 && var560 < var598.wid && probeY >= 0 && probeY < var598.hei && var598.collisions[var560 + probeY * var598.wid] & 512 != 0; });
                                                                 } else {
                                                                     var653 = true;
                                                                 }
@@ -11780,7 +11776,7 @@ this.applyHudLockFade();
                                                 var653 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (this._level == null) {
                                                     var598 = null;
                                                 } else {
@@ -11793,7 +11789,7 @@ this.applyHudLockFade();
                                                     var609 = var604[var607];
                                                     if (var609 & 8 != 0) {
                                                         if (var598.hasColl(var560, var64 + 1)) {
-                                                            var653 = var560 >= 0 && var560 < var598.wid && var64 - 1 >= 0 && var64 - 1 < var598.hei && var598.collisions[var560 + (var64 - 1) * var598.wid] & 512 != 0;
+                                                            var653 = ({ var probeY: Int = var64 - 1; var560 >= 0 && var560 < var598.wid && probeY >= 0 && probeY < var598.hei && var598.collisions[var560 + probeY * var598.wid] & 512 != 0; });
                                                         } else {
                                                             var653 = true;
                                                         }
@@ -11811,7 +11807,7 @@ this.applyHudLockFade();
                                         if (!var653) {
                                             var var655: LevelMap = (this._level == null ? null : this._level.map);
                                             var var657: Int;
-                                            var657 = cast(null, Int);
+                                            var657 = cast(pickLimit, Int);
                                             var wid14: Int;
                                             wid14 = var655.wid;
                                             var var660: Int;
@@ -11852,7 +11848,7 @@ this.applyHudLockFade();
                             var682 = var194;
                             var var683: Int;
                             var683 = var207;
-                            var var76: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                            var var76: ((Int, Int) -> Bool) = (pickFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var76(var172, var185) && var76(var194, var207)) {
                                 var var687: Int;
                                 var687 = var207 - var185;
@@ -11864,7 +11860,7 @@ this.applyHudLockFade();
                                 var692 = (var688 < 0 ? -var688 : var688);
                                 var var693: Bool;
                                 var693 = var690 > var692;
-                                if (var690 > var692) {
+                                if (var693) {
                                     var680 = var185;
                                     var681 = var172;
                                     var682 = var207;
@@ -11950,7 +11946,7 @@ this.applyHudLockFade();
         }
         if (i.hasAffix("FireOnStop")) {
             inf = Data.affix.byId.get("FireOnStop");
-            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.radius, Float)), function(__arg0: Int, __arg1: Int) {if (this.sightCheckCase(__arg0, __arg1, false, null)) {
+            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.radius, Float)), function(__arg0: Int, __arg1: Int) {if (this.sightCheckCase(__arg0, __arg1, (null : Null<Int>))) {
     var dmg: Float = Const.scaleHeroValueToTier(inf.props.dps, this.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus());
     this._level.addAreaAffectS(__arg0, __arg1, cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), dmg, null);
 }
@@ -11959,7 +11955,7 @@ this.applyHudLockFade();
         if (i.hasAffix("BleedOnStop")) {
             var inf1: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; } = Data.affix.byId.get("BleedOnStop");
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf1.props.radius, Float)), (this_, inf) -> {
-        if (this.sightCheckCase(this_, inf, false, null)) {
+        if (this.sightCheckCase(this_, inf, (null : Null<Int>))) {
             var dmg: Float = Const.scaleHeroValueToTier(inf1.props.dps, this.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus());
             this._level.addAreaAffectS(this_, inf, cast(inf1.props.aoeDuration, Float), 89, cast(inf1.props.duration, Float), dmg, null);
         }
@@ -11969,7 +11965,7 @@ this.applyHudLockFade();
         if (i.hasAffix("PoisonOnStop")) {
             var inf2: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; } = Data.affix.byId.get("PoisonOnStop");
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (this_, inf) -> {
-        if (this.sightCheckCase(this_, inf, false, null)) {
+        if (this.sightCheckCase(this_, inf, (null : Null<Int>))) {
             var dmg: Float = Const.scaleHeroValueToTier(inf2.props.dps, this.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus());
             this._level.addAreaAffectS(this_, inf, cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), dmg, null);
         }
@@ -12072,7 +12068,7 @@ this.applyHudLockFade();
                         var912 = e1.cx - 1;
                         var e1Cy10: Int;
                         e1Cy10 = e1.cy;
-                        var925 = super.sightCheckCase(var912, e1.cy, false, null) || super.sightCheckCase(e1.cx + 1, e1.cy, false, null);
+                        var925 = super.sightCheckCase(var912, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                     } else {
                         var cx8: Int;
                         cx8 = this.cx;
@@ -12114,7 +12110,7 @@ this.applyHudLockFade();
                         e1Hei4 = e1.hei;
                         var var969: Int;
                         var969 = Std.int((var962 - e1.hei * 0.5) / 24.0);
-                        if (null != null) {
+                        if (pickLimit != null) {
                             var var970: Int;
                             var970 = var934;
                             var var971: Int;
@@ -12143,7 +12139,7 @@ this.applyHudLockFade();
                                     var wid17: Int;
                                     wid17 = var975.wid;
                                     if (var975.collisions[var934 + var947 * var975.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (this._level == null) {
                                                 var1011 = null;
                                             } else {
@@ -12156,7 +12152,7 @@ this.applyHudLockFade();
                                                 var1022 = var1017[var1020];
                                                 if (var1022 & 8 != 0) {
                                                     if (var1011.hasColl(var934, var947 + 1)) {
-                                                        var1066 = var934 >= 0 && var934 < var1011.wid && var947 - 1 >= 0 && var947 - 1 < var1011.hei && var1011.collisions[var934 + (var947 - 1) * var1011.wid] & 512 != 0;
+                                                        var1066 = ({ var probeY: Int = var947 - 1; var934 >= 0 && var934 < var1011.wid && probeY >= 0 && probeY < var1011.hei && var1011.collisions[var934 + probeY * var1011.wid] & 512 != 0; });
                                                     } else {
                                                         var1066 = true;
                                                     }
@@ -12176,7 +12172,7 @@ this.applyHudLockFade();
                                     var1066 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (this._level == null) {
                                         var1011 = null;
                                     } else {
@@ -12189,7 +12185,7 @@ this.applyHudLockFade();
                                         var1022 = var1017[var1020];
                                         if (var1022 & 8 != 0) {
                                             if (var1011.hasColl(var934, var947 + 1)) {
-                                                var1066 = var934 >= 0 && var934 < var1011.wid && var947 - 1 >= 0 && var947 - 1 < var1011.hei && var1011.collisions[var934 + (var947 - 1) * var1011.wid] & 512 != 0;
+                                                var1066 = ({ var probeY: Int = var947 - 1; var934 >= 0 && var934 < var1011.wid && probeY >= 0 && probeY < var1011.hei && var1011.collisions[var934 + probeY * var1011.wid] & 512 != 0; });
                                             } else {
                                                 var1066 = true;
                                             }
@@ -12207,7 +12203,7 @@ this.applyHudLockFade();
                             if (!var1066) {
                                 var var1068: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1070: Int;
-                                var1070 = cast(null, Int);
+                                var1070 = cast(pickLimit, Int);
                                 var wid18: Int;
                                 wid18 = var1068.wid;
                                 var var1073: Int;
@@ -12246,7 +12242,7 @@ this.applyHudLockFade();
                                         var wid20: Int;
                                         wid20 = var1089.wid;
                                         if (var1089.collisions[var956 + var969 * var1089.wid] & 4 == 0) {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (this._level == null) {
                                                     var1125 = null;
                                                 } else {
@@ -12259,7 +12255,7 @@ this.applyHudLockFade();
                                                     var1136 = var1131[var1134];
                                                     if (var1136 & 8 != 0) {
                                                         if (var1125.hasColl(var956, var969 + 1)) {
-                                                            var1180 = var956 >= 0 && var956 < var1125.wid && var969 - 1 >= 0 && var969 - 1 < var1125.hei && var1125.collisions[var956 + (var969 - 1) * var1125.wid] & 512 != 0;
+                                                            var1180 = ({ var probeY: Int = var969 - 1; var956 >= 0 && var956 < var1125.wid && probeY >= 0 && probeY < var1125.hei && var1125.collisions[var956 + probeY * var1125.wid] & 512 != 0; });
                                                         } else {
                                                             var1180 = true;
                                                         }
@@ -12279,7 +12275,7 @@ this.applyHudLockFade();
                                         var1180 = true;
                                     }
                                 } else {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (this._level == null) {
                                             var1125 = null;
                                         } else {
@@ -12292,7 +12288,7 @@ this.applyHudLockFade();
                                             var1136 = var1131[var1134];
                                             if (var1136 & 8 != 0) {
                                                 if (var1125.hasColl(var956, var969 + 1)) {
-                                                    var1180 = var956 >= 0 && var956 < var1125.wid && var969 - 1 >= 0 && var969 - 1 < var1125.hei && var1125.collisions[var956 + (var969 - 1) * var1125.wid] & 512 != 0;
+                                                    var1180 = ({ var probeY: Int = var969 - 1; var956 >= 0 && var956 < var1125.wid && probeY >= 0 && probeY < var1125.hei && var1125.collisions[var956 + probeY * var1125.wid] & 512 != 0; });
                                                 } else {
                                                     var1180 = true;
                                                 }
@@ -12310,7 +12306,7 @@ this.applyHudLockFade();
                                 if (!var1180) {
                                     var var1182: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1184: Int;
-                                    var1184 = cast(null, Int);
+                                    var1184 = cast(pickLimit, Int);
                                     var wid21: Int;
                                     wid21 = var1182.wid;
                                     var var1187: Int;
@@ -12344,7 +12340,7 @@ this.applyHudLockFade();
                                 var1211 = (var1207 < 0 ? -var1207 : var1207);
                                 var var1212: Bool;
                                 var1212 = var1209 > var1211;
-                                if (var1209 > var1211) {
+                                if (var1212) {
                                     var970 = var947;
                                     var971 = var934;
                                     var972 = var969;
@@ -12399,7 +12395,7 @@ this.applyHudLockFade();
                                                 var wid23: Int;
                                                 wid23 = var1233.wid;
                                                 if (var1233.collisions[var1225 + var1231 * var1233.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (this._level == null) {
                                                             var1269 = null;
                                                         } else {
@@ -12412,7 +12408,7 @@ this.applyHudLockFade();
                                                             var1280 = var1275[var1278];
                                                             if (var1280 & 8 != 0) {
                                                                 if (var1269.hasColl(var1225, var1231 + 1)) {
-                                                                    var1324 = var1225 >= 0 && var1225 < var1269.wid && var1231 - 1 >= 0 && var1231 - 1 < var1269.hei && var1269.collisions[var1225 + (var1231 - 1) * var1269.wid] & 512 != 0;
+                                                                    var1324 = ({ var probeY: Int = var1231 - 1; var1225 >= 0 && var1225 < var1269.wid && probeY >= 0 && probeY < var1269.hei && var1269.collisions[var1225 + probeY * var1269.wid] & 512 != 0; });
                                                                 } else {
                                                                     var1324 = true;
                                                                 }
@@ -12432,7 +12428,7 @@ this.applyHudLockFade();
                                                 var1324 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (this._level == null) {
                                                     var1269 = null;
                                                 } else {
@@ -12445,7 +12441,7 @@ this.applyHudLockFade();
                                                     var1280 = var1275[var1278];
                                                     if (var1280 & 8 != 0) {
                                                         if (var1269.hasColl(var1225, var1231 + 1)) {
-                                                            var1324 = var1225 >= 0 && var1225 < var1269.wid && var1231 - 1 >= 0 && var1231 - 1 < var1269.hei && var1269.collisions[var1225 + (var1231 - 1) * var1269.wid] & 512 != 0;
+                                                            var1324 = ({ var probeY: Int = var1231 - 1; var1225 >= 0 && var1225 < var1269.wid && probeY >= 0 && probeY < var1269.hei && var1269.collisions[var1225 + probeY * var1269.wid] & 512 != 0; });
                                                         } else {
                                                             var1324 = true;
                                                         }
@@ -12463,7 +12459,7 @@ this.applyHudLockFade();
                                         if (!var1324) {
                                             var var1326: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1328: Int;
-                                            var1328 = cast(null, Int);
+                                            var1328 = cast(pickLimit, Int);
                                             var wid24: Int;
                                             wid24 = var1326.wid;
                                             var var1331: Int;
@@ -12516,7 +12512,7 @@ this.applyHudLockFade();
                                                 var wid26: Int;
                                                 wid26 = var1356.wid;
                                                 if (var1356.collisions[var1354 + var1225 * var1356.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (this._level == null) {
                                                             var1392 = null;
                                                         } else {
@@ -12529,7 +12525,7 @@ this.applyHudLockFade();
                                                             var1403 = var1398[var1401];
                                                             if (var1403 & 8 != 0) {
                                                                 if (var1392.hasColl(var1354, var1225 + 1)) {
-                                                                    var1447 = var1354 >= 0 && var1354 < var1392.wid && var1225 - 1 >= 0 && var1225 - 1 < var1392.hei && var1392.collisions[var1354 + (var1225 - 1) * var1392.wid] & 512 != 0;
+                                                                    var1447 = ({ var probeY: Int = var1225 - 1; var1354 >= 0 && var1354 < var1392.wid && probeY >= 0 && probeY < var1392.hei && var1392.collisions[var1354 + probeY * var1392.wid] & 512 != 0; });
                                                                 } else {
                                                                     var1447 = true;
                                                                 }
@@ -12549,7 +12545,7 @@ this.applyHudLockFade();
                                                 var1447 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (this._level == null) {
                                                     var1392 = null;
                                                 } else {
@@ -12562,7 +12558,7 @@ this.applyHudLockFade();
                                                     var1403 = var1398[var1401];
                                                     if (var1403 & 8 != 0) {
                                                         if (var1392.hasColl(var1354, var1225 + 1)) {
-                                                            var1447 = var1354 >= 0 && var1354 < var1392.wid && var1225 - 1 >= 0 && var1225 - 1 < var1392.hei && var1392.collisions[var1354 + (var1225 - 1) * var1392.wid] & 512 != 0;
+                                                            var1447 = ({ var probeY: Int = var1225 - 1; var1354 >= 0 && var1354 < var1392.wid && probeY >= 0 && probeY < var1392.hei && var1392.collisions[var1354 + probeY * var1392.wid] & 512 != 0; });
                                                         } else {
                                                             var1447 = true;
                                                         }
@@ -12580,7 +12576,7 @@ this.applyHudLockFade();
                                         if (!var1447) {
                                             var var1449: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1451: Int;
-                                            var1451 = cast(null, Int);
+                                            var1451 = cast(pickLimit, Int);
                                             var wid27: Int;
                                             wid27 = var1449.wid;
                                             var var1454: Int;
@@ -12621,7 +12617,7 @@ this.applyHudLockFade();
                             var1476 = var956;
                             var var1477: Int;
                             var1477 = var969;
-                            var var1478: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                            var var1478: ((Int, Int) -> Bool) = (pickFlag1 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var1478(var934, var947) && var1478(var956, var969)) {
                                 var var1482: Int;
                                 var1482 = var969 - var947;
@@ -12633,7 +12629,7 @@ this.applyHudLockFade();
                                 var1487 = (var1483 < 0 ? -var1483 : var1483);
                                 var var1488: Bool;
                                 var1488 = var1485 > var1487;
-                                if (var1485 > var1487) {
+                                if (var1488) {
                                     var1474 = var947;
                                     var1475 = var934;
                                     var1476 = var969;
@@ -12711,6 +12707,7 @@ this.applyHudLockFade();
                     var925 = false;
                 }
                 if (var925) {
+                    var var1525Checked: Int = e1.cx;
                     var var1525: Int;
                     if (e1 == null) {
                         var1525 = this.dir;
@@ -12729,7 +12726,11 @@ this.applyHudLockFade();
                         e1Cx14 = e1.cx;
                         var e1Xr5: Float;
                         e1Xr5 = e1.xr;
-                        var1525 = ((e1Cx14 + e1.xr) * 24.0 < var1529 * 24.0 ? -1 : 1);
+                        if ((e1Cx14 + e1.xr) * 24.0 < var1529 * 24.0) {
+                            var1525 = -1;
+                        } else {
+                            var1525 = 1;
+                        }
                     }
                     var var1538: Float;
                     var1538 = var1525;

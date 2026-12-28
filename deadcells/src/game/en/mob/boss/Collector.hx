@@ -4895,54 +4895,30 @@ class Collector extends en.mob.Boss {
                 var eE: HSprite;
                 eE = e.e;
                 eE.posChanged = true;
-                var scaleX2: Float;
-                scaleX2 = eE.scaleX;
-                var var111: Float;
-                var111 = (e.s - e.e.scaleX) * 0.15;
-                eE.scaleX = scaleX2 + var111;
+                eE.scaleX = eE.scaleX + ((e.s - e.e.scaleX) * 0.15);
                 var eE2: HSprite;
                 eE2 = e.e;
                 eE2.posChanged = true;
-                var scaleY2: Float;
-                scaleY2 = eE2.scaleY;
-                var var121: Float;
-                var121 = (e.s - e.e.scaleY) * 0.15;
-                eE2.scaleY = scaleY2 + var121;
+                eE2.scaleY = eE2.scaleY + ((e.s - e.e.scaleY) * 0.15);
             } else {
                 if (e.t >= 0.7 && e.t < 1.0) {
                     var eE3: HSprite;
                     eE3 = e.e;
                     eE3.posChanged = true;
-                    var scaleX3: Float;
-                    scaleX3 = eE3.scaleX;
-                    var var135: Float;
-                    var135 = e.s * 1.5 - e.e.scaleX;
-                    eE3.scaleX = scaleX3 + var135 * 0.1;
+                    eE3.scaleX = eE3.scaleX + (e.s * 1.5 - e.e.scaleX) * 0.1;
                     var eE4: HSprite;
                     eE4 = e.e;
                     eE4.posChanged = true;
-                    var scaleY3: Float;
-                    scaleY3 = eE4.scaleY;
-                    var var147: Float;
-                    var147 = e.s * 1.5 - e.e.scaleY;
-                    eE4.scaleY = scaleY3 + var147 * 0.1;
+                    eE4.scaleY = eE4.scaleY + (e.s * 1.5 - e.e.scaleY) * 0.1;
                 } else {
                     var eE5: HSprite;
                     eE5 = e.e;
                     eE5.posChanged = true;
-                    var scaleX4: Float;
-                    scaleX4 = eE5.scaleX;
-                    var var159: Float;
-                    var159 = (0.0 - e.e.scaleX) * 0.25;
-                    eE5.scaleX = scaleX4 + var159;
+                    eE5.scaleX = eE5.scaleX + ((0.0 - e.e.scaleX) * 0.25);
                     var eE6: HSprite;
                     eE6 = e.e;
                     eE6.posChanged = true;
-                    var scaleY4: Float;
-                    scaleY4 = eE6.scaleY;
-                    var var169: Float;
-                    var169 = (0.0 - e.e.scaleY) * 0.25;
-                    eE6.scaleY = scaleY4 + var169;
+                    eE6.scaleY = eE6.scaleY + ((0.0 - e.e.scaleY) * 0.25);
                     if (e.e.scaleY <= 0.05) {
                         var eE7: HSprite;
                         eE7 = e.e;
@@ -4957,16 +4933,11 @@ class Collector extends en.mob.Boss {
         if (this.mode == en.mob.boss.BCMode.LaserBeam) {
             var fxLaserBeam2: HSprite = this.fxLaserBeam;
             fxLaserBeam2.posChanged = true;
-            var var181: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            fxLaserBeam2.x = var181;
+            fxLaserBeam2.x = ((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0));
             fxLaserBeam2.posChanged = true;
-            var var190: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            fxLaserBeam2.y = var190;
+            fxLaserBeam2.y = ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0));
             var fxLaserBeam3: HSprite = this.fxLaserBeam;
-            var alpha2: Float = fxLaserBeam3.alpha;
-            var var198: Int = (this.spr.groupName == "laserLoad" ? 1 : 0);
-            var fxLaserBeamAlpha: Float = this.fxLaserBeam.alpha;
-            fxLaserBeam3.alpha = alpha2 + (var198 - fxLaserBeamAlpha) / 10.0;
+            fxLaserBeam3.alpha = fxLaserBeam3.alpha + (((this.spr.groupName == "laserLoad" ? 1 : 0)) - this.fxLaserBeam.alpha) / 10.0;
             if (this.cd.fastCheck.exists(23068672) && !this.cd._hasSetF(2082471936, 0.03 * this.cd.baseFps, false)) {
                 var laserBeamArea2: tool.Area;
                 laserBeamArea2 = this.laserBeamArea;
@@ -5021,20 +4992,11 @@ class Collector extends en.mob.Boss {
                         var321 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + laserBeamArea5.y;
                     }
                 }
-                var fx2: Fx;
-                fx2 = this._level.fx;
-                var var361: Float;
-                var361 = var321 - laserBeamArea5.heiPx * 0.5;
-                var var365: Float;
-                var365 = this.cx + this.xr;
-                var var53: LevelMap = (this._level == null ? null : this._level.map);
-                fx2.collectorLaserBeam(this, var305, var361, var365 * 24.0, (var53.getGroundY(this.cx, this.cy) + 1) * 24, 14477078, 16733440);
+                this._level.fx.collectorLaserBeam(this, var305, (var321 - laserBeamArea5.heiPx * 0.5), (this.cx + this.xr) * 24.0, (((this._level == null ? null : this._level.map)).getGroundY(this.cx, this.cy) + 1) * 24, 14477078, 16733440);
             }
         } else {
             var fxLaserBeam4: HSprite = this.fxLaserBeam;
-            var alpha3: Float = fxLaserBeam4.alpha;
-            var var385: Float = 0.0 - this.fxLaserBeam.alpha;
-            fxLaserBeam4.alpha = alpha3 + var385 / 10.0;
+            fxLaserBeam4.alpha = fxLaserBeam4.alpha + (0.0 - this.fxLaserBeam.alpha) / 10.0;
         }
         if (this.mode == en.mob.boss.BCMode.FireWalls) {
             this._level.fx.fireWallPrepare((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.radius * 2.0);

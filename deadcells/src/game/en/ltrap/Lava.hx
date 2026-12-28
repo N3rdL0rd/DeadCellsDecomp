@@ -413,135 +413,79 @@ class Lava extends en.LevelTrap {
         if ((var8 < 0.0 ? -var8 : var8) <= 2.0) {
             while (true) {
                 var var12: LevelMap = (this._level == null ? null : this._level.map);
-                var refCx: Int;
-                refCx = ref.cx;
-                var var50: Int;
-                var50 = ref.cy - 1;
+                var refCx: Int = ref.cx;
+                var var50: Int = ref.cy - 1;
                 if (var12.hasColl(refCx, var50)) {
                     break;
                 }
                 ref.cy--;
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(ref.cx, ref.cy, 10) : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var71 in 0...dhElementsCount) {
-            var var149: Bool;
-            if (!dh.all[var71].out) {
-                var item2: h2d.col.IPoint;
-                item2 = dh.all[var71].item;
-                var var27: Bool;
-                if (item2.y < this.cy) {
-                    var var84: LevelMap = (this._level == null ? null : this._level.map);
-                    var x3: Int;
-                    x3 = item2.x;
-                    var var88: Int;
-                    var88 = item2.y + 1;
-                    var27 = var84.hasColl(x3, var88);
-                } else {
-                    var27 = false;
-                }
-                var var124: Bool;
-                if (var27) {
-                    var var104: LevelMap = (this._level == null ? null : this._level.map);
-                    var x4: Int;
-                    x4 = item2.x;
-                    var y3: Int;
-                    y3 = item2.y;
-                    var124 = !(var104.hasColl(x4, y3));
-                } else {
-                    var124 = false;
-                }
-                var var146: Bool;
-                if (var124) {
-                    var var126: LevelMap = (this._level == null ? null : this._level.map);
-                    var var133: Int;
-                    var133 = item2.x + item2.y * var126.wid;
-                    var var31: Bool;
-                    if (var133 >= var126.fastSpots.length) {
-                        var31 = false;
-                    } else {
-                        var var32: SpotFlags;
-                        var32 = var126.fastSpots[var133];
-                        var spotK: Int = 27;
-                        if (var32 != null && (spotK > 31 ? var32.high : var32.low) & 1 << spotK != 0) { var31 = true; } else { var31 = false; }
-                    }
-                    var146 = !var31;
-                } else {
-                    var146 = false;
-                }
-                var149 = !var146;
+        var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(ref.cx, ref.cy, 10) : Array<h2d.col.IPoint>));
+        dh.keepOnly(function(element1) {
+            var var27: Bool;
+            if (element1.y < this.cy) {
+                var var84: LevelMap = (this._level == null ? null : this._level.map);
+                var x3: Int = element1.x;
+                var var88: Int = element1.y + 1;
+                var27 = var84.hasColl(x3, var88);
             } else {
-                var149 = false;
+                var27 = false;
             }
-            if (var149) {
-                dh.all[var71].out = true;
+            var var124: Bool;
+            if (var27) {
+                var var104: LevelMap = (this._level == null ? null : this._level.map);
+                var x4: Int = element1.x;
+                var y3: Int = element1.y;
+                var124 = !(var104.hasColl(x4, y3));
+            } else {
+                var124 = false;
             }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var159 in 0...dhElementsCount2) {
-            if (!dh.all[var159].out) {
-                if ((dh.all[var159].item : h2d.col.IPoint).y == this.cy - 1) {
-                    dh.all[var159].out = true;
-                }
-            }
-        }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var185 in 0...dhElementsCount3) {
-            if (!dh.all[var185].out) {
-                var var194: tool.DecisionHelper.DecisionElement;
-                var194 = dh.all[var185];
-                var score2: Float;
-                score2 = var194.score;
-                var item3: h2d.col.IPoint;
-                item3 = dh.all[var185].item;
-                var x2: Null<Float>;
-                x2 = (item3.x : Float);
-                var y2: Null<Float>;
-                y2 = (item3.y : Float);
-                var var217: Float;
-                if (null != null) {
-                    var refCx2: Float;
-                    refCx2 = ref.cx;
-                    var refCy: Float;
-                    refCy = ref.cy;
-                    var cx2: Float;
-                    cx2 = null.cx;
-                    var cy2: Float;
-                    cy2 = null.cy;
-                    var217 = Math.sqrt((refCx2 - cx2) * (refCx2 - cx2) + (refCy - cy2) * (refCy - cy2));
+            var var146: Bool;
+            if (var124) {
+                var var126: LevelMap = (this._level == null ? null : this._level.map);
+                var var133: Int = element1.x + element1.y * var126.wid;
+                var var31: Bool;
+                if (var133 >= var126.fastSpots.length) {
+                    var31 = false;
                 } else {
-                    var refCx3: Float;
-                    refCx3 = ref.cx;
-                    var refCy2: Float;
-                    refCy2 = ref.cy;
-                    var var222: Float;
-                    var222 = cast(x2, Float);
-                    var var223: Float;
-                    var223 = cast(y2, Float);
-                    var217 = Math.sqrt((refCx3 - var222) * (refCx3 - var222) + (refCy2 - var223) * (refCy2 - var223));
+                    var var32: SpotFlags = var126.fastSpots[var133];
+                    var spotK: Int = 27;
+                    if (var32 != null && (spotK > 31 ? var32.high : var32.low) & 1 << spotK != 0) { var31 = true; } else { var31 = false; }
                 }
-                var194.score = score2 + -var217 * 0.3;
+                var146 = !var31;
+            } else {
+                var146 = false;
             }
-        }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var237 in 0...dhElementsCount4) {
-            if (!dh.all[var237].out) {
-                var item4: h2d.col.IPoint;
-                item4 = dh.all[var237].item;
-                var var254: Float;
-                var254 = e.cx + e.xr;
-                var var262: Float;
-                var262 = e.cy + e.yr - 0.020833333333333332 * e.hei;
-                var var266: Float;
-                var266 = item4.x + 0.5;
-                var var270: Float;
-                var270 = item4.y + 0.5;
-                var var273: tool.DecisionHelper.DecisionElement;
-                var273 = dh.all[var237];
-                var273.score += -Math.sqrt((var254 - var266) * (var254 - var266) + (var262 - var270) * (var262 - var270)) * 0.1;
+            return var146;
+        });
+        dh.remove(function(element2) return element2.y == this.cy - 1);
+        dh.score(function(element3) {
+            var x2: Null<Float> = (element3.x : Float);
+            var y2: Null<Float> = (element3.y : Float);
+            var var217: Float;
+            if (null != null) {
+                var refCx2: Float = ref.cx;
+                var refCy: Float = ref.cy;
+                var cx2: Float = null.cx;
+                var cy2: Float = null.cy;
+                var217 = Math.sqrt((refCx2 - cx2) * (refCx2 - cx2) + (refCy - cy2) * (refCy - cy2));
+            } else {
+                var refCx3: Float = ref.cx;
+                var refCy2: Float = ref.cy;
+                var var222: Float = cast(x2, Float);
+                var var223: Float = cast(y2, Float);
+                var217 = Math.sqrt((refCx3 - var222) * (refCx3 - var222) + (refCy2 - var223) * (refCy2 - var223));
             }
-        }
+            return -var217 * 0.3;
+        });
+        dh.score(function(element4) {
+            var var254: Float = e.cx + e.xr;
+            var var262: Float = e.cy + e.yr - 0.020833333333333332 * e.hei;
+            var var266: Float = element4.x + 0.5;
+            var var270: Float = element4.y + 0.5;
+            return -Math.sqrt((var254 - var266) * (var254 - var266) + (var262 - var270) * (var262 - var270)) * 0.1;
+        });
         return cast dh.getBest();
     }
 

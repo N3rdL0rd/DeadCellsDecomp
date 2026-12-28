@@ -79,38 +79,15 @@ class Shocker extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUseOn = function(e: Entity): Bool {
-        var var2: LevelMap = (this._level == null ? null : this._level.map);
-        var eCx: Int = e.cx;
-        var eCy: Int = e.cy;
-        if (var2.hasColl(eCx, eCy) && !this.sightCheckCase(e.cx, e.cy - 1, false, null)) {
-            return this.sightCheckCase(e.cx, e.cy + 1, false, null);
+        if ((this._level == null ? null : this._level.map).hasColl(e.cx, e.cy) && !this.sightCheckCase(e.cx, e.cy - 1, (null : Null<Int>))) {
+            return this.sightCheckCase(e.cx, e.cy + 1, (null : Null<Int>));
         }
         return true;
     };
         atk.dynOnChargeStart = () -> {
-        var cdInst: tool.Cooldown.CdInst;
         atk.playChargeSfx(null, this.isAlive, false, 0.2, null);
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        var cd2: tool.Cooldown = this.cd;
-        var var38: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2113929216);
-        if (get2 == null || !(var38 < get2.frames) || !false) {
-            if (var38 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var38;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-2113929216, var38);
-                    cd2.fastCheck.set(-2113929216, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd._setF(-2113929216, 99999.0 * this.cd.baseFps, false);
         return;
     };
         atk.dynOnCharging = (this_) -> {
@@ -139,11 +116,14 @@ class Shocker extends en.Mob {
         var var113: Float = var105 + ((((glowOuterColor2 >>> 8 & 255 : UInt))) - var105) * this_;
         var var116: Float = (glowInnerColor2 & 255 : UInt);
         var var27: Float = var116 + (((glowOuterColor2 & 255 : UInt)) - var116) * this_;
-        var var142: Int = Std.int((var100 > 0.0 ? var100 + 0.5 : (var100 < 0.0 ? var100 - 0.5 : 0.0))) << 16 | Std.int((var113 > 0.0 ? var113 + 0.5 : (var113 < 0.0 ? var113 - 0.5 : 0.0))) << 8 | Std.int((var27 > 0.0 ? var27 + 0.5 : (var27 < 0.0 ? var27 - 0.5 : 0.0)));
-        this.setGlowColor(var142, null, null, null);
+        this.setGlowColor(Std.int((var100 > 0.0 ? var100 + 0.5 : (var100 < 0.0 ? var100 - 0.5 : 0.0))) << 16 | Std.int((var113 > 0.0 ? var113 + 0.5 : (var113 < 0.0 ? var113 - 0.5 : 0.0))) << 8 | Std.int((var27 > 0.0 ? var27 + 0.5 : (var27 < 0.0 ? var27 - 0.5 : 0.0))), null, null, null);
         return;
     };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28692(__ClosureCtx_14046.Ctx(inf, atk, this), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+            this.spr.get_anim().stopWithStateAnims();
+            atk.playReleaseSfx(null, null);
+            this.cd._setF(-2116026368, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+        };
         this.hitArea = new tool.Area(cast(inf.props.distance, Float) * 24.0, null);
         this.hitArea.setRelativePos(this, 0.0, 0.0);
     }

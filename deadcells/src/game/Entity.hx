@@ -4179,10 +4179,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         Bresenham.iterateDisc(this.cx, this.cy, r, (this_, x) -> {
         var var11: LevelMap;
         var var67: Bool;
-        var var106: Float;
-        var var116: Float;
-        var var119: Float;
-        var var121: Float;
         var var4: LevelMap = (this._level == null ? null : this._level.map);
         if (var4.hasColl(this_, x + 1)) {
             if (this._level == null) {
@@ -4200,11 +4196,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var var83: Float = this_ + 0.5;
             var var85: Float = x + 0.5;
             if (Math.sqrt((var71 - var83) * (var71 - var83) + (var80 - var85) * (var80 - var85)) < r * 0.5 || Std.random(100) < 50) {
-                if (this.sightCheckCase(this_, x, false, null)) {
-                    var106 = this.cx + this.xr;
-                    var116 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                    var119 = this_ + 0.5;
-                    var121 = x + 0.5;
+                if (this.sightCheckCase(this_, x, (null : Null<Int>))) {
+                    var var106: Float = this.cx + this.xr;
+                    var var116: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var var119: Float = this_ + 0.5;
+                    var var121: Float = x + 0.5;
                     this._level.addAreaAffectS(this_, x, 4.0 + 6.0 * (1.0 - Math.sqrt((var106 - var119) * (var106 - var119) + (var116 - var121) * (var116 - var121)) / r), 88, 2.0, 15.0, null);
                 }
             }

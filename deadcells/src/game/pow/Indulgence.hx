@@ -613,16 +613,16 @@ class Indulgence extends Power {
     }
 
     public function getTarget(): en.Mob {
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var12 in 0...dhElementsCount) {
-            var dhAll: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll = cast dh.all;
             var var730: Bool;
             if (!dh.all[var12].out) {
-                var dhAll2: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll2 = cast dh.all;
-                var var81: tool.DecisionHelper.DecisionElement;
+                var var81: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var81 = dh.all[var12];
                 var item3: Dynamic;
                 item3 = var81.item;
@@ -1324,19 +1324,19 @@ class Indulgence extends Power {
                 var730 = false;
             }
             if (var730) {
-                var dhAll3: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll3 = cast dh.all;
                 dh.all[var12].out = true;
             }
         }
         var dhElementsCount2: Int = dh.elementsCount;
         for (var740 in 0...dhElementsCount2) {
-            var dhAll4: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll4 = cast dh.all;
             if (!dh.all[var740].out) {
-                var dhAll5: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll5 = cast dh.all;
-                var var749: tool.DecisionHelper.DecisionElement;
+                var var749: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var749 = dh.all[var740];
                 var item4: Dynamic;
                 item4 = var749.item;
@@ -1344,9 +1344,9 @@ class Indulgence extends Power {
                 item5 = var749.item;
                 var owner4: Entity;
                 owner4 = this.owner;
-                var dhAll6: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll6 = cast dh.all;
-                var var757: tool.DecisionHelper.DecisionElement;
+                var var757: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var757 = dh.all[var740];
                 var score2: Float;
                 score2 = var757.score;
@@ -1377,12 +1377,12 @@ class Indulgence extends Power {
         }
         var dhElementsCount3: Int = dh.elementsCount;
         for (var779 in 0...dhElementsCount3) {
-            var dhAll7: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll7 = cast dh.all;
             if (!dh.all[var779].out) {
-                var dhAll8: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll8 = cast dh.all;
-                var var788: tool.DecisionHelper.DecisionElement;
+                var var788: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var788 = dh.all[var779];
                 var item6: Dynamic;
                 item6 = var788.item;
@@ -1390,9 +1390,9 @@ class Indulgence extends Power {
                 item7 = var788.item;
                 var owner5: Entity;
                 owner5 = this.owner;
-                var dhAll9: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll9 = cast dh.all;
-                var var796: tool.DecisionHelper.DecisionElement;
+                var var796: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var796 = dh.all[var779];
                 var score3: Float;
                 score3 = var796.score;
@@ -1423,18 +1423,18 @@ class Indulgence extends Power {
         }
         var dhElementsCount4: Int = dh.elementsCount;
         for (var818 in 0...dhElementsCount4) {
-            var dhAll10: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll10: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll10 = cast dh.all;
             if (!dh.all[var818].out) {
-                var dhAll11: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll11: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll11 = cast dh.all;
-                var var827: tool.DecisionHelper.DecisionElement;
+                var var827: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var827 = dh.all[var818];
                 var score4: Float;
                 score4 = var827.score;
-                var dhAll12: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll12: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll12 = cast dh.all;
-                var var72: tool.DecisionHelper.DecisionElement;
+                var var72: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var72 = dh.all[var818];
                 var item8: Dynamic;
                 item8 = var72.item;
@@ -1443,18 +1443,18 @@ class Indulgence extends Power {
         }
         var dhElementsCount5: Int = dh.elementsCount;
         for (var842 in 0...dhElementsCount5) {
-            var dhAll13: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll13: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll13 = cast dh.all;
             if (!dh.all[var842].out) {
-                var dhAll14: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll14: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll14 = cast dh.all;
-                var var851: tool.DecisionHelper.DecisionElement;
+                var var851: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var851 = dh.all[var842];
                 var score5: Float;
                 score5 = var851.score;
-                var dhAll15: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll15: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll15 = cast dh.all;
-                var var857: tool.DecisionHelper.DecisionElement;
+                var var857: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var857 = dh.all[var842];
                 var item9: Dynamic;
                 item9 = var857.item;
@@ -1463,18 +1463,18 @@ class Indulgence extends Power {
         }
         var dhElementsCount6: Int = dh.elementsCount;
         for (var867 in 0...dhElementsCount6) {
-            var dhAll16: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll16: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll16 = cast dh.all;
             if (!dh.all[var867].out) {
-                var dhAll17: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll17: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll17 = cast dh.all;
-                var var876: tool.DecisionHelper.DecisionElement;
+                var var876: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var876 = dh.all[var867];
                 var score6: Float;
                 score6 = var876.score;
-                var dhAll18: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll18: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll18 = cast dh.all;
-                var var882: tool.DecisionHelper.DecisionElement;
+                var var882: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var882 = dh.all[var867];
                 var item10: Dynamic;
                 item10 = var882.item;
@@ -1483,18 +1483,18 @@ class Indulgence extends Power {
         }
         var dhElementsCount7: Int = dh.elementsCount;
         for (var893 in 0...dhElementsCount7) {
-            var dhAll19: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll19: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll19 = cast dh.all;
             if (!dh.all[var893].out) {
-                var dhAll20: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll20: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll20 = cast dh.all;
-                var var902: tool.DecisionHelper.DecisionElement;
+                var var902: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var902 = dh.all[var893];
                 var score7: Float;
                 score7 = var902.score;
-                var dhAll21: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll21: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll21 = cast dh.all;
-                var var908: tool.DecisionHelper.DecisionElement;
+                var var908: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var908 = dh.all[var893];
                 var item11: Dynamic;
                 item11 = var908.item;
@@ -1559,20 +1559,20 @@ class Indulgence extends Power {
         }
         var dhElementsCount8: Int = dh.elementsCount;
         for (var950 in 0...dhElementsCount8) {
-            var dhAll22: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll22: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll22 = cast dh.all;
             if (!dh.all[var950].out) {
-                var dhAll23: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll23: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll23 = cast dh.all;
-                var var959: tool.DecisionHelper.DecisionElement;
+                var var959: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var959 = dh.all[var950];
                 var item13: Dynamic;
                 item13 = var959.item;
                 var item14: en.Mob;
                 item14 = var959.item;
-                var dhAll24: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll24: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll24 = cast dh.all;
-                var var966: tool.DecisionHelper.DecisionElement;
+                var var966: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var966 = dh.all[var950];
                 var score8: Float;
                 score8 = var966.score;
@@ -1591,20 +1591,20 @@ class Indulgence extends Power {
         }
         var dhElementsCount9: Int = dh.elementsCount;
         for (var990 in 0...dhElementsCount9) {
-            var dhAll25: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll25: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll25 = cast dh.all;
             if (!dh.all[var990].out) {
-                var dhAll26: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll26: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll26 = cast dh.all;
-                var var999: tool.DecisionHelper.DecisionElement;
+                var var999: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var999 = dh.all[var990];
                 var item15: Dynamic;
                 item15 = var999.item;
                 var item16: en.Mob;
                 item16 = var999.item;
-                var dhAll27: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll27: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll27 = cast dh.all;
-                var var1006: tool.DecisionHelper.DecisionElement;
+                var var1006: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var1006 = dh.all[var990];
                 var score9: Float;
                 score9 = var1006.score;

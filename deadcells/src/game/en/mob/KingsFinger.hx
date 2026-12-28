@@ -162,13 +162,11 @@ class KingsFinger extends en.Mob {
         }
         play2.stopOnLastFrame();
         atk.playChargeSfx(null, null);
-        var var54: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
-        this.setAffectS(96, 0.2, var54, null);
+        this.setAffectS(96, 0.2, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
         return;
     };
         atk.dynOnCharging = function(r: Float) {
         var var17: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         this.lookAtDelayed(this.aTarget);
         this.setAffectS(96, 0.1, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
         var arg0Cd: tool.Cooldown = this.cd;
@@ -189,7 +187,7 @@ class KingsFinger extends en.Mob {
                     if (get2 != null) {
                         get2.frames = var40;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(1851785216, var40);
+                        var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1851785216, var40);
                         arg0Cd.fastCheck.set(1851785216, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -207,9 +205,6 @@ class KingsFinger extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = () -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var75: Float;
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(cast(inf.props.x, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
@@ -224,7 +219,7 @@ class KingsFinger extends en.Mob {
                 if (get2 != null) {
                     get2.frames = var24;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(134217728, var24);
+                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(134217728, var24);
                     cd2.fastCheck.set(134217728, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -244,20 +239,14 @@ class KingsFinger extends en.Mob {
                 if (get3 != null) {
                     get3.frames = var48;
                 } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1853882368, var48);
+                    var cdInst2: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1853882368, var48);
                     cd3.fastCheck.set(1853882368, cdInst2);
                     cd3.cdList.push(cdInst2);
                 }
             }
         }
         var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(134217728);
-        var var74: en.mob.KingsFinger = this;
-        if (get4 == null) {
-            var75 = 0.0;
-        } else {
-            var75 = get4.frames;
-        }
-        var74.lockAiS(var75 / this.cd.baseFps);
+        this.lockAiS((get4 == null ? 0.0 : get4.frames) / this.cd.baseFps);
         this.setAffectResist(8, 1.0);
         this.removeAllAffects(15);
         return;
@@ -266,8 +255,7 @@ class KingsFinger extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         var propsRange: Float = cast(inf1.props.range, Int);
         var propsRange2: Null<Int> = inf1.props.range;
-        var var49: Null<Float> = (propsRange2 != null ? (cast(propsRange2, Int) : Float) : null);
-        atk1.addFrontRect(propsRange, 3.0, var49, null, null);
+        atk1.addFrontRect(propsRange, 3.0, ((propsRange2 != null ? (cast(propsRange2, Int) : Float) : null) : Null<Float>), null, null);
         atk1.canUse = function(): Bool {
         if (this.aTarget.get_pf() == this.get_pf()) {
             return !this.cd.fastCheck.exists(2067791872);
@@ -285,38 +273,25 @@ class KingsFinger extends en.Mob {
         return;
     };
         atk1.dynOnAttackAnim = () -> {
-        var var44: Int;
         var var76: Float;
-        var var82: Float;
         var var85: Int;
-        var pf: Platform;
-        var var93: Float;
-        var cdInst: tool.Cooldown.CdInst;
         this.setDepth(Const.DP_FOREGROUND);
         var aTarget2: Entity = this.aTarget;
-        if (aTarget2 == null) {
-            var44 = this.dir;
-        } else {
-            var var48: Float = this.cx + this.xr;
-            var44 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var48 * 24.0 ? -1 : 1);
-        }
-        var propsMove: Float = cast(inf1.props.move, Float);
-        var var58: Float = var44 * propsMove;
-        var life2: Int = this.life;
-        if (life2 > 0 && !this.destroyed) {
+        var var58: Float = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf1.props.move, Float);
+        if (this.life > 0 && !this.destroyed) {
             var var63: Int = (var58 > 0.0 ? 1 : -1);
             var var73: Float = 0.5 + (this.dx + this.bdx + (var58 < 0.0 ? -var58 : var58)) * 5.0;
             if (this.get_pf() == null) {
                 var76 = 0.0;
             } else {
-                var82 = this.cx + this.xr;
+                var var82: Float = this.cx + this.xr;
                 if (var63 == -1) {
                     var85 = this.get_pf().left;
                 } else {
-                    pf = this.get_pf();
+                    var pf: Platform = this.get_pf();
                     var85 = pf.left + pf.wid - 1 + 1;
                 }
-                var93 = var82 - var85;
+                var var93: Float = var82 - var85;
                 var76 = (var93 < 0.0 ? -var93 : var93);
             }
             if (var73 < var76) {
@@ -345,7 +320,7 @@ class KingsFinger extends en.Mob {
                 if (get2 != null) {
                     get2.frames = var143;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(2069889024, var143);
+                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(2069889024, var143);
                     cd2.fastCheck.set(2069889024, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -355,7 +330,6 @@ class KingsFinger extends en.Mob {
         return;
     };
         atk1.dynOnChargeComplete = () -> {
-        var var27: LevelMap;
         var fx2: Fx = this._level.fx;
         var var30: Float = this.cx + this.xr;
         var var37: Float = this.cy + this.yr;
@@ -363,19 +337,8 @@ class KingsFinger extends en.Mob {
         var castSpeed: Float = atk1.getCastSpeed();
         this.atkFx = fx2.playEnmAnim("fxFotkStomp", var30 * 24.0, var37 * 24.0, dir2, cast 1, castSpeed, null);
         this.setDepth(Const.DP_ROOM_MAIN);
-        var var45: en.mob.KingsFinger = this;
-        var var22: en.mob.KingsFinger = this;
-        var var23: en.mob.KingsFinger = this;
-        var cx2: Float = this.cx;
-        var var51: Float = this.dir * cast(inf1.props.x, Float);
-        var45.stompLeft = var22.stompRight = var23.stompStart = cx2 + var51;
-        var var53: en.mob.KingsFinger = this;
-        if (this._level == null) {
-            var27 = null;
-        } else {
-            var27 = this._level.map;
-        }
-        var53.stompY = var27.getGroundY(this.cx, this.cy);
+        this.stompLeft = this.stompRight = this.stompStart = (this.cx : Float) + (this.dir * cast(inf1.props.x, Float));
+        this.stompY = (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy);
         return;
     };
         atk1.dynOnInterrupt = function(r: Float) {
@@ -390,17 +353,13 @@ class KingsFinger extends en.Mob {
         atk2.canUse = () -> this.aTarget.get_pf() == this.get_pf();
         atk2.dynOnChargeStart = () -> {
         var var4: Int;
-        var var63: Int;
-        var var69: Float;
-        var var80: Int;
         var var12: Bool;
         var cdInst: tool.Cooldown.CdInst;
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
             var4 = this.dir;
         } else {
-            var var40: Float = this.cx + this.xr;
-            var4 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var40 * 24.0 ? -1 : 1);
+            var4 = ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
         }
         var var48: Int = (var4 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var48) {
@@ -411,23 +370,12 @@ class KingsFinger extends en.Mob {
             var pf: Platform = this.get_pf();
             var cx2: Int = this.cx;
             var aTarget3: Entity = this.aTarget;
-            if (aTarget3 == null) {
-                var63 = this.dir;
-            } else {
-                var69 = this.cx + this.xr;
-                var63 = ((aTarget3.cx + aTarget3.xr) * 24.0 < var69 * 24.0 ? -1 : 1);
-            }
-            if (-var63 == -1) {
-                var80 = cx2 - pf.left;
-            } else {
-                var80 = pf.left + pf.wid - 1 - cx2;
-            }
-            var12 = var80 >= 5;
+            var12 = (-(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2) >= 5;
         } else {
             var12 = false;
         }
         if (var12) {
-            this.cd._setS(2067791872, cast(inf2.props.duration, Float), false);
+            this.cd._setF(2067791872, cast(inf2.props.duration, Float) * this.cd.baseFps, false);
             this.lookAt(this.aTarget);
             var play2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
             if (!play2.destroyed && play2.stack.length > 0) {
@@ -445,18 +393,13 @@ class KingsFinger extends en.Mob {
     };
         atk2.dynOnChargeComplete = () -> {
         var var4: Int;
-        var var54: Int;
         var var95: Float;
-        var var101: Float;
         var var104: Int;
-        var pf: Platform;
-        var var112: Float;
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
             var4 = this.dir;
         } else {
-            var var36: Float = this.cx + this.xr;
-            var4 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var36 * 24.0 ? -1 : 1);
+            var4 = ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
         }
         var var44: Int = (var4 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var44) {
@@ -464,30 +407,22 @@ class KingsFinger extends en.Mob {
         }
         this.dir = var44;
         var aTarget3: Entity = this.aTarget;
-        if (aTarget3 == null) {
-            var54 = this.dir;
-        } else {
-            var var60: Float = this.cx + this.xr;
-            var54 = ((aTarget3.cx + aTarget3.xr) * 24.0 < var60 * 24.0 ? -1 : 1);
-        }
-        var propsMove: Float = cast(inf2.props.move, Float);
-        var var72: Float = -var54 * propsMove;
+        var var72: Float = -(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.move, Float);
         var var77: Float = -cast(inf2.props.height, Float);
-        var life2: Int = this.life;
-        if (life2 > 0 && !this.destroyed) {
+        if (this.life > 0 && !this.destroyed) {
             var var82: Int = (var72 > 0.0 ? 1 : -1);
             var var92: Float = 0.5 + (this.dx + this.bdx + (var72 < 0.0 ? -var72 : var72)) * 5.0;
             if (this.get_pf() == null) {
                 var95 = 0.0;
             } else {
-                var101 = this.cx + this.xr;
+                var var101: Float = this.cx + this.xr;
                 if (var82 == -1) {
                     var104 = this.get_pf().left;
                 } else {
-                    pf = this.get_pf();
+                    var pf: Platform = this.get_pf();
                     var104 = pf.left + pf.wid - 1 + 1;
                 }
-                var112 = var101 - var104;
+                var var112: Float = var101 - var104;
                 var95 = (var112 < 0.0 ? -var112 : var112);
             }
             if (var92 < var95) {

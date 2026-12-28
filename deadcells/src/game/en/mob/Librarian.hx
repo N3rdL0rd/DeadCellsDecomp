@@ -1097,8 +1097,7 @@ class Librarian extends en.Mob {
                 super.removeAllAffects(5);
                 this.spr.get_anim().stopWithStateAnims();
                 this.laserBeamSkill.startCooldown(null);
-                var laserBeamSkill3: OldSkill;
-                laserBeamSkill3 = this.laserBeamSkill;
+                var laserBeamSkill3: OldSkill = this.laserBeamSkill;
                 laserBeamSkill3.coolDownF *= 4.0;
                 if (this.fxPentacle != null) {
                     this.fxPentacle.kill();
@@ -1107,7 +1106,7 @@ class Librarian extends en.Mob {
             }
         } else {
             var var21: Bool;
-            if (!this.isUsingLasers && !(0.0 < this.laserBeamSkill.coolDownF) && this.aTarget != null) {
+            if (!this.isUsingLasers && !(this.laserBeamSkill.coolDownF > 0.0) && this.aTarget != null) {
                 if (this.aTarget.inSanctuaryRoom(null)) {
                     var var18: Room;
                     if (this._level == null) {
@@ -1116,8 +1115,7 @@ class Librarian extends en.Mob {
                         var var20: LevelMap = (this._level == null ? null : this._level.map);
                         var18 = var20.getRoomAt(this.cx, this.cy);
                     }
-                    var aTarget3: Entity;
-                    aTarget3 = this.aTarget;
+                    var aTarget3: Entity = this.aTarget;
                     var var22: Room;
                     if (aTarget3._level == null) {
                         var22 = null;
@@ -1125,7 +1123,7 @@ class Librarian extends en.Mob {
                         var var84: LevelMap = (aTarget3._level == null ? null : aTarget3._level.map);
                         var22 = var84.getRoomAt(aTarget3.cx, aTarget3.cy);
                     }
-                    var21 = var18 == var22;
+                    var21 = var22 == var18;
                 } else {
                     var21 = true;
                 }
@@ -1145,69 +1143,32 @@ class Librarian extends en.Mob {
                         var108 = -1;
                     } else {
                         var var110: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx2: Int;
-                        cx2 = this.cx;
-                        var cy2: Int;
-                        cy2 = this.cy;
+                        var cx2: Int = this.cx;
+                        var cy2: Int = this.cy;
                         var var118: Int = (cx2 >= 0 && cx2 < var110.wid && cy2 >= 0 && cy2 < var110.hei ? var110.cellToRoom[cx2 + cy2 * var110.wid] : -1);
                         var108 = var118;
                     }
-                    var dh: tool.DecisionHelper;
-                    dh = new tool.DecisionHelper((cast this._level.map.getRoomPlatforms(var108, false) : Array<Dynamic>));
-                    var dhElementsCount: Int;
-                    dhElementsCount = dh.elementsCount;
-                    for (var126 in 0...dhElementsCount) {
-                        if (!dh.all[var126].out) {
-                            var var132: tool.DecisionHelper.DecisionElement;
-                            var132 = dh.all[var126];
-                            var score2: Float;
-                            score2 = var132.score;
-                            var item2: Platform;
-                            item2 = dh.all[var126].item;
-                            var var148: Float;
-                            var148 = Std.int(item2.left + item2.wid * 0.5);
-                            var var151: Float;
-                            var151 = this.cx + this.xr;
-                            var var157: Float;
-                            var157 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                            var var159: Float;
-                            var159 = var148 + 0.5;
-                            var var162: Float;
-                            var162 = item2.walkY + 0.5;
-                            var132.score = score2 + -Math.sqrt((var151 - var159) * (var151 - var159) + (var157 - var162) * (var157 - var162));
-                        }
-                    }
-                    var dhElementsCount2: Int;
-                    dhElementsCount2 = dh.elementsCount;
-                    for (var172 in 0...dhElementsCount2) {
-                        if (!dh.all[var172].out) {
-                            var var181: tool.DecisionHelper.DecisionElement;
-                            var181 = dh.all[var172];
-                            var181.score += (dh.all[var172].item : Platform).wid;
-                        }
-                    }
-                    var dhElementsCount3: Int;
-                    dhElementsCount3 = dh.elementsCount;
-                    for (var197 in 0...dhElementsCount3) {
-                        if (!dh.all[var197].out) {
-                            var item3: Platform;
-                            item3 = dh.all[var197].item;
-                            var var213: Int;
-                            var213 = this.cy - item3.walkY;
-                            var var215: tool.DecisionHelper.DecisionElement;
-                            var215 = dh.all[var197];
-                            var215.score += -((var213 < 0 ? -var213 : var213) + (this.cy >= item3.walkY ? 5 : 0));
-                        }
-                    }
+                    var dh: tool.DecisionHelper<Platform> = new tool.DecisionHelper<Platform>((cast this._level.map.getRoomPlatforms(var108, false) : Array<Platform>));
+                    dh.score(function(element1) {
+                        var var148: Float = Std.int(element1.left + element1.wid * 0.5);
+                        var var151: Float = this.cx + this.xr;
+                        var var157: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                        var var159: Float = var148 + 0.5;
+                        var var162: Float = element1.walkY + 0.5;
+                        return -Math.sqrt((var151 - var159) * (var151 - var159) + (var157 - var162) * (var157 - var162));
+                    });
+                    dh.score(function(element2) return element2.wid);
+                    dh.score(function(element3) {
+                        var var213: Int = this.cy - element3.walkY;
+                        return -((var213 < 0 ? -var213 : var213) + (this.cy >= element3.walkY ? 5 : 0));
+                    });
                     this.flyOverPf = dh.getBest();
                 }
                 if (this.flyOverPf != null) {
-                    var dest2: tool.FPoint;
-                    dest2 = this.dest;
+                    var dest2: tool.FPoint = this.dest;
                     var var237: Int;
                     if (this.dir == 1) {
-                        var flyOverPf2: Platform;
-                        flyOverPf2 = this.flyOverPf;
+                        var flyOverPf2: Platform = this.flyOverPf;
                         var237 = flyOverPf2.left + flyOverPf2.wid - 1;
                     } else {
                         var237 = this.flyOverPf.left;
@@ -1218,29 +1179,19 @@ class Librarian extends en.Mob {
             } else {
                 this.flyOverPf = null;
                 super.lookAt(this.aTarget);
-                var laserBeamSkill4: OldSkill;
-                laserBeamSkill4 = this.laserBeamSkill;
-                var framesToSec2: Float;
-                framesToSec2 = laserBeamSkill4.framesToSec(laserBeamSkill4.coolDownF);
-                var laserBeamSkill2: OldSkill;
-                laserBeamSkill2 = this.laserBeamSkill;
-                var r: Float;
-                r = framesToSec2 / (laserBeamSkill2.framesToSec(laserBeamSkill2.coolDownMaxF) * 4.0) * 6.28 - 1.57;
+                var laserBeamSkill4: OldSkill = this.laserBeamSkill;
+                var framesToSec2: Float = laserBeamSkill4.framesToSec(laserBeamSkill4.coolDownF);
+                var laserBeamSkill2: OldSkill = this.laserBeamSkill;
+                var r: Float = framesToSec2 / (laserBeamSkill2.framesToSec(laserBeamSkill2.coolDownMaxF) * 4.0) * 6.28 - 1.57;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var range: Float;
-                range = (cast(this._infos.props.range, Float) + Math.random() * (Std.random(2) * 2 - 1)) * 24.0;
-                var dest3: tool.FPoint;
-                dest3 = this.dest;
-                var aTarget4: Entity;
-                aTarget4 = this.aTarget;
-                var var289: Float;
-                var289 = (aTarget4.cx + aTarget4.xr) * 24.0 + range * Math.cos(r);
-                var aTarget2: Entity;
-                aTarget2 = this.aTarget;
-                var var298: Float;
-                var298 = (aTarget2.cy + aTarget2.yr) * 24.0 + range * Math.sin(r);
+                var range: Float = (cast(this._infos.props.range, Float) + Math.random() * (Std.random(2) * 2 - 1)) * 24.0;
+                var dest3: tool.FPoint = this.dest;
+                var aTarget4: Entity = this.aTarget;
+                var var289: Float = (aTarget4.cx + aTarget4.xr) * 24.0 + range * Math.cos(r);
+                var aTarget2: Entity = this.aTarget;
+                var var298: Float = (aTarget2.cy + aTarget2.yr) * 24.0 + range * Math.sin(r);
                 dest3.x = var289;
                 dest3.y = var298;
             }

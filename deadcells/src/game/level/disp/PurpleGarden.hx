@@ -568,7 +568,32 @@ class PurpleGarden extends BiomeDisp {
         var width: Int = xmax - xmin + 1;
         var margin: Int = 2;
         var padding: Int = 4;
-        this.fillHorizontalCentered(width, margin, padding, xmin, ymax, 0.5, 1.0, 0.9, ["columnTileBase"], setFlags, abortFlags, requiredFlags, group, (function(__a0: String, __a1: Int, __a2: Int, __a3: Int, __a4: Int): Void { __anon_33178(ymin, setFlags, abortFlags, group, this, __a0, __a1, __a2, __a3, __a4); }));
+        this.fillHorizontalCentered(width, margin, padding, xmin, ymax, 0.5, 1.0, 0.9, ["columnTileBase"], setFlags, abortFlags, requiredFlags, group, (function(__a0: String, __a1: Int, __a2: Int, __a3: Int, __a4: Int): Void {
+            var tileTop: h2d.Tile = group.getTile("columnTileTop", 0, 0.5, 1.0, TileFlipMode.None, Main.ME != null && Main.ME.options.noBlood == false);
+            var curPixY: Int = __a2 - __a4;
+            var nTry: Int = 0;
+            while ((curPixY - tileTop.height) > ymin * 24 && nTry < 100) {
+                var var55: StaticGeometryGroup = group;
+                var var31: PurpleGarden = this;
+                var rng2: Rand = var31.rng;
+                var tile: h2d.Tile = var55.getTileRandom("columnTile", 0.5, 1.0, var31.rng.random, TileFlipMode.None, Main.ME != null && Main.ME.options.noBlood == false);
+                nTry++;
+                var tileHeight: Int;
+                tileHeight = tile.height;
+                var var70: Int;
+                var70 = curPixY - tileTop.height;
+                if (var70 - ymin * 24 >= tileHeight) {
+                    var var74: PurpleGarden = this;
+                    var74.addPixelTile(group, tile, (__a1), (curPixY), setFlags, abortFlags, null, null, null, null);
+                    curPixY -= tile.height;
+                }
+            }
+            if (nTry >= 100) {
+                tool.log.LogUtils.logWarning("Number of tries over 100 in column placement for seed " + this.level.map.seed, cast { fileName: "src/level/disp/PurpleGarden.hx", lineNumber: 309, className: "level.disp.PurpleGarden", methodName: "addColumnsInArea" });
+            }
+            var var90: PurpleGarden = this;
+            var90.addPixelTile(group, tileTop, __a1, curPixY, setFlags, (abortFlags), null, null, null, null);
+        }));
     }
 
     public function addAlcoves(z: DecoZone): Void {

@@ -69,10 +69,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             } else {
                 var7 = get2.frames;
             }
-        } else {
-            return false;
+            return var7 / this.cd.baseFps >= 0.1;
         }
-        return var7 / this.cd.baseFps >= 0.1;
+        return false;
     });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get3: LevelMap;
@@ -87,75 +86,16 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var var53: Int;
         var var54: Int;
         var var71: Bool;
-        if (this._level != null) {
-            if (this._level == null) {
-                get3 = null;
-            } else {
-                get3 = this._level.map;
-            }
-            if (get3 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
-                }
-            } else {
-                var18 = false;
-            }
-        } else {
-            var18 = false;
-        }
+        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!var18) {
             var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
-        } else {
-            return false;
+            return !var71;
         }
-        return !var71;
+        return false;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
         var var8: Float;
         var var7: Bool;
-        var var20: Array<Dynamic>;
         if (this.cd.fastCheck.exists(780140544)) {
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(780140544);
             if (get2 == null) {
@@ -168,11 +108,10 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var7 = false;
         }
         if (!var7) {
-            var20 = this.affects[8];
-        } else {
-            return true;
+            var var20 = this.affects[8];
+            return var20.length > 0 && this.getHighestAffectDurationS(8) > 0.15;
         }
-        return var20.length > 0 && this.getHighestAffectDurationS(8) > 0.15;
+        return true;
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get3: LevelMap;
@@ -186,64 +125,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var var51: LevelMap;
         var var53: Int;
         var var54: Int;
-        if (this._level != null) {
-            if (this._level == null) {
-                get3 = null;
-            } else {
-                get3 = this._level.map;
-            }
-            if (get3 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
-                }
-            } else {
-                var18 = false;
-            }
-        } else {
-            var18 = false;
-        }
+        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (var18) {
             return this.cd.fastCheck.exists(65011712);
         }
@@ -271,8 +153,8 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var var114: Float;
         var var127: Float;
         var var135: Bool;
-        var var138: tool.DecisionHelper.DecisionElement;
-        var var155: tool.DecisionHelper.DecisionElement;
+        var var138: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var155: tool.DecisionHelper.DecisionElement<Dynamic>;
         var score2: Float;
         var item3: { var x: Int; var y: Int; };
         var var43: LevelMap;
@@ -284,8 +166,8 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var var231: Float;
         var var235: Float;
         var var239: Float;
-        var var242: tool.DecisionHelper.DecisionElement;
-        var var274: tool.DecisionHelper.DecisionElement;
+        var var242: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var274: tool.DecisionHelper.DecisionElement<Dynamic>;
         var room: Room;
         var var284: LevelMap;
         if (this.cd.fastCheck.exists(1551892480)) {
@@ -320,7 +202,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 pts = cast pts.concat(var15);
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         for (var96 in 0...(dh.elementsCount)) {
             if (!dh.all[var96].out) {
                 item2 = dh.all[var96].item;
@@ -533,7 +415,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         this.chargingSkill.canUse = () -> this.parent.affects[48].length <= 0;
         this.chargingSkill.lockControlsAfterUseS = 0.0;
         this.chargingSkill.dynOnChargeStart = () -> {
-        var var56: tool.DecisionHelper.DecisionElement;
+        var var56: tool.DecisionHelper.DecisionElement<Dynamic>;
         var score2: Float;
         var item2: en.Mob;
         var parent2: Entity;
@@ -546,10 +428,10 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var var96: Float;
         var var108: Float;
         var var125: Float;
-        var var144: tool.DecisionHelper.DecisionElement;
-        var var170: tool.DecisionHelper.DecisionElement;
-        var var197: tool.DecisionHelper.DecisionElement;
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.getDangerousMobs() : Array<Dynamic>));
+        var var144: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var170: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var197: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.getDangerousMobs() : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var8 in 0...dhElementsCount) {
             if (!dh.all[var8].out) {

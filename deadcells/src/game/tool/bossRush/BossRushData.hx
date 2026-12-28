@@ -1580,7 +1580,8 @@ class BossRushData implements hxbit.Serializable {
                         var57 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                                        e0 = { idx: var57, unlock: __ctx.input.get(__ctx.inPos++) != 0 };
+                                        var sequenceTrigger: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+                                        e0 = { idx: var57, unlock: sequenceTrigger };
                 }
                 var8[var11] = e0;
             }
@@ -1673,7 +1674,8 @@ class BossRushData implements hxbit.Serializable {
                         var228 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                                        e01 = { idx: var228, unlock: __ctx.input.get(__ctx.inPos++) != 0 };
+                                        var sequenceTrigger: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+                                        e01 = { idx: var228, unlock: sequenceTrigger };
                     var16 = e01;
                 }
                 var206[var22] = var16;
@@ -1706,7 +1708,8 @@ class BossRushData implements hxbit.Serializable {
                         var284 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                                        e01 = { idx: var284, unlock: __ctx.input.get(__ctx.inPos++) != 0 };
+                                        var sequenceTrigger: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+                                        e01 = { idx: var284, unlock: sequenceTrigger };
                     var1610 = e01;
                 }
                 var257[var264] = var1610;
@@ -1739,7 +1742,8 @@ class BossRushData implements hxbit.Serializable {
                         var342 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                                        e01 = { idx: var342, unlock: __ctx.input.get(__ctx.inPos++) != 0 };
+                                        var sequenceTrigger: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+                                        e01 = { idx: var342, unlock: sequenceTrigger };
                     var1611 = e01;
                 }
                 var315[var322] = var1611;
@@ -1772,7 +1776,8 @@ class BossRushData implements hxbit.Serializable {
                         var400 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                                        e01 = { idx: var400, unlock: __ctx.input.get(__ctx.inPos++) != 0 };
+                                        var sequenceTrigger: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+                                        e01 = { idx: var400, unlock: sequenceTrigger };
                     var1612 = e01;
                 }
                 var373[var380] = var1612;
@@ -1805,7 +1810,8 @@ class BossRushData implements hxbit.Serializable {
                         var458 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                                        e01 = { idx: var458, unlock: __ctx.input.get(__ctx.inPos++) != 0 };
+                                        var sequenceTrigger: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+                                        e01 = { idx: var458, unlock: sequenceTrigger };
                     var1613 = e01;
                 }
                 var431[var438] = var1613;
@@ -1838,7 +1844,8 @@ class BossRushData implements hxbit.Serializable {
                         var516 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                                        e01 = { idx: var516, unlock: __ctx.input.get(__ctx.inPos++) != 0 };
+                                        var sequenceTrigger: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+                                        e01 = { idx: var516, unlock: sequenceTrigger };
                     var1614 = e01;
                 }
                 var489[var496] = var1614;
@@ -1871,7 +1878,8 @@ class BossRushData implements hxbit.Serializable {
                         var574 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                                        e01 = { idx: var574, unlock: __ctx.input.get(__ctx.inPos++) != 0 };
+                                        var sequenceTrigger: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+                                        e01 = { idx: var574, unlock: sequenceTrigger };
                     var1615 = e01;
                 }
                 var547[var554] = var1615;
@@ -1904,7 +1912,8 @@ class BossRushData implements hxbit.Serializable {
                         var632 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                                        e01 = { idx: var632, unlock: __ctx.input.get(__ctx.inPos++) != 0 };
+                                        var sequenceTrigger: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+                                        e01 = { idx: var632, unlock: sequenceTrigger };
                     var1616 = e01;
                 }
                 var605[var612] = var1616;

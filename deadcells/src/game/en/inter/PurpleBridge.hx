@@ -65,30 +65,8 @@ class PurpleBridge extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        var var3: Room;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var var5: LevelMap = (this._level == null ? null : this._level.map);
-            var3 = var5.getRoomAt(this.cx, this.cy);
-        }
-        var chainEndPointMarker: Marker = var3.getMarker("CustomSpot", "chainEndPoint", false);
-        var var28: Room;
-        if (this._level == null) {
-            var28 = null;
-        } else {
-            var var30: LevelMap = (this._level == null ? null : this._level.map);
-            var28 = var30.getRoomAt(this.cx, this.cy);
-        }
-        var var6: Int = var28.x + chainEndPointMarker.cx;
-        var var35: Room;
-        if (this._level == null) {
-            var35 = null;
-        } else {
-            var var37: LevelMap = (this._level == null ? null : this._level.map);
-            var35 = var37.getRoomAt(this.cx, this.cy);
-        }
-        this.chainEndPoint = new tool.CPoint(var6, var35.y + chainEndPointMarker.cy);
+        var chainEndPointMarker: Marker = (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).getMarker("CustomSpot", "chainEndPoint", false);
+        this.chainEndPoint = new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + chainEndPointMarker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + chainEndPointMarker.cy);
         this.chain = new tool.Chain(null, "chainSegment", (null : Null<h3d.mat.Texture>));
         this.chain.canCollide = false;
         this.chain.gravity = 0.065 * 0.4;

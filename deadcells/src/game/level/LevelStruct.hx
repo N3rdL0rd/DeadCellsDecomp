@@ -143,7 +143,7 @@ class LevelStruct {
     }
 
     public static function get(user: User, l: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }, rng: Rand): level.LevelStruct {
-        var s: level.LevelStruct = cast null;
+        var s: level.LevelStruct;
         if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
             var lId: String = l.id;
             switch (lId) {
@@ -175,7 +175,7 @@ class LevelStruct {
             throw "Unhandled boss stage " + l.id + " in BossRush mode";
         }
         var lId2: String = l.id;
-        switch (lId2) {
+        switch ((lId2 : SwitchCases.IdCase)) {
             case "AncientTemple":
                 s = new AncientTemple(user, l, rng);
             case "Astrolab":
@@ -1001,15 +1001,8 @@ class LevelStruct {
         if (!this.shouldBuildEliteRoom(rseed)) {
             return;
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var11 in 0...dhElementsCount) {
-            if (!dh.all[var11].out) {
-                if (this.removeEliteRoomBefore(dh.all[var11].item)) {
-                    dh.all[var11].out = true;
-                }
-            }
-        }
+        var dh: tool.DecisionHelper<level.RoomNode> = new tool.DecisionHelper<level.RoomNode>((cast this.all : Array<level.RoomNode>));
+        dh.remove(function(element1) return this.removeEliteRoomBefore(element1));
         var n: RoomNode = dh.getRemainingRandom(rseed.random);
         if (n != null) {
             this.createNode("EliteJail", null, null, null).addBefore(n, null);
@@ -1019,15 +1012,6 @@ class LevelStruct {
     public function createRunicZDoor(zDoorGroup: Null<Int>, content: RoomNode, neededRunes: Int, clue: ZDoorContentClue, combatRooms: Null<Int>, combatGroup: Null<Int>, beforeTargets: Array<RoomNode>): RoomNode {
         var cross: RoomNode;
         var i: Int;
-        var createNode3: RoomNode;
-        var createNode4: RoomNode;
-        var var116: Int;
-        var createNode5: RoomNode;
-        var createNode6: RoomNode;
-        var var182: tool.DecisionHelper.DecisionElement;
-        var var206: tool.DecisionHelper.DecisionElement;
-        var rng2: Rand;
-        var var221: Float;
         if (combatRooms == null) {
             var rlist: RandList = new RandList(this.rng.random, cast null);
             rlist.add(0, 15);
@@ -1068,7 +1052,7 @@ class LevelStruct {
             var var98: Int = cast(combatRooms, Int) - 1;
             while (i < var98) {
                 i++;
-                createNode3 = this.createNode("Combat", null, combatGroup, null);
+                var createNode3: RoomNode = this.createNode("Combat", null, combatGroup, null);
                 createNode3.set_parent(sub);
                 sub = createNode3;
             }
@@ -1078,19 +1062,19 @@ class LevelStruct {
             switch (var107) {
                 case 0:
                 case 1:
-                    createNode6 = this.createNode("Combat", null, combatGroup, null);
+                    var createNode6: RoomNode = this.createNode("Combat", null, combatGroup, null);
                     createNode6.set_parent(start);
                     sub = createNode6;
                 default:
-                    createNode4 = this.createNode("Corridor", null, null, null);
+                    var createNode4: RoomNode = this.createNode("Corridor", null, null, null);
                     createNode4.set_parent(start);
                     cross = createNode4;
                     sub = cross;
                     i = 0;
-                    var116 = cast(combatRooms, Int) - 1;
+                    var var116: Int = cast(combatRooms, Int) - 1;
                     while (i < var116) {
                         i++;
-                        createNode5 = this.createNode("Combat", null, combatGroup, null);
+                        var createNode5: RoomNode = this.createNode("Combat", null, combatGroup, null);
                         createNode5.set_parent(sub);
                         sub = createNode5;
                     }
@@ -1109,33 +1093,16 @@ class LevelStruct {
         }
         n.addZChild(start, clue);
         if (beforeTargets != null && beforeTargets.length > 0) {
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast beforeTargets : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var153 in 0...dhElementsCount) {
-                if (!dh.all[var153].out) {
-                    if ((dh.all[var153].item : RoomNode).parent == null) {
-                        dh.all[var153].out = true;
-                    }
-                }
-            }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var173 in 0...dhElementsCount2) {
-                if (!dh.all[var173].out) {
-                    var182 = dh.all[var173];
-                    var182.score += ((dh.all[var173].item : RoomNode).calcTypeDistance("GenericZDoor", true) <= 3 ? -5.0 : 0.0);
-                }
-            }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var197 in 0...dhElementsCount3) {
-                if (!dh.all[var197].out) {
-                    var206 = dh.all[var197];
-                    dh.all[var197].item;
-                    rng2 = this.rng;
-                    var221 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var221;
-                    var206.score += ((Std.int(var221) & 1073741823) : Int) % 10007 / 10007.0;
-                }
-            }
+            var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast beforeTargets : Array<RoomNode>));
+            dh.remove(function(element1) return element1.parent == null);
+            dh.score(function(element2) return element2.calcTypeDistance("GenericZDoor", true) <= 3 ? -5.0 : 0.0);
+            dh.score(function(element3) {
+                element3;
+                var owner4296 = this.rng;
+                var var221: Float = (owner4296.seed * 16807.0) % 2147483647.0;
+                owner4296.seed = var221;
+                return ((Std.int(var221) & 1073741823) : Int) % 10007 / 10007.0;
+            });
             var t: RoomNode = dh.getBest();
             if (t != null) {
                 n.addBefore(t, null);

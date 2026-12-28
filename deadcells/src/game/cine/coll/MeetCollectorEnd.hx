@@ -1831,74 +1831,7 @@ class MeetCollectorEnd extends GameCinematic {
         var var22: Bool;
         if (this.cd.fastCheck.exists(171966464)) {
             var hero2: en.Hero = this.hero;
-            if (hero2._level != null) {
-                var var8: LevelMap;
-                if (hero2._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = hero2._level.map;
-                }
-                if (var8 != null) {
-                    var var65: LevelMap;
-                    if (hero2._level == null) {
-                        var65 = null;
-                    } else {
-                        var65 = hero2._level.map;
-                    }
-                    var cx2: Int;
-                    cx2 = hero2.cx;
-                    var var68: Int;
-                    var68 = hero2.cy + 1;
-                    var var92: LevelMap;
-                    var var94: Int;
-                    var var95: Int;
-                    if (var65.hasColl(cx2, var68)) {
-                        var yr2: Float;
-                        yr2 = hero2.yr;
-                        var var12: LevelMap;
-                        if (hero2._level == null) {
-                            var12 = null;
-                        } else {
-                            var12 = hero2._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var12.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                        if (yr2 >= groundYr && hero2.dy == 0.0) {
-                            var22 = true;
-                        } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    var92 = null;
-                                } else {
-                                    var92 = hero2._level.map;
-                                }
-                                var94 = hero2.cx;
-                                var95 = hero2.cy;
-                                var22 = var94 >= 0 && var94 < var92.wid && var95 >= 0 && var95 < var92.hei && var92.collisions[var94 + var95 * var92.wid] & 512 != 0;
-                            } else {
-                                var22 = false;
-                            }
-                        }
-                    } else {
-                        if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            if (hero2._level == null) {
-                                var92 = null;
-                            } else {
-                                var92 = hero2._level.map;
-                            }
-                            var94 = hero2.cx;
-                            var95 = hero2.cy;
-                            var22 = var94 >= 0 && var94 < var92.wid && var95 >= 0 && var95 < var92.hei && var92.collisions[var94 + var95 * var92.wid] & 512 != 0;
-                        } else {
-                            var22 = false;
-                        }
-                    }
-                } else {
-                    var22 = false;
-                }
-            } else {
-                var22 = false;
-            }
+            var22 = hero2._level != null && (hero2._level == null ? null : hero2._level.map) != null && ((hero2._level == null ? null : hero2._level.map).hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map); var slopeX: Int = hero2.cx; var slopeY: Int = hero2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var22 = false;
         }
@@ -1919,7 +1852,7 @@ class MeetCollectorEnd extends GameCinematic {
             pr.Game.ME.curLevel.fx.chargePunchGolem(0, this.hero.get_headX(), this.hero.get_headY() - 48.0, 100.0, Cooldown.inlineL215(1.0, this.cd, 176160768), cast(Text.COLORS.get("CE"), Int));
         }
         var cd3: Cooldown = this.cd;
-        var var144: Float = (1.0 + Math.random()) * this.cd.baseFps;
+        var var144: Float = (1.0 + Math.random()) * cd3.baseFps;
         var var44: Bool;
         if (cd3.fastCheck.exists(180355072)) {
             var44 = true;
@@ -1936,64 +1869,20 @@ class MeetCollectorEnd extends GameCinematic {
             var var61: AnimManager;
             var var317: en.inter.npc.Collector;
             var var318: en.inter.npc.Collector;
-            if (!anim.destroyed && anim.stack.length > 0) {
-                if (anim.stack[0].group == "npcCollectorIdlePotion") {
-                    var collector3: en.inter.npc.Collector;
-                    collector3 = this.collector;
-                    var collector2: en.inter.npc.Collector;
-                    collector2 = this.collector;
-                    p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (collector3.cx + collector3.xr) * 24.0 + this.collector.dir * 35, (collector2.cy + collector2.yr) * 24.0 - collector2.hei * 0.5 + 30.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
-                    p.rotation = Math.random() * 6.28;
-                } else {
-                    var51 = this.collector.spr.get_anim();
-                    if (!var51.destroyed && var51.stack.length > 0) {
-                        if (var51.stack[0].group == "npcCollectorIdlePotionUp") {
-                            var256 = this.collector;
-                            var257 = this.collector;
-                            p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (var256.cx + var256.xr) * 24.0 + this.collector.dir * 45, (var257.cy + var257.yr) * 24.0 - var257.hei * 0.5, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
-                            p.rotation = Math.random() * 6.28;
-                        } else {
-                            var61 = this.collector.spr.get_anim();
-                            if (!var61.destroyed && var61.stack.length > 0) {
-                                if (var61.stack[0].group == "npcCollectorFallIdle") {
-                                    var317 = this.collector;
-                                    var318 = this.collector;
-                                    p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (var317.cx + var317.xr) * 24.0 + this.collector.dir * 52, (var318.cy + var318.yr) * 24.0 - var318.hei * 0.5 + 50.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
-                                    p.rotation = Math.random() * 6.28;
-                                }
-                            }
-                        }
-                    } else {
-                        var61 = this.collector.spr.get_anim();
-                        if (!var61.destroyed && var61.stack.length > 0) {
-                            if (var61.stack[0].group == "npcCollectorFallIdle") {
-                                var317 = this.collector;
-                                var318 = this.collector;
-                                p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (var317.cx + var317.xr) * 24.0 + this.collector.dir * 52, (var318.cy + var318.yr) * 24.0 - var318.hei * 0.5 + 50.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
-                                p.rotation = Math.random() * 6.28;
-                            }
-                        }
-                    }
-                }
+            if ((!anim.destroyed && anim.stack.length > 0) && (anim.stack[0].group == "npcCollectorIdlePotion")) {
+                var collector3: en.inter.npc.Collector;
+                collector3 = this.collector;
+                var collector2: en.inter.npc.Collector;
+                collector2 = this.collector;
+                p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (collector3.cx + collector3.xr) * 24.0 + this.collector.dir * 35, (collector2.cy + collector2.yr) * 24.0 - collector2.hei * 0.5 + 30.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
+                p.rotation = Math.random() * 6.28;
             } else {
                 var51 = this.collector.spr.get_anim();
-                if (!var51.destroyed && var51.stack.length > 0) {
-                    if (var51.stack[0].group == "npcCollectorIdlePotionUp") {
-                        var256 = this.collector;
-                        var257 = this.collector;
-                        p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (var256.cx + var256.xr) * 24.0 + this.collector.dir * 45, (var257.cy + var257.yr) * 24.0 - var257.hei * 0.5, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
-                        p.rotation = Math.random() * 6.28;
-                    } else {
-                        var61 = this.collector.spr.get_anim();
-                        if (!var61.destroyed && var61.stack.length > 0) {
-                            if (var61.stack[0].group == "npcCollectorFallIdle") {
-                                var317 = this.collector;
-                                var318 = this.collector;
-                                p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (var317.cx + var317.xr) * 24.0 + this.collector.dir * 52, (var318.cy + var318.yr) * 24.0 - var318.hei * 0.5 + 50.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
-                                p.rotation = Math.random() * 6.28;
-                            }
-                        }
-                    }
+                if ((!var51.destroyed && var51.stack.length > 0) && (var51.stack[0].group == "npcCollectorIdlePotionUp")) {
+                    var256 = this.collector;
+                    var257 = this.collector;
+                    p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (var256.cx + var256.xr) * 24.0 + this.collector.dir * 45, (var257.cy + var257.yr) * 24.0 - var257.hei * 0.5, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
+                    p.rotation = Math.random() * 6.28;
                 } else {
                     var61 = this.collector.spr.get_anim();
                     if (!var61.destroyed && var61.stack.length > 0) {

@@ -363,7 +363,7 @@ class AdeleScytheGhost extends en.Mob {
         this.charge.interruptOnNoTarget = false;
         this.charge.canUse = () -> !this.cd.fastCheck.exists(1333788672);
         this.charge.dynOnChargeStart = function() {
-        var var48: tool.DecisionHelper.DecisionElement;
+        var var48: tool.DecisionHelper.DecisionElement<Dynamic>;
         var score2: Float;
         var item2: en.Mob;
         var arg0Parent: Entity;
@@ -371,12 +371,12 @@ class AdeleScytheGhost extends en.Mob {
         var var56: Float;
         var var62: Float;
         var var75: Float;
-        var var94: tool.DecisionHelper.DecisionElement;
-        var var118: tool.DecisionHelper.DecisionElement;
-        var var142: tool.DecisionHelper.DecisionElement;
+        var var94: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var118: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var var142: tool.DecisionHelper.DecisionElement<Dynamic>;
         var cdInst: tool.Cooldown.CdInst;
         var var259: Int;
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.getDangerousMobs() : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.getDangerousMobs() : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var7 in 0...dhElementsCount) {
             if (!dh.all[var7].out) {
@@ -3236,7 +3236,7 @@ class AdeleScytheGhost extends en.Mob {
         for (var14 in this.parent.get_pf().getPoints()) {
             var7.push({ x: var14.cx, y: var14.cy });
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var7 : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var7 : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var41 in 0...dhElementsCount) {
             if (!dh.all[var41].out) {
@@ -3254,7 +3254,7 @@ class AdeleScytheGhost extends en.Mob {
                 } else {
                     var28 = false;
                 }
-                var var75: tool.DecisionHelper.DecisionElement;
+                var var75: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var75 = dh.all[var41];
                 var75.score += (var28 ? 500.0 : 0.0);
             }
@@ -3262,7 +3262,7 @@ class AdeleScytheGhost extends en.Mob {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var83 in 0...dhElementsCount2) {
             if (!dh.all[var83].out) {
-                var var92: tool.DecisionHelper.DecisionElement;
+                var var92: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var92 = dh.all[var83];
                 var92.score += -Math.floor(Math.abs((cast dh.all[var83].item : { var x: Int; var y: Int; }).x - this.parent.cx) / 3.6);
             }
@@ -3271,7 +3271,7 @@ class AdeleScytheGhost extends en.Mob {
         for (var116 in 0...dhElementsCount3) {
             if (!dh.all[var116].out) {
                 dh.all[var116].item;
-                var var132: tool.DecisionHelper.DecisionElement;
+                var var132: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var132 = dh.all[var116];
                 var132.score += Math.random() * 9.0;
             }

@@ -4900,19 +4900,15 @@ class Homunculus extends Entity {
         var old: en.Interactive = this.focused;
         var all: Array<en.Interactive> = ([] : Array<en.Interactive>);
         var e: en.Interactive;
-        var e: en.Interactive = null;
+        var e: en.Interactive;
         for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
             e = e_it;
             var var21: Bool;
             if (e.visible && e.canBeActivatedByHomunculus(this)) {
-                var var42: Float;
-                var42 = (this.cx + this.xr) * 24.0;
-                var var50: Float;
-                var50 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var interactX: Float;
-                interactX = e.get_interactX();
-                var interactY: Float;
-                interactY = e.get_interactY();
+                var var42: Float = (this.cx + this.xr) * 24.0;
+                var var50: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var interactX: Float = e.get_interactX();
+                var interactY: Float = e.get_interactY();
                 var21 = Math.sqrt((var42 - interactX) * (var42 - interactX) + (var50 - interactY) * (var50 - interactY)) < 48.0;
             } else {
                 var21 = false;
@@ -4921,60 +4917,22 @@ class Homunculus extends Entity {
                 all.push(e);
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast all : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var62 in 0...dhElementsCount) {
-            if (!dh.all[var62].out) {
-                var var69: tool.DecisionHelper.DecisionElement;
-                var69 = dh.all[var62];
-                var score2: Float;
-                score2 = var69.score;
-                var item2: en.Interactive;
-                item2 = dh.all[var62].item;
-                var var82: Float;
-                var82 = (this.cx + this.xr) * 24.0;
-                var var92: Float;
-                var92 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var interactX2: Float;
-                interactX2 = item2.get_interactX();
-                var interactY2: Float;
-                interactY2 = item2.get_interactY();
-                var69.score = score2 + -Math.sqrt((var82 - interactX2) * (var82 - interactX2) + (var92 - interactY2) * (var92 - interactY2)) / 24.0;
-            }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var107 in 0...dhElementsCount2) {
-            if (!dh.all[var107].out) {
-                var var116: tool.DecisionHelper.DecisionElement;
-                var116 = dh.all[var107];
-                var116.score += (dh.all[var107].item : en.Interactive).activationPriority;
-            }
-        }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var131 in 0...dhElementsCount3) {
-            if (!dh.all[var131].out) {
-                var item3: en.Interactive;
-                item3 = dh.all[var131].item;
-                var var147: tool.DecisionHelper.DecisionElement;
-                var147 = dh.all[var131];
-                var147.score += (this.cx == item3.cx && this.cy == item3.cy ? 10.0 : 0.0);
-            }
-        }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var159 in 0...dhElementsCount4) {
-            if (!dh.all[var159].out) {
-                var item4: en.Interactive;
-                item4 = dh.all[var159].item;
-                var var175: tool.DecisionHelper.DecisionElement;
-                var175 = dh.all[var159];
-                var175.score += (this.cx == item4.cx && this.cy == item4.cy + 1 ? 5.0 : 0.0);
-            }
-        }
+        var dh: tool.DecisionHelper<en.Interactive> = new tool.DecisionHelper<en.Interactive>((cast all : Array<en.Interactive>));
+        dh.score(function(element1) {
+            var var82: Float = (this.cx + this.xr) * 24.0;
+            var var92: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var interactX2: Float = element1.get_interactX();
+            var interactY2: Float = element1.get_interactY();
+            return -Math.sqrt((var82 - interactX2) * (var82 - interactX2) + (var92 - interactY2) * (var92 - interactY2)) / 24.0;
+        });
+        dh.score(function(element2) return element2.activationPriority);
+        dh.score(function(element3) return this.cx == element3.cx && this.cy == element3.cy ? 10.0 : 0.0);
+        dh.score(function(element4) return this.cx == element4.cx && this.cy == element4.cy + 1 ? 5.0 : 0.0);
         e = dh.getBest();
         if (e == null) {
             this.clearFocus();
         } else {
-            if (e != null && old != e) {
+            if (e != null && e != old) {
                 this.focused = e;
                 this.focused.onFocusHomunculus(this);
             }
@@ -8697,16 +8655,16 @@ class Homunculus extends Entity {
         }
         var var128: Int;
         if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd._hasSetF(-1493172224, 0.03 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(1166016512)) {
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var2598 in 0...dhElementsCount) {
-                var dhAll: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll = cast dh.all;
                 var var3279: Bool;
                 if (!dh.all[var2598].out) {
-                    var dhAll2: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll2 = cast dh.all;
-                    var var2606: tool.DecisionHelper.DecisionElement;
+                    var var2606: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var2606 = dh.all[var2598];
                     var item4: Dynamic;
                     item4 = var2606.item;
@@ -9490,20 +9448,20 @@ class Homunculus extends Entity {
                     var3279 = false;
                 }
                 if (var3279) {
-                    var dhAll3: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll3 = cast dh.all;
                     dh.all[var2598].out = true;
                 }
             }
             var dhElementsCount2: Int = dh.elementsCount;
             for (var3290 in 0...dhElementsCount2) {
-                var dhAll4: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll4 = cast dh.all;
                 var var3353: Bool;
                 if (!dh.all[var3290].out) {
-                    var dhAll5: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll5 = cast dh.all;
-                    var var3299: tool.DecisionHelper.DecisionElement;
+                    var var3299: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var3299 = dh.all[var3290];
                     var item6: Dynamic;
                     item6 = var3299.item;
@@ -9530,25 +9488,25 @@ class Homunculus extends Entity {
                     var3353 = false;
                 }
                 if (var3353) {
-                    var dhAll6: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll6 = cast dh.all;
                     dh.all[var3290].out = true;
                 }
             }
             var dhElementsCount3: Int = dh.elementsCount;
             for (var3362 in 0...dhElementsCount3) {
-                var dhAll7: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll7 = cast dh.all;
                 if (!dh.all[var3362].out) {
-                    var dhAll8: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll8 = cast dh.all;
-                    var var3371: tool.DecisionHelper.DecisionElement;
+                    var var3371: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var3371 = dh.all[var3362];
                     var score2: Float;
                     score2 = var3371.score;
-                    var dhAll9: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll9 = cast dh.all;
-                    var var136: tool.DecisionHelper.DecisionElement;
+                    var var136: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var136 = dh.all[var3362];
                     var item8: Dynamic;
                     item8 = var136.item;

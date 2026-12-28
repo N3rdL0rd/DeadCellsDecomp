@@ -702,13 +702,13 @@ class Ninja extends en.Mob {
                         x2 = x.next();
                         pfCells.push(x2);
                     }
-                    var dh: tool.DecisionHelper;
+                    var dh: tool.DecisionHelper<Dynamic>;
                     dh = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
                     var dhElementsCount: Int;
                     dhElementsCount = dh.elementsCount;
                     for (var198 in 0...dhElementsCount) {
                         if (!dh.all[var198].out) {
-                            var var205: tool.DecisionHelper.DecisionElement;
+                            var var205: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var205 = dh.all[var198];
                             var205.score += (cast(dh.all[var198].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
                         }
@@ -719,7 +719,7 @@ class Ninja extends en.Mob {
                         if (!dh.all[var221].out) {
                             var var237: Int;
                             var237 = (cast(dh.all[var221].item, Int) : Int) - this.aTarget.cx;
-                            var var240: tool.DecisionHelper.DecisionElement;
+                            var var240: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var240 = dh.all[var221];
                             var240.score += ((var237 < 0 ? -var237 : var237) < 3 ? -5.0 : 0.0);
                         }
@@ -730,7 +730,7 @@ class Ninja extends en.Mob {
                         if (!dh.all[var251].out) {
                             var item2: Int;
                             item2 = cast(dh.all[var251].item, Int);
-                            var var267: tool.DecisionHelper.DecisionElement;
+                            var var267: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var267 = dh.all[var251];
                             var267.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
                         }
@@ -741,7 +741,7 @@ class Ninja extends en.Mob {
                         if (!dh.all[var285].out) {
                             var var301: Int;
                             var301 = (cast(dh.all[var285].item, Int) : Int) - this.aTarget.cx;
-                            var var304: tool.DecisionHelper.DecisionElement;
+                            var var304: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var304 = dh.all[var285];
                             var304.score += -(var301 < 0 ? -var301 : var301);
                         }

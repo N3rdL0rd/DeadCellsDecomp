@@ -636,121 +636,117 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function renderJunkBoatOutline(spriteName: String): Void {
-    var ncolSelector: Selector = new Selector(65792, 65800, Compare.Equal, 0, null);
-    var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
-    {
-        ncolSelector = new Selector(768, 776, Compare.Equal, 0, null);
-        var iterator2: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
-        while (iterator2.hasNext()) {
-            var r: Rectangle = iterator2.next();
-            rects.push(r);
+        var ncolSelector: Selector = new Selector(65792, 65800, Compare.Equal, 0, null);
+        var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
+        {
+            ncolSelector = new Selector(768, 776, Compare.Equal, 0, null);
+            var iterator2: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
+            while (iterator2.hasNext()) {
+                var sequenceValue = iterator2.next();
+                rects.push(sequenceValue);
+            }
         }
-    }
-    {
-        ncolSelector = new Selector(4194560, 4194568, Compare.Equal, 0, null);
-        var iterator3: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
-        while (iterator3.hasNext()) {
-            var r: Rectangle = iterator3.next();
-            rects.push(r);
+        {
+            ncolSelector = new Selector(4194560, 4194568, Compare.Equal, 0, null);
+            var iterator3: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
+            while (iterator3.hasNext()) {
+                var sequenceValue = iterator3.next();
+                rects.push(sequenceValue);
+            }
         }
-    }
-    var frontJunkSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSizeByHeight(spriteName);
-    var maxWidth: Int = this.getMaxWidth(frontJunkSpriteSizes);
-    var minWidth: Int = this.getMinWidth(frontJunkSpriteSizes);
-    var samples: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = ([] : Array<{ var frames: Array<Int>; var height: Int; var width: Int; }>);
-    for (rect in rects) {
-        if (rect.x != 0 && rect.x != this.lmap.wid - 1) {
-            if (rect.wid > 1 && rect.hei > 1) {
-                var min: Float = Math.min(rect.wid, rect.hei);
-                if (min == rect.wid && rect.wid == 2) {
-                    rect.wid = 1;
-                    var newRect: Rectangle = new Rectangle(rect.x + 1, rect.y, 1, rect.hei);
-                    rects.push(newRect);
-                } else if (min == rect.hei && rect.hei == 2) {
-                    rect.hei = 1;
-                    var newRect2: Rectangle = new Rectangle(rect.x, rect.y + 1, rect.wid, 1);
-                    rects.push(newRect2);
+        var frontJunkSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSizeByHeight(spriteName);
+        var maxWidth: Int = this.getMaxWidth(frontJunkSpriteSizes);
+        var minWidth: Int = this.getMinWidth(frontJunkSpriteSizes);
+        var samples: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = ([] : Array<{ var frames: Array<Int>; var height: Int; var width: Int; }>);
+        for (rect in rects) {
+            if (rect.x != 0 && rect.x != this.lmap.wid - 1) {
+                if (rect.wid > 1 && rect.hei > 1) {
+                    var min: Float = Math.min(rect.wid, rect.hei);
+                    if (min == rect.wid && rect.wid == 2) {
+                        rect.wid = 1;
+                        rects.push(new Rectangle(rect.x + 1, rect.y, 1, rect.hei));
+                    } else if (min == rect.hei && rect.hei == 2) {
+                        rect.hei = 1;
+                        rects.push(new Rectangle(rect.x, rect.y + 1, rect.wid, 1));
+                    } else {
+                        continue;
+                    }
+                }
+                var cx: Int = rect.x;
+                var cy: Int = rect.y;
+                var flipMode: TileFlipMode;
+                var widthThreshold: Int;
+                var frame: Int;
+                if (rect.wid == 1 && rect.hei > 1) {
+                    flipMode = TileFlipMode.None;
+                    if (cx < this.lmap.wid && this.lmap.getRoomAt(cx + 1, cy) != null) {
+                        if (this.lmap.getRoomAt(cx - 1, cy) != null) {
+                            var rectCY: Int = 1;
+                            while (rectCY < rect.hei) {
+                                if (this.lmap.getRoomAt(cx - 1, cy + rectCY) == null) {
+                                    flipMode = TileFlipMode.FlipX;
+                                    break;
+                                }
+                                rectCY++;
+                            }
+                        } else {
+                            flipMode = TileFlipMode.FlipX;
+                        }
+                    }
+                    widthThreshold = maxWidth;
+                    for (i in minWidth...maxWidth) {
+                        if (this.lmap.getRoomAt(cx, (flipMode == TileFlipMode.FlipX ? cx - i + 1 : cx + i)) != null) {
+                            widthThreshold = i;
+                            break;
+                        }
+                    }
+                    samples = this.divideRectIntoSprites(rect.hei, frontJunkSpriteSizes, widthThreshold);
+                    for (sample in samples) {
+                        frame = sample.frames[0];
+                        if (flipMode == TileFlipMode.FlipX) {
+                            super.addTileAtFrame(this.groupFrontWalls, spriteName, cx - this.getWidthForFrame(spriteName, frame, frontJunkSpriteSizes) + 1, cy, frame, cast 0, cast 0, cast 0, cast 0, 2, null, null, flipMode, null, null);
+                        } else {
+                            super.addTileAtFrame(this.groupFrontWalls, spriteName, cx, cy, frame, cast 0, cast 0, cast 0, cast 0, 2, null, null, flipMode, null, null);
+                        }
+                        cy += sample.height;
+                    }
                 } else {
-                    continue;
-                }
-            }
-            var cx: Int = rect.x;
-            var cy: Int = rect.y;
-            var flipMode: TileFlipMode;
-            var widthThreshold: Int;
-            var frame: Int;
-            if (rect.wid == 1 && rect.hei > 1) {
-                flipMode = TileFlipMode.None;
-                if (cx < this.lmap.wid && this.lmap.getRoomAt(cx + 1, cy) != null) {
-                    if (this.lmap.getRoomAt(cx - 1, cy) != null) {
-                        var rectCY: Int = 1;
-                        while (rectCY < rect.hei) {
-                            var roomAt: Room = this.lmap.getRoomAt(cx - 1, cy + rectCY);
-                            if (roomAt == null) {
-                                flipMode = TileFlipMode.FlipX;
-                                break;
+                    flipMode = TileFlipMode.None;
+                    if (cy < this.lmap.hei && this.lmap.getRoomAt(cx, cy - 1) != null) {
+                        if (this.lmap.getRoomAt(cx, cy + 1) != null) {
+                            var rectCX: Int = 1;
+                            while (rectCX < rect.wid) {
+                                if (this.lmap.getRoomAt(cx + rectCX, cy + 1) == null) {
+                                    flipMode = TileFlipMode.FlipX;
+                                    break;
+                                }
+                                rectCX++;
                             }
-                            rectCY++;
+                        } else {
+                            flipMode = TileFlipMode.FlipX;
                         }
-                    } else {
-                        flipMode = TileFlipMode.FlipX;
                     }
-                }
-                widthThreshold = maxWidth;
-                for (i in minWidth...maxWidth) {
-                    if (this.lmap.getRoomAt(cx, (flipMode == TileFlipMode.FlipX ? cx - i + 1 : cx + i)) != null) {
-                        widthThreshold = i;
-                        break;
-                    }
-                }
-                samples = this.divideRectIntoSprites(rect.hei, frontJunkSpriteSizes, widthThreshold);
-                for (sample in samples) {
-                    frame = sample.frames[0];
-                    if (flipMode == TileFlipMode.FlipX) {
-                        super.addTileAtFrame(this.groupFrontWalls, spriteName, cx - this.getWidthForFrame(spriteName, frame, frontJunkSpriteSizes) + 1, cy, frame, cast 0, cast 0, cast 0, cast 0, 2, null, null, flipMode, null, null);
-                    } else {
-                        super.addTileAtFrame(this.groupFrontWalls, spriteName, cx, cy, frame, cast 0, cast 0, cast 0, cast 0, 2, null, null, flipMode, null, null);
-                    }
-                    cy += sample.height;
-                }
-            } else {
-                flipMode = TileFlipMode.None;
-                if (cy < this.lmap.hei && this.lmap.getRoomAt(cx, cy - 1) != null) {
-                    if (this.lmap.getRoomAt(cx, cy + 1) != null) {
-                        var rectCX: Int = 1;
-                        while (rectCX < rect.wid) {
-                            var roomAt2: Room = this.lmap.getRoomAt(cx + rectCX, cy + 1);
-                            if (roomAt2 == null) {
-                                flipMode = TileFlipMode.FlipX;
-                                break;
-                            }
-                            rectCX++;
+                    widthThreshold = maxWidth;
+                    for (i in minWidth...maxWidth) {
+                        if (this.lmap.getRoomAt(cx, (flipMode == TileFlipMode.FlipX ? cy + i : cy - i + 1)) != null) {
+                            widthThreshold = i;
+                            break;
                         }
-                    } else {
-                        flipMode = TileFlipMode.FlipX;
                     }
-                }
-                widthThreshold = maxWidth;
-                for (i in minWidth...maxWidth) {
-                    if (this.lmap.getRoomAt(cx, (flipMode == TileFlipMode.FlipX ? cy + i : cy - i + 1)) != null) {
-                        widthThreshold = i;
-                        break;
+                    samples = this.divideRectIntoSprites(rect.wid, frontJunkSpriteSizes, widthThreshold);
+                    for (sample in samples) {
+                        frame = sample.frames[0];
+                        if (flipMode == TileFlipMode.FlipX) {
+                            super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, cx, cy + this.getWidthForFrame(spriteName, frame, frontJunkSpriteSizes), frame, cast 0, cast 0, cast 0, cast 0, 2, 0, flipMode, -Math.PI / 2.0, null);
+                        } else {
+                            super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, cx, cy + 1, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, flipMode, -Math.PI / 2.0, null);
+                        }
+                        cx += sample.height;
                     }
-                }
-                samples = this.divideRectIntoSprites(rect.wid, frontJunkSpriteSizes, widthThreshold);
-                for (sample in samples) {
-                    frame = sample.frames[0];
-                    if (flipMode == TileFlipMode.FlipX) {
-                        super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, cx, cy + this.getWidthForFrame(spriteName, frame, frontJunkSpriteSizes), frame, cast 0, cast 0, cast 0, cast 0, 2, 0, flipMode, -Math.PI / 2.0, null);
-                    } else {
-                        super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, cx, cy + 1, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, flipMode, -Math.PI / 2.0, null);
-                    }
-                    cx += sample.height;
                 }
             }
         }
     }
-}
 
     public function renderBigBoatOutline(spriteName: String): Void {
         var ncolSelector: Selector = new Selector(65792, 65800, Compare.Equal, 0, null);
@@ -2365,7 +2361,7 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public override function generateParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): Parallax {
-        var var37: h2d.BlendMode = cast null;
+        var var37: h2d.BlendMode;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var limitBounds: h2d.col.Bounds = new h2d.col.Bounds();
         limitBounds.xMin = lmapBounds.xMin;
@@ -2425,7 +2421,7 @@ class Shipwreck extends DynamicBiomeDisp {
             tile.flipX();
         }
         var infBlendMode: Int = inf.blendMode;
-        switch (infBlendMode) {
+        switch ((infBlendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 var37 = h2d.BlendMode.None;
             case 1:

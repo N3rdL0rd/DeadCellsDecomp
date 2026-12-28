@@ -126,7 +126,7 @@ class Imp extends en.Mob {
     public function getFleePosition(): { var x: Int; var y: Int; } {
         var self = this;
         var propsDistance: Float = cast(this.teleJump.infos.props.distance, Float);
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, Std.int(propsDistance)) : Array<Dynamic>));
+        var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, Std.int(propsDistance)) : Array<h2d.col.IPoint>));
         for (var49 in 0...(dh.elementsCount)) {
             var var115: Bool;
             if (!dh.all[var49].out) {
@@ -179,7 +179,7 @@ class Imp extends en.Mob {
                 var151 = item3.x + 0.5;
                 var var154: Float;
                 var154 = item3.y + 0.5;
-                var var157: tool.DecisionHelper.DecisionElement;
+                var var157: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var157 = dh.all[var125];
                 var157.score += Math.sqrt((var141 - var151) * (var141 - var151) + (var147 - var154) * (var147 - var154)) * 5.0;
             }
@@ -188,7 +188,7 @@ class Imp extends en.Mob {
             if (!dh.all[var171].out) {
                 var item4: h2d.col.IPoint = untyped dh.all[var171].item;
                 var var186: LevelMap = (self._level == null ? null : self._level.map);
-                var var190: tool.DecisionHelper.DecisionElement;
+                var var190: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var190 = dh.all[var171];
                 var190.score += (var186.platformGrid[item4.x + (item4.y + 1) * var186.wid] != super.get_pf() ? 35.0 : 0.0);
             }
@@ -196,7 +196,7 @@ class Imp extends en.Mob {
         for (var209 in 0...(dh.elementsCount)) {
             if (!dh.all[var209].out) {
                 var item5: h2d.col.IPoint = untyped dh.all[var209].item;
-                var var225: tool.DecisionHelper.DecisionElement;
+                var var225: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var225 = dh.all[var209];
                 var225.score += Math.random() * 70.0;
             }

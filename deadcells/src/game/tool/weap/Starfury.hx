@@ -901,21 +901,21 @@ class Starfury extends tool.Cooldown.Weapon {
                 possibleEntities.push(e);
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast possibleEntities : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast possibleEntities : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var727 in 0...dhElementsCount) {
-            var dhAll: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll = cast dh.all;
             if (!dh.all[var727].out) {
-                var dhAll2: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll2 = cast dh.all;
-                var var735: tool.DecisionHelper.DecisionElement;
+                var var735: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var735 = dh.all[var727];
                 var score2: Float;
                 score2 = var735.score;
-                var dhAll3: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll3 = cast dh.all;
-                var var82: tool.DecisionHelper.DecisionElement;
+                var var82: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var82 = dh.all[var727];
                 var item3: Dynamic;
                 item3 = var82.item;
@@ -974,18 +974,18 @@ class Starfury extends tool.Cooldown.Weapon {
         }
         var dhElementsCount2: Int = dh.elementsCount;
         for (var791 in 0...dhElementsCount2) {
-            var dhAll4: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll4 = cast dh.all;
             if (!dh.all[var791].out) {
-                var dhAll5: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll5 = cast dh.all;
-                var var800: tool.DecisionHelper.DecisionElement;
+                var var800: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var800 = dh.all[var791];
                 var score3: Float;
                 score3 = var800.score;
-                var dhAll6: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll6 = cast dh.all;
-                var var806: tool.DecisionHelper.DecisionElement;
+                var var806: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var806 = dh.all[var791];
                 var item5: Dynamic;
                 item5 = var806.item;
@@ -1012,18 +1012,18 @@ class Starfury extends tool.Cooldown.Weapon {
             chosenEnemies.push(chosen);
             var dhElementsCount3: Int = dh.elementsCount;
             for (var827 in 0...dhElementsCount3) {
-                var dhAll7: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll7 = cast dh.all;
                 if (!dh.all[var827].out) {
-                    var dhAll8: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll8 = cast dh.all;
-                    var var836: tool.DecisionHelper.DecisionElement;
+                    var var836: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var836 = dh.all[var827];
                     var score4: Float;
                     score4 = var836.score;
-                    var dhAll9: Array<tool.DecisionHelper.DecisionElement>;
+                    var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                     dhAll9 = cast dh.all;
-                    var var842: tool.DecisionHelper.DecisionElement;
+                    var var842: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var842 = dh.all[var827];
                     var item7: Dynamic;
                     item7 = var842.item;

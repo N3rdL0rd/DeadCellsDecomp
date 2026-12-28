@@ -19,11 +19,12 @@ class BG extends h2d.Layers {
     public var exceptionDeMerde: Bool;
 
     public function new(process: Process, lines: Bool = true, logoDC: Bool = false) {
+        var layoutKey: String;
         super(null);
         this.process = process;
         this.exceptionDeMerde = false;
         var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; } = (pr.Game.ME != null && pr.Game.ME.curLevel != null ? (cast pr.Game.ME.curLevel.map.biome) : null);
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -52,9 +53,10 @@ class BG extends h2d.Layers {
         if (biome != null) {
             var89 = biome.uiProps.alphaBlack;
         } else {
-            var v02: Null<Float> = (cast Data.gui.byId.get("co_defaultOpacityBlack") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            layoutKey = "co_defaultOpacityBlack";
+            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "co_defaultOpacityBlack";
+                throw "Castle - GUI : there is no float value for " + layoutKey;
             }
             var89 = cast(v02, Float);
         }
@@ -65,9 +67,10 @@ class BG extends h2d.Layers {
         if (biome != null) {
             var41 = biome.uiProps.alphaBlue;
         } else {
-            var v03: Null<Float> = (cast Data.gui.byId.get("co_defaultOpacityBlue") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            layoutKey = "co_defaultOpacityBlue";
+            var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
-                throw "Castle - GUI : there is no float value for " + "co_defaultOpacityBlue";
+                throw "Castle - GUI : there is no float value for " + layoutKey;
             }
             var41 = cast(v03, Float);
         }
@@ -141,12 +144,10 @@ class BG extends h2d.Layers {
         botGradientColor.y = (var32 >> 8 & 255) / 255.0;
         botGradientColor.z = (var32 & 255) / 255.0;
         botGradientColor.w = (var32 >>> 24) / 255.0;
-        var botGradient3: HSprite = this.botGradient;
-        var var175: Float = (biome != null ? biome.uiProps.alphaGradientBot : 0.2);
-        botGradient3.alpha = var175;
+        this.botGradient.alpha = ((biome != null ? biome.uiProps.alphaGradientBot : 0.2));
         super.addChildAt(this.botGradient, 0);
         if (lines) {
-            var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite");
+            var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
             var zzParent3: h2d.Object<Dynamic> = null;
             if (zzParent3 != null) {
                 zzParent3.addChild(hSprite4);
@@ -163,7 +164,7 @@ class BG extends h2d.Layers {
             this.topLine = hSprite4;
             this.topLine.alpha = 0.2;
             super.addChildAt(this.topLine, 0);
-            var hSprite5: HSprite = new HSprite(Assets.ui, "walterWhite");
+            var hSprite5: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
             var zzParent4: h2d.Object<Dynamic> = null;
             if (zzParent4 != null) {
                 zzParent4.addChild(hSprite5);

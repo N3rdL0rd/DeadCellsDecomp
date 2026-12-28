@@ -1235,7 +1235,7 @@ class Blobby extends en.Mob {
 
     public static function __anon_27445(inf: __ClosureCtx_12355): Void {
         var propsRange: Float = cast((switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).props.range, Int);
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc((switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).aTarget.cx, (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).aTarget.cy, Std.int(propsRange)) : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc((switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).aTarget.cx, (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).aTarget.cy, Std.int(propsRange)) : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var97 in 0...dhElementsCount) {
             var dhAll: Array<Dynamic>;
@@ -1246,7 +1246,7 @@ class Blobby extends en.Mob {
             if (!out2) {
                 var dhAll2: Array<Dynamic>;
                 dhAll2 = dh.all;
-                var var101: tool.DecisionHelper.DecisionElement;
+                var var101: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var101 = dh.all[var97];
                 var item3: Dynamic;
                 item3 = var101.item;
@@ -1353,7 +1353,7 @@ class Blobby extends en.Mob {
             if (!dh.all[var199].out) {
                 var dhAll5: Array<Dynamic>;
                 dhAll5 = dh.all;
-                var var207: tool.DecisionHelper.DecisionElement;
+                var var207: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var207 = dh.all[var199];
                 var item4: Dynamic;
                 item4 = var207.item;
@@ -1387,13 +1387,13 @@ class Blobby extends en.Mob {
             if (!dh.all[var250].out) {
                 var dhAll8: Array<Dynamic>;
                 dhAll8 = dh.all;
-                var var258: tool.DecisionHelper.DecisionElement;
+                var var258: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var258 = dh.all[var250];
                 var score2: Float;
                 score2 = var258.score;
                 var dhAll9: Array<Dynamic>;
                 dhAll9 = dh.all;
-                var var40: tool.DecisionHelper.DecisionElement;
+                var var40: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var40 = dh.all[var250];
                 var item6: Dynamic;
                 item6 = var40.item;
@@ -1979,7 +1979,7 @@ class Blobby extends en.Mob {
                     aTargetDx = var806.aTarget.dx;
                     var dhAll11: Array<Dynamic>;
                     dhAll11 = dh.all;
-                    var var811: tool.DecisionHelper.DecisionElement;
+                    var var811: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var811 = dh.all[var796];
                     var item8: Dynamic;
                     item8 = var811.item;
@@ -1997,7 +1997,7 @@ class Blobby extends en.Mob {
                 }
                 var dhAll12: Array<Dynamic>;
                 dhAll12 = dh.all;
-                var var830: tool.DecisionHelper.DecisionElement;
+                var var830: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var830 = dh.all[var796];
                 var830.score += (var827 ? 5.0 : 0.0);
             }
@@ -2009,7 +2009,7 @@ class Blobby extends en.Mob {
             if (!dh.all[var837].out) {
                 var dhAll14: Array<Dynamic>;
                 dhAll14 = dh.all;
-                var var845: tool.DecisionHelper.DecisionElement;
+                var var845: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var845 = dh.all[var837];
                 var item9: Dynamic;
                 item9 = var845.item;
@@ -2049,7 +2049,7 @@ class Blobby extends en.Mob {
                 var870 = item10.y + 0.5;
                 var dhAll15: Array<Dynamic>;
                 dhAll15 = dh.all;
-                var var873: tool.DecisionHelper.DecisionElement;
+                var var873: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var873 = dh.all[var837];
                 var score3: Float;
                 score3 = var873.score;
@@ -2069,7 +2069,7 @@ class Blobby extends en.Mob {
             if (!dh.all[var890].out) {
                 var dhAll17: Array<Dynamic>;
                 dhAll17 = dh.all;
-                var var898: tool.DecisionHelper.DecisionElement;
+                var var898: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var898 = dh.all[var890];
                 var item11: Dynamic;
                 item11 = var898.item;
@@ -2115,7 +2115,7 @@ class Blobby extends en.Mob {
                 var927 = item12.y + 0.5;
                 var dhAll18: Array<Dynamic>;
                 dhAll18 = dh.all;
-                var var930: tool.DecisionHelper.DecisionElement;
+                var var930: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var930 = dh.all[var890];
                 var930.score += Math.sqrt((var908 - var923) * (var908 - var923) + (var919 - var927) * (var919 - var927));
             }
@@ -2127,7 +2127,7 @@ class Blobby extends en.Mob {
             if (!dh.all[var944].out) {
                 var dhAll20: Array<Dynamic>;
                 dhAll20 = dh.all;
-                var var952: tool.DecisionHelper.DecisionElement;
+                var var952: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var952 = dh.all[var944];
                 var score4: Float;
                 score4 = var952.score;
@@ -2139,7 +2139,7 @@ class Blobby extends en.Mob {
                 aTargetCy = var956.aTarget.cy;
                 var dhAll21: Array<Dynamic>;
                 dhAll21 = dh.all;
-                var var961: tool.DecisionHelper.DecisionElement;
+                var var961: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var961 = dh.all[var944];
                 var item13: Dynamic;
                 item13 = var961.item;

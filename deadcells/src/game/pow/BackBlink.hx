@@ -125,16 +125,16 @@ class BackBlink extends Power {
                 all.push(e);
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast all : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast all : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var176 in 0...dhElementsCount) {
-            var dhAll: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll = cast dh.all;
             var var803: Bool;
             if (!dh.all[var176].out) {
-                var dhAll2: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll2 = cast dh.all;
-                var var183: tool.DecisionHelper.DecisionElement;
+                var var183: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var183 = dh.all[var176];
                 var item5: Dynamic;
                 item5 = var183.item;
@@ -838,19 +838,19 @@ class BackBlink extends Power {
                 var803 = false;
             }
             if (var803) {
-                var dhAll3: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll3 = cast dh.all;
                 dh.all[var176].out = true;
             }
         }
         var dhElementsCount2: Int = dh.elementsCount;
         for (var814 in 0...dhElementsCount2) {
-            var dhAll4: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll4 = cast dh.all;
             if (!dh.all[var814].out) {
-                var dhAll5: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll5 = cast dh.all;
-                var var823: tool.DecisionHelper.DecisionElement;
+                var var823: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var823 = dh.all[var814];
                 var item6: Dynamic;
                 item6 = var823.item;
@@ -858,9 +858,9 @@ class BackBlink extends Power {
                 item7 = var823.item;
                 var owner6: Entity;
                 owner6 = this.owner;
-                var dhAll6: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll6 = cast dh.all;
-                var var831: tool.DecisionHelper.DecisionElement;
+                var var831: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var831 = dh.all[var814];
                 var score2: Float;
                 score2 = var831.score;
@@ -891,12 +891,12 @@ class BackBlink extends Power {
         }
         var dhElementsCount3: Int = dh.elementsCount;
         for (var848 in 0...dhElementsCount3) {
-            var dhAll7: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll7 = cast dh.all;
             if (!dh.all[var848].out) {
-                var dhAll8: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll8 = cast dh.all;
-                var var857: tool.DecisionHelper.DecisionElement;
+                var var857: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var857 = dh.all[var848];
                 var item8: Dynamic;
                 item8 = var857.item;
@@ -904,9 +904,9 @@ class BackBlink extends Power {
                 item9 = var857.item;
                 var owner7: Entity;
                 owner7 = this.owner;
-                var dhAll9: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll9 = cast dh.all;
-                var var865: tool.DecisionHelper.DecisionElement;
+                var var865: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var865 = dh.all[var848];
                 var score3: Float;
                 score3 = var865.score;
@@ -937,18 +937,18 @@ class BackBlink extends Power {
         }
         var dhElementsCount4: Int = dh.elementsCount;
         for (var882 in 0...dhElementsCount4) {
-            var dhAll10: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll10: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll10 = cast dh.all;
             if (!dh.all[var882].out) {
-                var dhAll11: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll11: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll11 = cast dh.all;
-                var var891: tool.DecisionHelper.DecisionElement;
+                var var891: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var891 = dh.all[var882];
                 var score4: Float;
                 score4 = var891.score;
-                var dhAll12: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll12: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll12 = cast dh.all;
-                var var91: tool.DecisionHelper.DecisionElement;
+                var var91: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var91 = dh.all[var882];
                 var item10: Dynamic;
                 item10 = var91.item;
@@ -961,18 +961,18 @@ class BackBlink extends Power {
         }
         var dhElementsCount5: Int = dh.elementsCount;
         for (var907 in 0...dhElementsCount5) {
-            var dhAll13: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll13: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll13 = cast dh.all;
             if (!dh.all[var907].out) {
-                var dhAll14: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll14: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll14 = cast dh.all;
-                var var916: tool.DecisionHelper.DecisionElement;
+                var var916: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var916 = dh.all[var907];
                 var score5: Float;
                 score5 = var916.score;
-                var dhAll15: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll15: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll15 = cast dh.all;
-                var var922: tool.DecisionHelper.DecisionElement;
+                var var922: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var922 = dh.all[var907];
                 var item11: Dynamic;
                 item11 = var922.item;
@@ -981,18 +981,18 @@ class BackBlink extends Power {
         }
         var dhElementsCount6: Int = dh.elementsCount;
         for (var932 in 0...dhElementsCount6) {
-            var dhAll16: Array<tool.DecisionHelper.DecisionElement>;
+            var dhAll16: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
             dhAll16 = cast dh.all;
             if (!dh.all[var932].out) {
-                var dhAll17: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll17: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll17 = cast dh.all;
-                var var941: tool.DecisionHelper.DecisionElement;
+                var var941: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var941 = dh.all[var932];
                 var score6: Float;
                 score6 = var941.score;
-                var dhAll18: Array<tool.DecisionHelper.DecisionElement>;
+                var dhAll18: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                 dhAll18 = cast dh.all;
-                var var947: tool.DecisionHelper.DecisionElement;
+                var var947: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var947 = dh.all[var932];
                 var item12: Dynamic;
                 item12 = var947.item;

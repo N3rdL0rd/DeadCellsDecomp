@@ -5,6 +5,8 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 class BatKamikazeTemplate extends en.mob.Bat {
     public static function explode(source: Entity, inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }): Void {
+        var pickFlag0: Bool = false;
+        var pickLimit: Null<Int> = null;
         var e: tool.Team.TeamIterator;
         if (source._team == null) {
             e = null;
@@ -93,7 +95,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                     var119 = e1.cx - 1;
                     var e1Cy4: Int;
                     e1Cy4 = e1.cy;
-                    var129 = source.sightCheckCase(var119, e1.cy, false, null) || source.sightCheckCase(e1.cx + 1, e1.cy, false, null);
+                    var129 = source.sightCheckCase(var119, e1.cy, (null : Null<Int>)) || source.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                 } else {
                     var sourceCx3: Int;
                     sourceCx3 = source.cx;
@@ -135,7 +137,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                     e1Hei2 = e1.hei;
                     var var173: Int;
                     var173 = Std.int((var166 - e1.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (pickLimit != null) {
                         var var174: Int;
                         var174 = var138;
                         var var37: Int;
@@ -160,21 +162,17 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                 var wid5: Int;
                                 wid5 = var176.wid;
                                 if (var176.collisions[var138 + var151 * var176.wid] & 4 == 0) {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (source._level == null) {
                                             var30 = null;
                                         } else {
                                             var30 = source._level.map;
                                         }
-                                        if (var138 >= 0 && var138 < var30.wid && var151 >= 0 && var151 < var30.hei) {
-                                            if (var30.collisions[var138 + var151 * var30.wid] & 8 != 0) {
-                                                if (var30.hasColl(var138, var151 + 1)) {
-                                                    var45 = var138 >= 0 && var138 < var30.wid && var151 - 1 >= 0 && var151 - 1 < var30.hei && var30.collisions[var138 + (var151 - 1) * var30.wid] & 512 != 0;
-                                                } else {
-                                                    var45 = true;
-                                                }
+                                        if ((var138 >= 0 && var138 < var30.wid && var151 >= 0 && var151 < var30.hei) && (var30.collisions[var138 + var151 * var30.wid] & 8 != 0)) {
+                                            if (var30.hasColl(var138, var151 + 1)) {
+                                                var45 = ({ var probeY: Int = var151 - 1; var138 >= 0 && var138 < var30.wid && probeY >= 0 && probeY < var30.hei && var30.collisions[var138 + probeY * var30.wid] & 512 != 0; });
                                             } else {
-                                                var45 = false;
+                                                var45 = true;
                                             }
                                         } else {
                                             var45 = false;
@@ -189,21 +187,17 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                 var45 = true;
                             }
                         } else {
-                            if (false) {
+                            if (pickFlag0) {
                                 if (source._level == null) {
                                     var30 = null;
                                 } else {
                                     var30 = source._level.map;
                                 }
-                                if (var138 >= 0 && var138 < var30.wid && var151 >= 0 && var151 < var30.hei) {
-                                    if (var30.collisions[var138 + var151 * var30.wid] & 8 != 0) {
-                                        if (var30.hasColl(var138, var151 + 1)) {
-                                            var45 = var138 >= 0 && var138 < var30.wid && var151 - 1 >= 0 && var151 - 1 < var30.hei && var30.collisions[var138 + (var151 - 1) * var30.wid] & 512 != 0;
-                                        } else {
-                                            var45 = true;
-                                        }
+                                if ((var138 >= 0 && var138 < var30.wid && var151 >= 0 && var151 < var30.hei) && (var30.collisions[var138 + var151 * var30.wid] & 8 != 0)) {
+                                    if (var30.hasColl(var138, var151 + 1)) {
+                                        var45 = ({ var probeY: Int = var151 - 1; var138 >= 0 && var138 < var30.wid && probeY >= 0 && probeY < var30.hei && var30.collisions[var138 + probeY * var30.wid] & 512 != 0; });
                                     } else {
-                                        var45 = false;
+                                        var45 = true;
                                     }
                                 } else {
                                     var45 = false;
@@ -216,7 +210,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                         if (!var45) {
                             var var262: LevelMap = (source._level == null ? null : source._level.map);
                             var var264: Int;
-                            var264 = cast(null, Int);
+                            var264 = cast(pickLimit, Int);
                             var wid6: Int;
                             wid6 = var262.wid;
                             var var267: Int;
@@ -249,21 +243,17 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                     var wid8: Int;
                                     wid8 = var278.wid;
                                     if (var278.collisions[var160 + var173 * var278.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (source._level == null) {
                                                 var43 = null;
                                             } else {
                                                 var43 = source._level.map;
                                             }
-                                            if (var160 >= 0 && var160 < var43.wid && var173 >= 0 && var173 < var43.hei) {
-                                                if (var43.collisions[var160 + var173 * var43.wid] & 8 != 0) {
-                                                    if (var43.hasColl(var160, var173 + 1)) {
-                                                        var52 = var160 >= 0 && var160 < var43.wid && var173 - 1 >= 0 && var173 - 1 < var43.hei && var43.collisions[var160 + (var173 - 1) * var43.wid] & 512 != 0;
-                                                    } else {
-                                                        var52 = true;
-                                                    }
+                                            if ((var160 >= 0 && var160 < var43.wid && var173 >= 0 && var173 < var43.hei) && (var43.collisions[var160 + var173 * var43.wid] & 8 != 0)) {
+                                                if (var43.hasColl(var160, var173 + 1)) {
+                                                    var52 = ({ var probeY: Int = var173 - 1; var160 >= 0 && var160 < var43.wid && probeY >= 0 && probeY < var43.hei && var43.collisions[var160 + probeY * var43.wid] & 512 != 0; });
                                                 } else {
-                                                    var52 = false;
+                                                    var52 = true;
                                                 }
                                             } else {
                                                 var52 = false;
@@ -278,21 +268,17 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                     var52 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (source._level == null) {
                                         var43 = null;
                                     } else {
                                         var43 = source._level.map;
                                     }
-                                    if (var160 >= 0 && var160 < var43.wid && var173 >= 0 && var173 < var43.hei) {
-                                        if (var43.collisions[var160 + var173 * var43.wid] & 8 != 0) {
-                                            if (var43.hasColl(var160, var173 + 1)) {
-                                                var52 = var160 >= 0 && var160 < var43.wid && var173 - 1 >= 0 && var173 - 1 < var43.hei && var43.collisions[var160 + (var173 - 1) * var43.wid] & 512 != 0;
-                                            } else {
-                                                var52 = true;
-                                            }
+                                    if ((var160 >= 0 && var160 < var43.wid && var173 >= 0 && var173 < var43.hei) && (var43.collisions[var160 + var173 * var43.wid] & 8 != 0)) {
+                                        if (var43.hasColl(var160, var173 + 1)) {
+                                            var52 = ({ var probeY: Int = var173 - 1; var160 >= 0 && var160 < var43.wid && probeY >= 0 && probeY < var43.hei && var43.collisions[var160 + probeY * var43.wid] & 512 != 0; });
                                         } else {
-                                            var52 = false;
+                                            var52 = true;
                                         }
                                     } else {
                                         var52 = false;
@@ -305,7 +291,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                             if (!var52) {
                                 var var369: LevelMap = (source._level == null ? null : source._level.map);
                                 var var371: Int;
-                                var371 = cast(null, Int);
+                                var371 = cast(pickLimit, Int);
                                 var wid9: Int;
                                 wid9 = var369.wid;
                                 var var374: Int;
@@ -337,7 +323,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                             var396 = (var392 < 0 ? -var392 : var392);
                             var var397: Bool;
                             var397 = var394 > var396;
-                            if (var394 > var396) {
+                            if (var397) {
                                 var174 = var151;
                                 var37 = var138;
                                 var38 = var173;
@@ -388,21 +374,17 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                             var wid10: Int;
                                             wid10 = var411.wid;
                                             if (var411.collisions[var57 + var409 * var411.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (source._level == null) {
                                                         var444 = null;
                                                     } else {
                                                         var444 = source._level.map;
                                                     }
-                                                    if (var57 >= 0 && var57 < var444.wid && var409 >= 0 && var409 < var444.hei) {
-                                                        if (var444.collisions[var57 + var409 * var444.wid] & 8 != 0) {
-                                                            if (var444.hasColl(var57, var409 + 1)) {
-                                                                var66 = var57 >= 0 && var57 < var444.wid && var409 - 1 >= 0 && var409 - 1 < var444.hei && var444.collisions[var57 + (var409 - 1) * var444.wid] & 512 != 0;
-                                                            } else {
-                                                                var66 = true;
-                                                            }
+                                                    if ((var57 >= 0 && var57 < var444.wid && var409 >= 0 && var409 < var444.hei) && (var444.collisions[var57 + var409 * var444.wid] & 8 != 0)) {
+                                                        if (var444.hasColl(var57, var409 + 1)) {
+                                                            var66 = ({ var probeY: Int = var409 - 1; var57 >= 0 && var57 < var444.wid && probeY >= 0 && probeY < var444.hei && var444.collisions[var57 + probeY * var444.wid] & 512 != 0; });
                                                         } else {
-                                                            var66 = false;
+                                                            var66 = true;
                                                         }
                                                     } else {
                                                         var66 = false;
@@ -417,21 +399,17 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                             var66 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (source._level == null) {
                                                 var444 = null;
                                             } else {
                                                 var444 = source._level.map;
                                             }
-                                            if (var57 >= 0 && var57 < var444.wid && var409 >= 0 && var409 < var444.hei) {
-                                                if (var444.collisions[var57 + var409 * var444.wid] & 8 != 0) {
-                                                    if (var444.hasColl(var57, var409 + 1)) {
-                                                        var66 = var57 >= 0 && var57 < var444.wid && var409 - 1 >= 0 && var409 - 1 < var444.hei && var444.collisions[var57 + (var409 - 1) * var444.wid] & 512 != 0;
-                                                    } else {
-                                                        var66 = true;
-                                                    }
+                                            if ((var57 >= 0 && var57 < var444.wid && var409 >= 0 && var409 < var444.hei) && (var444.collisions[var57 + var409 * var444.wid] & 8 != 0)) {
+                                                if (var444.hasColl(var57, var409 + 1)) {
+                                                    var66 = ({ var probeY: Int = var409 - 1; var57 >= 0 && var57 < var444.wid && probeY >= 0 && probeY < var444.hei && var444.collisions[var57 + probeY * var444.wid] & 512 != 0; });
                                                 } else {
-                                                    var66 = false;
+                                                    var66 = true;
                                                 }
                                             } else {
                                                 var66 = false;
@@ -444,7 +422,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                     if (!var66) {
                                         var var498: LevelMap = (source._level == null ? null : source._level.map);
                                         var var500: Int;
-                                        var500 = cast(null, Int);
+                                        var500 = cast(pickLimit, Int);
                                         var wid11: Int;
                                         wid11 = var498.wid;
                                         var var503: Int;
@@ -491,21 +469,17 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                             var wid13: Int;
                                             wid13 = var527.wid;
                                             if (var527.collisions[var525 + var57 * var527.wid] & 4 == 0) {
-                                                if (false) {
+                                                if (pickFlag0) {
                                                     if (source._level == null) {
                                                         var563 = null;
                                                     } else {
                                                         var563 = source._level.map;
                                                     }
-                                                    if (var525 >= 0 && var525 < var563.wid && var57 >= 0 && var57 < var563.hei) {
-                                                        if (var563.collisions[var525 + var57 * var563.wid] & 8 != 0) {
-                                                            if (var563.hasColl(var525, var57 + 1)) {
-                                                                var618 = var525 >= 0 && var525 < var563.wid && var57 - 1 >= 0 && var57 - 1 < var563.hei && var563.collisions[var525 + (var57 - 1) * var563.wid] & 512 != 0;
-                                                            } else {
-                                                                var618 = true;
-                                                            }
+                                                    if ((var525 >= 0 && var525 < var563.wid && var57 >= 0 && var57 < var563.hei) && (var563.collisions[var525 + var57 * var563.wid] & 8 != 0)) {
+                                                        if (var563.hasColl(var525, var57 + 1)) {
+                                                            var618 = ({ var probeY: Int = var57 - 1; var525 >= 0 && var525 < var563.wid && probeY >= 0 && probeY < var563.hei && var563.collisions[var525 + probeY * var563.wid] & 512 != 0; });
                                                         } else {
-                                                            var618 = false;
+                                                            var618 = true;
                                                         }
                                                     } else {
                                                         var618 = false;
@@ -520,21 +494,17 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                             var618 = true;
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (source._level == null) {
                                                 var563 = null;
                                             } else {
                                                 var563 = source._level.map;
                                             }
-                                            if (var525 >= 0 && var525 < var563.wid && var57 >= 0 && var57 < var563.hei) {
-                                                if (var563.collisions[var525 + var57 * var563.wid] & 8 != 0) {
-                                                    if (var563.hasColl(var525, var57 + 1)) {
-                                                        var618 = var525 >= 0 && var525 < var563.wid && var57 - 1 >= 0 && var57 - 1 < var563.hei && var563.collisions[var525 + (var57 - 1) * var563.wid] & 512 != 0;
-                                                    } else {
-                                                        var618 = true;
-                                                    }
+                                            if ((var525 >= 0 && var525 < var563.wid && var57 >= 0 && var57 < var563.hei) && (var563.collisions[var525 + var57 * var563.wid] & 8 != 0)) {
+                                                if (var563.hasColl(var525, var57 + 1)) {
+                                                    var618 = ({ var probeY: Int = var57 - 1; var525 >= 0 && var525 < var563.wid && probeY >= 0 && probeY < var563.hei && var563.collisions[var525 + probeY * var563.wid] & 512 != 0; });
                                                 } else {
-                                                    var618 = false;
+                                                    var618 = true;
                                                 }
                                             } else {
                                                 var618 = false;
@@ -547,7 +517,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                                     if (!var618) {
                                         var var620: LevelMap = (source._level == null ? null : source._level.map);
                                         var var622: Int;
-                                        var622 = cast(null, Int);
+                                        var622 = cast(pickLimit, Int);
                                         var wid14: Int;
                                         wid14 = var620.wid;
                                         var var625: Int;
@@ -586,7 +556,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                         var647 = var160;
                         var var648: Int;
                         var648 = var173;
-                        var var69: ((Int, Int) -> Bool) = (false ? source.isPositionEmptyWithoutOneWay : source.isPositionEmpty);
+                        var var69: ((Int, Int) -> Bool) = (pickFlag0 ? source.isPositionEmptyWithoutOneWay : source.isPositionEmpty);
                         if (var69(var138, var151) && var69(var160, var173)) {
                             var var652: Int;
                             var652 = var173 - var151;
@@ -598,7 +568,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                             var657 = (var653 < 0 ? -var653 : var653);
                             var var658: Bool;
                             var658 = var655 > var657;
-                            if (var655 > var657) {
+                            if (var658) {
                                 var645 = var151;
                                 var646 = var138;
                                 var647 = var173;
@@ -676,6 +646,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(source, inf.power, null);
                 a.addTag(9);
                 tool.atk.AttackUtils.hit(a, e1);
+                var var698Checked: Int = e1.cx;
                 var var698: Int;
                 if (e1 == null) {
                     var698 = source.dir;
@@ -694,7 +665,11 @@ class BatKamikazeTemplate extends en.mob.Bat {
                     e1Cx8 = e1.cx;
                     var e1Xr3: Float;
                     e1Xr3 = e1.xr;
-                    var698 = ((e1Cx8 + e1.xr) * 24.0 < var702 * 24.0 ? -1 : 1);
+                    if ((e1Cx8 + e1.xr) * 24.0 < var702 * 24.0) {
+                        var698 = -1;
+                    } else {
+                        var698 = 1;
+                    }
                 }
                 var var717: Float = var698 * (0.5 + Math.random() * 0.19999999999999996);
                 var sourceCy5: Int = source.cy;

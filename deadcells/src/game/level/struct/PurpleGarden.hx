@@ -251,7 +251,7 @@ class PurpleGarden extends level.LevelStruct {
                 }
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast undergroundNodes : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast undergroundNodes : Array<Dynamic>));
         var distanceScoreMul: Int = -1;
         if (prioritizeFarthest) {
             distanceScoreMul = 1;
@@ -261,7 +261,7 @@ class PurpleGarden extends level.LevelStruct {
             if (!dh.all[var60].out) {
                 var item2: RoomNode;
                 item2 = dh.all[var60].item;
-                var var73: tool.DecisionHelper.DecisionElement;
+                var var73: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var73 = dh.all[var60];
                 var73.score += distanceScoreMul * item2.spawnDistance - 2 * item2.children.length;
             }

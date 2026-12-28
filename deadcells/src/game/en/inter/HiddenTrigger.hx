@@ -131,17 +131,17 @@ class HiddenTrigger extends en.Interactive {
                             var10.push(var18);
                         }
                     }
-                    var dh: tool.DecisionHelper;
+                    var dh: tool.DecisionHelper<Dynamic>;
                     dh = new tool.DecisionHelper((cast var10 : Array<Dynamic>));
                     var dhElementsCount: Int;
                     dhElementsCount = dh.elementsCount;
                     for (var208 in 0...dhElementsCount) {
-                        var dhAll: Array<tool.DecisionHelper.DecisionElement>;
+                        var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                         dhAll = cast dh.all;
                         if (!dh.all[var208].out) {
-                            var dhAll2: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll2 = cast dh.all;
-                            var var216: tool.DecisionHelper.DecisionElement;
+                            var var216: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var216 = dh.all[var208];
                             var item2: Dynamic;
                             item2 = var216.item;
@@ -187,9 +187,9 @@ class HiddenTrigger extends en.Interactive {
                                 var38 -= var231 - 0.020833333333333332 * item3.hei;
                                 var35 = var224 * var224 + var38 * var38;
                             }
-                            var dhAll3: Array<tool.DecisionHelper.DecisionElement>;
+                            var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
                             dhAll3 = cast dh.all;
-                            var var239: tool.DecisionHelper.DecisionElement;
+                            var var239: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var239 = dh.all[var208];
                             var36 = var239.score;
                             var239.score += -var35;

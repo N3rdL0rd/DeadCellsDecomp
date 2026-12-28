@@ -178,7 +178,7 @@ class OrbLauncher extends en.Mob {
                 var n: Int = intIterator.next();
                 var5.push(n);
             }
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
             for (i in 0...dh.elementsCount) {
                 var var85: Bool;
                 if (!dh.all[i].out) {
@@ -208,7 +208,7 @@ class OrbLauncher extends en.Mob {
                     dh.all[i].score += (var112 < 0.0 ? -var112 : var112);
                 }
             }
-            var nextX: Null<Int> = dh.getBest();
+            var nextX: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(nextX, Int) * 24, this.get_pf().walkY * 24, 8627132);
             this.setPosCase(cast(nextX, Int), this.get_pf().walkY, null, null);
             this.smokeBombAttk.playReleaseSfx(null, null);

@@ -1914,7 +1914,7 @@ class Bomber extends en.Mob {
                 if (!this.cd._hasSetS(-2030043136, 5.0, false)) {
                     var all: Array<h2d.col.IPoint>;
                     all = Bresenham.getDisc(this.cx, this.cy, 12);
-                    var dh: tool.DecisionHelper;
+                    var dh: tool.DecisionHelper<Dynamic>;
                     dh = new tool.DecisionHelper((cast all : Array<Dynamic>));
                     var dhElementsCount: Int;
                     dhElementsCount = dh.elementsCount;
@@ -1973,7 +1973,7 @@ class Bomber extends en.Mob {
                             y3 = item3.y;
                             var46 = item3.y;
                             var46 += 0.5;
-                            var var237: tool.DecisionHelper.DecisionElement;
+                            var var237: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var237 = dh.all[var208];
                             var score2: Float;
                             score2 = var237.score;
@@ -1987,7 +1987,7 @@ class Bomber extends en.Mob {
                     for (var246 in 0...dhElementsCount3) {
                         if (!dh.all[var246].out) {
                             dh.all[var246].item;
-                            var var262: tool.DecisionHelper.DecisionElement;
+                            var var262: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var262 = dh.all[var246];
                             var18 = var262.score;
                             var262.score += Math.random() * 4.0;

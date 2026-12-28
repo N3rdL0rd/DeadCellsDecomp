@@ -364,33 +364,34 @@ class BgDoor extends en.inter.Exit {
         var light_: tool.EntityLight = super.createConfLight("Exit");
         if (this.destColor != null) {
             var destColor2: Int = cast(this.destColor, Int);
-            var var75: Float = (destColor2 >> 16 & 255) * 0.00392156862745098;
-            var var80: Float = (destColor2 >> 8 & 255) * 0.00392156862745098;
-            var var83: Float = (destColor2 & 255) * 0.00392156862745098;
-            var var86: Float = (destColor2 >>> 24) * 0.00392156862745098;
+            var rtChannelScale277: Float = 0.00392156862745098;
+            var var75: Float = (destColor2 >> 16 & 255) * rtChannelScale277;
+            var var80: Float = (destColor2 >> 8 & 255) * rtChannelScale277;
+            var var83: Float = (destColor2 & 255) * rtChannelScale277;
+            var var86: Float = (destColor2 >>> 24) * rtChannelScale277;
             var var87: Float = var75 * 0.3;
             var var90: Float = var80 * 0.3;
             var var93: Float = var83 * 0.3;
             var var18: Float;
-            if (var86 < 0.0) {
-                var18 = 0.0;
-            } else {
+            if (!(var86 < 0.0)) {
                 if (var86 > 1.0) {
                     var18 = 1.0;
                 } else {
                     var18 = var86;
                 }
+            } else {
+                var18 = 0.0;
             }
             var var100: Int = Std.int(var18 * 255.0 + 0.499) << 24;
             var var22: Float;
-            if (var87 < 0.0) {
-                var22 = 0.0;
-            } else {
+            if (!(var87 < 0.0)) {
                 if (var87 > 1.0) {
                     var22 = 1.0;
                 } else {
                     var22 = var87;
                 }
+            } else {
+                var22 = 0.0;
             }
             var var105: Int = var100 | Std.int(var22 * 255.0 + 0.499) << 16;
             var var28: Float;
@@ -452,15 +453,13 @@ class BgDoor extends en.inter.Exit {
             gadd2.y = (this.cy + this.yr) * 24.0;
             var gadd3: HSpriteBE = this.gadd;
             var destColor4: Int = cast(this.destColor, Int);
-            var var160: Float = 16777215 >>> 16;
-            var var65: Float = var160 + ((destColor4 >>> 16) - var160) * 1.0;
-            gadd3.r = Std.int((var65 > 0.0 ? var65 + 0.5 : (var65 < 0.0 ? var65 - 0.5 : 0.0))) / 255.0;
-            var var178: Float = 16777215 >>> 8 & 255;
-            var var185: Float = var178 + ((destColor4 >>> 8 & 255) - var178) * 1.0;
-            gadd3.g = Std.int((var185 > 0.0 ? var185 + 0.5 : (var185 < 0.0 ? var185 - 0.5 : 0.0))) / 255.0;
-            var var197: Float = 16777215 & 255;
-            var var202: Float = var197 + ((destColor4 & 255) - var197) * 1.0;
-            gadd3.b = Std.int((var202 > 0.0 ? var202 + 0.5 : (var202 < 0.0 ? var202 - 0.5 : 0.0))) / 255.0;
+            var rtChannelWeight95: Float = 1.0;
+            var var160: Float = (((16777215 : UInt) >>> 16) : UInt);
+            gadd3.r = libs.MLib.round(var160 + (((destColor4 >>> 16) : UInt) - var160) * rtChannelWeight95) / 255.0;
+            var var178: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            gadd3.g = libs.MLib.round(var178 + (((destColor4 >>> 8 & 255) : UInt) - var178) * rtChannelWeight95) / 255.0;
+            var var197: Float = (((16777215 : UInt) & 255) : UInt);
+            gadd3.b = libs.MLib.round(var197 + (((destColor4 & 255) : UInt) - var197) * rtChannelWeight95) / 255.0;
             this.gadd.a = 1.0;
         }
         this.hasGlowLight = true;

@@ -205,28 +205,10 @@ class MapPainter {
             var var29: Int = this.level.game.hero.cx - 20;
             var mapWid: Int = this.level.map.wid;
             var var10: Int;
-            if (var29 < 0) {
-                var10 = 0;
-            } else {
-                if (mapWid < var29) {
-                    var10 = mapWid;
-                } else {
-                    var10 = var29;
-                }
-            }
+            var10 = (var29 < 0 ? 0 : (mapWid < var29 ? mapWid : var29));
             var var36: Int = this.level.game.hero.cx + 20;
             var mapWid2: Int = this.level.map.wid;
-            var var13: Int;
-            if (var36 < 0) {
-                var13 = 0;
-            } else {
-                if (mapWid2 < var36) {
-                    var13 = mapWid2;
-                } else {
-                    var13 = var36;
-                }
-            }
-            for (x in var10...var13) {
+            for (x in var10...(var36 < 0 ? 0 : (mapWid2 < var36 ? mapWid2 : var36))) {
                 var levelGame: pr.Game;
                 levelGame = this.level.game;
                 var hero2: en.Hero;
@@ -236,15 +218,7 @@ class MapPainter {
                 var mapHei: Int;
                 mapHei = this.level.map.hei;
                 var var17: Int;
-                if (var43 < 0) {
-                    var17 = 0;
-                } else {
-                    if (mapHei < var43) {
-                        var17 = mapHei;
-                    } else {
-                        var17 = var43;
-                    }
-                }
+                var17 = (var43 < 0 ? 0 : (mapHei < var43 ? mapHei : var43));
                 var levelGame2: pr.Game;
                 levelGame2 = this.level.game;
                 var hero3: en.Hero;
@@ -253,28 +227,15 @@ class MapPainter {
                 var51 = levelGame2.hero.cy + 20;
                 var mapHei2: Int;
                 mapHei2 = this.level.map.hei;
-                var var20: Int;
-                if (var51 < 0) {
-                    var20 = 0;
-                } else {
-                    if (mapHei2 < var51) {
-                        var20 = mapHei2;
-                    } else {
-                        var20 = var51;
-                    }
-                }
-                for (y in var17...var20) {
+                for (y in var17...(var51 < 0 ? 0 : (mapHei2 < var51 ? mapHei2 : var51))) {
                     var var24: Array<Int>;
                     var24 = this.currentColorGrid[x];
                     var24[y] = this.getColorFor(x, y);
                 }
             }
         } else {
-            var mapWid3: Int = this.level.map.wid;
-            for (x in 0...mapWid3) {
-                var mapHei3: Int;
-                mapHei3 = this.level.map.hei;
-                for (y in 0...mapHei3) {
+            for (x in 0...this.level.map.wid) {
+                for (y in 0...this.level.map.hei) {
                     var var68: Array<Int>;
                     var68 = this.currentColorGrid[x];
                     var68[y] = this.getColorFor(x, y);
@@ -284,94 +245,26 @@ class MapPainter {
         return this.currentColorGrid;
     }
 
-    public function getAltColorGrid(refreshLocaly: Bool = false): Array<Dynamic> {
+    public function getAltColorGrid(refreshLocaly: Bool = false): Array<Array<{ var alpha: Float; var color: Int; }>> {
         this.initWaterMarkers();
         this.computeHorizon();
         if (refreshLocaly) {
-            var var27: Int = this.level.game.hero.cx - 20;
-            var mapWid: Int = this.level.map.wid;
-            var var10: Int;
-            if (var27 < 0) {
-                var10 = 0;
-            } else {
-                if (mapWid < var27) {
-                    var10 = mapWid;
-                } else {
-                    var10 = var27;
-                }
+            inline function bound(v: Int, max: Int): Int {
+                return v < 0 ? 0 : (max < v ? max : v);
             }
-            var var34: Int = this.level.game.hero.cx + 20;
-            var mapWid2: Int = this.level.map.wid;
-            var var13: Int;
-            if (var34 < 0) {
-                var13 = 0;
-            } else {
-                if (mapWid2 < var34) {
-                    var13 = mapWid2;
-                } else {
-                    var13 = var34;
-                }
-            }
-            for (x in var10...var13) {
-                var levelGame: pr.Game;
-                levelGame = this.level.game;
-                var hero2: en.Hero;
-                hero2 = levelGame.hero;
-                var var41: Int;
-                var41 = levelGame.hero.cy - 20;
-                var mapHei: Int;
-                mapHei = this.level.map.hei;
-                var var17: Int;
-                if (var41 < 0) {
-                    var17 = 0;
-                } else {
-                    if (mapHei < var41) {
-                        var17 = mapHei;
-                    } else {
-                        var17 = var41;
-                    }
-                }
-                var levelGame2: pr.Game;
-                levelGame2 = this.level.game;
-                var hero3: en.Hero;
-                hero3 = levelGame2.hero;
-                var var49: Int;
-                var49 = levelGame2.hero.cy + 20;
-                var mapHei2: Int;
-                mapHei2 = this.level.map.hei;
-                var var20: Int;
-                if (var49 < 0) {
-                    var20 = 0;
-                } else {
-                    if (mapHei2 < var49) {
-                        var20 = mapHei2;
-                    } else {
-                        var20 = var49;
-                    }
-                }
-                for (y in var17...var20) {
-                    var var53: Array<Dynamic>;
-                    var53 = this.currentAltColorGrid[x];
-                    var altColorFor: { var alpha: Float; var color: Int; };
-                    altColorFor = this.getAltColorFor(x, y);
-                    var53[y] = altColorFor;
+            for (x in bound(this.level.game.hero.cx - 20, this.level.map.wid)...bound(this.level.game.hero.cx + 20, this.level.map.wid)) {
+                for (y in bound(this.level.game.hero.cy - 20, this.level.map.hei)...bound(this.level.game.hero.cy + 20, this.level.map.hei)) {
+                    this.currentAltColorGrid[x][y] = this.getAltColorFor(x, y);
                 }
             }
         } else {
-            var mapWid3: Int = this.level.map.wid;
-            for (x in 0...mapWid3) {
-                var mapHei3: Int;
-                mapHei3 = this.level.map.hei;
-                for (y in 0...mapHei3) {
-                    var var66: Array<Dynamic>;
-                    var66 = this.currentAltColorGrid[x];
-                    var altColorFor2: { var alpha: Float; var color: Int; };
-                    altColorFor2 = this.getAltColorFor(x, y);
-                    var66[y] = altColorFor2;
+            for (x in 0...this.level.map.wid) {
+                for (y in 0...this.level.map.hei) {
+                    this.currentAltColorGrid[x][y] = this.getAltColorFor(x, y);
                 }
             }
         }
-        return this.currentAltColorGrid;
+        return cast this.currentAltColorGrid;
     }
 
     public function getColorFor(x: Int, y: Int): Int {

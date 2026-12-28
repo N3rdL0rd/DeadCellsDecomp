@@ -456,7 +456,7 @@ class Screamer extends en.Mob {
         var path: tool.Path = new tool.Path();
         var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius));
         var radiusCheck: Float = inf.radius;
-        var h: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+        var h: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast pts : Array<h2d.col.IPoint>));
         for (var57 in 0...(h.elementsCount)) {
             var var110: Bool;
             if (!h.all[var57].out) {
@@ -586,7 +586,7 @@ class Screamer extends en.Mob {
                 } else {
                     var258 = s._level.map;
                 }
-                var var262: tool.DecisionHelper.DecisionElement;
+                var var262: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var262 = h.all[var243];
                 var262.score += (var258.platformGrid[item5.x + item5.y * var258.wid] != s.aTarget.get_pf() ? 10.0 : 0.0);
             }
@@ -603,7 +603,7 @@ class Screamer extends en.Mob {
                     vpCx = vp.cx;
                     var vpCy: Float;
                     vpCy = vp.cy;
-                    var var305: tool.DecisionHelper.DecisionElement;
+                    var var305: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var305 = h.all[var284];
                     var305.score += ((x4 - vpCx) * (x4 - vpCx) + (y3 - vpCy) * (y3 - vpCy) < radiusCheck * radiusCheck ? -15 : 0);
                 }
@@ -611,7 +611,7 @@ class Screamer extends en.Mob {
         }
         for (var318 in 0...(h.elementsCount)) {
             if (!h.all[var318].out) {
-                var var327: tool.DecisionHelper.DecisionElement;
+                var var327: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var327 = h.all[var318];
                 var score2: Float;
                 score2 = var327.score;
@@ -638,7 +638,7 @@ class Screamer extends en.Mob {
                 var380 = item8.x + 0.5;
                 var var384: Float;
                 var384 = item8.y + 0.5;
-                var var387: tool.DecisionHelper.DecisionElement;
+                var var387: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var387 = h.all[var351];
                 var387.score += Math.sqrt((var368 - var380) * (var368 - var380) + (var376 - var384) * (var376 - var384));
             }
@@ -656,7 +656,7 @@ class Screamer extends en.Mob {
                 var432 = item9.x + 0.5;
                 var var436: Float;
                 var436 = item9.y + 0.5;
-                var var439: tool.DecisionHelper.DecisionElement;
+                var var439: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var439 = h.all[var402];
                 var439.score += Math.sqrt((var420 - var432) * (var420 - var432) + (var428 - var436) * (var428 - var436));
             }

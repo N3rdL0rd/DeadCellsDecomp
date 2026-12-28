@@ -122,7 +122,7 @@ class PetMob extends en.Mob {
         for (var12 in points) {
             var5.push({ x: var12.cx, y: var12.cy });
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var41 in 0...dhElementsCount) {
             if (!dh.all[var41].out) {
@@ -150,7 +150,7 @@ class PetMob extends en.Mob {
                 } else {
                     var30 = false;
                 }
-                var var105: tool.DecisionHelper.DecisionElement;
+                var var105: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var105 = dh.all[var64];
                 var105.score += (var30 ? 2.0 : 0.0);
             }
@@ -159,7 +159,7 @@ class PetMob extends en.Mob {
         for (var113 in 0...dhElementsCount3) {
             if (!dh.all[var113].out) {
                 dh.all[var113].item;
-                var var129: tool.DecisionHelper.DecisionElement;
+                var var129: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var129 = dh.all[var113];
                 var129.score += Math.random();
             }

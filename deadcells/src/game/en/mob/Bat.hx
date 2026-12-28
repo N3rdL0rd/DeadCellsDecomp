@@ -86,11 +86,7 @@ class Bat extends en.Mob {
                     var20 = false;
                 } else {
                     var var17: LevelMap;
-                    if (this._level == null) {
-                        var17 = null;
-                    } else {
-                        var17 = this._level.map;
-                    }
+                    var17 = (this._level == null ? null : this._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
@@ -102,7 +98,7 @@ class Bat extends en.Mob {
             }
             var var115: Bool;
             if (var20) {
-                var115 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
+                var115 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
                 var var124: Int;
                 var124 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -122,60 +118,15 @@ class Bat extends en.Mob {
                     var var32: Int;
                     var32 = var159;
                     var var162: LevelMap;
-                    if (this._level == null) {
-                        var162 = null;
-                    } else {
-                        var162 = this._level.map;
-                    }
+                    var162 = (this._level == null ? null : this._level.map);
                     var var23: LevelMap;
                     var var38: Bool;
-                    if (var124 >= 0 && var124 < var162.wid && var137 >= 0 && var137 < var162.hei) {
-                        if (var124 < 0 || var124 >= var162.wid || var137 < 0 || var137 >= var162.hei || var162.collisions[var124 + var137 * var162.wid] & 1 != 0 && var162.collisions[var124 + var137 * var162.wid] & 4 == 0) {
-                            if (var88) {
-                                if (this._level == null) {
-                                    var23 = null;
-                                } else {
-                                    var23 = this._level.map;
-                                }
-                                if (var124 >= 0 && var124 < var23.wid && var137 >= 0 && var137 < var23.hei) {
-                                    if (var23.collisions[var124 + var137 * var23.wid] & 8 != 0) {
-                                        if (var124 < 0 || var124 >= var23.wid || var137 + 1 < 0 || var137 + 1 >= var23.hei || var23.collisions[var124 + (var137 + 1) * var23.wid] & 1 != 0) {
-                                            var38 = var124 >= 0 && var124 < var23.wid && var137 - 1 >= 0 && var137 - 1 < var23.hei && var23.collisions[var124 + (var137 - 1) * var23.wid] & 512 != 0;
-                                        } else {
-                                            var38 = true;
-                                        }
-                                    } else {
-                                        var38 = false;
-                                    }
-                                } else {
-                                    var38 = false;
-                                }
-                            } else {
-                                var38 = false;
-                            }
-                        } else {
-                            var38 = true;
-                        }
+                    if ((var124 >= 0 && var124 < var162.wid && var137 >= 0 && var137 < var162.hei) && (!(var124 < 0 || var124 >= var162.wid || var137 < 0 || var137 >= var162.hei || var162.collisions[var124 + var137 * var162.wid] & 1 != 0 && var162.collisions[var124 + var137 * var162.wid] & 4 == 0))) {
+                        var38 = true;
                     } else {
                         if (var88) {
-                            if (this._level == null) {
-                                var23 = null;
-                            } else {
-                                var23 = this._level.map;
-                            }
-                            if (var124 >= 0 && var124 < var23.wid && var137 >= 0 && var137 < var23.hei) {
-                                if (var23.collisions[var124 + var137 * var23.wid] & 8 != 0) {
-                                    if (var124 < 0 || var124 >= var23.wid || var137 + 1 < 0 || var137 + 1 >= var23.hei || var23.collisions[var124 + (var137 + 1) * var23.wid] & 1 != 0) {
-                                        var38 = var124 >= 0 && var124 < var23.wid && var137 - 1 >= 0 && var137 - 1 < var23.hei && var23.collisions[var124 + (var137 - 1) * var23.wid] & 512 != 0;
-                                    } else {
-                                        var38 = true;
-                                    }
-                                } else {
-                                    var38 = false;
-                                }
-                            } else {
-                                var38 = false;
-                            }
+                            var23 = (this._level == null ? null : this._level.map);
+                            var38 = var124 >= 0 && var124 < var23.wid && var137 >= 0 && var137 < var23.hei && (var23.collisions[var124 + var137 * var23.wid] & 8 != 0 && (!(var23.hasColl(var124, var137 + 1)) || ({ var probeY: Int = var137 - 1; var124 >= 0 && var124 < var23.wid && probeY >= 0 && probeY < var23.hei && var23.collisions[var124 + probeY * var23.wid] & 512 != 0; })));
                         } else {
                             var38 = false;
                         }
@@ -183,11 +134,7 @@ class Bat extends en.Mob {
                     var var41: Bool;
                     if (!var38) {
                         var var248: LevelMap;
-                        if (this._level == null) {
-                            var248 = null;
-                        } else {
-                            var248 = this._level.map;
-                        }
+                        var248 = (this._level == null ? null : this._level.map);
                         var var250: Int;
                         var250 = cast(var13, Int);
                         var var253: Int;
@@ -205,60 +152,15 @@ class Bat extends en.Mob {
                     var var374: Bool;
                     if (var41) {
                         var var264: LevelMap;
-                        if (this._level == null) {
-                            var264 = null;
-                        } else {
-                            var264 = this._level.map;
-                        }
+                        var264 = (this._level == null ? null : this._level.map);
                         var var36: LevelMap;
                         var var45: Bool;
-                        if (var146 >= 0 && var146 < var264.wid && var159 >= 0 && var159 < var264.hei) {
-                            if (var146 < 0 || var146 >= var264.wid || var159 < 0 || var159 >= var264.hei || var264.collisions[var146 + var159 * var264.wid] & 1 != 0 && var264.collisions[var146 + var159 * var264.wid] & 4 == 0) {
-                                if (var88) {
-                                    if (this._level == null) {
-                                        var36 = null;
-                                    } else {
-                                        var36 = this._level.map;
-                                    }
-                                    if (var146 >= 0 && var146 < var36.wid && var159 >= 0 && var159 < var36.hei) {
-                                        if (var36.collisions[var146 + var159 * var36.wid] & 8 != 0) {
-                                            if (var146 < 0 || var146 >= var36.wid || var159 + 1 < 0 || var159 + 1 >= var36.hei || var36.collisions[var146 + (var159 + 1) * var36.wid] & 1 != 0) {
-                                                var45 = var146 >= 0 && var146 < var36.wid && var159 - 1 >= 0 && var159 - 1 < var36.hei && var36.collisions[var146 + (var159 - 1) * var36.wid] & 512 != 0;
-                                            } else {
-                                                var45 = true;
-                                            }
-                                        } else {
-                                            var45 = false;
-                                        }
-                                    } else {
-                                        var45 = false;
-                                    }
-                                } else {
-                                    var45 = false;
-                                }
-                            } else {
-                                var45 = true;
-                            }
+                        if ((var146 >= 0 && var146 < var264.wid && var159 >= 0 && var159 < var264.hei) && (!(var146 < 0 || var146 >= var264.wid || var159 < 0 || var159 >= var264.hei || var264.collisions[var146 + var159 * var264.wid] & 1 != 0 && var264.collisions[var146 + var159 * var264.wid] & 4 == 0))) {
+                            var45 = true;
                         } else {
                             if (var88) {
-                                if (this._level == null) {
-                                    var36 = null;
-                                } else {
-                                    var36 = this._level.map;
-                                }
-                                if (var146 >= 0 && var146 < var36.wid && var159 >= 0 && var159 < var36.hei) {
-                                    if (var36.collisions[var146 + var159 * var36.wid] & 8 != 0) {
-                                        if (var146 < 0 || var146 >= var36.wid || var159 + 1 < 0 || var159 + 1 >= var36.hei || var36.collisions[var146 + (var159 + 1) * var36.wid] & 1 != 0) {
-                                            var45 = var146 >= 0 && var146 < var36.wid && var159 - 1 >= 0 && var159 - 1 < var36.hei && var36.collisions[var146 + (var159 - 1) * var36.wid] & 512 != 0;
-                                        } else {
-                                            var45 = true;
-                                        }
-                                    } else {
-                                        var45 = false;
-                                    }
-                                } else {
-                                    var45 = false;
-                                }
+                                var36 = (this._level == null ? null : this._level.map);
+                                var45 = var146 >= 0 && var146 < var36.wid && var159 >= 0 && var159 < var36.hei && (var36.collisions[var146 + var159 * var36.wid] & 8 != 0 && (!(var36.hasColl(var146, var159 + 1)) || ({ var probeY: Int = var159 - 1; var146 >= 0 && var146 < var36.wid && probeY >= 0 && probeY < var36.hei && var36.collisions[var146 + probeY * var36.wid] & 512 != 0; })));
                             } else {
                                 var45 = false;
                             }
@@ -266,11 +168,7 @@ class Bat extends en.Mob {
                         var var46: Bool;
                         if (!var45) {
                             var var355: LevelMap;
-                            if (this._level == null) {
-                                var355 = null;
-                            } else {
-                                var355 = this._level.map;
-                            }
+                            var355 = (this._level == null ? null : this._level.map);
                             var var357: Int;
                             var357 = cast(var13, Int);
                             var var360: Int;
@@ -302,7 +200,7 @@ class Bat extends en.Mob {
                         var382 = (var378 < 0 ? -var378 : var378);
                         var var383: Bool;
                         var383 = var380 > var382;
-                        if (var380 > var382) {
+                        if (var383) {
                             var160 = var137;
                             var30 = var124;
                             var31 = var159;
@@ -338,11 +236,7 @@ class Bat extends en.Mob {
                             var53 = var31 + 1;
                             for (var395 in var160...var53) {
                                 var var397: LevelMap;
-                                if (var2._level == null) {
-                                    var397 = null;
-                                } else {
-                                    var397 = var2._level.map;
-                                }
+                                var397 = (var2._level == null ? null : var2._level.map);
                                 var var430: LevelMap;
                                 var var59: Bool;
                                 if (var50 >= 0 && var50 < var397.wid && var395 >= 0 && var395 < var397.hei) {
@@ -359,24 +253,8 @@ class Bat extends en.Mob {
                                         wid3 = var397.wid;
                                         if (var397.collisions[var50 + var395 * var397.wid] & 4 == 0) {
                                             if (var88) {
-                                                if (var2._level == null) {
-                                                    var430 = null;
-                                                } else {
-                                                    var430 = var2._level.map;
-                                                }
-                                                if (var50 >= 0 && var50 < var430.wid && var395 >= 0 && var395 < var430.hei) {
-                                                    if (var430.collisions[var50 + var395 * var430.wid] & 8 != 0) {
-                                                        if (var50 < 0 || var50 >= var430.wid || var395 + 1 < 0 || var395 + 1 >= var430.hei || var430.collisions[var50 + (var395 + 1) * var430.wid] & 1 != 0) {
-                                                            var59 = var50 >= 0 && var50 < var430.wid && var395 - 1 >= 0 && var395 - 1 < var430.hei && var430.collisions[var50 + (var395 - 1) * var430.wid] & 512 != 0;
-                                                        } else {
-                                                            var59 = true;
-                                                        }
-                                                    } else {
-                                                        var59 = false;
-                                                    }
-                                                } else {
-                                                    var59 = false;
-                                                }
+                                                var430 = (var2._level == null ? null : var2._level.map);
+                                                var59 = var50 >= 0 && var50 < var430.wid && var395 >= 0 && var395 < var430.hei && (var430.collisions[var50 + var395 * var430.wid] & 8 != 0 && (!(var430.hasColl(var50, var395 + 1)) || ({ var probeY: Int = var395 - 1; var50 >= 0 && var50 < var430.wid && probeY >= 0 && probeY < var430.hei && var430.collisions[var50 + probeY * var430.wid] & 512 != 0; })));
                                             } else {
                                                 var59 = false;
                                             }
@@ -388,24 +266,8 @@ class Bat extends en.Mob {
                                     }
                                 } else {
                                     if (var88) {
-                                        if (var2._level == null) {
-                                            var430 = null;
-                                        } else {
-                                            var430 = var2._level.map;
-                                        }
-                                        if (var50 >= 0 && var50 < var430.wid && var395 >= 0 && var395 < var430.hei) {
-                                            if (var430.collisions[var50 + var395 * var430.wid] & 8 != 0) {
-                                                if (var50 < 0 || var50 >= var430.wid || var395 + 1 < 0 || var395 + 1 >= var430.hei || var430.collisions[var50 + (var395 + 1) * var430.wid] & 1 != 0) {
-                                                    var59 = var50 >= 0 && var50 < var430.wid && var395 - 1 >= 0 && var395 - 1 < var430.hei && var430.collisions[var50 + (var395 - 1) * var430.wid] & 512 != 0;
-                                                } else {
-                                                    var59 = true;
-                                                }
-                                            } else {
-                                                var59 = false;
-                                            }
-                                        } else {
-                                            var59 = false;
-                                        }
+                                        var430 = (var2._level == null ? null : var2._level.map);
+                                        var59 = var50 >= 0 && var50 < var430.wid && var395 >= 0 && var395 < var430.hei && (var430.collisions[var50 + var395 * var430.wid] & 8 != 0 && (!(var430.hasColl(var50, var395 + 1)) || ({ var probeY: Int = var395 - 1; var50 >= 0 && var50 < var430.wid && probeY >= 0 && probeY < var430.hei && var430.collisions[var50 + probeY * var430.wid] & 512 != 0; })));
                                     } else {
                                         var59 = false;
                                     }
@@ -413,11 +275,7 @@ class Bat extends en.Mob {
                                 var var61: Bool;
                                 if (!var59) {
                                     var var484: LevelMap;
-                                    if (var2._level == null) {
-                                        var484 = null;
-                                    } else {
-                                        var484 = var2._level.map;
-                                    }
+                                    var484 = (var2._level == null ? null : var2._level.map);
                                     var var486: Int;
                                     var486 = cast(var13, Int);
                                     var wid4: Int;
@@ -451,11 +309,7 @@ class Bat extends en.Mob {
                             var510 = var31 + 1;
                             for (var511 in var160...var510) {
                                 var var513: LevelMap;
-                                if (var2._level == null) {
-                                    var513 = null;
-                                } else {
-                                    var513 = var2._level.map;
-                                }
+                                var513 = (var2._level == null ? null : var2._level.map);
                                 var var549: LevelMap;
                                 var var604: Bool;
                                 if (var511 >= 0 && var511 < var513.wid && var50 >= 0 && var50 < var513.hei) {
@@ -472,24 +326,8 @@ class Bat extends en.Mob {
                                         wid6 = var513.wid;
                                         if (var513.collisions[var511 + var50 * var513.wid] & 4 == 0) {
                                             if (var88) {
-                                                if (var2._level == null) {
-                                                    var549 = null;
-                                                } else {
-                                                    var549 = var2._level.map;
-                                                }
-                                                if (var511 >= 0 && var511 < var549.wid && var50 >= 0 && var50 < var549.hei) {
-                                                    if (var549.collisions[var511 + var50 * var549.wid] & 8 != 0) {
-                                                        if (var511 < 0 || var511 >= var549.wid || var50 + 1 < 0 || var50 + 1 >= var549.hei || var549.collisions[var511 + (var50 + 1) * var549.wid] & 1 != 0) {
-                                                            var604 = var511 >= 0 && var511 < var549.wid && var50 - 1 >= 0 && var50 - 1 < var549.hei && var549.collisions[var511 + (var50 - 1) * var549.wid] & 512 != 0;
-                                                        } else {
-                                                            var604 = true;
-                                                        }
-                                                    } else {
-                                                        var604 = false;
-                                                    }
-                                                } else {
-                                                    var604 = false;
-                                                }
+                                                var549 = (var2._level == null ? null : var2._level.map);
+                                                var604 = var511 >= 0 && var511 < var549.wid && var50 >= 0 && var50 < var549.hei && (var549.collisions[var511 + var50 * var549.wid] & 8 != 0 && (!(var549.hasColl(var511, var50 + 1)) || ({ var probeY: Int = var50 - 1; var511 >= 0 && var511 < var549.wid && probeY >= 0 && probeY < var549.hei && var549.collisions[var511 + probeY * var549.wid] & 512 != 0; })));
                                             } else {
                                                 var604 = false;
                                             }
@@ -501,24 +339,8 @@ class Bat extends en.Mob {
                                     }
                                 } else {
                                     if (var88) {
-                                        if (var2._level == null) {
-                                            var549 = null;
-                                        } else {
-                                            var549 = var2._level.map;
-                                        }
-                                        if (var511 >= 0 && var511 < var549.wid && var50 >= 0 && var50 < var549.hei) {
-                                            if (var549.collisions[var511 + var50 * var549.wid] & 8 != 0) {
-                                                if (var511 < 0 || var511 >= var549.wid || var50 + 1 < 0 || var50 + 1 >= var549.hei || var549.collisions[var511 + (var50 + 1) * var549.wid] & 1 != 0) {
-                                                    var604 = var511 >= 0 && var511 < var549.wid && var50 - 1 >= 0 && var50 - 1 < var549.hei && var549.collisions[var511 + (var50 - 1) * var549.wid] & 512 != 0;
-                                                } else {
-                                                    var604 = true;
-                                                }
-                                            } else {
-                                                var604 = false;
-                                            }
-                                        } else {
-                                            var604 = false;
-                                        }
+                                        var549 = (var2._level == null ? null : var2._level.map);
+                                        var604 = var511 >= 0 && var511 < var549.wid && var50 >= 0 && var50 < var549.hei && (var549.collisions[var511 + var50 * var549.wid] & 8 != 0 && (!(var549.hasColl(var511, var50 + 1)) || ({ var probeY: Int = var50 - 1; var511 >= 0 && var511 < var549.wid && probeY >= 0 && probeY < var549.hei && var549.collisions[var511 + probeY * var549.wid] & 512 != 0; })));
                                     } else {
                                         var604 = false;
                                     }
@@ -526,11 +348,7 @@ class Bat extends en.Mob {
                                 var var614: Bool;
                                 if (!var604) {
                                     var var606: LevelMap;
-                                    if (var2._level == null) {
-                                        var606 = null;
-                                    } else {
-                                        var606 = var2._level.map;
-                                    }
+                                    var606 = (var2._level == null ? null : var2._level.map);
                                     var var608: Int;
                                     var608 = cast(var13, Int);
                                     var wid7: Int;
@@ -572,11 +390,7 @@ class Bat extends en.Mob {
                     var var634: Int;
                     var634 = var159;
                     var var62: ((Int, Int) -> Bool);
-                    if (var88) {
-                        var62 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var62 = this.isPositionEmpty;
-                    }
+                    var62 = (var88 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var62(var124, var137) && var62(var146, var159)) {
                         var var638: Int;
                         var638 = var159 - var137;
@@ -588,7 +402,7 @@ class Bat extends en.Mob {
                         var643 = (var639 < 0 ? -var639 : var639);
                         var var644: Bool;
                         var644 = var641 > var643;
-                        if (var641 > var643) {
+                        if (var644) {
                             var631 = var137;
                             var632 = var124;
                             var633 = var159;
@@ -660,11 +474,7 @@ class Bat extends en.Mob {
             }
             var var681: LevelMap;
             if (var115) {
-                if (this._level == null) {
-                    var681 = null;
-                } else {
-                    var681 = this._level.map;
-                }
+                var681 = (this._level == null ? null : this._level.map);
             } else {
                 return false;
             }
@@ -809,7 +619,7 @@ class Bat extends en.Mob {
             var var84: Float = this.attach.cx + 0.5;
             var var88: Float = this.attach.cy + 0.5;
             if (Math.sqrt((var73 - var84) * (var73 - var84) + (var79 - var88) * (var79 - var88)) >= max || !attachHasColl) {
-                var dh: tool.DecisionHelper;
+                var dh: tool.DecisionHelper<Dynamic>;
                 dh = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, max) : Array<Dynamic>));
                 var dhElementsCount: Int;
                 dhElementsCount = dh.elementsCount;
@@ -874,7 +684,7 @@ class Bat extends en.Mob {
                         var208 = item3.x + 0.5;
                         var var211: Float;
                         var211 = item3.y + 0.5;
-                        var var214: tool.DecisionHelper.DecisionElement;
+                        var var214: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var214 = dh.all[var180];
                         var214.score += Math.sqrt((var197 - var208) * (var197 - var208) + (var204 - var211) * (var204 - var211)) / max;
                     }
@@ -885,7 +695,7 @@ class Bat extends en.Mob {
                     if (!dh.all[var228].out) {
                         var item4: h2d.col.IPoint;
                         item4 = dh.all[var228].item;
-                        var var244: tool.DecisionHelper.DecisionElement;
+                        var var244: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var244 = dh.all[var228];
                         var244.score += (super.sightCheckCase(item4.x, item4.y, false, null) ? 1.0 : 0.0);
                     }

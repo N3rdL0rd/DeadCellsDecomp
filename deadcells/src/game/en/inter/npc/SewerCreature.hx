@@ -893,18 +893,12 @@ class SewerCreature extends en.inter.Npc {
     public override function fixedUpdate(): Void {
         var var9: Float;
         var var35: Float;
-        var var42: Float;
-        var var55: Float;
         var var17: Bool;
         var var80: Float;
         var var82: Float;
-        var var92: Float;
-        var var107: Float;
         var var23: Bool;
         var var201: Float;
         var var203: Float;
-        var var213: Float;
-        var var228: Float;
         var var234: Bool;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(520093696)) {
@@ -915,8 +909,8 @@ class SewerCreature extends en.inter.Npc {
                 if (gameHero == null) {
                     var35 = 99999.0;
                 } else {
-                    var42 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var55 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    var var42: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var var55: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     var35 = var42 * var42 + var55 * var55;
                 }
                 var9 = Math.sqrt(var35);
@@ -937,8 +931,8 @@ class SewerCreature extends en.inter.Npc {
                 if (gameHero2 == null) {
                     var82 = 99999.0;
                 } else {
-                    var92 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                    var107 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                    var var92: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                    var var107: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
                     var82 = var92 * var92 + var107 * var107;
                 }
                 var80 = Math.sqrt(var82);
@@ -947,13 +941,15 @@ class SewerCreature extends en.inter.Npc {
         } else {
             var23 = false;
         }
-        if (var23 && !this.cd._hasSetF(637534208, (10.0 + Math.random() * 10.0) * this.cd.baseFps, false)) {
+        var owner2034 = this.cd;
+        if (var23 && !owner2034._hasSetF(637534208, (10.0 + Math.random() * 10.0) * owner2034.baseFps, false)) {
             var loop2: AnimManager = this.spr.get_anim().play("gollumGrab", null, null).loop(null);
             if (!loop2.destroyed && loop2.stack.length > 0) {
                 loop2.stack[loop2.stack.length - 1].speed = 0.5;
             }
             var cd4: tool.Cooldown = this.cd;
-            cd4._setF(639631360, (1.0 + Math.random()) * this.cd.baseFps, false);
+            var checkedCooldown = this.cd;
+            cd4._setF(639631360, (1.0 + Math.random()) * checkedCooldown.baseFps, false);
         }
         if (this.cd.fastCheck.exists(639631360)) {
             var gameHero3: en.Hero = this._level.game.hero;
@@ -963,8 +959,8 @@ class SewerCreature extends en.inter.Npc {
                 if (gameHero3 == null) {
                     var203 = 99999.0;
                 } else {
-                    var213 = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
-                    var228 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
+                    var var213: Float = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
+                    var var228: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
                     var203 = var213 * var213 + var228 * var228;
                 }
                 var201 = Math.sqrt(var203);

@@ -306,13 +306,13 @@ import ui.hud.MiniMap;
                             }
                         }
                     }
-                    var dh: tool.DecisionHelper;
+                    var dh: tool.DecisionHelper<Dynamic>;
                     dh = new tool.DecisionHelper((cast pts : Array<Dynamic>));
                     var dhElementsCount: Int;
                     dhElementsCount = dh.elementsCount;
                     for (var390 in 0...dhElementsCount) {
                         if (!dh.all[var390].out) {
-                            var var396: tool.DecisionHelper.DecisionElement;
+                            var var396: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var396 = dh.all[var390];
                             dh.all[var390].item;
                             var var408: Float;
@@ -325,7 +325,7 @@ import ui.hud.MiniMap;
                     dhElementsCount2 = dh.elementsCount;
                     for (var419 in 0...dhElementsCount2) {
                         if (!dh.all[var419].out) {
-                            var var427: tool.DecisionHelper.DecisionElement;
+                            var var427: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var427 = dh.all[var419];
                             var score2: Float;
                             score2 = var427.score;
@@ -349,7 +349,7 @@ import ui.hud.MiniMap;
                         dhElementsCount3 = dh.elementsCount;
                         for (var468 in 0...dhElementsCount3) {
                             if (!dh.all[var468].out) {
-                                var var475: tool.DecisionHelper.DecisionElement;
+                                var var475: tool.DecisionHelper.DecisionElement<Dynamic>;
                                 var475 = dh.all[var468];
                                 var score3: Float;
                                 score3 = var475.score;
@@ -788,83 +788,35 @@ import ui.hud.MiniMap;
             var43 = false;
         }
         if (var43) {
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.map.platforms : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var20 in 0...dhElementsCount) {
-                if (!dh.all[var20].out) {
-                    dh.all[var20].item;
-                    var var57: tool.DecisionHelper.DecisionElement;
-                    var57 = dh.all[var20];
-                    var57.score += Std.random(4);
-                }
-            }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var64 in 0...dhElementsCount2) {
-                if (!dh.all[var64].out) {
-                    if ((dh.all[var64].item : Platform).wid < 4) {
-                        dh.all[var64].out = true;
-                    }
-                }
-            }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var88 in 0...dhElementsCount3) {
-                var var125: Bool;
-                if (!dh.all[var88].out) {
-                    var item2: Platform;
-                    item2 = dh.all[var88].item;
-                    var map2: LevelMap;
-                    map2 = this.map;
-                    var var112: Int;
-                    var112 = Std.int(item2.left + item2.wid * 0.5) + item2.walkY * map2.wid;
-                    var var32: Bool;
-                    if (var112 >= map2.fastSpots.length) {
-                        var32 = false;
-                    } else {
-                        var var33: SpotFlags;
-                        var33 = map2.fastSpots[var112];
-                        var spotK: Int = 29;
-                        if (var33 != null && (spotK > 31 ? var33.high : var33.low) & 1 << spotK != 0) { var32 = true; } else { var32 = false; }
-                    }
-                    var125 = !var32;
+            var dh: tool.DecisionHelper<Platform> = new tool.DecisionHelper<Platform>((cast this.map.platforms : Array<Platform>));
+            dh.score(function(element1) {
+                element1;
+                return Std.random(4);
+            });
+            dh.remove(function(element2) return element2.wid < 4);
+            dh.keepOnly(function(element1) {
+                var map2: LevelMap = this.map;
+                var var112: Int = Std.int(element1.left + element1.wid * 0.5) + element1.walkY * map2.wid;
+                var var32: Bool;
+                if (var112 >= map2.fastSpots.length) {
+                    var32 = false;
                 } else {
-                    var125 = false;
+                    var var33: SpotFlags = map2.fastSpots[var112];
+                    var spotK: Int = 29;
+                    if (var33 != null && (spotK > 31 ? var33.high : var33.low) & 1 << spotK != 0) { var32 = true; } else { var32 = false; }
                 }
-                if (var125) {
-                    dh.all[var88].out = true;
-                }
-            }
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var135 in 0...dhElementsCount4) {
-                var var156: Bool;
-                if (!dh.all[var135].out) {
-                    var item3: Platform;
-                    item3 = dh.all[var135].item;
-                    var156 = !(item3.isInRoomGroup(86) || item3.isInRoomGroup(87) || item3.isInRoomGroup(88));
-                } else {
-                    var156 = false;
-                }
-                if (var156) {
-                    dh.all[var135].out = true;
-                }
-            }
+                return var32;
+            });
+            dh.keepOnly(function(element3) return element3.isInRoomGroup(86) || element3.isInRoomGroup(87) || element3.isInRoomGroup(88));
             var i: Int = 0;
             while (i < 10) {
                 i++;
-                var platform: Platform;
-                platform = dh.getBest();
+                var platform: Platform = dh.getBest();
                 if (platform == null) {
                     break;
                 }
                 this.attachDeadCultistToPlatform(platform);
-                var dhElementsCount5: Int;
-                dhElementsCount5 = dh.elementsCount;
-                for (var167 in 0...dhElementsCount5) {
-                    if (!dh.all[var167].out) {
-                        if (dh.all[var167].item == platform) {
-                            dh.all[var167].out = true;
-                        }
-                    }
-                }
+                dh.remove(function(element4) return element4 == platform);
             }
         }
     }
@@ -932,7 +884,7 @@ import ui.hud.MiniMap;
                 for (x in platform.left + 1...var133) {
                     var125.push(x);
                 }
-                var dh: tool.DecisionHelper;
+                var dh: tool.DecisionHelper<Dynamic>;
                 dh = new tool.DecisionHelper((cast var125 : Array<Dynamic>));
                 var dhElementsCount: Int;
                 dhElementsCount = dh.elementsCount;
@@ -987,7 +939,7 @@ import ui.hud.MiniMap;
                 for (var217 in 0...dhElementsCount3) {
                     if (!dh.all[var217].out) {
                         cast(dh.all[var217].item, Int);
-                        var var233: tool.DecisionHelper.DecisionElement;
+                        var var233: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var233 = dh.all[var217];
                         var233.score += Std.random(4);
                     }
@@ -1132,12 +1084,7 @@ import ui.hud.MiniMap;
                     if (r.genData.doorCost == null || r.genData.doorCurse == null) {
                         throw "Missing Door related genData (from LootGen) in " + Std.string(r);
                     }
-                    var cx: Int;
-                    cx = m.cx + r.x;
-                    var cy: Int;
-                    cy = m.cy + r.y;
-                    var var23: Int = (m.customId != null ? cast(Std.parseInt(m.customId), Int) : 0);
-                    (new en.inter.door.MoneyDoor(this, cx, cy, var23)).init();
+                    (new en.inter.door.MoneyDoor(this, (m.cx + r.x), (m.cy + r.y), ((m.customId != null ? cast(Std.parseInt(m.customId), Int) : 0)))).init();
                 }
             }
         }
@@ -2982,7 +2929,7 @@ import ui.hud.MiniMap;
                 }
                 var var44: Array<{ var cx: Int; var cy: Int; var pf: Platform; }>;
                 var44 = pts;
-                var dh: tool.DecisionHelper;
+                var dh: tool.DecisionHelper<Dynamic>;
                 dh = new tool.DecisionHelper(var44);
                 var dhElementsCount: Int;
                 dhElementsCount = dh.elementsCount;
@@ -3012,7 +2959,7 @@ import ui.hud.MiniMap;
                 dhElementsCount3 = dh.elementsCount;
                 for (var225 in 0...dhElementsCount3) {
                     if (!dh.all[var225].out) {
-                        var var234: tool.DecisionHelper.DecisionElement;
+                        var var234: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var234 = dh.all[var225];
                         var234.score += ((cast dh.all[var225].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.occupiedCount == 0 ? 5.0 : 0.0);
                     }
@@ -3021,7 +2968,7 @@ import ui.hud.MiniMap;
                 dhElementsCount4 = dh.elementsCount;
                 for (var249 in 0...dhElementsCount4) {
                     if (!dh.all[var249].out) {
-                        var var258: tool.DecisionHelper.DecisionElement;
+                        var var258: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var258 = dh.all[var249];
                         var258.score += ((cast dh.all[var249].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid <= 2 ? -10.0 : 0.0);
                     }
@@ -3030,7 +2977,7 @@ import ui.hud.MiniMap;
                 dhElementsCount5 = dh.elementsCount;
                 for (var276 in 0...dhElementsCount5) {
                     if (!dh.all[var276].out) {
-                        var var285: tool.DecisionHelper.DecisionElement;
+                        var var285: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var285 = dh.all[var276];
                         var285.score += ((cast dh.all[var276].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid == 3 ? 10.0 : 0.0);
                     }
@@ -3039,7 +2986,7 @@ import ui.hud.MiniMap;
                 dhElementsCount6 = dh.elementsCount;
                 for (var303 in 0...dhElementsCount6) {
                     if (!dh.all[var303].out) {
-                        var var312: tool.DecisionHelper.DecisionElement;
+                        var var312: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var312 = dh.all[var303];
                         var312.score += ((cast dh.all[var303].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid <= 4 ? 2.0 : 0.0);
                     }
@@ -3048,7 +2995,7 @@ import ui.hud.MiniMap;
                 dhElementsCount7 = dh.elementsCount;
                 for (var330 in 0...dhElementsCount7) {
                     if (!dh.all[var330].out) {
-                        var var339: tool.DecisionHelper.DecisionElement;
+                        var var339: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var339 = dh.all[var330];
                         var339.score += ((cast dh.all[var330].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid <= 6 ? 1.0 : 0.0);
                     }
@@ -3057,7 +3004,7 @@ import ui.hud.MiniMap;
                 dhElementsCount8 = dh.elementsCount;
                 for (var357 in 0...dhElementsCount8) {
                     if (!dh.all[var357].out) {
-                        var var366: tool.DecisionHelper.DecisionElement;
+                        var var366: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var366 = dh.all[var357];
                         dh.all[var357].item;
                         var var380: Float;
@@ -3191,7 +3138,7 @@ import ui.hud.MiniMap;
                         cx3 = item5.cx;
                         var cy3: Float;
                         cy3 = item5.cy;
-                        var var577: tool.DecisionHelper.DecisionElement;
+                        var var577: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var577 = dh.all[var557];
                         var577.score += -Math.sqrt((cx3 - lcx) * (cx3 - lcx) + (cy3 - lcy) * (cy3 - lcy));
                     }
@@ -3200,7 +3147,7 @@ import ui.hud.MiniMap;
                 dhElementsCount12 = dh.elementsCount;
                 for (var596 in 0...dhElementsCount12) {
                     if (!dh.all[var596].out) {
-                        var var605: tool.DecisionHelper.DecisionElement;
+                        var var605: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var605 = dh.all[var596];
                         dh.all[var596].item;
                         var var619: Float;
@@ -3231,7 +3178,7 @@ import ui.hud.MiniMap;
                             var var676: Null<Int> = (cx5 - pf3.left >= 0 && cx5 - pf3.left < pf3.heights.length ? pf3.heights[cx5 - pf3.left] : null);
                             var667 = (cast(var676, Int) <= 4 ? -3.0 : 0.0);
                         }
-                        var var690: tool.DecisionHelper.DecisionElement;
+                        var var690: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var690 = dh.all[var634];
                         var690.score += var667;
                     }
@@ -9193,11 +9140,11 @@ import ui.hud.MiniMap;
         var i: Int = 0;
         while (i < n) {
             i++;
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var39 in 0...dhElementsCount) {
                 if (!dh.all[var39].out) {
-                    var var141: tool.DecisionHelper.DecisionElement;
+                    var var141: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var141 = dh.all[var39];
                     dh.all[var39].item;
                     var var153: Float;
@@ -9244,7 +9191,7 @@ import ui.hud.MiniMap;
                         var247 = item3.cx + 0.5;
                         var var251: Float;
                         var251 = item3.cy + 0.5;
-                        var var254: tool.DecisionHelper.DecisionElement;
+                        var var254: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var254 = dh.all[var218];
                         var254.score += -Math.sqrt((var235 - var247) * (var235 - var247) + (var243 - var251) * (var243 - var251));
                     }

@@ -458,8 +458,7 @@ class ErrorHandler {
     }
 
     public static function sendReport(obj: Dynamic): Void {
-        var errorHandlerTotalSent: Int = tool.ErrorHandler.totalSent;
-        if (errorHandlerTotalSent > 15) {
+        if (tool.ErrorHandler.totalSent > 15) {
             return;
         }
         if (obj == null) {

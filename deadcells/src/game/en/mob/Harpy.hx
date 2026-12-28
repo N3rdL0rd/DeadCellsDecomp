@@ -948,14 +948,14 @@ class Harpy extends en.Mob {
                             cs.push(var43);
                         }
                     }
-                    var h: tool.DecisionHelper;
+                    var h: tool.DecisionHelper<Dynamic>;
                     h = new tool.DecisionHelper((cast cs : Array<Dynamic>));
                     var hElementsCount: Int;
                     hElementsCount = h.elementsCount;
                     for (var481 in 0...hElementsCount) {
                         if (!h.all[var481].out) {
                             h.all[var481].item;
-                            var var496: tool.DecisionHelper.DecisionElement;
+                            var var496: tool.DecisionHelper.DecisionElement<Dynamic>;
                             var496 = h.all[var481];
                             var496.score += Std.random(51) * (Std.random(2) * 2 - 1);
                         }
@@ -966,7 +966,7 @@ class Harpy extends en.Mob {
                             hElementsCount2 = h.elementsCount;
                             for (var525 in 0...hElementsCount2) {
                                 if (!h.all[var525].out) {
-                                    var var533: tool.DecisionHelper.DecisionElement;
+                                    var var533: tool.DecisionHelper.DecisionElement<Dynamic>;
                                     var533 = h.all[var525];
                                     var score2: Float;
                                     score2 = var533.score;

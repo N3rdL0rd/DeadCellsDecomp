@@ -329,18 +329,14 @@ class SewerTtcl extends en.Mob {
             }
         }
         this.iceClones = null;
-        var bLevel2: Int = this.bLevel;
-        var var13: String = switch (bLevel2) {
+        var var13: String = switch (this.bLevel) {
             case 1: "A";
             case 2: "B";
             case 3: "C";
             default: "A";
         }
         this.idLevel = var13;
-        var get2: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-        var var51: String = "groundTentacleIdle" + this.idLevel;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, var51, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(Assets.lib.get("atlas/beholder.atlas"), ("groundTentacleIdle" + this.idLevel), 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         var spr2: HSprite = this.spr;
@@ -350,7 +346,7 @@ class SewerTtcl extends en.Mob {
         spr2.scaleY = 0.75;
         this.sprScaleY = (this.isInGround ? 0.0 : 0.75);
         if (this.sweepAtk != null) {
-            var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA");
+            var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA", 0);
             if (null != null) {
                 null.addChild(hSprite);
             }

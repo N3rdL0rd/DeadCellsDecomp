@@ -61,35 +61,21 @@ class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
     }
 
     public function getRandomFood(): en.inter.ItemDrop {
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.possibleFoods : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var8 in 0...dhElementsCount) {
-            if (!dh.all[var8].out) {
-                var var31: tool.DecisionHelper.DecisionElement;
-                var31 = dh.all[var8];
-                var score2: Float;
-                score2 = var31.score;
-                var item2: en.inter.ItemDrop;
-                item2 = dh.all[var8].item;
-                var parentHero: en.Hero;
-                parentHero = this.parent.hero;
-                var var20: Float;
-                if (parentHero == null) {
-                    var20 = 99999.0;
-                } else {
-                    var var42: Float;
-                    var42 = (item2.cx + item2.xr) * 24.0;
-                    var var50: Float;
-                    var50 = (item2.cy + item2.yr) * 24.0 - item2.hei * 0.5;
-                    var var56: Float;
-                    var56 = (parentHero.cx + parentHero.xr) * 24.0;
-                    var var64: Float;
-                    var64 = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
-                    var20 = Math.sqrt((var42 - var56) * (var42 - var56) + (var50 - var64) * (var50 - var64));
-                }
-                var31.score = score2 + -var20;
+        var dh: tool.DecisionHelper<en.inter.ItemDrop> = new tool.DecisionHelper<en.inter.ItemDrop>((cast this.possibleFoods : Array<en.inter.ItemDrop>));
+        dh.score(function(element1) {
+            var parentHero: en.Hero = this.parent.hero;
+            var var20: Float;
+            if (parentHero == null) {
+                var20 = 99999.0;
+            } else {
+                var var42: Float = (element1.cx + element1.xr) * 24.0;
+                var var50: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5;
+                var var56: Float = (parentHero.cx + parentHero.xr) * 24.0;
+                var var64: Float = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
+                var20 = Math.sqrt((var42 - var56) * (var42 - var56) + (var50 - var64) * (var50 - var64));
             }
-        }
+            return -var20;
+        });
         return dh.getBest();
     }
 

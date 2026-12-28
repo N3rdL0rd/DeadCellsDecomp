@@ -312,19 +312,10 @@ class MapGenerator {
         return ret;
     }
 
-    public function tryExitCombo(parentRoom: RoomNode, ec: Array<Dynamic>): Bool {
+    public function tryExitCombo(parentRoom: RoomNode, ec: Array<RoomTemplateLink>): Bool {
         for (c in parentRoom.children) {
             if (this.placedRooms.remove(c)) {
-                var var14: Dynamic;
-                var14 = (@:privateAccess this.rects.h);
-                while (var14 != null) {
-                    var item2: Dynamic;
-                    item2 = var14.item;
-                    var r: RoomRect;
-                    r = var14.item;
-                    var next2: Dynamic;
-                    next2 = var14.next;
-                    var14 = var14.next;
+                for (r in this.rects) {
                     if (r.room == c) {
                         this.rects.remove(r);
                     }
@@ -332,13 +323,13 @@ class MapGenerator {
                 if (c.template != null) {
                     var datId: String;
                     datId = c.template.dat.id;
-                    this.tplUseCounts.set(datId, (cast(this.tplUseCounts.get(datId), Int) : Int) - 1);
+                    var used: Int = (cast this.tplUseCounts : haxe.Constraints.IMap<String, Int>).get(datId) - 1;
+                    this.tplUseCounts.set(datId, used);
                 }
             }
             c.template = null;
         }
-        var childrenLength: Int = parentRoom.children.length;
-        for (i in 0...childrenLength) {
+        for (i in 0...parentRoom.children.length) {
             var var23: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; };
             var23 = { parentRoom: parentRoom, indexChild: i, childRoom: parentRoom.children[i], parentLink: ec[i] };
             if (!this.tryPlaceChildren(var23)) {

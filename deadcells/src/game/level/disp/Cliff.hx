@@ -651,13 +651,13 @@ class Cliff extends DynamicBiomeDisp {
                 if (placementZones.length == 0) {
                     continue;
                 }
-                var picker: tool.DecisionHelper;
+                var picker: tool.DecisionHelper<Dynamic>;
                 picker = new tool.DecisionHelper((cast placementZones : Array<Dynamic>));
                 var pickerElementsCount: Int;
                 pickerElementsCount = picker.elementsCount;
                 for (var14 in 0...pickerElementsCount) {
                     if (!picker.all[var14].out) {
-                        var var446: tool.DecisionHelper.DecisionElement;
+                        var var446: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var446 = picker.all[var14];
                         var item2: Dynamic;
                         item2 = var446.item;
@@ -667,7 +667,7 @@ class Cliff extends DynamicBiomeDisp {
                         cxMin2 = item3.cxMin;
                         var var4: Float;
                         var4 = item3.cxMax - item3.cxMin;
-                        var var456: tool.DecisionHelper.DecisionElement;
+                        var var456: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var456 = picker.all[var14];
                         var456.score += -(var4 < 0.0 ? -var4 : var4);
                     }
@@ -676,9 +676,9 @@ class Cliff extends DynamicBiomeDisp {
                 pickerElementsCount2 = picker.elementsCount;
                 for (var465 in 0...pickerElementsCount2) {
                     if (!picker.all[var465].out) {
-                        var var474: tool.DecisionHelper.DecisionElement;
+                        var var474: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var474 = picker.all[var465];
-                        var var77: tool.DecisionHelper.DecisionElement;
+                        var var77: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var77 = picker.all[var465];
                         var item4: Dynamic;
                         item4 = var77.item;
@@ -1930,7 +1930,7 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public override function renderParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, parallaxName: String): Void {
-        var var30: h2d.BlendMode = cast null;
+        var var30: h2d.BlendMode;
         var infName: String;
         var index: Int;
         if (this.lmap != null) {
@@ -1957,7 +1957,7 @@ class Cliff extends DynamicBiomeDisp {
             hSpriteBatch.y = (lmapBounds2.yMax - lmapBounds2.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int);
             hSpriteBatch.hasRotationScale = true;
             var infBlendMode: Int = inf.blendMode;
-            switch (infBlendMode) {
+            switch ((infBlendMode : SwitchCases.BlendModeCase)) {
                 case 0:
                     var30 = h2d.BlendMode.None;
                 case 1:
@@ -1982,7 +1982,9 @@ class Cliff extends DynamicBiomeDisp {
                     var30 = h2d.BlendMode.Min;
             }
             hSpriteBatch.blendMode = var30;
-            if (inf.name != "CL_Cloud0_FX" && inf.name != "CL_Cloud0_FX_") {
+            if (!(inf.name != "CL_Cloud0_FX" && inf.name != "CL_Cloud0_FX_")) {
+                this.frontLightningFxInf = { spriteBatch: hSpriteBatch, inf: inf };
+            } else {
                 infName = inf.name;
                 switch (infName) {
                     case "CL_Cloud1_FX", "CL_Cloud1_FX_":
@@ -1995,8 +1997,6 @@ class Cliff extends DynamicBiomeDisp {
                         throw "Shouldn't be happening";
                 }
                 this.lightningFxInf[index] = { spriteBatch: hSpriteBatch, inf: inf };
-            } else {
-                this.frontLightningFxInf = { spriteBatch: hSpriteBatch, inf: inf };
             }
         }
     }

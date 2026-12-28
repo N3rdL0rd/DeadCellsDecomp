@@ -296,7 +296,7 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function hitHero(e: en.Hero, from: tool.FPoint): Void {
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(e.lastStablePt.cx, e.lastStablePt.cy, 10) : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(e.lastStablePt.cx, e.lastStablePt.cy, 10) : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var49 in 0...dhElementsCount) {
             var var116: Bool;
@@ -348,7 +348,7 @@ class LightningWall extends en.LevelTrap {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var126 in 0...dhElementsCount2) {
             if (!dh.all[var126].out) {
-                var var135: tool.DecisionHelper.DecisionElement;
+                var var135: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var135 = dh.all[var126];
                 var score2: Float;
                 score2 = var135.score;
@@ -398,7 +398,7 @@ class LightningWall extends en.LevelTrap {
                 var204 = item4.x + 0.5;
                 var var208: Float;
                 var208 = item4.y + 0.5;
-                var var211: tool.DecisionHelper.DecisionElement;
+                var var211: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var211 = dh.all[var175];
                 var211.score += -Math.sqrt((var192 - var204) * (var192 - var204) + (var200 - var208) * (var200 - var208)) * 0.2;
             }
@@ -409,7 +409,7 @@ class LightningWall extends en.LevelTrap {
                 if (!dh.all[var266].out) {
                     var item6: h2d.col.IPoint;
                     item6 = dh.all[var266].item;
-                    var var282: tool.DecisionHelper.DecisionElement;
+                    var var282: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var282 = dh.all[var266];
                     var282.score += (this.lastStablePt.cx < this.cx && item6.x < this.cx || this.cx < this.lastStablePt.cx && this.cx < item6.x ? 50.0 : 0.0);
                 }
@@ -420,7 +420,7 @@ class LightningWall extends en.LevelTrap {
                 if (!dh.all[var232].out) {
                     var item5: h2d.col.IPoint;
                     item5 = dh.all[var232].item;
-                    var var248: tool.DecisionHelper.DecisionElement;
+                    var var248: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var248 = dh.all[var232];
                     var248.score += (this.cy >= e.lastStablePt.cy && this.cy >= item5.y || this.cy < e.lastStablePt.cy && this.cy < item5.y ? 50.0 : 0.0);
                 }

@@ -279,7 +279,7 @@ class Scissor extends tool.Cooldown.Weapon {
     }
 
     public function createSlice(e: Entity): Void {
-        var slicedPart: Array<en.SlicePart> = tool.SliceSprite.slice(e, 1, null);
+        var slicedPart: Array<en.SlicePart> = tool.SliceSprite.slice(e, (null : Null<Int>), null);
         var var22: Float = Math.PI * 2.0;
         this.owner._level.viewport.bumpAng(Math.random() * var22, 0.3);
         this.owner._level.viewport.shakeS(0.5, 0.5, 0.2);
@@ -287,8 +287,7 @@ class Scissor extends tool.Cooldown.Weapon {
             for (sp in slicedPart) {
                 var owner2: en.Hero;
                 owner2 = this.owner;
-                var var34: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
-                sp.dx = 4 * var34 * (0.045 + Math.random() * 0.020000000000000004);
+                sp.dx = 4 * ((e == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))) * (0.045 + Math.random() * 0.020000000000000004);
                 sp.dy = -0.4;
             }
             var var18: en.SlicePart = slicedPart[0];

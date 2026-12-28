@@ -8,25 +8,17 @@ class Rand {
         this.seed = (seed < 0 ? -seed : seed) + 131;
     }
 
-    public function random(n: Int): Int {
-        var var8: Float = (this.seed * 16807.0) % 2147483647.0;
-        this.seed = var8;
-        return ((Std.int(var8) & 1073741823) : Int) % n;
+    /** Advances the seed and returns 30 random bits. */
+    extern public inline function int(): Int {
+        return Std.int(this.seed = (this.seed * 16807.0) % 2147483647.0) & 1073741823;
     }
 
-    public function range(min: Float, max: Float, randSign: Null<Bool> = false): Float {
-        var var14: Float = (this.seed * 16807.0) % 2147483647.0;
-        this.seed = var14;
-        var var21: Float = min + ((Std.int(var14) & 1073741823) : Int) % 10007 / 10007.0 * (max - min);
-        var var35: Int;
-        if (cast(randSign, Bool)) {
-            var var27: Float = (this.seed * 16807.0) % 2147483647.0;
-            this.seed = var27;
-            var35 = ((Std.int(var27) & 1073741823) : Int) % 2 * 2 - 1;
-        } else {
-            var35 = 1;
-        }
-        return var21 * var35;
+    public inline function random(n: Int): Int {
+        return this.int() % n;
+    }
+
+    public inline function range(min: Float, max: Float, randSign: Null<Bool> = false): Float {
+        return (min + this.int() % 10007 / 10007.0 * (max - min)) * (cast(randSign, Bool) ? this.int() % 2 * 2 - 1 : 1);
     }
 
     public function arrayPick<T, T1>(a: Array<T>): T1 {
@@ -59,10 +51,8 @@ class Rand {
         return cast (a[((Std.int(var11) & 1073741823) : Int) % length2]);
     }
 
-    public function rand(): Float {
-        var var8: Float = (this.seed * 16807.0) % 2147483647.0;
-        this.seed = var8;
-        return ((Std.int(var8) & 1073741823) : Int) % 10007 / 10007.0;
+    public inline function rand(): Float {
+        return this.int() % 10007 / 10007.0;
     }
 
     public function initSeed(n: Int, k: Null<Int> = 5): Void {

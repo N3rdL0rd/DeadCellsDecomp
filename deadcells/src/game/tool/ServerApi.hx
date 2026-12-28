@@ -31,8 +31,18 @@ class ServerApi {
             onResult(tool.ServerApi.pfId, tool.ServerApi.pfName);
             return;
         }
-        var ticket: Array<{ var toHex(default, never): (Void -> String); }> = [null];
-        ticket[0] = Api.getAuthTicket((__lam0: Bool) -> __anon_35069(__ClosureCtx_21484.Ctx(onResult, ticket), __lam0));
+        var ticket: { var toHex(default, never): (Void -> String); } = null;
+        ticket = Api.getAuthTicket(function(__lam0: Bool): Void {
+            if (__lam0) {
+                var toHex2: String = ticket.toHex();
+                tool.ServerApi.pfId = toHex2;
+                var name: String = Api.getUser().get_name();
+                tool.ServerApi.pfName = name;
+                onResult(toHex2, name);
+            } else {
+                onResult(null, null);
+            }
+        });
     }
 
     public static function request(url: String, params: haxe.ds.StringMap<String>, userRequired: Null<Bool>, onData: ((tool.Result) -> Void)): Void {

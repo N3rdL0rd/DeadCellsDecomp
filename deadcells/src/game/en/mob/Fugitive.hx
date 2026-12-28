@@ -111,7 +111,7 @@ class Fugitive extends en.Mob {
                 }
             }
         }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pairs : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pairs : Array<Dynamic>));
         var rseed: Rand = new Rand(this.cx + this.cy * 1000);
         for (var99 in 0...(dh.elementsCount)) {
             var var33: Bool;
@@ -386,7 +386,7 @@ class Fugitive extends en.Mob {
                 item6 = dh.all[var704].item;
                 var var722: Int;
                 var722 = item6.a.cx - item6.b.cx;
-                var var725: tool.DecisionHelper.DecisionElement;
+                var var725: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var725 = dh.all[var704];
                 var725.score += (var722 < 0 ? -var722 : var722);
             }
@@ -397,7 +397,7 @@ class Fugitive extends en.Mob {
                 item7 = dh.all[var735].item;
                 var var753: Int;
                 var753 = item7.a.cy - item7.b.cy;
-                var var756: tool.DecisionHelper.DecisionElement;
+                var var756: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var756 = dh.all[var735];
                 var756.score += -(var753 < 0 ? -var753 : var753);
             }
@@ -602,7 +602,30 @@ class Fugitive extends en.Mob {
         atk.playChargeSfx(null, null);
         return;
     };
-        atk.dynOnChargeComplete = function(): Void { __anon_27954(__ClosureCtx_13044.Ctx(inf, atk, this)); };
+        atk.dynOnChargeComplete = function(): Void {
+                if (this.get_pf() == null) {
+                    return;
+                }
+                var var5: ((Int, Int) -> Int) = (this.dir > 0 ? MLib.min : MLib.max);
+                var var47: Int = Std.int(this.cx + cast(inf.props.distance, Float) * this.dir);
+                var pf: Platform = this.get_pf();
+                this.destX = var5(var47, (this.dir == -1 ? pf.left : pf.left + pf.wid - 1));
+                this.cd._setF(134217728, 99999.0 * this.cd.baseFps, false);
+                var loop2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
+                if (!loop2.destroyed && loop2.stack.length > 0) {
+                    loop2.stack[loop2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+                }
+                atk.playReleaseSfx(null, () -> this.cd.fastCheck.exists(134217728));
+                this.delayer.addS(null, function() {
+                this.move.goto(this.destX, this.cy);
+                this.chargeFx.set_visible(true);
+                this.chargeFx.get_anim().play("fxFugitiveCharge", null, null).loop(null);
+                var anim: AnimManager = this.chargeFx.get_anim();
+                if (!anim.destroyed && anim.stack.length > 0) {
+                    anim.stack[anim.stack.length - 1].speed = 0.5;
+                }
+            }, cast(inf.props.delay, Float));
+        };
         atk.dynOnInterrupt = function(_arg): Void { this.onChargeEnd(); };
         this.chargeInfo = inf;
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("thrust");

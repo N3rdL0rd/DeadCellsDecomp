@@ -1812,38 +1812,19 @@ class CollectorPanel extends Process {
             var var77: Int = pr.Game.ME.user.itemMeta.f_getMaxUpgradeLevel() + 1;
             for (up in 1...var77) {
                 var r: Float;
-                if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
-                    if (pr.Game.ME.data.cgData.prctForge[up - 1] >= 0.0) {
-                        r = pr.Game.ME.data.cgData.prctForge[up - 1];
-                    } else {
-                        if (pr.Game.ME.user != null) {
-                            r = pr.Game.ME.user.itemMeta.f_getIngameLootRatio(up);
-                        } else {
-                            r = 0.0;
-                        }
-                    }
-                } else {
-                    if (pr.Game.ME.user != null) {
-                        r = pr.Game.ME.user.itemMeta.f_getIngameLootRatio(up);
-                    } else {
-                        r = 0.0;
-                    }
-                }
+                r = (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? (pr.Game.ME.data.cgData.prctForge[up - 1] >= 0.0 ? pr.Game.ME.data.cgData.prctForge[up - 1] : (pr.Game.ME.user != null ? pr.Game.ME.user.itemMeta.f_getIngameLootRatio(up) : 0.0)) : (pr.Game.ME.user != null ? pr.Game.ME.user.itemMeta.f_getIngameLootRatio(up) : 0.0));
                 if (r <= 0.0) {
                     continue;
                 }
-                var var112: Float;
-                var112 = (rng.seed * 16807.0) % 2147483647.0;
-                rng.seed = var112;
                 var comp: Float;
-                comp = ((Std.int(var112) & 1073741823) : Int) % 10007 / 10007.0;
+                comp = rng.rand();
                 if (r >= comp) {
                     upFinal = up;
                 }
             }
             var var122: Int;
             do {
-                if (itemGen.generateStats(i, pr.Game.ME.user, upFinal, false, true, false, 0, null)) {
+                if (itemGen.generateStats(i, pr.Game.ME.user, upFinal, false, true, (null : Array<String>))) {
                     break;
                 }
                 var122 = tries;
@@ -1862,7 +1843,7 @@ class CollectorPanel extends Process {
                 tries = 50;
                 var var139: Int;
                 do {
-                    if (itemGen.generateStats(otherItem, pr.Game.ME.user, i.getUpgradeLevel(), false, true, false, 0, null)) {
+                    if (itemGen.generateStats(otherItem, pr.Game.ME.user, i.getUpgradeLevel(), false, true, (null : Array<String>))) {
                         break;
                     }
                     var139 = tries;

@@ -34,12 +34,11 @@ class HomunculusFountainExit extends GameCinematic {
 
         
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
         
         
         
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.3, null, 1500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.3, null, 1500.0).update(curLevelViewport.updateSizes);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -82,14 +81,13 @@ class HomunculusFountainExit extends GameCinematic {
 
     
         }, 800, null);
-        this.cm.__add(function() {
+        this.cm.__add(function(): Void {
         
-        var arg0Tw: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, null, 0.15, null, cast 3000);
+        this.tw.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, null, 0.15, null, cast 3000);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.homMoveY(baseY - 39.599999999999994, 3000.0);
@@ -100,11 +98,11 @@ class HomunculusFountainExit extends GameCinematic {
         audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), 0.8, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/intro_slime_move1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null), 1000, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/intro_slime_move1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null); }, 1000, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/intro_slime_move2.wav", hxd.res.Sound); }) : hxd.res.Sound), insideVol, null, null), 2000, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/intro_slime_move2.wav", hxd.res.Sound); }) : hxd.res.Sound), insideVol, null, null); }, 2000, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {

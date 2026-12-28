@@ -39,7 +39,7 @@ class CeilTurret extends en.active.Turret {
         this.powerDistMul = 1.5;
         super.set_targetable(false);
         this.launchCy = cy;
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(cx, cy, Std.int(Std.int(cast 11) * 0.7)) : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(cx, cy, Std.int(Std.int(cast 11) * 0.7)) : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var77 in 0...dhElementsCount) {
             var var132: Bool;
@@ -139,7 +139,7 @@ class CeilTurret extends en.active.Turret {
                 } else {
                     var283 = true;
                 }
-                var var286: tool.DecisionHelper.DecisionElement;
+                var var286: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var286 = dh.all[var233];
                 var286.score += (var283 ? -4.0 : 0.0);
             }
@@ -157,7 +157,7 @@ class CeilTurret extends en.active.Turret {
                 var322 = item5.x + 0.5;
                 var var325: Float;
                 var325 = item5.y + 0.5;
-                var var328: tool.DecisionHelper.DecisionElement;
+                var var328: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var328 = dh.all[var294];
                 var328.score += -Math.sqrt((var311 - var322) * (var311 - var322) + (var318 - var325) * (var318 - var325));
             }
@@ -167,7 +167,7 @@ class CeilTurret extends en.active.Turret {
             if (!dh.all[var341].out) {
                 var var356: Int;
                 var356 = cx - (dh.all[var341].item : h2d.col.IPoint).x;
-                var var359: tool.DecisionHelper.DecisionElement;
+                var var359: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var359 = dh.all[var341];
                 var359.score += -(var356 < 0 ? -var356 : var356) * 2.5;
             }
@@ -914,7 +914,7 @@ class CeilTurret extends en.active.Turret {
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var marks: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
         Bresenham.iterateDisc(this.cx, this.cy, 4, (__lam0: Int, __lam1: Int) -> __anon_21598(__ClosureCtx_8264.Ctx(pts, marks, this), __lam0, __lam1));
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var130 in 0...dhElementsCount) {
             if (!dh.all[var130].out) {
@@ -928,7 +928,7 @@ class CeilTurret extends en.active.Turret {
                 var152 = item2.cx + 0.5;
                 var var154: Float;
                 var154 = item2.cy + 0.5;
-                var var157: tool.DecisionHelper.DecisionElement;
+                var var157: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var157 = dh.all[var130];
                 var157.score += (Math.sqrt((var142 - var152) * (var142 - var152) + (var149 - var154) * (var149 - var154)) <= 2.0 ? -3.0 : 0.0);
             }
@@ -946,7 +946,7 @@ class CeilTurret extends en.active.Turret {
                 var197 = item3.cx + 0.5;
                 var var200: Float;
                 var200 = item3.cy + 0.5;
-                var var203: tool.DecisionHelper.DecisionElement;
+                var var203: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var203 = dh.all[var171];
                 var203.score += -Math.sqrt((var187 - var197) * (var187 - var197) + (var194 - var200) * (var194 - var200));
             }
@@ -954,7 +954,7 @@ class CeilTurret extends en.active.Turret {
         var dhElementsCount3: Int = dh.elementsCount;
         for (var219 in 0...dhElementsCount3) {
             if (!dh.all[var219].out) {
-                var var228: tool.DecisionHelper.DecisionElement;
+                var var228: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var228 = dh.all[var219];
                 var228.score += ((dh.all[var219].item : tool.CPoint).cy < this.cy ? 0.5 : 0.0);
             }

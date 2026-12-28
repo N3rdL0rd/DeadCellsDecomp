@@ -81,11 +81,7 @@ class CrossBow extends tool.weap.BaseBow {
         }
         if (var8 >= 3.0) {
             var arg0Owner2: en.Hero = this.owner;
-            if (arg0Owner2 == null) {
-                var60 = e.dir;
-            } else {
-                var60 = ((arg0Owner2.cx + arg0Owner2.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1);
-            }
+            var60 = (arg0Owner2 == null ? e.dir : ((arg0Owner2.cx + arg0Owner2.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
             var propsBump: Float = cast(this.get_curSkillInf().props.bump, Float);
             var var75: Float = var60 * propsBump;
             var arg0Owner5: en.Hero = this.owner;
@@ -113,11 +109,7 @@ class CrossBow extends tool.weap.BaseBow {
         var fx2: Fx = this.owner._level.fx;
         var shootX: Float = this.get_shootX();
         var arg0Owner6: en.Hero = this.owner;
-        if (e == null) {
-            var153 = arg0Owner6.dir;
-        } else {
-            var153 = ((e.cx + e.xr) * 24.0 < (arg0Owner6.cx + arg0Owner6.xr) * 24.0 ? -1 : 1);
-        }
+        var153 = (e == null ? arg0Owner6.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner6.cx + arg0Owner6.xr) * 24.0 ? -1 : 1));
         var arg0Owner3: en.Hero = this.owner;
         if (e == null) {
             var167 = 99999.0;

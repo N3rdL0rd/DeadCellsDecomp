@@ -584,7 +584,7 @@ class LevelDisp extends Process {
     }
 
     public function generateParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): Parallax {
-        var var37: h2d.BlendMode = cast null;
+        var var37: h2d.BlendMode;
         var bounds: h2d.col.Bounds = this.getParallaxBounds(inf);
         var p: Parallax = this.createBoundedParallax(this.getDepthFromInfos(inf), bounds, inf.scrollX, inf.scrollY);
         var positionBounds: h2d.col.Bounds = (bounds != null ? bounds : this.lmap.bounds);
@@ -639,7 +639,7 @@ class LevelDisp extends Process {
             var27.alpha = cast(propsAlpha, Float);
         }
         var infBlendMode: Int = inf.blendMode;
-        switch (infBlendMode) {
+        switch ((infBlendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 var37 = h2d.BlendMode.None;
             case 1:
@@ -983,15 +983,13 @@ class LevelDisp extends Process {
             for (cx in 1...var42) {
                 var lmap7: LevelMap;
                 lmap7 = this.lmap;
-                var var10: Bool = (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.collisions[cx + cy * lmap7.wid] & 225 == 1 : true);
-                if (var10) {
+                if (((cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.collisions[cx + cy * lmap7.wid] & 225 == 1 : true))) {
                     continue;
                 }
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
-                var var72: Bool = (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.collisions[cx - 1 + cy * lmap2.wid] & 225 == 1 : true);
                 var var18: Bool;
-                if (var72) {
+                if (((cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.collisions[cx - 1 + cy * lmap2.wid] & 225 == 1 : true))) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
                     if (cx >= 0 && cx < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei) {
@@ -1006,8 +1004,7 @@ class LevelDisp extends Process {
                 if (var18) {
                     var lmap8: LevelMap;
                     lmap8 = this.lmap;
-                    var var102: Int = (cx >= 0 && cx < lmap8.wid && cy - 1 >= 0 && cy - 1 < lmap8.hei ? lmap8.decoGrid[cx + (cy - 1) * lmap8.wid] : 0);
-                    var21 = var102 & 16384 == 0;
+                    var21 = ((cx >= 0 && cx < lmap8.wid && cy - 1 >= 0 && cy - 1 < lmap8.hei ? lmap8.decoGrid[cx + (cy - 1) * lmap8.wid] : 0)) & 16384 == 0;
                 } else {
                     var21 = false;
                 }
@@ -1020,8 +1017,7 @@ class LevelDisp extends Process {
                     var var23: Bool;
                     if (cx >= 0 && cx < lmap9.wid && cy - 1 >= 0 && cy - 1 < lmap9.hei) {
                         if (lmap9.collisions[cx + var111 * lmap9.wid] & 8 != 0) {
-                            var var145: Bool = (cx >= 0 && cx < lmap9.wid && var111 + 1 >= 0 && var111 + 1 < lmap9.hei ? lmap9.collisions[cx + (var111 + 1) * lmap9.wid] & 1 != 0 : true);
-                            if (var145) {
+                            if (((cx >= 0 && cx < lmap9.wid && var111 + 1 >= 0 && var111 + 1 < lmap9.hei ? lmap9.collisions[cx + (var111 + 1) * lmap9.wid] & 1 != 0 : true))) {
                                 if (cx >= 0 && cx < lmap9.wid && var111 - 1 >= 0 && var111 - 1 < lmap9.hei) {
                                     var23 = lmap9.collisions[cx + (var111 - 1) * lmap9.wid] & 512 != 0;
                                 } else {
@@ -1048,9 +1044,8 @@ class LevelDisp extends Process {
                 } else {
                     var lmap10: LevelMap;
                     lmap10 = this.lmap;
-                    var var184: Bool = (cx + 1 >= 0 && cx + 1 < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.collisions[cx + 1 + cy * lmap10.wid] & 225 == 1 : true);
                     var var203: Bool;
-                    if (var184) {
+                    if (((cx + 1 >= 0 && cx + 1 < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.collisions[cx + 1 + cy * lmap10.wid] & 225 == 1 : true))) {
                         var lmap4: LevelMap;
                         lmap4 = this.lmap;
                         if (cx >= 0 && cx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei) {
@@ -1065,8 +1060,7 @@ class LevelDisp extends Process {
                     if (var203) {
                         var lmap11: LevelMap;
                         lmap11 = this.lmap;
-                        var var216: Int = (cx >= 0 && cx < lmap11.wid && cy - 1 >= 0 && cy - 1 < lmap11.hei ? lmap11.decoGrid[cx + (cy - 1) * lmap11.wid] : 0);
-                        var29 = var216 & 16384 == 0;
+                        var29 = ((cx >= 0 && cx < lmap11.wid && cy - 1 >= 0 && cy - 1 < lmap11.hei ? lmap11.decoGrid[cx + (cy - 1) * lmap11.wid] : 0)) & 16384 == 0;
                     } else {
                         var29 = false;
                     }
@@ -1079,8 +1073,7 @@ class LevelDisp extends Process {
                         var var30: Bool;
                         if (cx >= 0 && cx < lmap12.wid && cy - 1 >= 0 && cy - 1 < lmap12.hei) {
                             if (lmap12.collisions[cx + var225 * lmap12.wid] & 8 != 0) {
-                                var var260: Bool = (cx >= 0 && cx < lmap12.wid && var225 + 1 >= 0 && var225 + 1 < lmap12.hei ? lmap12.collisions[cx + (var225 + 1) * lmap12.wid] & 1 != 0 : true);
-                                if (var260) {
+                                if (((cx >= 0 && cx < lmap12.wid && var225 + 1 >= 0 && var225 + 1 < lmap12.hei ? lmap12.collisions[cx + (var225 + 1) * lmap12.wid] & 1 != 0 : true))) {
                                     var30 = cx >= 0 && cx < lmap12.wid && var225 - 1 >= 0 && var225 - 1 < lmap12.hei && lmap12.collisions[cx + (var225 - 1) * lmap12.wid] & 512 != 0;
                                 } else {
                                     var30 = true;
@@ -1101,9 +1094,8 @@ class LevelDisp extends Process {
                     } else {
                         var lmap13: LevelMap;
                         lmap13 = this.lmap;
-                        var var299: Bool = (cx - 1 >= 0 && cx - 1 < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.collisions[cx - 1 + cy * lmap13.wid] & 225 == 1 : true);
                         var var318: Bool;
-                        if (var299) {
+                        if (((cx - 1 >= 0 && cx - 1 < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.collisions[cx - 1 + cy * lmap13.wid] & 225 == 1 : true))) {
                             var lmap5: LevelMap;
                             lmap5 = this.lmap;
                             if (cx >= 0 && cx < lmap5.wid && cy + 1 >= 0 && cy + 1 < lmap5.hei) {
@@ -1118,8 +1110,7 @@ class LevelDisp extends Process {
                         if (var318) {
                             var lmap14: LevelMap;
                             lmap14 = this.lmap;
-                            var var331: Int = (cx >= 0 && cx < lmap14.wid && cy + 1 >= 0 && cy + 1 < lmap14.hei ? lmap14.decoGrid[cx + (cy + 1) * lmap14.wid] : 0);
-                            var34 = var331 & 16384 == 0;
+                            var34 = ((cx >= 0 && cx < lmap14.wid && cy + 1 >= 0 && cy + 1 < lmap14.hei ? lmap14.decoGrid[cx + (cy + 1) * lmap14.wid] : 0)) & 16384 == 0;
                         } else {
                             var34 = false;
                         }
@@ -1129,12 +1120,9 @@ class LevelDisp extends Process {
                         } else {
                             var lmap15: LevelMap;
                             lmap15 = this.lmap;
-                            var var357: Bool = (cx + 1 >= 0 && cx + 1 < lmap15.wid && cy >= 0 && cy < lmap15.hei ? lmap15.collisions[cx + 1 + cy * lmap15.wid] & 225 == 1 : true);
                             var var35: Bool;
-                            if (var357) {
-                                var lmap6: LevelMap;
-                                lmap6 = this.lmap;
-                                var35 = lmap6.hasCollEq(cx, cy + 1, 225, 1);
+                            if (((cx + 1 >= 0 && cx + 1 < lmap15.wid && cy >= 0 && cy < lmap15.hei ? lmap15.collisions[cx + 1 + cy * lmap15.wid] & 225 == 1 : true))) {
+                                var35 = this.lmap.hasCollEq(cx, cy + 1, 225, 1);
                             } else {
                                 var35 = false;
                             }
@@ -1142,8 +1130,7 @@ class LevelDisp extends Process {
                             if (var35) {
                                 var lmap16: LevelMap;
                                 lmap16 = this.lmap;
-                                var var388: Int = (cx >= 0 && cx < lmap16.wid && cy + 1 >= 0 && cy + 1 < lmap16.hei ? lmap16.decoGrid[cx + (cy + 1) * lmap16.wid] : 0);
-                                var36 = var388 & 16384 == 0;
+                                var36 = ((cx >= 0 && cx < lmap16.wid && cy + 1 >= 0 && cy + 1 < lmap16.hei ? lmap16.decoGrid[cx + (cy + 1) * lmap16.wid] : 0)) & 16384 == 0;
                             } else {
                                 var36 = false;
                             }
@@ -1185,10 +1172,8 @@ class LevelDisp extends Process {
                     wid++;
                     var tx: Int;
                     tx = cx + wid * dx;
-                    var lmap17: LevelMap;
-                    lmap17 = this.lmap;
                     var var441: Bool;
-                    if (!(lmap17.hasCollEq(tx, cy, 225, 1))) {
+                    if (!(this.lmap.hasCollEq(tx, cy, 225, 1))) {
                         var lmap18: LevelMap;
                         lmap18 = this.lmap;
                         var441 = tx < 0 || tx >= lmap18.wid || cy - dy < 0 || cy - dy >= lmap18.hei || lmap18.collisions[tx + (cy - dy) * lmap18.wid] & 225 == 1;
@@ -1222,16 +1207,14 @@ class LevelDisp extends Process {
                     if (var497) {
                         var lmap20: LevelMap;
                         lmap20 = this.lmap;
-                        var var510: Int = (tx >= 0 && tx < lmap20.wid && cy - dy >= 0 && cy - dy < lmap20.hei ? lmap20.decoGrid[tx + (cy - dy) * lmap20.wid] : 0);
-                        valid = var510 & 16384 == 0;
+                        valid = ((tx >= 0 && tx < lmap20.wid && cy - dy >= 0 && cy - dy < lmap20.hei ? lmap20.decoGrid[tx + (cy - dy) * lmap20.wid] : 0)) & 16384 == 0;
                     } else {
                         valid = false;
                     }
                     if (!stonePF) {
                         var lmap21: LevelMap;
                         lmap21 = this.lmap;
-                        var var531: Int = (tx >= 0 && tx < lmap21.wid && cy - 1 >= 0 && cy - 1 < lmap21.hei ? lmap21.decoGrid[tx + (cy - 1) * lmap21.wid] : 0);
-                        stonePF = var531 & 1048576 != 0;
+                        stonePF = ((tx >= 0 && tx < lmap21.wid && cy - 1 >= 0 && cy - 1 < lmap21.hei ? lmap21.decoGrid[tx + (cy - 1) * lmap21.wid] : 0)) & 1048576 != 0;
                     } else {
                         stonePF = true;
                     }
@@ -1245,9 +1228,7 @@ class LevelDisp extends Process {
                     hei++;
                     var ty: Int;
                     ty = cy + hei * dy;
-                    var lmap22: LevelMap;
-                    lmap22 = this.lmap;
-                    if (!(lmap22.hasCollEq(cx, ty, 225, 1))) {
+                    if (!(this.lmap.hasCollEq(cx, ty, 225, 1))) {
                         var lmap23: LevelMap;
                         lmap23 = this.lmap;
                         valid = cx - dx < 0 || cx - dx >= lmap23.wid || ty < 0 || ty >= lmap23.hei || lmap23.collisions[cx - dx + ty * lmap23.wid] & 225 == 1;
@@ -1296,16 +1277,12 @@ class LevelDisp extends Process {
         var var7: Int;
         for (m_it in r.getMarkersOfType("DisableDecorator")) {
             m = m_it;
-            var var37: Int;
-            var37 = r.x + m.cx;
             var7 = r.y;
-            this.disableDecoratorAt(var37, r.y + m.cy, m.width, m.height, m.customId != null && m.customId.indexOf("noStamp", null) > -1);
+            this.disableDecoratorAt((r.x + m.cx), r.y + m.cy, m.width, m.height, m.customId != null && m.customId.indexOf("noStamp", null) > -1);
         }
         var m: Marker;
         for (m_it in r.getMarkersOfType("Examinable")) {
             m = m_it;
-            var var46: Int;
-            var46 = r.x + m.cx;
             var7 = r.y;
             var7 = r.y + m.cy;
             var7 -= 2;
@@ -1314,32 +1291,28 @@ class LevelDisp extends Process {
             var17 = m.width + 6;
             var mHeight: Int;
             mHeight = m.height;
-            this.disableDecoratorAt(var46 - 3, var7, var17, m.height + 4);
+            this.disableDecoratorAt((r.x + m.cx) - 3, var7, var17, m.height + 4);
         }
         var m: Marker;
         for (m_it in r.getMarkersOfType("BreakableGround")) {
             m = m_it;
-            var var57: Int;
-            var57 = r.x + m.cx;
             var7 = r.y;
-            this.disableDecoratorAt(var57, r.y + m.cy, m.width, m.height);
+            this.disableDecoratorAt((r.x + m.cx), r.y + m.cy, m.width, m.height);
         }
         m = r.getMarker("SpecialEquipment", null, false);
         if (m != null) {
-            if (r.rType != "Entrance" && r.rType != "Exit") {
-                this.disableDecoratorAt(r.x + m.cx, r.y + m.cy, m.width, m.height);
-            } else {
+            if (!(r.rType != "Entrance" && r.rType != "Exit")) {
                 this.disableDecoratorAt(r.x + m.cx + (m.width >> 1) - 5, r.y + m.cy + m.height - 5, 10, 5);
+            } else {
+                this.disableDecoratorAt(r.x + m.cx, r.y + m.cy, m.width, m.height);
             }
         }
         var m: Marker;
         for (m_it in r.getMarkersOfType("ZDoor")) {
             m = m_it;
-            var var97: Int;
-            var97 = r.x + m.cx;
             var rY: Int;
             rY = r.y;
-            this.disableDecoratorAt(var97, r.y + m.cy, m.width, m.height);
+            this.disableDecoratorAt((r.x + m.cx), r.y + m.cy, m.width, m.height);
         }
         m = r.getMarker("EliteShrine", null, false);
         if (m != null) {

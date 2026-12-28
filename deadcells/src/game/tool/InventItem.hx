@@ -1638,9 +1638,7 @@ class InventItem implements hxbit.Serializable {
     public function getMaxAmmo(): Int {
         var var11: Bool;
         var var9: String;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            var11 = false;
-        } else {
+        if (!(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)) {
             var kind2: tool.InventItemKind = this.kind;
             switch (kind2) {
                 case Weapon(enumParam169):
@@ -1671,6 +1669,8 @@ class InventItem implements hxbit.Serializable {
                     var9 = enumParam180;
             }
             var11 = var9 != null;
+        } else {
+            var11 = false;
         }
         var var17: Bool;
         if (var11) {
@@ -1772,7 +1772,11 @@ class InventItem implements hxbit.Serializable {
             var var128: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
             if (var128 != null) {
                 var var133: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
-                var137 = (var133.inventory.hasItem("P_Ammo") ? 1 : 0);
+                if (var133.inventory.hasItem("P_Ammo")) {
+                    var137 = 1;
+                } else {
+                    var137 = 0;
+                }
             } else {
                 var137 = 0;
             }

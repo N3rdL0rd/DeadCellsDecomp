@@ -589,29 +589,36 @@ class Options {
             var name: String = var11.toLowerCase();
             var var12: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var10: Int = var12.padA[idx];
-            var var19: Null<Int> = (var10 < 0 ? null : var10);
+            var var19: Null<Int>;
+            if (var10 < 0) {
+                var19 = null;
+            } else {
+                var19 = var10;
+            }
             var var15: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var43: Int = var15.padB[idx];
-            var var47: Null<Int> = (var43 < 0 ? null : var43);
+            var var47: Null<Int>;
+            if (var43 < 0) {
+                var47 = null;
+            } else {
+                var47 = var43;
+            }
             var var21: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var51: Int = var21.padC[idx];
-            var var55: Null<Int> = (var51 < 0 ? null : var51);
-            Reflect.setField(_gamepad, name, [var19, var47, var55]);
+            var var55: Null<Int>;
+            if (var51 < 0) {
+                var55 = null;
+            } else {
+                var55 = var51;
+            }
+            Reflect.setField(_gamepad, name, ([var19, var47, var55] : Array<Dynamic>));
             var var24: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var63: Int = var24.primary[idx];
             var var32: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var68: Int = var32.secondary[idx];
             var var33: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var73: Int = var33.third[idx];
-            var var79: hl.NativeArray<Dynamic> = new hl.NativeArray<Dynamic>(4);
-            var var80: Null<Int> = (var63 < 0 ? null : var63);
-            var79[0] = var80;
-            var var83: Null<Int> = (var68 < 0 ? null : var68);
-            var79[1] = var83;
-            var var86: Null<Int> = (var73 < 0 ? null : var73);
-            var79[2] = var86;
-            var79[3] = null;
-            Reflect.setField(_keyboard, name, cast hl.types.ArrayDyn.alloc((@:privateAccess (cast cast hl.types.ArrayObj.alloc(var79) : hl.types.ArrayDyn).array), true));
+            Reflect.setField(_keyboard, name, ([(var63 < 0 ? null : var63 : Null<Int>), (var68 < 0 ? null : var68 : Null<Int>), (var73 < 0 ? null : var73 : Null<Int>), null] : Array<Dynamic>));
         }
     }
 

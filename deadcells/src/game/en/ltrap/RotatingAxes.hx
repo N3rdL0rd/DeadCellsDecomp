@@ -468,6 +468,7 @@ class RotatingAxes extends en.LevelTrap {
 
     public function hitHero(e: Entity, axeID: Int): Void {
         var var3: Array<Float> = [15.0];
+        var var9: libs.Rand = null;
         var var74: Float;
         if (var3.length == 1) {
             if (Cdb.NO_RANDOM) {
@@ -476,13 +477,10 @@ class RotatingAxes extends en.LevelTrap {
                 var var77: Float;
                 var77 = var3[0];
                 var var13: Float;
-                if (null == null) {
+                if (var9 == null) {
                     var13 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
-                    var var87: Float;
-                    var87 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var87;
-                    var13 = 0.9 + ((Std.int(var87) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                    var13 = 0.9 + var9.rand() * 0.20000000000000007;
                 }
                 var var99: Float;
                 var99 = var77 * var13;
@@ -490,17 +488,16 @@ class RotatingAxes extends en.LevelTrap {
                 var74 = var112;
             }
         } else {
-            if (null == null) {
+            if (var9 == null) {
                 var var115: Float;
                 var115 = var3[0];
-                var74 = var115 + Math.random() * (var3[1] - var115);
+                var var121: Float;
+                var121 = var3[1];
+                var74 = var115 + Math.random() * (var121 - var115);
             } else {
                 var var131: Float;
                 var131 = var3[0];
-                var var139: Float;
-                var139 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var139;
-                var74 = var131 + ((Std.int(var139) & 1073741823) : Int) % 10007 / 10007.0 * (var3[1] - var131);
+                var74 = var131 + var9.rand() * (var3[1] - var131);
             }
         }
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var74, null);
@@ -512,7 +509,7 @@ class RotatingAxes extends en.LevelTrap {
                 (cast e : en.Hero).cancelMainSkills(null);
             }
             e.setAffectS(8, 0.15);
-            var var163: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var var163: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
             e.bump(var163 * 0.35, -0.15, null);
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, null, null);
@@ -534,14 +531,16 @@ class RotatingAxes extends en.LevelTrap {
                     if (!var37 && Main.ME != null && Main.ME.options.noBlood == false) {
                         var axe02: HSprite;
                         axe02 = this.axe0;
-                        if (null != null) {
-                            if (null.pages == null || null.pages.length == 0) {
+                        var rtVisualLibrary71:SpriteLib = null;
+                        var rtVisualFrame71:Int = 0;
+                        if (rtVisualLibrary71 != null) {
+                            if (rtVisualLibrary71.pages == null || rtVisualLibrary71.pages.length == 0) {
                                 throw "sprite sheet has no backing texture, please generate one";
                             }
                             if (axe02.allocated && axe02.lib != null) {
                                 axe02.lib.removeChild(axe02);
                             }
-                            axe02.lib = null;
+                            axe02.lib = rtVisualLibrary71;
                             if (axe02.allocated) {
                                 axe02.lib.addChild(axe02);
                             }
@@ -554,7 +553,7 @@ class RotatingAxes extends en.LevelTrap {
                                 pivot2.isUndefined = false;
                             }
                         }
-                        if (axe02.groupName != "axeBallBlood") {
+                        if ("axeBallBlood" != axe02.groupName) {
                             axe02.groupName = "axeBallBlood";
                         }
                         if (!axe02.destroyed && axe02.lib != null && axe02.groupName != null) {
@@ -569,10 +568,10 @@ class RotatingAxes extends en.LevelTrap {
                             var groupName3: String;
                             groupName3 = axe02.groupName;
                             var var269: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                            var var55: FrameData = (var269 == null ? null : var269.frames[0]);
+                            var var55: FrameData = (var269 == null ? null : var269.frames[rtVisualFrame71]);
                             axe02.frameData = var55;
                             if (axe02.frameData == null) {
-                                throw 'Unknown frame: ${axe02.groupName}(${0})';
+                                throw 'Unknown frame: ${axe02.groupName}(${rtVisualFrame71})';
                             }
                             if (axe02.rawTile == null) {
                                 axe02.rawTile = axe02.lib.pages[axe02.frameData.page].clone();
@@ -583,7 +582,7 @@ class RotatingAxes extends en.LevelTrap {
                                 axe02.onPageChange();
                             }
                             axe02.lastPage = axe02.frameData.page;
-                            axe02.setFrame(0);
+                            axe02.setFrame(rtVisualFrame71);
                         } else {
                             axe02.setEmptyTexture();
                         }
@@ -606,14 +605,16 @@ class RotatingAxes extends en.LevelTrap {
                     if (!var342 && Main.ME != null && Main.ME.options.noBlood == false) {
                         var axe12: HSprite;
                         axe12 = this.axe1;
-                        if (null != null) {
-                            if (null.pages == null || null.pages.length == 0) {
+                        var rtVisualLibrary143:SpriteLib = null;
+                        var rtVisualFrame143:Int = 0;
+                        if (rtVisualLibrary143 != null) {
+                            if (rtVisualLibrary143.pages == null || rtVisualLibrary143.pages.length == 0) {
                                 throw "sprite sheet has no backing texture, please generate one";
                             }
                             if (axe12.allocated && axe12.lib != null) {
                                 axe12.lib.removeChild(axe12);
                             }
-                            axe12.lib = null;
+                            axe12.lib = rtVisualLibrary143;
                             if (axe12.allocated) {
                                 axe12.lib.addChild(axe12);
                             }
@@ -626,7 +627,7 @@ class RotatingAxes extends en.LevelTrap {
                                 pivot3.isUndefined = false;
                             }
                         }
-                        if (axe12.groupName != "axeBallBlood") {
+                        if ("axeBallBlood" != axe12.groupName) {
                             axe12.groupName = "axeBallBlood";
                         }
                         if (!axe12.destroyed && axe12.lib != null && axe12.groupName != null) {
@@ -641,10 +642,10 @@ class RotatingAxes extends en.LevelTrap {
                             var groupName5: String;
                             groupName5 = axe12.groupName;
                             var var411: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-                            var var414: FrameData = (var411 == null ? null : var411.frames[0]);
+                            var var414: FrameData = (var411 == null ? null : var411.frames[rtVisualFrame143]);
                             axe12.frameData = var414;
                             if (axe12.frameData == null) {
-                                throw 'Unknown frame: ${axe12.groupName}(${0})';
+                                throw 'Unknown frame: ${axe12.groupName}(${rtVisualFrame143})';
                             }
                             if (axe12.rawTile == null) {
                                 axe12.rawTile = axe12.lib.pages[axe12.frameData.page].clone();
@@ -655,7 +656,7 @@ class RotatingAxes extends en.LevelTrap {
                                 axe12.onPageChange();
                             }
                             axe12.lastPage = axe12.frameData.page;
-                            axe12.setFrame(0);
+                            axe12.setFrame(rtVisualFrame143);
                         } else {
                             axe12.setEmptyTexture();
                         }

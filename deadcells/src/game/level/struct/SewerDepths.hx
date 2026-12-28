@@ -128,53 +128,25 @@ class SewerDepths extends level.LevelStruct {
         var t: RoomNode = this.rng.arraySplice((cast sTargets : Array<Dynamic>));
         super.createNode(null, "SewerSecret", null, null).addBefore(t, null);
         super.createNode("Corridor", null, null, null).addBefore(t, null);
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast sTargets : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var57 in 0...dhElementsCount) {
-            if (!dh.all[var57].out) {
-                var var64: tool.DecisionHelper.DecisionElement;
-                var64 = dh.all[var57];
-                var64.score += (dh.all[var57].item : RoomNode).calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == "SewerSecret", true) * 2;
-            }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var79 in 0...dhElementsCount2) {
-            if (!dh.all[var79].out) {
-                var var88: tool.DecisionHelper.DecisionElement;
-                var88 = dh.all[var79];
-                dh.all[var79].item;
-                var rng2: Rand;
-                rng2 = this.rng;
-                var var103: Float;
-                var103 = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var103;
-                var88.score += ((Std.int(var103) & 1073741823) : Int) % 10007 / 10007.0;
-            }
-        }
+        var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast sTargets : Array<RoomNode>));
+        dh.score(function(element1) return element1.calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == "SewerSecret", true) * 2);
+        dh.score(function(element2) {
+            element2;
+            var rng2: Rand = this.rng;
+            var var103: Float = (rng2.seed * 16807.0) % 2147483647.0;
+            rng2.seed = var103;
+            return ((Std.int(var103) & 1073741823) : Int) % 10007 / 10007.0;
+        });
         super.createNode(null, "SewerSecret2", null, null).addBefore(dh.getBest(), null);
-        dh = new tool.DecisionHelper((cast sTargets : Array<Dynamic>));
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var123 in 0...dhElementsCount3) {
-            if (!dh.all[var123].out) {
-                var var132: tool.DecisionHelper.DecisionElement;
-                var132 = dh.all[var123];
-                var132.score += (dh.all[var123].item : RoomNode).calcDistanceCond(__anon_33554, true) * 2;
-            }
-        }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var152 in 0...dhElementsCount4) {
-            if (!dh.all[var152].out) {
-                var var161: tool.DecisionHelper.DecisionElement;
-                var161 = dh.all[var152];
-                dh.all[var152].item;
-                var rng3: Rand;
-                rng3 = this.rng;
-                var var176: Float;
-                var176 = (rng3.seed * 16807.0) % 2147483647.0;
-                rng3.seed = var176;
-                var161.score += ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0;
-            }
-        }
+        dh = new tool.DecisionHelper<RoomNode>((cast sTargets : Array<RoomNode>));
+        dh.score(function(element3) return element3.calcDistanceCond(__anon_33554, true) * 2);
+        dh.score(function(element4) {
+            element4;
+            var rng3: Rand = this.rng;
+            var var176: Float = (rng3.seed * 16807.0) % 2147483647.0;
+            rng3.seed = var176;
+            return ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0;
+        });
         super.createNode(null, "HomonculusLabyrinth", null, null).addBefore(dh.getBest(), null);
         super.createNode(null, "SewerDepthsEndItems", null, null).addBefore(super.getId("exit"), null);
         super.createNode(null, "SewerDepthsEndItems", null, null).addBefore(super.getId("exit"), null);

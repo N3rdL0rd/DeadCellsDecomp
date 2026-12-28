@@ -333,33 +333,34 @@ class RockDoor extends en.inter.Exit {
         var light_: tool.EntityLight = super.createConfLight("Exit");
         if (this.destColor != null) {
             var destColor2: Int = cast(this.destColor, Int);
-            var var75: Float = (destColor2 >> 16 & 255) * 0.00392156862745098;
-            var var80: Float = (destColor2 >> 8 & 255) * 0.00392156862745098;
-            var var83: Float = (destColor2 & 255) * 0.00392156862745098;
-            var var86: Float = (destColor2 >>> 24) * 0.00392156862745098;
+            var rtChannelScale214: Float = 0.00392156862745098;
+            var var75: Float = (destColor2 >> 16 & 255) * rtChannelScale214;
+            var var80: Float = (destColor2 >> 8 & 255) * rtChannelScale214;
+            var var83: Float = (destColor2 & 255) * rtChannelScale214;
+            var var86: Float = (destColor2 >>> 24) * rtChannelScale214;
             var var87: Float = var75 * 0.3;
             var var90: Float = var80 * 0.3;
             var var93: Float = var83 * 0.3;
             var var16: Float;
-            if (var86 < 0.0) {
-                var16 = 0.0;
-            } else {
+            if (!(var86 < 0.0)) {
                 if (var86 > 1.0) {
                     var16 = 1.0;
                 } else {
                     var16 = var86;
                 }
+            } else {
+                var16 = 0.0;
             }
             var var100: Int = Std.int(var16 * 255.0 + 0.499) << 24;
             var var20: Float;
-            if (var87 < 0.0) {
-                var20 = 0.0;
-            } else {
+            if (!(var87 < 0.0)) {
                 if (var87 > 1.0) {
                     var20 = 1.0;
                 } else {
                     var20 = var87;
                 }
+            } else {
+                var20 = 0.0;
             }
             var var105: Int = var100 | Std.int(var20 * 255.0 + 0.499) << 16;
             var var26: Float;
@@ -421,15 +422,13 @@ class RockDoor extends en.inter.Exit {
             gadd2.y = (this.cy + this.yr) * 24.0;
             var gadd3: HSpriteBE = this.gadd;
             var destColor4: Int = cast(this.destColor, Int);
-            var var159: Float = 16777215 >>> 16;
-            var var65: Float = var159 + ((destColor4 >>> 16) - var159) * 1.0;
-            gadd3.r = Std.int((var65 > 0.0 ? var65 + 0.5 : (var65 < 0.0 ? var65 - 0.5 : 0.0))) / 255.0;
-            var var177: Float = 16777215 >>> 8 & 255;
-            var var184: Float = var177 + ((destColor4 >>> 8 & 255) - var177) * 1.0;
-            gadd3.g = Std.int((var184 > 0.0 ? var184 + 0.5 : (var184 < 0.0 ? var184 - 0.5 : 0.0))) / 255.0;
-            var var196: Float = 16777215 & 255;
-            var var201: Float = var196 + ((destColor4 & 255) - var196) * 1.0;
-            gadd3.b = Std.int((var201 > 0.0 ? var201 + 0.5 : (var201 < 0.0 ? var201 - 0.5 : 0.0))) / 255.0;
+            var rtChannelWeight92: Float = 1.0;
+            var var159: Float = (((16777215 : UInt) >>> 16) : UInt);
+            gadd3.r = libs.MLib.round(var159 + (((destColor4 >>> 16) : UInt) - var159) * rtChannelWeight92) / 255.0;
+            var var177: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            gadd3.g = libs.MLib.round(var177 + (((destColor4 >>> 8 & 255) : UInt) - var177) * rtChannelWeight92) / 255.0;
+            var var196: Float = (((16777215 : UInt) & 255) : UInt);
+            gadd3.b = libs.MLib.round(var196 + (((destColor4 & 255) : UInt) - var196) * rtChannelWeight92) / 255.0;
             this.gadd.a = 1.0;
         }
     }

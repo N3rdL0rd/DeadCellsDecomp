@@ -1577,8 +1577,6 @@ class Lancer extends en.Mob {
                         continue;
                     }
                 }
-                var o1Affects: Array<Dynamic>;
-                o1Affects = o1.affects;
                 if (o1.affects[76].length > 0) {
                     continue;
                 }

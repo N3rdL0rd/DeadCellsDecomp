@@ -455,74 +455,7 @@ class TimedItem extends en.Interactive {
         }
         var var22: Bool;
         if (super.canBeActivated(by)) {
-            if (by._level != null) {
-                var var7: LevelMap;
-                if (by._level == null) {
-                    var7 = null;
-                } else {
-                    var7 = by._level.map;
-                }
-                if (var7 != null) {
-                    var var72: LevelMap;
-                    if (by._level == null) {
-                        var72 = null;
-                    } else {
-                        var72 = by._level.map;
-                    }
-                    var byCx: Int;
-                    byCx = by.cx;
-                    var var74: Int;
-                    var74 = by.cy + 1;
-                    var var98: LevelMap;
-                    var var100: Int;
-                    var var101: Int;
-                    if (var72.hasColl(byCx, var74)) {
-                        var byYr: Float;
-                        byYr = by.yr;
-                        var var12: LevelMap;
-                        if (by._level == null) {
-                            var12 = null;
-                        } else {
-                            var12 = by._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var12.getGroundYr(by.cx, by.cy, by.xr, by.yr);
-                        if (byYr >= groundYr && by.dy == 0.0) {
-                            var22 = true;
-                        } else {
-                            if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                                if (by._level == null) {
-                                    var98 = null;
-                                } else {
-                                    var98 = by._level.map;
-                                }
-                                var100 = by.cx;
-                                var101 = by.cy;
-                                var22 = var100 >= 0 && var100 < var98.wid && var101 >= 0 && var101 < var98.hei && var98.collisions[var100 + var101 * var98.wid] & 512 != 0;
-                            } else {
-                                var22 = false;
-                            }
-                        }
-                    } else {
-                        if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                            if (by._level == null) {
-                                var98 = null;
-                            } else {
-                                var98 = by._level.map;
-                            }
-                            var100 = by.cx;
-                            var101 = by.cy;
-                            var22 = var100 >= 0 && var100 < var98.wid && var101 >= 0 && var101 < var98.hei && var98.collisions[var100 + var101 * var98.wid] & 512 != 0;
-                        } else {
-                            var22 = false;
-                        }
-                    }
-                } else {
-                    var22 = false;
-                }
-            } else {
-                var22 = false;
-            }
+            var22 = by._level != null && (by._level == null ? null : by._level.map) != null && ((by._level == null ? null : by._level.map).hasColl(by.cx, by.cy + 1) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0 || !by.ignoreSlopes && Math.abs(by.dy) < 0.1 && ({ var slopeMap: LevelMap = (by._level == null ? null : by._level.map); var slopeX: Int = by.cx; var slopeY: Int = by.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var22 = false;
         }
@@ -538,11 +471,7 @@ class TimedItem extends en.Interactive {
                 var31 = false;
             } else {
                 var var119: LevelMap;
-                if (by._level == null) {
-                    var119 = null;
-                } else {
-                    var119 = by._level.map;
-                }
+                var119 = (by._level == null ? null : by._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
@@ -554,7 +483,7 @@ class TimedItem extends en.Interactive {
         }
         var var151: Bool;
         if (var31) {
-            var151 = by.sightCheckCase(this.cx - 1, this.cy, false, null) || by.sightCheckCase(this.cx + 1, this.cy, false, null);
+            var151 = by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
         } else {
             var var160: Int = Std.int((by.cx + by.xr) * 24.0 / 24.0);
             var var171: Int = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
@@ -570,56 +499,19 @@ class TimedItem extends en.Interactive {
                 var var39: Int;
                 var39 = var191;
                 var var196: LevelMap;
-                if (by._level == null) {
-                    var196 = null;
-                } else {
-                    var196 = by._level.map;
-                }
+                var196 = (by._level == null ? null : by._level.map);
                 var var229: LevelMap;
                 var var44: Bool;
-                if (var160 >= 0 && var160 < var196.wid && var171 >= 0 && var171 < var196.hei) {
-                    if (var196.hasColl(var160, var171) && var196.collisions[var160 + var171 * var196.wid] & 4 == 0) {
-                        if (var116) {
-                            if (by._level == null) {
-                                var229 = null;
-                            } else {
-                                var229 = by._level.map;
-                            }
-                            if (var160 >= 0 && var160 < var229.wid && var171 >= 0 && var171 < var229.hei) {
-                                if (var229.collisions[var160 + var171 * var229.wid] & 8 != 0) {
-                                    if (var160 < 0 || var160 >= var229.wid || var171 + 1 < 0 || var171 + 1 >= var229.hei || var229.collisions[var160 + (var171 + 1) * var229.wid] & 1 != 0) {
-                                        var44 = var160 >= 0 && var160 < var229.wid && var171 - 1 >= 0 && var171 - 1 < var229.hei && var229.collisions[var160 + (var171 - 1) * var229.wid] & 512 != 0;
-                                    } else {
-                                        var44 = true;
-                                    }
-                                } else {
-                                    var44 = false;
-                                }
-                            } else {
-                                var44 = false;
-                            }
-                        } else {
-                            var44 = false;
-                        }
-                    } else {
-                        var44 = true;
-                    }
+                if ((var160 >= 0 && var160 < var196.wid && var171 >= 0 && var171 < var196.hei) && (!(var196.hasColl(var160, var171) && var196.collisions[var160 + var171 * var196.wid] & 4 == 0))) {
+                    var44 = true;
                 } else {
                     if (var116) {
-                        if (by._level == null) {
-                            var229 = null;
-                        } else {
-                            var229 = by._level.map;
-                        }
-                        if (var160 >= 0 && var160 < var229.wid && var171 >= 0 && var171 < var229.hei) {
-                            if (var229.collisions[var160 + var171 * var229.wid] & 8 != 0) {
-                                if (var160 < 0 || var160 >= var229.wid || var171 + 1 < 0 || var171 + 1 >= var229.hei || var229.collisions[var160 + (var171 + 1) * var229.wid] & 1 != 0) {
-                                    var44 = var160 >= 0 && var160 < var229.wid && var171 - 1 >= 0 && var171 - 1 < var229.hei && var229.collisions[var160 + (var171 - 1) * var229.wid] & 512 != 0;
-                                } else {
-                                    var44 = true;
-                                }
+                        var229 = (by._level == null ? null : by._level.map);
+                        if ((var160 >= 0 && var160 < var229.wid && var171 >= 0 && var171 < var229.hei) && (var229.collisions[var160 + var171 * var229.wid] & 8 != 0)) {
+                            if (var229.hasColl(var160, var171 + 1)) {
+                                var44 = ({ var probeY: Int = var171 - 1; var160 >= 0 && var160 < var229.wid && probeY >= 0 && probeY < var229.hei && var229.collisions[var160 + probeY * var229.wid] & 512 != 0; });
                             } else {
-                                var44 = false;
+                                var44 = true;
                             }
                         } else {
                             var44 = false;
@@ -631,11 +523,7 @@ class TimedItem extends en.Interactive {
                 var var47: Bool;
                 if (!var44) {
                     var var283: LevelMap;
-                    if (by._level == null) {
-                        var283 = null;
-                    } else {
-                        var283 = by._level.map;
-                    }
+                    var283 = (by._level == null ? null : by._level.map);
                     var var285: Int;
                     var285 = cast(var26, Int);
                     var var288: Int;
@@ -653,56 +541,19 @@ class TimedItem extends en.Interactive {
                 var var409: Bool;
                 if (var47) {
                     var var299: LevelMap;
-                    if (by._level == null) {
-                        var299 = null;
-                    } else {
-                        var299 = by._level.map;
-                    }
+                    var299 = (by._level == null ? null : by._level.map);
                     var var24: LevelMap;
                     var var50: Bool;
-                    if (var180 >= 0 && var180 < var299.wid && var191 >= 0 && var191 < var299.hei) {
-                        if (var299.hasColl(var180, var191) && var299.collisions[var180 + var191 * var299.wid] & 4 == 0) {
-                            if (var116) {
-                                if (by._level == null) {
-                                    var24 = null;
-                                } else {
-                                    var24 = by._level.map;
-                                }
-                                if (var180 >= 0 && var180 < var24.wid && var191 >= 0 && var191 < var24.hei) {
-                                    if (var24.collisions[var180 + var191 * var24.wid] & 8 != 0) {
-                                        if (var180 < 0 || var180 >= var24.wid || var191 + 1 < 0 || var191 + 1 >= var24.hei || var24.collisions[var180 + (var191 + 1) * var24.wid] & 1 != 0) {
-                                            var50 = var180 >= 0 && var180 < var24.wid && var191 - 1 >= 0 && var191 - 1 < var24.hei && var24.collisions[var180 + (var191 - 1) * var24.wid] & 512 != 0;
-                                        } else {
-                                            var50 = true;
-                                        }
-                                    } else {
-                                        var50 = false;
-                                    }
-                                } else {
-                                    var50 = false;
-                                }
-                            } else {
-                                var50 = false;
-                            }
-                        } else {
-                            var50 = true;
-                        }
+                    if ((var180 >= 0 && var180 < var299.wid && var191 >= 0 && var191 < var299.hei) && (!(var299.hasColl(var180, var191) && var299.collisions[var180 + var191 * var299.wid] & 4 == 0))) {
+                        var50 = true;
                     } else {
                         if (var116) {
-                            if (by._level == null) {
-                                var24 = null;
-                            } else {
-                                var24 = by._level.map;
-                            }
-                            if (var180 >= 0 && var180 < var24.wid && var191 >= 0 && var191 < var24.hei) {
-                                if (var24.collisions[var180 + var191 * var24.wid] & 8 != 0) {
-                                    if (var180 < 0 || var180 >= var24.wid || var191 + 1 < 0 || var191 + 1 >= var24.hei || var24.collisions[var180 + (var191 + 1) * var24.wid] & 1 != 0) {
-                                        var50 = var180 >= 0 && var180 < var24.wid && var191 - 1 >= 0 && var191 - 1 < var24.hei && var24.collisions[var180 + (var191 - 1) * var24.wid] & 512 != 0;
-                                    } else {
-                                        var50 = true;
-                                    }
+                            var24 = (by._level == null ? null : by._level.map);
+                            if ((var180 >= 0 && var180 < var24.wid && var191 >= 0 && var191 < var24.hei) && (var24.collisions[var180 + var191 * var24.wid] & 8 != 0)) {
+                                if (var24.hasColl(var180, var191 + 1)) {
+                                    var50 = ({ var probeY: Int = var191 - 1; var180 >= 0 && var180 < var24.wid && probeY >= 0 && probeY < var24.hei && var24.collisions[var180 + probeY * var24.wid] & 512 != 0; });
                                 } else {
-                                    var50 = false;
+                                    var50 = true;
                                 }
                             } else {
                                 var50 = false;
@@ -714,11 +565,7 @@ class TimedItem extends en.Interactive {
                     var var51: Bool;
                     if (!var50) {
                         var var390: LevelMap;
-                        if (by._level == null) {
-                            var390 = null;
-                        } else {
-                            var390 = by._level.map;
-                        }
+                        var390 = (by._level == null ? null : by._level.map);
                         var var392: Int;
                         var392 = cast(var26, Int);
                         var var395: Int;
@@ -750,7 +597,7 @@ class TimedItem extends en.Interactive {
                     var417 = (var413 < 0 ? -var413 : var413);
                     var var418: Bool;
                     var418 = var415 > var417;
-                    if (var415 > var417) {
+                    if (var418) {
                         var192 = var171;
                         var193 = var160;
                         var194 = var191;
@@ -786,11 +633,7 @@ class TimedItem extends en.Interactive {
                         var58 = var194 + 1;
                         for (var430 in var192...var58) {
                             var var432: LevelMap;
-                            if (var27._level == null) {
-                                var432 = null;
-                            } else {
-                                var432 = var27._level.map;
-                            }
+                            var432 = (var27._level == null ? null : var27._level.map);
                             var var465: LevelMap;
                             var var64: Bool;
                             if (var55 >= 0 && var55 < var432.wid && var430 >= 0 && var430 < var432.hei) {
@@ -807,20 +650,12 @@ class TimedItem extends en.Interactive {
                                     wid3 = var432.wid;
                                     if (var432.collisions[var55 + var430 * var432.wid] & 4 == 0) {
                                         if (var116) {
-                                            if (var27._level == null) {
-                                                var465 = null;
-                                            } else {
-                                                var465 = var27._level.map;
-                                            }
-                                            if (var55 >= 0 && var55 < var465.wid && var430 >= 0 && var430 < var465.hei) {
-                                                if (var465.collisions[var55 + var430 * var465.wid] & 8 != 0) {
-                                                    if (var55 < 0 || var55 >= var465.wid || var430 + 1 < 0 || var430 + 1 >= var465.hei || var465.collisions[var55 + (var430 + 1) * var465.wid] & 1 != 0) {
-                                                        var64 = var55 >= 0 && var55 < var465.wid && var430 - 1 >= 0 && var430 - 1 < var465.hei && var465.collisions[var55 + (var430 - 1) * var465.wid] & 512 != 0;
-                                                    } else {
-                                                        var64 = true;
-                                                    }
+                                            var465 = (var27._level == null ? null : var27._level.map);
+                                            if ((var55 >= 0 && var55 < var465.wid && var430 >= 0 && var430 < var465.hei) && (var465.collisions[var55 + var430 * var465.wid] & 8 != 0)) {
+                                                if (var465.hasColl(var55, var430 + 1)) {
+                                                    var64 = ({ var probeY: Int = var430 - 1; var55 >= 0 && var55 < var465.wid && probeY >= 0 && probeY < var465.hei && var465.collisions[var55 + probeY * var465.wid] & 512 != 0; });
                                                 } else {
-                                                    var64 = false;
+                                                    var64 = true;
                                                 }
                                             } else {
                                                 var64 = false;
@@ -836,20 +671,12 @@ class TimedItem extends en.Interactive {
                                 }
                             } else {
                                 if (var116) {
-                                    if (var27._level == null) {
-                                        var465 = null;
-                                    } else {
-                                        var465 = var27._level.map;
-                                    }
-                                    if (var55 >= 0 && var55 < var465.wid && var430 >= 0 && var430 < var465.hei) {
-                                        if (var465.collisions[var55 + var430 * var465.wid] & 8 != 0) {
-                                            if (var55 < 0 || var55 >= var465.wid || var430 + 1 < 0 || var430 + 1 >= var465.hei || var465.collisions[var55 + (var430 + 1) * var465.wid] & 1 != 0) {
-                                                var64 = var55 >= 0 && var55 < var465.wid && var430 - 1 >= 0 && var430 - 1 < var465.hei && var465.collisions[var55 + (var430 - 1) * var465.wid] & 512 != 0;
-                                            } else {
-                                                var64 = true;
-                                            }
+                                    var465 = (var27._level == null ? null : var27._level.map);
+                                    if ((var55 >= 0 && var55 < var465.wid && var430 >= 0 && var430 < var465.hei) && (var465.collisions[var55 + var430 * var465.wid] & 8 != 0)) {
+                                        if (var465.hasColl(var55, var430 + 1)) {
+                                            var64 = ({ var probeY: Int = var430 - 1; var55 >= 0 && var55 < var465.wid && probeY >= 0 && probeY < var465.hei && var465.collisions[var55 + probeY * var465.wid] & 512 != 0; });
                                         } else {
-                                            var64 = false;
+                                            var64 = true;
                                         }
                                     } else {
                                         var64 = false;
@@ -861,11 +688,7 @@ class TimedItem extends en.Interactive {
                             var var66: Bool;
                             if (!var64) {
                                 var var519: LevelMap;
-                                if (var27._level == null) {
-                                    var519 = null;
-                                } else {
-                                    var519 = var27._level.map;
-                                }
+                                var519 = (var27._level == null ? null : var27._level.map);
                                 var var521: Int;
                                 var521 = cast(var26, Int);
                                 var wid4: Int;
@@ -899,11 +722,7 @@ class TimedItem extends en.Interactive {
                         var545 = var194 + 1;
                         for (var546 in var192...var545) {
                             var var548: LevelMap;
-                            if (var27._level == null) {
-                                var548 = null;
-                            } else {
-                                var548 = var27._level.map;
-                            }
+                            var548 = (var27._level == null ? null : var27._level.map);
                             var var584: LevelMap;
                             var var639: Bool;
                             if (var546 >= 0 && var546 < var548.wid && var55 >= 0 && var55 < var548.hei) {
@@ -920,20 +739,12 @@ class TimedItem extends en.Interactive {
                                     wid6 = var548.wid;
                                     if (var548.collisions[var546 + var55 * var548.wid] & 4 == 0) {
                                         if (var116) {
-                                            if (var27._level == null) {
-                                                var584 = null;
-                                            } else {
-                                                var584 = var27._level.map;
-                                            }
-                                            if (var546 >= 0 && var546 < var584.wid && var55 >= 0 && var55 < var584.hei) {
-                                                if (var584.collisions[var546 + var55 * var584.wid] & 8 != 0) {
-                                                    if (var546 < 0 || var546 >= var584.wid || var55 + 1 < 0 || var55 + 1 >= var584.hei || var584.collisions[var546 + (var55 + 1) * var584.wid] & 1 != 0) {
-                                                        var639 = var546 >= 0 && var546 < var584.wid && var55 - 1 >= 0 && var55 - 1 < var584.hei && var584.collisions[var546 + (var55 - 1) * var584.wid] & 512 != 0;
-                                                    } else {
-                                                        var639 = true;
-                                                    }
+                                            var584 = (var27._level == null ? null : var27._level.map);
+                                            if ((var546 >= 0 && var546 < var584.wid && var55 >= 0 && var55 < var584.hei) && (var584.collisions[var546 + var55 * var584.wid] & 8 != 0)) {
+                                                if (var584.hasColl(var546, var55 + 1)) {
+                                                    var639 = ({ var probeY: Int = var55 - 1; var546 >= 0 && var546 < var584.wid && probeY >= 0 && probeY < var584.hei && var584.collisions[var546 + probeY * var584.wid] & 512 != 0; });
                                                 } else {
-                                                    var639 = false;
+                                                    var639 = true;
                                                 }
                                             } else {
                                                 var639 = false;
@@ -949,20 +760,12 @@ class TimedItem extends en.Interactive {
                                 }
                             } else {
                                 if (var116) {
-                                    if (var27._level == null) {
-                                        var584 = null;
-                                    } else {
-                                        var584 = var27._level.map;
-                                    }
-                                    if (var546 >= 0 && var546 < var584.wid && var55 >= 0 && var55 < var584.hei) {
-                                        if (var584.collisions[var546 + var55 * var584.wid] & 8 != 0) {
-                                            if (var546 < 0 || var546 >= var584.wid || var55 + 1 < 0 || var55 + 1 >= var584.hei || var584.collisions[var546 + (var55 + 1) * var584.wid] & 1 != 0) {
-                                                var639 = var546 >= 0 && var546 < var584.wid && var55 - 1 >= 0 && var55 - 1 < var584.hei && var584.collisions[var546 + (var55 - 1) * var584.wid] & 512 != 0;
-                                            } else {
-                                                var639 = true;
-                                            }
+                                    var584 = (var27._level == null ? null : var27._level.map);
+                                    if ((var546 >= 0 && var546 < var584.wid && var55 >= 0 && var55 < var584.hei) && (var584.collisions[var546 + var55 * var584.wid] & 8 != 0)) {
+                                        if (var584.hasColl(var546, var55 + 1)) {
+                                            var639 = ({ var probeY: Int = var55 - 1; var546 >= 0 && var546 < var584.wid && probeY >= 0 && probeY < var584.hei && var584.collisions[var546 + probeY * var584.wid] & 512 != 0; });
                                         } else {
-                                            var639 = false;
+                                            var639 = true;
                                         }
                                     } else {
                                         var639 = false;
@@ -974,11 +777,7 @@ class TimedItem extends en.Interactive {
                             var var649: Bool;
                             if (!var639) {
                                 var var641: LevelMap;
-                                if (var27._level == null) {
-                                    var641 = null;
-                                } else {
-                                    var641 = var27._level.map;
-                                }
+                                var641 = (var27._level == null ? null : var27._level.map);
                                 var var643: Int;
                                 var643 = cast(var26, Int);
                                 var wid7: Int;
@@ -1036,7 +835,7 @@ class TimedItem extends en.Interactive {
                     var678 = (var674 < 0 ? -var674 : var674);
                     var var679: Bool;
                     var679 = var676 > var678;
-                    if (var676 > var678) {
+                    if (var679) {
                         var666 = var171;
                         var667 = var160;
                         var668 = var191;
@@ -1108,11 +907,7 @@ class TimedItem extends en.Interactive {
         }
         var var716: LevelMap;
         if (!var151) {
-            if (this._level == null) {
-                var716 = null;
-            } else {
-                var716 = this._level.map;
-            }
+            var716 = (this._level == null ? null : this._level.map);
         } else {
             return true;
         }

@@ -271,7 +271,7 @@ class GameCinematic extends Process {
         var var55: Int = 0 + 1;
         var15.setF64(var55 << 3, (e.cx + e.xr) * 24.0 + distPx);
         var15.setF64(var55 + 1 << 3, (e.cx + e.xr) * 24.0);
-        var dh: tool.DecisionHelper = new tool.DecisionHelper(cast hl.types.ArrayBase.allocF64(var15, 3));
+        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper(cast hl.types.ArrayBase.allocF64(var15, 3));
         var lMap: LevelMap = h._level.map;
         var cy: Int = h.cy;
         var dhElementsCount: Int = dh.elementsCount;
@@ -307,7 +307,7 @@ class GameCinematic extends Process {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var146 in 0...dhElementsCount2) {
             if (!dh.all[var146].out) {
-                var var155: tool.DecisionHelper.DecisionElement;
+                var var155: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var155 = dh.all[var146];
                 var score2: Float;
                 score2 = var155.score;

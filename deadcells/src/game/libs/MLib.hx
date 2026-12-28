@@ -56,7 +56,7 @@ class MLib {
         return a + (b - a) * t;
     }
 
-    public static function round(x: Float): Int {
+    public static inline function round(x: Float): Int {
         return Std.int((x > 0.0 ? x + 0.5 : (x < 0.0 ? x - 0.5 : 0.0)));
     }
 

@@ -571,7 +571,53 @@ class LangMod {
         srcTags.push(t);
         return "";
     });
-            tool.WorkshopManager.LangMod.REG_TAG.map(str, (__lam0: EReg) -> __anon_35948(__ClosureCtx_21853.Ctx(warnings, isCJK, str, srcTags), __lam0));
+            tool.WorkshopManager.LangMod.REG_TAG.map(str, function(__lam0: EReg): String {
+                var t: String = __lam0.matched(2);
+                if (t == "img") {
+                    t = t + ":" + __lam0.matched(1);
+                }
+                if (!srcTags.remove(t)) {
+                    if (t.substr(0, 3) == "img") {
+                        var var33: String;
+                        var33 = 'Unknown image "${t.substr(4, null)}" in "${str}".';
+                        warnings.push(var33);
+                    } else {
+                        warnings.push('Invalid TAG "$t" in "${str}".');
+                    }
+                } else {
+                    var inLeft: Bool = (new EReg("^\\s", "")).match(__lam0.matched(1));
+                    var inRight: Bool = (new EReg("\\s$", "")).match(__lam0.matched(1));
+                    if (inLeft || inRight) {
+                        var var58: String;
+                        var58 = "Space in tag content: " + __lam0.matched(0);
+                        warnings.push(var58);
+                    }
+                    if (!isCJK) {
+                        var outLeft: Bool;
+                        outLeft = __lam0.matchedLeft().length == 0 || (new EReg("(\\s|\"|\\(| |')$", "")).match(__lam0.matchedLeft()) || t == "img";
+                        var outRight: Bool;
+                        outRight = __lam0.matchedRight().length == 0 || (new EReg("^(\\s|\\.|,|\"|\\)| |:|!|\\?)", "")).match(__lam0.matchedRight()) || (new EReg("^\\{.*?@img\\}", "")).match(__lam0.matchedRight());
+                        if (!outLeft && !outRight) {
+                            var var85: String;
+                            var85 = "Missing space around tag: " + __lam0.matched(0);
+                            warnings.push(var85 + " in \"" + str + "\".");
+                        } else {
+                            if (!outLeft) {
+                                var var96: String;
+                                var96 = "Missing space before tag: " + __lam0.matched(0);
+                                warnings.push(var96 + " in \"" + str + "\".");
+                            } else {
+                                if (!outRight) {
+                                    var var108: String;
+                                    var108 = "Missing space after tag: " + __lam0.matched(0);
+                                    warnings.push(var108 + " in \"" + str + "\".");
+                                }
+                            }
+                        }
+                    }
+                }
+                return "";
+            });
             for (t in srcTags) {
                 if (t.substr(0, 3) == "img") {
                     warnings.push('Missing image "${t.substr(4, null)}" in $str.');

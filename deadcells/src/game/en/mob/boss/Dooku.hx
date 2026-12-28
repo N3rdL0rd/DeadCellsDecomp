@@ -1810,7 +1810,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             teleportDistance = en.mob.boss.TeleportDistance.MidDistance;
         }
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
-        var h: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius)) : Array<Dynamic>));
+        var h: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius)) : Array<Dynamic>));
         for (var54 in 0...(h.elementsCount)) {
             var var96: Bool;
             if (!h.all[var54].out) {
@@ -1894,7 +1894,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (var182 in 0...(h.elementsCount)) {
                 if (!h.all[var182].out) {
                     h.all[var182].item;
-                    var var198: tool.DecisionHelper.DecisionElement;
+                    var var198: tool.DecisionHelper.DecisionElement<Dynamic>;
                     var198 = h.all[var182];
                     var198.score += Std.random(11);
                 }
@@ -1994,7 +1994,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case CloseToTarget:
                 for (var378 in 0...(h.elementsCount)) {
                     if (!h.all[var378].out) {
-                        var var387: tool.DecisionHelper.DecisionElement;
+                        var var387: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var387 = h.all[var378];
                         var score2: Float;
                         score2 = var387.score;
@@ -2018,7 +2018,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case FarFromTarget:
                 for (var423 in 0...(h.elementsCount)) {
                     if (!h.all[var423].out) {
-                        var var432: tool.DecisionHelper.DecisionElement;
+                        var var432: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var432 = h.all[var423];
                         var score3: Float;
                         score3 = var432.score;
@@ -2042,7 +2042,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case MidDistance:
                 for (var471 in 0...(h.elementsCount)) {
                     if (!h.all[var471].out) {
-                        var var480: tool.DecisionHelper.DecisionElement;
+                        var var480: tool.DecisionHelper.DecisionElement<Dynamic>;
                         var480 = h.all[var471];
                         var score4: Float;
                         score4 = var480.score;
