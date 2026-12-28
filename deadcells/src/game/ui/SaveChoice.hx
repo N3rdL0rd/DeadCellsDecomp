@@ -261,6 +261,7 @@ class SaveChoice extends Process {
     }
 
     public function select(id: Int, instant: Bool = false): Void {
+        var layoutKey: String;
         if (id == this.saves.length) {
             id = 0;
         }
@@ -317,9 +318,10 @@ class SaveChoice extends Process {
                 var var213: Float;
                 var213 = -(newX / (this.fSave.get_outerWidth() - this.saveMask.width));
                 var v02: Null<Float>;
-                v02 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                layoutKey = "ts_speedCursor";
+                v02 = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v02 == null) {
-                    throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                    throw "Castle - GUI : there is no float value for " + layoutKey;
                 }
                 
 
@@ -337,9 +339,10 @@ class SaveChoice extends Process {
                 var tw3: Tweenie;
                 tw3 = this.tw;
                 var v03: Null<Float>;
-                v03 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                layoutKey = "ts_speedCursor";
+                v03 = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v03 == null) {
-                    throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                    throw "Castle - GUI : there is no float value for " + layoutKey;
                 }
                 
 

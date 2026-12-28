@@ -1457,9 +1457,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
         var var15: Float = (this.skills == null ? 0.0 : this.skills.length - 2);
         if (var15 == super.get_cycle()) {
             var owner2: en.Hero = this.owner;
-            var var58: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
-            var propsScale: Float = cast(super.get_curSkillInf().props.scale, Float);
-            e.bump(var58 * propsScale, 0.0, null);
+            e.bump((e == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(super.get_curSkillInf().props.scale, Float), 0.0, null);
         }
         if (shouldCrit && atk.isSuccess() && Std.is(e, en.Mob)) {
             if ((e.life <= 0 || e.destroyed) && this.item.hasAffix("GraphicViolence")) {

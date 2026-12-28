@@ -218,16 +218,22 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
             return;
         }
         var fd: FrameData = this.frameData;
-        this.lib.updTile(this.t, this.groupName, this.frame, 0.0, 0.0, null);
-        if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
+        this.lib.updTile(this.t, this.groupName, this.frame, (null : TileFlipMode));
+        var checkedPivot = this.pivot;
+        if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
             var var27: Float = -this.pivot.coordX - fd.realX;
-            this.t.dx = Std.int((var27 > 0.0 ? var27 + 0.5 : (var27 < 0.0 ? var27 - 0.5 : 0.0)));
+            var offset427: Int = Std.int((var27 > 0.0 ? var27 + 0.5 : (var27 < 0.0 ? var27 - 0.5 : 0.0)));
+            this.t.dx = offset427;
             var var38: Float = -this.pivot.coordY - fd.realY;
-            this.t.dy = Std.int((var38 > 0.0 ? var38 + 0.5 : (var38 < 0.0 ? var38 - 0.5 : 0.0)));
+            var offset587: Int = Std.int((var38 > 0.0 ? var38 + 0.5 : (var38 < 0.0 ? var38 - 0.5 : 0.0)));
+            this.t.dy = offset587;
         }
-        if (!this.pivot.isUndefined && this.pivot.usingFactor) {
-            this.t.dx = -Std.int(fd.realWid * this.pivot.centerFactorX + fd.realX);
-            this.t.dy = -Std.int(fd.realHei * this.pivot.centerFactorY + fd.realY);
+        var checkedPivot2 = this.pivot;
+        if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
+            var offset806: Int = Std.int(fd.realWid * this.pivot.centerFactorX + fd.realX);
+            this.t.dx = -offset806;
+            var offset890: Int = Std.int(fd.realHei * this.pivot.centerFactorY + fd.realY);
+            this.t.dy = -offset890;
         }
     }
 

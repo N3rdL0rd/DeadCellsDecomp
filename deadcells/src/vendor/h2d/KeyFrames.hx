@@ -15,7 +15,7 @@ class KeyFrames extends h2d.Mask {
     public var loop: Bool;
     public var smooth: Bool;
 
-    public function new(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<Dynamic>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }, filePrefix: String, parent: h2d.Object<Dynamic>) {
+    public function new(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<DynElem>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }, filePrefix: String, parent: h2d.Object<Dynamic>) {
         var tiles: Array<h2d.Tile>;
         var spr: h2d.Object<Dynamic>;
         var reg: EReg;

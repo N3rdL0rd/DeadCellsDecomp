@@ -103,7 +103,15 @@ class S_ZombieFly extends en.Mob {
         atk.playChargeSfx(null, null);
         return;
     };
-        atk.dynOnChargeComplete = function(): Void { __anon_28608(__ClosureCtx_13886.Ctx(atk, this)); };
+        atk.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35, null, null);
+            var anim: AnimManager = this.spr.get_anim();
+            anim.play("atk", null, null).loop(null);
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].playDuration = 9.0;
+            }
+            atk.playReleaseSfx(null, null);
+        };
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };

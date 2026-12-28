@@ -4127,11 +4127,12 @@ class Collector extends en.mob.Boss {
                         bdy2 = this.bdy;
                         this.bdy = -bdy2;
                         var var278: Int;
-                        var278 = (this.dir * -1 >= 0 ? 1 : -1);
-                        if (this.onDirChange != null && this.dir != var278) {
-                            this.onDirChange(var278);
+                        var directionOwner = this;
+                        var278 = (directionOwner.dir * -1 >= 0 ? 1 : -1);
+                        if (directionOwner.onDirChange != null && directionOwner.dir != var278) {
+                            directionOwner.onDirChange(var278);
                         }
-                        this.dir = var278;
+                        directionOwner.dir = var278;
                         var audioTmp9 = this._level.lAudio;
                         var loaderTmp9 = hxd.Res.get_loader();
                         audioTmp9.playEvent((cast loaderTmp9.loadCache("sfx/enm/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);

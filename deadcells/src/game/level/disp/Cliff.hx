@@ -1006,7 +1006,67 @@ class Cliff extends DynamicBiomeDisp {
     public function addDesk(z: DecoZone): Void {
         var px: Float = (z.xmin + z.xmax) / 2.0 * 24.0;
         var py: Int = z.ymax * 24;
-        super.addRandomPixelTile(this.groupBackWallProps, "autopsyDesk", px, py, 0.5, 1.0, 786432, null, (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): PointLight { return __anon_32806(px, py, this, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); }), null, null, null, null);
+        super.addRandomPixelTile(this.groupBackWallProps, "autopsyDesk", px, py, 0.5, 1.0, 786432, null, (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): PointLight {
+            this.lightPoints.push(new tool.CPoint(Std.int(px), py));
+            var flameX: Float = __a4 + 97.0;
+            var flameY: Float = __a7 - 48.0;
+            var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
+            var sbAddWalls2: HSpriteBatch = this.sbAddWalls;
+            if (sbAddWalls2.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
+                sbAddWalls2.tile.setTexture(fxLevelCandle.pages[0].innerTex);
+            }
+            var light_: HSpriteBE = new HSpriteBE(sbAddWalls2, fxLevelCandle, "fxCliffCandle_0/fxCliffCandle_0", 0);
+            var light_Pivot: SpritePivot = light_.pivot;
+            light_Pivot.centerFactorX = 0.0;
+            light_Pivot.centerFactorY = 0.0;
+            light_Pivot.usingFactor = true;
+            light_Pivot.isUndefined = false;
+            light_.updateTile();
+            if (light_._animManager == null) {
+                light_._animManager = new AnimManager(light_);
+                if (light_.batch != null) {
+                    light_.batch.hasUpdate = true;
+                }
+                if (light_.onAnimManAlloc != null) {
+                    light_.onAnimManAlloc(light_._animManager);
+                }
+            }
+            light_._animManager.play("fxCliffCandle_0/fxCliffCandle_0", 99999, null);
+            this.lightFX.push(light_);
+            var light_Pivot2: SpritePivot = light_.pivot;
+            light_Pivot2.centerFactorX = 0.5;
+            light_Pivot2.centerFactorY = 0.5;
+            light_Pivot2.usingFactor = true;
+            light_Pivot2.isUndefined = false;
+            light_.updateTile();
+            light_.x = flameX;
+            light_.y = flameY;
+            if (light_._animManager == null) {
+                light_._animManager = new AnimManager(light_);
+                if (light_.batch != null) {
+                    light_.batch.hasUpdate = true;
+                }
+                if (light_.onAnimManAlloc != null) {
+                    light_.onAnimManAlloc(light_._animManager);
+                }
+            }
+            var var82: AnimManager = light_._animManager;
+            if (!var82.destroyed && var82.stack.length > 0) {
+                var82.stack[var82.stack.length - 1].speed = 0.5;
+            }
+            light_.a = 0.5;
+            if (light_._animManager == null) {
+                light_._animManager = new AnimManager(light_);
+                if (light_.batch != null) {
+                    light_.batch.hasUpdate = true;
+                }
+                if (light_.onAnimManAlloc != null) {
+                    light_.onAnimManAlloc(light_._animManager);
+                }
+            }
+            light_._animManager.unsync();
+            return this.addDecoLight(flameX, flameY, "CliffDeskCandle");
+        }), null, null, null, null);
     }
 
     public function needToPlaceEnigma(): Bool {

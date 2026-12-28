@@ -3245,6 +3245,7 @@ class TierSelect extends Process {
     }
 
     public function select(id: Int, instant: Bool = false): Void {
+        var layoutKey: String;
         if (id == this.tiers.length) {
             id = 0;
         }
@@ -3278,9 +3279,10 @@ class TierSelect extends Process {
         } else {
             var tw2: Tweenie = this.tw;
             var var128: Float = this.tiers[this.curTierId].wrapper.x - Std.int(this.get_pixelScale() * 4.0);
-            var v02: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            layoutKey = "ts_speedCursor";
+            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                throw "Castle - GUI : there is no float value for " + layoutKey;
             }
             
             
@@ -3294,9 +3296,10 @@ class TierSelect extends Process {
     }, null, var128, TType.TEaseOut, cast(v02, Float) * 1000.0);
             var tw3: Tweenie = this.tw;
             var var152: Float = this.tiers[this.curTierId].wrapper.y - Std.int(this.get_pixelScale() * 4.0);
-            var v03: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            layoutKey = "ts_speedCursor";
+            var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
-                throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                throw "Castle - GUI : there is no float value for " + layoutKey;
             }
             
             
@@ -3313,9 +3316,10 @@ class TierSelect extends Process {
             var var184: Int = Std.int(this.get_pixelScale() * 7.0);
             var pixelScale3: Float = this.get_pixelScale();
             var var189: Float = (wid3 + var184) / pixelScale3;
-            var v04: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            layoutKey = "ts_speedCursor";
+            var v04: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v04 == null) {
-                throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                throw "Castle - GUI : there is no float value for " + layoutKey;
             }
             
             
@@ -3328,9 +3332,10 @@ class TierSelect extends Process {
             var var221: Int = Std.int(this.get_pixelScale() * 8.0);
             var pixelScale4: Float = this.get_pixelScale();
             var var226: Float = (hei3 + var221) / pixelScale4;
-            var v05: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            layoutKey = "ts_speedCursor";
+            var v05: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v05 == null) {
-                throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                throw "Castle - GUI : there is no float value for " + layoutKey;
             }
             
             

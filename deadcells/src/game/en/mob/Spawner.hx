@@ -244,6 +244,7 @@ class Spawner extends en.Mob {
         }
         meat2.y = var46;
         var meat3: HSprite = this.meat;
+        var damped = this;
         var var58: Float = 0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.1);
         meat3.posChanged = true;
         meat3.scaleX = var58;
@@ -268,8 +269,8 @@ class Spawner extends en.Mob {
         if ((sprRotation < 0.0 ? -sprRotation : sprRotation) > 0.03) {
             this.dr += 0.003 * (this.spr.rotation > 0.0 ? -1 : 1) * super.get_tmod();
         } else {
-            var var120: Float = this.dr * Math.pow(0.9, super.get_tmod());
-            this.dr = var120;
+            var var120: Float = damped.dr * Math.pow(0.9, super.get_tmod());
+            damped.dr = var120;
             if ((var120 < 0.0 ? -var120 : var120) <= 0.01) {
                 var spr2: HSprite;
                 spr2 = this.spr;
@@ -281,7 +282,7 @@ class Spawner extends en.Mob {
         var spr3: HSprite = this.spr;
         spr3.posChanged = true;
         spr3.rotation += this.dr;
-        this.dr *= Math.pow(0.9, super.get_tmod());
+        damped.dr *= Math.pow(0.9, super.get_tmod());
         var l: tool.EntityLight = this.cachedLights[0];
         l.globalAlpha = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.06);
         var r: Float = this.life / this.maxLife;
@@ -346,11 +347,13 @@ class Spawner extends en.Mob {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var25 = new h2d.col.IPoint();
-            if (!bar5.pivot.isUndefined && !bar5.pivot.usingFactor) {
+            var checkedPivot = bar5.pivot;
+            if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                 var25.x = -Std.int(bar5.pivot.coordX + realX2);
                 var25.y = -Std.int(bar5.pivot.coordY + realY2);
             } else {
-                if (!bar5.pivot.isUndefined && bar5.pivot.usingFactor) {
+                var checkedPivot2 = bar5.pivot;
+                if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                     var25.x = -Std.int(realWid2 * bar5.pivot.centerFactorX + realX2);
                     var25.y = -Std.int(realHei2 * bar5.pivot.centerFactorY + realY2);
                 }
@@ -359,11 +362,13 @@ class Spawner extends en.Mob {
             var rawTileWidth: Float = bar5.rawTile.width;
             var rawTileHeight: Float = bar5.rawTile.height;
             var25 = new h2d.col.IPoint();
-            if (!bar5.pivot.isUndefined && !bar5.pivot.usingFactor) {
+            var checkedPivot3 = bar5.pivot;
+            if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                 var25.x = -Std.int(bar5.pivot.coordX);
                 var25.y = -Std.int(bar5.pivot.coordY);
             } else {
-                if (!bar5.pivot.isUndefined && bar5.pivot.usingFactor) {
+                var checkedPivot4 = bar5.pivot;
+                if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                     var25.x = -Std.int(rawTileWidth * bar5.pivot.centerFactorX);
                     var25.y = -Std.int(rawTileHeight * bar5.pivot.centerFactorY);
                 }

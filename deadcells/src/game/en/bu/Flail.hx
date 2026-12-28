@@ -125,7 +125,8 @@ class Flail extends Entity {
                 var var47: Int;
                 var47 = -1600126976 | (e.__uid & 2097151);
                 var var48: Float;
-                var48 = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * this.cd.baseFps;
+                var checkedCd470 = this.cd;
+                var48 = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps;
                 var var19: Bool;
                 if (cd2.fastCheck.exists(var47)) {
                     var19 = true;
@@ -139,6 +140,7 @@ class Flail extends Entity {
                     var var25: Array<Float>;
                     var25 = [80.0];
                     var var82: Float;
+                    var rangeRng: libs.Rand = null;
                     if (var25.length == 1) {
                         if (Cdb.NO_RANDOM) {
                             var82 = var25[0];
@@ -146,12 +148,12 @@ class Flail extends Entity {
                             var var85: Float;
                             var85 = var25[0];
                             var var91: Float;
-                            if (null == null) {
+                            if (rangeRng == null) {
                                 var91 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
                                 var var96: Float;
-                                var96 = (null.seed * 16807.0) % 2147483647.0;
-                                null.seed = var96;
+                                var96 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                rangeRng.seed = var96;
                                 var91 = 0.9 + ((Std.int(var96) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
                             var var108: Float;
@@ -160,16 +162,17 @@ class Flail extends Entity {
                             var82 = var122;
                         }
                     } else {
-                        if (null == null) {
+                        if (rangeRng == null) {
                             var var125: Float;
                             var125 = var25[0];
-                            var82 = var125 + Math.random() * (var25[1] - var125);
+                            var rangeUpper: Float = var25[1];
+                            var82 = var125 + Math.random() * (rangeUpper - var125);
                         } else {
                             var var141: Float;
                             var141 = var25[0];
                             var var149: Float;
-                            var149 = (null.seed * 16807.0) % 2147483647.0;
-                            null.seed = var149;
+                            var149 = (rangeRng.seed * 16807.0) % 2147483647.0;
+                            rangeRng.seed = var149;
                             var82 = var141 + ((Std.int(var149) & 1073741823) : Int) % 10007 / 10007.0 * (var25[1] - var141);
                         }
                     }
@@ -225,7 +228,8 @@ class Flail extends Entity {
                         var var253: Int;
                         var253 = -1600126976 | (e.__uid & 2097151);
                         var var262: Float;
-                        var262 = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * this.cd.baseFps;
+                        var checkedCd5660 = this.cd;
+                        var262 = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd5660.baseFps;
                         var var41: Bool;
                         if (cd3.fastCheck.exists(var253)) {
                             var41 = true;

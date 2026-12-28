@@ -40,9 +40,6 @@ class PullBomb extends en.LevelTrap {
         var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         var var35: Array<Float>;
         var a: tool.atk.AttackData;
-        var var99: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var105: Array<Float>;
-        var var121: Float;
         this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_pull_explode.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var var52: Null<Float> = 0.2;
         var var54: Null<Float> = 0.5;
@@ -70,16 +67,16 @@ class PullBomb extends en.LevelTrap {
                     a = tool.atk.AttackUtils.createFromMob(this, var35, null);
                 } else {
                     if (Data.truelle == null) {
-                        var99 = null;
+                        var30 = null;
                     } else {
-                        var99 = Data.truelle.byId.get("PullBombMobDmg");
+                        var30 = Data.truelle.byId.get("PullBombMobDmg");
                     }
-                    if (var99 == null) {
-                        var105 = null;
+                    if (var30 == null) {
+                        var35 = null;
                     } else {
-                        var105 = var99.value0;
+                        var35 = var30.value0;
                     }
-                    a = tool.atk.AttackUtils.createFromMob(this, var105, null);
+                    a = tool.atk.AttackUtils.createFromMob(this, var35, null);
                 }
                 a.addTag(19);
                 a.dmgMultiplier *= 0.1 + 0.9 * this.getDistIntensity(e);
@@ -88,8 +85,7 @@ class PullBomb extends en.LevelTrap {
                 a.dmgType = DamageType.Electricity;
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
-                    var121 = (this.isOpponent(e) ? 0.5 : 1.5);
-                    e.setAffectS(8, var121);
+                    e.setAffectS(8, this.isOpponent(e) ? 0.5 : 1.5);
                 }
             }
         }

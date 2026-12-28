@@ -216,8 +216,7 @@ class SewerTtcl extends en.Mob {
         this.set_isInGround(false);
         this.isStrokeAttk = true;
         var lockAiAfter2: Float = inf.lockAiAfter;
-        var bLevel2: Int = this.bLevel;
-        switch (bLevel2) {
+        switch (this.bLevel) {
             case 1:
                 var13 = 1.0;
             case 2:
@@ -237,8 +236,7 @@ class SewerTtcl extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var lockAiAfter3: Float = inf.lockAiAfter;
-        var bLevel3: Int = this.bLevel;
-        switch (bLevel3) {
+        switch (this.bLevel) {
             case 1:
                 var106 = 1.0;
             case 2:
@@ -294,7 +292,7 @@ class SewerTtcl extends en.Mob {
         var right: Int = this.getPfEnd(1);
         var var13: Int = this.aTarget.cx - left;
         var var15: Int = this.aTarget.cx - right;
-        if ((var15 < 0 ? -var15 : var15) < (var13 < 0 ? -var13 : var13)) {
+        if ((var13 < 0 ? -var13 : var13) > (var15 < 0 ? -var15 : var15)) {
             var17 = left;
         } else {
             var17 = right;

@@ -33640,8 +33640,11 @@ class Fx extends Process {
     }
 
     public function waterShore(sb: HSpriteBatch, e: Emitter): Void {
+        var emitPool69 = this.pool;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.pool.alloc(sb, assetsFxTile._fxFlatWave[Std.random(assetsFxTile._fxFlatWave.length)], e.x + Math.random() * e.wid, e.y, (null : Null<Bool>), null, null);
+        var emitTile69 = assetsFxTile._fxFlatWave[Std.random(assetsFxTile._fxFlatWave.length)];
+        var emitterWidth69 = e.wid;
+        var p: HParticle = emitPool69.alloc(sb, emitTile69, e.x + Math.random() * emitterWidth69, e.y, (null : {var __alloc: Int;}), null);
         var waterColor2: Int = cast(this.waterColor, Int);
         var waterColor2Ratio1: Float = 1.0;
         var var41: Float = (cast(16777215, UInt)) >>> 16;
@@ -33661,8 +33664,11 @@ class Fx extends Process {
         p.set_lifeS(0.8 + Math.random() * 0.7);
         p.userData = e;
         p.onUpdate = this._trackEmitter;
+        var emitPool1537 = this.pool;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-        p = this.pool.alloc(sb, assetsFxTile2._fxFlatWave[Std.random(assetsFxTile2._fxFlatWave.length)], e.x + Math.random() * e.wid, e.y + Math.random() * 2.0, (null : Null<Bool>), null, null);
+        var emitTile1537 = assetsFxTile2._fxFlatWave[Std.random(assetsFxTile2._fxFlatWave.length)];
+        var emitterWidth1537 = e.wid;
+        p = emitPool1537.alloc(sb, emitTile1537, e.x + Math.random() * emitterWidth1537, e.y + Math.random() * 2.0, (null : {var __alloc: Int;}), null);
         var waterColor3: Int = cast(this.waterColor, Int);
         var waterColor3Ratio1: Float = 1.0;
         var var149: Float = (cast(16777215, UInt)) >>> 16;
@@ -38787,8 +38793,14 @@ class Fx extends Process {
     }
 
     public function godRays(layer: HSpriteBatch, e: Emitter, color: Int, maxAlpha: Float): Void {
+        var emitPool98 = this.pool;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.pool.alloc(layer, assetsFxTile._fxWhiteRayHD[Std.random(assetsFxTile._fxWhiteRayHD.length)], e.x + Math.random() * e.wid, e.y + Math.random() * e.hei, (null : Null<Bool>), null, null);
+        var emitTile98 = assetsFxTile._fxWhiteRayHD[Std.random(assetsFxTile._fxWhiteRayHD.length)];
+        var emitterX98 = e.x;
+        var emitterWidth98 = e.wid;
+        var emitterX98Offset = Math.random() * emitterWidth98;
+        var emitterHeight98 = e.hei;
+        var p: HParticle = emitPool98.alloc(layer, emitTile98, emitterX98 + emitterX98Offset, e.y + Math.random() * emitterHeight98, (null : {var __alloc: Int;}), null);
         p.setFadeS(maxAlpha + Math.random() * 0.05, 4.8, 4.8);
         p.scaleX = 1.25 + Math.random() * 1.25;
         p.scaleY = 1.3333333333333333 + Math.random() * 0.6666666666666667;
@@ -54665,7 +54677,8 @@ class Fx extends Process {
         var PI2: Float = 6.283185307179586;
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
-        var spriteBatch: HSpriteBatch = this.topAddSb;
+        var fxReceiver = this;
+        var spriteBatch: HSpriteBatch = fxReceiver.topAddSb;
         var noFade: Bool = false;
         var alpha: Float = 1.0;
         var dist1: Float = sqrt(dist(x2 - x1, y2 - y1));

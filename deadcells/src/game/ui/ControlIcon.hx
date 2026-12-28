@@ -30,7 +30,7 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public static function syncAll(): Void {
-        for (i in ControlIcon.ALL) {
+        for (i in (cast ControlIcon.ALL : Array<{ var act: Null<Int>; var onSync: () -> Void; var setAction: Null<Int> -> Void; }>)) {
             if (i.act != null) {
                 i.setAction(i.act);
                 i.onSync();
