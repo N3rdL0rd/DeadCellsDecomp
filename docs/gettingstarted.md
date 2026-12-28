@@ -2,15 +2,15 @@
 
 ## Prerequisites
 
-- v35 (`8b5231c`) of Dead Cells, plus its `hlboot.dat` bytecode. The Windows version requires extraction with [alivecells](https://github.com/N3rdL0rd/alivecells); other PC platforms include the file in the game directory. You can contribute with both the Windows and Linux versions of the game, but pay attention to certain version-specific blocks when matching functions.
-- Python 3.13 and [uv](https://docs.astral.sh/uv/).
+- Dead Cells v35 for PC. For matching, use the original bytecode from the [corresponding platform](platform_differences.md). Linux includes `hlboot.dat` in the game directory. On Windows, extract the OpenGL bytecode from `deadcells_gl.exe` with [alivecells](https://github.com/N3rdL0rd/alivecells).
+- Python 3.13 or later and [uv](https://docs.astral.sh/uv/).
 - [Haxe 4.0.5](https://haxe.org/download/version/4.0.5/). The build and patched libraries target this compiler version.
 - The Neko runtime (`libneko.so.2`), required by Haxe 4.0.5's `haxelib` executable when resolving `-lib` dependencies.
 - Git.
 
 ## Setup
 
-1. Place `hlboot.dat` at the repository root.
+1. For matching, place the original bytecode at the repository root as `hlboot.dat` (Linux) or `hlboot-windows.dat` (Windows).
 2. Install Python dependencies:
 
    ```bash
@@ -29,53 +29,45 @@
 
 ## Build and score
 
-Build the matching target from the `deadcells` directory:
+Run the commands for your platform from the repository root. Use the same compiled `hlboot.dat` to run the game and score the build.
+
+### Linux
 
 ```bash
-cd deadcells
-haxe build.opengl.hxml
-cd ..
-```
-
-This writes `deadcells/bin/hlboot.dat`. It is the runnable client and also contains every game and vendor class, so it is scored directly against the original bytecode:
-
-```bash
+(cd deadcells && haxe build.opengl.hxml)
 uv run tools/diff_opcodes.py --game-only
 uv run tools/diff_opcodes.py --function Boot.main
 ```
 
-Useful follow-up tools:
+### Windows OpenGL
+
+```bash
+(cd deadcells && haxe build.windows.hxml)
+uv run tools/diff_opcodes.py --original hlboot-windows.dat --recompiled deadcells/bin/windows/hlboot.dat --function Boot.main
+```
+
+### Reports
+
+These commands use the Linux images by default:
 
 - `uv run tools/diff_report.py --game-only --output function-diffs.html` writes a standalone HTML page with opcode diffs for every function that is not byte-identical.
 - `uv run tools/build_site.py` refreshes the [progress page](progress/index.html) and appends a snapshot to `docs/progress/history.json`.
 - `uv run tools/diff_opcodes.py --function Class.method --explain` shows both the opcode diff and the canonical crashlink equivalence forms.
 
-`diff_report.py` and `build_site.py` publish what CI publishes, so they use the Rust `hlbc-equiv` engine instead of crashlink. Install its scorer once (needs a Rust toolchain), using the revision pinned as `HLBC_REV` in `.github/workflows/build.yml`:
+`diff_opcodes.py` uses crashlink. The HTML reports use `hlbc-score`, the Rust scorer used by CI. To install it, set `HLBC_REV` to the revision in [the build workflow](../.github/workflows/build.yml) and run:
 
 ```bash
-cargo install --locked --git https://github.com/N3rdL0rd/hlbc --rev <HLBC_REV> hlbc-equiv --bin hlbc-score
+cargo install --locked --git https://github.com/N3rdL0rd/hlbc --rev "$HLBC_REV" hlbc-equiv --bin hlbc-score
 ```
 
 ## Working on a function
 
-Find a target in the diff report or with `diff_opcodes.py --function`, edit its source under `deadcells/src/game`, rebuild, and rescore. A function counts as matched when its opcode sequence is identical or when crashlink's behavioural signatures prove both implementations equivalent. The equivalence check abstracts away register allocation, instruction ordering, constant materialisation, dead code, and jump layout, but still rejects differences in calls, stores, allocations, and throwing checks.
+Choose a partial or missing function in the diff report. Edit its source under `deadcells/src/game`, rebuild, and score it again with `--function Class.method`. A match requires identical opcodes or a finding of behavioural equivalence. See [how matching works](matching_pipeline.md) and [common bytecode differences](systemic_issues.md).
 
-Mark a file as complete by placing this on its first line after its implementation is finished:
-
-```haxe
-// This file has been completely decompiled.
-```
+When the whole file is complete, add the [completion marker](notes.md#completion-marker) to its first line.
 
 ## Running the built game
 
-Build the runnable target from the `deadcells` directory:
-
-```bash
-cd deadcells
-haxe build.opengl.hxml
-cd ..
-```
-
-This writes `deadcells/bin/hlboot.dat` with `Boot` as the entry point. To run it, place it in a directory next to the game's `res.pak`, language data, matching HashLink runtime libraries, and `steam.hdll` (or a compatible stub), and launch it with the HashLink VM. The original game files and platform libraries are not included in this repository.
+Place the compiled `hlboot.dat` alongside the game's `res.pak`, language data, matching HashLink runtime libraries, and `steam.hdll` (or a compatible stub). Launch it with the HashLink VM. The repository does not include the original game files or platform libraries.
 
 CI publishes two artifacts: `hlboot.dat` (Linux) and `hlboot-windows` (a `hlboot.dat` built with `build.windows.hxml`).
