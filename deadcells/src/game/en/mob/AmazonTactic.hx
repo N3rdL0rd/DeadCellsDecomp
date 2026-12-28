@@ -2230,7 +2230,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             if (var5 != "atkAHold") {
                 this.spr.get_anim().play("atkAHold", null, null).loop(null);
             }
-            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteBAtkAHold", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, false, 1.0, 1.0);
+            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteBAtkAHold", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, 1.0);
         }
         if (this.airShoot) {
             return;

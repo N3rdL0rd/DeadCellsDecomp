@@ -20,7 +20,7 @@ class BossGrenade extends en.Grenade {
         super.initGfx();
         var spr2: HSprite = this.spr;
         spr2.set(null, "ennemyGrenadeBoss");
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlowBoss");
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlowBoss", 0);
         var pivot3: SpritePivot = hSprite.pivot;
         pivot3.centerFactorX = 0.0;
         pivot3.centerFactorY = 0.0;

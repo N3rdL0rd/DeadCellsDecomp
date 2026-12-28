@@ -100,24 +100,20 @@ class DookuCastleMapBuilder extends MapBuilder {
     public function pickExtensionRoom(widToFill: Int): RoomTemplate {
         var possibleRooms: Array<RoomTemplate>;
         var rnd2: Rand;
-        var possibleRoomsLength: Int;
         var var23: Int;
-        var seed2: Float;
         var var26: Float;
         for (wid in this.roomSizes) {
             if (widToFill % wid == widToFill) {
                 continue;
             }
-            possibleRooms = cast this.extensionPossibleRooms.get(wid);
+            possibleRooms = (cast this.extensionPossibleRooms : haxe.ds.IntMap<Array<RoomTemplate>>).get(wid);
             rnd2 = this.rnd;
-            possibleRoomsLength = possibleRooms.length;
             var23 = possibleRooms.length - 1;
-            seed2 = rnd2.seed;
             var26 = (rnd2.seed * 16807.0) % 2147483647.0;
             rnd2.seed = var26;
             return possibleRooms[((Std.int(var26) & 1073741823) : Int) % ((var23 + 1) : Int)];
         }
-        return (this.extensionPossibleRooms.get(1) : Array<Dynamic>)[0];
+        return (cast this.extensionPossibleRooms : haxe.ds.IntMap<Array<RoomTemplate>>).get(1)[0];
     }
 
     public function buildBigRoomExtensionTransitions(dat: LevelMap): LevelMap {

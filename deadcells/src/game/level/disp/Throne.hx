@@ -117,8 +117,7 @@ class Throne extends BiomeDisp {
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        var atlasPages: Array<Dynamic> = atlas.pages;
-        var length2: Int = atlasPages.length;
+        var atlasPages = atlas.pages;
         var p1: ParallaxBatch = super.createParallaxBatch(atlasPages[0], Const.DP_BACKGROUND);
         var l: ParallaxLayer = p1.createLayer(1, 0.6, 1.0);
         var var132: Array<h2d.Tile> = ([] : Array<h2d.Tile>);

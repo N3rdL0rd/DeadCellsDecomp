@@ -55,7 +55,7 @@ class TmxXmlParser {
                 throw "TMX: Infinite maps are not supported. In Tiled, please turn off 'Infinite' in Map Properties.";
             }
             for (node1 in xml.elements()) {
-                var var99: String = node1.nodeType == Xml.Document ? "" : node1.nodeName;
+                var var99: String = node1.nodeType == Xml.Document ? "Document" : node1.nodeName;
                 switch (var99) {
                     case "group":
                         tmx.rootLayer.addChild(tiled.TmxXmlParser.parseGroupLayer(tmx, node1));

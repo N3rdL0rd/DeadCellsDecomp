@@ -12338,7 +12338,7 @@ class Fx extends Process {
                 var12 = 99999;
             }
             var smoothVar: Null<Bool> = null;
-            var hSprite: HSprite = new HSprite(fxTimeKeeper, id);
+            var hSprite: HSprite = new HSprite(fxTimeKeeper, id, 0);
             if (eSpr != null) {
                 eSpr.addChild(hSprite);
             }

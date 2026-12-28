@@ -978,7 +978,7 @@ class CollectorBomb extends en.Grenade {
         sprPivot.centerFactorY = 0.5;
         sprPivot.usingFactor = true;
         sprPivot.isUndefined = false;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlowBoss");
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlowBoss", 0);
         if (null != null) {
             null.addChild(hSprite);
         }

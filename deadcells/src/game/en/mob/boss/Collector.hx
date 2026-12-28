@@ -2796,7 +2796,7 @@ class Collector extends en.mob.Boss {
             if (var11 == null) {
                 var11 = 0.0;
             }
-            var hSprite: HSprite = new HSprite(Assets.fx, "portalEnterRing");
+            var hSprite: HSprite = new HSprite(Assets.fx, "portalEnterRing", 0);
             if (null != null) {
                 null.addChild(hSprite);
             }

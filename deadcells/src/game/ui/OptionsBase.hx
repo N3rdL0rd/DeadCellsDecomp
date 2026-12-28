@@ -124,7 +124,7 @@ class OptionsBase extends Process {
         this.title = Assets.makeMedievalText(null, null, null, null);
         this.root.addChildAt(this.title, 0);
         this.initControlLabel();
-        var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight");
+        var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0);
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);

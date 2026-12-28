@@ -469,20 +469,19 @@ class Lighthouse extends DynamicBiomeDisp {
             throw "Cannot access tile when there is multiple pages";
         }
         var t: h2d.Tile = atlas.pages[0];
+        var var6: Lighthouse = this;
         var levelSlib: SpriteLib = this.level.slib;
         var var58: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (var62 in (levelSlib.groups.get("waterRock") : LibGroup).anim) {
-            var var6: Lighthouse = this;
             var58.push(var6.level.slib.getTile("waterRock", var62, 0.0, 1.0, null));
         }
         var rocks: Array<h2d.Tile> = var58;
         var nlayers: Int = 3;
-        var y: Float;
         var p: ParallaxBatch;
         var sx: Float;
         var l: ParallaxLayer;
         for (i in 0...nlayers) {
-            y = this.reflectY - 48.0 + (i + 1) * 24;
+            var y: Float = this.reflectY - 48.0 + (i + 1) * 24;
             p = super.createParallaxBatch(t, Const.DP_FOREGROUND_FX);
             (cast p.addShader(new Reflected(y)) : Reflected);
             p.blendMode = h2d.BlendMode.None;

@@ -338,7 +338,8 @@ class LineSelector extends Process {
         currentText3.posChanged = true;
         currentText3.y = var141;
         var descText2: Text = this.descText;
-        descText2.maxWidthWanted = this.get_widBox() * 0.8;
+        var layoutWidth: Float = this.get_widBox() * 0.8;
+        descText2.maxWidthWanted = layoutWidth;
         descText2.onResize();
         this.descText.onResize();
         this.nameText.onResize();

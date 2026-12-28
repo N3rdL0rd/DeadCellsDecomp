@@ -151,7 +151,7 @@ class LootGen {
             case Random:
                 throw "Random is not a true kind of food.";
             case Carnivorous:
-                return "LargeVeggie";
+                return "LargeMeat";
             case Vegetarian:
                 return "LargeVeggie";
             case Monstrous:
@@ -191,7 +191,7 @@ class LootGen {
             case Random:
                 throw "Random is not a true kind of food.";
             case Carnivorous:
-                return "SmallVeggie";
+                return "SmallMeat";
             case Vegetarian:
                 return "SmallVeggie";
             case Monstrous:
@@ -7862,8 +7862,7 @@ class LootGen {
             return;
         }
         var keptAffixes: Array<String> = ([] : Array<String>);
-        var iAffixes: Array<String> = cast i.affixes;
-        for (k in iAffixes) {
+        for (k in (cast i.affixes : Array<String>)) {
             var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataAffix = Data.affix;
             var byId2: haxe.ds.StringMap<Dynamic>;
@@ -7872,7 +7871,7 @@ class LootGen {
                 keptAffixes.push(k);
             }
         }
-        this.itemGen.generateStats(i, this.user, upLevel, false, i.hasAffix("Colorless"), false, keptAffixes);
+        this.itemGen.generateStats(i, this.user, upLevel, false, i.hasAffix("Colorless"), keptAffixes);
         for (a in keptAffixes) {
             if (a == "CantPutInBackpack") {
                 i.addAffix(a, true);
@@ -9262,7 +9261,7 @@ class LootGen {
         i.setItemLevel(itemLevel);
         var tries: Int = 50;
         while (true) {
-            if (!this.itemGen.generateStats(i, this.user, 0, true, false, false, 0, null)) {
+            if (!this.itemGen.generateStats(i, this.user, true, (null : Array<String>))) {
                 var var76: Dynamic = "Failed to generate affixes for legendary " + Std.string(i) + "!";
                 level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(var76), c: 16711680 });
                 var varSep: String = null;

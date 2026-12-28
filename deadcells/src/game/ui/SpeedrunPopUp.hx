@@ -499,10 +499,7 @@ class SpeedrunPopUp extends Process {
             this.bg.clear();
             this.bg.beginFill(0);
             var bg2: h2d.Graphics = this.bg;
-            var var39: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var12: Float = var39;
-            var var44: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            bg2.drawRect(0.0, 0.0, var12, var44);
+            bg2.drawRect(0.0, 0.0, ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int), ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int));
             this.bg.endFill();
         }
         this.bossCellCount.setValue(pr.Game.ME.user.br_numActivated());

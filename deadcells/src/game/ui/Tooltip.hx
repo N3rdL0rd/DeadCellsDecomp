@@ -137,18 +137,7 @@ class Tooltip extends Window {
         itemDesc2.onResize(itemDesc2.wid);
         this.disableBG = true;
         this.postUpdate();
-        while (true) {
-            var var35: Float = this.win.y + this.itemDesc.hei;
-            if (!(this.getTrackedY() < var35)) {
-                break;
-            }
-            var itemDescWid: Float = this.itemDesc.wid;
-            var var41: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var22: Float = var41;
-            var22 *= 0.4;
-            if (!(itemDescWid < var22)) {
-                break;
-            }
+        while (this.win.y + this.itemDesc.hei > this.getTrackedY() && this.itemDesc.wid < ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int) * 0.4) {
             this.itemDesc.onResize(this.itemDesc.wid + Std.int(this.get_pixelScale() * 50.0));
             this.postUpdate();
         }
@@ -179,21 +168,7 @@ class Tooltip extends Window {
         if (this.itemDesc != null) {
             this.itemDesc.onResize(Std.int(this.uMaxWid * this.get_pixelScale()));
             this.postUpdate();
-            while (true) {
-                var var29: Float;
-                var29 = this.win.y + this.itemDesc.hei;
-                if (!(this.getTrackedY() < var29)) {
-                    break;
-                }
-                var itemDescWid: Float;
-                itemDescWid = this.itemDesc.wid;
-                var var35: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                var var14: Float;
-                var14 = var35;
-                var14 *= 0.4;
-                if (!(itemDescWid < var14)) {
-                    break;
-                }
+            while (this.win.y + this.itemDesc.hei > this.getTrackedY() && this.itemDesc.wid < ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int) * 0.4) {
                 this.itemDesc.onResize(this.itemDesc.wid + Std.int(this.get_pixelScale() * 20.0));
                 this.postUpdate();
             }

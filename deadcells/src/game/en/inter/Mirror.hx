@@ -86,7 +86,7 @@ class Mirror extends en.Interactive {
             if (var7 == null) {
                 var7 = 0.0;
             }
-            var hSprite: HSprite = new HSprite(this.libMonsters, this.mobId);
+            var hSprite: HSprite = new HSprite(this.libMonsters, this.mobId, 0);
             if (null != null) {
                 null.addChild(hSprite);
             }

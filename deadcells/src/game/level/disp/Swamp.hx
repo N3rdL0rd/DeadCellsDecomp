@@ -1213,8 +1213,6 @@ class Swamp extends BiomeDisp {
     public override function renderFrontCorner(type: CornerType, cx: Int, cy: Int, wid: Int, hei: Int, stonePF: Bool): Void {
         var var9: String;
         var var15: LibGroup;
-        var f: Int;
-        var realWid2: Float;
         var t: h2d.Tile;
         switch (type) {
             case TopLeft:
@@ -1238,8 +1236,7 @@ class Swamp extends BiomeDisp {
         var width: Float = wid * 24;
         var height: Float = hei * 24;
         for (f in 0...frames.length) {
-            realWid2 = frames[f].realWid;
-            if (width >= realWid2) {
+            if (width >= frames[f].realWid) {
                 if (height >= frames[f].realHei) {
                     validFrames.push(f);
                 }
@@ -1248,7 +1245,8 @@ class Swamp extends BiomeDisp {
         if (validFrames.length == 0) {
             return;
         }
-        f = validFrames[Std.random(validFrames.length - 1 + 1)];
+        var last: Int = validFrames.length - 1;
+        var f: Int = validFrames[Std.random(last + 1)];
         switch (type) {
             case TopLeft:
                 t = this.level.slib.getTile(tname, f, 0.0, 0.0, null);

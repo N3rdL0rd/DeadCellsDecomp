@@ -546,22 +546,15 @@ class Credits extends GameCinematic {
         fadeSections.push(s);
     }
 
-    public function createPagedSections<T>(fadeSections: Array<Pkg_cine_Credits_Section>, allEntries: Array<T>, createSectionFunc: ((Array<Dynamic>, Array<Dynamic>) -> Void), targetEntriesPerPageNumber: Int): Void {
+    public function createPagedSections<T>(fadeSections: Array<Pkg_cine_Credits_Section>, allEntries: Array<T>, createSectionFunc: ((Array<Pkg_cine_Credits_Section>, Array<T>) -> Void), targetEntriesPerPageNumber: Int): Void {
         var nbPages: Int = Math.ceil(allEntries.length * (1.0 / targetEntriesPerPageNumber));
         var nbEntriesPerPage: Int = Math.ceil(allEntries.length / nbPages);
-        var i: Int = 0;
-        while (i < nbPages) {
-            i++;
-            var nbEntries: Int;
-            if (allEntries.length < nbEntriesPerPage) {
-                nbEntries = allEntries.length;
-            } else {
-                nbEntries = nbEntriesPerPage;
-            }
+        for (i in 0...nbPages) {
+            var nbEntries = allEntries.length < nbEntriesPerPage ? allEntries.length : nbEntriesPerPage;
             if (nbEntries == 0) {
                 break;
             }
-            var entries: Array<String> = cast allEntries.splice(0, nbEntries);
+            var entries = allEntries.splice(0, nbEntries);
             createSectionFunc(fadeSections, entries);
         }
     }

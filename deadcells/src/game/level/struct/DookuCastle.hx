@@ -138,8 +138,8 @@ class DookuCastle extends level.LevelStruct {
         this.createRunicZDoor(119, super.createNode(this.bcDoor4Type, null, null, null), 4, null, 0, null, rooms);
     }
 
-    public override function createRunicZDoor(zDoorGroup: Null<Int>, content: RoomNode, neededRunes: Int, clue: ZDoorContentClue, combatRooms: Null<Int>, combatGroup: Null<Int>, beforeTargets: Array<Dynamic>): RoomNode {
-        var rn: RoomNode = super.createRunicZDoor(zDoorGroup, content, neededRunes, clue, combatRooms, combatGroup, cast beforeTargets);
+    public override function createRunicZDoor(zDoorGroup: Null<Int>, content: RoomNode, neededRunes: Int, clue: ZDoorContentClue, combatRooms: Null<Int>, combatGroup: Null<Int>, beforeTargets): RoomNode {
+        var rn: RoomNode = super.createRunicZDoor(zDoorGroup, content, neededRunes, clue, combatRooms, combatGroup, beforeTargets);
         if (rn.parent.flags & 8 != 0) {
             rn.addFlag(RoomFlag.Outside);
         }

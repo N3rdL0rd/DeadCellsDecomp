@@ -431,9 +431,7 @@ class Mimic extends en.Mob {
                 cd3 = this.cd;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                var var11: Float;
-                var11 = 2.4 + Math.random() * 1.8000000000000003;
-                var11 *= cd2.baseFps;
+                var var11: Float = (2.4 + Math.random() * 1.8000000000000003) * cd2.baseFps;
                 var var19: Bool;
                 if (cd3.fastCheck.exists(1933574144)) {
                     var19 = true;

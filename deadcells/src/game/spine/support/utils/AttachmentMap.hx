@@ -40,9 +40,9 @@ abstract AttachmentMap(haxe.ds.IntMap<std.Array<Dynamic>>) from haxe.ds.IntMap<s
     }
     public function entries(): std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> {
         var entries: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = ([] : std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>>);
-        var entryList: { function hasNext(): Bool; function next(): std.Array<Dynamic>; } = this.iterator();
+        var entryList: { function hasNext(): Bool; function next(): std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>>; } = (cast this : haxe.ds.IntMap<std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>>>).iterator();
         while (entryList.hasNext()) {
-            var entryList1: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = cast entryList.next();
+            var entryList1: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = entryList.next();
             for (entry in entryList1) {
                 entries.push(entry);
             }

@@ -4358,8 +4358,8 @@ class ListEntry extends ListItem {
         if (this.stateBar != null) {
             var nhei: Int = Math.ceil(this.get_hei() * 0.5);
             var stateBar2: Bar = this.stateBar;
-            var var16: Int = rightWid;
-            var var17: Int = nhei;
+            var var16: Int = untyped $int(rightWid);
+            var var17: Int = untyped $int(nhei);
             stateBar2.padX = Std.int(stateBar2.get_pixelScale() * 3.0);
             stateBar2.padY = Std.int(stateBar2.get_pixelScale() * 3.0);
             stateBar2.setInnerSize(var16 - stateBar2.padX * 2, var17 - stateBar2.padY * 2);

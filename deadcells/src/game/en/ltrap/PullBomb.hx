@@ -226,603 +226,344 @@ class PullBomb extends en.LevelTrap {
                 var var674: Bool;
                 if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
                     if (e1.affects[48].length <= 0) {
-                        var var21: Bool;
-                        if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
-                            var21 = false;
-                        } else {
-                            var var19: LevelMap = (this._level == null ? null : this._level.map);
-                            var e1Cx: Int;
-                            e1Cx = e1.cx;
-                            var e1Cy: Int;
-                            e1Cy = e1.cy;
-                            if (e1Cx >= 0 && e1Cx < var19.wid && e1Cy >= 0 && e1Cy < var19.hei) {
-                                var wid2: Int;
-                                wid2 = var19.wid;
-                                var21 = var19.collisions[e1Cx + e1Cy * var19.wid] & 1 != 0;
-                            } else {
-                                var21 = true;
-                            }
-                        }
                         var var110: Bool;
-                        if (var21) {
-                            var e1Cx2: Int;
-                            e1Cx2 = e1.cx;
-                            var var100: Int;
-                            var100 = e1.cx - 1;
-                            var e1Cy2: Int;
-                            e1Cy2 = e1.cy;
-                            var110 = super.sightCheckCase(var100, e1.cy, false, null) || super.sightCheckCase(e1.cx + 1, e1.cy, false, null);
+                        var ray0Var165: LevelMap;
+                        var ray0Var27: LevelMap;
+                        var ray0Var251: LevelMap;
+                        var ray0Var267: LevelMap;
+                        var ray0Var40: LevelMap;
+                        var ray0Var358: LevelMap;
+                        var ray0Var390: Int;
+                        var ray0Var651: Int;
+                        var ray0RtFlag0:Bool = false;
+                        var ray0RtLimit0:Null<Int> = null;
+                        var ray0RtOwner0:Entity = this;
+                        var ray0Var24: Bool;
+                        if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                            var ray0Var22: LevelMap = (this._level == null ? null : this._level.map);
+                            var ray0HCx: Int = e1.cx;
+                            var ray0HCy: Int = e1.cy;
+                            ray0Var24 = ray0Var22.hasColl(ray0HCx, ray0HCy);
                         } else {
-                            var cx2: Int;
-                            cx2 = this.cx;
-                            var cx3: Float;
-                            cx3 = this.cx;
-                            var xr2: Float;
-                            xr2 = this.xr;
-                            var var118: Int;
-                            var118 = Std.int((cx3 + this.xr) * 24.0 / 24.0);
-                            var cy2: Int;
-                            cy2 = this.cy;
-                            var cy3: Float;
-                            cy3 = this.cy;
-                            var yr2: Float;
-                            yr2 = this.yr;
-                            var var123: Float;
-                            var123 = (cy3 + this.yr) * 24.0;
-                            var hei3: Float;
-                            hei3 = this.hei;
-                            var var129: Int;
-                            var129 = Std.int((var123 - this.hei * 0.5) / 24.0);
-                            var e1Cx3: Int;
-                            e1Cx3 = e1.cx;
-                            var e1Cx4: Float;
-                            e1Cx4 = e1.cx;
-                            var e1Xr: Float;
-                            e1Xr = e1.xr;
-                            var var138: Int;
-                            var138 = Std.int((e1Cx4 + e1.xr) * 24.0 / 24.0);
-                            var e1Cy3: Int;
-                            e1Cy3 = e1.cy;
-                            var e1Cy4: Float;
-                            e1Cy4 = e1.cy;
-                            var e1Yr: Float;
-                            e1Yr = e1.yr;
-                            var var143: Float;
-                            var143 = (e1Cy4 + e1.yr) * 24.0;
-                            var e1Hei2: Float;
-                            e1Hei2 = e1.hei;
-                            var var149: Int;
-                            var149 = Std.int((var143 - e1.hei * 0.5) / 24.0);
-                            if (null != null) {
-                                var var150: Int;
-                                var150 = var118;
-                                var var36: Int;
-                                var36 = var129;
-                                var var37: Int;
-                                var37 = var138;
-                                var var38: Int;
-                                var38 = var149;
-                                var var152: LevelMap = (this._level == null ? null : this._level.map);
-                                var var24: LevelMap;
-                                var var44: Bool;
-                                if (var118 >= 0 && var118 < var152.wid && var129 >= 0 && var129 < var152.hei) {
-                                    var var171: Bool;
-                                    if (var118 >= 0 && var118 < var152.wid && var129 >= 0 && var129 < var152.hei) {
-                                        var wid3: Int;
-                                        wid3 = var152.wid;
-                                        var171 = var152.collisions[var118 + var129 * var152.wid] & 1 != 0;
-                                    } else {
-                                        var171 = true;
-                                    }
-                                    if (var171) {
-                                        var wid5: Int;
-                                        wid5 = var152.wid;
-                                        if (var152.collisions[var118 + var129 * var152.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var24 = null;
+                            ray0Var24 = false;
+                        }
+                        if (ray0Var24) {
+                            var110 = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                        } else {
+                            var ray0Var132: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                            var ray0Var140: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                            var ray0Var149: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
+                            var ray0Var162: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                            if (ray0RtLimit0 != null) {
+                                var ray0Var163: Int = ray0Var132;
+                                var ray0Var34: Int = ray0Var140;
+                                var ray0Var35: Int = ray0Var149;
+                                var ray0Var36: Int = ray0Var162;
+                                if ((this : Entity)._level == null) {
+                                    ray0Var165 = null;
+                                } else {
+                                    ray0Var165 = (this : Entity)._level.map;
+                                }
+                                var ray0Var42: Bool;
+                                if (!(ray0Var132 >= 0 && ray0Var132 < ray0Var165.wid && ray0Var140 >= 0 && ray0Var140 < ray0Var165.hei) || ray0Var165.hasColl(ray0Var132, ray0Var140) && ray0Var165.collisions[ray0Var132 + ray0Var140 * ray0Var165.wid] & 4 == 0) {
+                                    if (ray0RtFlag0) {
+                                        if ((this : Entity)._level == null) {
+                                            ray0Var27 = null;
+                                        } else {
+                                            ray0Var27 = (this : Entity)._level.map;
+                                        }
+                                        if (ray0Var132 >= 0 && ray0Var132 < ray0Var27.wid && ray0Var140 >= 0 && ray0Var140 < ray0Var27.hei) {
+                                            if (ray0Var27.collisions[ray0Var132 + ray0Var140 * ray0Var27.wid] & 8 != 0) {
+                                                if (ray0Var27.hasColl(ray0Var132, ray0Var140 + 1)) {
+                                                    var ray0RtIndex = ray0Var140 - 1;
+                                                    ray0Var42 = ray0Var132 >= 0 && ray0Var132 < ray0Var27.wid && ray0RtIndex >= 0 && ray0RtIndex < ray0Var27.hei && ray0Var27.collisions[ray0Var132 + (ray0RtIndex) * ray0Var27.wid] & 512 != 0;
                                                 } else {
-                                                    var24 = this._level.map;
-                                                }
-                                                if (var118 >= 0 && var118 < var24.wid && var129 >= 0 && var129 < var24.hei) {
-                                                    if (var24.collisions[var118 + var129 * var24.wid] & 8 != 0) {
-                                                        if (var24.hasColl(var118, var129 + 1)) {
-                                                            var44 = var118 >= 0 && var118 < var24.wid && var129 - 1 >= 0 && var129 - 1 < var24.hei && var24.collisions[var118 + (var129 - 1) * var24.wid] & 512 != 0;
-                                                        } else {
-                                                            var44 = true;
-                                                        }
-                                                    } else {
-                                                        var44 = false;
-                                                    }
-                                                } else {
-                                                    var44 = false;
+                                                    ray0Var42 = true;
                                                 }
                                             } else {
-                                                var44 = false;
+                                                ray0Var42 = false;
                                             }
                                         } else {
-                                            var44 = true;
+                                            ray0Var42 = false;
                                         }
                                     } else {
-                                        var44 = true;
+                                        ray0Var42 = false;
                                     }
                                 } else {
-                                    if (false) {
-                                        if (this._level == null) {
-                                            var24 = null;
-                                        } else {
-                                            var24 = this._level.map;
-                                        }
-                                        if (var118 >= 0 && var118 < var24.wid && var129 >= 0 && var129 < var24.hei) {
-                                            if (var24.collisions[var118 + var129 * var24.wid] & 8 != 0) {
-                                                if (var24.hasColl(var118, var129 + 1)) {
-                                                    var44 = var118 >= 0 && var118 < var24.wid && var129 - 1 >= 0 && var129 - 1 < var24.hei && var24.collisions[var118 + (var129 - 1) * var24.wid] & 512 != 0;
-                                                } else {
-                                                    var44 = true;
-                                                }
-                                            } else {
-                                                var44 = false;
-                                            }
-                                        } else {
-                                            var44 = false;
-                                        }
-                                    } else {
-                                        var44 = false;
-                                    }
+                                    ray0Var42 = true;
                                 }
-                                var var46: Bool;
-                                if (!var44) {
-                                    var var238: LevelMap = (this._level == null ? null : this._level.map);
-                                    var var240: Int;
-                                    var240 = cast(null, Int);
-                                    var wid6: Int;
-                                    wid6 = var238.wid;
-                                    var var243: Int;
-                                    var243 = var118 + var129 * var238.wid;
-                                    if (var243 >= var238.fastSpots.length) {
-                                        var46 = false;
+                                var ray0Var45: Bool;
+                                if (!ray0Var42) {
+                                    if ((this : Entity)._level == null) {
+                                        ray0Var251 = null;
                                     } else {
-                                        var var47: SpotFlags;
-                                        var47 = var238.fastSpots[var243];
-                                        if (var47 != null && (var240 > 31 ? var47.high : var47.low) & 1 << var240 != 0) { var46 = true; } else { var46 = false; }
+                                        ray0Var251 = (this : Entity)._level.map;
+                                    }
+                                    var ray0Var253: Int = cast(ray0RtLimit0, Int);
+                                    var ray0Var256: Int = ray0Var132 + ray0Var140 * ray0Var251.wid;
+                                    if (ray0Var256 >= ray0Var251.fastSpots.length) {
+                                        ray0Var45 = false;
+                                    } else {
+                                        var ray0Var46: SpotFlags = ray0Var251.fastSpots[ray0Var256];
+                                        if (ray0Var46 != null && (ray0Var253 > 31 ? ray0Var46.high : ray0Var46.low) & 1 << ray0Var253 != 0) { ray0Var45 = true; } else { ray0Var45 = false; }
                                     }
                                 } else {
-                                    var46 = true;
+                                    ray0Var45 = true;
                                 }
-                                var var367: Bool;
-                                if (var46) {
-                                    var var257: LevelMap = (this._level == null ? null : this._level.map);
-                                    var var42: LevelMap;
-                                    var var48: Bool;
-                                    if (var138 >= 0 && var138 < var257.wid && var149 >= 0 && var149 < var257.hei) {
-                                        var var279: Bool;
-                                        if (var138 >= 0 && var138 < var257.wid && var149 >= 0 && var149 < var257.hei) {
-                                            var wid7: Int;
-                                            wid7 = var257.wid;
-                                            var279 = var257.collisions[var138 + var149 * var257.wid] & 1 != 0;
-                                        } else {
-                                            var279 = true;
-                                        }
-                                        if (var279) {
-                                            var wid8: Int;
-                                            wid8 = var257.wid;
-                                            if (var257.collisions[var138 + var149 * var257.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (this._level == null) {
-                                                        var42 = null;
+                                var ray0Var377: Bool;
+                                if (ray0Var45) {
+                                    if ((this : Entity)._level == null) {
+                                        ray0Var267 = null;
+                                    } else {
+                                        ray0Var267 = (this : Entity)._level.map;
+                                    }
+                                    var ray0Var49: Bool;
+                                    if (!(ray0Var149 >= 0 && ray0Var149 < ray0Var267.wid && ray0Var162 >= 0 && ray0Var162 < ray0Var267.hei) || ray0Var267.hasColl(ray0Var149, ray0Var162) && ray0Var267.collisions[ray0Var149 + ray0Var162 * ray0Var267.wid] & 4 == 0) {
+                                        if (ray0RtFlag0) {
+                                            if ((this : Entity)._level == null) {
+                                                ray0Var40 = null;
+                                            } else {
+                                                ray0Var40 = (this : Entity)._level.map;
+                                            }
+                                            if (ray0Var149 >= 0 && ray0Var149 < ray0Var40.wid && ray0Var162 >= 0 && ray0Var162 < ray0Var40.hei) {
+                                                if (ray0Var40.collisions[ray0Var149 + ray0Var162 * ray0Var40.wid] & 8 != 0) {
+                                                    if (ray0Var40.hasColl(ray0Var149, ray0Var162 + 1)) {
+                                                        var ray0RtIndex = ray0Var162 - 1;
+                                                        ray0Var49 = ray0Var149 >= 0 && ray0Var149 < ray0Var40.wid && ray0RtIndex >= 0 && ray0RtIndex < ray0Var40.hei && ray0Var40.collisions[ray0Var149 + (ray0RtIndex) * ray0Var40.wid] & 512 != 0;
                                                     } else {
-                                                        var42 = this._level.map;
-                                                    }
-                                                    if (var138 >= 0 && var138 < var42.wid && var149 >= 0 && var149 < var42.hei) {
-                                                        if (var42.collisions[var138 + var149 * var42.wid] & 8 != 0) {
-                                                            if (var42.hasColl(var138, var149 + 1)) {
-                                                                var48 = var138 >= 0 && var138 < var42.wid && var149 - 1 >= 0 && var149 - 1 < var42.hei && var42.collisions[var138 + (var149 - 1) * var42.wid] & 512 != 0;
-                                                            } else {
-                                                                var48 = true;
-                                                            }
-                                                        } else {
-                                                            var48 = false;
-                                                        }
-                                                    } else {
-                                                        var48 = false;
+                                                        ray0Var49 = true;
                                                     }
                                                 } else {
-                                                    var48 = false;
+                                                    ray0Var49 = false;
                                                 }
                                             } else {
-                                                var48 = true;
+                                                ray0Var49 = false;
                                             }
                                         } else {
-                                            var48 = true;
+                                            ray0Var49 = false;
                                         }
                                     } else {
-                                        if (false) {
-                                            if (this._level == null) {
-                                                var42 = null;
-                                            } else {
-                                                var42 = this._level.map;
-                                            }
-                                            if (var138 >= 0 && var138 < var42.wid && var149 >= 0 && var149 < var42.hei) {
-                                                if (var42.collisions[var138 + var149 * var42.wid] & 8 != 0) {
-                                                    if (var42.hasColl(var138, var149 + 1)) {
-                                                        var48 = var138 >= 0 && var138 < var42.wid && var149 - 1 >= 0 && var149 - 1 < var42.hei && var42.collisions[var138 + (var149 - 1) * var42.wid] & 512 != 0;
-                                                    } else {
-                                                        var48 = true;
-                                                    }
-                                                } else {
-                                                    var48 = false;
-                                                }
-                                            } else {
-                                                var48 = false;
-                                            }
-                                        } else {
-                                            var48 = false;
-                                        }
+                                        ray0Var49 = true;
                                     }
-                                    var var49: Bool;
-                                    if (!var48) {
-                                        var var348: LevelMap = (this._level == null ? null : this._level.map);
-                                        var var350: Int;
-                                        var350 = cast(null, Int);
-                                        var wid9: Int;
-                                        wid9 = var348.wid;
-                                        var var353: Int;
-                                        var353 = var138 + var149 * var348.wid;
-                                        if (var353 >= var348.fastSpots.length) {
-                                            var49 = false;
+                                    var ray0Var50: Bool;
+                                    if (!ray0Var49) {
+                                        if ((this : Entity)._level == null) {
+                                            ray0Var358 = null;
                                         } else {
-                                            var var358: SpotFlags;
-                                            var358 = var348.fastSpots[var353];
-                                            if (var358 != null && (var350 > 31 ? var358.high : var358.low) & 1 << var350 != 0) { var49 = true; } else { var49 = false; }
+                                            ray0Var358 = (this : Entity)._level.map;
+                                        }
+                                        var ray0Var360: Int = cast(ray0RtLimit0, Int);
+                                        var ray0Var363: Int = ray0Var149 + ray0Var162 * ray0Var358.wid;
+                                        if (ray0Var363 >= ray0Var358.fastSpots.length) {
+                                            ray0Var50 = false;
+                                        } else {
+                                            var ray0Var368: SpotFlags = ray0Var358.fastSpots[ray0Var363];
+                                            if (ray0Var368 != null && (ray0Var360 > 31 ? ray0Var368.high : ray0Var368.low) & 1 << ray0Var360 != 0) { ray0Var50 = true; } else { ray0Var50 = false; }
                                         }
                                     } else {
-                                        var49 = true;
+                                        ray0Var50 = true;
                                     }
-                                    var367 = !var49;
+                                    ray0Var377 = !ray0Var50;
                                 } else {
-                                    var367 = true;
+                                    ray0Var377 = true;
                                 }
-                                if (var367) {
+                                if (ray0Var377) {
                                     var110 = false;
                                 } else {
-                                    var var370: Int;
-                                    var370 = var149 - var129;
-                                    var var371: Int;
-                                    var371 = var138 - var118;
-                                    var var373: Int;
-                                    var373 = (var370 < 0 ? -var370 : var370);
-                                    var var375: Int;
-                                    var375 = (var371 < 0 ? -var371 : var371);
-                                    var var376: Bool;
-                                    var376 = var373 > var375;
-                                    if (var373 > var375) {
-                                        var150 = var129;
-                                        var36 = var118;
-                                        var37 = var149;
-                                        var38 = var138;
+                                    var ray0Var380: Int = ray0Var162 - ray0Var140;
+                                    var ray0Var381: Int = ray0Var149 - ray0Var132;
+                                    var ray0Var383: Int = (ray0Var380 < 0 ? -ray0Var380 : ray0Var380);
+                                    var ray0Var385: Int = (ray0Var381 < 0 ? -ray0Var381 : ray0Var381);
+                                    var ray0Var386: Bool = ray0Var383 > ray0Var385;
+                                    if (ray0Var386) {
+                                        ray0Var163 = ray0Var140;
+                                        ray0Var34 = ray0Var132;
+                                        ray0Var35 = ray0Var162;
+                                        ray0Var36 = ray0Var149;
                                     }
-                                    if (var37 < var150) {
-                                        var var377: Int;
-                                        var377 = var150;
-                                        var150 = var37;
-                                        var37 = var377;
-                                        var var378: Int;
-                                        var378 = var36;
-                                        var36 = var38;
-                                        var38 = var378;
+                                    if (ray0Var35 < ray0Var163) {
+                                        var ray0Var387: Int = ray0Var163;
+                                        ray0Var163 = ray0Var35;
+                                        ray0Var35 = ray0Var387;
+                                        var ray0Var388: Int = ray0Var34;
+                                        ray0Var34 = ray0Var36;
+                                        ray0Var36 = ray0Var388;
                                     }
-                                    var var379: Int;
-                                    var379 = var37 - var150;
-                                    var var380: Int;
-                                    var380 = var38 - var36;
-                                    var var382: Int;
-                                    var var382T: Int = (var380 < 0 ? -var380 : var380);
-                                    var382 = Math.floor(var382T);
-                                    var var386: Int;
-                                    var386 = Math.floor(var379 / 2.0);
-                                    var var53: Int;
-                                    var53 = var36;
-                                    var var54: Int;
-                                    var54 = (var36 < var38 ? 1 : -1);
-                                    var var387: Bool;
-                                    var387 = true;
-                                    if (var376) {
-                                        var var56: Int;
-                                        var56 = var37 + 1;
-                                        for (var388 in var150...var56) {
-                                            var var390: LevelMap = (this._level == null ? null : this._level.map);
-                                            var var423: LevelMap;
-                                            var var62: Bool;
-                                            if (var53 >= 0 && var53 < var390.wid && var388 >= 0 && var388 < var390.hei) {
-                                                var var409: Bool;
-                                                if (var53 >= 0 && var53 < var390.wid && var388 >= 0 && var388 < var390.hei) {
-                                                    var wid4: Int;
-                                                    wid4 = var390.wid;
-                                                    var409 = var390.collisions[var53 + var388 * var390.wid] & 1 != 0;
-                                                } else {
-                                                    var409 = true;
-                                                }
-                                                if (var409) {
-                                                    var wid10: Int;
-                                                    wid10 = var390.wid;
-                                                    if (var390.collisions[var53 + var388 * var390.wid] & 4 == 0) {
-                                                        if (false) {
-                                                            if (this._level == null) {
-                                                                var423 = null;
+                                    var ray0Var389: Int = ray0Var35 - ray0Var163;
+                                    var ray0Var390: Int = ray0Var36 - ray0Var34;
+                                    var ray0Var392T: Int = (ray0Var390 < 0 ? -ray0Var390 : ray0Var390);
+                                    var ray0Var392: Int = Math.floor(ray0Var392T);
+                                    var ray0Var396: Int = Math.floor(ray0Var389 / 2.0);
+                                    var ray0Var54: Int = ray0Var34;
+                                    var ray0Var55: Int = (ray0Var34 < ray0Var36 ? 1 : -1);
+                                    var ray0Var397: Bool = true;
+                                    if (ray0Var386) {
+                                        for (ray0Var398 in ray0Var163...(ray0Var35 + 1)) {
+                                            var ray0Var400: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                            var ray0Var63: Bool;
+                                            if (!(ray0Var54 >= 0 && ray0Var54 < ray0Var400.wid && ray0Var398 >= 0 && ray0Var398 < ray0Var400.hei) || (ray0Var54 >= 0 && ray0Var54 < ray0Var400.wid && ray0Var398 >= 0 && ray0Var398 < ray0Var400.hei ? ray0Var400.collisions[ray0Var54 + ray0Var398 * ray0Var400.wid] & 1 != 0 : true) && ray0Var400.collisions[ray0Var54 + ray0Var398 * ray0Var400.wid] & 4 == 0) {
+                                                if (ray0RtFlag0) {
+                                                    var ray0Var433: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                                    if (ray0Var54 >= 0 && ray0Var54 < ray0Var433.wid && ray0Var398 >= 0 && ray0Var398 < ray0Var433.hei) {
+                                                        if (ray0Var433.collisions[ray0Var54 + ray0Var398 * ray0Var433.wid] & 8 != 0) {
+                                                            if (ray0Var433.hasColl(ray0Var54, ray0Var398 + 1)) {
+                                                                var ray0RtIndex = ray0Var398 - 1;
+                                                                ray0Var63 = ray0Var54 >= 0 && ray0Var54 < ray0Var433.wid && ray0RtIndex >= 0 && ray0RtIndex < ray0Var433.hei && ray0Var433.collisions[ray0Var54 + (ray0RtIndex) * ray0Var433.wid] & 512 != 0;
                                                             } else {
-                                                                var423 = this._level.map;
-                                                            }
-                                                            if (var53 >= 0 && var53 < var423.wid && var388 >= 0 && var388 < var423.hei) {
-                                                                if (var423.collisions[var53 + var388 * var423.wid] & 8 != 0) {
-                                                                    if (var423.hasColl(var53, var388 + 1)) {
-                                                                        var62 = var53 >= 0 && var53 < var423.wid && var388 - 1 >= 0 && var388 - 1 < var423.hei && var423.collisions[var53 + (var388 - 1) * var423.wid] & 512 != 0;
-                                                                    } else {
-                                                                        var62 = true;
-                                                                    }
-                                                                } else {
-                                                                    var62 = false;
-                                                                }
-                                                            } else {
-                                                                var62 = false;
+                                                                ray0Var63 = true;
                                                             }
                                                         } else {
-                                                            var62 = false;
+                                                            ray0Var63 = false;
                                                         }
                                                     } else {
-                                                        var62 = true;
+                                                        ray0Var63 = false;
                                                     }
                                                 } else {
-                                                    var62 = true;
+                                                    ray0Var63 = false;
                                                 }
                                             } else {
-                                                if (false) {
-                                                    if (this._level == null) {
-                                                        var423 = null;
-                                                    } else {
-                                                        var423 = this._level.map;
-                                                    }
-                                                    if (var53 >= 0 && var53 < var423.wid && var388 >= 0 && var388 < var423.hei) {
-                                                        if (var423.collisions[var53 + var388 * var423.wid] & 8 != 0) {
-                                                            if (var423.hasColl(var53, var388 + 1)) {
-                                                                var62 = var53 >= 0 && var53 < var423.wid && var388 - 1 >= 0 && var388 - 1 < var423.hei && var423.collisions[var53 + (var388 - 1) * var423.wid] & 512 != 0;
-                                                            } else {
-                                                                var62 = true;
-                                                            }
-                                                        } else {
-                                                            var62 = false;
-                                                        }
-                                                    } else {
-                                                        var62 = false;
-                                                    }
-                                                } else {
-                                                    var62 = false;
-                                                }
+                                                ray0Var63 = true;
                                             }
-                                            var var64: Bool;
-                                            if (!var62) {
-                                                var var477: LevelMap = (this._level == null ? null : this._level.map);
-                                                var var479: Int;
-                                                var479 = cast(null, Int);
-                                                var wid11: Int;
-                                                wid11 = var477.wid;
-                                                var var482: Int;
-                                                var482 = var53 + var388 * var477.wid;
-                                                if (var482 >= var477.fastSpots.length) {
-                                                    var64 = false;
+                                            var ray0Var65: Bool;
+                                            if (!ray0Var63) {
+                                                var ray0Var487: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                                var ray0Var489: Int = cast(ray0RtLimit0, Int);
+                                                var ray0Var492: Int = ray0Var54 + ray0Var398 * ray0Var487.wid;
+                                                if (ray0Var492 >= ray0Var487.fastSpots.length) {
+                                                    ray0Var65 = false;
                                                 } else {
-                                                    var var487: SpotFlags;
-                                                    var487 = var477.fastSpots[var482];
-                                                    if (var487 != null && (var479 > 31 ? var487.high : var487.low) & 1 << var479 != 0) { var64 = true; } else { var64 = false; }
+                                                    var ray0Var497: SpotFlags = ray0Var487.fastSpots[ray0Var492];
+                                                    if (ray0Var497 != null && (ray0Var489 > 31 ? ray0Var497.high : ray0Var497.low) & 1 << ray0Var489 != 0) { ray0Var65 = true; } else { ray0Var65 = false; }
                                                 }
                                             } else {
-                                                var64 = true;
+                                                ray0Var65 = true;
                                             }
-                                            if (!var64) {
-                                                var387 = false;
+                                            if (!ray0Var65) {
+                                                ray0Var397 = false;
                                                 break;
                                             }
-                                            var var497: Int;
-                                            var497 = var386 - var382;
-                                            var386 = var497;
-                                            if (var497 < 0) {
-                                                var53 += var54;
-                                                var386 += var379;
+                                            ray0Var396 -= ray0Var392;
+                                            if (ray0Var396 < 0) {
+                                                ray0Var54 += ray0Var55;
+                                                ray0Var396 += ray0Var389;
                                             }
                                         }
                                     } else {
-                                        var var503: Int;
-                                        var503 = var37 + 1;
-                                        for (var504 in var150...var503) {
-                                            var var506: LevelMap = (this._level == null ? null : this._level.map);
-                                            var var542: LevelMap;
-                                            var var597: Bool;
-                                            if (var504 >= 0 && var504 < var506.wid && var53 >= 0 && var53 < var506.hei) {
-                                                var var528: Bool;
-                                                if (var504 >= 0 && var504 < var506.wid && var53 >= 0 && var53 < var506.hei) {
-                                                    var wid12: Int;
-                                                    wid12 = var506.wid;
-                                                    var528 = var506.collisions[var504 + var53 * var506.wid] & 1 != 0;
-                                                } else {
-                                                    var528 = true;
-                                                }
-                                                if (var528) {
-                                                    var wid13: Int;
-                                                    wid13 = var506.wid;
-                                                    if (var506.collisions[var504 + var53 * var506.wid] & 4 == 0) {
-                                                        if (false) {
-                                                            if (this._level == null) {
-                                                                var542 = null;
+                                        for (ray0Var514 in ray0Var163...(ray0Var35 + 1)) {
+                                            var ray0Var516: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                            var ray0Var607: Bool;
+                                            if (!(ray0Var514 >= 0 && ray0Var514 < ray0Var516.wid && ray0Var54 >= 0 && ray0Var54 < ray0Var516.hei) || (ray0Var514 >= 0 && ray0Var514 < ray0Var516.wid && ray0Var54 >= 0 && ray0Var54 < ray0Var516.hei ? ray0Var516.collisions[ray0Var514 + ray0Var54 * ray0Var516.wid] & 1 != 0 : true) && ray0Var516.collisions[ray0Var514 + ray0Var54 * ray0Var516.wid] & 4 == 0) {
+                                                if (ray0RtFlag0) {
+                                                    var ray0Var552: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                                    if (ray0Var514 >= 0 && ray0Var514 < ray0Var552.wid && ray0Var54 >= 0 && ray0Var54 < ray0Var552.hei) {
+                                                        if (ray0Var552.collisions[ray0Var514 + ray0Var54 * ray0Var552.wid] & 8 != 0) {
+                                                            if (ray0Var552.hasColl(ray0Var514, ray0Var54 + 1)) {
+                                                                var ray0RtIndex = ray0Var54 - 1;
+                                                                ray0Var607 = ray0Var514 >= 0 && ray0Var514 < ray0Var552.wid && ray0RtIndex >= 0 && ray0RtIndex < ray0Var552.hei && ray0Var552.collisions[ray0Var514 + (ray0RtIndex) * ray0Var552.wid] & 512 != 0;
                                                             } else {
-                                                                var542 = this._level.map;
-                                                            }
-                                                            if (var504 >= 0 && var504 < var542.wid && var53 >= 0 && var53 < var542.hei) {
-                                                                if (var542.collisions[var504 + var53 * var542.wid] & 8 != 0) {
-                                                                    if (var542.hasColl(var504, var53 + 1)) {
-                                                                        var597 = var504 >= 0 && var504 < var542.wid && var53 - 1 >= 0 && var53 - 1 < var542.hei && var542.collisions[var504 + (var53 - 1) * var542.wid] & 512 != 0;
-                                                                    } else {
-                                                                        var597 = true;
-                                                                    }
-                                                                } else {
-                                                                    var597 = false;
-                                                                }
-                                                            } else {
-                                                                var597 = false;
+                                                                ray0Var607 = true;
                                                             }
                                                         } else {
-                                                            var597 = false;
+                                                            ray0Var607 = false;
                                                         }
                                                     } else {
-                                                        var597 = true;
+                                                        ray0Var607 = false;
                                                     }
                                                 } else {
-                                                    var597 = true;
+                                                    ray0Var607 = false;
                                                 }
                                             } else {
-                                                if (false) {
-                                                    if (this._level == null) {
-                                                        var542 = null;
-                                                    } else {
-                                                        var542 = this._level.map;
-                                                    }
-                                                    if (var504 >= 0 && var504 < var542.wid && var53 >= 0 && var53 < var542.hei) {
-                                                        if (var542.collisions[var504 + var53 * var542.wid] & 8 != 0) {
-                                                            if (var542.hasColl(var504, var53 + 1)) {
-                                                                var597 = var504 >= 0 && var504 < var542.wid && var53 - 1 >= 0 && var53 - 1 < var542.hei && var542.collisions[var504 + (var53 - 1) * var542.wid] & 512 != 0;
-                                                            } else {
-                                                                var597 = true;
-                                                            }
-                                                        } else {
-                                                            var597 = false;
-                                                        }
-                                                    } else {
-                                                        var597 = false;
-                                                    }
-                                                } else {
-                                                    var597 = false;
-                                                }
+                                                ray0Var607 = true;
                                             }
-                                            var var607: Bool;
-                                            if (!var597) {
-                                                var var599: LevelMap = (this._level == null ? null : this._level.map);
-                                                var var601: Int;
-                                                var601 = cast(null, Int);
-                                                var wid14: Int;
-                                                wid14 = var599.wid;
-                                                var var604: Int;
-                                                var604 = var504 + var53 * var599.wid;
-                                                if (var604 >= var599.fastSpots.length) {
-                                                    var607 = false;
+                                            var ray0Var617: Bool;
+                                            if (!ray0Var607) {
+                                                var ray0Var609: LevelMap = (ray0RtOwner0._level == null ? null : ray0RtOwner0._level.map);
+                                                var ray0Var611: Int = cast(ray0RtLimit0, Int);
+                                                var ray0Var614: Int = ray0Var514 + ray0Var54 * ray0Var609.wid;
+                                                if (ray0Var614 >= ray0Var609.fastSpots.length) {
+                                                    ray0Var617 = false;
                                                 } else {
-                                                    var var610: SpotFlags;
-                                                    var610 = var599.fastSpots[var604];
-                                                    if (var610 != null && (var601 > 31 ? var610.high : var610.low) & 1 << var601 != 0) { var607 = true; } else { var607 = false; }
+                                                    var ray0Var620: SpotFlags = ray0Var609.fastSpots[ray0Var614];
+                                                    if (ray0Var620 != null && (ray0Var611 > 31 ? ray0Var620.high : ray0Var620.low) & 1 << ray0Var611 != 0) { ray0Var617 = true; } else { ray0Var617 = false; }
                                                 }
                                             } else {
-                                                var607 = true;
+                                                ray0Var617 = true;
                                             }
-                                            if (!var607) {
-                                                var387 = false;
+                                            if (!ray0Var617) {
+                                                ray0Var397 = false;
                                                 break;
                                             }
-                                            var var620: Int;
-                                            var620 = var386 - var382;
-                                            var386 = var620;
-                                            if (var620 < 0) {
-                                                var53 += var54;
-                                                var386 += var379;
+                                            ray0Var396 -= ray0Var392;
+                                            if (ray0Var396 < 0) {
+                                                ray0Var54 += ray0Var55;
+                                                ray0Var396 += ray0Var389;
                                             }
                                         }
                                     }
-                                    var110 = var387;
+                                    var110 = ray0Var397;
                                 }
                             } else {
-                                var var624: Int;
-                                var624 = var118;
-                                var var625: Int;
-                                var625 = var129;
-                                var var626: Int;
-                                var626 = var138;
-                                var var627: Int;
-                                var627 = var149;
-                                var var65: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                if (var65(var118, var129) && var65(var138, var149)) {
-                                    var var631: Int;
-                                    var631 = var149 - var129;
-                                    var var632: Int;
-                                    var632 = var138 - var118;
-                                    var var634: Int;
-                                    var634 = (var631 < 0 ? -var631 : var631);
-                                    var var636: Int;
-                                    var636 = (var632 < 0 ? -var632 : var632);
-                                    var var637: Bool;
-                                    var637 = var634 > var636;
-                                    if (var634 > var636) {
-                                        var624 = var129;
-                                        var625 = var118;
-                                        var626 = var149;
-                                        var627 = var138;
+                                var ray0Var634: Int = ray0Var132;
+                                var ray0Var635: Int = ray0Var140;
+                                var ray0Var636: Int = ray0Var149;
+                                var ray0Var637: Int = ray0Var162;
+                                var ray0Var66: ((Int, Int) -> Bool) = (ray0RtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                                if (!(ray0Var66(ray0Var132, ray0Var140) && ray0Var66(ray0Var149, ray0Var162))) {
+                                    var110 = false;
+                                } else {
+                                    var ray0Var641: Int = ray0Var162 - ray0Var140;
+                                    var ray0Var642: Int = ray0Var149 - ray0Var132;
+                                    var ray0Var644: Int = (ray0Var641 < 0 ? -ray0Var641 : ray0Var641);
+                                    var ray0Var646: Int = (ray0Var642 < 0 ? -ray0Var642 : ray0Var642);
+                                    var ray0Var647: Bool = ray0Var644 > ray0Var646;
+                                    if (ray0Var647) {
+                                        ray0Var634 = ray0Var140;
+                                        ray0Var635 = ray0Var132;
+                                        ray0Var636 = ray0Var162;
+                                        ray0Var637 = ray0Var149;
                                     }
-                                    if (var626 < var624) {
-                                        var var638: Int;
-                                        var638 = var624;
-                                        var624 = var626;
-                                        var626 = var638;
-                                        var var639: Int;
-                                        var639 = var625;
-                                        var625 = var627;
-                                        var627 = var639;
+                                    if (ray0Var636 < ray0Var634) {
+                                        var ray0Var648: Int = ray0Var634;
+                                        ray0Var634 = ray0Var636;
+                                        ray0Var636 = ray0Var648;
+                                        var ray0Var649: Int = ray0Var635;
+                                        ray0Var635 = ray0Var637;
+                                        ray0Var637 = ray0Var649;
                                     }
-                                    var var640: Int;
-                                    var640 = var626 - var624;
-                                    var var641: Int;
-                                    var641 = var627 - var625;
-                                    var var645: Int;
-                                    var var645T: Int = (var641 < 0 ? -var641 : var641);
-                                    var645 = Math.floor(var645T);
-                                    var var649: Int;
-                                    var649 = Math.floor(var640 / 2.0);
-                                    var var650: Int;
-                                    var650 = var625;
-                                    var var651: Int;
-                                    var651 = (var625 < var627 ? 1 : -1);
-                                    var var652: Bool;
-                                    var652 = true;
-                                    if (var637) {
-                                        var var655: Int;
-                                        var655 = var626 + 1;
-                                        for (var656 in var624...var655) {
-                                            if (!var65(var650, var656)) {
-                                                var652 = false;
+                                    var ray0Var650: Int = ray0Var636 - ray0Var634;
+                                    var ray0Var651: Int = ray0Var637 - ray0Var635;
+                                    var ray0Var655T: Int = (ray0Var651 < 0 ? -ray0Var651 : ray0Var651);
+                                    var ray0Var655: Int = Math.floor(ray0Var655T);
+                                    var ray0Var659: Int = Math.floor(ray0Var650 / 2.0);
+                                    var ray0Var660: Int = ray0Var635;
+                                    var ray0Var661: Int = (ray0Var635 < ray0Var637 ? 1 : -1);
+                                    var ray0Var662: Bool = true;
+                                    if (ray0Var647) {
+                                        for (ray0Var666 in ray0Var634...(ray0Var636 + 1)) {
+                                            if (!ray0Var66(ray0Var660, ray0Var666)) {
+                                                ray0Var662 = false;
                                                 break;
                                             }
-                                            var var659: Int;
-                                            var659 = var649 - var645;
-                                            var649 = var659;
-                                            if (var659 < 0) {
-                                                var650 += var651;
-                                                var649 += var640;
+                                            ray0Var659 -= ray0Var655;
+                                            if (ray0Var659 < 0) {
+                                                ray0Var660 += ray0Var661;
+                                                ray0Var659 += ray0Var650;
                                             }
                                         }
                                     } else {
-                                        var var665: Int;
-                                        var665 = var626 + 1;
-                                        for (var666 in var624...var665) {
-                                            if (!var65(var666, var650)) {
-                                                var652 = false;
+                                        for (ray0Var676 in ray0Var634...(ray0Var636 + 1)) {
+                                            if (!ray0Var66(ray0Var676, ray0Var660)) {
+                                                ray0Var662 = false;
                                                 break;
                                             }
-                                            var var669: Int;
-                                            var669 = var649 - var645;
-                                            var649 = var669;
-                                            if (var669 < 0) {
-                                                var650 += var651;
-                                                var649 += var640;
+                                            ray0Var659 -= ray0Var655;
+                                            if (ray0Var659 < 0) {
+                                                ray0Var660 += ray0Var661;
+                                                ray0Var659 += ray0Var650;
                                             }
                                         }
                                     }
-                                    var110 = var652;
-                                } else {
-                                    var110 = false;
+                                    var110 = ray0Var662;
                                 }
                             }
                         }

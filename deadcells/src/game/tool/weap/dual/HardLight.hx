@@ -35,22 +35,23 @@ class HardLightSword extends tool.Cooldown.Weapon {
 
     public function tryAddMark(e: Entity): Void {
         if (e.countAffect(128) < cast(this.itemInf.props.maxNumberOfMarks, Int)) {
-            e.setAffectS(128, cast(this.itemInf.props.duration, Float));
+            e.setAffectS(128, cast(this.itemInf.props.duration, Float), 0.0);
         }
         var affectsInfoToRemove: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast e.affects[128];
         if (affectsInfoToRemove == null) {
             return;
         }
         for (paramA in affectsInfoToRemove) {
+            var rtReferenceScale: Float = 60.0;
             var itemInfProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
             itemInfProps = this.itemInf.props;
             var duration5: Null<Float>;
             duration5 = itemInfProps.duration;
             var duration4: Float;
-            duration4 = cast(itemInfProps.duration, Float);
+            duration4 = cast(duration5, Float);
             var var33: Float;
-            var33 = 60.0 * duration4;
-            paramA.t = (60.0 * duration4 < 0.0 ? 0.0 : var33);
+            var33 = rtReferenceScale * duration4;
+            paramA.t = (var33 < 0.0 ? 0.0 : var33);
         }
     }
 

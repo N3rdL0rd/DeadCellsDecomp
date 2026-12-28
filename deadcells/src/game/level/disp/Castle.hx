@@ -781,7 +781,6 @@ class Castle extends BiomeDisp {
         py -= t.height;
         var currentSize: Int = 3;
         while (height > 0) {
-            var var40: Int = 0;
             while (height >= currentSize) {
                 var frame: Int = 0;
                 if (currentSize == 3) {

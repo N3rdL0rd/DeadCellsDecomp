@@ -351,7 +351,7 @@ class BossCell extends Pkg_libs_Process {
                 var tile: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
                 var x: Float = Math.cos(a2) * r;
                 var y: Float = Math.sin(a2 + j * 1.5 + this.ftime * 0.01) * r;
-                var p: HParticle = this.fxPool.alloc(this.fxAddSb, tile, x, y, false, null, null, false, 1.0);
+                var p: HParticle = this.fxPool.alloc(this.fxAddSb, tile, x, y, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
                 p.colorAnimS(16754176, 2442170, 0.1 + Math.random() * 0.1);
                 p.setFadeS(0.1 + 0.4 * z * (1.0 - i * 0.15), 0.0, 0.15);
                 p.scaleX = p.scaleY = 1.0 + 0.8 * z;

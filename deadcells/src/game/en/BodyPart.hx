@@ -107,7 +107,7 @@ class BodyPart extends Entity {
     public var be: HSpriteBE;
     public var blood: HSpriteBE;
 
-    public function new(lvl: pr.Level, xf: Float, yf: Float, affixes: Array<Dynamic>, col: Int, bloodCol: Null<Int> = 7278867, front: Null<Bool> = false, haveBlood: Null<Bool> = true, customBodyPart: String, customBloodBodyPart: String) {
+    public function new(lvl: pr.Level, xf: Float, yf: Float, affixes, col: Int, bloodCol: Null<Int> = 7278867, front: Null<Bool> = false, haveBlood: Null<Bool> = true, customBodyPart: String, customBloodBodyPart: String) {
         this.haveBlood = true;
         this.bounces = 0;
         this.col = col;
@@ -120,14 +120,13 @@ class BodyPart extends Entity {
         this.customBloodBodyPart = customBloodBodyPart;
         this.haveBlood = cast(haveBlood, Bool);
         super(lvl, 0, 0);
-        this.receivedAffixes = cast affixes;
+        this.receivedAffixes = affixes;
         this.hasEntityTouchChecks = false;
         this.detectsWater = false;
         super.setPosPixel(xf, yf);
         this.baseWeight = 0.0;
         this.dr = 0.0;
-        var var47: Float = Math.random() * 0.6000000000000001;
-        this.sprScaleX = this.sprScaleY = 0.7 + var47;
+        this.sprScaleX = this.sprScaleY = 0.7 + Math.random() * 0.6000000000000001;
         this.frict = 0.96;
         var var57: Int = (Std.random(2) * 2 - 1 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var57) {
@@ -141,12 +140,15 @@ class BodyPart extends Entity {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(132120576, aliveDuration * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(677380096, (0.5 + Math.random() * 0.5) * this.cd.baseFps, false);
+        var checkedCooldown = this.cd;
+        cd3._setF(677380096, (0.5 + Math.random() * 0.5) * checkedCooldown.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
-        cd4._setF(377487360, (0.2 + Math.random() * 0.8) * this.cd.baseFps, false);
+        var checkedCooldown2 = this.cd;
+        cd4._setF(377487360, (0.2 + Math.random() * 0.8) * checkedCooldown2.baseFps, false);
         if (super.hasReceivedAffix("DeathExplosion")) {
             var cd5: tool.Cooldown = this.cd;
-            cd5._setF(679477248, (1.0 + Math.random() * 1.5) * this.cd.baseFps, false);
+            var checkedCooldown3 = this.cd;
+            cd5._setF(679477248, (1.0 + Math.random() * 1.5) * checkedCooldown3.baseFps, false);
         }
     }
 

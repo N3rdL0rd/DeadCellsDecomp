@@ -39,7 +39,7 @@ class CannonBullet extends en.Bullet {
         if (var32 == null) {
             var32 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "cannonballAllyLight");
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "cannonballAllyLight", 0);
         if (null != null) {
             null.addChild(hSprite);
         }

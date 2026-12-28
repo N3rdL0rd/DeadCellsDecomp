@@ -29,7 +29,7 @@ class EnemyFloatingGrenade extends en.Grenade {
         this.spr.set(null, "ennemyGrenade");
         var __dcNp: Null<h2d.Object<Dynamic>> = null;
         var __dcNs: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlow");
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlow", 0);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

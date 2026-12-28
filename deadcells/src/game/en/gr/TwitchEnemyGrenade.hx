@@ -24,7 +24,7 @@ class TwitchEnemyGrenade extends en.Grenade {
         spr2.set(null, "ennemyGrenade");
         var __dcNs: Null<Bool> = null;
         var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlow");
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlow", 0);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
