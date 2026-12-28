@@ -1085,68 +1085,38 @@ class BodyPart extends Entity {
         be2.a = a2 + var9;
         this.be.visible = this.visible && this.be.a > 0.03;
         var var24: Bool;
-        if (this._level != null) {
-            var var14: LevelMap = (this._level == null ? null : this._level.map);
-            if (var14 != null) {
-                var var73: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var76: Int;
-                var76 = this.cy + 1;
-                var var103: LevelMap;
-                var var105: Int;
-                var var106: Int;
-                if (var73.hasColl(cx2, var76)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var18: LevelMap = (this._level == null ? null : this._level.map);
-                    var9 = var18.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= var9 && this.dy == 0.0) {
-                        var24 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var103 = null;
-                            } else {
-                                var103 = this._level.map;
-                            }
-                            var105 = this.cx;
-                            var106 = this.cy;
-                            var24 = var105 >= 0 && var105 < var103.wid && var106 >= 0 && var106 < var103.hei && var103.collisions[var105 + var106 * var103.wid] & 512 != 0;
-                        } else {
-                            var24 = false;
-                        }
-                    }
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            var var73: LevelMap = (this._level == null ? null : this._level.map);
+            var cx2: Int = this.cx;
+            var var76: Int = this.cy + 1;
+            if (!(var73.hasColl(cx2, var76) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var var103: LevelMap = (this._level == null ? null : this._level.map);
+                    var var105: Int = this.cx;
+                    var var106: Int = this.cy;
+                    var24 = var105 >= 0 && var105 < var103.wid && var106 >= 0 && var106 < var103.hei && var103.collisions[var105 + var106 * var103.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var103 = null;
-                        } else {
-                            var103 = this._level.map;
-                        }
-                        var105 = this.cx;
-                        var106 = this.cy;
-                        var24 = var105 >= 0 && var105 < var103.wid && var106 >= 0 && var106 < var103.hei && var103.collisions[var105 + var106 * var103.wid] & 512 != 0;
-                    } else {
-                        var24 = false;
-                    }
+                    var24 = false;
                 }
             } else {
-                var24 = false;
+                var24 = true;
             }
         } else {
             var24 = false;
         }
         if (var24) {
-            var dr2: Float = this.dr;
+            var rotationOwner = this;
+            var dr2: Float = rotationOwner.dr;
+            var initialAngle: Float = 0.0;
             var beRotation: Float = this.be.rotation;
-            var var29: Float = 0.0;
+            var var29: Float = initialAngle;
             while (var29 < -3.141592653589793) {
                 var29 += 6.283185307179586;
             }
             while (var29 > 3.141592653589793) {
                 var29 -= 6.283185307179586;
             }
+            initialAngle = var29;
             var var129: Float = beRotation;
             while (var129 < -3.141592653589793) {
                 var129 += 6.283185307179586;
@@ -1154,14 +1124,14 @@ class BodyPart extends Entity {
             while (var129 > 3.141592653589793) {
                 var129 -= 6.283185307179586;
             }
-            var var135: Float = var29 - var129;
+            var var135: Float = initialAngle - var129;
             while (var135 < -3.141592653589793) {
                 var135 += 6.283185307179586;
             }
             while (var135 > 3.141592653589793) {
                 var135 -= 6.283185307179586;
             }
-            this.dr = dr2 + var135 * 0.08 * super.get_tmod();
+            rotationOwner.dr = dr2 + var135 * 0.08 * super.get_tmod();
             this.dr *= Math.pow(0.85, super.get_tmod());
             var be3: HSpriteBE = this.be;
             be3.rotation += this.dr * super.get_tmod();

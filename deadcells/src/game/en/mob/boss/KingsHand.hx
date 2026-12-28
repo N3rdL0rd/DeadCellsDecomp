@@ -2043,10 +2043,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     spawnY = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
                     var gameHero: en.Hero;
                     gameHero = this._level.game.hero;
-                    var var93: pr.Level;
-                    var93 = this._level;
-                    var var32: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    (new en.inter.HotkBossCellNote(var93, spawnX, spawnY, var32)).init();
+                    (new en.inter.HotkBossCellNote(this._level, spawnX, spawnY, (gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)))).init();
                 }
             }
         }

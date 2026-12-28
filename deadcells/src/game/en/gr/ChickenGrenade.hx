@@ -31,6 +31,7 @@ class ChickenGrenade extends en.Grenade {
     }
 
     public override function onTouch(e: Entity): Void {
+        var rtCaptured:en.Grenade = this;
         super.onTouch(e);
         if (Std.is(e, en.inter.Door) && this.canTrigger() && this.parent != null && e._targetable && this.collisionMode != CollisionMode.None && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
             var cd2: tool.Cooldown = this.cd;
@@ -40,8 +41,8 @@ class ChickenGrenade extends en.Grenade {
             if (super.hasReceivedAffix("OilDeploy")) {
                 get3 = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get3.props.radius, Float)), (inf, var2) -> {
-        if (this.sightCheckCase(inf, var2, false, null)) {
-            this._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
+        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            rtCaptured._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
@@ -50,11 +51,11 @@ class ChickenGrenade extends en.Grenade {
                 var get5: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
                 get5 = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get5.props.radius, Float)), (inf, var2) -> {
-        if (this.sightCheckCase(inf, var2, false, null)) {
-            var var10: pr.Level = this._level;
+        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            var var10: pr.Level = rtCaptured._level;
             var get3: Float = 0.7 + Math.random() * 0.5;
-            var var34: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-            var10.addAreaAffectS(inf, var2, get3 * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(var34)) * this.dmgMul, null);
+            var var34: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
+            var10.addAreaAffectS(inf, var2, get3 * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(var34)) * rtCaptured.dmgMul, null);
         }
         return;
     });
@@ -67,6 +68,10 @@ class ChickenGrenade extends en.Grenade {
                 var propsPower: Dynamic;
                 propsPower = get6.props.power;
                 var var143: Float;
+                var var33: libs.Rand;
+                var33 = null;
+                var var141: Bool;
+                var141 = false;
                 if (propsPower == null) {
                     var143 = 0.0;
                 } else {
@@ -77,56 +82,43 @@ class ChickenGrenade extends en.Grenade {
                             var143 = cast(propsPower, Float);
                         case TBool:
                             var143 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var39):
-                            if (var39 != hl.types.ArrayBase) {
-                                if (var39 != String) {
-                                    var143 = 0.0;
+                        case TClass(Array):
+                            var var42: Array<Float>;
+                            var42 = propsPower;
+                            if (var42.length == 1) {
+                                if (var141 || Cdb.NO_RANDOM) {
+                                    var143 = var42[0];
                                 } else {
-                                    var var51: String = (propsPower == null ? null : Std.string(propsPower));
-                                    var143 = cast(Std.parseInt("0x" + var51.substr(1, 999)), Int);
+                                    var var159: Float = var42[0];
+                                    var var165: Float;
+                                    if (var33 == null) {
+                                        var165 = 0.9 + Math.random() * 0.20000000000000007;
+                                    } else {
+                                        var var170: Float = (var33.seed * 16807.0) % 2147483647.0;
+                                        var33.seed = var170;
+                                        var165 = 0.9 + ((Std.int(var170) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    }
+                                    var var182: Float = var159 * var165;
+                                    var143 = (Type.typeof(var42[0]) == Type.ValueType.TInt ? Std.int((var182 > 0.0 ? var182 + 0.5 : (var182 < 0.0 ? var182 - 0.5 : 0.0))) : var182);
                                 }
                             } else {
-                                var var42: Array<Float>;
-                                var42 = propsPower;
-                                if (var42.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var159: Float;
-                                        var159 = var42[0];
-                                        var var165: Float;
-                                        if (null == null) {
-                                            var165 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var var170: Float;
-                                            var170 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var170;
-                                            var165 = 0.9 + ((Std.int(var170) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var var182: Float;
-                                        var182 = var159 * var165;
-                                        var var195: Float = (Type.typeof(var42[0]) == Type.ValueType.TInt ? Std.int((var182 > 0.0 ? var182 + 0.5 : (var182 < 0.0 ? var182 - 0.5 : 0.0))) : var182);
-                                        var143 = var195;
-                                    } else {
-                                        var143 = var42[0];
-                                    }
+                                if (var141) {
+                                    var143 = (var42[0] + var42[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var143 = (var42[0] + var42[1]) * 0.5;
+                                    if (var33 == null) {
+                                        var var213: Float = var42[0];
+                                        var var219: Float = var42[1];
+                                        var143 = var213 + Math.random() * (var219 - var213);
                                     } else {
-                                        if (null == null) {
-                                            var var213: Float;
-                                            var213 = var42[0];
-                                            var143 = var213 + Math.random() * (var42[1] - var213);
-                                        } else {
-                                            var var229: Float;
-                                            var229 = var42[0];
-                                            var var237: Float;
-                                            var237 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var237;
-                                            var143 = var229 + ((Std.int(var237) & 1073741823) : Int) % 10007 / 10007.0 * (var42[1] - var229);
-                                        }
+                                        var var229: Float = var42[0];
+                                        var var237: Float = (var33.seed * 16807.0) % 2147483647.0;
+                                        var33.seed = var237;
+                                        var143 = var229 + ((Std.int(var237) & 1073741823) : Int) % 10007 / 10007.0 * (var42[1] - var229);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            var143 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                         default:
                             var143 = 0.0;
                     }
@@ -137,7 +129,8 @@ class ChickenGrenade extends en.Grenade {
                 hero2 = pr.Game.ME.hero;
                 var var269: Int;
                 var269 = 0;
-                while (var269 < var268) {
+                var rtBound:Int = var268;
+                while (var269 < rtBound) {
                     var269++;
                     var create2: en.mob.S_HeroChicken;
                     create2 = (cast en.Mob.create(get4.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);

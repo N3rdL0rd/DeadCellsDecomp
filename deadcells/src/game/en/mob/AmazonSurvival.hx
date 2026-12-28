@@ -2385,7 +2385,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var var19: Array<String> = ([] : Array<String>);
             var keys2: { function hasNext(): Bool; function next(): String; } = animTracks2.keys();
             while (keys2.hasNext()) {
-                var19.push(keys2.next());
+                var sequenceValue = keys2.next();
+                var19.push(sequenceValue);
             }
             var var105: Int = var19.length + 1;
             if (var105 >= 0 && var105 < 128) {
@@ -2492,7 +2493,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     var keys3: { function hasNext(): Bool; function next(): String; };
                     keys3 = get2.keys();
                     while (keys3.hasNext()) {
-                        var27.push(keys3.next());
+                        var sequenceValue = keys3.next();
+                        var27.push(sequenceValue);
                     }
                     var var205: Int;
                     var205 = var27.length + 1;

@@ -896,12 +896,8 @@ class OptionsBase extends Process {
         if (mainStr != null) {
             var text: Text = Assets.makeText(mainStr, null, true, parentFlow);
             text.set_textAlign(h2d.Align.Center);
-            var var10: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            if (var10 > 0) {
-                var10 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var10 = hxd.Window.getInstance().get_width();
-            }
+            var var10: Int;
+            var10 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
             text.maxWidthWanted = var10;
             text.onResize();
             var10 = Std.int(this.get_pixelScale() * 10.0);

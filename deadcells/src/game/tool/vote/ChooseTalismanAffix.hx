@@ -4429,7 +4429,8 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
                                         }
                                         var1085 = var1101;
                                     }
-                                                                        var82 = { tag: var1085, trigger: __ctx.input.get(__ctx.inPos++) != 0 };
+                                                                        var sequenceTrigger: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+                                                                        var82 = { tag: var1085, trigger: sequenceTrigger };
                                 }
                                 var1062[var1069] = var82;
                             }

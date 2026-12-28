@@ -35,18 +35,20 @@ class ColorSwapping extends hxsl.Shader {
         colorData.source = -16777216 | colorData.source;
         colorData.target = -16777216 | colorData.target;
         var colorDataSource = colorData.source;
+        var rgbScaleSource: Float = 0.00392156862745098;
         this.sources__[i] = new h3d.Vector(
-            (colorDataSource >> 16 & 255) * 0.00392156862745098,
-            (colorDataSource >> 8 & 255) * 0.00392156862745098,
-            (colorDataSource & 255) * 0.00392156862745098,
-            (colorDataSource >>> 24) * 0.00392156862745098
+            (colorDataSource >> 16 & 255) * rgbScaleSource,
+            (colorDataSource >> 8 & 255) * rgbScaleSource,
+            (colorDataSource & 255) * rgbScaleSource,
+            (colorDataSource >>> 24) * rgbScaleSource
         );
         var colorDataTarget = colorData.target;
+        var rgbScaleTarget: Float = 0.00392156862745098;
         this.targets__[i] = new h3d.Vector(
-            (colorDataTarget >> 16 & 255) * 0.00392156862745098,
-            (colorDataTarget >> 8 & 255) * 0.00392156862745098,
-            (colorDataTarget & 255) * 0.00392156862745098,
-            (colorDataTarget >>> 24) * 0.00392156862745098
+            (colorDataTarget >> 16 & 255) * rgbScaleTarget,
+            (colorDataTarget >> 8 & 255) * rgbScaleTarget,
+            (colorDataTarget & 255) * rgbScaleTarget,
+            (colorDataTarget >>> 24) * rgbScaleTarget
         );
         this.targets__[i].w = cast colorData.tolerance;
     }

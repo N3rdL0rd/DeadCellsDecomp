@@ -155,7 +155,7 @@ class TrainingKnight extends en.inter.Npc {
                 gc.cm.__add(() -> h.lookAt(this), 0, null);
                 gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                 gc.cm.__add(function() {}, 400, null);
-                gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, 2.0, null), 0, null);
+                gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void))), 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {}, 100, null);
                 gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Hello there! Welcome to the Combat Room! || Ghost training room tuto first time", null), null, null, null), 0, null);
@@ -185,7 +185,7 @@ class TrainingKnight extends en.inter.Npc {
                     gc1.cm.__add(() -> h.lookAt(this), 0, null);
                     gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                     gc1.cm.__add(function() {}, 400, null);
-                    gc1.cm.__add(() -> gc1.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, 2.0, null), 0, null);
+                    gc1.cm.__add(() -> gc1.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void))), 0, null);
                     gc1.cm.__add(function() {}, 0, "");
                     gc1.cm.__add(function() {}, 100, null);
                     gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Oh hi there. I'm not dead anymore! || TutoKnight training room tuto first time", null), null, null, null), 0, null);

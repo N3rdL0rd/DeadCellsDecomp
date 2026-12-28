@@ -727,10 +727,6 @@ class StoryManager implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var9: haxe.ds.StringMap<Int>;
-        var var17: haxe.ds.EnumValueMap<Dynamic,Int>;
-        var var19: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        var var150: haxe.Constraints.IMap<String, Bool>;
         var v0: Bool;
         var var22: Array<Int>;
                 var k0: String;
@@ -741,10 +737,8 @@ class StoryManager implements hxbit.Serializable {
             __ctx.inPos += 4;
         }
         var var33: Int = var26;
-        if (var26 == 0) {
-            var9 = null;
-        } else {
-            var9 = new haxe.ds.StringMap<Int>();
+        this.counters = if (var26 == 0) null else {
+            var var9: haxe.ds.StringMap<Int> = new haxe.ds.StringMap<Int>();
             while (--var33 > 0) {
                                 var var39: Int = __ctx.input.get(__ctx.inPos++);
                 if (var39 == 128) {
@@ -766,18 +760,16 @@ class StoryManager implements hxbit.Serializable {
                 }
                 var9.set(k0, v01);
             }
-        }
-        this.counters = var9;
+            var9;
+        };
                 var var66: Int = __ctx.input.get(__ctx.inPos++);
         if (var66 == 128) {
             var66 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         var var74: Int = var66;
-        if (var66 == 0) {
-            var17 = null;
-        } else {
-            var17 = new haxe.ds.EnumValueMap<Dynamic,Int>();
+        this.npcProgresses = if (var66 == 0) null else {
+            var var17: haxe.ds.EnumValueMap<Dynamic,Int> = new haxe.ds.EnumValueMap<Dynamic,Int>();
             while (--var74 > 0) {
                 var k01: NpcId;
                 k01 = hxbit.enumSer.Macros.NpcId.doUnserialize(__ctx);
@@ -788,18 +780,16 @@ class StoryManager implements hxbit.Serializable {
                 }
                 var17.set(k01, v01);
             }
-        }
-        this.npcProgresses = var17;
+            var17;
+        };
                 var var93: Int = __ctx.input.get(__ctx.inPos++);
         if (var93 == 128) {
             var93 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         var var101: Int = var93;
-        if (var93 == 0) {
-            var19 = null;
-        } else {
-            var19 = new haxe.ds.StringMap<Dynamic>();
+        this.loreRoomRunIds = if (var93 == 0) null else {
+            var var19: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
             while (--var101 > 0) {
                                 var var108: Int = __ctx.input.get(__ctx.inPos++);
                 if (var108 == 128) {
@@ -821,18 +811,16 @@ class StoryManager implements hxbit.Serializable {
                 }
                 var19.set(k0, v01);
             }
-        }
-        this.loreRoomRunIds = var19;
+            var19;
+        };
                 var var140: Int = __ctx.input.get(__ctx.inPos++);
         if (var140 == 128) {
             var140 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         var var148: Int = var140;
-        if (var140 == 0) {
-            var150 = null;
-        } else {
-            var150 = new haxe.ds.StringMap<Bool>();
+        this.visitedLoreRooms = if (var140 == 0) null else {
+            var var150: haxe.Constraints.IMap<String, Bool> = new haxe.ds.StringMap<Bool>();
             while (--var148 > 0) {
                                 var var157: Int = __ctx.input.get(__ctx.inPos++);
                 if (var157 == 128) {
@@ -851,8 +839,8 @@ class StoryManager implements hxbit.Serializable {
                 v0 = get2 != 0;
                 var150.set(k0, v0);
             }
-        }
-        this.visitedLoreRooms = var150;
+            var150;
+        };
                 var var183: Int = __ctx.input.get(__ctx.inPos++);
         if (var183 == 128) {
             var183 = __ctx.input.getInt32(__ctx.inPos);

@@ -153,18 +153,18 @@ class DookuCastle extends level.LevelStruct {
         var floor: { function hasNext(): Bool; function next(): SpecialRoomFloor; } = this.specialRoomsCount.keys();
         while (floor.hasNext()) {
             var floor1: SpecialRoomFloor = floor.next();
-            var roomCount: Int = (cast(this.specialRoomsCount.get(floor1), Int) : Int) - (this.chosenSpecialRooms.get(floor1) : Array<Dynamic>).length;
+            var roomCount: Int = (cast(this.specialRoomsCount.get(floor1), Int) : Int) - (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor1).length;
             if (roomCount == 0) {
                 continue;
             }
-            Lib.shuffleArray((cast this.chosenSpecialRooms.get(SpecialRoomFloor.Both) : Array<Dynamic>), this.rng.random);
+            Lib.shuffleArray((cast ((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both)) : Array<Dynamic>), this.rng.random);
             var chosenSpecialRooms2: haxe.Constraints.IMap<Dynamic, Dynamic> = this.chosenSpecialRooms;
-            var concat2: Array<Dynamic> = (this.chosenSpecialRooms.get(floor1) : Array<Dynamic>).concat((this.chosenSpecialRooms.get(SpecialRoomFloor.Both) : Array<Dynamic>).slice(0, roomCount));
+            var concat2: hl.types.ArrayObj<Dynamic> = (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor1).concat((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both).slice(0, roomCount));
             (cast chosenSpecialRooms2 : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(floor1, concat2);
             var chosenSpecialRooms3: haxe.Constraints.IMap<Dynamic, Dynamic> = this.chosenSpecialRooms;
-            var slice2: Array<Dynamic> = (this.chosenSpecialRooms.get(SpecialRoomFloor.Both) : Array<Dynamic>).slice(roomCount, null);
+            var slice2: hl.types.ArrayObj<Dynamic> = (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both).slice(roomCount, null);
             (cast chosenSpecialRooms3 : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(SpecialRoomFloor.Both, slice2);
-            Lib.shuffleArray((cast this.chosenSpecialRooms.get(floor1) : Array<Dynamic>), this.rng.random);
+            Lib.shuffleArray((cast ((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor1)) : Array<Dynamic>), this.rng.random);
         }
     }
 

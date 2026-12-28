@@ -34,70 +34,21 @@ class CandleLighthouse extends en.Interactive {
         this._level.fx.candleFire((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 10.0);
         if (this.hasBeenActivated) {
             var var20: Bool;
-            if (this._level != null) {
-                var var10: LevelMap;
-                if (this._level == null) {
-                    var10 = null;
-                } else {
-                    var10 = this._level.map;
-                }
-                if (var10 != null) {
-                    var var37: LevelMap;
-                    if (this._level == null) {
-                        var37 = null;
+            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+                var var37: LevelMap = (this._level == null ? null : this._level.map);
+                var cx2: Int = this.cx;
+                var var40: Int = this.cy + 1;
+                if (!(var37.hasColl(cx2, var40) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var var67: LevelMap = (this._level == null ? null : this._level.map);
+                        var var69: Int = this.cx;
+                        var var70: Int = this.cy;
+                        var20 = var69 >= 0 && var69 < var67.wid && var70 >= 0 && var70 < var67.hei && var67.collisions[var69 + var70 * var67.wid] & 512 != 0;
                     } else {
-                        var37 = this._level.map;
-                    }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var40: Int;
-                    var40 = this.cy + 1;
-                    var var67: LevelMap;
-                    var var69: Int;
-                    var var70: Int;
-                    if (var37.hasColl(cx2, var40)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var14: LevelMap;
-                        if (this._level == null) {
-                            var14 = null;
-                        } else {
-                            var14 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var14.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var20 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var67 = null;
-                                } else {
-                                    var67 = this._level.map;
-                                }
-                                var69 = this.cx;
-                                var70 = this.cy;
-                                var20 = var69 >= 0 && var69 < var67.wid && var70 >= 0 && var70 < var67.hei && var67.collisions[var69 + var70 * var67.wid] & 512 != 0;
-                            } else {
-                                var20 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var67 = null;
-                            } else {
-                                var67 = this._level.map;
-                            }
-                            var69 = this.cx;
-                            var70 = this.cy;
-                            var20 = var69 >= 0 && var69 < var67.wid && var70 >= 0 && var70 < var67.hei && var67.collisions[var69 + var70 * var67.wid] & 512 != 0;
-                        } else {
-                            var20 = false;
-                        }
+                        var20 = false;
                     }
                 } else {
-                    var20 = false;
+                    var20 = true;
                 }
             } else {
                 var20 = false;
@@ -106,11 +57,11 @@ class CandleLighthouse extends en.Interactive {
                 var spr2: HSprite;
                 spr2 = this.spr;
                 spr2.posChanged = true;
-                var rotation2: Float;
-                rotation2 = spr2.rotation;
-                var var89: Float;
-                var89 = this.spr.rotation + 0.1;
-                spr2.rotation = rotation2 + var89;
+                var spriteReceiver: h2d.Object<Dynamic> = spr2;
+                var rotation2: Float = spr2.rotation;
+                spr2 = this.spr;
+                var var89: Float = spr2.rotation + 0.1;
+                spriteReceiver.rotation = rotation2 + var89;
             }
         }
     }

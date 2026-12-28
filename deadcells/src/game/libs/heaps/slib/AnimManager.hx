@@ -856,14 +856,14 @@ class SpriteLib {
         for (s in this.children) {
             var sGroupName0: String = s.groupName;
             var zero: Int = 0;
-            if (sGroupName0 == null || zero < 0 || !this.groups.exists(sGroupName0) || !(zero < (this.groups.get(sGroupName0) : LibGroup).frames.length)) {
+            if (sGroupName0 == null || zero < 0 || !this.groups.exists(sGroupName0) || (this.groups.get(sGroupName0) : LibGroup).frames.length <= zero) {
                 throw "Group " + s.groupName + " is missing from the target SLib";
             }
             var sGroupName: String = s.groupName;
             var sFrame: Int = s.frame;
             var sGroupName2: String = s.groupName;
             var zero2: Int = 0;
-            if (sGroupName2 == null || zero2 < 0 || !this.groups.exists(sGroupName2) || !(zero2 < (this.groups.get(sGroupName2) : LibGroup).frames.length)) {
+            if (sGroupName2 == null || zero2 < 0 || !this.groups.exists(sGroupName2) || (this.groups.get(sGroupName2) : LibGroup).frames.length <= zero2) {
                 throw "Unknown group " + sGroupName2;
             }
             s.set(this, sGroupName, sFrame >= (sGroupName2 == null ? this.currentGroup : this.groups.get(sGroupName2)).frames.length ? 0 : s.frame, false);

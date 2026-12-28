@@ -675,23 +675,24 @@ class BiomeDisp extends LevelDisp {
         var s: { var id: String; var size: Int; };
         var sId: String;
         var availableStamps: RandDeck = new RandDeck(this.rng.random);
-        var levelSlib: SpriteLib = this.level.slib;
+        var sequenceOwner = this;
+        var levelSlib: SpriteLib = sequenceOwner.level.slib;
         if (0 >= 0 && levelSlib.groups.exists("stampWallSmall") && (levelSlib.groups.get("stampWallSmall") : LibGroup).frames.length > 0) {
             availableStamps.push({ size: 1, id: "stampWallSmall" });
         }
-        var levelSlib2: SpriteLib = this.level.slib;
+        var levelSlib2: SpriteLib = sequenceOwner.level.slib;
         if (0 >= 0 && levelSlib2.groups.exists("stampWallMedium") && (levelSlib2.groups.get("stampWallMedium") : LibGroup).frames.length > 0) {
             availableStamps.push({ size: 2, id: "stampWallMedium" });
         }
-        var levelSlib3: SpriteLib = this.level.slib;
+        var levelSlib3: SpriteLib = sequenceOwner.level.slib;
         if (0 >= 0 && levelSlib3.groups.exists("stampWallBig") && (levelSlib3.groups.get("stampWallBig") : LibGroup).frames.length > 0) {
             availableStamps.push({ size: 3, id: "stampWallBig" });
         }
-        var levelSlib4: SpriteLib = this.level.slib;
+        var levelSlib4: SpriteLib = sequenceOwner.level.slib;
         if (0 >= 0 && levelSlib4.groups.exists("stampWallHuge") && (levelSlib4.groups.get("stampWallHuge") : LibGroup).frames.length > 0) {
             availableStamps.push({ size: 4, id: "stampWallHuge" });
         }
-        var levelSlib5: SpriteLib = this.level.slib;
+        var levelSlib5: SpriteLib = sequenceOwner.level.slib;
         if (0 >= 0 && levelSlib5.groups.exists("stampWallGigantic") && (levelSlib5.groups.get("stampWallGigantic") : LibGroup).frames.length > 0) {
             availableStamps.push({ size: 6, id: "stampWallGigantic" });
         }

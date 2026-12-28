@@ -559,19 +559,18 @@ class Fly extends en.Mob {
     }
 
     public override function onAttackTargetChange(old: Entity): Void {
-        var var14: Float;
-        var var39: Float;
-        var var52: Float;
         var var21: Bool;
         super.onAttackTargetChange(old);
         if (this.aTarget != null) {
             for (e in this._team.asMobs) {
                 if (e != this && e.aTarget == null && e.type == this.type) {
+                    var var14: Float;
                     if (e == null) {
                         var14 = 99999.0;
                     } else {
-                        var39 = this.cx + this.xr - (e.cx + e.xr);
-                        var52 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        var sequenceScale: Float = 0.020833333333333332;
+                        var var39: Float = this.cx + this.xr - (e.cx + e.xr);
+                        var var52: Float = this.cy + this.yr - sequenceScale * this.hei - (e.cy + e.yr - sequenceScale * e.hei);
                         var14 = var39 * var39 + var52 * var52;
                     }
                     var21 = var14 <= 4.0;

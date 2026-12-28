@@ -55,30 +55,9 @@ class MvWalk extends tool.AutoMove {
         var path2: tool.Path = this.path;
         var pt: tool.CPoint = path2.data[(path2.offset : Int) % (path2.data.length : Int)];
         if (pt.cy == this.parent.cy) {
-            var var25: Int;
-            if (pt.cx == this.parent.cx) {
-                var25 = this.parent.cx;
-            } else {
-                if (this.parent.cx < pt.cx) {
-                    var25 = this.parent.cx + 1;
-                } else {
-                    var25 = this.parent.cx - 1;
-                }
-            }
-            return new tool.CPoint(var25, this.parent.cy);
+            return new tool.CPoint(pt.cx == this.parent.cx ? this.parent.cx : (pt.cx > this.parent.cx ? this.parent.cx + 1 : this.parent.cx - 1), this.parent.cy);
         }
-        var parentCx: Int = this.parent.cx;
-        var var43: Int;
-        if (pt.cy == this.parent.cy) {
-            var43 = this.parent.cy;
-        } else {
-            if (this.parent.cy < pt.cy) {
-                var43 = this.parent.cy + 1;
-            } else {
-                var43 = this.parent.cy - 1;
-            }
-        }
-        return new tool.CPoint(parentCx, var43);
+        return new tool.CPoint(this.parent.cx, pt.cy == this.parent.cy ? this.parent.cy : (pt.cy > this.parent.cy ? this.parent.cy + 1 : this.parent.cy - 1));
     }
 
     public function basicCanGoto(cx: Int, cy: Int): Bool {

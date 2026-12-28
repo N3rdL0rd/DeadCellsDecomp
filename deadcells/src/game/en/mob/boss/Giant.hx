@@ -1241,21 +1241,22 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var NOISE_WEIGHTS: Array<Float> = [0.2, 0.5, 1.0, 0.7, 0.5, 0.4];
         var wid: Int = this.combatZoneCXMax - this.combatZoneCXMin >> 1;
         var rmap: RandMap = new RandMap(wid, NOISE_FREQS, NOISE_WEIGHTS, null);
-        var v: Float;
         for (i in 0...wid) {
-            v = rmap.data[i];
+            var v = rmap.data[i];
             var cb: (Float, Float) -> Void = this.createStalactite;
             var x: Float = this.combatZoneCXMin * 24 + i * 2 * 24;
             var y: Float = this.combatZoneCYMin * 24;
-            this.delayer.addS(null, () -> cb(x, y), v * 2.0);
+            var sequenceCallback = () -> cb(x, y);
+            this.delayer.addS(null, sequenceCallback, v * 2.0);
         }
         rmap.shuffle();
         for (i in 0...wid) {
-            v = rmap.data[i];
+            var v = rmap.data[i];
             var cb: (Float, Float) -> Void = this.createStalactite;
             var x: Float = this.combatZoneCXMin * 24 + i * 2 * 24;
             var y: Float = this.combatZoneCYMin * 24;
-            this.delayer.addS(null, () -> cb(x, y), 3.0 + v * 2.0);
+            var sequenceCallback = () -> cb(x, y);
+            this.delayer.addS(null, sequenceCallback, 3.0 + v * 2.0);
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(-1633681408, 3.0 * this.cd.baseFps, false);

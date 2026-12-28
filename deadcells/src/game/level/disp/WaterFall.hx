@@ -151,7 +151,8 @@ class WaterFall extends Process {
             var min4: Float = Math.min(200.0, this.ymax);
             levelFx3.waterfallDisp(this, var203, max4 + Math.random() * min4, this.displaceSb, this.ymax);
             var levelFx4: Fx = this.lDisp.level.fx;
-            var var224: Float = Math.random() * this.wid;
+            var waterfallWidth: Float = this.wid;
+            var var224: Float = Math.random() * waterfallWidth;
             var max5: Float = Math.max(vp.realY - vp.hei * 0.5, this.ymin);
             var min5: Float = Math.min(100.0, this.ymax);
             levelFx4.waterfallLine(this, var224, max5 + (-50.0 + Math.random() * (min5 - (cast -50))), this.addSb, this.ymax);

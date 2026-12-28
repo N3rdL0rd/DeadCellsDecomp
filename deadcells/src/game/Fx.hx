@@ -5626,15 +5626,15 @@ class Fx extends Process {
             var i: Int = 0;
             while (i < 8) {
                 i++;
-                d *= Math.random();
+                var rtLoopInput: Float = d * (Math.random());
                 var assetsFxTile2: tool.FxTileCache;
                 assetsFxTile2 = Assets.fxTile;
                 var var185: tool.FxTileCache.FxTile;
                 var185 = assetsFxTile2._fxLightningBall[Std.random(assetsFxTile2._fxLightningBall.length)];
                 var var192: Float;
-                var192 = e.lastTail.tailX + Math.cos(ang) * d;
+                var192 = e.lastTail.tailX + Math.cos(ang) * rtLoopInput;
                 var var197: Float;
-                var197 = e.lastTail.tailY + Math.sin(ang) * d;
+                var197 = e.lastTail.tailY + Math.sin(ang) * rtLoopInput;
                 p = this.allocBg(var185, var192, var197);
                 var rcRatio53: Float = 1.0;
                 var var205: Float;
@@ -6153,7 +6153,7 @@ class Fx extends Process {
             var var62: Float = (e.cx + e.xr) * 24.0;
             var var64: Float = Math.random() * eRadius;
             var var72: Float = var62 + var64 * (Std.random(2) * 2 - 1);
-            var p: HParticle = var19(var56, var72, (e.cy + e.yr) * 24.0 - Math.random() * e.hei);
+            var p: HParticle = var19(var56, var72, { var sequenceHeight = e.hei; (e.cy + e.yr) * 24.0 - Math.random() * sequenceHeight; });
             var r6550271Ratio56: Float = 1.0;
             var var85: Float = (cast(16777215, UInt)) >>> 16;
             var var90: Float = ((cast(6550271, UInt) >>> 16) - var85) * r6550271Ratio56;
@@ -14075,7 +14075,7 @@ class Fx extends Process {
             rFactor = Math.sin(1.57 * rIdx / (nr - 1));
             for (i in 0...n) {
                 a = var163 + 6.28 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-                r = r - 20.0 + rFactor * 20.0 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
+                var rtLoopInput: Float = r - 20.0 + rFactor * 20.0 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
                 var var46: tool.FxTileCache.FxTile;
                 if (Std.random(4) == 0) {
                     var assetsFxTile2: tool.FxTileCache;
@@ -14086,7 +14086,7 @@ class Fx extends Process {
                     assetsFxTile3 = Assets.fxTile;
                     var46 = assetsFxTile3._fxFace[Std.random(assetsFxTile3._fxFace.length)];
                 }
-                p = this.allocTop(var46, x + Math.cos(a) * r, y + Math.sin(a) * r);
+                p = this.allocTop(var46, x + Math.cos(a) * rtLoopInput, y + Math.sin(a) * rtLoopInput);
                 var var235: Int = (Std.random(2) == 0 ? c0 : c1);
                 var rvar235Ratio138: Float = 1.0;
                 var var239: Float;
@@ -14356,12 +14356,12 @@ class Fx extends Process {
         var base: Float = Math.random() * 6.28;
         for (i in 0...n) {
             a = base + 6.28 * i / n + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            r += -12.0 + Math.random() * 15.0;
+            var rtLoopInput: Float = r + (-12.0 + Math.random() * 15.0);
             var assetsFxTile: tool.FxTileCache;
             assetsFxTile = Assets.fxTile;
             var var26: Array<tool.FxTileCache.FxTile>;
             var26 = cast assetsFxTile._fxLightning;
-            p = this.allocBg(assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)], x + Math.cos(a) * r, y + Math.sin(a) * r);
+            p = this.allocBg(assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)], x + Math.cos(a) * rtLoopInput, y + Math.sin(a) * rtLoopInput);
             var var86: Int = (Std.random(2) == 0 ? c1 : c2);
             var rvar86Ratio143: Float = 1.0;
             var var90: Float;
@@ -14414,12 +14414,12 @@ class Fx extends Process {
         var base: Float = Math.random() * 6.28;
         for (i in 0...n) {
             a = base + 6.28 * i / n + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            r += -12.0 + Math.random() * 15.0;
+            var rtLoopInput: Float = r + (-12.0 + Math.random() * 15.0);
             var assetsFxTile: tool.FxTileCache;
             assetsFxTile = Assets.fxTile;
             var var26: Array<tool.FxTileCache.FxTile>;
             var26 = cast assetsFxTile._fxLightning;
-            p = this.allocBg(assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)], x + Math.cos(a) * r, y + Math.sin(a) * r);
+            p = this.allocBg(assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)], x + Math.cos(a) * rtLoopInput, y + Math.sin(a) * rtLoopInput);
             var var87: Int = (Std.random(2) == 0 ? c1 : c2);
             var rvar87Ratio144: Float = 1.0;
             var var91: Float;
@@ -25970,12 +25970,12 @@ class Fx extends Process {
         for (i in 0...n) {
             var var315: Float;
             var315 = var297 + 6.28 * i / n + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            r *= 0.6 + Math.random() * 0.20000000000000007;
+            var rtLoopInput: Float = r * (0.6 + Math.random() * 0.20000000000000007);
             var assetsFxTile3: tool.FxTileCache;
             assetsFxTile3 = Assets.fxTile;
             var var324: Array<tool.FxTileCache.FxTile>;
             var324 = cast assetsFxTile3._fxLineWhite;
-            p = this.allocTopNormal(assetsFxTile3._fxLineWhite[Std.random(assetsFxTile3._fxLineWhite.length)], (e.cx + e.xr) * 24.0 + Math.cos(var315) * r, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(var315) * r);
+            p = this.allocTopNormal(assetsFxTile3._fxLineWhite[Std.random(assetsFxTile3._fxLineWhite.length)], (e.cx + e.xr) * 24.0 + Math.cos(var315) * rtLoopInput, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(var315) * rtLoopInput);
             var rcRatio280: Float = 1.0;
             var var360: Float;
             var360 = (cast(16777215, UInt)) >>> 16;
@@ -26146,7 +26146,8 @@ class Fx extends Process {
         if (var15) {
             var cd2: Cooldown = this.cd;
             var var78: Int = 29360128 | (p.poolIdx & 4194303);
-            cd2._setCd(var78, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false, null);
+            var sequenceOwner = this.cd;
+            cd2._setCd(var78, (0.1 + Math.random() * 0.1) * sequenceOwner.baseFps, false, null);
             p.dr *= 0.75;
             p.dx *= 0.5;
             var pDy: Float = p.dy;
@@ -26197,7 +26198,8 @@ class Fx extends Process {
         if (var15) {
             var cd2: Cooldown = this.cd;
             var var79: Int = 29360128 | (p.poolIdx & 4194303);
-            cd2._setCd(var79, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false, null);
+            var sequenceOwner = this.cd;
+            cd2._setCd(var79, (0.1 + Math.random() * 0.1) * sequenceOwner.baseFps, false, null);
             p.dr *= 0.75;
             p.dx *= 0.5;
             var pDy: Float = p.dy;
@@ -28784,11 +28786,11 @@ class Fx extends Process {
         var fxDotWhite: tool.FxTileCache.FxTile = var40;
         var fxDirt: tool.FxTileCache.FxTile = var44;
         var fxFragment: tool.FxTileCache.FxTile = var45;
-        var p: HParticle = this.allocDisk(x, y, radius, color, null);
+        var p: HParticle = fx.allocDisk(x, y, radius, color, null);
         var a: Float;
         p.a = 0.8;
         p.set_lifeS(0.15);
-        p = fx.allocRadius(x, y, radius - 10.0, color, null);
+        p = this.allocRadius(x, y, radius - 10.0, color, null);
         p.a = 1.0;
         p.ds = 0.5;
         p.dsFrict = 0.6;
@@ -35516,12 +35518,12 @@ class Fx extends Process {
         while (i1 < n) {
             i1++;
             a = Math.random() * 6.28;
-            r = Math.random() * r;
+            var rtLoopInput: Float = Math.random() * r;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var var172: tool.FxTileCache.FxTile = assetsFxTile2._root[Std.random(assetsFxTile2._root.length)];
             var var175: Float = Math.cos(a);
             var var178: Float = Math.sin(a);
-            p = this.allocBgNormal(var172, x + var175 * r, y + var178 * r);
+            p = this.allocBgNormal(var172, x + var175 * rtLoopInput, y + var178 * rtLoopInput);
             p.a = 0.4 + Math.random() * 0.6;
             var rcRatio389: Float = 1.0;
             var var193: Float = (cast(16777215, UInt)) >>> 16;
@@ -45162,7 +45164,7 @@ class Fx extends Process {
             6266560;
         }
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.allocTopNormal(assetsFxTile._root[Std.random(assetsFxTile._root.length)], (e.cx + e.xr) * 24.0 + Math.random() * e.radius * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 + 5.0 - e.hei * (Math.random() * 0.4));
+        var p: HParticle = this.allocTopNormal(assetsFxTile._root[Std.random(assetsFxTile._root.length)], { var sequenceRadius = e.radius; (e.cx + e.xr) * 24.0 + Math.random() * sequenceRadius * (Std.random(2) * 2 - 1); }, (e.cy + e.yr) * 24.0 + 5.0 - e.hei * (Math.random() * 0.4));
         p.setFadeS(1.0, 0.1, 0.8 + Math.random() * 0.7);
         var r12464690Ratio1: Float = 1.0;
         var var69: Float = (cast(16777215, UInt)) >>> 16;
@@ -45190,7 +45192,7 @@ class Fx extends Process {
         for (i in 0...3) {
             assetsFxTile2 = Assets.fxTile;
             var185 = cast assetsFxTile2._fxFlesh;
-            p = this.allocTopNormal(assetsFxTile2._fxFlesh[Std.random(assetsFxTile2._fxFlesh.length)], (e.cx + e.xr) * 24.0 + Math.random() * e.radius * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 + 5.0 - e.hei * (Math.random() * 0.4));
+            p = this.allocTopNormal(assetsFxTile2._fxFlesh[Std.random(assetsFxTile2._fxFlesh.length)], { var sequenceRadius = e.radius; (e.cx + e.xr) * 24.0 + Math.random() * sequenceRadius * (Std.random(2) * 2 - 1); }, (e.cy + e.yr) * 24.0 + 5.0 - e.hei * (Math.random() * 0.4));
             p.setFadeS(1.0, 0.1, 0.8 + Math.random() * 0.7);
             var233 = this._cageColor(e, p, i);
             var rvar233Ratio9081: Float = 1.0;
@@ -45224,7 +45226,7 @@ class Fx extends Process {
             p.set_lifeS(1.0 + Math.random());
         }
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
-        p = this.allocBgNormal(assetsFxTile3._fxFlesh[Std.random(assetsFxTile3._fxFlesh.length)], (e.cx + e.xr) * 24.0 + Math.random() * e.radius * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 + 5.0 - e.hei * (0.3 + Math.random() * 0.27999999999999997));
+        p = this.allocBgNormal(assetsFxTile3._fxFlesh[Std.random(assetsFxTile3._fxFlesh.length)], { var sequenceRadius = e.radius; (e.cx + e.xr) * 24.0 + Math.random() * sequenceRadius * (Std.random(2) * 2 - 1); }, (e.cy + e.yr) * 24.0 + 5.0 - e.hei * (0.3 + Math.random() * 0.27999999999999997));
         p.setFadeS(1.0, 0.1, 0.8 + Math.random() * 0.7);
         var r8857383Ratio1: Float = 1.0;
         var var408: Float = (cast(16777215, UInt)) >>> 16;
@@ -45250,7 +45252,7 @@ class Fx extends Process {
         p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
         p.set_lifeS(1.0 + Math.random());
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
-        p = this.allocBgNormal(assetsFxTile4._fxFlesh[Std.random(assetsFxTile4._fxFlesh.length)], (e.cx + e.xr) * 24.0 + Math.random() * e.radius * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 + 5.0 - e.hei * (0.3 + Math.random() * 0.27999999999999997));
+        p = this.allocBgNormal(assetsFxTile4._fxFlesh[Std.random(assetsFxTile4._fxFlesh.length)], { var sequenceRadius = e.radius; (e.cx + e.xr) * 24.0 + Math.random() * sequenceRadius * (Std.random(2) * 2 - 1); }, (e.cy + e.yr) * 24.0 + 5.0 - e.hei * (0.3 + Math.random() * 0.27999999999999997));
         p.setFadeS(1.0, 0.1, 0.8 + Math.random() * 0.7);
         var r8857383Ratio2: Float = 1.0;
         var var582: Float = (cast(16777215, UInt)) >>> 16;
@@ -45457,7 +45459,7 @@ class Fx extends Process {
         while (i < 40) {
             i++;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-            p = this.allocBg(assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], (e.cx + e.xr) * 24.0 + dx * dir + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - Math.random() * e.hei);
+            p = this.allocBg(assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], (e.cx + e.xr) * 24.0 + dx * dir + Math.random() * 10.0 * (Std.random(2) * 2 - 1), { var sequenceHeight = e.hei; (e.cy + e.yr) * 24.0 - Math.random() * sequenceHeight; });
             var rcRatio484: Float = 1.0;
             var var224: Float = (cast(16777215, UInt)) >>> 16;
             var var229: Float = ((cast(c, UInt) >>> 16) - var224) * rcRatio484;
@@ -53514,12 +53516,12 @@ class Fx extends Process {
         var y1: Float = y;
         var radius1: Float = radius;
         var fxTile: tool.FxTileCache = assetsFxTile;
-        var p: HParticle = this.allocDisk(x, y, radius, 7098037, true);
+        var p: HParticle = fx.allocDisk(x, y, radius, 7098037, true);
         p.setFadeS(0.08, 0.05, 0.5);
         p.ds = 0.16;
         p.dsFrict = 0.8;
         p.set_lifeS(0.3);
-        p = fx.allocDisk(x, y, radius * 0.7, 7098037, true);
+        p = this.allocDisk(x, y, radius * 0.7, 7098037, true);
         p.setFadeS(0.1, 0.05, 0.2);
         p.ds = 0.08;
         p.dsFrict = 0.8;
@@ -54194,7 +54196,7 @@ class Fx extends Process {
         var fxTile: tool.FxTileCache = assetsFxTile;
         var x1: Float = x;
         var y1: Float = y;
-        var p: HParticle = this.allocBg(fxTile._fxStarfuryStarimpact[Std.random(fxTile._fxStarfuryStarimpact.length)], x, y);
+        var p: HParticle = fx.allocBg(fxTile._fxStarfuryStarimpact[Std.random(fxTile._fxStarfuryStarimpact.length)], x, y);
         p.playAnimAndKill(assetsFx, "fxStarfuryStarimpact", 2.0);
         var i: Int = 0;
         var ang: Float;

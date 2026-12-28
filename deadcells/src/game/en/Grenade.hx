@@ -530,6 +530,7 @@ if (var123 <= 0.0) {
     }
 
     public override function onTouchGround(): Void {
+        var rtCaptured:en.Grenade = this;
         var dy2: Float = this.dy;
         if ((dy2 < 0.0 ? -dy2 : dy2) <= 0.2) {
             this.dy = 0.0;
@@ -546,8 +547,8 @@ if (var123 <= 0.0) {
                 var get3: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
                 get3 = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get3.props.radius, Float)), (inf, var2) -> {
-        if (this.sightCheckCase(inf, var2, false, null)) {
-            this._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
+        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            rtCaptured._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
@@ -556,11 +557,11 @@ if (var123 <= 0.0) {
                 var get5: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
                 get5 = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get5.props.radius, Float)), (inf, var2) -> {
-        if (this.sightCheckCase(inf, var2, false, null)) {
-            var var10: pr.Level = this._level;
+        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            var var10: pr.Level = rtCaptured._level;
             var var25: Float = 0.7 + Math.random() * 0.5;
-            var var34: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-            var10.addAreaAffectS(inf, var2, var25 * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(var34)) * this.dmgMul, null);
+            var var34: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
+            var10.addAreaAffectS(inf, var2, var25 * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(var34)) * rtCaptured.dmgMul, null);
         }
         return;
     });
@@ -573,6 +574,10 @@ if (var123 <= 0.0) {
                 var propsPower: Dynamic;
                 propsPower = get6.props.power;
                 var var154: Float;
+                var var29: libs.Rand;
+                var29 = null;
+                var var152: Bool;
+                var152 = false;
                 if (propsPower == null) {
                     var154 = 0.0;
                 } else {
@@ -583,66 +588,43 @@ if (var123 <= 0.0) {
                             var154 = cast(propsPower, Float);
                         case TBool:
                             var154 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var35):
-                            if (var35 != hl.types.ArrayBase) {
-                                if (var35 != String) {
-                                    var154 = 0.0;
+                        case TClass(Array):
+                            var var38: Array<Float>;
+                            var38 = propsPower;
+                            if (var38.length == 1) {
+                                if (var152 || Cdb.NO_RANDOM) {
+                                    var154 = var38[0];
                                 } else {
-                                    var var47: String;
-                                    if (propsPower == null) {
-                                        var47 = null;
+                                    var var170: Float = var38[0];
+                                    var var176: Float;
+                                    if (var29 == null) {
+                                        var176 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var47 = Std.string(propsPower);
+                                        var var181: Float = (var29.seed * 16807.0) % 2147483647.0;
+                                        var29.seed = var181;
+                                        var176 = 0.9 + ((Std.int(var181) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var154 = cast(Std.parseInt("0x" + var47.substr(1, 999)), Int);
+                                    var var193: Float = var170 * var176;
+                                    var154 = (Type.typeof(var38[0]) == Type.ValueType.TInt ? Std.int((var193 > 0.0 ? var193 + 0.5 : (var193 < 0.0 ? var193 - 0.5 : 0.0))) : var193);
                                 }
                             } else {
-                                var var38: Array<Float>;
-                                var38 = propsPower;
-                                if (var38.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var170: Float;
-                                        var170 = var38[0];
-                                        var var176: Float;
-                                        if (null == null) {
-                                            var176 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var var181: Float;
-                                            var181 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var181;
-                                            var176 = 0.9 + ((Std.int(var181) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var var193: Float;
-                                        var193 = var170 * var176;
-                                        var var206: Float;
-                                        if (Type.typeof(var38[0]) == Type.ValueType.TInt) {
-                                            var206 = Std.int((var193 > 0.0 ? var193 + 0.5 : (var193 < 0.0 ? var193 - 0.5 : 0.0)));
-                                        } else {
-                                            var206 = var193;
-                                        }
-                                        var154 = var206;
-                                    } else {
-                                        var154 = var38[0];
-                                    }
+                                if (var152) {
+                                    var154 = (var38[0] + var38[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var154 = (var38[0] + var38[1]) * 0.5;
+                                    if (var29 == null) {
+                                        var var224: Float = var38[0];
+                                        var var230: Float = var38[1];
+                                        var154 = var224 + Math.random() * (var230 - var224);
                                     } else {
-                                        if (null == null) {
-                                            var var224: Float;
-                                            var224 = var38[0];
-                                            var154 = var224 + Math.random() * (var38[1] - var224);
-                                        } else {
-                                            var var240: Float;
-                                            var240 = var38[0];
-                                            var var248: Float;
-                                            var248 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var248;
-                                            var154 = var240 + ((Std.int(var248) & 1073741823) : Int) % 10007 / 10007.0 * (var38[1] - var240);
-                                        }
+                                        var var240: Float = var38[0];
+                                        var var248: Float = (var29.seed * 16807.0) % 2147483647.0;
+                                        var29.seed = var248;
+                                        var154 = var240 + ((Std.int(var248) & 1073741823) : Int) % 10007 / 10007.0 * (var38[1] - var240);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            var154 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                         default:
                             var154 = 0.0;
                     }
@@ -653,7 +635,8 @@ if (var123 <= 0.0) {
                 hero2 = pr.Game.ME.hero;
                 var var280: Int;
                 var280 = 0;
-                while (var280 < var279) {
+                var rtBound:Int = var279;
+                while (var280 < rtBound) {
                     var280++;
                     var create2: en.mob.S_HeroChicken;
                     create2 = (cast en.Mob.create(get4.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
@@ -673,6 +656,7 @@ if (var123 <= 0.0) {
     }
 
     public override function onTouchWall(wDir: Int): Void {
+        var rtCaptured:en.Grenade = this;
         this.dx = -this.dx * this.bounceX;
         this.onWallBounce();
         if (this.triggerOnWall && this.canTrigger() && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
@@ -683,8 +667,8 @@ if (var123 <= 0.0) {
                 var get3: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
                 get3 = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get3.props.radius, Float)), (inf, var2) -> {
-        if (this.sightCheckCase(inf, var2, false, null)) {
-            this._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
+        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            rtCaptured._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
@@ -693,11 +677,11 @@ if (var123 <= 0.0) {
                 var get5: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
                 get5 = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get5.props.radius, Float)), (inf, var2) -> {
-        if (this.sightCheckCase(inf, var2, false, null)) {
-            var var10: pr.Level = this._level;
+        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            var var10: pr.Level = rtCaptured._level;
             var var25: Float = 0.7 + Math.random() * 0.5;
-            var var34: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-            var10.addAreaAffectS(inf, var2, var25 * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(var34)) * this.dmgMul, null);
+            var var34: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
+            var10.addAreaAffectS(inf, var2, var25 * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(var34)) * rtCaptured.dmgMul, null);
         }
         return;
     });
@@ -710,6 +694,10 @@ if (var123 <= 0.0) {
                 var propsPower: Dynamic;
                 propsPower = get6.props.power;
                 var var143: Float;
+                var var29: libs.Rand;
+                var29 = null;
+                var var141: Bool;
+                var141 = false;
                 if (propsPower == null) {
                     var143 = 0.0;
                 } else {
@@ -720,56 +708,43 @@ if (var123 <= 0.0) {
                             var143 = cast(propsPower, Float);
                         case TBool:
                             var143 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var35):
-                            if (var35 != hl.types.ArrayBase) {
-                                if (var35 != String) {
-                                    var143 = 0.0;
+                        case TClass(Array):
+                            var var38: Array<Float>;
+                            var38 = propsPower;
+                            if (var38.length == 1) {
+                                if (var141 || Cdb.NO_RANDOM) {
+                                    var143 = var38[0];
                                 } else {
-                                    var var47: String = (propsPower == null ? null : Std.string(propsPower));
-                                    var143 = cast(Std.parseInt("0x" + var47.substr(1, 999)), Int);
+                                    var var159: Float = var38[0];
+                                    var var165: Float;
+                                    if (var29 == null) {
+                                        var165 = 0.9 + Math.random() * 0.20000000000000007;
+                                    } else {
+                                        var var170: Float = (var29.seed * 16807.0) % 2147483647.0;
+                                        var29.seed = var170;
+                                        var165 = 0.9 + ((Std.int(var170) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    }
+                                    var var182: Float = var159 * var165;
+                                    var143 = (Type.typeof(var38[0]) == Type.ValueType.TInt ? Std.int((var182 > 0.0 ? var182 + 0.5 : (var182 < 0.0 ? var182 - 0.5 : 0.0))) : var182);
                                 }
                             } else {
-                                var var38: Array<Float>;
-                                var38 = propsPower;
-                                if (var38.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var159: Float;
-                                        var159 = var38[0];
-                                        var var165: Float;
-                                        if (null == null) {
-                                            var165 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var var170: Float;
-                                            var170 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var170;
-                                            var165 = 0.9 + ((Std.int(var170) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var var182: Float;
-                                        var182 = var159 * var165;
-                                        var var195: Float = (Type.typeof(var38[0]) == Type.ValueType.TInt ? Std.int((var182 > 0.0 ? var182 + 0.5 : (var182 < 0.0 ? var182 - 0.5 : 0.0))) : var182);
-                                        var143 = var195;
-                                    } else {
-                                        var143 = var38[0];
-                                    }
+                                if (var141) {
+                                    var143 = (var38[0] + var38[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var143 = (var38[0] + var38[1]) * 0.5;
+                                    if (var29 == null) {
+                                        var var213: Float = var38[0];
+                                        var var219: Float = var38[1];
+                                        var143 = var213 + Math.random() * (var219 - var213);
                                     } else {
-                                        if (null == null) {
-                                            var var213: Float;
-                                            var213 = var38[0];
-                                            var143 = var213 + Math.random() * (var38[1] - var213);
-                                        } else {
-                                            var var229: Float;
-                                            var229 = var38[0];
-                                            var var237: Float;
-                                            var237 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var237;
-                                            var143 = var229 + ((Std.int(var237) & 1073741823) : Int) % 10007 / 10007.0 * (var38[1] - var229);
-                                        }
+                                        var var229: Float = var38[0];
+                                        var var237: Float = (var29.seed * 16807.0) % 2147483647.0;
+                                        var29.seed = var237;
+                                        var143 = var229 + ((Std.int(var237) & 1073741823) : Int) % 10007 / 10007.0 * (var38[1] - var229);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            var143 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                         default:
                             var143 = 0.0;
                     }
@@ -780,7 +755,8 @@ if (var123 <= 0.0) {
                 hero2 = pr.Game.ME.hero;
                 var var269: Int;
                 var269 = 0;
-                while (var269 < var268) {
+                var rtBound:Int = var268;
+                while (var269 < rtBound) {
                     var269++;
                     var create2: en.mob.S_HeroChicken;
                     create2 = (cast en.Mob.create(get4.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
@@ -800,6 +776,7 @@ if (var123 <= 0.0) {
     }
 
     public override function onTouch(e: Entity): Void {
+        var rtCaptured:en.Grenade = this;
         super.onTouch(e);
         if (this.canTrigger() && this.collisionMode != CollisionMode.None && this.triggerOnTouchOpponent && this.canTouch(e) && Std.is(e, en.Mob) && e._targetable && (super.isOpponent(e) || this.parent != null && this.parent.isOpponent(e)) && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
             var cd2: tool.Cooldown = this.cd;
@@ -809,8 +786,8 @@ if (var123 <= 0.0) {
                 var get3: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
                 get3 = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get3.props.radius, Float)), (inf, var2) -> {
-        if (this.sightCheckCase(inf, var2, false, null)) {
-            this._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
+        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            rtCaptured._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
@@ -819,11 +796,11 @@ if (var123 <= 0.0) {
                 var get5: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
                 get5 = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get5.props.radius, Float)), (inf, var2) -> {
-        if (this.sightCheckCase(inf, var2, false, null)) {
-            var var10: pr.Level = this._level;
+        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            var var10: pr.Level = rtCaptured._level;
             var var25: Float = 0.7 + Math.random() * 0.5;
-            var var34: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-            var10.addAreaAffectS(inf, var2, var25 * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(var34)) * this.dmgMul, null);
+            var var34: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
+            var10.addAreaAffectS(inf, var2, var25 * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(var34)) * rtCaptured.dmgMul, null);
         }
         return;
     });
@@ -836,6 +813,10 @@ if (var123 <= 0.0) {
                 var propsPower: Dynamic;
                 propsPower = get6.props.power;
                 var var149: Float;
+                var var34: libs.Rand;
+                var34 = null;
+                var var147: Bool;
+                var147 = false;
                 if (propsPower == null) {
                     var149 = 0.0;
                 } else {
@@ -846,56 +827,43 @@ if (var123 <= 0.0) {
                             var149 = cast(propsPower, Float);
                         case TBool:
                             var149 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var40):
-                            if (var40 != hl.types.ArrayBase) {
-                                if (var40 != String) {
-                                    var149 = 0.0;
+                        case TClass(Array):
+                            var var43: Array<Float>;
+                            var43 = propsPower;
+                            if (var43.length == 1) {
+                                if (var147 || Cdb.NO_RANDOM) {
+                                    var149 = var43[0];
                                 } else {
-                                    var var52: String = (propsPower == null ? null : Std.string(propsPower));
-                                    var149 = cast(Std.parseInt("0x" + var52.substr(1, 999)), Int);
+                                    var var165: Float = var43[0];
+                                    var var171: Float;
+                                    if (var34 == null) {
+                                        var171 = 0.9 + Math.random() * 0.20000000000000007;
+                                    } else {
+                                        var var176: Float = (var34.seed * 16807.0) % 2147483647.0;
+                                        var34.seed = var176;
+                                        var171 = 0.9 + ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    }
+                                    var var188: Float = var165 * var171;
+                                    var149 = (Type.typeof(var43[0]) == Type.ValueType.TInt ? Std.int((var188 > 0.0 ? var188 + 0.5 : (var188 < 0.0 ? var188 - 0.5 : 0.0))) : var188);
                                 }
                             } else {
-                                var var43: Array<Float>;
-                                var43 = propsPower;
-                                if (var43.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var165: Float;
-                                        var165 = var43[0];
-                                        var var171: Float;
-                                        if (null == null) {
-                                            var171 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var var176: Float;
-                                            var176 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var176;
-                                            var171 = 0.9 + ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var var188: Float;
-                                        var188 = var165 * var171;
-                                        var var201: Float = (Type.typeof(var43[0]) == Type.ValueType.TInt ? Std.int((var188 > 0.0 ? var188 + 0.5 : (var188 < 0.0 ? var188 - 0.5 : 0.0))) : var188);
-                                        var149 = var201;
-                                    } else {
-                                        var149 = var43[0];
-                                    }
+                                if (var147) {
+                                    var149 = (var43[0] + var43[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var149 = (var43[0] + var43[1]) * 0.5;
+                                    if (var34 == null) {
+                                        var var219: Float = var43[0];
+                                        var var225: Float = var43[1];
+                                        var149 = var219 + Math.random() * (var225 - var219);
                                     } else {
-                                        if (null == null) {
-                                            var var219: Float;
-                                            var219 = var43[0];
-                                            var149 = var219 + Math.random() * (var43[1] - var219);
-                                        } else {
-                                            var var235: Float;
-                                            var235 = var43[0];
-                                            var var243: Float;
-                                            var243 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var243;
-                                            var149 = var235 + ((Std.int(var243) & 1073741823) : Int) % 10007 / 10007.0 * (var43[1] - var235);
-                                        }
+                                        var var235: Float = var43[0];
+                                        var var243: Float = (var34.seed * 16807.0) % 2147483647.0;
+                                        var34.seed = var243;
+                                        var149 = var235 + ((Std.int(var243) & 1073741823) : Int) % 10007 / 10007.0 * (var43[1] - var235);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            var149 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                         default:
                             var149 = 0.0;
                     }
@@ -906,7 +874,8 @@ if (var123 <= 0.0) {
                 hero2 = pr.Game.ME.hero;
                 var var275: Int;
                 var275 = 0;
-                while (var275 < var274) {
+                var rtBound:Int = var274;
+                while (var275 < rtBound) {
                     var275++;
                     var create2: en.mob.S_HeroChicken;
                     create2 = (cast en.Mob.create(get4.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);

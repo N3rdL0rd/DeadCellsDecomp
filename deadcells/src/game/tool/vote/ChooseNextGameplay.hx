@@ -112,7 +112,8 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
             var var9: Array<String> = ([] : Array<String>);
             var keys2: { function hasNext(): Bool; function next(): String; } = mods2.keys();
             while (keys2.hasNext()) {
-                var9.push(keys2.next());
+                var sequenceValue = keys2.next();
+                var9.push(sequenceValue);
             }
             var var30: Int = var9.length + 1;
             if (var30 >= 0 && var30 < 128) {

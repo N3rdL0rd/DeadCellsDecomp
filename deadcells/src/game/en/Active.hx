@@ -2427,7 +2427,8 @@ class Active extends Entity {
             var var12: Array<Int> = ([] : Array<Int>);
             var keys2: { function hasNext(): Bool; function next(): Int; } = activeCells2.keys();
             while (keys2.hasNext()) {
-                var12.push(keys2.next());
+                var sequenceValue = keys2.next();
+                var12.push(sequenceValue);
             }
             var var33: Int = var12.length + 1;
             if (var33 >= 0 && var33 < 128) {

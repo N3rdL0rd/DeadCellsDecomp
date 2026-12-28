@@ -14139,7 +14139,8 @@ class Mob extends Entity {
             var var17: Array<Int> = ([] : Array<Int>);
             var keys2: { function hasNext(): Bool; function next(): Int; } = attackeds2.keys();
             while (keys2.hasNext()) {
-                var17.push(keys2.next());
+                var sequenceValue = keys2.next();
+                var17.push(sequenceValue);
             }
             var var250: Int = var17.length + 1;
             if (var250 >= 0 && var250 < 128) {

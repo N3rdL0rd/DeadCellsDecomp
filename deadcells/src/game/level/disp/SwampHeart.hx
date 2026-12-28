@@ -805,24 +805,10 @@ class SwampHeart extends BiomeDisp {
         var selector: Selector = new Selector(64, 285475008, Compare.Equal, null, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
         for (rect in rects) {
-            var rectWid: Int;
-            rectWid = rect.wid;
-            for (x in 0...rectWid) {
-                var rectHei: Int;
-                rectHei = rect.hei;
-                for (y in 0...rectHei) {
-                    var mapSeed: Int;
-                    mapSeed = this.level.map.seed;
-                    var var65: Float;
-                    var65 = x * scale;
-                    var var32: Float;
-                    var32 = y;
-                    var32 *= scale;
-                    var perlin2: Float;
-                    perlin2 = perlin.perlin(mapSeed, var65, var32, 4);
-                    var p: Float;
-                    p = (perlin2 + 1.0) * 0.5;
-                    if (p < threshold) {
+            for (x in 0...rect.wid) {
+                for (y in 0...rect.hei) {
+                    var perlin2: Float = (perlin.perlin(this.level.map.seed, x * scale, y * scale, 4) + 1.0) * 0.5;
+                    if (perlin2 < threshold) {
                         var px: Int;
                         px = (rect.x + x) * 24;
                         var py: Int;

@@ -33,7 +33,8 @@ class Cavern extends level.LevelStruct {
         var var157: Null<Int> = (userStory.counters.exists("metGardener") ? userStory.counters.get("metGardener") : 0);
         if (var157 == 1) {
             this.endNode = super.createCross(null).addBefore(this.endNode, null);
-            super.createExit("T_GardenerStage", null, null, null).set_parent(this.endNode);
+            var sequenceParent = this.endNode;
+            super.createExit("T_GardenerStage", null, null, null).set_parent(sequenceParent);
         }
         return this.nodes.get("start");
     }

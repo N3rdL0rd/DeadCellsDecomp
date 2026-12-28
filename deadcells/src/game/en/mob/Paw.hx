@@ -157,7 +157,7 @@ class Paw extends tool.Chain {
                             sprite2.updateTile();
                         }
                     }
-                    if (sprite2.groupName != "paw") {
+                    if ("paw" != sprite2.groupName) {
                         var94 = true;
                         sprite2.groupName = "paw";
                     }

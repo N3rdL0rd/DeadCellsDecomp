@@ -43,7 +43,7 @@ class EDBR_Richter extends EnterDookuBRCineBase {
             }
             var1 = var4.getRoomAt(boss.cx, boss.cy);
         }
-        this.heroWalkUntil(h, (var1.x + middleM.cx + 5) * 24, -1, 2.0, null);
+        this.heroWalkUntil(h, (var1.x + middleM.cx + 5) * 24, -1, (null : (Void -> Void)));
         return;
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -258,13 +258,7 @@ class EDBR_Richter extends EnterDookuBRCineBase {
         }, 700, null);
             this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
     
         }, 0, null);
             this.cm.__add(function(): Void {

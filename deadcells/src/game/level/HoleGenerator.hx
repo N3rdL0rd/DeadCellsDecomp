@@ -17,7 +17,6 @@ class HoleGenerator {
     public function build(wid: Int, hei: Int, density: Float, nholes: Int, seed: Int, maskGrid: Array<Bool>): Array<Bool> {
         var c: h2d.col.Voronoi.Cell;
         var cb: { var height: Float; var width: Float; var x: Float; var y: Float; };
-        var valid: Bool;
         this.initGrid(wid, hei);
         var rnd: Rand = new Rand(seed);
         var voronoi: h2d.col.Voronoi = new h2d.col.Voronoi(Const.VORONOI_EPSILON);
@@ -40,9 +39,10 @@ class HoleGenerator {
                 c = diagCells[var55];
                 var55++;
                 cb = c.getBbox();
-                if (!(cb.x <= 0.0) && !(cb.x + cb.width >= wid) && !(cb.y <= 0.0) && !(cb.y + cb.height >= hei)) {
-                    candidates.push(c);
+                if (cb.x <= 0.0 || cb.x + cb.width >= wid || cb.y <= 0.0 || cb.y + cb.height >= hei) {
+                    continue;
                 }
+                candidates.push(c);
             }
             Lib.shuffleArray((cast candidates : Array<Dynamic>), rnd.random);
             var var70: Int = wid * hei;
@@ -55,7 +55,7 @@ class HoleGenerator {
                 for (i in 0...tmpGrid.length) {
                     tmpGrid[i] = false;
                 }
-                valid = true;
+                var valid: Bool = true;
                 for (y in 0...hei) {
                     for (x in 0...wid) {
                         if (valid && c.pointIntersection(x + 0.5, y + 0.5) >= 0) {
@@ -75,8 +75,8 @@ class HoleGenerator {
                             }
                         }
                     }
+                    nholes--;
                 }
-                nholes--;
                 if (nholes <= 0) {
                     break;
                 }

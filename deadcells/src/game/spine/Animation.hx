@@ -956,7 +956,8 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
                 }
             }
         }
-        for (var40 in 0...frameCount) {
+        var sequenceLimit: Int = 0;
+        for (var40 in 0...sequenceLimit) {
             var var44: Array<Float>;
             var44 = ([] : Array<Float>);
             var14[var40] = var44;
@@ -1231,7 +1232,8 @@ class DrawOrderTimeline implements spine.Timeline {
                 }
             }
         }
-        for (var39 in 0...frameCount) {
+        var sequenceLimit: Int = 0;
+        for (var39 in 0...sequenceLimit) {
             var var43: Array<Int>;
             var43 = ([] : Array<Int>);
             var14[var39] = var43;

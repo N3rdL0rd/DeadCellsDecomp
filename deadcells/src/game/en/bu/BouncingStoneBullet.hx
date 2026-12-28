@@ -105,7 +105,7 @@ class BouncingStoneBullet extends en.Bullet {
                 pivot2.isUndefined = false;
             }
         }
-        if (spr2.groupName != "bouncingStone") {
+        if ("bouncingStone" != spr2.groupName) {
             spr2.groupName = "bouncingStone";
         }
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {

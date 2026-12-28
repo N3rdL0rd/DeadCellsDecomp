@@ -1013,10 +1013,9 @@ class LegendaryAltar extends en.Interactive {
                     if (e == null) {
                         var89 = 99999.0;
                     } else {
-                        var var96: Float;
-                        var96 = this.cx + this.xr - (e.cx + e.xr);
-                        var var109: Float;
-                        var109 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        var sequenceScale: Float = 0.020833333333333332;
+                        var var96: Float = this.cx + this.xr - (e.cx + e.xr);
+                        var var109: Float = this.cy + this.yr - sequenceScale * this.hei - (e.cy + e.yr - sequenceScale * e.hei);
                         var89 = var96 * var96 + var109 * var109;
                     }
                     var113 = var89 <= d2;

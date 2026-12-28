@@ -126,13 +126,7 @@ class BoilerRoomNavigation extends Process {
         var var130: Int = (var116 != 0 && var120 != 0 ? Std.int(10.0 * Math.sqrt(var116 * var116 + var120 * var120)) : 10 * (var116 + var120));
         if (var130 <= 15) {
             while (currentNode.parent != null) {
-                var currentNodeX: Int;
-                currentNodeX = currentNode.x;
-                var currentNodeY: Int;
-                currentNodeY = currentNode.y;
-                var cPoint: tool.CPoint;
-                cPoint = new tool.CPoint(currentNodeX, currentNode.y);
-                path.push(cPoint);
+                path.push(new tool.CPoint(currentNode.x, currentNode.y));
                 currentNode = currentNode.parent;
             }
         }
