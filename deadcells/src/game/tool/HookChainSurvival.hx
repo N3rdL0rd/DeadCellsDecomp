@@ -365,18 +365,14 @@ class HookChainSurvival extends Process {
                 grappling5.rotation = var105;
             }
         }
-        var cr: Null<Float>;
-        if (this.tensionOverride != null) {
-            cr = this.tensionOverride;
-        } else {
+        var cr: Null<Float> = this.tensionOverride != null ? this.tensionOverride : ({
             var var115: Float = (this.maxChainLength * this.ratio - this.grapplingWid) / (this.maxChainLength - this.grapplingWid);
-            cr = (var115 < 0.0 ? 0.0 : (var115 > 1.0 ? 1.0 : var115));
-        }
+            (var115 < 0.0 ? 0.0 : (var115 > 1.0 ? 1.0 : var115) : Float);
+        });
         var lastX: Float = 0.0;
         var lastY: Float = 0.0;
         var curve: Float = (1.0 - cast(cr, Float)) * this.maxChainLength * 0.3;
-        var partsLength: Int = this.parts.length;
-        for (i in 0...partsLength) {
+        for (i in 0...this.parts.length) {
             var cur: HSprite;
             cur = this.parts[i];
             var r: Float;
@@ -430,11 +426,13 @@ class HookChainSurvival extends Process {
                     var realHei2: Float;
                     realHei2 = curFrameData.realHei;
                     var34 = new h2d.col.IPoint();
-                    if (!cur.pivot.isUndefined && !cur.pivot.usingFactor) {
+                    var checkedPivot = cur.pivot;
+                    if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                         var34.x = -Std.int(cur.pivot.coordX + realX2);
                         var34.y = -Std.int(cur.pivot.coordY + realY2);
                     } else {
-                        if (!cur.pivot.isUndefined && cur.pivot.usingFactor) {
+                        var checkedPivot2 = cur.pivot;
+                        if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                             var34.x = -Std.int(realWid2 * cur.pivot.centerFactorX + realX2);
                             var34.y = -Std.int(realHei2 * cur.pivot.centerFactorY + realY2);
                         }
@@ -445,11 +443,13 @@ class HookChainSurvival extends Process {
                     var rawTileHeight: Float;
                     rawTileHeight = cur.rawTile.height;
                     var34 = new h2d.col.IPoint();
-                    if (!cur.pivot.isUndefined && !cur.pivot.usingFactor) {
+                    var checkedPivot3 = cur.pivot;
+                    if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                         var34.x = -Std.int(cur.pivot.coordX);
                         var34.y = -Std.int(cur.pivot.coordY);
                     } else {
-                        if (!cur.pivot.isUndefined && cur.pivot.usingFactor) {
+                        var checkedPivot4 = cur.pivot;
+                        if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                             var34.x = -Std.int(rawTileWidth * cur.pivot.centerFactorX);
                             var34.y = -Std.int(rawTileHeight * cur.pivot.centerFactorY);
                         }

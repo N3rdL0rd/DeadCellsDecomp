@@ -440,6 +440,7 @@ class GameCinematic extends Process {
     }
 
     public override function update(): Void {
+        var omitted: Null<Int> = null;
         super.update();
         this.cm.update(this.tmod);
         if (Main.ME.options.skipCinematics && this.onSkip != null && this.allowAutoSkipOption) {
@@ -447,52 +448,17 @@ class GameCinematic extends Process {
             this.destroyed = true;
         }
         if (pr.Game.ME.controller != null) {
-            var t: Float;
             if (this.onSkip != null) {
                 if (this.skipTip == null && !ui.Console.ME.flags.exists(ui.Console.HIDE_UI)) {
                     this.skipTip = new ControlLabel([16], GetText.inlineL113(Lang.t, "::key::(MAINTENU) Passer", { _key: "" }), false, null, false, null);
                     this.skipTip.alpha = 0.4;
                     Main.ME.root.addChildAt(this.skipTip, Const.ROOT_DP_MAX);
                 }
-                var controller4: tool.Controller.ControllerAccess;
-                controller4 = pr.Game.ME.controller;
-                var var164: Bool;
-                if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                    var parent2: tool.Controller;
-                    parent2 = controller4.parent;
-                    if (!parent2.padIsDown(parent2.get_bindings().padA[16]) && !parent2.padIsDown(parent2.get_bindings().padB[16]) && !parent2.padIsDown(parent2.get_bindings().padC[16])) {
-                        var var130: Int;
-                        var130 = parent2.get_bindings().primary[16];
-                        var var138: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var130 >= 0 ? hxd.Key.isDown(var130) : false);
-                        var var38: Bool;
-                        if (!var138) {
-                            var var142: Int;
-                            var142 = parent2.get_bindings().secondary[16];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var142 >= 0) {
-                                var38 = hxd.Key.isDown(var142);
-                            } else {
-                                var38 = false;
-                            }
-                        } else {
-                            var38 = true;
-                        }
-                        if (!var38) {
-                            var var154: Int;
-                            var154 = parent2.get_bindings().third[16];
-                            var var40: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var154 >= 0 ? hxd.Key.isDown(var154) : false);
-                            var164 = var40;
-                        } else {
-                            var164 = true;
-                        }
-                    } else {
-                        var164 = true;
-                    }
-                } else {
-                    var164 = false;
-                }
+                var controller4: tool.Controller.ControllerAccess = pr.Game.ME.controller;
+                var var164: Bool = controller4.isDown(16);
                 if (var164) {
                     this.skipFrames += this.tmod;
-                    t = 48.0;
+                    var t: Float = 48.0;
                     if (pr.Game.ME.hero != null) {
                         pr.Game.ME.curLevel.fx.longPress(pr.Game.ME.hero, 0.15, this.skipFrames / t, 33023);
                     }
@@ -505,122 +471,19 @@ class GameCinematic extends Process {
                 }
             }
             if (Answering.CURRENT != null) {
-                var answer: Answering;
-                answer = Answering.CURRENT;
-                var controller5: tool.Controller.ControllerAccess;
-                controller5 = pr.Game.ME.controller;
-                var var268: Bool;
-                if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-                    var parent3: tool.Controller;
-                    parent3 = controller5.parent;
-                    if (!parent3.padIsPressed(parent3.get_bindings().padA[11]) && !parent3.padIsPressed(parent3.get_bindings().padB[11]) && !parent3.padIsPressed(parent3.get_bindings().padC[11])) {
-                        var var229: Int;
-                        var229 = parent3.get_bindings().primary[11];
-                        var var239: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var229 >= 0 ? hxd.Key.isPressed(var229) : false);
-                        var var253: Bool;
-                        if (!var239) {
-                            var var243: Int;
-                            var243 = parent3.get_bindings().secondary[11];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var243 >= 0) {
-                                var253 = hxd.Key.isPressed(var243);
-                            } else {
-                                var253 = false;
-                            }
-                        } else {
-                            var253 = true;
-                        }
-                        if (!var253) {
-                            var var257: Int;
-                            var257 = parent3.get_bindings().third[11];
-                            var var267: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var257 >= 0 ? hxd.Key.isPressed(var257) : false);
-                            var268 = var267;
-                        } else {
-                            var268 = true;
-                        }
-                    } else {
-                        var268 = true;
-                    }
-                } else {
-                    var268 = false;
-                }
+                var answer: Answering = Answering.CURRENT;
+                var controller5: tool.Controller.ControllerAccess = pr.Game.ME.controller;
+                var var268: Bool = controller5.isPressed(11);
                 if (var268) {
                     answer.selectYes();
                 } else {
-                    var controller2: tool.Controller.ControllerAccess;
-                    controller2 = pr.Game.ME.controller;
-                    var var351: Bool;
-                    if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                        var parent4: tool.Controller;
-                        parent4 = controller2.parent;
-                        if (!parent4.padIsPressed(parent4.get_bindings().padA[13]) && !parent4.padIsPressed(parent4.get_bindings().padB[13]) && !parent4.padIsPressed(parent4.get_bindings().padC[13])) {
-                            var var314: Int;
-                            var314 = parent4.get_bindings().primary[13];
-                            var var324: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var314 >= 0 ? hxd.Key.isPressed(var314) : false);
-                            var var337: Bool;
-                            if (!var324) {
-                                var var328: Int;
-                                var328 = parent4.get_bindings().secondary[13];
-                                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var328 >= 0) {
-                                    var337 = hxd.Key.isPressed(var328);
-                                } else {
-                                    var337 = false;
-                                }
-                            } else {
-                                var337 = true;
-                            }
-                            if (!var337) {
-                                var var341: Int;
-                                var341 = parent4.get_bindings().third[13];
-                                var var49: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var341 >= 0 ? hxd.Key.isPressed(var341) : false);
-                                var351 = var49;
-                            } else {
-                                var351 = true;
-                            }
-                        } else {
-                            var351 = true;
-                        }
-                    } else {
-                        var351 = false;
-                    }
+                    var controller2: tool.Controller.ControllerAccess = pr.Game.ME.controller;
+                    var var351: Bool = controller2.isPressed(13);
                     if (var351) {
                         answer.selectNo();
                     } else {
-                        var controller3: tool.Controller.ControllerAccess;
-                        controller3 = pr.Game.ME.controller;
-                        var var434: Bool;
-                        if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                            var parent5: tool.Controller;
-                            parent5 = controller3.parent;
-                            if (!parent5.padIsPressed(parent5.get_bindings().padA[14]) && !parent5.padIsPressed(parent5.get_bindings().padB[14]) && !parent5.padIsPressed(parent5.get_bindings().padC[14])) {
-                                var var397: Int;
-                                var397 = parent5.get_bindings().primary[14];
-                                var var407: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var397 >= 0 ? hxd.Key.isPressed(var397) : false);
-                                var var420: Bool;
-                                if (!var407) {
-                                    var var411: Int;
-                                    var411 = parent5.get_bindings().secondary[14];
-                                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var411 >= 0) {
-                                        var420 = hxd.Key.isPressed(var411);
-                                    } else {
-                                        var420 = false;
-                                    }
-                                } else {
-                                    var420 = true;
-                                }
-                                if (!var420) {
-                                    var var424: Int;
-                                    var424 = parent5.get_bindings().third[14];
-                                    var var51: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var424 >= 0 ? hxd.Key.isPressed(var424) : false);
-                                    var434 = var51;
-                                } else {
-                                    var434 = true;
-                                }
-                            } else {
-                                var434 = true;
-                            }
-                        } else {
-                            var434 = false;
-                        }
+                        var controller3: tool.Controller.ControllerAccess = pr.Game.ME.controller;
+                        var var434: Bool = controller3.isPressed(14);
                         if (var434 && answer.hasSelection()) {
                             this.cm.signal("next");
                             answer.validate();
@@ -630,78 +493,11 @@ class GameCinematic extends Process {
             } else {
                 var var612: Bool;
                 if (!this.cd.fastCheck.exists(37748736)) {
-                    var controller6: tool.Controller.ControllerAccess;
-                    controller6 = pr.Game.ME.controller;
-                    var var526: Bool;
-                    if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
-                        var parent6: tool.Controller;
-                        parent6 = controller6.parent;
-                        if (!parent6.padIsPressed(parent6.get_bindings().padA[14]) && !parent6.padIsPressed(parent6.get_bindings().padB[14]) && !parent6.padIsPressed(parent6.get_bindings().padC[14])) {
-                            var var487: Int;
-                            var487 = parent6.get_bindings().primary[14];
-                            var var497: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var487 >= 0 ? hxd.Key.isPressed(var487) : false);
-                            var var511: Bool;
-                            if (!var497) {
-                                var var501: Int;
-                                var501 = parent6.get_bindings().secondary[14];
-                                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var501 >= 0) {
-                                    var511 = hxd.Key.isPressed(var501);
-                                } else {
-                                    var511 = false;
-                                }
-                            } else {
-                                var511 = true;
-                            }
-                            if (!var511) {
-                                var var515: Int;
-                                var515 = parent6.get_bindings().third[14];
-                                var var525: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var515 >= 0 ? hxd.Key.isPressed(var515) : false);
-                                var526 = var525;
-                            } else {
-                                var526 = true;
-                            }
-                        } else {
-                            var526 = true;
-                        }
-                    } else {
-                        var526 = false;
-                    }
+                    var controller6: tool.Controller.ControllerAccess = pr.Game.ME.controller;
+                    var var526: Bool = controller6.isPressed(14);
                     if (!var526) {
-                        var controller7: tool.Controller.ControllerAccess;
-                        controller7 = pr.Game.ME.controller;
-                        if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
-                            var parent7: tool.Controller;
-                            parent7 = controller7.parent;
-                            if (!parent7.padIsPressed(parent7.get_bindings().padA[16]) && !parent7.padIsPressed(parent7.get_bindings().padB[16]) && !parent7.padIsPressed(parent7.get_bindings().padC[16])) {
-                                var var573: Int;
-                                var573 = parent7.get_bindings().primary[16];
-                                var var583: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var573 >= 0 ? hxd.Key.isPressed(var573) : false);
-                                var var597: Bool;
-                                if (!var583) {
-                                    var var587: Int;
-                                    var587 = parent7.get_bindings().secondary[16];
-                                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var587 >= 0) {
-                                        var597 = hxd.Key.isPressed(var587);
-                                    } else {
-                                        var597 = false;
-                                    }
-                                } else {
-                                    var597 = true;
-                                }
-                                if (!var597) {
-                                    var var601: Int;
-                                    var601 = parent7.get_bindings().third[16];
-                                    var var611: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var601 >= 0 ? hxd.Key.isPressed(var601) : false);
-                                    var612 = var611;
-                                } else {
-                                    var612 = true;
-                                }
-                            } else {
-                                var612 = true;
-                            }
-                        } else {
-                            var612 = false;
-                        }
+                        var controller7: tool.Controller.ControllerAccess = pr.Game.ME.controller;
+                        var612 = controller7.isPressed(16);
                     } else {
                         var612 = true;
                     }
@@ -709,8 +505,7 @@ class GameCinematic extends Process {
                     var612 = false;
                 }
                 if (var612) {
-                    var skipped: Int;
-                    skipped = 0;
+                    var skipped: Int = 0;
                     for (e in Saying.ALL) {
                         if (!e.destroyed && !(e.charId >= e.chars.length - 1)) {
                             if (e.skip() <= 3.0) {
@@ -718,12 +513,9 @@ class GameCinematic extends Process {
                             } else {
                                 skipped = 1;
                             }
-                            var cd2: Cooldown;
-                            cd2 = this.cd;
-                            var var641: Float;
-                            var641 = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-                            var var61: CdInst;
-                            var61 = cd2._getCdObject(37748736);
+                            var cd2: Cooldown = this.cd;
+                            var var641: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
+                            var var61: CdInst = cd2._getCdObject(37748736);
                             if (var61 != null && var641 < var61.frames && false) {
                                 continue;
                             }
@@ -742,12 +534,11 @@ class GameCinematic extends Process {
                                     cd2.cdList.push(new CdInst(37748736, var641));
                                 }
                             }
-                            if (null != null) {
+                            if (omitted != null) {
                                 if (var641 <= 0.0) {
                                     (null : () -> Dynamic)();
                                 } else {
-                                    var var661: CdInst;
-                                    var661 = cd2._getCdObject(37748736);
+                                    var var661: CdInst = cd2._getCdObject(37748736);
                                     if (var661 == null) {
                                         throw 'cannot bind onComplete(${37748736}): cooldown ${37748736} isn\'t running';
                                     }
@@ -759,17 +550,14 @@ class GameCinematic extends Process {
                     if (skipped == 0 || skipped >= 2) {
                         var var687: Bool;
                         if (pr.Game.ME.hero != null) {
-                            var hero2: en.Hero;
-                            hero2 = pr.Game.ME.hero;
+                            var hero2: en.Hero = pr.Game.ME.hero;
                             var687 = hero2.life > 0 && !hero2.destroyed;
                         } else {
                             var687 = false;
                         }
                         if (var687) {
-                            var heroCd: tool.Cooldown;
-                            heroCd = pr.Game.ME.hero.cd;
                             var var701: Float;
-                            heroCd._setF(538968064, 0.1 * pr.Game.ME.hero.cd.baseFps, false);
+                            pr.Game.ME.hero.cd._setF(538968064, 0.1 * pr.Game.ME.hero.cd.baseFps, false);
                         }
                         this.cm.signal("next");
                     }

@@ -500,10 +500,9 @@ class SpineContent extends hxd.impl.Serializable.Primitive {
         if (this.indexCount <= 0) {
             return;
         }
-        if (!(this.verticesCount > this.uploadedVertices) && !(this.indexCount > this.uploadedIndices) && this.buffer != null && this.indexes != null && !this.buffer.isDisposed() && !this.indexes.isDisposed()) {
-            this.buffer.uploadVector(this.vertex, 0, Std.int(this.verticesCount / 8.0));
-            this.indexes.upload(this.index, 0, this.indexCount);
-        } else {
+        var vertexOverflow: Bool = this.verticesCount > this.uploadedVertices;
+        var indexOverflow: Bool = this.indexCount > this.uploadedIndices;
+        if (vertexOverflow || indexOverflow || this.buffer == null || this.indexes == null || this.buffer.isDisposed() || this.indexes.isDisposed()) {
             if (this.buffer != null && !this.buffer.isDisposed()) {
                 this.buffer.dispose();
             }
@@ -511,6 +510,9 @@ class SpineContent extends hxd.impl.Serializable.Primitive {
                 this.indexes.dispose();
             }
             this.alloc(h3d.Engine.CURRENT);
+        } else {
+            this.buffer.uploadVector(this.vertex, 0, Std.int(this.verticesCount / 8.0));
+            this.indexes.upload(this.index, 0, this.indexCount);
         }
         engine.renderIndexed(this.buffer, this.indexes, 0, Std.int(this.indexCount / 3.0));
     }

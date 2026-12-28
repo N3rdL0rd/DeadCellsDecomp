@@ -782,6 +782,7 @@ class ReplaceItem extends Process {
     }
 
     public function noValidationFeedback(): Void {
+        var self = this;
         var cd2: Cooldown = this.cd;
         var var26: Float = 0.5 * this.cd.baseFps;
         var var10: Bool;
@@ -804,7 +805,7 @@ class ReplaceItem extends Process {
         if (var2 == null) {
             var2 = 0.0;
         }
-        var circleLeft: HSprite = new HSprite(Assets.fx, "fxHalo");
+        var circleLeft: HSprite = new HSprite(Assets.fx, "fxHalo", 0);
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(circleLeft);
@@ -822,11 +823,10 @@ class ReplaceItem extends Process {
         circleLeft.scaleX = 0.0;
         circleLeft.posChanged = true;
         circleLeft.scaleY = 0.0;
-        var arg0Wrapper: h2d.Layers = this.wrapper;
-        var var20: Int = this.wrapper.getChildIndex(this.arrowLeft) - 1;
-        arg0Wrapper.addChildAt(circleLeft, var20);
-        var arrowLeftX: Float = this.arrowLeft.x;
-        var arrowLeftY: Float = this.arrowLeft.y;
+        var arg0Wrapper: h2d.Layers = self.wrapper;
+        arg0Wrapper.addChildAt(circleLeft, (self.wrapper.getChildIndex(self.arrowLeft) - 1));
+        var arrowLeftX: Float = self.arrowLeft.x;
+        var arrowLeftY: Float = self.arrowLeft.y;
         circleLeft.posChanged = true;
         circleLeft.x = arrowLeftX;
         circleLeft.posChanged = true;
@@ -839,7 +839,7 @@ class ReplaceItem extends Process {
         if (var52 == null) {
             var52 = 0.0;
         }
-        var circleRight: HSprite = new HSprite(Assets.fx, "fxHalo");
+        var circleRight: HSprite = new HSprite(Assets.fx, "fxHalo", 0);
         var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(circleRight);
@@ -857,16 +857,52 @@ class ReplaceItem extends Process {
         circleRight.scaleX = 0.0;
         circleRight.posChanged = true;
         circleRight.scaleY = 0.0;
-        var arg0Wrapper2: h2d.Layers = this.wrapper;
-        var var74: Int = this.wrapper.getChildIndex(this.arrowLeft) - 1;
-        arg0Wrapper2.addChildAt(circleRight, var74);
-        var arrowRightX: Float = this.arrowRight.x;
-        var arrowRightY: Float = this.arrowRight.y;
+        var arg0Wrapper2: h2d.Layers = self.wrapper;
+        arg0Wrapper2.addChildAt(circleRight, (self.wrapper.getChildIndex(self.arrowLeft) - 1));
+        var arrowRightX: Float = self.arrowRight.x;
+        var arrowRightY: Float = self.arrowRight.y;
         circleRight.posChanged = true;
         circleRight.x = arrowRightX;
         circleRight.posChanged = true;
         circleRight.y = arrowRightY;
-        this.createChildProcess((__lam0: Pkg_libs_Process) -> __anon_37399(__ClosureCtx_24240.Ctx(this, circleLeft, circleRight), __lam0), (__lam0: Pkg_libs_Process) -> __anon_37400(__ClosureCtx_24242.Ctx(circleLeft, circleRight), __lam0), null);
+        self.createChildProcess(function(__lam0: Pkg_libs_Process): Void {
+            var var2: HSprite = circleLeft;
+            var2.alpha -= 0.075 * self.tmod;
+            var var11: HSprite = circleRight;
+            var11.alpha -= 0.075 * self.tmod;
+            var var18: HSprite = circleLeft;
+            var var24: Float = var18.scaleX + 0.1 * self.tmod;
+            var18.posChanged = true;
+            var18.scaleX = var24;
+            var var25: HSprite = circleLeft;
+            var var31: Float = var25.scaleY + 0.1 * self.tmod;
+            var25.posChanged = true;
+            var25.scaleY = var31;
+            var var33: HSprite = circleRight;
+            var var39: Float = var33.scaleX + 0.1 * self.tmod;
+            var33.posChanged = true;
+            var33.scaleX = var39;
+            var var41: HSprite = circleRight;
+            var var47: Float = var41.scaleY + 0.1 * self.tmod;
+            var41.posChanged = true;
+            var41.scaleY = var47;
+            var alpha2: Float = circleLeft.alpha;
+            if (!(0.0 >= alpha2)) {
+                var alpha3: Float = circleRight.alpha;
+                if (alpha3 <= 0.0) {
+                    __lam0.destroyed = true;
+                }
+            } else {
+                __lam0.destroyed = true;
+            }
+        }, function(__lam0: Pkg_libs_Process): Void {
+            if (circleLeft != null && circleLeft.parent != null) {
+                circleLeft.parent.removeChild(circleLeft);
+            }
+            if (circleRight != null && circleRight.parent != null) {
+                circleRight.parent.removeChild(circleRight);
+            }
+        }, null);
     }, i * 0.15);
         }
     }

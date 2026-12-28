@@ -21,8 +21,6 @@ import ui.Text;
 
 class EnterRoomDeathBoss extends GameCinematic {
     public function new(hero: en.Hero) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         super();
         var game: pr.Game = pr.Game.ME;
         var boss: en.mob.boss.death.Death = (cast hero._level.boss : en.mob.boss.death.Death);
@@ -39,44 +37,48 @@ class EnterRoomDeathBoss extends GameCinematic {
             var fxDeath: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath);
             var var23: Null<Float> = 0.5;
             var var24: Null<Float> = 0.5;
+            var smooth1: Null<Bool> = null;
+            var parent1: h2d.Object<Dynamic> = null;
             if (var24 == null) {
                 var24 = 0.0;
             }
             if (var23 == null) {
                 var23 = 0.0;
             }
-            var hSprite: HSprite = new HSprite(fxDeath, "AdeleShadow_background");
-            if (__dcNp != null) {
-                __dcNp.addChild(hSprite);
+            var hSprite: HSprite = new HSprite(fxDeath, "AdeleShadow_background", 0);
+            if (parent1 != null) {
+                parent1.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = cast(var23, Float);
             pivot2.centerFactorY = cast(var24, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (__dcNs != null) {
-                hSprite.smooth = __dcNs;
+            if (smooth1 != null) {
+                hSprite.smooth = smooth1;
             }
             var shadowSprBack: HSprite = hSprite;
             var var103: Null<Float> = 0.5;
             var var36: Null<Float> = 0.5;
+            var smooth2: Null<Bool> = null;
+            var parent2: h2d.Object<Dynamic> = null;
             if (var36 == null) {
                 var36 = 0.0;
             }
             if (var103 == null) {
                 var103 = 0.0;
             }
-            var hSprite2: HSprite = new HSprite(fxDeath, "AdeleShadow_foreground");
-            if (__dcNp != null) {
-                __dcNp.addChild(hSprite2);
+            var hSprite2: HSprite = new HSprite(fxDeath, "AdeleShadow_foreground", 0);
+            if (parent2 != null) {
+                parent2.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
             pivot3.centerFactorX = cast(var103, Float);
             pivot3.centerFactorY = cast(var36, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (__dcNs != null) {
-                hSprite2.smooth = __dcNs;
+            if (smooth2 != null) {
+                hSprite2.smooth = smooth2;
             }
             var shadowSprFront: HSprite = hSprite2;
             pr.Game.ME.curLevel.scroller.addChildAt(shadowSprBack, Const.DP_BACKGROUND);
@@ -90,8 +92,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             var name: String = langT.get(boss._infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var var141: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var149: Int = Std.int(var141 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+            var var149: Int = Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var149;
             var var155: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -360,12 +361,11 @@ class EnterRoomDeathBoss extends GameCinematic {
             this.cm.__add(function() {
         
         var viewport2: Viewport = boss._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
         
         
         
 
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
+        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
     

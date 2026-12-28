@@ -95,17 +95,23 @@ class LevelCard {
     }
 
     public function getLevelCardObject(width: Int, height: Int, scale: Float, locked: Bool, showTitle: Bool): h2d.Object<Dynamic> {
+        inline function setX(o: Text, v: Float): Void {
+            o.posChanged = true;
+            o.x = v;
+        }
+        inline function setY(o: Text, v: Float): Void {
+            o.posChanged = true;
+            o.y = v;
+        }
         var levelCard: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
         var var9: Int = LevelCard.CARD_MAX_WIDTH;
         var var11: Int = LevelCard.CARD_MAX_HEIGHT;
-        var levelLogoBitmapTile: h2d.Tile = this.levelLogoBitmap.tile;
-        var var14: Int = (width < var9 ? width : var9);
-        var var15: Int = (height < var11 ? height : var11);
-        levelLogoBitmapTile.setSize(var14, var15);
+        this.levelLogoBitmap.tile.setSize(((width < var9 ? width : var9)), (height < var11 ? height : var11));
         levelCard.addChild(this.levelLogoBitmap);
         if (locked) {
-            var bg: HSprite = new HSprite(Assets.ui, "walterWhite");
+            var zzSmooth1: Null<Bool> = null;
             var zzParent1: h2d.Object<Dynamic> = null;
+            var bg: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
             if (zzParent1 != null) {
                 zzParent1.addChild(bg);
             }
@@ -114,7 +120,6 @@ class LevelCard {
             bgPivot.centerFactorY = 0.0;
             bgPivot.usingFactor = true;
             bgPivot.isUndefined = false;
-            var zzSmooth1: Null<Bool> = null;
             if (zzSmooth1 != null) {
                 bg.smooth = zzSmooth1;
             }
@@ -128,7 +133,7 @@ class LevelCard {
             if (var30 == null) {
                 var30 = 1.0;
             }
-            var15 = Std.int(cast(var30, Float) * 255.0) << 24 | 0;
+            var var15: Int = Std.int(cast(var30, Float) * 255.0) << 24 | 0;
             bgColor.x = (var15 >> 16 & 255) / 255.0;
             bgColor.y = (var15 >> 8 & 255) / 255.0;
             bgColor.z = (var15 & 255) / 255.0;
@@ -159,7 +164,7 @@ class LevelCard {
             var m: h3d.Matrix = new h3d.Matrix();
             m.identity();
             m.colorSaturate(-1.0);
-            var greyFilter: h2d.filter.ColorMatrix = new h2d.filter.ColorMatrix(m);
+            var lockedFilter: h2d.filter.ColorMatrix = new h2d.filter.ColorMatrix(m);
             m = new h3d.Matrix();
             m.identity();
             m.colorSaturate(-1.0);
@@ -167,9 +172,9 @@ class LevelCard {
             m._41 += 0.03137254901960784;
             m._42 += 0.1411764705882353;
             m._43 += 0.38823529411764707;
-            var blueFilter: h2d.filter.ColorMatrix = new h2d.filter.ColorMatrix(m);
-            frame.set_filter(greyFilter);
-            this.levelLogoBitmap.set_filter(blueFilter);
+            var logoFilter: h2d.filter.ColorMatrix = new h2d.filter.ColorMatrix(m);
+            frame.set_filter(lockedFilter);
+            this.levelLogoBitmap.set_filter(logoFilter);
         } else {
             if (showTitle) {
                 var var39: Null<Int>;
@@ -188,6 +193,7 @@ class LevelCard {
                     var39 = 0;
                 }
                 var nameBg: HSprite;
+                var zzSmooth2: Null<Bool> = null;
                 nameBg = new HSprite(Assets.ui, "worldMapFrameRamp", var39);
                 var zzParent2: h2d.Object<Dynamic> = null;
                 if (zzParent2 != null) {
@@ -199,7 +205,6 @@ class LevelCard {
                 nameBgPivot.centerFactorY = cast(var123, Float);
                 nameBgPivot.usingFactor = true;
                 nameBgPivot.isUndefined = false;
-                var zzSmooth2: Null<Bool> = null;
                 if (zzSmooth2 != null) {
                     nameBg.smooth = zzSmooth2;
                 }
@@ -214,32 +219,16 @@ class LevelCard {
                 levelName.set_textAlign(h2d.Align.MultilineCenter);
                 levelName.maxWidthWanted = width * 0.7;
                 levelName.onResize();
-                var var160: Float;
-                var160 = Std.int(levelName.get_textWidth() * levelName.scaleX);
-                if (width * 0.9 < var160) {
-                    var levelNameScaleX: Float;
-                    levelNameScaleX = levelName.scaleX;
-                    var var166: Float;
-                    var166 = levelName.get_textWidth() * levelName.scaleX;
+                if (Std.int(levelName.get_textWidth() * levelName.scaleX) > width * 0.9) {
                     var var171: Float;
-                    var171 = levelNameScaleX * (width * 0.9 / Std.int(var166));
+                    var171 = levelName.scaleX * (width * 0.9 / Std.int((levelName.get_textWidth() * levelName.scaleX)));
                     levelName.posChanged = true;
                     levelName.scaleX = var171;
                     levelName.posChanged = true;
                     levelName.scaleY = var171;
                 }
-                var var177: Float;
-                var177 = levelName.get_textWidth() * levelName.scaleX;
-                var var185: Float;
-                var185 = width * 0.5 - Std.int(var177) * 0.5;
-                levelName.posChanged = true;
-                levelName.x = var185;
-                var var190: Float;
-                var190 = levelName.get_textHeight() * levelName.scaleY;
-                var var198: Float;
-                var198 = height * 0.75 - Std.int(var190) * 0.5;
-                levelName.posChanged = true;
-                levelName.y = var198;
+                setX(levelName, width * 0.5 - Std.int((levelName.get_textWidth() * levelName.scaleX)) * 0.5);
+                setY(levelName, height * 0.75 - Std.int((levelName.get_textHeight() * levelName.scaleY)) * 0.5);
                 levelCard.addChild(levelName);
             }
         }

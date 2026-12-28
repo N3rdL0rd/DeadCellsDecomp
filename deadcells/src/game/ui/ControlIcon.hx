@@ -112,33 +112,21 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public function setKey(id: tool.MainKey): Void {
-        var w: Int;
-        var col: Int;
-        var icon: h2d.Graphics;
-        var tf: Text;
+        inline function setY(o: h2d.Object<Dynamic>, v: Float): Void {
+            o.posChanged = true;
+            o.y = v;
+        }
+        inline function fmax(a: Float, b: Float): Float {
+            return a < b ? b : a;
+        }
+        inline function setX(o: h2d.Object<Dynamic>, v: Float): Void {
+            o.posChanged = true;
+            o.x = v;
+        }
         var var34: String;
-        var var27: Int;
-        var var15: Float;
-        var var17: Float;
-        var tf1: h2d.Text;
-        var keyName2: String;
-        var var112: Int;
-        var var22: Int;
-        var leftName: String;
-        var rightName: String;
-        var middleName: String;
-        var assetsUi: SpriteLib;
-        var tileGroup: h2d.TileGroup;
-        var tile2: h2d.Tile;
-        var width2: Int;
-        var tile3: h2d.Tile;
-        var var163: Float;
-        var tile4: h2d.Tile;
-        var pixelScale: Float;
         super.removeChildren();
         this.id = id;
-        this.height = 0.0;
-        this.width = 0.0;
+        this.width = this.height = 0.0;
         this.posChanged = true;
         this.scaleX = 1.0;
         this.posChanged = true;
@@ -166,20 +154,20 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     if (padKeyA == null) {
                         return;
                     }
-                    w = 12;
-                    col = 6582165;
-                    icon = new h2d.Graphics(this);
+                    var w: Int = 12;
+                    var col: Int = 6582165;
+                    var icon: h2d.Graphics = new h2d.Graphics(this);
                     icon.beginFill(Color.brightnessInt(col, -0.4));
                     icon.drawCircle(w * 0.5, w * 0.5 + 2.0, w * 0.5);
                     icon.beginFill(col);
                     icon.drawCircle(w * 0.5, w * 0.5, w * 0.5);
                     icon.beginFill(16777215, 0.1);
                     icon.drawCircle(w * 0.3, w * 0.3, w * 0.25);
-                    tf = new Text(this, null, null);
+                    var tf: Text = new Text(this, null, null);
                     if (padKeyA == null) {
                         var34 = "?";
                     } else {
-                        var27 = cast(padKeyA, Int);
+                        var var27: Int = cast(padKeyA, Int);
                         var34 = switch (var27) {
                             case 12: "UP";
                             case 13: "DOWN";
@@ -189,20 +177,9 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                         }
                     }
                     tf.set_text(var34);
-                    var15 = w * 0.5 - tf.get_textWidth() * tf.scaleX * 0.5;
-                    tf.posChanged = true;
-                    tf.x = var15;
-                    var15 = this.y + w * 0.5 - tf.get_textHeight() * tf.scaleY * 0.5;
-                    tf.posChanged = true;
-                    tf.y = var15;
-                    var15 = tf.get_textWidth() * tf.scaleX;
-                    var17 = w;
-                    if (var17 < var15) {
-                        var17 = var15;
-                    } else {
-                        var17 = w;
-                    }
-                    this.width = var17;
+                    setX(tf, w * 0.5 - tf.get_textWidth() * tf.scaleX * 0.5);
+                    setY(tf, this.y + w * 0.5 - tf.get_textHeight() * tf.scaleY * 0.5);
+                    this.width = fmax(w, tf.get_textWidth() * tf.scaleX);
                     this.height = w;
                     icon.posChanged = true;
                     icon.x = this.width * -this.xr;
@@ -216,26 +193,22 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     if (code == null) {
                         return;
                     }
-                    tf1 = new h2d.Text(Assets.buttonFont, null);
+                    var tf1: h2d.Text = new h2d.Text(Assets.buttonFont, null);
                     tf1.set_textColor(0);
-                    keyName2 = Options.keyName(cast(code, Int));
+                    var keyName2: String = Options.keyName(cast(code, Int));
                     tf1.set_text(keyName2);
                     tf1.posChanged = true;
                     tf1.scaleX = 1.0;
                     tf1.posChanged = true;
                     tf1.scaleY = 1.0;
-                    var112 = Math.ceil(tf1.get_textWidth() * tf1.scaleX) + 4;
-                    var22 = 16;
-                    this.width = (var112 > 16 ? var112 : 16);
+                    var var112: Int = Math.ceil(tf1.get_textWidth() * tf1.scaleX) + 4;
+                    this.width = ((var112 > 16 ? var112 : 16) : Int);
                     this.height = 16.0;
-                    var22 = Std.int((this.width - tf1.get_textWidth() * tf1.scaleX) * 0.5);
-                    tf1.posChanged = true;
-                    tf1.x = var22;
-                    leftName = "keyboardLeft";
-                    rightName = "keyboardRight";
-                    middleName = "keyboardTile";
-                    var22 = Main.ME.options.controlIconsType;
-                    if (var22 == 1) {
+                    setX(tf1, Std.int((this.width - tf1.get_textWidth() * tf1.scaleX) * 0.5));
+                    var leftName: String = "keyboardLeft";
+                    var rightName: String = "keyboardRight";
+                    var middleName: String = "keyboardTile";
+                    if (Main.ME.options.controlIconsType == 1) {
                         leftName = "new_" + leftName;
                         rightName = "new_" + rightName;
                         middleName = "new_" + middleName;
@@ -246,19 +219,19 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                             middleName = "big_" + middleName;
                         }
                     }
-                    assetsUi = Assets.ui;
+                    var assetsUi: SpriteLib = Assets.ui;
                     if (assetsUi.pages.length > 1) {
                         throw "Cannot access tile when there is multiple pages";
                     }
-                    tileGroup = new h2d.TileGroup(assetsUi.pages[0], this);
-                    tile2 = Assets.ui.getTile(leftName, 0, cast 0, cast 0, null);
+                    var tileGroup: h2d.TileGroup = new h2d.TileGroup(assetsUi.pages[0], this);
+                    var tile2: h2d.Tile = Assets.ui.getTile(leftName, 0, 0, 0);
                     tileGroup.content.addTransform(0, 0, 1.0, 1.0, 0.0, tileGroup.curColor, tile2);
-                    width2 = Std.int(this.width);
-                    tile3 = Assets.ui.getTile(rightName, 0, cast 1, cast 0, null);
+                    var width2: Int = Std.int(this.width);
+                    var tile3: h2d.Tile = Assets.ui.getTile(rightName, 0, 1, 0);
                     tileGroup.content.addTransform(width2, 0, 1.0, 1.0, 0.0, tileGroup.curColor, tile3);
                     if (this.width > 16.0) {
-                        var163 = this.width - 16.0;
-                        tile4 = Assets.ui.getTile(middleName);
+                        var var163: Float = this.width - 16.0;
+                        var tile4: h2d.Tile = Assets.ui.getTile(middleName);
                         tileGroup.content.addTransform(8, 0, var163, 1.0, 0.0, tileGroup.curColor, tile4);
                     }
                     super.addChild(tf1);
@@ -272,7 +245,7 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     tf1.y -= this.height * this.yr;
                     this.width *= this.get_pixelScale();
                     this.height *= this.get_pixelScale();
-                    pixelScale = this.get_pixelScale();
+                    var pixelScale: Float = this.get_pixelScale();
                     this.posChanged = true;
                     this.scaleX = pixelScale;
                     this.posChanged = true;

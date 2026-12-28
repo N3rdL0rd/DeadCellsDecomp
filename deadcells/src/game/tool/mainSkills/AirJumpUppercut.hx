@@ -68,116 +68,15 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
     }
 
     public override function isUsingInputs(): Bool {
-        var heroController: tool.Controller.ControllerAccess;
-        var var4: Int;
         if (super.isUsingInputs()) {
-            heroController = this.hero.controller;
-            var4 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-        } else {
-            return false;
+            var heroController: tool.Controller.ControllerAccess = this.hero.controller;
+            var var4: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var movementSticks: Array<Int> = heroController.getMovementSticks(true);
+            var leftDeadZone2: Null<Float> = heroController.leftDeadZone;
+            var var54: Float = heroController.axisValue(12, 10, movementSticks, leftDeadZone2, var4);
+            return var54 > 0.0;
         }
-        var movementSticks: Array<Int> = heroController.getMovementSticks(true);
-        var leftDeadZone2: Null<Float> = heroController.leftDeadZone;
-        var var54: Float;
-        if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
-            var parent3: tool.Controller = heroController.parent;
-            var var21: Int = parent3.get_bindings().primary[12];
-            var var62: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var21 >= 0 ? hxd.Key.isDown(var21) : false);
-            var var26: Bool;
-            if (!var62) {
-                var var66: Int;
-                var66 = parent3.get_bindings().secondary[12];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var66 >= 0) {
-                    var26 = hxd.Key.isDown(var66);
-                } else {
-                    var26 = false;
-                }
-            } else {
-                var26 = true;
-            }
-            var var28: Bool;
-            if (!var26) {
-                var var78: Int;
-                var78 = parent3.get_bindings().third[12];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var78 >= 0) {
-                    var28 = hxd.Key.isDown(var78);
-                } else {
-                    var28 = false;
-                }
-            } else {
-                var28 = true;
-            }
-            if (!(!var28 && !parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12])) || parent3.padIsDown(parent3.get_bindings().padC[12])) {
-                var54 = -1.0 * var4;
-            } else {
-                var parent2: tool.Controller;
-                parent2 = heroController.parent;
-                var var117: Int;
-                var117 = parent2.get_bindings().primary[10];
-                var var127: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var117 >= 0 ? hxd.Key.isDown(var117) : false);
-                var var31: Bool;
-                if (!var127) {
-                    var var131: Int;
-                    var131 = parent2.get_bindings().secondary[10];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var131 >= 0) {
-                        var31 = hxd.Key.isDown(var131);
-                    } else {
-                        var31 = false;
-                    }
-                } else {
-                    var31 = true;
-                }
-                var var33: Bool;
-                if (!var31) {
-                    var var143: Int;
-                    var143 = parent2.get_bindings().third[10];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var143 >= 0) {
-                        var33 = hxd.Key.isDown(var143);
-                    } else {
-                        var33 = false;
-                    }
-                } else {
-                    var33 = true;
-                }
-                if (!(!var33 && !parent2.padIsDown(parent2.get_bindings().padA[10]) && !parent2.padIsDown(parent2.get_bindings().padB[10])) || parent2.padIsDown(parent2.get_bindings().padC[10])) {
-                    var54 = 1.0 * var4;
-                } else {
-                    if (heroController.parent.gc == null) {
-                        var54 = 0.0;
-                    } else {
-                        var var181: Float;
-                        var181 = 0.0;
-                        for (var185 in movementSticks) {
-                            var parentGc: GamePad;
-                            parentGc = heroController.parent.gc;
-                            var var191: Float;
-                            if (leftDeadZone2 == null) {
-                                var191 = -1.0;
-                            } else {
-                                var var192: Float;
-                                var192 = cast(leftDeadZone2, Float);
-                                var191 = (var192 < 0.0 ? 0.0 : (var192 > 1.0 ? 1.0 : var192));
-                            }
-                            var var210: Float;
-                            if (parentGc.device != null) {
-                                var var195: Int;
-                                var195 = GamePad.MAPPING[var185];
-                                var var204: Float = (var195 > -1 && var195 < parentGc.device.values.length ? parentGc.device.values[var195] : 0.0);
-                                var var209: Float = (var191 < 0.0 ? parentGc.deadZone : var191);
-                                var210 = (-var209 < var204 && var204 < var209 ? 0.0 : var204);
-                            } else {
-                                var210 = 0.0;
-                            }
-                            var181 += var210;
-                        }
-                        var54 = var181 * var4;
-                    }
-                }
-            }
-        } else {
-            var54 = 0.0;
-        }
-        return var54 > 0.0;
+        return false;
     }
 
     public override function onStart(): Void {

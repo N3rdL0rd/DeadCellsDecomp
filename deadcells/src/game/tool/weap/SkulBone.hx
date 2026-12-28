@@ -172,13 +172,10 @@ class SkulBone extends tool.Cooldown.Weapon {
             return;
         }
         var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
-        if (curSkill.chargeF > 0.01) {
-            var var35: Float = 1.0 - curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
-            if (var35 >= 0.0) {
-                if (!(1.0 < var35)) {
-                }
-            }
-        }
+        var chargeRatio: Float = if (curSkill.chargeF <= 0.01) 1.0 else {
+            var v: Float = 1.0 - curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
+            (v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v));
+        };
         if (!this.destroyed && !this.owner.destroyed) {
             var var12: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             super.doAreaEffect(var12);
@@ -186,7 +183,7 @@ class SkulBone extends tool.Cooldown.Weapon {
             if (!this.destroyed && !this.owner.destroyed) {
                 this.owner.onInvisibilityBreakingAction();
                 if (onExecute2 && !this.disableSounds && !this.customSoundManagement) {
-                    super.playHitSfx(null, null, false, null, null);
+                    super.playHitSfx(null, null);
                 }
                 if (super.canComboNextSkillEarly()) {
                     var ownerCd: tool.Cooldown;

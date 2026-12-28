@@ -226,17 +226,17 @@ class Critter {
 
     public function inactiveFixedUpdate(): Void {
         var var11: Bool;
-        var var70: Float;
         var var14: Bool;
         if (this.reactivateCurF < this.reactivateMaxF) {
             this.reactivateCurF += 1.0;
             return;
         }
         var levelViewport: Viewport = this.level.viewport;
+        var marginA: Int = (cast 100);
         var var24: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
-        if (((levelViewport.wid >> 1) + 100 : Float) >= (var24 < 0.0 ? -var24 : var24)) {
+        if ((var24 < 0.0 ? -var24 : var24) <= ((levelViewport.wid >> 1) + marginA : Float)) {
             var var38: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
-            var11 = (var38 < 0.0 ? -var38 : var38) <= ((levelViewport.hei >> 1) + 100 : Float);
+            var11 = (var38 < 0.0 ? -var38 : var38) <= ((levelViewport.hei >> 1) + marginA : Float);
         } else {
             var11 = false;
         }
@@ -245,10 +245,11 @@ class Critter {
         }
         if (this.wasOffScreen) {
             var levelViewport2: Viewport = this.level.viewport;
+            var marginB: Int = (cast 100);
             var var56: Float = (this.cx + this.xr) * 24.0 - levelViewport2.x;
-            if (((levelViewport2.wid >> 1) + 100 : Float) >= (var56 < 0.0 ? -var56 : var56)) {
-                var70 = (this.cy + this.yr) * 24.0 - levelViewport2.y;
-                var14 = (var70 < 0.0 ? -var70 : var70) <= ((levelViewport2.hei >> 1) + 100 : Float);
+            if ((var56 < 0.0 ? -var56 : var56) <= ((levelViewport2.wid >> 1) + marginB : Float)) {
+                var var70: Float = (this.cy + this.yr) * 24.0 - levelViewport2.y;
+                var14 = (var70 < 0.0 ? -var70 : var70) <= ((levelViewport2.hei >> 1) + marginB : Float);
             } else {
                 var14 = false;
             }

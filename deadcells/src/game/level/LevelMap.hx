@@ -244,10 +244,10 @@ class LevelMap implements hxbit.Serializable {
         while (y - d > 0) {
             var var20: Int = y - d - 1;
             var var13: Bool;
-            if (x >= 0 && x < this.wid && y - d - 1 >= 0 && y - d - 1 < this.hei) {
+            if (x >= 0 && x < this.wid && var20 >= 0 && var20 < this.hei) {
                 if (this.collisions[x + var20 * this.wid] & 8 != 0) {
                     if (this.hasColl(x, var20 + 1)) {
-                        var13 = x >= 0 && x < this.wid && var20 - 1 >= 0 && var20 - 1 < this.hei && this.collisions[x + (var20 - 1) * this.wid] & 512 != 0;
+                        var13 = ({ var probeY: Int = var20 - 1; x >= 0 && x < this.wid && probeY >= 0 && probeY < this.hei && this.collisions[x + probeY * this.wid] & 512 != 0; });
                     } else {
                         var13 = true;
                     }
@@ -260,24 +260,7 @@ class LevelMap implements hxbit.Serializable {
             if (var13) {
                 return d + 1;
             }
-            var var71: Int = y - d - 1;
-            var var108: Bool;
-            if (!(x < 0 || x >= this.wid || y - d - 1 < 0 || y - d - 1 >= this.hei || this.collisions[x + var71 * this.wid] & 1 != 0)) {
-                var var89: Int = x + dir;
-                var var92: Int = y - d - 1;
-                var108 = !(var89 < 0 || var89 >= this.wid || y - d - 1 < 0 || y - d - 1 >= this.hei || this.collisions[var89 + var92 * this.wid] & 1 != 0);
-            } else {
-                var108 = true;
-            }
-            var var17: Bool;
-            if (!var108) {
-                var var109: Int = x + dir;
-                var var112: Int = y - d - 1;
-                var17 = var109 >= 0 && var109 < this.wid && y - d - 1 >= 0 && y - d - 1 < this.hei && this.collisions[var109 + var112 * this.wid] & 32 != 0;
-            } else {
-                var17 = true;
-            }
-            if (var17) {
+            if (this.hasColl(x, y - d - 1) || !this.hasColl(x + dir, y - d - 1) || ({ var nx: Int = x + dir; var ny: Int = y - d - 1; nx >= 0 && nx < this.wid && ny >= 0 && ny < this.hei && this.collisions[nx + ny * this.wid] & 32 != 0; })) {
                 return d;
             }
             d++;

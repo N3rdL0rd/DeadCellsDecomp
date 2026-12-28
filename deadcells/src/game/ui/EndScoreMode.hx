@@ -36,6 +36,10 @@ class EndScoreMode extends Process {
     public var saveScoreSuccess: Null<Bool>;
 
     public function new() {
+        inline function setY(o: FlowBox, v: Float): Void {
+            o.posChanged = true;
+            o.y = v;
+        }
         super(Main.ME);
         SpriteLib.TMOD = 1.0;
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
@@ -43,11 +47,11 @@ class EndScoreMode extends Process {
         this.controller = Boot.ME.controller.createAccess("endScoreMode", true);
         pr.Game.ME.log.clearAll();
         pr.Game.ME.modalPause();
-        if (!pr.Game.ME.scoring.isFail && pr.Game.ME.hero.life > 0) {
+        if (!(!pr.Game.ME.scoring.isFail && pr.Game.ME.hero.life > 0)) {
+            pr.Game.ME.hud.hide(null);
+        } else {
             pr.Game.ME.hud.hideRightAndPerks(null);
             pr.Game.ME.hud.hideScore(null);
-        } else {
-            pr.Game.ME.hud.hide(null);
         }
         this.steps = ([] : Array<{ var flow: h2d.Flow; var v: Text; }>);
         this.spaceLine = ([] : Array<HSprite>);
@@ -58,7 +62,10 @@ class EndScoreMode extends Process {
         this.fb.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.titleText = Assets.makeMedievalText(null, null, this.fb, null);
         this.titleText.set_textAlign(h2d.Align.MultilineCenter);
-        this.titleText.set_text(GetText.inlineL113(Lang.t, "Défi Quotidien", null).toUpperCase());
+        var titleText: Text = this.titleText;
+        var caption: String;
+        caption = GetText.inlineL113(Lang.t, "Défi Quotidien", null).toUpperCase();
+        titleText.set_text(caption);
         this.addSpacerLine();
         this.subTitleText = Assets.makeText(null, null, true, this.fb);
         this.subTitleText.set_textAlign(h2d.Align.MultilineCenter);
@@ -80,9 +87,7 @@ class EndScoreMode extends Process {
                 Achievements.setAchievement(EAchievement.FEAT_COMPLETE_1_DAILYRUN);
                 if ((pr.Game.ME.user.userStats.lastDailyRunWon == null || pr.Game.ME.user.userStats.lastDailyRunWon < Main.ME.dailyParam.date) && pr.Game.ME.user.howManyDaysBeforeDailyRun() != null) {
                     pr.Game.ME.user.userStats.lastDailyRunWon = Main.ME.dailyParam.date;
-                    var userUserStats: UserStats;
-                    userUserStats = pr.Game.ME.user.userStats;
-                    userUserStats.dailyRunWon++;
+                    pr.Game.ME.user.userStats.dailyRunWon++;
                 }
                 Main.ME.writeSave();
                 this.scoreState = this.scoreState | 1;
@@ -114,87 +119,54 @@ class EndScoreMode extends Process {
         this.saveScore();
         this.cm.__beginNewQueue();
         this.cm.__add(function() {
-        var arg0Fb: FlowBox = this.fb;
-        var y2: Float = arg0Fb.y;
-        var var12: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        arg0Fb.posChanged = true;
-        arg0Fb.y = y2 - var12;
+        var fb: FlowBox = this.fb;
+        setY(fb, fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())));
     }, 0, null);
         this.cm.__add(function() {
-        
-        var var22: Int;
-        var arg0Tw: Tweenie = this.tw;
-        
-        
-        
-
-        var fbY: Float = this.fb.y;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var22 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var22 = hxd.Window.getInstance().get_height();
-        }
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-        }, null, fbY + var22, null, 300.0);
+        }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null, 300.0);
         _tween.end(() -> this.cm.signal(null));
     }, 0, null);
-        this.cm.__add(__anon_36832, 0, "");
-        this.cm.__add(__anon_36833, 1000, null);
+        this.cm.__add(function(): Void {
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        }, 1000, null);
         if (this.stepBonus != null) {
             this.cm.__add(function() {
-        
-        var arg0Tw: Tweenie = this.tw;
-        
-        
-        
-
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.stepBonus.flow.alpha; }, function(_setV: Dynamic): Void { this.stepBonus.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0);
-        _tween.end(() -> this.cm.signal(null));
+        (this.tw.create_(function(): Dynamic { return this.stepBonus.flow.alpha; }, function(_setV: Dynamic): Void { this.stepBonus.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0)).end(() -> this.cm.signal(null));
     }, 0, null);
-            this.cm.__add(__anon_36838, 0, "");
-            this.cm.__add(__anon_36839, 300, null);
+            this.cm.__add(function(): Void {
+            }, 0, "");
+            this.cm.__add(function(): Void {
+            }, 300, null);
         }
         this.cm.__add(function() {
-        
-        var arg0Tw: Tweenie = this.tw;
-        
-        
-        
-
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.stepChrono.flow.alpha; }, function(_setV: Dynamic): Void { this.stepChrono.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0);
-        _tween.end(() -> this.cm.signal(null));
+        (this.tw.create_(function(): Dynamic { return this.stepChrono.flow.alpha; }, function(_setV: Dynamic): Void { this.stepChrono.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0)).end(() -> this.cm.signal(null));
     }, 0, null);
-        this.cm.__add(__anon_36844, 0, "");
-        this.cm.__add(__anon_36845, 300, null);
+        this.cm.__add(function(): Void {
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        }, 300, null);
         this.cm.__add(function() {
-        
-        var arg0Tw: Tweenie = this.tw;
-        
-        
-        
-
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.stepTotal.flow.alpha; }, function(_setV: Dynamic): Void { this.stepTotal.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0);
-        _tween.end(() -> this.cm.signal(null));
+        (this.tw.create_(function(): Dynamic { return this.stepTotal.flow.alpha; }, function(_setV: Dynamic): Void { this.stepTotal.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0)).end(() -> this.cm.signal(null));
     }, 0, null);
-        this.cm.__add(__anon_36850, 0, "");
-        this.cm.__add(__anon_36851, 300, null);
+        this.cm.__add(function(): Void {
+        }, 0, "");
+        this.cm.__add(function(): Void {
+        }, 300, null);
         this.cm.__add(() -> this.growTotalScore(pr.Game.ME.scoring.exploScore.get()), 0, null);
-        this.cm.__add(__anon_36853, 0, "growScore");
-        this.cm.__add(__anon_36854, 300, null);
+        this.cm.__add(function(): Void {
+        }, 0, "growScore");
+        this.cm.__add(function(): Void {
+        }, 300, null);
         this.cm.__add(function() {
-        
-        var arg0Tw: Tweenie = this.tw;
-        
-        
-        
-
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sendText.alpha; }, function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); }, null, 1.0, null, 200.0);
-        _tween.end(() -> this.cm.signal(null));
+        (this.tw.create_(function(): Dynamic { return this.sendText.alpha; }, function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); }, null, 1.0, null, 200.0)).end(() -> this.cm.signal(null));
     }, 0, null);
-        this.cm.__add(__anon_36859, 0, "");
+        this.cm.__add(function(): Void {
+        }, 0, "");
         this.cm.__add(() -> this.onResize(), 0, null);
         this.onResize();
     }

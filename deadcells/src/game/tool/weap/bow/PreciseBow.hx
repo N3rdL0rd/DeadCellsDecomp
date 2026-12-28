@@ -28,34 +28,10 @@ class PreciseBow extends tool.weap.BaseBow {
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         super.consumeAmmo();
-        var fullChargeRatio: Float = super.getFullChargeRatio();
-        var propsScale: Float = cast(super.get_curSkillInf().props.scale, Float);
-        var propsRange: Float = cast(super.get_curSkillInf().props.range, Float);
         var c: Null<Int>;
-        if (fullChargeRatio >= propsScale - propsRange) {
-            var fullChargeRatio2: Float = super.getFullChargeRatio();
-            var propsScale2: Float = cast(super.get_curSkillInf().props.scale, Float);
-            var propsRange2: Float = cast(super.get_curSkillInf().props.range, Float);
-            if (propsScale2 + propsRange2 >= fullChargeRatio2) {
-                c = super.get_curSkillInf().fxProps.fxOuterColor;
-            } else {
-                c = super.get_curSkillInf().fxProps.fxInnerColor;
-            }
-        } else {
-            c = super.get_curSkillInf().fxProps.fxInnerColor;
-        }
+        c = (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? super.get_curSkillInf().fxProps.fxOuterColor : super.get_curSkillInf().fxProps.fxInnerColor);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var fullChargeRatio3: Float = super.getFullChargeRatio();
-        var propsScale3: Float = cast(super.get_curSkillInf().props.scale, Float);
-        var propsRange3: Float = cast(super.get_curSkillInf().props.range, Float);
-        var var101: Bool;
-        if (fullChargeRatio3 >= propsScale3 - propsRange3) {
-            var fullChargeRatio4: Float = super.getFullChargeRatio();
-            var101 = cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) >= fullChargeRatio4;
-        } else {
-            var101 = false;
-        }
-        atk.setTag(2, var101);
+        atk.setTag(2, (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float)));
         var var103: Null<Float> = 1.1;
         if (var103 == null) {
             var103 = 1.0;
@@ -65,57 +41,20 @@ class PreciseBow extends tool.weap.BaseBow {
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = (cast 11) * 24.0;
-        var fullChargeRatio5: Float = super.getFullChargeRatio();
-        var propsScale4: Float = cast(super.get_curSkillInf().props.scale, Float);
-        var propsRange4: Float = cast(super.get_curSkillInf().props.range, Float);
-        var var23: en.BulletTail;
-        if (fullChargeRatio5 >= propsScale4 - propsRange4) {
-            var fullChargeRatio6: Float = super.getFullChargeRatio();
-            var propsScale5: Float = cast(super.get_curSkillInf().props.scale, Float);
-            var propsRange5: Float = cast(super.get_curSkillInf().props.range, Float);
-            if (propsScale5 + propsRange5 >= fullChargeRatio6) {
-                var23 = en.BulletTail.Line(cast(c, Int), 0.8 + Math.random() * 0.09999999999999998, cast 2);
-            } else {
-                var23 = en.BulletTail.Dots(cast(c, Int));
-            }
-        } else {
-            var23 = en.BulletTail.Dots(cast(c, Int));
-        }
-        b.tail = var23;
+        b.tail = ((super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? en.BulletTail.Line(cast(c, Int), 0.8 + Math.random() * 0.09999999999999998, cast 2) : en.BulletTail.Dots(cast(c, Int))));
         var bSpr: HSprite = b.spr;
-        var fullChargeRatio7: Float = super.getFullChargeRatio();
-        var propsScale6: Float = cast(super.get_curSkillInf().props.scale, Float);
-        var propsRange6: Float = cast(super.get_curSkillInf().props.range, Float);
+        var slib: SpriteLib = null;
         var var162: String;
-        if (fullChargeRatio7 >= propsScale6 - propsRange6) {
-            var fullChargeRatio8: Float = super.getFullChargeRatio();
-            var162 = (cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) >= fullChargeRatio8 ? "markArrow" : "smallBolt");
-        } else {
-            var162 = "smallBolt";
-        }
+        var162 = (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? "markArrow" : "smallBolt");
+        var rnd: Int -> Int = Std.random;
         var lib2: SpriteLib = bSpr.lib;
-        if (var162 == null || 0 < 0 || !lib2.groups.exists(var162) || (lib2.groups.get(var162) : LibGroup).frames.length <= 0) {
+        var fr: Int = 0;
+        if (var162 == null || fr < 0 || !lib2.groups.exists(var162) || (lib2.groups.get(var162) : LibGroup).frames.length <= fr) {
             throw "Unknown group " + var162;
         }
-        var var168: LibGroup = (var162 == null ? lib2.currentGroup : lib2.groups.get(var162));
-        var var173: Int = (Std.random == null ? Std.random : Std.random)(var168.frames.length);
-                bSpr.set(null, var162, var173);
-        var fullChargeRatio9: Float = super.getFullChargeRatio();
-        var propsScale7: Float = cast(super.get_curSkillInf().props.scale, Float);
-        var propsRange7: Float = cast(super.get_curSkillInf().props.range, Float);
+                bSpr.set(slib, var162, ((rnd == null ? Std.random : rnd)(((var162 == null ? lib2.currentGroup : lib2.groups.get(var162))).frames.length)));
         var var261: Null<Float>;
-        if (fullChargeRatio9 >= propsScale7 - propsRange7) {
-            var fullChargeRatio10: Float = super.getFullChargeRatio();
-            var propsScale8: Float = cast(super.get_curSkillInf().props.scale, Float);
-            var propsRange8: Float = cast(super.get_curSkillInf().props.range, Float);
-            if (propsScale8 + propsRange8 >= fullChargeRatio10) {
-                var261 = cast 2;
-            } else {
-                var261 = cast 1;
-            }
-        } else {
-            var261 = cast 1;
-        }
+        var261 = (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? cast 2 : cast 1);
         if (var261 == null) {
             var261 = 1.0;
         }
@@ -126,32 +65,13 @@ class PreciseBow extends tool.weap.BaseBow {
         }
         this.owner.onInvisibilityBreakingAction();
         this.owner._level.fx.shoot(super.get_shootX(), super.get_shootY(), (this.owner.dir == 1 ? 0.0 : 3.14), b.getTailColor());
-        var fullChargeRatio11: Float = super.getFullChargeRatio();
-        var propsScale9: Float = cast(super.get_curSkillInf().props.scale, Float);
-        var propsRange9: Float = cast(super.get_curSkillInf().props.range, Float);
-        if (fullChargeRatio11 >= propsScale9 - propsRange9) {
-            var fullChargeRatio12: Float = super.getFullChargeRatio();
-            var propsScale10: Float = cast(super.get_curSkillInf().props.scale, Float);
-            var propsRange10: Float = cast(super.get_curSkillInf().props.range, Float);
-            if (propsScale10 + propsRange10 >= fullChargeRatio12) {
-                this.owner._level.fx.chargeStarFree(super.get_shootX() + this.owner.dir * 20, super.get_shootY(), 0.3, cast(c, Int));
-            }
+        if (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float)) {
+            this.owner._level.fx.chargeStarFree(super.get_shootX() + this.owner.dir * 20, super.get_shootY(), 0.3, cast(c, Int));
         }
         if (!this.disableSounds) {
-            super.playReleaseSfx(null, null, false, null, null);
-            var fullChargeRatio13: Float = super.getFullChargeRatio();
-            var propsScale11: Float = cast(super.get_curSkillInf().props.scale, Float);
-            var propsRange11: Float = cast(super.get_curSkillInf().props.range, Float);
-            if (fullChargeRatio13 >= propsScale11 - propsRange11) {
-                var fullChargeRatio14: Float;
-                fullChargeRatio14 = super.getFullChargeRatio();
-                var propsScale12: Float;
-                propsScale12 = cast(super.get_curSkillInf().props.scale, Float);
-                var propsRange12: Float;
-                propsRange12 = cast(super.get_curSkillInf().props.range, Float);
-                if (propsScale12 + propsRange12 >= fullChargeRatio14) {
-                    super.playHitSfx(null, null, false, null, null);
-                }
+            super.playReleaseSfx(null, null);
+            if (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float)) {
+                super.playHitSfx(null, null);
             }
         }
         this.owner._level.viewport.bumpDir(-this.owner.dir, 0.6);

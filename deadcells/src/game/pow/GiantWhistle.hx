@@ -416,243 +416,113 @@ class GiantWhistle extends Power {
     }
 
     public function lockTarget(): en.Mob {
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var12 in 0...dhElementsCount) {
-            var var101: Bool;
-            if (!dh.all[var12].out) {
-                var item2: en.Mob;
-                item2 = dh.all[var12].item;
-                var var96: Bool;
-                if (item2.life > 0 && !item2.destroyed && item2._targetable && this.owner.isOpponent(item2) && item2.canBeDetected()) {
-                    var viewport2: Viewport;
-                    viewport2 = this.owner._level.viewport;
-                    var var73: Float;
-                    var73 = (item2.cx + item2.xr) * 24.0 - viewport2.x;
-                    var var24: Bool;
-                    if ((viewport2.wid >> 1 : Float) >= (var73 < 0.0 ? -var73 : var73)) {
-                        var var89: Float;
-                        var89 = (item2.cy + item2.yr) * 24.0 - item2.hei * 0.5 - viewport2.y;
-                        var24 = (var89 < 0.0 ? -var89 : var89) <= (viewport2.hei >> 1 : Float);
-                    } else {
-                        var24 = false;
-                    }
-                    var96 = !var24;
+        var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>) : Array<en.Mob>));
+        dh.remove(function(element1) {
+            var var96: Bool;
+            if (element1.life > 0 && !element1.destroyed && element1._targetable && this.owner.isOpponent(element1) && element1.canBeDetected()) {
+                var viewport2: Viewport = this.owner._level.viewport;
+                var var73: Float = (element1.cx + element1.xr) * 24.0 - viewport2.x;
+                var var24: Bool;
+                if ((var73 < 0.0 ? -var73 : var73) <= (viewport2.wid >> 1 : Float)) {
+                    var var89: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5 - viewport2.y;
+                    var24 = (var89 < 0.0 ? -var89 : var89) <= (viewport2.hei >> 1 : Float);
                 } else {
-                    var96 = true;
+                    var24 = false;
                 }
-                var101 = var96 || !item2.canBeHitBy(this.owner);
+                var96 = !var24;
             } else {
-                var101 = false;
+                var96 = true;
             }
-            if (var101) {
-                dh.all[var12].out = true;
+            return var96 || !element1.canBeHitBy(this.owner);
+        });
+        dh.score(function(element2) {
+            var owner2: Entity = this.owner;
+            return owner2.dir == ((element2 == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (element2.cx + element2.xr) * 24.0 ? -1 : 1))) ? 2.0 : 0.0;
+        });
+        dh.score(function(element3) {
+            var owner3: Entity = this.owner;
+            return element3.dir == ((owner3 == null ? element3.dir : ((element3.cx + element3.xr) * 24.0 > (owner3.cx + owner3.xr) * 24.0 ? -1 : 1))) ? 2.0 : 0.0;
+        });
+        dh.score(function(element4) return element4.getLifeRatio() * 3.0);
+        dh.score(function(element5) return element5.isSideKick() ? -10.0 : 0.0);
+        dh.score(function(element6) return element6.elite ? 10.0 : 0.0);
+        dh.score(function(element7) return element7.aTarget == this.owner ? 5.0 : 0.0);
+        dh.score(function(element8) {
+            if (element8._infos == null) {
+                element8._infos = Data.mob.byId.get(element8.type);
             }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var111 in 0...dhElementsCount2) {
-            if (!dh.all[var111].out) {
-                var item3: en.Mob;
-                item3 = dh.all[var111].item;
-                var owner2: Entity;
-                owner2 = this.owner;
-                var var128: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var128 = dh.all[var111];
-                var score2: Float;
-                score2 = var128.score;
-                var dir2: Int;
-                dir2 = owner2.dir;
-                var var133: Int = (item3 == null ? owner2.dir : ((item3.cx + item3.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
-                var128.score = score2 + (dir2 == var133 ? 2.0 : 0.0);
-            }
-        }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var150 in 0...dhElementsCount3) {
-            if (!dh.all[var150].out) {
-                var item4: en.Mob;
-                item4 = dh.all[var150].item;
-                var owner3: Entity;
-                owner3 = this.owner;
-                var var167: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var167 = dh.all[var150];
-                var score3: Float;
-                score3 = var167.score;
-                var dir3: Int;
-                dir3 = item4.dir;
-                var var172: Int = (owner3 == null ? item4.dir : ((owner3.cx + owner3.xr) * 24.0 < (item4.cx + item4.xr) * 24.0 ? -1 : 1));
-                var167.score = score3 + (dir3 == var172 ? 2.0 : 0.0);
-            }
-        }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var189 in 0...dhElementsCount4) {
-            if (!dh.all[var189].out) {
-                var var198: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var198 = dh.all[var189];
-                var198.score += (dh.all[var189].item : en.Mob).getLifeRatio() * 3.0;
-            }
-        }
-        var dhElementsCount5: Int = dh.elementsCount;
-        for (var214 in 0...dhElementsCount5) {
-            if (!dh.all[var214].out) {
-                var var223: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var223 = dh.all[var214];
-                var223.score += ((dh.all[var214].item : en.Mob).isSideKick() ? -10.0 : 0.0);
-            }
-        }
-        var dhElementsCount6: Int = dh.elementsCount;
-        for (var239 in 0...dhElementsCount6) {
-            if (!dh.all[var239].out) {
-                var var248: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var248 = dh.all[var239];
-                var248.score += ((dh.all[var239].item : en.Mob).elite ? 10.0 : 0.0);
-            }
-        }
-        var dhElementsCount7: Int = dh.elementsCount;
-        for (var264 in 0...dhElementsCount7) {
-            if (!dh.all[var264].out) {
-                var var273: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var273 = dh.all[var264];
-                var273.score += ((dh.all[var264].item : en.Mob).aTarget == this.owner ? 5.0 : 0.0);
-            }
-        }
-        var dhElementsCount8: Int = dh.elementsCount;
-        for (var289 in 0...dhElementsCount8) {
-            if (!dh.all[var289].out) {
-                var var298: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var298 = dh.all[var289];
-                var score4: Float;
-                score4 = var298.score;
-                var item5: en.Mob;
-                item5 = dh.all[var289].item;
-                if (item5._infos == null) {
-                    item5._infos = Data.mob.byId.get(item5.type);
-                }
-                var life2: Dynamic;
-                life2 = item5._infos.life;
-                var var315: Float;
-                if (life2 == null) {
-                    var315 = 0.0;
-                } else {
-                    var typeof2: Type.ValueType;
-                    typeof2 = Type.typeof(life2);
-                    switch (typeof2) {
-                        case TInt, TFloat:
-                            var315 = cast(life2, Float);
-                        case TBool:
-                            var315 = (cast(life2, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var37):
-                            if (var37 != hl.types.ArrayBase) {
-                                if (var37 != String) {
-                                    var315 = 0.0;
+            var life2: Dynamic = element8._infos.life;
+            var var33: libs.Rand;
+            var33 = null;
+            var var313: Bool;
+            var313 = false;
+            var var315: Float;
+            if (life2 == null) {
+                var315 = 0.0;
+            } else {
+                switch (Type.typeof(life2)) {
+                    case TInt, TFloat:
+                        var315 = cast(life2, Float);
+                    case TBool:
+                        var315 = (cast(life2, Bool) == true ? 1.0 : 0.0);
+                    case TClass(var37):
+                        if (var37 != hl.types.ArrayBase) {
+                            if (var37 != String) {
+                                var315 = 0.0;
+                            } else {
+                                var315 = cast(Std.parseInt("0x" + ((life2 == null ? null : Std.string(life2))).substr(1, 999)), Int);
+                            }
+                        } else {
+                            var var40: Array<Float> = life2;
+                            if (var40.length == 1) {
+                                if (var313 || Cdb.NO_RANDOM) {
+                                    var315 = var40[0];
                                 } else {
-                                    var var49: String = (life2 == null ? null : Std.string(life2));
-                                    var315 = cast(Std.parseInt("0x" + var49.substr(1, 999)), Int);
+                                    var var356: Float = var40[0] * (var33 == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + var33.rand() * 0.20000000000000007);
+                                    var315 = ((Type.typeof(var40[0]) == Type.ValueType.TInt ? Std.int((var356 > 0.0 ? var356 + 0.5 : (var356 < 0.0 ? var356 - 0.5 : 0.0))) : var356));
                                 }
                             } else {
-                                var var40: Array<Float>;
-                                var40 = life2;
-                                if (var40.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var333: Float;
-                                        var333 = var40[0];
-                                        var var339: Float;
-                                        if (null == null) {
-                                            var339 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var var344: Float;
-                                            var344 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var344;
-                                            var339 = 0.9 + ((Std.int(var344) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var var356: Float;
-                                        var356 = var333 * var339;
-                                        var var369: Float = (Type.typeof(var40[0]) == Type.ValueType.TInt ? Std.int((var356 > 0.0 ? var356 + 0.5 : (var356 < 0.0 ? var356 - 0.5 : 0.0))) : var356);
-                                        var315 = var369;
-                                    } else {
-                                        var315 = var40[0];
-                                    }
+                                if (var313) {
+                                    var315 = (var40[0] + var40[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var315 = (var40[0] + var40[1]) * 0.5;
+                                    if (var33 == null) {
+                                        var var387: Float = var40[0];
+                                        var var393: Float;
+                                        var393 = var40[1];
+                                        var315 = var387 + Math.random() * (var393 - var387);
                                     } else {
-                                        if (null == null) {
-                                            var var387: Float;
-                                            var387 = var40[0];
-                                            var315 = var387 + Math.random() * (var40[1] - var387);
-                                        } else {
-                                            var var403: Float;
-                                            var403 = var40[0];
-                                            var var411: Float;
-                                            var411 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var411;
-                                            var315 = var403 + ((Std.int(var411) & 1073741823) : Int) % 10007 / 10007.0 * (var40[1] - var403);
-                                        }
+                                        var var403: Float = var40[0];
+                                        var315 = var403 + var33.rand() * (var40[1] - var403);
                                     }
                                 }
                             }
-                        default:
-                            var315 = 0.0;
-                    }
+                        }
+                    default:
+                        var315 = 0.0;
                 }
-                var298.score = score4 + var315 / 50.0;
             }
-        }
-        var dhElementsCount9: Int = dh.elementsCount;
-        for (var442 in 0...dhElementsCount9) {
-            if (!dh.all[var442].out) {
-                var var451: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var451 = dh.all[var442];
-                var score5: Float;
-                score5 = var451.score;
-                var item6: en.Mob;
-                item6 = dh.all[var442].item;
-                var owner4: Entity;
-                owner4 = this.owner;
-                var var464: Float;
+            return var315 / 50.0;
+        });
+        dh.score(function(element9) {
+            var owner4: Entity = this.owner;
+            var var464: Float;
+            if (owner4 == null) {
+                var464 = 99999.0;
+            } else {
+                var var466: Float;
                 if (owner4 == null) {
-                    var464 = 99999.0;
+                    var466 = 99999.0;
                 } else {
-                    var var466: Float;
-                    if (owner4 == null) {
-                        var466 = 99999.0;
-                    } else {
-                        var var476: Float;
-                        var476 = item6.cx + item6.xr - (owner4.cx + owner4.xr);
-                        var var490: Float;
-                        var490 = item6.cy + item6.yr - 0.020833333333333332 * item6.hei - (owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei);
-                        var466 = var476 * var476 + var490 * var490;
-                    }
-                    var464 = Math.sqrt(var466);
+                    var var476: Float = element9.cx + element9.xr - (owner4.cx + owner4.xr);
+                    var var490: Float = element9.cy + element9.yr - 0.020833333333333332 * element9.hei - (owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei);
+                    var466 = var476 * var476 + var490 * var490;
                 }
-                var451.score = score5 + -var464 / 4.0;
+                var464 = Math.sqrt(var466);
             }
-        }
-        var dhElementsCount10: Int = dh.elementsCount;
-        for (var501 in 0...dhElementsCount10) {
-            if (!dh.all[var501].out) {
-                var item7: en.Mob;
-                item7 = dh.all[var501].item;
-                var var517: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var517 = dh.all[var501];
-                var score6: Float;
-                score6 = var517.score;
-                var var537: Float = (item7.affects[28].length <= 0 ? (item7.affects[5].length > 0 ? -100.0 : 0.0) : -100.0);
-                var517.score = score6 + var537;
-            }
-        }
-        var dhElementsCount11: Int = dh.elementsCount;
-        for (var541 in 0...dhElementsCount11) {
-            if (!dh.all[var541].out) {
-                var item8: en.Mob;
-                item8 = dh.all[var541].item;
-                var var557: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var557 = dh.all[var541];
-                var score7: Float;
-                score7 = var557.score;
-                var var577: Float = (item8.affects[23].length <= 0 ? (item8.affects[8].length > 0 ? -2.0 : 0.0) : -2.0);
-                var557.score = score7 + var577;
-            }
-        }
+            return -var464 / 4.0;
+        });
+        dh.score(function(element10) return (element10.affects[28].length <= 0 ? (element10.affects[5].length > 0 ? -100.0 : 0.0) : -100.0));
+        dh.score(function(element11) return (element11.affects[23].length <= 0 ? (element11.affects[8].length > 0 ? -2.0 : 0.0) : -2.0));
         return dh.getBest();
     }
 

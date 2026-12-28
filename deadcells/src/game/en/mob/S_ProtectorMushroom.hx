@@ -141,98 +141,73 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public override function getJumpingSpot(): { var x: Int; var y: Int; } {
         var pts: Array<{ var x: Int; var y: Int; }>;
-        var var13: Array<en.Mob>;
         var var21: Float;
         var var56: Float;
-        var var63: Float;
-        var var76: Float;
         var var29: Bool;
         var var15: Array<{ var x: Int; var y: Int; }>;
         var item2: { var x: Int; var y: Int; };
-        var viewport2: Viewport;
-        var var114: Float;
-        var var127: Float;
         var var135: Bool;
-        var var138: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var var155: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var score2: Float;
         var item3: { var x: Int; var y: Int; };
         var var43: LevelMap;
-        var var176: Platform;
         var var180: Float;
-        var var184: Array<en.Mob>;
         var item4: { var x: Int; var y: Int; };
-        var var223: Float;
-        var var231: Float;
-        var var235: Float;
-        var var239: Float;
-        var var242: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var var274: tool.DecisionHelper.DecisionElement<Dynamic>;
         var room: Room;
         var var284: LevelMap;
         if (this.cd.fastCheck.exists(1551892480)) {
             pts = ([] : Array<{ var x: Int; var y: Int; }>);
-            var13 = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
-        } else {
-            return super.getJumpingSpot();
-        }
-        for (e in var13) {
-            if (e._team != this.parent._team && e.get_pf() != null) {
-                if (e == null) {
-                    var21 = 99999.0;
-                } else {
+            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                if (e._team != this.parent._team && e.get_pf() != null) {
                     if (e == null) {
-                        var56 = 99999.0;
+                        var21 = 99999.0;
                     } else {
-                        var63 = this.cx + this.xr - (e.cx + e.xr);
-                        var76 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                        var56 = var63 * var63 + var76 * var76;
+                        if (e == null) {
+                            var56 = 99999.0;
+                        } else {
+                            var roundtripScale: Float = 0.020833333333333332;
+                            var var63: Float = this.cx + this.xr - (e.cx + e.xr);
+                            var var76: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                            var56 = var63 * var63 + var76 * var76;
+                        }
+                        var21 = Math.sqrt(var56);
                     }
-                    var21 = Math.sqrt(var56);
+                    var29 = var21 <= this.teleJumpInf.radius;
+                } else {
+                    var29 = false;
                 }
-                var29 = var21 <= this.teleJumpInf.radius;
-            } else {
-                var29 = false;
-            }
-            if (var29) {
-                var15 = ([] : Array<{ var x: Int; var y: Int; }>);
-                for (var33 in e.get_pf().getPoints()) {
-                    var15.push({ x: var33.cx, y: var33.cy });
+                if (var29) {
+                    var15 = ([] : Array<{ var x: Int; var y: Int; }>);
+                    for (var33 in e.get_pf().getPoints()) {
+                        var15.push({ x: var33.cx, y: var33.cy });
+                    }
+                    pts = cast pts.concat(var15);
                 }
-                pts = cast pts.concat(var15);
             }
-        }
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
-        for (var96 in 0...(dh.elementsCount)) {
-            if (!dh.all[var96].out) {
-                item2 = dh.all[var96].item;
-                viewport2 = this._level.viewport;
-                var114 = item2.x * 24 - viewport2.x;
-                if (((viewport2.wid >> 1) + 100 : Float) >= (var114 < 0.0 ? -var114 : var114)) {
-                    var127 = item2.y * 24 - viewport2.y;
-                    var135 = (var127 < 0.0 ? -var127 : var127) <= ((viewport2.hei >> 1) + 100 : Float);
+            var dh: tool.DecisionHelper<{ var x: Int; var y: Int; }> = new tool.DecisionHelper<{ var x: Int; var y: Int; }>((cast pts : Array<{ var x: Int; var y: Int; }>));
+            dh.score(function(element1) {
+                item2 = element1;
+                var viewport2: Viewport = this._level.viewport;
+                var margin: Int = 100;
+                var var114: Float = item2.x * 24 - viewport2.x;
+                if ((var114 < 0.0 ? -var114 : var114) <= ((viewport2.wid >> 1) + margin : Float)) {
+                    var var127: Float = item2.y * 24 - viewport2.y;
+                    var135 = (var127 < 0.0 ? -var127 : var127) <= ((viewport2.hei >> 1) + margin : Float);
                 } else {
                     var135 = false;
                 }
-                var138 = dh.all[var96];
-                var138.score += (var135 ? 100.0 : 0.0);
-            }
-        }
-        for (var146 in 0...(dh.elementsCount)) {
-            if (!dh.all[var146].out) {
-                var155 = dh.all[var146];
-                score2 = var155.score;
-                item3 = dh.all[var146].item;
+                return var135 ? 100.0 : 0.0;
+            });
+            dh.score(function(element2) {
+                item3 = element2;
                 if (this._level == null) {
                     var43 = null;
                 } else {
                     var43 = this._level.map;
                 }
-                var176 = var43.platformGrid[item3.x + (item3.y + 1) * var43.wid];
+                var var176: Platform = var43.platformGrid[item3.x + (item3.y + 1) * var43.wid];
                 if (var176 == null) {
                     var180 = 0.0;
                 } else {
-                    var184 = ([] : Array<en.Mob>);
+                    var var184: Array<en.Mob> = ([] : Array<en.Mob>);
                     for (var16 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
                         if (var16.get_pf() == var176) {
                             var184.push(var16);
@@ -240,51 +215,47 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     }
                     var180 = var184.length * 10.0 / var176.wid;
                 }
-                var155.score = score2 + var180;
-            }
-        }
-        for (var206 in 0...(dh.elementsCount)) {
-            if (!dh.all[var206].out) {
-                item4 = dh.all[var206].item;
-                var223 = this.cx + this.xr;
-                var231 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                var235 = item4.x + 0.5;
-                var239 = item4.y + 0.5;
-                var242 = dh.all[var206];
-                var242.score += -Math.sqrt((var223 - var235) * (var223 - var235) + (var231 - var239) * (var231 - var239));
-            }
-        }
-        for (var258 in 0...(dh.elementsCount)) {
-            if (!dh.all[var258].out) {
-                dh.all[var258].item;
-                var274 = dh.all[var258];
-                var274.score += Math.random();
-            }
-        }
-        var pt: { var x: Int; var y: Int; } = dh.getBest();
-        var parent2: Entity = this.parent;
-        if (parent2._level == null) {
-            room = null;
-        } else {
+                return var180;
+            });
+            dh.score(function(element3) {
+                item4 = element3;
+                var var223: Float = this.cx + this.xr;
+                var var231: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                var var235: Float = item4.x + 0.5;
+                var var239: Float = item4.y + 0.5;
+                return -Math.sqrt((var223 - var235) * (var223 - var235) + (var231 - var239) * (var231 - var239));
+            });
+            dh.score(function(element4) {
+                element4;
+                return Math.random();
+            });
+            var pt: { var x: Int; var y: Int; } = dh.getBest();
+            var parent2: Entity = this.parent;
             if (parent2._level == null) {
-                var284 = null;
+                room = null;
             } else {
-                var284 = parent2._level.map;
+                if (parent2._level == null) {
+                    var284 = null;
+                } else {
+                    var284 = parent2._level.map;
+                }
+                room = var284.getRoomAt(parent2.cx, parent2.cy);
             }
-            room = var284.getRoomAt(parent2.cx, parent2.cy);
-        }
-        if (pt == null && room != null && room.rTemplate == "SwampAltar") {
-            var marker: Marker = room.getMarker("Examinable", "altar");
-            if (marker != null) {
-                pt = { x: room.x + marker.cx, y: room.y + marker.cy - 1 };
-                this.sacrifice = true;
+            if (pt == null && room != null && room.rTemplate == "SwampAltar") {
+                var marker: Marker = room.getMarker("Examinable", "altar");
+                if (marker != null) {
+                    pt = { x: room.x + marker.cx, y: room.y + marker.cy - 1 };
+                    this.sacrifice = true;
+                }
             }
+            if (pt != null) {
+                return pt;
+            }
+            return { x: this.cx, y: this.cy };
         }
-        if (pt != null) {
-            return pt;
-        }
-        return { x: this.cx, y: this.cy };
+        return super.getJumpingSpot();
     }
+
 
     public function getDangerousMobs(): Array<en.Mob> {
         var ret: Array<en.Mob> = ([] : Array<en.Mob>);

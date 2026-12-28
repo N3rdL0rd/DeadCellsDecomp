@@ -834,54 +834,31 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         if (ui.Console.ME.flags.exists("itemId")) {
             ui.Console.ME.log("restoreItemCooldowns called", 65535);
         }
-        var activeSkillsLength: Int = this.activeSkills.length;
-        for (posId in 0...activeSkillsLength) {
-            var i: tool.InventItem;
-            i = this.hero.inventory.getActiveOn(posId);
+        for (posId in 0...this.activeSkills.length) {
+            var i: tool.InventItem = this.hero.inventory.getActiveOn(posId);
             if (i != null && this.savedCooldowns.exists(i.permanentId)) {
-                var t: Float;
-                t = cast(this.savedCooldowns.get(i.permanentId), Float) - this.hero._level.game.data.gameTimeS;
+                var t: Float = cast(this.savedCooldowns.get(i.permanentId), Float) - this.hero._level.game.data.gameTimeS;
                 if (t > 0.0) {
                     if (ui.Console.ME.flags.exists("itemId")) {
-                        var var53: ui.Console;
-                        var53 = ui.Console.ME;
-                        var var62: String;
-                        var62 = '   ->restored: ${Std.string(i)} - ${i.permanentId} => ';
-                        var hero2: en.Hero;
-                        hero2 = this.hero;
+                        var var53: ui.Console = ui.Console.ME;
+                        var var62: String = '   ->restored: ${Std.string(i)} - ${i.permanentId} => ';
+                        var hero2: en.Hero = this.hero;
                         var var28: Int;
                         var var70: Float;
-                        if (0 >= 1) {
+                        var precision: Int = 1;
+                        if (0 >= precision) {
                             var28 = Std.int((t > 0.0 ? t + 0.5 : (t < 0.0 ? t - 0.5 : 0.0)));
-                            var var69: Float;
-                            var69 = var28;
-                            var70 = var69;
+                            var70 = var28;
                         } else {
-                            var var73: Float;
-                            var73 = Math.pow(10.0, cast 1);
-                            var var74: Float;
-                            var74 = t * var73;
-                            var28 = Std.int((t * var73 > 0.0 ? var74 + 0.5 : (var74 < 0.0 ? var74 - 0.5 : 0.0)));
-                            var var78: Float;
-                            var78 = var28;
-                            var70 = var78 / var73;
+                            var var73: Float = Math.pow(10.0, precision);
+                            var28 = libs.MLib.round(t * var73);
+                            var70 = var28 / var73;
                         }
-                        var var80: hl.Ref<Int>;
-                        var80 = new hl.Ref(var28);
-                        var var82: String;
-                        var82 = var62 + (@:privateAccess String.__alloc__(Native.n19131_ftos(var70, var80), var28));
-                        var var84: String;
-                        var84 = var82 + "s";
-                        var var85: Int;
-                        var85 = 65535;
-                        var var86: Null<Int>;
-                        var86 = 65535;
-                        var53.log(var84, var86);
+                        var var85: Int = 65535;
+                        var53.log(var62 + var70 + "s", 65535);
                     }
-                    var skill2: OldSkill;
-                    skill2 = this.activeSkills[posId].skill;
-                    var secToFrames2: Float;
-                    secToFrames2 = skill2.secToFrames(t);
+                    var skill2: OldSkill = this.activeSkills[posId].skill;
+                    var secToFrames2: Float = skill2.secToFrames(t);
                     skill2.coolDownF = secToFrames2;
                     skill2.onSetCooldown(secToFrames2);
                 }
@@ -1864,129 +1841,109 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>;
-        var e0: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
-        var var21: haxe.ds.IntMap<Float>;
-        var k0: Int;
-        var v0: Float;
-        var var104: Array<PassivePower>;
-        var e01: PassivePower;
-        var var138: haxe.ds.IntMap<Array<String>>;
-        var v01: Array<String>;
-        var var35: String;
         super.unserialize(__ctx);
-                var var38: Int = __ctx.input.get(__ctx.inPos++);
-        if (var38 == 128) {
-            var38 = __ctx.input.getInt32(__ctx.inPos);
+        var n1: Int = __ctx.input.get(__ctx.inPos++);
+        if (n1 == 128) {
+            n1 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var46 = var38;
-        if (var38 == 0) {
-            var8 = null;
-        } else {
-            var46--;
-            var var48: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = ([] : Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>);
-            if (var46 > 0) {
-                var48[var46 - 1] = cast null;
+        var len1: Int = n1;
+        this.activeSkills = if (n1 == 0) null else {
+            len1--;
+            var a1: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = ([] : Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>);
+            if (len1 > 0) {
+                a1[len1 - 1] = cast null;
             }
-            var8 = var48;
-            for (var15 in 0...var46) {
-                e0 = (cast __ctx.getRef(tool.hero.HeroActiveSkillsManager.HeroActiveSkill, tool.hero.HeroActiveSkillsManager.HeroActiveSkill.__clid) : tool.hero.HeroActiveSkillsManager.HeroActiveSkill);
-                var8[var15] = e0;
+            var arr1: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = a1;
+            for (i in 0...len1) {
+                var el1: tool.hero.HeroActiveSkillsManager.HeroActiveSkill = (cast __ctx.getRef(tool.hero.HeroActiveSkillsManager.HeroActiveSkill, tool.hero.HeroActiveSkillsManager.HeroActiveSkill.__clid) : tool.hero.HeroActiveSkillsManager.HeroActiveSkill);
+            arr1[i] = el1;
             }
-        }
-        this.activeSkills = var8;
-                var var62: Int = __ctx.input.get(__ctx.inPos++);
-        if (var62 == 128) {
-            var62 = __ctx.input.getInt32(__ctx.inPos);
+            arr1;
+        };
+        var n2: Int = __ctx.input.get(__ctx.inPos++);
+        if (n2 == 128) {
+            n2 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var70: Int = var62;
-        if (var62 == 0) {
-            var21 = null;
-        } else {
-            var21 = new haxe.ds.IntMap<Float>();
-            while (--var70 > 0) {
-                                k0 = __ctx.input.get(__ctx.inPos++);
-                if (k0 == 128) {
-                    k0 = __ctx.input.getInt32(__ctx.inPos);
+        var len2: Int = n2;
+        this.savedCooldowns = if (n2 == 0) null else {
+            var m2: haxe.ds.IntMap<Float> = new haxe.ds.IntMap<Float>();
+            while (--len2 > 0) {
+                var k2: Int = __ctx.input.get(__ctx.inPos++);
+                if (k2 == 128) {
+                    k2 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                v0 = __ctx.input.getFloat(__ctx.inPos);
+                var v2: Float = __ctx.input.getFloat(__ctx.inPos);
                 __ctx.inPos += 4;
-                var21.set(k0, v0);
+                m2.set(k2, v2);
             }
-        }
-        this.savedCooldowns = var21;
-                var var93: Int = __ctx.input.get(__ctx.inPos++);
-        if (var93 == 128) {
-            var93 = __ctx.input.getInt32(__ctx.inPos);
+            m2;
+        };
+        var n3: Int = __ctx.input.get(__ctx.inPos++);
+        if (n3 == 128) {
+            n3 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var105 = var93;
-        if (var93 == 0) {
-            var104 = null;
-        } else {
-            var105--;
-            var var109: Array<PassivePower> = ([] : Array<PassivePower>);
-            if (var105 > 0) {
-                var109[var105 - 1] = cast null;
+        var len3: Int = n3;
+        this.passivePowers = if (n3 == 0) null else {
+            len3--;
+            var a3: Array<PassivePower> = ([] : Array<PassivePower>);
+            if (len3 > 0) {
+                a3[len3 - 1] = cast null;
             }
-            var104 = var109;
-            for (var119 in 0...var105) {
-                e01 = (cast __ctx.getRef(PassivePower, PassivePower.__clid) : PassivePower);
-                var104[var119] = e01;
+            var arr3: Array<PassivePower> = a3;
+            for (i in 0...len3) {
+                var el3: PassivePower = (cast __ctx.getRef(PassivePower, PassivePower.__clid) : PassivePower);
+            arr3[i] = el3;
             }
-        }
-        this.passivePowers = var104;
-                var var128: Int = __ctx.input.get(__ctx.inPos++);
-        if (var128 == 128) {
-            var128 = __ctx.input.getInt32(__ctx.inPos);
+            arr3;
+        };
+        var n4: Int = __ctx.input.get(__ctx.inPos++);
+        if (n4 == 128) {
+            n4 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var136: Int = var128;
-        if (var128 == 0) {
-            var138 = null;
-        } else {
-            var138 = new haxe.ds.IntMap<Array<String>>();
-            while (--var136 > 0) {
-                                k0 = __ctx.input.get(__ctx.inPos++);
-                if (k0 == 128) {
-                    k0 = __ctx.input.getInt32(__ctx.inPos);
+        var len4: Int = n4;
+        this.skillControlLocks = if (n4 == 0) null else {
+            var m4: haxe.ds.IntMap<Array<String>> = new haxe.ds.IntMap<Array<String>>();
+            while (--len4 > 0) {
+                var kr: Int = __ctx.input.get(__ctx.inPos++);
+                if (kr == 128) {
+                    kr = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                                var var156: Int = __ctx.input.get(__ctx.inPos++);
-                if (var156 == 128) {
-                    var156 = __ctx.input.getInt32(__ctx.inPos);
+                var k4: Int = kr;
+                var n5: Int = __ctx.input.get(__ctx.inPos++);
+                if (n5 == 128) {
+                    n5 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                var var156x = var156;
-                if (var156 == 0) {
-                    v01 = null;
-                } else {
-                    var156x--;
-                    var var164: Int = var156x;
-                    v01 = ([] : Array<String>);
-                    for (var30 in 0...var164) {
-                                                var var172: Int = __ctx.input.get(__ctx.inPos++);
-                        if (var172 == 128) {
-                            var172 = __ctx.input.getInt32(__ctx.inPos);
+                var len5: Int = n5;
+                var v4: Array<String> = if (n5 == 0) null else {
+                    len5--;
+                    var a5: Array<String> = ([] : Array<String>);
+                    for (i in 0...len5) {
+                        var s6: Int = __ctx.input.get(__ctx.inPos++);
+                        if (s6 == 128) {
+                            s6 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
                         }
-                        var var172x = var172;
-                        if (var172 == 0) {
-                            var35 = null;
-                        } else {
-                            var172x--;
-                            var35 = __ctx.input.getString(__ctx.inPos, var172x, null);
-                            __ctx.inPos += var172x;
-                        }
-                        v01[var30] = var35;
+                        var sl6: Int = s6;
+                        var e5: String = if (s6 == 0) null else {
+                            sl6--;
+                            var str6: String = __ctx.input.getString(__ctx.inPos, sl6, null);
+                            __ctx.inPos += sl6;
+                            str6;
+                        };
+                        a5[i] = e5;
                     }
-                }
-                var138.set(k0, v01);
+                    a5;
+                };
+                m4.set(k4, v4);
             }
-        }
-        this.skillControlLocks = var138;
+            m4;
+        };
     }
 }

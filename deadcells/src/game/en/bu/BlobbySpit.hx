@@ -37,106 +37,111 @@ class BlobbySpit extends en.Bullet {
         var assetsGameElements: SpriteLib = Assets.gameElements;
                 spr2.set(assetsGameElements, "blobbySpit");
         var spr3: HSprite = this.spr;
-        var var106: Int = (Std.random(50) > 0 ? Std.random(5) : 5);
-        spr3.setFrame(var106);
+        spr3.setFrame(((Std.random(50) > 0 ? Std.random(5) : 5)));
         this.sprScaleX = this.sprScaleY = 1.5;
         this.subSpr = new Array();
-        var assetsGameElements2: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements2.groups.exists("bodyPart") || (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "bodyPart";
+        {
+            var assetsGameElements2: SpriteLib = Assets.gameElements;
+            var rtSpriteRandom10: ((Int) -> Int) = Std.random;
+            var rtSpriteParent20: h2d.Object<Dynamic> = null;
+            var frameZero: Int = 0;
+            if (frameZero < 0 || !assetsGameElements2.groups.exists("bodyPart") || frameZero >= (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length) {
+                throw "Unknown group " + "bodyPart";
+            }
+            var var34: Null<Int> = (rtSpriteRandom10 == null ? Std.random : rtSpriteRandom10)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length);
+            var rtSpriteSmooth20: Null<Bool> = null;
+            if (var34 == null) {
+                var34 = 0;
+            }
+            var sub: HSprite = new HSprite(assetsGameElements2, "bodyPart", var34);
+            if (rtSpriteParent20 != null) {
+                rtSpriteParent20.addChild(sub);
+            }
+            var subPivot: SpritePivot = sub.pivot;
+            subPivot.centerFactorX = 0.0;
+            subPivot.centerFactorY = 0.0;
+            subPivot.usingFactor = true;
+            subPivot.isUndefined = false;
+            if (rtSpriteSmooth20 != null) {
+                sub.smooth = rtSpriteSmooth20;
+            }
+            this._level.scroller.addChildAt(sub, Const.DP_ROOM_BACK);
+            var subPivot2: SpritePivot = sub.pivot;
+            subPivot2.centerFactorX = 0.5;
+            subPivot2.centerFactorY = 0.5;
+            subPivot2.usingFactor = true;
+            subPivot2.isUndefined = false;
+            var subColor: h3d.Vector = sub.color;
+            var var42: Null<Float> = 1.0;
+            if (var42 == null) {
+                var42 = 1.0;
+            }
+            var var9: Int = Std.int(cast(var42, Float) * 255.0) << 24 | 2065076;
+            subColor.x = (var9 >> 16 & 255) / 255.0;
+            subColor.y = (var9 >> 8 & 255) / 255.0;
+            subColor.z = (var9 & 255) / 255.0;
+            subColor.w = (var9 >>> 24) / 255.0;
+            sub.posChanged = true;
+            sub.scaleX = 1.8;
+            sub.posChanged = true;
+            sub.scaleY = 1.8;
+            var var174: Float = Math.PI * Std.random(10) * 0.2;
+            sub.posChanged = true;
+            sub.rotation = var174;
+            sub.alpha = 1.0;
+            this.subSpr.push(sub);
         }
-        var var33: ((Int) -> Int) = (Std.random == null ? Std.random : Std.random);
-        var var8: Int = (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length;
-        var8 = var33(var8);
-        var var34: Null<Int> = var8;
-        if (var34 == null) {
-            var34 = 0;
+        {
+            var assetsGameElements3: SpriteLib = Assets.gameElements;
+            var rtSpriteRandom58: ((Int) -> Int) = Std.random;
+            var rtSpriteParent68: h2d.Object<Dynamic> = null;
+            var rtSpriteZero58: Int = 0;
+            if (rtSpriteZero58 < 0 || !assetsGameElements3.groups.exists("bodyPart") || rtSpriteZero58 >= (assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length) {
+                throw "Unknown group " + "bodyPart";
+            }
+            var var203: Null<Int> = (rtSpriteRandom58 == null ? Std.random : rtSpriteRandom58)((assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length);
+            var rtSpriteSmooth68: Null<Bool> = null;
+            if (var203 == null) {
+                var203 = 0;
+            }
+            var sub1: HSprite = new HSprite(assetsGameElements3, "bodyPart", var203);
+            if (rtSpriteParent68 != null) {
+                rtSpriteParent68.addChild(sub1);
+            }
+            var sub1Pivot: SpritePivot = sub1.pivot;
+            sub1Pivot.centerFactorX = 0.0;
+            sub1Pivot.centerFactorY = 0.0;
+            sub1Pivot.usingFactor = true;
+            sub1Pivot.isUndefined = false;
+            if (rtSpriteSmooth68 != null) {
+                sub1.smooth = rtSpriteSmooth68;
+            }
+            this._level.scroller.addChildAt(sub1, Const.DP_ROOM_BACK);
+            var sub1Pivot2: SpritePivot = sub1.pivot;
+            sub1Pivot2.centerFactorX = 0.5;
+            sub1Pivot2.centerFactorY = 0.5;
+            sub1Pivot2.usingFactor = true;
+            sub1Pivot2.isUndefined = false;
+            var sub1Color: h3d.Vector = sub1.color;
+            var var225: Null<Float> = 1.0;
+            if (var225 == null) {
+                var225 = 1.0;
+            }
+            var var235: Int = Std.int(cast(var225, Float) * 255.0) << 24 | 2065076;
+            sub1Color.x = (var235 >> 16 & 255) / 255.0;
+            sub1Color.y = (var235 >> 8 & 255) / 255.0;
+            sub1Color.z = (var235 & 255) / 255.0;
+            sub1Color.w = (var235 >>> 24) / 255.0;
+            sub1.posChanged = true;
+            sub1.scaleX = 1.8;
+            sub1.posChanged = true;
+            sub1.scaleY = 1.8;
+            var var268: Float = Math.PI * Std.random(10) * 0.2;
+            sub1.posChanged = true;
+            sub1.rotation = var268;
+            sub1.alpha = 1.0;
+            this.subSpr.push(sub1);
         }
-        var sub: HSprite = new HSprite(assetsGameElements2, "bodyPart", var34);
-        if (null != null) {
-            null.addChild(sub);
-        }
-        var subPivot: SpritePivot = sub.pivot;
-        subPivot.centerFactorX = 0.0;
-        subPivot.centerFactorY = 0.0;
-        subPivot.usingFactor = true;
-        subPivot.isUndefined = false;
-        if (null != null) {
-            sub.smooth = null;
-        }
-        this._level.scroller.addChildAt(sub, Const.DP_ROOM_BACK);
-        var subPivot2: SpritePivot = sub.pivot;
-        subPivot2.centerFactorX = 0.5;
-        subPivot2.centerFactorY = 0.5;
-        subPivot2.usingFactor = true;
-        subPivot2.isUndefined = false;
-        var subColor: h3d.Vector = sub.color;
-        var var42: Null<Float> = 1.0;
-        if (var42 == null) {
-            var42 = 1.0;
-        }
-        var var9: Int = Std.int(cast(var42, Float) * 255.0) << 24 | 2065076;
-        subColor.x = (var9 >> 16 & 255) / 255.0;
-        subColor.y = (var9 >> 8 & 255) / 255.0;
-        subColor.z = (var9 & 255) / 255.0;
-        subColor.w = (var9 >>> 24) / 255.0;
-        sub.posChanged = true;
-        sub.scaleX = 1.8;
-        sub.posChanged = true;
-        sub.scaleY = 1.8;
-        var var174: Float = Math.PI * Std.random(10);
-        sub.posChanged = true;
-        sub.rotation = var174 * 0.2;
-        sub.alpha = 1.0;
-        this.subSpr.push(sub);
-        var assetsGameElements3: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements3.groups.exists("bodyPart") || (assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "bodyPart";
-        }
-        var var197: ((Int) -> Int) = (Std.random == null ? Std.random : Std.random);
-        var9 = (assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length;
-        var9 = var197(var9);
-        var var203: Null<Int> = var9;
-        if (var203 == null) {
-            var203 = 0;
-        }
-        var sub1: HSprite = new HSprite(assetsGameElements3, "bodyPart", var203);
-        if (null != null) {
-            null.addChild(sub1);
-        }
-        var sub1Pivot: SpritePivot = sub1.pivot;
-        sub1Pivot.centerFactorX = 0.0;
-        sub1Pivot.centerFactorY = 0.0;
-        sub1Pivot.usingFactor = true;
-        sub1Pivot.isUndefined = false;
-        if (null != null) {
-            sub1.smooth = null;
-        }
-        this._level.scroller.addChildAt(sub1, Const.DP_ROOM_BACK);
-        var sub1Pivot2: SpritePivot = sub1.pivot;
-        sub1Pivot2.centerFactorX = 0.5;
-        sub1Pivot2.centerFactorY = 0.5;
-        sub1Pivot2.usingFactor = true;
-        sub1Pivot2.isUndefined = false;
-        var sub1Color: h3d.Vector = sub1.color;
-        var var225: Null<Float> = 1.0;
-        if (var225 == null) {
-            var225 = 1.0;
-        }
-        var var235: Int = Std.int(cast(var225, Float) * 255.0) << 24 | 2065076;
-        sub1Color.x = (var235 >> 16 & 255) / 255.0;
-        sub1Color.y = (var235 >> 8 & 255) / 255.0;
-        sub1Color.z = (var235 & 255) / 255.0;
-        sub1Color.w = (var235 >>> 24) / 255.0;
-        sub1.posChanged = true;
-        sub1.scaleX = 1.8;
-        sub1.posChanged = true;
-        sub1.scaleY = 1.8;
-        var var268: Float = Math.PI * Std.random(10);
-        sub1.posChanged = true;
-        sub1.rotation = var268 * 0.2;
-        sub1.alpha = 1.0;
-        this.subSpr.push(sub1);
         var var276: Null<Float> = 2.0;
         if (var276 == null) {
             var276 = 1.0;

@@ -217,28 +217,21 @@ class Tailor extends en.inter.Npc {
 
     public function dance(): Void {
         super.lookAt(this._level.game.hero);
-        var var6: hl.NativeArray<String> = new hl.NativeArray<String>(4);
-        var langT: GetText = Lang.t;
-        var6[0] = GetText.inlineL113(langT, "Vous êtes MA-GNI-FIQUE !", null);
-        var langT2: GetText = Lang.t;
-        var6[1] = GetText.inlineL113(langT2, "SU-PERBE !", null);
-        var langT3: GetText = Lang.t;
-        var6[2] = GetText.inlineL113(langT3, "Si seulement Karl pouvait vous voir...", null);
-        var langT4: GetText = Lang.t;
-        var6[3] = GetText.inlineL113(langT4, "J'ADORE, J'ADHÈRE", null);
-        var txts: Array<String> = cast hl.types.ArrayObj.alloc(var6);
-        var var68: String = txts[Std.random(txts.length)];
+        var txts: Array<String> = [
+            GetText.inlineL113(Lang.t, "Vous êtes MA-GNI-FIQUE !", null),
+            GetText.inlineL113(Lang.t, "SU-PERBE !", null),
+            GetText.inlineL113(Lang.t, "Si seulement Karl pouvait vous voir...", null),
+            GetText.inlineL113(Lang.t, "J'ADORE, J'ADHÈRE", null)
+        ];
+        var txt: String = txts[Std.random(txts.length)];
         if (this.life > 0 && !this.destroyed) {
-            super.say(var68, null, null, null);
+            super.say(txt, null, null, null);
             if (this.lastSay != null) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
-                get2 = this.cd.fastCheck.get(226492416);
-                var var26: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, var26 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                var cd4: tool.Cooldown = this.cd;
+                var cd5: tool.Cooldown = this.cd;
+                var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -247,12 +240,10 @@ class Tailor extends en.inter.Npc {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.5;
         }
-        var audioRecv1 = this._level.lAudio;
-        var loader1: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv1.playEventAt((cast loader1.loadCache("sfx/npc/skinner_cissor.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        this.spr.get_anim().onEachLoop(() -> audioRecv.playEventAt((cast loader.loadCache("sfx/npc/skinner_cissor.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null));
+        var rtMotion1265Target = this._level.lAudio;
+        var rtMotion1265Loader = hxd.Res.get_loader();
+        rtMotion1265Target.playEventAt(rtMotion1265Loader.loadCache("sfx/npc/skinner_cissor.wav", hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this.spr.get_anim().onEachLoop(function(): Void { var target = this._level.lAudio; var loader = hxd.Res.get_loader(); target.playEventAt(loader.loadCache("sfx/npc/skinner_cissor.wav", hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); });
     }
 
     public override function onFocus(): Void {

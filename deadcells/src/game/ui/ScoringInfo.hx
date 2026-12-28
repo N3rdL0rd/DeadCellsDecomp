@@ -50,8 +50,9 @@ class ScoringInfo extends Process {
         super.createRootInLayers(hud.root, Const.ROOT_DP_HUD);
         this.wrapper = new h2d.Object<Dynamic>(this.root);
         this.leftPart = new h2d.Object<Dynamic>(this.wrapper);
+        var zzSmooth0: Null<Bool> = null;
         var leftPart2: h2d.Object<Dynamic> = this.leftPart;
-        var hSprite: HSprite = new HSprite(Assets.ui, "combo");
+        var hSprite: HSprite = new HSprite(Assets.ui, "combo", 0);
         if (leftPart2 != null) {
             leftPart2.addChild(hSprite);
         }
@@ -60,7 +61,6 @@ class ScoringInfo extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -71,8 +71,9 @@ class ScoringInfo extends Process {
         this.textCombo.set_text(GetText.inlineL113(Lang.t, "Bonus", null));
         this.textCombo.set_textColor(895743);
         this.rightPart = new h2d.Object<Dynamic>(this.wrapper);
+        var zzSmooth1: Null<Bool> = null;
         var rightPart2: h2d.Object<Dynamic> = this.rightPart;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "score");
+        var hSprite2: HSprite = new HSprite(Assets.ui, "score", 0);
         if (rightPart2 != null) {
             rightPart2.addChild(hSprite2);
         }
@@ -81,15 +82,15 @@ class ScoringInfo extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite2.smooth = zzSmooth1;
         }
         this.scoreBG = hSprite2;
         this.textScore = new h2d.Text(Assets.fontOnlyNum16, this.rightPart);
         this.textScore.set_textColor(8770815);
+        var zzSmooth2: Null<Bool> = null;
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
-        var hSprite3: HSprite = new HSprite(Assets.fx, "fxStrongGlow");
+        var hSprite3: HSprite = new HSprite(Assets.fx, "fxStrongGlow", 0);
         if (wrapper2 != null) {
             wrapper2.addChild(hSprite3);
         }
@@ -98,7 +99,6 @@ class ScoringInfo extends Process {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
         if (zzSmooth2 != null) {
             hSprite3.smooth = zzSmooth2;
         }
@@ -124,8 +124,9 @@ class ScoringInfo extends Process {
         fxNovaCombo2.scaleX = 0.0;
         fxNovaCombo2.posChanged = true;
         fxNovaCombo2.scaleY = 0.0;
+        var zzSmooth3: Null<Bool> = null;
         var wrapper3: h2d.Object<Dynamic> = this.wrapper;
-        var hSprite4: HSprite = new HSprite(Assets.fx, "fxStrongGlow");
+        var hSprite4: HSprite = new HSprite(Assets.fx, "fxStrongGlow", 0);
         if (wrapper3 != null) {
             wrapper3.addChild(hSprite4);
         }
@@ -134,7 +135,6 @@ class ScoringInfo extends Process {
         pivot5.centerFactorY = 0.0;
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        var zzSmooth3: Null<Bool> = null;
         if (zzSmooth3 != null) {
             hSprite4.smooth = zzSmooth3;
         }

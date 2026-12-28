@@ -1291,14 +1291,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().play(animAtk[0], null, null).stopOnLastFrame();
         }
         if (fxAtk != null) {
-            var fx2: Fx = this._level.fx;
-            var sbDookuFx2: HSpriteBatch = this.sbDookuFx;
-            var var65: String = fxAtk[0];
-            var var73: Float = this.cx + this.xr;
-            var var81: Float = this.cy + this.yr;
-            var dir2: Int = this.dir;
-            var castSpeed: Float = atk.getCastSpeed();
-            this.atkFx = fx2.playDookuAnim(sbDookuFx2, var65, var73 * 24.0, var81 * 24.0, dir2, false, 90, 1.0, castSpeed);
+            this.atkFx = this._level.fx.playDookuAnim(this.sbDookuFx, fxAtk[0], (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, atk.getCastSpeed());
             this._level.fx.attachToEntity(this.atkFx, this, null, null);
         }
         this.sayCombatTaunt();
@@ -1312,24 +1305,70 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.atkFx.kill();
         }
         if (fxAtk != null) {
-            var fx2: Fx = this._level.fx;
-            var sbDookuFx2: HSpriteBatch = this.sbDookuFx;
-            var var40: String = fxAtk[1];
-            var var46: Float = this.cx + this.xr;
-            var var53: Float = this.cy + this.yr;
-            var dir2: Int = this.dir;
-            var castSpeed: Float = atk.getCastSpeed();
-            this.atkFx = fx2.playDookuAnim(sbDookuFx2, var40, var46 * 24.0, var53 * 24.0, dir2, false, 90, 1.0, castSpeed);
+            this.atkFx = this._level.fx.playDookuAnim(this.sbDookuFx, fxAtk[1], (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, atk.getCastSpeed());
             this._level.fx.attachToEntity(this.atkFx, this, null, null);
         }
         return;
     };
         atk.dynOnChargeComplete = function(): Void { atk.playReleaseSfx(null, null); };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_29256(__ClosureCtx_14651.Ctx(comboAttack, inf, this), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+            var var7: Float;
+            var var10: Float;
+            if (inf.props.bump != null) {
+                this.bump(cast(inf.props.bump, Float) * this.dir, 0.0, true);
+            }
+            if (comboAttack != null) {
+                var var24: Bool;
+                if (comboAttack == "cc2") {
+                    var gameHero: en.Hero;
+                    gameHero = this._level.game.hero;
+                    var heroDist: Float;
+                    if (gameHero == null) {
+                        heroDist = 99999.0;
+                    } else {
+                        var heroSq: Float;
+                        if (gameHero == null) {
+                            heroSq = 99999.0;
+                        } else {
+                            var roundtripScale: Float = 0.020833333333333332;
+                            var var52: Float;
+                            var52 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                            var var68: Float;
+                            var68 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                            heroSq = var52 * var52 + var68 * var68;
+                        }
+                        heroDist = Math.sqrt(heroSq);
+                    }
+                    var24 = heroDist > inf.radius * 3.5;
+                } else {
+                    var24 = false;
+                }
+                if (var24) {
+                    this.resetAndWait(1.3);
+                    var play2: AnimManager;
+                    play2 = this.spr.get_anim().play("atkBEndIdle", null, null);
+                    if (!play2.destroyed && play2.stack.length > 0) {
+                        play2.stack[play2.stack.length - 1].speed = 0.75;
+                    }
+                    return;
+                }
+                this.queueAttack({
+                    var oldSkill: OldSkill = this.getOldSkill(comboAttack);
+                    if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                        throw "Not a OldMobSkill: " + comboAttack;
+                    }
+                    Std.downcast(oldSkill, tool.skill.OldMobSkill);
+                }, false, null);
+            } else {
+                this.resetAndWait(inf.lockAiAfter * (this.bossLevel >= 3 ? this.speedMultiplier : 1.0), true);
+            }
+        };
         atk.dynOnTouchEntity = function(this_: Entity): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
-        atk.dynOnInterrupt = function(__lam0: Float): Void { __anon_29258(__ClosureCtx_14653.Ctx(inf, this), __lam0); };
+        atk.dynOnInterrupt = function(__lam0: Float): Void {
+            this.resetAndWait(inf.lockAiAfter);
+        };
         return atk;
     }
 

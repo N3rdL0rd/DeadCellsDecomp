@@ -24,6 +24,12 @@ class BossCell extends Pkg_libs_Process {
     public var isVisible: Bool;
 
     public function new(p: Pkg_libs_Process) {
+        inline function setColor(v: h3d.Vector, c: Int): Void {
+            v.x = (c >> 16 & 255) / 255.0;
+            v.y = (c >> 8 & 255) / 255.0;
+            v.z = (c & 255) / 255.0;
+            v.w = (c >>> 24) / 255.0;
+        }
         this.inTube = false;
         this.hasShineFx = true;
         super(p);
@@ -42,16 +48,16 @@ class BossCell extends Pkg_libs_Process {
         var var67: Array<HSprite> = ([] : Array<HSprite>);
         var67[4] = cast null;
         this.backSmoke = var67;
-        var var17: Int = this.backSmoke.length;
         var e: HSprite;
-        for (i in 0...var17) {
+        for (i in 0...this.backSmoke.length) {
             var var29: Null<Int>;
             var29 = 0;
             var var31: Null<Float>;
             var31 = 0.5;
             var var32: Null<Float>;
             var32 = 0.5;
-            var root2: h2d.Layers;
+            var root2: h2d.Object<Dynamic>;
+            var zzSmooth0: Null<Bool> = null;
             root2 = this.root;
             if (var32 == null) {
                 var32 = 0.0;
@@ -72,7 +78,6 @@ class BossCell extends Pkg_libs_Process {
             ePivot.centerFactorY = cast(var32, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            var zzSmooth0: Null<Bool> = null;
             if (zzSmooth0 != null) {
                 e.smooth = zzSmooth0;
             }
@@ -84,27 +89,20 @@ class BossCell extends Pkg_libs_Process {
             if (var86 == null) {
                 var86 = 1.0;
             }
-            var var39: Int;
-            var39 = Std.int(cast(var86, Float) * 255.0);
-            var39 = var39 << 24;
-            var39 = var39 | 7929859;
-            eColor.x = (var39 >> 16 & 255) / 255.0;
-            eColor.y = (var39 >> 8 & 255) / 255.0;
-            eColor.z = (var39 & 255) / 255.0;
-            eColor.w = (var39 >>> 24) / 255.0;
+            setColor(eColor, Std.int(cast(var86, Float) * 255.0) << 24 | 7929859);
         }
         var var117: Array<HSprite> = ([] : Array<HSprite>);
         var117[2] = cast null;
         this.cores = var117;
-        var17 = this.cores.length;
-        for (i in 0...var17) {
+        for (i in 0...this.cores.length) {
             var var121: Null<Int>;
             var121 = 0;
             var var123: Null<Float>;
             var123 = 0.5;
             var var125: Null<Float>;
             var125 = 0.5;
-            var root3: h2d.Layers;
+            var root3: h2d.Object<Dynamic>;
+            var zzSmooth1: Null<Bool> = null;
             root3 = this.root;
             if (var125 == null) {
                 var125 = 0.0;
@@ -125,7 +123,6 @@ class BossCell extends Pkg_libs_Process {
             ePivot2.centerFactorY = cast(var125, Float);
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
-            var zzSmooth1: Null<Bool> = null;
             if (zzSmooth1 != null) {
                 e.smooth = zzSmooth1;
             }
@@ -137,12 +134,7 @@ class BossCell extends Pkg_libs_Process {
             if (var148 == null) {
                 var148 = 1.0;
             }
-            var var157: Int;
-            var157 = Std.int(cast(var148, Float) * 255.0) << 24 | coreColor;
-            eColor2.x = (var157 >> 16 & 255) / 255.0;
-            eColor2.y = (var157 >> 8 & 255) / 255.0;
-            eColor2.z = (var157 & 255) / 255.0;
-            eColor2.w = (var157 >>> 24) / 255.0;
+            setColor(eColor2, Std.int(cast(var148, Float) * 255.0) << 24 | coreColor);
             e.alpha = 0.5;
         }
         var assetsFx3: SpriteLib = Assets.fx;
@@ -161,7 +153,8 @@ class BossCell extends Pkg_libs_Process {
         var var206: Null<Int> = 0;
         var var208: Null<Float> = 0.5;
         var var210: Null<Float> = 0.5;
-        var root4: h2d.Layers = this.root;
+        var zzSmooth2: Null<Bool> = null;
+        var root4: h2d.Object<Dynamic> = this.root;
         if (var210 == null) {
             var210 = 0.0;
         }
@@ -180,7 +173,6 @@ class BossCell extends Pkg_libs_Process {
         pivot2.centerFactorY = cast(var210, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
         if (zzSmooth2 != null) {
             hSprite.smooth = zzSmooth2;
         }
@@ -191,15 +183,12 @@ class BossCell extends Pkg_libs_Process {
         if (var232 == null) {
             var232 = 1.0;
         }
-        var17 = Std.int(cast(var232, Float) * 255.0) << 24 | coreColor;
-        coreLightColor.x = (var17 >> 16 & 255) / 255.0;
-        coreLightColor.y = (var17 >> 8 & 255) / 255.0;
-        coreLightColor.z = (var17 & 255) / 255.0;
-        coreLightColor.w = (var17 >>> 24) / 255.0;
+        setColor(coreLightColor, Std.int(cast(var232, Float) * 255.0) << 24 | coreColor);
         var var262: Null<Int> = 0;
         var var264: Null<Float> = 0.5;
         var var266: Null<Float> = 0.5;
-        var root5: h2d.Layers = this.root;
+        var zzSmooth3: Null<Bool> = null;
+        var root5: h2d.Object<Dynamic> = this.root;
         if (var266 == null) {
             var266 = 0.0;
         }
@@ -218,7 +207,6 @@ class BossCell extends Pkg_libs_Process {
         pivot3.centerFactorY = cast(var266, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth3: Null<Bool> = null;
         if (zzSmooth3 != null) {
             hSprite2.smooth = zzSmooth3;
         }

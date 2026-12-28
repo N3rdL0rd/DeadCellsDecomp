@@ -885,136 +885,66 @@ class Bridge extends BiomeDisp {
 
     public function renderFrontRocks(): Void {
         var levelSlib: SpriteLib = this.level.slib;
-        if (0 < 0 || !levelSlib.groups.exists("waterRock") || (levelSlib.groups.get("waterRock") : LibGroup).frames.length <= 0) {
+        var zero: Int = 0;
+        if (zero < 0 || !levelSlib.groups.exists("waterRock") || (levelSlib.groups.get("waterRock") : LibGroup).frames.length <= zero) {
             throw "Unknown group " + "waterRock";
         }
         var frames: Int = (levelSlib.groups.get("waterRock") : LibGroup).frames.length;
         var n: Int = 18;
         var pos: Array<Float> = ([] : Array<Float>);
+        inline function boundsWid(bounds: h2d.col.Bounds): Float {
+            return bounds.xMax - bounds.xMin;
+        }
         for (i in 0...n) {
-            var lmapBounds: h2d.col.Bounds;
-            lmapBounds = this.lmap.bounds;
-            var xMin2: Float;
-            xMin2 = lmapBounds.xMin;
-            var var82: Float;
-            var82 = (lmapBounds.xMax - lmapBounds.xMin) * (i / n);
-            var rng2: Rand;
-            rng2 = this.rng;
-            var lmapBounds2: h2d.col.Bounds;
-            lmapBounds2 = this.lmap.bounds;
-            var var26: Float;
-            var26 = lmapBounds2.xMin;
-            var var87: Float;
-            var87 = (lmapBounds2.xMax - var26) * 0.6 / n;
-            var var28: Null<Bool>;
-            var28 = true;
-            if (var28 == null) {
-                var28 = false;
-            }
-            var26 = rng2.seed;
-            var26 = rng2.seed * 16807.0;
-            var26 %= 2147483647.0;
-            rng2.seed = var26;
-            var var20: Int;
-            var20 = Std.int(var26);
-            var20 = var20 & 1073741823;
-            var20 = var20 % 10007;
-            var var32: Float;
-            var32 = var20;
-            var32 /= 10007.0;
-            var32 *= var87;
-            var var102: Int;
-            if (cast(var28, Bool)) {
-                var var94: Float;
-                var94 = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var94;
-                var102 = ((Std.int(var94) & 1073741823) : Int) % 2 * 2 - 1;
-            } else {
-                var102 = 1;
-            }
-            pos.push(var82 + var32 * var102);
+            pos.push(boundsWid(this.lmap.bounds) * (i / n) + this.rng.range(0.0, boundsWid(this.lmap.bounds) * 0.6 / n, true));
         }
         var rng7: Rand = this.rng;
         var var108: Float = n * 0.35;
         var var111: Float = (rng7.seed * 16807.0) % 2147483647.0;
         rng7.seed = var111;
         var b: Array<Float> = (cast pos.splice(Math.round(var108 + ((Std.int(var111) & 1073741823) : Int) % 10007 / 10007.0 * (n * 0.65 - var108)) - 1, 3) : Array<Float>);
-        var posLength: Int = pos.length;
-        var y: Int;
         var p: Parallax;
-        for (i in 0...posLength) {
-            var t: h2d.Tile;
-            t = this.level.slib.getTile("waterRock", i % frames, 0.5, 1.0, null);
-            var rng3: Rand;
-            rng3 = this.rng;
-            var var125: Float;
-            var125 = (rng3.seed * 16807.0) % 2147483647.0;
+        for (i in 0...pos.length) {
+            var t: h2d.Tile = this.level.slib.getTile("waterRock", i % frames, 0.5, 1.0, null);
+            var rng3: Rand = this.rng;
+            var var125: Float = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = var125;
             if (((Std.int(var125) & 1073741823) : Int) % 2 == 0) {
                 t.flipX();
             }
-            var rng4: Rand;
-            rng4 = this.rng;
-            var var35: Float;
-            var35 = rng4.seed;
+            var rng4: Rand = this.rng;
+            var var35: Float = rng4.seed;
             var35 = rng4.seed * 16807.0;
             var35 %= 2147483647.0;
             rng4.seed = var35;
-            var sx: Float;
-            sx = 0.8 + ((Std.int(var35) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999;
-            var rng5: Rand;
-            rng5 = this.rng;
-            var seed2: Float;
-            seed2 = rng5.seed;
-            var var144: Float;
-            var144 = (rng5.seed * 16807.0) % 2147483647.0;
+            var sx: Float = 0.8 + ((Std.int(var35) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999;
+            var rng5: Rand = this.rng;
+            var var144: Float = (rng5.seed * 16807.0) % 2147483647.0;
             rng5.seed = var144;
-            var sy: Float;
-            sy = 0.6 + ((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 * 0.4;
-            var tHeight: Int;
-            tHeight = t.height;
-            var var160: Int;
-            var160 = Math.ceil(t.height * sy / 24.0);
-            var min: Int;
-            min = 1 + var160;
-            var rng6: Rand;
-            rng6 = this.rng;
-            var water2: h2d.col.Bounds;
-            water2 = this.water;
-            var yMin2: Float;
-            yMin2 = water2.yMin;
-            var var167: Int;
-            var167 = Std.int(water2.yMax - water2.yMin - 4.0);
-            var seed3: Float;
-            seed3 = rng6.seed;
-            var var171: Float;
-            var171 = (rng6.seed * 16807.0) % 2147483647.0;
+            var sy: Float = 0.6 + ((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 * 0.4;
+            var min: Int = 1 + Math.ceil(t.height * sy / 24.0);
+            var rng6: Rand = this.rng;
+            var water2: h2d.col.Bounds = this.water;
+            var var167: Int = Std.int(water2.yMax - water2.yMin - 4.0);
+            var var171: Float = (rng6.seed * 16807.0) % 2147483647.0;
             rng6.seed = var171;
-            y = min + ((Std.int(var171) & 1073741823) : Int) % ((var167 - min + 1) : Int);
+            var y: Int = min + ((Std.int(var171) & 1073741823) : Int) % ((var167 - min + 1) : Int);
             p = super.createParallax(Const.DP_FOREGROUND, 1.0 + y * 0.08, cast 1);
             p.posChanged = true;
             p.x = pos[i];
             p.posChanged = true;
             p.y = this.horizonY + y * 24 + 3.0;
-            var bmp: h2d.Bitmap;
-            bmp = new h2d.Bitmap(t, p);
+            var bmp: h2d.Bitmap = new h2d.Bitmap(t, p);
             bmp.posChanged = true;
             bmp.scaleX = sx;
             bmp.posChanged = true;
             bmp.scaleY = sy;
             bmp.blendMode = h2d.BlendMode.None;
             super.applyLayerConf(bmp, "MainFrontWalls");
-            var reflected: Reflected;
-            reflected = new Reflected(this.horizonY + y * 24);
-            var bmpAddShader: hxsl.Shader;
-            bmpAddShader = bmp.addShader(reflected);
+            var reflected: Reflected = new Reflected(this.horizonY + y * 24);
+            var bmpAddShader: hxsl.Shader = bmp.addShader(reflected);
             (cast bmpAddShader : Reflected);
-            var bmpTile: h2d.Tile;
-            bmpTile = bmp.tile;
-            var var211: Float;
-            var211 = p.x - bmp.tile.width * 0.5;
-            var bmpTile2: h2d.Tile;
-            bmpTile2 = bmp.tile;
+            var var211: Float = p.x - bmp.tile.width * 0.5;
             this.addWaterShore(var211, p.y, bmp.tile.width, p.scrollX);
         }
         var y1: Float = this.horizonY + 72.0;

@@ -605,39 +605,7 @@ class GridSelector extends Process {
         var var131: Bool;
         if (this.controller != null) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                var parent2: tool.Controller;
-                parent2 = controller2.parent;
-                if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
-                    var var97: Int;
-                    var97 = parent2.get_bindings().primary[14];
-                    var var105: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var97 >= 0 ? hxd.Key.isPressed(var97) : false);
-                    var var28: Bool;
-                    if (!var105) {
-                        var var109: Int;
-                        var109 = parent2.get_bindings().secondary[14];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var109 >= 0) {
-                            var28 = hxd.Key.isPressed(var109);
-                        } else {
-                            var28 = false;
-                        }
-                    } else {
-                        var28 = true;
-                    }
-                    if (!var28) {
-                        var var121: Int;
-                        var121 = parent2.get_bindings().third[14];
-                        var var30: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var121 >= 0 ? hxd.Key.isPressed(var121) : false);
-                        var131 = var30;
-                    } else {
-                        var131 = true;
-                    }
-                } else {
-                    var131 = true;
-                }
-            } else {
-                var131 = false;
-            }
+            var131 = controller2.isPressed(14);
         } else {
             var131 = false;
         }
@@ -647,44 +615,15 @@ class GridSelector extends Process {
         var var216: Bool;
         if (this.controller != null) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                var parent3: tool.Controller;
-                parent3 = controller3.parent;
-                if (!parent3.padIsPressed(parent3.get_bindings().padA[16]) && !parent3.padIsPressed(parent3.get_bindings().padB[16]) && !parent3.padIsPressed(parent3.get_bindings().padC[16])) {
-                    var var178: Int;
-                    var178 = parent3.get_bindings().primary[16];
-                    var var188: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var178 >= 0 ? hxd.Key.isPressed(var178) : false);
-                    var var202: Bool;
-                    if (!var188) {
-                        var var192: Int;
-                        var192 = parent3.get_bindings().secondary[16];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var192 >= 0) {
-                            var202 = hxd.Key.isPressed(var192);
-                        } else {
-                            var202 = false;
-                        }
-                    } else {
-                        var202 = true;
-                    }
-                    if (!var202) {
-                        var var206: Int;
-                        var206 = parent3.get_bindings().third[16];
-                        var var31: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var206 >= 0 ? hxd.Key.isPressed(var206) : false);
-                        var216 = var31;
-                    } else {
-                        var216 = true;
-                    }
-                } else {
-                    var216 = true;
-                }
-            } else {
-                var216 = false;
-            }
+            var rtInputAction3016: Int = 16;
+            var216 = controller3.isPressed(16);
         } else {
             var216 = false;
         }
         if (var216) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            var rtPaired5074Obj = Audio.ME;
+            var rtPaired5074Loader = hxd.Res.get_loader();
+            rtPaired5074Obj.playUIEvent((cast rtPaired5074Loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
             this.close();
         }
         return true;

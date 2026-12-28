@@ -1998,6 +1998,7 @@ class AdeleScytheGhost extends en.Mob {
     }
 
     public function getDangerousMobs(): Array<en.Mob> {
+        var omitted: Null<Int> = null;
         var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
         var parent2: Entity = this.parent;
         var var8: tool.Team.TeamMobIterator;
@@ -2008,34 +2009,25 @@ class AdeleScytheGhost extends en.Mob {
             var8 = var72.opponentMobsIterator.reset(var72);
         }
         while (true) {
-            var team2: tool.Team = var8.team;
             if (var8.team.opposingTeams == null) {
                 break;
             }
-            var team3: tool.Team = var8.team;
             if (var8.teamIdx >= var8.team.opposingTeams.length) {
                 break;
             }
-            var team4: tool.Team = var8.team;
             var teamOpposingTeams: Array<tool.Team>;
             teamOpposingTeams = cast var8.team.opposingTeams;
-            var teamIdx2: Int = var8.teamIdx;
             if (teamOpposingTeams[var8.teamIdx] != null) {
                 var team5: tool.Team = var8.team;
                 var teamOpposingTeams2: Array<tool.Team> = cast var8.team.opposingTeams;
-                var teamIdx3: Int = var8.teamIdx;
                 if (var8.memberIdx >= teamOpposingTeams2[var8.teamIdx].asMobs.length) {
                     break;
                 }
                 var e: en.Mob = var8.next();
                 var var22: Bool;
                 if (e.life > 0 && !e.destroyed) {
-                    var var17: pr.Level;
-                    var17 = this._level;
                     var viewport2: Viewport;
                     viewport2 = this._level.viewport;
-                    var eCx2: Int;
-                    eCx2 = e.cx;
                     var eCx: Float;
                     eCx = e.cx;
                     var eXr: Float;
@@ -2108,7 +2100,7 @@ class AdeleScytheGhost extends en.Mob {
                         var149 = e.cx - 1;
                         var eCy4: Int;
                         eCy4 = e.cy;
-                        var159 = parent3.sightCheckCase(var149, e.cy, false, null) || parent3.sightCheckCase(e.cx + 1, e.cy, false, null);
+                        var159 = parent3.sightCheckCase(var149, e.cy, (null : Null<Int>)) || parent3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var cx2: Int;
                         cx2 = parent3.cx;
@@ -2150,7 +2142,7 @@ class AdeleScytheGhost extends en.Mob {
                         eHei2 = e.hei;
                         var var201: Int;
                         var201 = Std.int((var195 - e.hei * 0.5) / 24.0);
-                        if (null != null) {
+                        if (omitted != null) {
                             var var202: Int;
                             var202 = var168;
                             var var39: Int;
@@ -2298,7 +2290,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var315 = (var312 < 0 ? -var312 : var312);
                                 var var316: Bool;
                                 var316 = var314 > var315;
-                                if (var314 > var315) {
+                                if (var316) {
                                     var202 = var181;
                                     var39 = var168;
                                     var40 = var201;
@@ -2330,9 +2322,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var var327: Bool;
                                 var327 = true;
                                 if (var316) {
-                                    var var58: Int;
-                                    var58 = var40 + 1;
-                                    for (var328 in var202...var58) {
+                                    for (var328 in var202...var40 + 1) {
                                         var var330: LevelMap = (parent3._level == null ? null : parent3._level.map);
                                         var var362: LevelMap;
                                         var var364: Int;
@@ -2406,9 +2396,7 @@ class AdeleScytheGhost extends en.Mob {
                                         }
                                     }
                                 } else {
-                                    var var387: Int;
-                                    var387 = var40 + 1;
-                                    for (var388 in var202...var387) {
+                                    for (var388 in var202...var40 + 1) {
                                         var var390: LevelMap = (parent3._level == null ? null : parent3._level.map);
                                         var var426: LevelMap;
                                         var var428: Int;
@@ -2506,7 +2494,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var463 = (var459 < 0 ? -var459 : var459);
                                 var var464: Bool;
                                 var464 = var461 > var463;
-                                if (var461 > var463) {
+                                if (var464) {
                                     var451 = var181;
                                     var452 = var168;
                                     var453 = var201;
@@ -2538,9 +2526,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var var479: Bool;
                                 var479 = true;
                                 if (var464) {
-                                    var var482: Int;
-                                    var482 = var453 + 1;
-                                    for (var483 in var451...var482) {
+                                    for (var483 in var451...var453 + 1) {
                                         var var484: Bool;
                                         var484 = isPositionEmpty2(var477, var483);
                                         if (!var484) {
@@ -2556,9 +2542,7 @@ class AdeleScytheGhost extends en.Mob {
                                         }
                                     }
                                 } else {
-                                    var var492: Int;
-                                    var492 = var453 + 1;
-                                    for (var493 in var451...var492) {
+                                    for (var493 in var451...var453 + 1) {
                                         var var494: Bool;
                                         var494 = isPositionEmpty2(var493, var477);
                                         if (!var494) {
@@ -2611,7 +2595,7 @@ class AdeleScytheGhost extends en.Mob {
                         var531 = e.cx - 1;
                         var eCy8: Int;
                         eCy8 = e.cy;
-                        var544 = super.sightCheckCase(var531, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
+                        var544 = super.sightCheckCase(var531, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var cx4: Int;
                         cx4 = this.cx;
@@ -2653,7 +2637,7 @@ class AdeleScytheGhost extends en.Mob {
                         eHei3 = e.hei;
                         var var588: Int;
                         var588 = Std.int((var581 - e.hei * 0.5) / 24.0);
-                        if (null != null) {
+                        if (omitted != null) {
                             var var589: Int;
                             var589 = var553;
                             var var590: Int;
@@ -2867,7 +2851,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var829 = (var825 < 0 ? -var825 : var825);
                                 var var830: Bool;
                                 var830 = var827 > var829;
-                                if (var827 > var829) {
+                                if (var830) {
                                     var589 = var566;
                                     var590 = var553;
                                     var591 = var588;
@@ -2899,9 +2883,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var var845: Bool;
                                 var845 = true;
                                 if (var830) {
-                                    var var848: Int;
-                                    var848 = var591 + 1;
-                                    for (var849 in var589...var848) {
+                                    for (var849 in var589...var591 + 1) {
                                         var var851: LevelMap = (this._level == null ? null : this._level.map);
                                         var var887: LevelMap;
                                         var var893: Array<Int>;
@@ -3008,9 +2990,7 @@ class AdeleScytheGhost extends en.Mob {
                                         }
                                     }
                                 } else {
-                                    var var968: Int;
-                                    var968 = var591 + 1;
-                                    for (var969 in var589...var968) {
+                                    for (var969 in var589...var591 + 1) {
                                         var var971: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1007: LevelMap;
                                         var var1013: Array<Int>;
@@ -3141,7 +3121,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var1102 = (var1098 < 0 ? -var1098 : var1098);
                                 var var1103: Bool;
                                 var1103 = var1100 > var1102;
-                                if (var1100 > var1102) {
+                                if (var1103) {
                                     var1089 = var566;
                                     var1090 = var553;
                                     var1091 = var588;
@@ -3173,9 +3153,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var var1118: Bool;
                                 var1118 = true;
                                 if (var1103) {
-                                    var var1121: Int;
-                                    var1121 = var1091 + 1;
-                                    for (var1122 in var1089...var1121) {
+                                    for (var1122 in var1089...var1091 + 1) {
                                         var var1123: Bool;
                                         var1123 = isPositionEmptyWithoutOneWay2(var1116, var1122);
                                         if (!var1123) {
@@ -3191,9 +3169,7 @@ class AdeleScytheGhost extends en.Mob {
                                         }
                                     }
                                 } else {
-                                    var var1131: Int;
-                                    var1131 = var1091 + 1;
-                                    for (var1132 in var1089...var1131) {
+                                    for (var1132 in var1089...var1091 + 1) {
                                         var var1133: Bool;
                                         var1133 = isPositionEmptyWithoutOneWay2(var1132, var1116);
                                         if (!var1133) {
@@ -3236,51 +3212,30 @@ class AdeleScytheGhost extends en.Mob {
         for (var14 in this.parent.get_pf().getPoints()) {
             var7.push({ x: var14.cx, y: var14.cy });
         }
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var7 : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var41 in 0...dhElementsCount) {
-            if (!dh.all[var41].out) {
-                var item2: { var x: Int; var y: Int; };
-                item2 = dh.all[var41].item;
-                var viewport2: Viewport;
-                viewport2 = this._level.viewport;
-                var var54: Float;
-                var54 = item2.x * 24 - viewport2.x;
-                var var28: Bool;
-                if (((viewport2.wid >> 1) + 100 : Float) >= (var54 < 0.0 ? -var54 : var54)) {
-                    var var66: Float;
-                    var66 = item2.y * 24 - viewport2.y;
-                    var28 = (var66 < 0.0 ? -var66 : var66) <= ((viewport2.hei >> 1) + 100 : Float);
-                } else {
-                    var28 = false;
-                }
-                var var75: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var75 = dh.all[var41];
-                var75.score += (var28 ? 500.0 : 0.0);
+        var dh: tool.DecisionHelper<{ var x: Int; var y: Int; }> = new tool.DecisionHelper(var7);
+        dh.score(function(element1) {
+            var pad: Int = 100;
+            var viewport2: Viewport = this._level.viewport;
+            var var54: Float = element1.x * 24 - viewport2.x;
+            var var28: Bool;
+            if ((var54 < 0.0 ? -var54 : var54) <= ((viewport2.wid >> 1) + pad : Float)) {
+                var var66: Float = element1.y * 24 - viewport2.y;
+                var28 = (var66 < 0.0 ? -var66 : var66) <= ((viewport2.hei >> 1) + pad : Float);
+            } else {
+                var28 = false;
             }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var83 in 0...dhElementsCount2) {
-            if (!dh.all[var83].out) {
-                var var92: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var92 = dh.all[var83];
-                var92.score += -Math.floor(Math.abs((cast dh.all[var83].item : { var x: Int; var y: Int; }).x - this.parent.cx) / 3.6);
-            }
-        }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var116 in 0...dhElementsCount3) {
-            if (!dh.all[var116].out) {
-                dh.all[var116].item;
-                var var132: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var132 = dh.all[var116];
-                var132.score += Math.random() * 9.0;
-            }
-        }
+            return var28 ? 500.0 : 0.0;
+        });
+        dh.score(function(element2) return -Math.floor(Math.abs(element2.x - this.parent.cx) / 3.6));
+        dh.score(function(element3) {
+            element3;
+            return Math.random() * 9.0;
+        });
         var spot: { var x: Int; var y: Int; } = dh.getBest();
         if (this.isFlying) {
             spot.y += this.flyingOffsetCy;
         }
-        return cast dh.getBest();
+        return dh.getBest();
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {

@@ -3853,14 +3853,25 @@ class MiniMap extends Process {
     }
 
     public override function postUpdate(): Void {
+        inline function setY(o: h2d.Object<Dynamic>, v: Float): Void {
+            o.posChanged = true;
+            o.y = v;
+        }
+        inline function setScaleX(o: HSprite, v: Float): Void {
+            o.posChanged = true;
+            o.scaleX = v;
+        }
+        inline function setScaleY(o: HSprite, v: Float): Void {
+            o.posChanged = true;
+            o.scaleY = v;
+        }
         super.postUpdate();
         this.hasAlreadyRevealedTP = false;
         if (this.newTracker) {
             this.newTracker = false;
             if (this.heroTracker != null) {
                 for (i in this.heroTracker.icons) {
-                    var b: h2d.SpriteBatch;
-                    b = i.batch;
+                    var b: h2d.SpriteBatch = i.batch;
                     if (b == null) {
                         continue;
                     }
@@ -3877,220 +3888,91 @@ class MiniMap extends Process {
         this.fgContainer.set_visible(this.isFullscreen && this.baseScale > 1.2);
         var i1: Int = 0;
         this.fow.circle.set_visible(false);
-        var w: Int;
-        while (true) {
-            var trackers2: Array<MMTracker> = cast this.trackers;
-            if (i1 >= this.trackers.length) {
-                break;
-            }
-            var e: MMTracker;
-            e = this.trackers[i1];
+        while (i1 < this.trackers.length) {
+            var e: MMTracker = this.trackers[i1];
             if (e.e.destroyed) {
                 this.disposeTracker(e);
-                var trackers3: Array<MMTracker> = cast this.trackers;
                 this.trackers.splice(i1, 1);
             } else {
                 i1++;
-                var eE2: Entity = e.e;
                 var ecx: Int = e.e.cx;
-                var eE3: Entity = e.e;
                 var ecy: Int = e.e.cy;
                 if (Std.is(e.e, en.inter.BreakableGround)) {
-                    var eE4: Entity;
-                    eE4 = e.e;
-                    var eE: en.inter.BreakableGround;
-                    eE = (cast e.e : en.inter.BreakableGround);
-                    var cwid2: Int;
-                    cwid2 = eE.cwid;
+                    var eE: en.inter.BreakableGround = (cast e.e : en.inter.BreakableGround);
                     ecx += eE.cwid >> 1;
                     ecy++;
                 }
                 if (e.dot != null) {
                     e.dot.x = ecx;
                     e.dot.y = ecy;
-                    var eDot: h2d.SpriteBatch.BatchElement;
-                    eDot = e.dot;
-                    var isFullscreen2: Bool;
-                    isFullscreen2 = this.isFullscreen;
+                    var eDot: h2d.SpriteBatch.BatchElement = e.dot;
                     eDot.visible = !this.isFullscreen;
-                    var eDot2: h2d.SpriteBatch.BatchElement;
-                    eDot2 = e.dot;
+                    var eDot2: h2d.SpriteBatch.BatchElement = e.dot;
                     var var134: Float;
                     if (!e.blink) {
                         var134 = 1.0;
                     } else {
-                        var ftime2: Float;
-                        ftime2 = this.ftime;
-                        var var139: Float;
-                        var139 = Math.sin(this.ftime * 0.17) * 0.5;
+                        var var139: Float = Math.sin(this.ftime * 0.17) * 0.5;
                         var134 = 1.0 - (var139 < 0.0 ? -var139 : var139);
                     }
                     eDot2.a = var134;
                 }
                 var s: Float;
                 for (i in e.icons) {
-                    var baseScale2: Float;
-                    baseScale2 = this.baseScale;
                     s = 1.0 / this.baseScale;
                     i.scaleX = i.scaleY = s * 0.5;
                     i.x = ecx;
                     i.y = ecy + 1;
-                    var isFullscreen3: Bool;
-                    isFullscreen3 = this.isFullscreen;
                     i.visible = this.isFullscreen;
                     var var159: Float;
                     if (!e.blink) {
                         var159 = 1.0;
                     } else {
-                        var ftime3: Float;
-                        ftime3 = this.ftime;
-                        var var165: Float;
-                        var165 = Math.sin(this.ftime * 0.17) * 0.5;
+                        var var165: Float = Math.sin(this.ftime * 0.17) * 0.5;
                         var159 = 1.0 - (var165 < 0.0 ? -var165 : var165);
                     }
                     i.a = var159;
                 }
                 if (e.textWrapper != null && this.fgContainer.visible) {
-                    var pixelScale: (Void -> Float);
-                    pixelScale = this.get_pixelScale;
                     s = 1.0 / (this.baseScale * this.get_pixelScale());
-                    var eTextWrapper: h2d.Object<Dynamic>;
-                    eTextWrapper = e.textWrapper;
+                    var eTextWrapper: h2d.Object<Dynamic> = e.textWrapper;
                     eTextWrapper.posChanged = true;
                     eTextWrapper.scaleX = s;
                     eTextWrapper.posChanged = true;
                     eTextWrapper.scaleY = s;
-                    var pixelScale2: (Void -> Float);
-                    pixelScale2 = this.get_pixelScale;
-                    w = Std.int(this.get_pixelScale() * 60.0);
-                    var eText: Pkg_ui_hud_map_Text;
-                    eText = e.text;
+                    var w: Int = Std.int(this.get_pixelScale() * 60.0);
+                    var eText: Pkg_ui_hud_map_Text = e.text;
                     eText.maxWidthWanted = w;
                     eText.onResize();
-                    var eText3: Pkg_ui_hud_map_Text;
-                    eText3 = e.text;
-                    var pixelScale3: (Void -> Float);
-                    pixelScale3 = this.get_pixelScale;
-                    var var191: Float;
-                    var191 = -Std.int(this.get_pixelScale() * 2.0);
-                    var eText2: Pkg_ui_hud_map_Text;
-                    eText2 = e.text;
+                    var eText3: Pkg_ui_hud_map_Text = e.text;
+                    var var191: Float = -Std.int(this.get_pixelScale() * 2.0);
                     eText3.set_lineSpacing(Std.int(var191 / e.text.scaleY));
-                    var eTextWrapper2: h2d.Object<Dynamic>;
-                    eTextWrapper2 = e.textWrapper;
+                    var eTextWrapper2: h2d.Object<Dynamic> = e.textWrapper;
                     eTextWrapper2.posChanged = true;
-                    var eText4: Pkg_ui_hud_map_Text;
-                    eText4 = e.text;
                     eTextWrapper2.x = ecx - e.text.maxWidthWanted * 0.5 * s;
-                    var eTextWrapper3: h2d.Object<Dynamic>;
-                    eTextWrapper3 = e.textWrapper;
-                    var eText5: Pkg_ui_hud_map_Text;
-                    eText5 = e.text;
-                    var textHeight: Float;
-                    textHeight = e.text.get_textHeight();
-                    var eText6: Pkg_ui_hud_map_Text;
-                    eText6 = e.text;
-                    var textScaleY: Float;
-                    textScaleY = e.text.scaleY;
-                    eTextWrapper3.posChanged = true;
-                    eTextWrapper3.y = ecy - 5 - textHeight * textScaleY * s;
-                    var eText7: Pkg_ui_hud_map_Text;
-                    eText7 = e.text;
-                    var shaderUv__: h3d.Vector;
-                    shaderUv__ = e.text.shader.uv__;
-                    var level2: pr.Level;
-                    level2 = this.level;
-                    var levelMap: LevelMap;
-                    levelMap = this.level.map;
-                    var wid2: Int;
-                    wid2 = levelMap.wid;
-                    shaderUv__.x = ecx / levelMap.wid;
-                    var level3: pr.Level;
-                    level3 = this.level;
-                    var levelMap2: LevelMap;
-                    levelMap2 = this.level.map;
-                    var hei2: Int;
-                    hei2 = levelMap2.hei;
-                    shaderUv__.y = ecy / levelMap2.hei;
+                    setY(e.textWrapper, ecy - 5 - e.text.get_textHeight() * e.text.scaleY * s);
+                    var shaderUv__: h3d.Vector = e.text.shader.uv__;
+                    shaderUv__.x = ecx / this.level.map.wid;
+                    shaderUv__.y = ecy / this.level.map.hei;
                     shaderUv__.z = 0.0;
                     shaderUv__.w = 1.0;
                 }
                 if (e == this.heroTracker && !this.heroTracker.e.cd.fastCheck.exists(264241152)) {
-                    var cd2: Cooldown;
-                    cd2 = this.cd;
-                    var cd3: Cooldown;
-                    cd3 = this.cd;
+                    var cd2: Cooldown = this.cd;
                     var cdBaseFps: Float;
                     cdBaseFps = this.cd.baseFps;
-                    var fastCheck2: haxe.ds.IntMap<Dynamic>;
-                    fastCheck2 = cd2.fastCheck;
                     if (!cd2.fastCheck.exists(893386752)) {
-                        var var241: Float;
-                        var241 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                        var var47: CdInst;
-                        var47 = cd2._getCdObject(893386752);
-                        if (var47 == null || !(var241 < var47.frames) || !false) {
-                            if (var241 <= 0.0) {
-                                if (var47 != null) {
-                                    var cdList2: Array<CdInst>;
-                                    cdList2 = cast cd2.cdList;
-                                    cd2.cdList.remove(var47);
-                                    var47.frames = 0.0;
-                                    var47.cb = null;
-                                    cd2.fastCheck.remove(var47.k);
-                                }
-                            } else {
-                                cd2.fastCheck.set(893386752, true);
-                                if (var47 != null) {
-                                    var47.frames = var241;
-                                } else {
-                                    cd2.cdList.push(new CdInst(893386752, var241));
-                                }
-                            }
-                            var zzCb7: (Void -> Dynamic) = null;
-                            if (zzCb7 != null) {
-                                if (var241 <= 0.0) {
-                                    (zzCb7 : () -> Dynamic)();
-                                } else {
-                                    var var262: CdInst;
-                                    var262 = cd2._getCdObject(893386752);
-                                    if (var262 == null) {
-                                        throw 'cannot bind onComplete(${893386752}): cooldown ${893386752} isn\'t running';
-                                    }
-                                    var262.cb = null;
-                                }
-                            }
-                        }
+                        cd2._setCd(893386752, cdBaseFps, false, null);
                     }
-                    var heroSonar2: HSprite;
-                    heroSonar2 = this.heroSonar;
-                    var cd4: Cooldown;
-                    cd4 = this.cd;
-                    var var277: Float;
-                    var277 = this.cd._getRatio(893386752);
-                    heroSonar2.posChanged = true;
-                    heroSonar2.scaleX = 1.0 - var277;
-                    var heroSonar3: HSprite;
-                    heroSonar3 = this.heroSonar;
-                    var cd5: Cooldown;
-                    cd5 = this.cd;
-                    var var284: Float;
-                    var284 = this.cd._getRatio(893386752);
-                    heroSonar3.posChanged = true;
-                    heroSonar3.scaleY = 1.0 - var284;
-                    var heroSonar4: HSprite;
-                    heroSonar4 = this.heroSonar;
-                    var cd6: Cooldown;
-                    cd6 = this.cd;
-                    heroSonar4.alpha = this.cd._getRatio(893386752);
+                    setScaleX(this.heroSonar, 1.0 - this.cd._getRatio(893386752));
+                    setScaleY(this.heroSonar, 1.0 - this.cd._getRatio(893386752));
+                    this.heroSonar.alpha = this.cd._getRatio(893386752);
                     var heroGlow2: HSprite;
                     heroGlow2 = this.heroGlow;
                     heroGlow2.posChanged = true;
                     heroGlow2.scaleX = 0.25;
                     heroGlow2.posChanged = true;
                     heroGlow2.scaleY = 0.25;
-                    var isFullscreen4: Bool;
-                    isFullscreen4 = this.isFullscreen;
                     this.heroGlow.set_visible(this.isFullscreen);
                     var heroGlow3: HSprite;
                     heroGlow3 = this.heroGlow;
@@ -4100,8 +3982,6 @@ class MiniMap extends Process {
                     heroGlow4 = this.heroGlow;
                     heroGlow4.posChanged = true;
                     heroGlow4.y = ecy - 1;
-                    var isFullscreen5: Bool;
-                    isFullscreen5 = this.isFullscreen;
                     this.heroSonar.set_visible(this.isFullscreen);
                     var heroSonar5: HSprite;
                     heroSonar5 = this.heroSonar;
@@ -4111,41 +3991,27 @@ class MiniMap extends Process {
                     heroSonar6 = this.heroSonar;
                     heroSonar6.posChanged = true;
                     heroSonar6.y = ecy - 1;
-                    var fow2: MapFow;
-                    fow2 = this.fow;
                     this.fow.circle.set_visible(true);
-                    var fow3: MapFow;
-                    fow3 = this.fow;
                     var fowCircle: h2d.Graphics;
                     fowCircle = this.fow.circle;
                     fowCircle.posChanged = true;
                     fowCircle.x = ecx;
-                    var fow4: MapFow;
-                    fow4 = this.fow;
                     var fowCircle2: h2d.Graphics;
                     fowCircle2 = this.fow.circle;
                     fowCircle2.posChanged = true;
                     fowCircle2.y = ecy;
                 }
                 if (Std.is(e.e, en.inter.Teleport)) {
-                    var eE5: Entity;
-                    eE5 = e.e;
                     var tp: en.inter.Teleport;
                     tp = (cast e.e : en.inter.Teleport);
                     if (!tp.revealed && !this.hasAlreadyRevealedTP) {
                         this.hasAlreadyRevealedTP = true;
                         tp.revealed = true;
-                        var fow5: MapFow;
-                        fow5 = this.fow;
                         this.fow.circle.set_visible(true);
-                        var fow6: MapFow;
-                        fow6 = this.fow;
                         var fowCircle3: h2d.Graphics;
                         fowCircle3 = this.fow.circle;
                         fowCircle3.posChanged = true;
                         fowCircle3.x = ecx;
-                        var fow7: MapFow;
-                        fow7 = this.fow;
                         var fowCircle4: h2d.Graphics;
                         fowCircle4 = this.fow.circle;
                         fowCircle4.posChanged = true;
@@ -4153,23 +4019,15 @@ class MiniMap extends Process {
                     }
                 }
                 if (Std.is(e.e, en.inter.BreakableGroundConditional)) {
-                    var eE6: Entity;
-                    eE6 = e.e;
                     var bkg: en.inter.BreakableGroundConditional;
                     bkg = (cast e.e : en.inter.BreakableGroundConditional);
                     if (!bkg.minimapRevealed && bkg.get_isUnlocked()) {
                         bkg.minimapRevealed = true;
-                        var fow8: MapFow;
-                        fow8 = this.fow;
                         this.fow.circle.set_visible(true);
-                        var fow9: MapFow;
-                        fow9 = this.fow;
                         var fowCircle5: h2d.Graphics;
                         fowCircle5 = this.fow.circle;
                         fowCircle5.posChanged = true;
                         fowCircle5.x = ecx;
-                        var fow10: MapFow;
-                        fow10 = this.fow;
                         var fowCircle6: h2d.Graphics;
                         fowCircle6 = this.fow.circle;
                         fowCircle6.posChanged = true;
@@ -4181,66 +4039,26 @@ class MiniMap extends Process {
         for (l in this.links) {
             var lLine: h2d.SpriteBatch.BatchElement;
             lLine = l.line;
-            var lFrom: tool.CPoint;
-            lFrom = l.from;
             lLine.x = l.from.cx;
             var lLine2: h2d.SpriteBatch.BatchElement;
             lLine2 = l.line;
-            var lFrom2: tool.CPoint;
-            lFrom2 = l.from;
             lLine2.y = l.from.cy;
-            var lTo: tool.CPoint;
-            lTo = l.to;
             var toCx: Float;
             toCx = l.to.cx;
-            var lTo2: tool.CPoint;
-            lTo2 = l.to;
             var toCy: Float;
             toCy = l.to.cy;
-            var lFrom3: tool.CPoint;
-            lFrom3 = l.from;
             var fromCx: Float;
             fromCx = l.from.cx;
-            var lFrom4: tool.CPoint;
-            lFrom4 = l.from;
             var fromCy: Float;
             fromCy = l.from.cy;
             var var398: Float;
             var398 = Math.sqrt((toCx - fromCx) * (toCx - fromCx) + (toCy - fromCy) * (toCy - fromCy));
-            var lLine3: h2d.SpriteBatch.BatchElement;
-            lLine3 = l.line;
-            var lLine4: h2d.SpriteBatch.BatchElement;
-            lLine4 = l.line;
-            var lineT: h2d.Tile;
-            lineT = l.line.t;
-            var width2: Int;
-            width2 = lineT.width;
-            lLine3.scaleX = var398 / lineT.width;
-            var lLine5: h2d.SpriteBatch.BatchElement;
-            lLine5 = l.line;
+            l.line.scaleX = var398 / l.line.t.width;
             l.line.scaleY = 0.5;
-            var lLine6: h2d.SpriteBatch.BatchElement;
-            lLine6 = l.line;
-            var ftime4: Float;
-            ftime4 = this.ftime;
-            lLine6.a = 0.75 + Math.cos(this.ftime / 10.0) * 0.25;
-            var lLine7: h2d.SpriteBatch.BatchElement;
-            lLine7 = l.line;
-            var lTo3: tool.CPoint;
-            lTo3 = l.to;
-            var toCy2: Int;
-            toCy2 = l.to.cy;
-            var lFrom5: tool.CPoint;
-            lFrom5 = l.from;
-            var var420: Float;
-            var420 = toCy2 - (l.from.cy : Int);
-            var lTo4: tool.CPoint;
-            lTo4 = l.to;
-            var toCx2: Int;
-            toCx2 = l.to.cx;
-            var lFrom6: tool.CPoint;
-            lFrom6 = l.from;
-            lLine7.rotation = Math.atan2(var420, toCx2 - (l.from.cx : Int));
+            var lineAlpha: h2d.SpriteBatch.BatchElement;
+            lineAlpha = l.line;
+            lineAlpha.a = 0.75 + Math.cos(this.ftime / 10.0) * 0.25;
+            l.line.rotation = Math.atan2(l.to.cy - l.from.cy, l.to.cx - l.from.cx);
         }
         if (this.target.origin != null) {
             if (this.target.current != null) {
@@ -4295,26 +4113,10 @@ class MiniMap extends Process {
                 cd7._setCd(897581056, cdBaseFps2, false, null);
             }
             for (tpSonar in this.tpSonars) {
-                var tpSonarSonar: HSprite;
-                tpSonarSonar = tpSonar.sonar;
-                var cd8: Cooldown;
-                cd8 = this.cd;
-                var var608: Float;
-                var608 = this.cd._getRatio(897581056);
-                tpSonarSonar.posChanged = true;
-                tpSonarSonar.scaleX = 1.0 - var608;
-                var tpSonarSonar2: HSprite;
-                tpSonarSonar2 = tpSonar.sonar;
-                var cd9: Cooldown;
-                cd9 = this.cd;
-                var var615: Float;
-                var615 = this.cd._getRatio(897581056);
-                tpSonarSonar2.posChanged = true;
-                tpSonarSonar2.scaleY = 1.0 - var615;
+                setScaleX(tpSonar.sonar, 1.0 - this.cd._getRatio(897581056));
+                setScaleY(tpSonar.sonar, 1.0 - this.cd._getRatio(897581056));
                 var tpSonarSonar3: HSprite;
                 tpSonarSonar3 = tpSonar.sonar;
-                var cd10: Cooldown;
-                cd10 = this.cd;
                 tpSonarSonar3.alpha = this.cd._getRatio(897581056);
                 var tpSonarGlow: HSprite;
                 tpSonarGlow = tpSonar.glow;

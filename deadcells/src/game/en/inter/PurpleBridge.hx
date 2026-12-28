@@ -336,48 +336,15 @@ class PurpleBridge extends en.Interactive {
     }
 
     public function getGapLength(gapDir: Int): Int {
-        var var6: LevelMap;
-        var var14: Room;
-        var var10: LevelMap;
-        var var40: Room;
-        var var42: LevelMap;
         var curCx: Int = this.cx;
         var gapCy: Int = this.cy + 1;
         while (true) {
-            if (this._level == null) {
-                var6 = null;
-            } else {
-                var6 = this._level.map;
-            }
-            if (curCx + gapDir < 0 || curCx + gapDir >= var6.wid || gapCy < 0 || gapCy >= var6.hei || var6.collisions[curCx + gapDir + gapCy * var6.wid] & 1 != 0) {
-                break;
-            }
-            if (this._level == null) {
-                var14 = null;
-            } else {
-                if (this._level == null) {
-                    var10 = null;
-                } else {
-                    var10 = this._level.map;
-                }
-                var14 = var10.getRoomAt(this.cx, this.cy);
-            }
-            if (curCx * gapDir >= var14.x * gapDir) {
+            if ((this._level == null ? null : this._level.map).hasColl(curCx + gapDir, gapCy) || curCx * gapDir >= (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x * gapDir) {
                 break;
             }
             curCx += gapDir;
         }
-        if (this._level == null) {
-            var40 = null;
-        } else {
-            if (this._level == null) {
-                var42 = null;
-            } else {
-                var42 = this._level.map;
-            }
-            var40 = var42.getRoomAt(this.cx, this.cy);
-        }
-        if (curCx * gapDir >= var40.x * gapDir) {
+        if (curCx * gapDir >= (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x * gapDir) {
             return 0;
         }
         return (curCx - this.cx) * gapDir;

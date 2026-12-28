@@ -162,8 +162,9 @@ class SpeedrunPopUp extends Process {
         this.parent.root.addChildAt(this.bg, Const.ROOT_DP_CINE_BARS);
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("speedrunPopUp", true);
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth0: Null<Bool> = null;
         var zzParent0: h2d.Object<Dynamic> = null;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -172,7 +173,6 @@ class SpeedrunPopUp extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -236,42 +236,54 @@ class SpeedrunPopUp extends Process {
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        var fl_leveltext: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(var40 * 0.23), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_LEVEL", null), h2d.FlowAlign.Left, null);
+        var lineW1: Float;
+        lineW1 = var40 * 0.23;
+        var fl_leveltext: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW1), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_LEVEL", null), h2d.FlowAlign.Left, null);
         var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (var40 > 0) {
             var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        var fl_bestLevelTime: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(var40 * 0.11), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_BLVLT", null), h2d.FlowAlign.Middle, null);
+        var lineW2: Float;
+        lineW2 = var40 * 0.11;
+        var fl_bestLevelTime: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW2), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_BLVLT", null), h2d.FlowAlign.Middle, null);
         var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (var40 > 0) {
             var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        var fl_LevelTime: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(var40 * 0.11), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_LVLT", null), h2d.FlowAlign.Middle, null);
+        var lineW3: Float;
+        lineW3 = var40 * 0.11;
+        var fl_LevelTime: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW3), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_LVLT", null), h2d.FlowAlign.Middle, null);
         var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (var40 > 0) {
             var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        var fl_textDelta: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(var40 * 0.11), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_DT", null), h2d.FlowAlign.Middle, null);
+        var lineW4: Float;
+        lineW4 = var40 * 0.11;
+        var fl_textDelta: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW4), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_DT", null), h2d.FlowAlign.Middle, null);
         var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (var40 > 0) {
             var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        var fl_timeBestText: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(var40 * 0.12), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_BTIME", null), h2d.FlowAlign.Middle, null);
+        var lineW5: Float;
+        lineW5 = var40 * 0.12;
+        var fl_timeBestText: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW5), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_BTIME", null), h2d.FlowAlign.Middle, null);
         var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (var40 > 0) {
             var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        var fl_timeText: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(var40 * 0.12), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_TIME", null), h2d.FlowAlign.Right, null);
+        var lineW6: Float;
+        lineW6 = var40 * 0.12;
+        var fl_timeText: Pkg_ui_SpeedrunPopUp_LineSection = new Pkg_ui_SpeedrunPopUp_LineSection(fl_score, Std.int(lineW6), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_TIME", null), h2d.FlowAlign.Right, null);
         fl_title.reflow();
         fl_score.reflow();
         fl_leveltext.reflow();
@@ -288,10 +300,11 @@ class SpeedrunPopUp extends Process {
             var idx: Int = 0;
             var mainLevels: Array<{ var id: String; var t: Float; }> = cast pr.Game.ME.data.gameTimePerLevel;
             var var343: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var345: Float = var343;
-            var var348: Int = Std.int(var345 * (this.lineWidth * 1.02));
+            var var348: Int = Std.int((var343) * (this.lineWidth * 1.02));
             var var352: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            this.mask = new h2d.Mask(var348, Std.int(var352 * 0.58), null);
+            var maskHei: Float;
+            maskHei = var352 * 0.58;
+            this.mask = new h2d.Mask(var348, Std.int(maskHei), null);
             fl_scoreLinesContainer.addChild(this.mask);
             var interactive: h2d.Interactive = new h2d.Interactive(this.mask.width, this.mask.height, this.mask, null);
             this.fl_scoreLines = new h2d.Flow(this.mask);
@@ -308,7 +321,9 @@ class SpeedrunPopUp extends Process {
                     tT = t.t;
                     var var387: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                     var parentFlow: Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine;
-                    parentFlow = new Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine(fl_scoreLines2, this, tId, idx, tT, Std.int(var387 * 0.075));
+                    var lineHei: Float;
+                    lineHei = var387 * 0.075;
+                    parentFlow = new Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine(fl_scoreLines2, this, tId, idx, tT, Std.int(lineHei));
                     this.lines.push(parentFlow);
                     var var397: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     var maxWidth: Null<Int>;
@@ -359,28 +374,36 @@ class SpeedrunPopUp extends Process {
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        fl_leveltext = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(var40 * 0.23), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_TOTAL", null), h2d.FlowAlign.Left, 1.15);
+        var lineW7: Float;
+        lineW7 = var40 * 0.23;
+        fl_leveltext = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(lineW7), GetText.inlineL113(Lang.t, "U34_SPEEDRUN_TOTAL", null), h2d.FlowAlign.Left, 1.15);
         var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (var40 > 0) {
             var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        fl_bestLevelTime = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(var40 * 0.11), Lang.sprTime(pr.Game.ME.user.userStats.speedrunData.getRunSumOfBest(), true, false), h2d.FlowAlign.Middle, 1.15);
+        var lineW8: Float;
+        lineW8 = var40 * 0.11;
+        fl_bestLevelTime = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(lineW8), Lang.sprTime(pr.Game.ME.user.userStats.speedrunData.getRunSumOfBest(), true, false), h2d.FlowAlign.Middle, 1.15);
         var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (var40 > 0) {
             var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        fl_LevelTime = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(var40 * 0.11), " ", h2d.FlowAlign.Middle, null);
+        var lineW9: Float;
+        lineW9 = var40 * 0.11;
+        fl_LevelTime = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(lineW9), " ", h2d.FlowAlign.Middle, null);
         var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (var40 > 0) {
             var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        fl_textDelta = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(var40 * 0.11), " ", h2d.FlowAlign.Middle, null);
+        var lineW10: Float;
+        lineW10 = var40 * 0.11;
+        fl_textDelta = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(lineW10), " ", h2d.FlowAlign.Middle, null);
         var time: Null<Float> = pr.Game.ME.user.userStats.speedrunData.getBestRunTime(pr.Game.ME.user.br_numActivated());
         var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (var40 > 0) {
@@ -388,19 +411,20 @@ class SpeedrunPopUp extends Process {
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        var var514: Float = var40 * 0.12;
-        var40 = Std.int(var514);
-        var var519: String = (time != null && cast(time, Float) > 0.0 ? Lang.sprTime(cast(time, Float), true, false) : "-----");
-        new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, var40, var519, h2d.FlowAlign.Middle, 1.15);
+        var40 = Std.int((var40 * 0.12));
+        new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, var40, (time != null && cast(time, Float) > 0.0 ? Lang.sprTime(cast(time, Float), true, false) : "-----"), h2d.FlowAlign.Middle, 1.15);
         var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (var40 > 0) {
             var40 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var40 = hxd.Window.getInstance().get_width();
         }
-        fl_timeText = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(var40 * 0.12), Lang.sprTime(pr.Game.ME.data.gameTimeS, true, false), h2d.FlowAlign.Right, 1.15);
-        var fb2: FlowBox = this.fb;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var lineW11: Float;
+        lineW11 = var40 * 0.12;
+        fl_timeText = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(lineW11), Lang.sprTime(pr.Game.ME.data.gameTimeS, true, false), h2d.FlowAlign.Right, 1.15);
+        var zzSmooth1: Null<Bool> = null;
+        var fb2: h2d.Object<Dynamic> = this.fb;
+        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fb2 != null) {
             fb2.addChild(hSprite2);
         }
@@ -409,7 +433,6 @@ class SpeedrunPopUp extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite2.smooth = zzSmooth1;
         }
@@ -452,13 +475,11 @@ class SpeedrunPopUp extends Process {
         
         
 
-        var fbY: Float = this.fb.y;
-        var var608: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    }, null, fbY - var608, 200.0);
+    }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
     }
 
     public function needScroll(): Bool {
@@ -607,40 +628,8 @@ class SpeedrunPopUp extends Process {
         super.update();
         if (this.controller != null) {
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            var var123: Bool;
-            if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-                var parent3: tool.Controller;
-                parent3 = controller5.parent;
-                if (!parent3.padIsPressed(parent3.get_bindings().padA[14]) && !parent3.padIsPressed(parent3.get_bindings().padB[14]) && !parent3.padIsPressed(parent3.get_bindings().padC[14])) {
-                    var var89: Int;
-                    var89 = parent3.get_bindings().primary[14];
-                    var var97: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var89 >= 0 ? hxd.Key.isPressed(var89) : false);
-                    var var20: Bool;
-                    if (!var97) {
-                        var var101: Int;
-                        var101 = parent3.get_bindings().secondary[14];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var101 >= 0) {
-                            var20 = hxd.Key.isPressed(var101);
-                        } else {
-                            var20 = false;
-                        }
-                    } else {
-                        var20 = true;
-                    }
-                    if (!var20) {
-                        var var113: Int;
-                        var113 = parent3.get_bindings().third[14];
-                        var var22: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var113 >= 0 ? hxd.Key.isPressed(var113) : false);
-                        var123 = var22;
-                    } else {
-                        var123 = true;
-                    }
-                } else {
-                    var123 = true;
-                }
-            } else {
-                var123 = false;
-            }
+            var rtInputAction220: Int = 14;
+            var var123: Bool = controller5.isPressed(14);
             if (var123) {
                 Audio.ME.playUIEvent(this.validSfx, null);
                 if (this.onEnd != null) {
@@ -651,40 +640,8 @@ class SpeedrunPopUp extends Process {
                 return;
             }
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var var206: Bool;
-            if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                var parent4: tool.Controller;
-                parent4 = controller2.parent;
-                if (!parent4.padIsDown(parent4.get_bindings().padA[27]) && !parent4.padIsDown(parent4.get_bindings().padB[27]) && !parent4.padIsDown(parent4.get_bindings().padC[27])) {
-                    var var169: Int;
-                    var169 = parent4.get_bindings().primary[27];
-                    var var179: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var169 >= 0 ? hxd.Key.isDown(var169) : false);
-                    var var192: Bool;
-                    if (!var179) {
-                        var var183: Int;
-                        var183 = parent4.get_bindings().secondary[27];
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var183 >= 0) {
-                            var192 = hxd.Key.isDown(var183);
-                        } else {
-                            var192 = false;
-                        }
-                    } else {
-                        var192 = true;
-                    }
-                    if (!var192) {
-                        var var196: Int;
-                        var196 = parent4.get_bindings().third[27];
-                        var var31: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var196 >= 0 ? hxd.Key.isDown(var196) : false);
-                        var206 = var31;
-                    } else {
-                        var206 = true;
-                    }
-                } else {
-                    var206 = true;
-                }
-            } else {
-                var206 = false;
-            }
+            var rtInputAction2456: Int = 27;
+            var var206: Bool = controller2.isDown(27);
             var var396: Bool;
             if (!var206) {
                 var controller3: tool.Controller.ControllerAccess;
@@ -695,107 +652,7 @@ class SpeedrunPopUp extends Process {
                 cameraSticks = controller3.getCameraSticks(true);
                 var rightDeadZone2: Null<Float>;
                 rightDeadZone2 = controller3.rightDeadZone;
-                var var229: Float;
-                if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                    var parent5: tool.Controller;
-                    parent5 = controller3.parent;
-                    var var232: Int;
-                    var232 = parent5.get_bindings().primary[31];
-                    var var241: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var232 >= 0 ? hxd.Key.isDown(var232) : false);
-                    var var254: Bool;
-                    if (!var241) {
-                        var var245: Int;
-                        var245 = parent5.get_bindings().secondary[31];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var245 >= 0) {
-                            var254 = hxd.Key.isDown(var245);
-                        } else {
-                            var254 = false;
-                        }
-                    } else {
-                        var254 = true;
-                    }
-                    var var41: Bool;
-                    if (!var254) {
-                        var var258: Int;
-                        var258 = parent5.get_bindings().third[31];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var258 >= 0) {
-                            var41 = hxd.Key.isDown(var258);
-                        } else {
-                            var41 = false;
-                        }
-                    } else {
-                        var41 = true;
-                    }
-                    if (!(!var41 && !parent5.padIsDown(parent5.get_bindings().padA[31]) && !parent5.padIsDown(parent5.get_bindings().padB[31])) || parent5.padIsDown(parent5.get_bindings().padC[31])) {
-                        var229 = -1.0 * var211;
-                    } else {
-                        var parent2: tool.Controller;
-                        parent2 = controller3.parent;
-                        var var297: Int;
-                        var297 = parent2.get_bindings().primary[29];
-                        var var307: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var297 >= 0 ? hxd.Key.isDown(var297) : false);
-                        var var43: Bool;
-                        if (!var307) {
-                            var var311: Int;
-                            var311 = parent2.get_bindings().secondary[29];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var311 >= 0) {
-                                var43 = hxd.Key.isDown(var311);
-                            } else {
-                                var43 = false;
-                            }
-                        } else {
-                            var43 = true;
-                        }
-                        var var45: Bool;
-                        if (!var43) {
-                            var var323: Int;
-                            var323 = parent2.get_bindings().third[29];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var323 >= 0) {
-                                var45 = hxd.Key.isDown(var323);
-                            } else {
-                                var45 = false;
-                            }
-                        } else {
-                            var45 = true;
-                        }
-                        if (!(!var45 && !parent2.padIsDown(parent2.get_bindings().padA[29]) && !parent2.padIsDown(parent2.get_bindings().padB[29])) || parent2.padIsDown(parent2.get_bindings().padC[29])) {
-                            var229 = 1.0 * var211;
-                        } else {
-                            if (controller3.parent.gc == null) {
-                                var229 = 0.0;
-                            } else {
-                                var var361: Float;
-                                var361 = 0.0;
-                                for (var365 in cameraSticks) {
-                                    var parentGc: GamePad;
-                                    parentGc = controller3.parent.gc;
-                                    var var371: Float;
-                                    if (rightDeadZone2 == null) {
-                                        var371 = -1.0;
-                                    } else {
-                                        var var372: Float;
-                                        var372 = cast(rightDeadZone2, Float);
-                                        var371 = (var372 < 0.0 ? 0.0 : (var372 > 1.0 ? 1.0 : var372));
-                                    }
-                                    var var390: Float;
-                                    if (parentGc.device != null) {
-                                        var var375: Int;
-                                        var375 = GamePad.MAPPING[var365];
-                                        var var384: Float = (var375 > -1 && var375 < parentGc.device.values.length ? parentGc.device.values[var375] : 0.0);
-                                        var var389: Float = (var371 < 0.0 ? parentGc.deadZone : var371);
-                                        var390 = (-var389 < var384 && var384 < var389 ? 0.0 : var384);
-                                    } else {
-                                        var390 = 0.0;
-                                    }
-                                    var361 += var390;
-                                }
-                                var229 = var361 * var211;
-                            }
-                        }
-                    }
-                } else {
-                    var229 = 0.0;
-                }
+                var var229: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, var211);
                 var396 = var229 < 0.0;
             } else {
                 var396 = true;
@@ -804,40 +661,8 @@ class SpeedrunPopUp extends Process {
                 this.scroll(true);
             }
             var controller6: tool.Controller.ControllerAccess = this.controller;
-            var var478: Bool;
-            if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
-                var parent6: tool.Controller;
-                parent6 = controller6.parent;
-                if (!parent6.padIsDown(parent6.get_bindings().padA[26]) && !parent6.padIsDown(parent6.get_bindings().padB[26]) && !parent6.padIsDown(parent6.get_bindings().padC[26])) {
-                    var var439: Int;
-                    var439 = parent6.get_bindings().primary[26];
-                    var var449: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var439 >= 0 ? hxd.Key.isDown(var439) : false);
-                    var var463: Bool;
-                    if (!var449) {
-                        var var453: Int;
-                        var453 = parent6.get_bindings().secondary[26];
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var453 >= 0) {
-                            var463 = hxd.Key.isDown(var453);
-                        } else {
-                            var463 = false;
-                        }
-                    } else {
-                        var463 = true;
-                    }
-                    if (!var463) {
-                        var var467: Int;
-                        var467 = parent6.get_bindings().third[26];
-                        var var477: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var467 >= 0 ? hxd.Key.isDown(var467) : false);
-                        var478 = var477;
-                    } else {
-                        var478 = true;
-                    }
-                } else {
-                    var478 = true;
-                }
-            } else {
-                var478 = false;
-            }
+            var rtInputAction10795: Int = 26;
+            var var478: Bool = controller6.isDown(26);
             var var691: Bool;
             if (!var478) {
                 var controller4: tool.Controller.ControllerAccess;
@@ -848,107 +673,7 @@ class SpeedrunPopUp extends Process {
                 cameraSticks2 = controller4.getCameraSticks(true);
                 var rightDeadZone3: Null<Float>;
                 rightDeadZone3 = controller4.rightDeadZone;
-                var var505: Float;
-                if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                    var parent7: tool.Controller;
-                    parent7 = controller4.parent;
-                    var var510: Int;
-                    var510 = parent7.get_bindings().primary[31];
-                    var var520: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var510 >= 0 ? hxd.Key.isDown(var510) : false);
-                    var var534: Bool;
-                    if (!var520) {
-                        var var524: Int;
-                        var524 = parent7.get_bindings().secondary[31];
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var524 >= 0) {
-                            var534 = hxd.Key.isDown(var524);
-                        } else {
-                            var534 = false;
-                        }
-                    } else {
-                        var534 = true;
-                    }
-                    var var548: Bool;
-                    if (!var534) {
-                        var var538: Int;
-                        var538 = parent7.get_bindings().third[31];
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var538 >= 0) {
-                            var548 = hxd.Key.isDown(var538);
-                        } else {
-                            var548 = false;
-                        }
-                    } else {
-                        var548 = true;
-                    }
-                    if (!(!var548 && !parent7.padIsDown(parent7.get_bindings().padA[31]) && !parent7.padIsDown(parent7.get_bindings().padB[31])) || parent7.padIsDown(parent7.get_bindings().padC[31])) {
-                        var505 = -1.0 * var486;
-                    } else {
-                        var parent8: tool.Controller;
-                        parent8 = controller4.parent;
-                        var var580: Int;
-                        var580 = parent8.get_bindings().primary[29];
-                        var var590: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var580 >= 0 ? hxd.Key.isDown(var580) : false);
-                        var var57: Bool;
-                        if (!var590) {
-                            var var594: Int;
-                            var594 = parent8.get_bindings().secondary[29];
-                            if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var594 >= 0) {
-                                var57 = hxd.Key.isDown(var594);
-                            } else {
-                                var57 = false;
-                            }
-                        } else {
-                            var57 = true;
-                        }
-                        var var58: Bool;
-                        if (!var57) {
-                            var var607: Int;
-                            var607 = parent8.get_bindings().third[29];
-                            if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var607 >= 0) {
-                                var58 = hxd.Key.isDown(var607);
-                            } else {
-                                var58 = false;
-                            }
-                        } else {
-                            var58 = true;
-                        }
-                        if (!(!var58 && !parent8.padIsDown(parent8.get_bindings().padA[29]) && !parent8.padIsDown(parent8.get_bindings().padB[29])) || parent8.padIsDown(parent8.get_bindings().padC[29])) {
-                            var505 = 1.0 * var486;
-                        } else {
-                            if (controller4.parent.gc == null) {
-                                var505 = 0.0;
-                            } else {
-                                var var647: Float;
-                                var647 = 0.0;
-                                for (var651 in cameraSticks2) {
-                                    var parentGc2: GamePad;
-                                    parentGc2 = controller4.parent.gc;
-                                    var var658: Float;
-                                    if (rightDeadZone3 == null) {
-                                        var658 = -1.0;
-                                    } else {
-                                        var var659: Float;
-                                        var659 = cast(rightDeadZone3, Float);
-                                        var658 = (var659 < 0.0 ? 0.0 : (var659 > 1.0 ? 1.0 : var659));
-                                    }
-                                    var var685: Float;
-                                    if (parentGc2.device != null) {
-                                        var var667: Int;
-                                        var667 = GamePad.MAPPING[var651];
-                                        var var677: Float = (var667 > -1 && var667 < parentGc2.device.values.length ? parentGc2.device.values[var667] : 0.0);
-                                        var var682: Float = (var658 < 0.0 ? parentGc2.deadZone : var658);
-                                        var685 = (-var682 < var677 && var677 < var682 ? 0.0 : var677);
-                                    } else {
-                                        var685 = 0.0;
-                                    }
-                                    var647 += var685;
-                                }
-                                var505 = var647 * var486;
-                            }
-                        }
-                    }
-                } else {
-                    var505 = 0.0;
-                }
+                var var505: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, var486);
                 var691 = var505 > 0.0;
             } else {
                 var691 = true;

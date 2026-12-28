@@ -2680,8 +2680,9 @@ class TierSelect extends Process {
         this.fb.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "CHOISISSEZ 1 AMÉLIORATION", null), null, this.fb, null);
         this.title.set_textAlign(h2d.Align.MultilineCenter);
-        var fb2: FlowBox = this.fb;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth5: Null<Bool> = null;
+        var fb2: h2d.Object<Dynamic> = this.fb;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fb2 != null) {
             fb2.addChild(hSprite);
         }
@@ -2690,7 +2691,6 @@ class TierSelect extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth5: Null<Bool> = null;
         if (zzSmooth5 != null) {
             hSprite.smooth = zzSmooth5;
         }
@@ -2701,8 +2701,7 @@ class TierSelect extends Process {
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var45));
         this.fTier = new h2d.Flow(this.fb);
         this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
-        var iiKind: tool.InventItemKind = this.ii.kind;
-        switch (iiKind) {
+        switch (this.ii.kind) {
             case Weapon(enumParam381):
                 var61 = enumParam381;
             case Active(enumParam382):
@@ -2732,8 +2731,7 @@ class TierSelect extends Process {
         }
         var var62: String = "AnyUp";
         if (var61 != "AnyUp") {
-            var iiKind2: tool.InventItemKind = this.ii.kind;
-            switch (iiKind2) {
+            switch (this.ii.kind) {
                 case Weapon(enumParam417):
                     var62 = enumParam417;
                 case Active(enumParam418):
@@ -2766,8 +2764,7 @@ class TierSelect extends Process {
             var65 = true;
         }
         if (!var65) {
-            var iiKind5: tool.InventItemKind = this.ii.kind;
-            switch (iiKind5) {
+            switch (this.ii.kind) {
                 case Weapon(enumParam429):
                     var62 = enumParam429;
                 case Active(enumParam430):
@@ -2800,8 +2797,7 @@ class TierSelect extends Process {
             var66 = true;
         }
         if (!var66) {
-            var iiKind6: tool.InventItemKind = this.ii.kind;
-            switch (iiKind6) {
+            switch (this.ii.kind) {
                 case Weapon(enumParam441):
                     var62 = enumParam441;
                 case Active(enumParam442):
@@ -2833,8 +2829,7 @@ class TierSelect extends Process {
         } else {
             hasBr = true;
         }
-        var iiKind7: tool.InventItemKind = this.ii.kind;
-        switch (iiKind7) {
+        switch (this.ii.kind) {
             case Weapon(enumParam393):
                 var62 = enumParam393;
             case Active(enumParam394):
@@ -2864,8 +2859,7 @@ class TierSelect extends Process {
         }
         var var220: String = "AnyUp";
         if (var62 != "AnyUp") {
-            var iiKind3: tool.InventItemKind = this.ii.kind;
-            switch (iiKind3) {
+            switch (this.ii.kind) {
                 case Weapon(enumParam453):
                     var220 = enumParam453;
                 case Active(enumParam454):
@@ -2898,8 +2892,7 @@ class TierSelect extends Process {
             var70 = true;
         }
         if (!var70) {
-            var iiKind8: tool.InventItemKind = this.ii.kind;
-            switch (iiKind8) {
+            switch (this.ii.kind) {
                 case Weapon(enumParam465):
                     var220 = enumParam465;
                 case Active(enumParam466):
@@ -2932,8 +2925,7 @@ class TierSelect extends Process {
             var71 = true;
         }
         if (!var71) {
-            var iiKind9: tool.InventItemKind = this.ii.kind;
-            switch (iiKind9) {
+            switch (this.ii.kind) {
                 case Weapon(enumParam477):
                     var220 = enumParam477;
                 case Active(enumParam478):
@@ -2965,8 +2957,7 @@ class TierSelect extends Process {
         } else {
             hasTa = true;
         }
-        var iiKind10: tool.InventItemKind = this.ii.kind;
-        switch (iiKind10) {
+        switch (this.ii.kind) {
             case Weapon(enumParam405):
                 var220 = enumParam405;
             case Active(enumParam406):
@@ -2996,8 +2987,7 @@ class TierSelect extends Process {
         }
         var var287: String = "AnyUp";
         if (var220 != "AnyUp") {
-            var iiKind4: tool.InventItemKind = this.ii.kind;
-            switch (iiKind4) {
+            switch (this.ii.kind) {
                 case Weapon(enumParam489):
                     var287 = enumParam489;
                 case Active(enumParam490):
@@ -3030,8 +3020,7 @@ class TierSelect extends Process {
             var74 = true;
         }
         if (!var74) {
-            var iiKind11: tool.InventItemKind = this.ii.kind;
-            switch (iiKind11) {
+            switch (this.ii.kind) {
                 case Weapon(enumParam501):
                     var287 = enumParam501;
                 case Active(enumParam502):
@@ -3064,8 +3053,7 @@ class TierSelect extends Process {
             var75 = true;
         }
         if (!var75) {
-            var iiKind12: tool.InventItemKind = this.ii.kind;
-            switch (iiKind12) {
+            switch (this.ii.kind) {
                 case Weapon(enumParam513):
                     var287 = enumParam513;
                 case Active(enumParam514):
@@ -3103,7 +3091,97 @@ class TierSelect extends Process {
                 break;
             }
         }
-        this.fTier.onBeforeReflow = () -> __anon_37610(__ClosureCtx_24360.Ctx(hasBr, hasTa, hasSu, this));
+        this.fTier.onBeforeReflow = function(): Void {
+            var var17: String;
+            var var26: Bool;
+            this.fTier.removeChildren();
+            var fTier3: h2d.Flow = this.fTier;
+            var fTier2: h2d.Flow = this.fTier;
+            var var42: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            if (v02 == null) {
+                throw "Castle - GUI : there is no float value for " + "co_windowWid";
+            }
+            var var45: Float = var42 * (cast(v02, Float) * 0.01);
+            switch (this.ii.kind) {
+                case Weapon(enumParam128):
+                    var17 = enumParam128;
+                case Active(enumParam129):
+                    var17 = enumParam129;
+                case Talisman(enumParam130):
+                    var17 = enumParam130;
+                case BagItem(enumParam131):
+                    var17 = enumParam131;
+                case __D_Passive:
+                    var17 = null;
+                case Consumable(enumParam132):
+                    var17 = enumParam132;
+                case PreciousLoot(enumParam133):
+                    var17 = enumParam133;
+                case Meta(enumParam134):
+                    var17 = enumParam134;
+                case Perk(enumParam135):
+                    var17 = enumParam135;
+                case Skin(enumParam136):
+                    var17 = enumParam136;
+                case Head(enumParam137):
+                    var17 = enumParam137;
+                case Aspect(enumParam138):
+                    var17 = enumParam138;
+                case BossRushStatueUnlock(enumParam139):
+                    var17 = enumParam139;
+            }
+            var var24: String = "AnyUp";
+            if (var17 != "AnyUp") {
+                switch (this.ii.kind) {
+                    case Weapon(enumParam140):
+                        var24 = enumParam140;
+                    case Active(enumParam141):
+                        var24 = enumParam141;
+                    case Talisman(enumParam142):
+                        var24 = enumParam142;
+                    case BagItem(enumParam143):
+                        var24 = enumParam143;
+                    case __D_Passive:
+                        var24 = null;
+                    case Consumable(enumParam144):
+                        var24 = enumParam144;
+                    case PreciousLoot(enumParam145):
+                        var24 = enumParam145;
+                    case Meta(enumParam146):
+                        var24 = enumParam146;
+                    case Perk(enumParam147):
+                        var24 = enumParam147;
+                    case Skin(enumParam148):
+                        var24 = enumParam148;
+                    case Head(enumParam149):
+                        var24 = enumParam149;
+                    case Aspect(enumParam150):
+                        var24 = enumParam150;
+                    case BossRushStatueUnlock(enumParam151):
+                        var24 = enumParam151;
+                }
+                var26 = var24 == "QuarterUp";
+            } else {
+                var26 = true;
+            }
+            var tierWid: Float;
+            tierWid = var45 * (var26 ? 1.0 : 0.6666666666666666);
+            fTier3.set_minWidth(fTier2.set_maxWidth(Std.int(tierWid)));
+            this.fTier.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
+            this.tiers = ([] : Array<Pkg_ui_TierSelect_TierInfo>);
+            if (hasBr) {
+                this.addTier(this.get_tiersWid(), this.get_tiersHei(), tool.InventItem.fromItem("BrutalityUp", null), "Brutality");
+            }
+            if (hasTa) {
+                this.addTier(this.get_tiersWid(), this.get_tiersHei(), tool.InventItem.fromItem("TacticUp", null), "Tactic");
+            }
+            if (hasSu) {
+                this.addTier(this.get_tiersWid(), this.get_tiersHei(), tool.InventItem.fromItem("SurvivalUp", null), "Survival");
+            }
+            this.fTier.addChild(this.selection);
+            this.fTier.getProperties(this.selection).set_isAbsolute(true);
+        };
         this.curTierId = 0;
         this.firstOnResize();
         var fb3: FlowBox = this.fb;
@@ -3115,30 +3193,22 @@ class TierSelect extends Process {
         fb3.posChanged = true;
         fb3.y -= var357;
         this.fControlLabel.alpha = 0.0;
-        var tw2: Tweenie = this.tw;
         
         
         
 
-        var fbY: Float = this.fb.y;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var369 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var369 = hxd.Window.getInstance().get_height();
-        }
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    }, null, fbY + var369, TType.TBurnIn, 150.0);
+    }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
         
-        var arg0Tw: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
 
@@ -3663,106 +3733,26 @@ class TierSelect extends Process {
     }
 
     public function checkForFastCancel(): Void {
-        var var59: Int;
-        var var67: Bool;
-        var var71: Int;
         var var18: Bool;
-        var var83: Int;
-        var var20: Bool;
         var var93: Bool;
-        var var113: Bool;
-        var parent3: tool.Controller;
-        var var155: Int;
-        var var165: Bool;
-        var var169: Int;
         var var178: Bool;
-        var var182: Int;
-        var var22: Bool;
         var var192: Bool;
         var var212: Bool;
         var var215: Bool;
+    var rtMotionDefault4497: Bool;
         var controller2: tool.Controller.ControllerAccess = this.controller;
-        if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-            var parent2: tool.Controller = controller2.parent;
-            if (!parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13]) && !parent2.padIsDown(parent2.get_bindings().padC[13])) {
-                var59 = parent2.get_bindings().primary[13];
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var59 >= 0) {
-                    var67 = hxd.Key.isDown(var59);
-                } else {
-                    var67 = false;
-                }
-                if (!var67) {
-                    var71 = parent2.get_bindings().secondary[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var71 >= 0) {
-                        var18 = hxd.Key.isDown(var71);
-                    } else {
-                        var18 = false;
-                    }
-                } else {
-                    var18 = true;
-                }
-                if (!var18) {
-                    var83 = parent2.get_bindings().third[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var83 >= 0) {
-                        var20 = hxd.Key.isDown(var83);
-                    } else {
-                        var20 = false;
-                    }
-                    var93 = var20;
-                } else {
-                    var93 = true;
-                }
-            } else {
-                var93 = true;
-            }
-            var113 = var93 || parent2.padIsDown(parent2.defaultInputsForDir(13)[0]) || parent2.padIsDown(parent2.defaultInputsForDir(13)[1]);
-        } else {
-            var113 = false;
-        }
+        var var113: Bool = controller2.isDownDir(13);
         if (!var113) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                parent3 = controller3.parent;
-                if (!parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11]) && !parent3.padIsDown(parent3.get_bindings().padC[11])) {
-                    var155 = parent3.get_bindings().primary[11];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var155 >= 0) {
-                        var165 = hxd.Key.isDown(var155);
-                    } else {
-                        var165 = false;
-                    }
-                    if (!var165) {
-                        var169 = parent3.get_bindings().secondary[11];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var169 >= 0) {
-                            var178 = hxd.Key.isDown(var169);
-                        } else {
-                            var178 = false;
-                        }
-                    } else {
-                        var178 = true;
-                    }
-                    if (!var178) {
-                        var182 = parent3.get_bindings().third[11];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var182 >= 0) {
-                            var22 = hxd.Key.isDown(var182);
-                        } else {
-                            var22 = false;
-                        }
-                        var192 = var22;
-                    } else {
-                        var192 = true;
-                    }
-                } else {
-                    var192 = true;
-                }
-                var212 = var192 || parent3.padIsDown(parent3.defaultInputsForDir(11)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(11)[1]);
-            } else {
-                var212 = false;
-            }
+            var rtInputAction2497: Int = 11;
+            var212 = controller3.isDownDir(11);
             var215 = !var212;
+            var212 = var215;
         } else {
-            var215 = false;
+            rtMotionDefault4497 = false;
+            var212 = rtMotionDefault4497;
         }
-        if (var215) {
+        if (var212) {
             var cd2: Cooldown = this.cd;
             for (var26 in cd2.cdList) {
                 if (var26.k == 218103808) {

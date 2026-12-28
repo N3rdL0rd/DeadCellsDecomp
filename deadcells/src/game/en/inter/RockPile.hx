@@ -38,28 +38,20 @@ class RockPile extends en.Interactive {
             d = 3.0 + Math.random() * 10.0;
             var slib2: SpriteLib;
             slib2 = this._level.slib;
-            if (0 < 0 || !slib2.groups.exists("gravatsParticle") || (slib2.groups.get("gravatsParticle") : LibGroup).frames.length <= 0) {
+            var rtSpriteRandom14: ((Int) -> Int) = null;
+            var rtSpriteParent33: h2d.Object<Dynamic> = null;
+            var rtSpriteZero14: Int = 0;
+            if (rtSpriteZero14 < 0 || !slib2.groups.exists("gravatsParticle") || (slib2.groups.get("gravatsParticle") : LibGroup).frames.length <= rtSpriteZero14) {
                 throw "Unknown group " + "gravatsParticle";
             }
-            var var35: ((Int) -> Int);
-            var35 = (null == null ? Std.random : null);
-            var groups2: haxe.ds.StringMap<LibGroup>;
-            groups2 = slib2.groups;
-            var get2: LibGroup;
-            get2 = slib2.groups.get("gravatsParticle");
-            var frames2: Array<FrameData>;
-            frames2 = cast get2.frames;
-            var var25: Int;
-            var25 = get2.frames.length;
-            var25 = var35(get2.frames.length);
-            var var109: Null<Int>;
-            var109 = var25;
+            var var109: Null<Int> = (rtSpriteRandom14 == null ? Std.random : rtSpriteRandom14)((slib2.groups.get("gravatsParticle") : LibGroup).frames.length);
+            var rtSpriteSmooth33: Null<Bool> = null;
             if (var109 == null) {
                 var109 = 0;
             }
             e = new HSprite(slib2, "gravatsParticle", var109);
-            if (null != null) {
-                null.addChild(e);
+            if (rtSpriteParent33 != null) {
+                rtSpriteParent33.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -67,8 +59,8 @@ class RockPile extends en.Interactive {
             ePivot.centerFactorY = 0.0;
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (rtSpriteSmooth33 != null) {
+                e.smooth = rtSpriteSmooth33;
             }
             this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK_FX);
             var var121: Float;
@@ -105,22 +97,7 @@ class RockPile extends en.Interactive {
                 e.posChanged = true;
                 e.y = var239;
             }
-            var blocks2: Array<{ var dx: Float; var dy: Float; var e: HSprite; var fixed: Bool; var onGround: Bool; var x: Float; var y: Float; }>;
-            blocks2 = cast this.blocks;
-            var var57: { var dx: Float; var dy: Float; var e: HSprite; var fixed: Bool; var onGround: Bool; var x: Float; var y: Float; };
-            var57 = cast {};
-            var57.e = e;
-            var eX: Float;
-            eX = e.x;
-            var57.x = e.x;
-            var eY: Float;
-            eY = e.y;
-            var57.y = e.y;
-            var57.fixed = true;
-            var57.onGround = false;
-            var57.dx = cast 0;
-            var57.dy = cast 0;
-            blocks2.push(var57);
+            this.blocks.push({ e: e, x: e.x, y: e.y, fixed: true, onGround: false, dx: cast 0, dy: cast 0 });
         }
     }
 

@@ -16,14 +16,12 @@ class SliceSprite {
         }
         var level_: pr.Level = pr.Game.ME.curLevel;
         var slicedPart: Array<en.SlicePart> = ([] : Array<en.SlicePart>);
-        var var50: Int = en.SlicePart.SLICE_MASK_WID;
-        var var51: Float = Math.random() * 0.4;
-        var randConst: Float = var50 * (-0.1 + var51);
+        var randConst: Float = en.SlicePart.SLICE_MASK_WID * (-0.1 + (Math.random() * 0.4 : Float));
         var randXMul: Float = 0.4 + Math.random() * 0.6;
-        var isUnderSliceLine: ((Int, Int) -> Bool) = (__lam0: Int, __lam1: Int) -> __anon_35079(__ClosureCtx_6601.Ctx(randConst, randXMul), __lam0, __lam1);
-        var i: Int = 0;
-        while (i < sliceCount) {
-            i++;
+        var isUnderSliceLine: ((Int, Int) -> Bool) = function(__lam0: Int, __lam1: Int): Bool {
+            return __lam0 <= (__lam1 * (randXMul : Float) : Float) + (randConst : Float);
+        };
+        for (i in 0...sliceCount) {
             var sprX: Float = e.spr.x;
             var sprY: Float = e.spr.y;
             var eSpr: HSprite = e.spr;
@@ -42,7 +40,8 @@ class SliceSprite {
                     var33.x = -Std.int(eSpr.pivot.coordX + realX2);
                     var33.y = -Std.int(eSpr.pivot.coordY + realY2);
                 } else {
-                    if (!eSpr.pivot.isUndefined && eSpr.pivot.usingFactor) {
+                    var owner1848 = eSpr.pivot;
+                    if (!owner1848.isUndefined && owner1848.usingFactor) {
                         var33.x = -Std.int(realWid2 * eSpr.pivot.centerFactorX + realX2);
                         var33.y = -Std.int(realHei2 * eSpr.pivot.centerFactorY + realY2);
                     }
@@ -56,19 +55,16 @@ class SliceSprite {
                     var33.x = -Std.int(eSpr.pivot.coordX);
                     var33.y = -Std.int(eSpr.pivot.coordY);
                 } else {
-                    if (!eSpr.pivot.isUndefined && eSpr.pivot.usingFactor) {
+                    var pivot4: SpritePivot = eSpr.pivot;
+                    if (!pivot4.isUndefined && pivot4.usingFactor) {
                         var33.x = -Std.int(rawTileWidth * eSpr.pivot.centerFactorX);
                         var33.y = -Std.int(rawTileHeight * eSpr.pivot.centerFactorY);
                     }
                 }
             }
-            var rawTile2: h2d.Tile = eSpr.rawTile;
             eSpr.rawTile.dx = var33.x;
-            var rawTile3: h2d.Tile = eSpr.rawTile;
             eSpr.rawTile.dy = var33.y;
-            var rawTile4: h2d.Tile = eSpr.rawTile;
-            var rawTileHeight2: Float = eSpr.rawTile.height;
-            var slicePart: en.SlicePart = new en.SlicePart(level_, sprX, sprY - rawTileHeight2 * 0.5, e, false, Const.DP_ROOM_MAIN_BACK, isUnderSliceLine);
+            var slicePart: en.SlicePart = new en.SlicePart(level_, sprX, sprY - eSpr.rawTile.height * 0.5, e, false, Const.DP_ROOM_MAIN_BACK, isUnderSliceLine);
             slicePart.init();
             slicedPart.push(slicePart);
             var slicePart2: en.SlicePart = new en.SlicePart(level_, e.spr.x, e.spr.y, e, true, Const.DP_ROOM_MAIN, isUnderSliceLine);

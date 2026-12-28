@@ -265,16 +265,7 @@ class HookChain extends Process {
         var cd6: Pkg_libs_Cooldown = this.cd;
         var cd7: Pkg_libs_Cooldown = this.cd;
         var var120: CdInst = this.cd._getCdObject(633339904);
-        var var17: Float;
-        if (var120 == null) {
-            var17 = 0.0;
-        } else {
-            var17 = var120.frames;
-        }
-        var17 /= this.cd.baseFps;
-        var17 += 0.2;
-        var17 *= cd7.baseFps;
-        cd6._setCd(637534208, var17, false, null);
+        cd6._setCd(637534208, ((var120 == null ? 0.0 : var120.frames) / this.cd.baseFps + 0.2) * cd7.baseFps, false, null);
         if (this.audible) {
             var lAudio2: LevelAudio = this.owner._level.lAudio;
             var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound); }) : hxd.res.Sound);
@@ -321,19 +312,15 @@ class HookChain extends Process {
             var grappling3: HSprite = this.grappling;
             grappling3.posChanged = true;
             grappling3.scaleX = this.dir;
-            var cr: Null<Float>;
-            if (this.tensionOverride != null) {
-                cr = this.tensionOverride;
-            } else {
+            var cr: Null<Float> = this.tensionOverride != null ? this.tensionOverride : ({
                 var var102: Float;
                 var102 = (this.maxChainLength * this.ratio - this.grapplingWid) / (this.maxChainLength - this.grapplingWid);
-                cr = (var102 < 0.0 ? 0.0 : (var102 > 1.0 ? 1.0 : var102));
-            }
+                (var102 < 0.0 ? 0.0 : (var102 > 1.0 ? 1.0 : var102) : Float);
+            });
             var lastX: Float = 0.0;
             var lastY: Float = 0.0;
             var curve: Float = (1.0 - cast(cr, Float)) * this.maxChainLength * 0.3;
-            var partsLength: Int = this.parts.length;
-            for (i in 0...partsLength) {
+            for (i in 0...this.parts.length) {
                 var cur: HSprite;
                 cur = this.parts[i];
                 var r: Float;
@@ -367,11 +354,13 @@ class HookChain extends Process {
                     var realHei2: Float;
                     realHei2 = curFrameData.realHei;
                     var32 = new h2d.col.IPoint();
-                    if (!cur.pivot.isUndefined && !cur.pivot.usingFactor) {
+                    var checkedPivot = cur.pivot;
+                    if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                         var32.x = -Std.int(cur.pivot.coordX + realX2);
                         var32.y = -Std.int(cur.pivot.coordY + realY2);
                     } else {
-                        if (!cur.pivot.isUndefined && cur.pivot.usingFactor) {
+                        var checkedPivot2 = cur.pivot;
+                        if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                             var32.x = -Std.int(realWid2 * cur.pivot.centerFactorX + realX2);
                             var32.y = -Std.int(realHei2 * cur.pivot.centerFactorY + realY2);
                         }
@@ -382,11 +371,13 @@ class HookChain extends Process {
                     var rawTileHeight: Float;
                     rawTileHeight = cur.rawTile.height;
                     var32 = new h2d.col.IPoint();
-                    if (!cur.pivot.isUndefined && !cur.pivot.usingFactor) {
+                    var checkedPivot3 = cur.pivot;
+                    if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                         var32.x = -Std.int(cur.pivot.coordX);
                         var32.y = -Std.int(cur.pivot.coordY);
                     } else {
-                        if (!cur.pivot.isUndefined && cur.pivot.usingFactor) {
+                        var checkedPivot4 = cur.pivot;
+                        if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                             var32.x = -Std.int(rawTileWidth * cur.pivot.centerFactorX);
                             var32.y = -Std.int(rawTileHeight * cur.pivot.centerFactorY);
                         }

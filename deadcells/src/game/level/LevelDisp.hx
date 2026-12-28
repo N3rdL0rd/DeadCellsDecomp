@@ -720,8 +720,9 @@ class LevelDisp extends Process {
     }
 
     public function generateParallaxGroup(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): ParallaxGroup {
-        var var28: h2d.BlendMode = cast null;
-        var var46: LibGroup;
+        var self = this;
+        var var28: h2d.BlendMode;
+        var self: LevelDisp = this;
         var tile3: h2d.Tile;
         var parallaxOnAddCallback: ((Float, Null<Float>, Int) -> Void);
         var var64: ((Float, Float, Int) -> Void);
@@ -737,8 +738,8 @@ class LevelDisp extends Process {
         p.x = (positionBounds.xMax - positionBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
         p.posChanged = true;
         p.y = (positionBounds.yMax - positionBounds.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int);
-        var var8: Int = inf.blendMode;
-        switch (var8) {
+        
+        switch ((inf.blendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 var28 = h2d.BlendMode.None;
             case 1:
@@ -765,11 +766,11 @@ class LevelDisp extends Process {
         p.blendMode = var28;
         if (inf.color != null) {
             var pColor: h3d.Vector = p.color;
-            var8 = -16777216 | cast(inf.color, Int);
-            pColor.x = (var8 >> 16 & 255) / 255.0;
-            pColor.y = (var8 >> 8 & 255) / 255.0;
-            pColor.z = (var8 & 255) / 255.0;
-            pColor.w = (var8 >>> 24) / 255.0;
+            var color: Int = -16777216 | cast(inf.color, Int);
+            pColor.x = (color >> 16 & 255) / 255.0;
+            pColor.y = (color >> 8 & 255) / 255.0;
+            pColor.z = (color & 255) / 255.0;
+            pColor.w = (color >>> 24) / 255.0;
         }
         if (inf.props.alpha != null) {
             var propsAlpha: Null<Float> = inf.props.alpha;
@@ -810,13 +811,8 @@ class LevelDisp extends Process {
         var levelSlib2: SpriteLib = this.level.slib;
         var infTileName: String = inf.tileName;
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        if (infTileName == null) {
-            var46 = levelSlib2.currentGroup;
-        } else {
-            var46 = levelSlib2.groups.get(infTileName);
-        }
-        for (var122 in var46.anim) {
-            tile3 = this.level.slib.getTile(inf.tileName, var122, inf.pivotX, inf.pivotY, null);
+        for (var122 in (infTileName == null ? levelSlib2.currentGroup : levelSlib2.groups.get(infTileName)).anim) {
+            tile3 = self.level.slib.getTile(inf.tileName, var122, inf.pivotX, inf.pivotY, null);
             if (inf.props.flipY == true) {
                 tile3.flipY();
             }

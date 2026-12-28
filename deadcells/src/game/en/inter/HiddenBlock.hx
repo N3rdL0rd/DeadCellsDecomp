@@ -226,45 +226,33 @@ class HiddenBlock extends en.Interactive {
     public override function onDie(): Void {
         var var37: String;
         var var173: Bool;
-        var var49: h2d.Tile = cast null;
-        var var80: LibGroup;
-        var var311: String;
+        var var49: h2d.Tile;
         var pivot2: SpritePivot;
-        var var338: LibGroup;
-        var var342: LibGroup;
-        var var345: FrameData;
         var var399: Bool;
         var var1: LevelMap = (this._level == null ? null : this._level.map);
+        var genFlag: Null<Int> = null;
+        var lootFlag: Null<Int> = null;
         var var7: Null<Int> = 3;
+        var metaFlag: Null<Int> = null;
+        var visualFlag: Null<Int> = null;
+        var var252: LibGroup;
+        var var256: LibGroup;
+        var var259: FrameData;
+        var var64: LibGroup;
+        var var225: String;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var1.infos.flagsProps;
         var var13: Bool;
-        if (null != null) {
-            var13 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                var13 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-            } else {
-                if (var7 != null) {
-                    var13 = infosFlagsProps.gameplayFlags & 1 << cast(var7, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var13 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        var13 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var13 = (genFlag != null ? infosFlagsProps.genFlags & 1 << cast(genFlag, Int) != 0 : (lootFlag != null ? infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0 : (var7 != null ? infosFlagsProps.gameplayFlags & 1 << cast(var7, Int) != 0 : (metaFlag != null ? infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0 : (visualFlag != null ? infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0 : true)))));
         if (var13 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && var1.infos.group != 3 && var1.infos.group != 1) {
             var var138: pr.Level = this._level;
-            var var141: Int = this.cx + this.dir;
+            var spawnCx: Int = this.cx + this.dir;
             var var12: LevelMap = (this._level == null ? null : this._level.map);
             var groundY: Int = var12.getGroundY(this.cx + this.dir, this.cy);
             var var21: Null<Bool> = true;
             if (var21 == null) {
                 var21 = false;
             }
-            var e: en.inter.DarknessRemover = new en.inter.DarknessRemover(var138, var141, groundY, cast 6, var21);
+            var e: en.inter.DarknessRemover = new en.inter.DarknessRemover(var138, spawnCx, groundY, cast 6, var21);
             e.init();
             e.xr = (this.dir == 1 ? 0.75 : 0.25);
         }
@@ -364,19 +352,65 @@ class HiddenBlock extends en.Interactive {
         e1.minimapTracking();
         e1.cancelVelocities();
         var spr2: HSprite = this.spr;
+        var rtVisualLibrary113: SpriteLib = null;
         var slib2: SpriteLib = this._level.slib;
-        var var307: String = "override_" + "wallSecretBroken";
-        if (var307 == null) {
-            var80 = slib2.currentGroup;
-        } else {
-            var80 = slib2.groups.get(var307);
+        var var221: String = "override_" + "wallSecretBroken";
+        var64 = (var221 == null ? slib2.currentGroup : slib2.groups.get(var221));
+        var225 = (var64 != null ? "override_" + "wallSecretBroken" : "wallSecretBroken");
+        var rtVisualFrame113:Int = 0;
+        if (rtVisualLibrary113 != null) {
+            if (rtVisualLibrary113.pages == null || rtVisualLibrary113.pages.length == 0) {
+                throw "sprite sheet has no backing texture, please generate one";
+            }
+            if (var225 == null) {
+                spr2.groupName = null;
+                spr2.group = null;
+                spr2.frameData = null;
+            }
+            if (spr2.allocated && spr2.lib != null) {
+                spr2.lib.removeChild(spr2);
+            }
+            spr2.lib = rtVisualLibrary113;
+            if (spr2.allocated) {
+                spr2.lib.addChild(spr2);
+            }
+            if (spr2.pivot.isUndefined) {
+                pivot2 = spr2.pivot;
+                pivot2.centerFactorX = spr2.lib.defaultCenterX;
+                pivot2.centerFactorY = spr2.lib.defaultCenterY;
+                pivot2.usingFactor = true;
+                pivot2.isUndefined = false;
+            }
         }
-        if (var80 != null) {
-            var311 = "override_" + "wallSecretBroken";
-        } else {
-            var311 = "wallSecretBroken";
+        if (var225 != null && var225 != spr2.groupName) {
+            spr2.groupName = var225;
         }
-                spr2.set(null, var311, 0);
+        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+            var lib3: SpriteLib = spr2.lib;
+            var groupName2: String = spr2.groupName;
+            var252 = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+            spr2.group = var252;
+            var lib2: SpriteLib = spr2.lib;
+            var groupName3: String = spr2.groupName;
+            var256 = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var259 = (var256 == null ? null : var256.frames[rtVisualFrame113]);
+            spr2.frameData = var259;
+            if (spr2.frameData == null) {
+                throw 'Unknown frame: ${spr2.groupName}(${rtVisualFrame113})';
+            }
+            if (spr2.rawTile == null) {
+                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
+            } else {
+                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
+            }
+            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
+                spr2.onPageChange();
+            }
+            spr2.lastPage = spr2.frameData.page;
+            spr2.setFrame(rtVisualFrame113);
+        } else {
+            spr2.setEmptyTexture();
+        }
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_MAIN);
         this.item = null;
         this._level.game.addScore(this, Std.int(cast 20));

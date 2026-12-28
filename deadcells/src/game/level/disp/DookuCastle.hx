@@ -1478,13 +1478,7 @@ class DookuCastle extends BiomeDisp {
     public function placeRoof(cx: Int, cy: Int, hei: Int, wid: Int, layer: String): Void {
         var var11: StaticGeometryGroup;
         var offsetCy: Int;
-        var offsetCx: Int;
-        var newCy: Int;
-        var tileWid: Int;
         var remainingWid: Int;
-        var var69: Int;
-        var middleTiles: Array<{ var name: String; var wid: Int; }>;
-        var tileWid1: Int = 0;
         if (wid < 4) {
             wid = 4;
         }
@@ -1501,22 +1495,20 @@ class DookuCastle extends BiomeDisp {
             }
             group = var11;
         }
-        var var42: Int = hei - 1;
-        for (offsetCy in 0...var42) {
-            offsetCx = 0;
-            newCy = cy - offsetCy;
-            tileWid = 2;
+        for (offsetCy in 0...hei - 1) {
+            var offsetCx: Int = 0;
+            var newCy: Int = cy - offsetCy;
+            var tileWid: Int = 2;
             super.addTile(group, "WallRoofLeft", cx + tileWid, newCy, 0.0, 0.0, 1.0, 1.0, 262144, null, null, null, null, null);
             remainingWid = wid - tileWid;
             offsetCx += tileWid;
             tileWid = 2;
             super.addTile(group, "WallRoofRight", cx + wid - tileWid, newCy, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
-            var69 = remainingWid - tileWid;
-            remainingWid = var69;
-            if (var69 <= 0) {
+            remainingWid -= tileWid;
+            if (remainingWid <= 0) {
                 continue;
             }
-            middleTiles = ([] : Array<{ var name: String; var wid: Int; }>);
+            var middleTiles: Array<{ var name: String; var wid: Int; }> = ([] : Array<{ var name: String; var wid: Int; }>);
             while (remainingWid > 0) {
                 for (towerTile in this.towerTilesWidths) {
                     if (remainingWid < towerTile.wid) {
@@ -1527,25 +1519,26 @@ class DookuCastle extends BiomeDisp {
                     break;
                 }
             }
-            (cast (ArrayStd.shuffle((cast middleTiles : Array<Dynamic>), null)));
+            var shuffled: Array<{ var name: String; var wid: Int; }> = cast ArrayStd.shuffle((cast middleTiles : Array<Dynamic>), null);
             for (tile in middleTiles) {
                 super.addTile(group, tile.name, cx + offsetCx, newCy, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
                 offsetCx += tile.wid;
             }
         }
-        offsetCx = 0;
+        var offsetCx: Int = 0;
         offsetCy = hei - 1;
         var newCy1: Int = cy - offsetCy;
-        super.addTile(group, "roofLeft", cx + 2, newCy1, 0.0, 0.0, 1.0, 1.0, 262144, null, null, null, null, null);
-        remainingWid = wid - tileWid1;
-        offsetCx += tileWid1;
-        super.addTile(group, "roofRight", cx + wid - 2, newCy1, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
-        var var146: Int = remainingWid - tileWid1;
-        remainingWid = var146;
-        if (var146 <= 0) {
+        var tileWid: Int = 2;
+        super.addTile(group, "roofLeft", cx + tileWid, newCy1, 0.0, 0.0, 1.0, 1.0, 262144, null, null, null, null, null);
+        remainingWid = wid - tileWid;
+        offsetCx += tileWid;
+        tileWid = 2;
+        super.addTile(group, "roofRight", cx + wid - tileWid, newCy1, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
+        remainingWid -= tileWid;
+        if (remainingWid <= 0) {
             return;
         }
-        middleTiles = ([] : Array<{ var name: String; var wid: Int; }>);
+        var middleTiles: Array<{ var name: String; var wid: Int; }> = ([] : Array<{ var name: String; var wid: Int; }>);
         while (remainingWid > 0) {
             for (roofTile in this.roofTilesWidths) {
                 if (remainingWid < roofTile.wid) {
@@ -1556,8 +1549,8 @@ class DookuCastle extends BiomeDisp {
                 break;
             }
         }
-        (cast (ArrayStd.shuffle((cast middleTiles : Array<Dynamic>), null)));
-        for (tile in middleTiles) {
+        var shuffled: Array<{ var name: String; var wid: Int; }> = cast ArrayStd.shuffle((cast middleTiles : Array<Dynamic>), null);
+            for (tile in middleTiles) {
             super.addTile(group, tile.name, cx + offsetCx, newCy1, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
             offsetCx += tile.wid;
         }

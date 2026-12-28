@@ -49,8 +49,9 @@ class CustomItemManager extends Process {
         if (cg != null) {
             cg.blur();
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth0: Null<Bool> = null;
         var zzParent0: h2d.Object<Dynamic> = null;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -59,7 +60,6 @@ class CustomItemManager extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -77,22 +77,15 @@ class CustomItemManager extends Process {
         this.root.addChildAt(this.blackBG, 0);
         this.blackBG.alpha = 0.85;
         this.title = new Text(null, false, true);
-        var title2: Text = this.title;
-        var var96: String = (group != null ? Lang.getGroupName(cast(group, Int), true) : Lang.getGroupName(9));
-        title2.set_text(var96);
+        this.title.set_text(((group != null ? Lang.getGroupName(cast(group, Int), true) : Lang.getGroupName(9))));
         this.root.addChildAt(this.title, 1);
-        this.fbItems = FlowBox.createBoxValidation(null, cast 5, cast 5, false, null);
+        this.fbItems = FlowBox.createBoxValidation(null, cast 5, cast 5);
         this.fbItems.set_verticalAlign(h2d.FlowAlign.Middle);
         this.fbItems.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.root.addChildAt(this.fbItems, 1);
         this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.root.addChildAt(this.selectionSG, 2);
-        var var49: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(4);
-        var49[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: () -> group != null };
-        var49[1] = cast { acts: [21], label: Lang.t.get("Défaut", null), cond: (null : (Void -> Bool)) };
-        var49[2] = cast { acts: [20], label: Lang.t.get("Sélectionner/Désélectionner tout", null), cond: (null : (Void -> Bool)) };
-        var49[3] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var49));
+        super.createControlLabel(cast ([{ acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: () -> group != null }, { acts: [21], label: Lang.t.get("Défaut", null), cond: (null : (Void -> Bool)) }, { acts: [20], label: Lang.t.get("Sélectionner/Désélectionner tout", null), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; }>);
         this.mask = new h2d.Mask(0, 0, null);
         this.root.addChildAt(this.mask, 3);
@@ -120,14 +113,15 @@ class CustomItemManager extends Process {
         this.mask.addChild(this.boxScroller);
         var var191: Null<Float> = 0.5;
         var var193: Null<Float> = 0.5;
-        var mask2: h2d.Mask = this.mask;
+        var zzSmooth1: Null<Bool> = null;
+        var mask2: h2d.Object<Dynamic> = this.mask;
         if (var193 == null) {
             var193 = 0.0;
         }
         if (var191 == null) {
             var191 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
+        var hSprite2: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
         if (mask2 != null) {
             mask2.addChild(hSprite2);
         }
@@ -136,14 +130,13 @@ class CustomItemManager extends Process {
         pivot3.centerFactorY = cast(var193, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite2.smooth = zzSmooth1;
         }
         this.sliderScroller = hSprite2;
         this.metaItems = metaItems;
         this.showGroup();
-        this.itemDesc = new NewItemDesc(this, null, -1.0, null);
+        this.itemDesc = new NewItemDesc(this, null, (null : Null<Float>), null);
         this.root.addChildAt(this.itemDesc, 1);
         this.flowHelp = new h2d.Flow(this.root);
         this.flowHelp.set_isVertical(true);
@@ -167,7 +160,8 @@ class CustomItemManager extends Process {
             f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             switch (i) {
                 case 0:
-                    statusIcon = new HSprite(Assets.ui, "locked");
+                    var zzSmooth2: Null<Bool> = null;
+                    statusIcon = new HSprite(Assets.ui, "locked", 0);
                     if (f != null) {
                         f.addChild(statusIcon);
                     }
@@ -176,7 +170,6 @@ class CustomItemManager extends Process {
                     statusIconPivot.centerFactorY = 0.0;
                     statusIconPivot.usingFactor = true;
                     statusIconPivot.isUndefined = false;
-                    var zzSmooth2: Null<Bool> = null;
                     if (zzSmooth2 != null) {
                         statusIcon.smooth = zzSmooth2;
                     }

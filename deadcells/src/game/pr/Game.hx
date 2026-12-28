@@ -3018,55 +3018,47 @@ class Game extends Process implements hxbit.Serializable {
                 if ((cast levelTransition : Data.Level_nextLevels).level.nextLevels == null) {
                     continue;
                 }
-                var var61: Array<{ var gates: Int; var level: String; }>;
-                var61 = ([] : Array<{ var gates: Int; var level: String; }>);
+                for (l in ({
+                var var61: Array<{ var gates: Int; var level: String; }> = ([] : Array<{ var gates: Int; var level: String; }>);
                 for (var15 in (cast levelTransition : Data.Level_nextLevels).level.nextLevels) {
-                    var var19: Null<Int>;
-                    var19 = 16;
-                    var flagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                    flagsProps2 = (cast var15 : Data.Level_nextLevels).level.flagsProps;
+                    var aG: Null<Int> = 16;
+                    var aL: Null<Int> = null;
+                    var aP: Null<Int> = null;
+                    var aM: Null<Int> = null;
+                    var aV: Null<Int> = null;
+                    var flagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = (cast var15 : Data.Level_nextLevels).level.flagsProps;
                     var var25: Bool;
-                    if (var19 != null) {
-                        var25 = flagsProps2.genFlags & 1 << cast(var19, Int) != 0;
+                    if (aG != null) {
+                        var25 = flagsProps2.genFlags & 1 << cast(aG, Int) != 0;
+                    } else if (aL != null) {
+                        var25 = flagsProps2.lootFlags & 1 << cast(aL, Int) != 0;
+                    } else if (aP != null) {
+                        var25 = flagsProps2.gameplayFlags & 1 << cast(aP, Int) != 0;
+                    } else if (aM != null) {
+                        var25 = flagsProps2.metaFlags & 1 << cast(aM, Int) != 0;
                     } else {
-                        if (null != null) {
-                            var25 = flagsProps2.lootFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                var25 = flagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
-                            } else {
-                                if (null != null) {
-                                    var25 = flagsProps2.metaFlags & 1 << cast(null, Int) != 0;
-                                } else {
-                                    var25 = null == null || flagsProps2.visualFlags & 1 << cast(null, Int) != 0;
-                                }
-                            }
-                        }
+                        var25 = aV == null || flagsProps2.visualFlags & 1 << cast(aV, Int) != 0;
                     }
                     var var129: Bool;
                     if (!var25) {
-                        var var31: Null<Int>;
-                        var31 = 0;
-                        var flagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                        flagsProps3 = (cast var15 : Data.Level_nextLevels).level.flagsProps;
-                        var var33: Bool;
-                        if (null != null) {
-                            var33 = flagsProps3.genFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                var33 = flagsProps3.lootFlags & 1 << cast(null, Int) != 0;
-                            } else {
-                                if (null != null) {
-                                    var33 = flagsProps3.gameplayFlags & 1 << cast(null, Int) != 0;
-                                } else {
-                                    if (var31 != null) {
-                                        var33 = flagsProps3.metaFlags & 1 << cast(var31, Int) != 0;
-                                    } else {
-                                        var33 = null == null || flagsProps3.visualFlags & 1 << cast(null, Int) != 0;
-                                    }
-                                }
-                            }
-                        }
+                    var bG: Null<Int> = null;
+                    var bL: Null<Int> = null;
+                    var bP: Null<Int> = null;
+                    var bM: Null<Int> = 0;
+                    var bV: Null<Int> = null;
+                    var flagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = (cast var15 : Data.Level_nextLevels).level.flagsProps;
+                    var var33: Bool;
+                    if (bG != null) {
+                        var33 = flagsProps3.genFlags & 1 << cast(bG, Int) != 0;
+                    } else if (bL != null) {
+                        var33 = flagsProps3.lootFlags & 1 << cast(bL, Int) != 0;
+                    } else if (bP != null) {
+                        var33 = flagsProps3.gameplayFlags & 1 << cast(bP, Int) != 0;
+                    } else if (bM != null) {
+                        var33 = flagsProps3.metaFlags & 1 << cast(bM, Int) != 0;
+                    } else {
+                        var33 = bV == null || flagsProps3.visualFlags & 1 << cast(bV, Int) != 0;
+                    }
                         var129 = !var33;
                     } else {
                         var129 = false;
@@ -3075,7 +3067,8 @@ class Game extends Process implements hxbit.Serializable {
                         var61.push(var15);
                     }
                 }
-                for (l in var61) {
+                var61;
+                } : Array<{ var gates: Int; var level: String; }>)) {
                     nextLevels.push(l.level);
                 }
             }
@@ -3083,16 +3076,12 @@ class Game extends Process implements hxbit.Serializable {
         if (nextLevels.length <= 1) {
             return;
         }
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast nextLevels : Array<Dynamic>));
+        var dh: tool.DecisionHelper<String> = new tool.DecisionHelper<String>((cast nextLevels : Array<String>));
         var maxReached: Int = 0;
         var maxDelta: Float = 0.0;
         for (lvl in nextLevels) {
-            var userUserStats: UserStats;
-            userUserStats = this.user.userStats;
-            var incentivizedBiomesStats2: haxe.Constraints.IMap<Dynamic, Dynamic>;
-            incentivizedBiomesStats2 = userUserStats.incentivizedBiomesStats;
-            var delta: Float;
-            delta = Math.abs(cast(userUserStats.incentivizedBiomesStats.get(lvl), Float) - 0.5);
+            var userUserStats: UserStats = this.user.userStats;
+            var delta: Float = Math.abs((cast userUserStats.incentivizedBiomesStats : haxe.Constraints.IMap<String, Float>).get(lvl) - 0.5);
             if (maxDelta < delta) {
                 maxDelta = delta;
             }
@@ -3101,27 +3090,14 @@ class Game extends Process implements hxbit.Serializable {
             }
         }
         if (maxReached > 10 && maxDelta > 0.15) {
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var156 in 0...dhElementsCount) {
-                if (!dh.all[var156].out) {
-                    var var164: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var164 = dh.all[var156];
-                    var164.score += 1.0 - cast(this.user.userStats.incentivizedBiomesStats.get(dh.all[var156].item), Float);
-                }
-            }
+            dh.score(function(element1) return 1.0 - (cast this.user.userStats.incentivizedBiomesStats : haxe.Constraints.IMap<String, Float>).get(element1));
             var rseed: Rand = new Rand(this.data.gameSeed + lInfos.worldDepth);
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var187 in 0...dhElementsCount2) {
-                if (!dh.all[var187].out) {
-                    var var196: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var196 = dh.all[var187];
-                    dh.all[var187].item;
-                    var var210: Float;
-                    var210 = (rseed.seed * 16807.0) % 2147483647.0;
-                    rseed.seed = var210;
-                    var196.score += ((Std.int(var210) & 1073741823) : Int) % 10007 / 10007.0 * 0.1;
-                }
-            }
+            dh.score(function(element2) {
+                element2;
+                var var210: Float = (rseed.seed * 16807.0) % 2147483647.0;
+                rseed.seed = var210;
+                return ((Std.int(var210) & 1073741823) : Int) % 10007 / 10007.0 * 0.1;
+            });
             var chosen: String = dh.getBest();
             this.data.currentIncentivizedLevel = (chosen == null ? null : chosen);
         }

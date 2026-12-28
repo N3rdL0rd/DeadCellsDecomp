@@ -133,8 +133,7 @@ class Elevator extends en.Interactive {
             var2 = this._level.map;
         }
         var ceilY: Int = var2.getCeilY(this.xLeft, this.yTop, null, null);
-        var var71: Int = this.xRight + 1;
-        for (xs in this.xLeft...var71) {
+        for (xs in this.xLeft...this.xRight + 1) {
             var var73: LevelMap;
             if (this._level == null) {
                 var73 = null;
@@ -220,24 +219,20 @@ class Elevator extends en.Interactive {
             assetsGameElements2 = Assets.gameElements;
             var bgChains2: HSpriteBatch;
             bgChains2 = this.bgChains;
-            if (0 < 0 || !assetsGameElements2.groups.exists("largeChain") || (assetsGameElements2.groups.get("largeChain") : LibGroup).frames.length <= 0) {
+            var rnd1: ((Int) -> Int) = null;
+            var zero1: Int = 0;
+            if (zero1 < 0 || !assetsGameElements2.groups.exists("largeChain") || (assetsGameElements2.groups.get("largeChain") : LibGroup).frames.length <= zero1) {
                 throw "Unknown group " + "largeChain";
             }
             var var52: ((Int) -> Int);
-            var52 = (null == null ? Std.random : null);
-            var groups2: haxe.ds.StringMap<LibGroup>;
-            groups2 = assetsGameElements2.groups;
+            var52 = (rnd1 == null ? Std.random : rnd1);
             var get2: LibGroup;
             get2 = assetsGameElements2.groups.get("largeChain");
-            var frames2: Array<Dynamic>;
-            frames2 = get2.frames;
             var var53: Null<Int>;
             var53 = var52(get2.frames.length);
             if (var53 == null) {
                 var53 = 0;
             }
-            var tile2: h2d.Tile;
-            tile2 = bgChains2.tile;
             if (bgChains2.tile.isDisposed() && assetsGameElements2.pages.length == 1) {
                 bgChains2.tile.setTexture(assetsGameElements2.pages[0].innerTex);
             }
@@ -286,24 +281,20 @@ class Elevator extends en.Interactive {
             assetsGameElements3 = Assets.gameElements;
             var mainChainsLeft2: HSpriteBatch;
             mainChainsLeft2 = this.mainChainsLeft;
-            if (0 < 0 || !assetsGameElements3.groups.exists("largeChain") || (assetsGameElements3.groups.get("largeChain") : LibGroup).frames.length <= 0) {
+            var rnd2: ((Int) -> Int) = null;
+            var zero2: Int = 0;
+            if (zero2 < 0 || !assetsGameElements3.groups.exists("largeChain") || (assetsGameElements3.groups.get("largeChain") : LibGroup).frames.length <= zero2) {
                 throw "Unknown group " + "largeChain";
             }
             var var377: ((Int) -> Int);
-            var377 = (null == null ? Std.random : null);
-            var groups3: haxe.ds.StringMap<LibGroup>;
-            groups3 = assetsGameElements3.groups;
+            var377 = (rnd2 == null ? Std.random : rnd2);
             var get3: LibGroup;
             get3 = assetsGameElements3.groups.get("largeChain");
-            var frames3: Array<Dynamic>;
-            frames3 = get3.frames;
             var var385: Null<Int>;
             var385 = var377(get3.frames.length);
             if (var385 == null) {
                 var385 = 0;
             }
-            var tile3: h2d.Tile;
-            tile3 = mainChainsLeft2.tile;
             if (mainChainsLeft2.tile.isDisposed() && assetsGameElements3.pages.length == 1) {
                 mainChainsLeft2.tile.setTexture(assetsGameElements3.pages[0].innerTex);
             }
@@ -347,24 +338,20 @@ class Elevator extends en.Interactive {
             assetsGameElements4 = Assets.gameElements;
             var mainChainsRight2: HSpriteBatch;
             mainChainsRight2 = this.mainChainsRight;
-            if (0 < 0 || !assetsGameElements4.groups.exists("largeChain") || (assetsGameElements4.groups.get("largeChain") : LibGroup).frames.length <= 0) {
+            var rnd3: ((Int) -> Int) = null;
+            var zero3: Int = 0;
+            if (zero3 < 0 || !assetsGameElements4.groups.exists("largeChain") || (assetsGameElements4.groups.get("largeChain") : LibGroup).frames.length <= zero3) {
                 throw "Unknown group " + "largeChain";
             }
             var var469: ((Int) -> Int);
-            var469 = (null == null ? Std.random : null);
-            var groups4: haxe.ds.StringMap<LibGroup>;
-            groups4 = assetsGameElements4.groups;
+            var469 = (rnd3 == null ? Std.random : rnd3);
             var get4: LibGroup;
             get4 = assetsGameElements4.groups.get("largeChain");
-            var frames4: Array<Dynamic>;
-            frames4 = get4.frames;
             var var477: Null<Int>;
             var477 = var469(get4.frames.length);
             if (var477 == null) {
                 var477 = 0;
             }
-            var tile4: h2d.Tile;
-            tile4 = mainChainsRight2.tile;
             if (mainChainsRight2.tile.isDisposed() && assetsGameElements4.pages.length == 1) {
                 mainChainsRight2.tile.setTexture(assetsGameElements4.pages[0].innerTex);
             }

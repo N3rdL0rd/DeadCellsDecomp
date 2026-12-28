@@ -637,8 +637,7 @@ class AnimationState {
         var animationTime: Float;
         if (from.loop) {
             var var68: Float = from.animationEnd - from.animationStart;
-            var var16: Float = (var68 == 0.0 ? from.animationStart : from.trackTime % var68 + from.animationStart);
-            animationTime = var16;
+            animationTime = ((var68 == 0.0 ? from.animationStart : from.trackTime % var68 + from.animationStart));
         } else {
             animationTime = Math.min(from.trackTime + from.animationStart, from.animationEnd);
         }
@@ -652,7 +651,7 @@ class AnimationState {
             var var80: Int = timelineCount << 1;
             var var81: Int = fromTimelinesRotation.length;
             if (var80 < var81) {
-                (cast fromTimelinesRotation.splice(var80, var81 - var80) : Array<Float>);
+                (cast fromTimelinesRotation.splice(var80, var80 - var81) : Array<Float>);
             } else {
                 if (var81 < var80) {
                     while (var81 < var80) {
@@ -671,34 +670,32 @@ class AnimationState {
         var i: Int = 0;
         while (i < timelineCount) {
             var timeline: spine.Timeline = timelines[i];
-            var _continueAfterSwitch0: Bool;
-            _continueAfterSwitch0 = false;
-            if (true) {
-                var _switchCond0: Int = timelineData[i];
-                var dipMix: spine.AnimationState.TrackEntry;
-                switch (_switchCond0) {
-                    case 0:
-                        if (!attachments && Std.is(timeline, spine.Animation.AttachmentTimeline)) {
-                            _continueAfterSwitch0 = true;
-                        } else {
-                            if (!drawOrder && Std.is(timeline, spine.Animation.DrawOrderTimeline)) {
-                                _continueAfterSwitch0 = true;
-                            } else {
-                                pose = currentPose;
-                                alpha = alphaMix;
-                            }
-                        }
-                    case 1:
-                        pose = 0;
-                        alpha = alphaMix;
-                    case 2:
-                        pose = 0;
-                        alpha = alphaDip;
-                    default:
-                        pose = 0;
-                        dipMix = timelineDipMix[i];
-                        alpha = alphaDip * Std.int(Math.max(0.0, Std.int(1.0 - dipMix.mixTime / dipMix.mixDuration)));
+            var _continueAfterSwitch0: Bool = false;
+            while (true) {
+                var mode: Int = timelineData[i];
+                if (mode == 0) {
+                    if (!attachments && Std.is(timeline, spine.Animation.AttachmentTimeline)) {
+                        _continueAfterSwitch0 = true;
+                        break;
+                    }
+                    if (!drawOrder && Std.is(timeline, spine.Animation.DrawOrderTimeline)) {
+                        _continueAfterSwitch0 = true;
+                        break;
+                    }
+                    pose = currentPose;
+                    alpha = alphaMix;
+                } else if (mode == 1) {
+                    pose = 0;
+                    alpha = alphaMix;
+                } else if (mode == 2) {
+                    pose = 0;
+                    alpha = alphaDip;
+                } else {
+                    pose = 0;
+                    var dipMix: spine.AnimationState.TrackEntry = timelineDipMix[i];
+                    alpha = alphaDip * Std.int(Math.max(0.0, Std.int(1.0 - dipMix.mixTime / dipMix.mixDuration)));
                 }
+                break;
             }
             if (_continueAfterSwitch0) {
                 i++;
@@ -734,14 +731,11 @@ class AnimationState {
                                 var165 = frames2[binarySearchWithStep2 + -1];
                                 var var170: Float;
                                 var170 = frames2[binarySearchWithStep2];
-                                var curvePercent: Float;
-                                curvePercent = var44.getCurvePercent((binarySearchWithStep2 >> 1) - 1, 1.0 - (animationTime - var170) / (frames2[binarySearchWithStep2 + -2] - var170));
+                                var percent: Float = var44.getCurvePercent((binarySearchWithStep2 >> 1) - 1, 1.0 - (animationTime - var170) / (frames2[binarySearchWithStep2 + -2] - var170));
                                 var var195: Float;
                                 var195 = frames2[binarySearchWithStep2 + 1] - var165;
-                                var var205: Float;
-                                var205 = var195 - (16384 - Std.int(16384.499999999996 - var195 / 360.0)) * 360;
                                 var var210: Float;
-                                var210 = var165 + var205 * curvePercent + var45.data.rotation;
+                                var210 = var165 + (var195 - (16384 - Std.int(16384.499999999996 - var195 / 360.0)) * 360) * percent + var45.data.rotation;
                                 var160 = var210 - (16384 - Std.int(16384.499999999996 - var210 / 360.0)) * 360;
                             }
                             var var224: Float = (pose == 0 ? var45.data.rotation : var45.rotation);
@@ -751,9 +745,7 @@ class AnimationState {
                             if (var160 - var224 == 0.0) {
                                 var233 = timelinesRotation[var116];
                             } else {
-                                var var237: Float;
-                                var237 = var226 / 360.0;
-                                var226 -= (16384 - Std.int(16384.499999999996 - var237)) * 360;
+                                var226 -= (16384 - Std.int(16384.499999999996 - (var226 / 360.0))) * 360;
                                 var var248: Float;
                                 var var249: Float;
                                 if (firstFrame) {
@@ -768,12 +760,8 @@ class AnimationState {
                                 var var53: Bool;
                                 var53 = var248 >= 0.0;
                                 if ((var249 > 0.0 ? 1 : (var249 < 0.0 ? -1 : 0)) != (var226 > 0.0 ? 1 : (var226 < 0.0 ? -1 : 0)) && Math.abs(var249) <= 90.0) {
-                                    var var273: Float;
-                                    var273 = Math.abs(var248);
-                                    if (var273 > 180.0) {
-                                        var var276: Int;
-                                        var276 = (var248 > 0.0 ? 1 : (var248 < 0.0 ? -1 : 0));
-                                        var248 += 360 * var276;
+                                    if (Math.abs(var248) > 180.0) {
+                                        var248 += 360 * ((var248 > 0.0 ? 1 : (var248 < 0.0 ? -1 : 0)));
                                     }
                                     var53 = var263;
                                 }
@@ -815,20 +803,13 @@ class AnimationState {
                 } else {
                     var queue2: spine.AnimationState.EventQueue;
                     queue2 = this.queue;
-                    var objects2: Array<Dynamic>;
-                    objects2 = queue2.objects;
                     queue2.objects.push(5);
-                    var objects3: Array<Dynamic>;
-                    objects3 = queue2.objects;
                     queue2.objects.push(from);
-                    var objects4: Array<Dynamic>;
-                    objects4 = queue2.objects;
                     queue2.objects.push(var56);
                     var323++;
                 }
             }
-            var var341: Bool = (from.loop ? var319 == 0.0 || from.trackTime % var319 < var321 : animationTime >= fromAnimationEnd && from.animationLast < fromAnimationEnd);
-            if (var341) {
+            if (((from.loop ? var319 == 0.0 || from.trackTime % var319 < var321 : animationTime >= fromAnimationEnd && from.animationLast < fromAnimationEnd))) {
                 var queue3: spine.AnimationState.EventQueue;
                 queue3 = this.queue;
                 queue3.objects.push(4);
@@ -840,11 +821,7 @@ class AnimationState {
                 } else {
                     var queue4: spine.AnimationState.EventQueue;
                     queue4 = this.queue;
-                    var objects5: Array<Dynamic>;
-                    objects5 = queue4.objects;
                     queue4.objects.push(5);
-                    var objects6: Array<Dynamic>;
-                    objects6 = queue4.objects;
                     queue4.objects.push(from);
                     queue4.objects.push(events2[var323]);
                     var323++;

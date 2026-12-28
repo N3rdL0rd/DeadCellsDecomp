@@ -178,29 +178,8 @@ class DamageAura extends Power {
         var var12: Bool;
         var cdInst: tool.Cooldown.CdInst;
         var var22: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var28: String;
-        var parts2: Array<HSprite>;
-        var var34: Int;
-        var e: HSprite;
-        var assetsGameElements: SpriteLib;
-        var var43: ((Int) -> Int);
-        var var32: Null<Int>;
-        var hSprite: HSprite;
-        var pivot2: SpritePivot;
-        var ePivot: SpritePivot;
-        var a: Float;
-        var owner2: Entity;
-        var var143: Float;
-        var var152: Float;
-        var owner3: Entity;
-        var var161: Float;
-        var var170: Float;
-        var var175: Float;
         var var197: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         super.postUpdate();
         if (this.parts == null) {
             this.parts = ([] : Array<HSprite>);
@@ -221,8 +200,8 @@ class DamageAura extends Power {
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
-                dataItem = Data.item;
-                kind2 = item3.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind2: tool.InventItemKind = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam230):
                         var28 = enumParam230;
@@ -257,35 +236,39 @@ class DamageAura extends Power {
         }
         var propsCount: Null<Int> = var22.props.count;
         for (i in 0...cast(propsCount, Int)) {
-            parts2 = cast this.parts;
-            var34 = parts2.length;
-            e = parts2[i];
+            var parts2: Array<HSprite> = cast this.parts;
+            var var34: Int = parts2.length;
+            var e: HSprite = parts2[i];
             if (e == null) {
-                assetsGameElements = Assets.gameElements;
-                if (0 < 0 || !assetsGameElements.groups.exists("auraShard") || (assetsGameElements.groups.get("auraShard") : LibGroup).frames.length <= 0) {
+                var assetsGameElements: SpriteLib = Assets.gameElements;
+                var rtSpriteRandom87: ((Int) -> Int) = null;
+                var rtSpriteParent97: h2d.Object<Dynamic> = null;
+                var rtSpriteZero87: Int = 0;
+                if (rtSpriteZero87 < 0 || !assetsGameElements.groups.exists("auraShard") || (assetsGameElements.groups.get("auraShard") : LibGroup).frames.length <= rtSpriteZero87) {
                     throw "Unknown group " + "auraShard";
                 }
-                var43 = (null == null ? Std.random : null);
+                var var43: ((Int) -> Int) = (rtSpriteRandom87 == null ? Std.random : rtSpriteRandom87);
                 var34 = (assetsGameElements.groups.get("auraShard") : LibGroup).frames.length;
                 var34 = var43(var34);
-                var32 = var34;
+                var var32: Null<Int> = var34;
+                var rtSpriteSmooth97: Null<Bool> = null;
                 if (var32 == null) {
                     var32 = 0;
                 }
-                hSprite = new HSprite(assetsGameElements, "auraShard", var32);
-                if (null != null) {
-                    null.addChild(hSprite);
+                var hSprite: HSprite = new HSprite(assetsGameElements, "auraShard", var32);
+                if (rtSpriteParent97 != null) {
+                    rtSpriteParent97.addChild(hSprite);
                 }
-                pivot2 = hSprite.pivot;
+                var pivot2: SpritePivot = hSprite.pivot;
                 pivot2.centerFactorX = 0.0;
                 pivot2.centerFactorY = 0.0;
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
-                if (null != null) {
-                    hSprite.smooth = null;
+                if (rtSpriteSmooth97 != null) {
+                    hSprite.smooth = rtSpriteSmooth97;
                 }
                 e = hSprite;
-                ePivot = e.pivot;
+                var ePivot: SpritePivot = e.pivot;
                 ePivot.centerFactorX = 0.5;
                 ePivot.centerFactorY = 0.5;
                 ePivot.usingFactor = true;
@@ -293,41 +276,32 @@ class DamageAura extends Power {
                 this.owner._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
                 this.parts.push(e);
             }
-            a = this.ang + 6.28 * i / this.parts.length;
-            owner2 = this.owner;
-            if (owner2.spr != null) {
-                var143 = owner2.spr.x;
-            } else {
-                var143 = (owner2.cx + owner2.xr) * 24.0;
-            }
-            var152 = Math.cos(a) * this.range * this.distScale;
+            var a: Float = this.ang + 6.28 * i / this.parts.length;
+            var owner2: Entity = this.owner;
+            var var143: Float = (owner2.spr != null ? owner2.spr.x : (owner2.cx + owner2.xr) * 24.0);
+            var var152: Float = Math.cos(a) * this.range * this.distScale;
             e.posChanged = true;
             e.x = var143 + var152 * (i % 2 == 0 ? 0.55 : 1.0);
-            owner3 = this.owner;
-            if (owner3.spr != null) {
-                var161 = owner3.spr.y;
-            } else {
-                var161 = (owner3.cy + owner3.yr) * 24.0;
-            }
-            var170 = var161 - this.owner.hei * 0.5;
-            var175 = Math.sin(a) * this.range * this.distScale;
+            var owner3: Entity = this.owner;
+            var var161: Float = (owner3.spr != null ? owner3.spr.y : (owner3.cy + owner3.yr) * 24.0);
+            var var170: Float = var161 - this.owner.hei * 0.5;
+            var var175: Float = Math.sin(a) * this.range * this.distScale;
             e.posChanged = true;
             e.y = var170 + var175 * (i % 2 == 0 ? 0.7 : 1.0);
             e.alpha = (i % 2 == 0 ? 0.6 : 1.0);
             e.posChanged = true;
             e.rotation = a;
         }
-        var distScale2: Float = this.distScale;
         var var193: Float = (1.0 - this.distScale) * 0.2;
-        this.distScale = distScale2 + var193;
+        this.distScale += var193;
         var ang2: Float = this.ang;
         if (this.item == null) {
             var197 = null;
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
-                dataItem2 = Data.item;
-                kind3 = item4.kind;
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind3: tool.InventItemKind = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam242):
                         var28 = enumParam242;

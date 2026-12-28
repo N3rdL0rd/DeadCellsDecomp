@@ -196,10 +196,9 @@ class CrossbowMan extends en.Mob {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !this.cd.fastCheck.exists(-2048917504);
-        atk.addFrontRect((cast 11) * (this.elite ? 2 : 1), 3.0, null, null, null);
+        atk.addFrontRect((11:Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
         var var7: Int;
-        var var36: Float;
         var var5: Bool;
         if (this.moveBlocked()) {
             var aTarget2: Entity = this.aTarget;
@@ -207,8 +206,11 @@ class CrossbowMan extends en.Mob {
             if (aTarget2 == null) {
                 var7 = this.dir;
             } else {
-                var36 = this.cx + this.xr;
-                var7 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var36 * 24.0 ? -1 : 1);
+                if ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr : Float) * 24.0) {
+                    var7 = -1;
+                } else {
+                    var7 = 1;
+                }
             }
             var5 = dir2 != var7;
         } else {
@@ -233,24 +235,25 @@ class CrossbowMan extends en.Mob {
         }
         return;
     };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_27724(__ClosureCtx_12740.Ctx(inf, atk, this), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+            atk.playReleaseSfx(null, null);
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+            var nbArrows: Int = this.elite ? 2 : 1;
+            this.throwArrows(nbArrows, a);
+            var oldSkill: OldSkill = this.getOldSkill("ark2");
+            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                throw "Not a OldMobSkill: " + "ark2";
+            }
+            this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
+        };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ark2");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addFrontRect((cast 11) * (this.elite ? 2 : 1), 3.0, null, null, null);
+        atk1.addFrontRect((11:Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         atk1.dynOnChargeStart = () -> {
-        var var7: Int;
-        var var36: Float;
         var var5: Bool;
         if (this.moveBlocked()) {
             var aTarget2: Entity = this.aTarget;
-            var dir2: Int = this.dir;
-            if (aTarget2 == null) {
-                var7 = this.dir;
-            } else {
-                var36 = this.cx + this.xr;
-                var7 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var36 * 24.0 ? -1 : 1);
-            }
-            var5 = dir2 != var7;
+            var5 = this.dir != (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr : Float) * 24.0 ? -1 : 1));
         } else {
             var5 = false;
         }
@@ -275,36 +278,24 @@ class CrossbowMan extends en.Mob {
     };
         atk1.dynOnExecute = (inf) -> {
         atk1.playReleaseSfx(null, null);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
-        var nbArrows: Int = 2;
-        this.throwArrows(nbArrows, a, true);
+        this.throwArrows(2, tool.atk.AttackUtils.createFromMob(this, inf1.power, null), true);
         return;
     };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("atkMelee");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontCircle(inf2.radius, null, null);
         atk2.dynOnChargeStart = () -> {
-        var var7: Int;
-        var var41: Float;
         var var5: Bool;
         if (this.moveBlocked()) {
             var aTarget2: Entity = this.aTarget;
-            var dir2: Int = this.dir;
-            if (aTarget2 == null) {
-                var7 = this.dir;
-            } else {
-                var41 = this.cx + this.xr;
-                var7 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var41 * 24.0 ? -1 : 1);
-            }
-            var5 = dir2 != var7;
+            var5 = this.dir != (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr : Float) * 24.0 ? -1 : 1));
         } else {
             var5 = false;
         }
         if (var5) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-2048917504, 3.0 * this.cd.baseFps, false);
+        this.cd._setF(-2048917504, 3.0 * this.cd.baseFps, false);
         var play2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
@@ -322,15 +313,7 @@ class CrossbowMan extends en.Mob {
         return;
     };
         atk2.dynOnExecute = (atk) -> {
-        var var35: Float;
-        var fx2: Fx = this._level.fx;
-        var var7: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        if (this.spr != null) {
-            var35 = this.spr.y;
-        } else {
-            var35 = (this.cy + this.yr) * 24.0;
-        }
-        var p: HParticle = fx2.playEnmAnimTop("FXCrossbowManAtkMelee", var7, var35, this.dir, 1.0, atk2.getCastSpeed(), null);
+        var p: HParticle = this._level.fx.playEnmAnimTop("FXCrossbowManAtkMelee", ((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) : Float), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) : Float), this.dir, 1.0, atk2.getCastSpeed(), null);
         this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0 + this.dir * 2 * 24, (this.cy + this.yr) * 24.0, 19.200000000000003, 4940167, null, null);
         this._level.fx.meleeAtkBlow((this.cx + this.xr) * 24.0 + this.dir * 2 * 24, (this.cy + this.yr) * 24.0, 72.0, 16701503, 9717936);
         this._level.viewport.shakeS(0.3, 0.5, 0.3);
@@ -338,21 +321,8 @@ class CrossbowMan extends en.Mob {
         return;
     };
         atk2.dynOnTouchEntity = (inf) -> {
-        var var10: Int;
-        var var21: Float;
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf);
-        if (a.isSuccess()) {
-            if (inf == null) {
-                var10 = this.dir;
-            } else {
-                var21 = this.cx + this.xr;
-                var10 = ((inf.cx + inf.xr) * 24.0 < var21 * 24.0 ? -1 : 1);
-            }
-            var var32: Float = Math.random() * 0.19999999999999996;
-            var var37: Float = var10 * (0.4 + var32) * cast(inf2.props.bump, Float);
-            var var42: Float = 0.1 + Math.random() * 0.1;
-            var propsBump: Float = cast(inf2.props.bump, Float);
-            inf.bump(var37, -var42 * propsBump, null);
+        if (tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf).isSuccess()) {
+            inf.bump((inf == null ? this.dir : ((inf.cx + inf.xr) * 24.0 < (this.cx + this.xr : Float) * 24.0 ? -1 : 1)) * (0.4 + (Math.random() * 0.19999999999999996 : Float)) * cast(inf2.props.bump, Float), -(0.1 + Math.random() * 0.1 : Float) * cast(inf2.props.bump, Float), null);
         }
         return;
     };

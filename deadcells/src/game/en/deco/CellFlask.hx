@@ -84,7 +84,10 @@ class CellFlask extends en.deco.Pendulum {
             var var63: String = this.nameFlask + "Broken";
             var slib3: SpriteLib = this._level.slib;
             var var66: String = this.nameFlask + "Broken";
-            if (var66 == null || 0 < 0 || !slib3.groups.exists(var66) || (slib3.groups.get(var66) : LibGroup).frames.length <= 0) {
+            var rnd: (Void -> Float) = null;
+            var lo: Float = -0.4999;
+            var zero: Int = 0;
+            if (var66 == null || zero < 0 || !slib3.groups.exists(var66) || (slib3.groups.get(var66) : LibGroup).frames.length <= zero) {
                 throw "Unknown group " + var66;
             }
             if (var66 == null) {
@@ -92,16 +95,13 @@ class CellFlask extends en.deco.Pendulum {
             } else {
                 var71 = slib3.groups.get(var66);
             }
-            var var27: Float = var71.frames.length - 1 + 0.4999 - -0.4999;
-            if (null == null) {
-                var28 = Math.random();
-            } else {
-                var28 = (null : () -> Dynamic)();
-            }
-            var var78: Float = -0.4999 + var27 * var28;
-            var var29: Null<Int> = Std.int((-0.4999 + var27 * var28 > 0.0 ? var78 + 0.5 : (var78 < 0.0 ? var78 - 0.5 : 0.0)));
+            var var27: Float = var71.frames.length - 1 + 0.4999 - lo;
+            var28 = (rnd == null ? Math.random() : rnd());
+            var var29: Null<Int> = libs.MLib.round(lo + var27 * var28);
             var var30: Null<Float> = 0.5;
             var var31: Null<Float> = 0.5;
+            var rtSpriteSmooth72: Null<Bool> = null;
+            var rtSpriteParent72: h2d.Object<Dynamic> = null;
             if (var31 == null) {
                 var31 = 0.0;
             }
@@ -112,39 +112,41 @@ class CellFlask extends en.deco.Pendulum {
                 var29 = 0;
             }
             var hSprite: HSprite = new HSprite(slib2, var63, var29);
-            if (null != null) {
-                null.addChild(hSprite);
+            if (rtSpriteParent72 != null) {
+                rtSpriteParent72.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = cast(var30, Float);
             pivot2.centerFactorY = cast(var31, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (rtSpriteSmooth72 != null) {
+                hSprite.smooth = rtSpriteSmooth72;
             }
             this.flask = hSprite;
             this.invItem = null;
         } else {
             var var95: Null<Float> = 0.5;
             var var97: Null<Float> = 0.5;
+            var rtSpriteSmooth95: Null<Bool> = null;
+            var rtSpriteParent95: h2d.Object<Dynamic> = null;
             if (var97 == null) {
                 var97 = 0.0;
             }
             if (var95 == null) {
                 var95 = 0.0;
             }
-            var hSprite2: HSprite = new HSprite(this._level.slib, this.nameFlask);
-            if (null != null) {
-                null.addChild(hSprite2);
+            var hSprite2: HSprite = new HSprite(this._level.slib, this.nameFlask, 0);
+            if (rtSpriteParent95 != null) {
+                rtSpriteParent95.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
             pivot3.centerFactorX = cast(var95, Float);
             pivot3.centerFactorY = cast(var97, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (null != null) {
-                hSprite2.smooth = null;
+            if (rtSpriteSmooth95 != null) {
+                hSprite2.smooth = rtSpriteSmooth95;
             }
             this.flask = hSprite2;
         }

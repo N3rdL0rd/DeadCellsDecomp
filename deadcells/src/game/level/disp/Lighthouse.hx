@@ -641,9 +641,7 @@ class Lighthouse extends DynamicBiomeDisp {
         if (assetsFx.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        var var16: h2d.Tile = assetsFx.pages[0];
-        var var18: TopFx = (isFront ? this.sbTopSmog : this.sbAddTop);
-        var hSpriteBatch: HSpriteBatch = new HSpriteBatch(var16, var18);
+        var hSpriteBatch: HSpriteBatch = new HSpriteBatch(assetsFx.pages[0], ((isFront ? this.sbTopSmog : this.sbAddTop)));
         hSpriteBatch.hasRotationScale = true;
         hSpriteBatch.alpha = 0.0;
         if (isFront) {
@@ -652,11 +650,11 @@ class Lighthouse extends DynamicBiomeDisp {
             this.smogGradientSB = hSpriteBatch;
         }
         var assetsFx2: SpriteLib = Assets.fx;
-        var smogGradientName2: String = this.smogGradientName;
+        var gradientName: String = this.smogGradientName;
         if (hSpriteBatch.tile.isDisposed() && assetsFx2.pages.length == 1) {
             hSpriteBatch.tile.setTexture(assetsFx2.pages[0].innerTex);
         }
-        var newSmogGradient: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsFx2, smogGradientName2, 0);
+        var newSmogGradient: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsFx2, gradientName, 0);
         var newSmogGradientPivot: SpritePivot = newSmogGradient.pivot;
         newSmogGradientPivot.centerFactorX = 0.0;
         newSmogGradientPivot.centerFactorY = 0.0;
@@ -669,19 +667,19 @@ class Lighthouse extends DynamicBiomeDisp {
         newSmogGradientPivot2.usingFactor = true;
         newSmogGradientPivot2.isUndefined = false;
         newSmogGradient.updateTile();
-        var var68: Int = (isFront ? this.smogGradientFrontColor : this.smogGradientColor);
-        var var30: Float = 16777215 >>> 16;
-        var var31: Float = var30 + ((((var68 >>> 16 : UInt))) - var30) * 1.0;
-        newSmogGradient.r = Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) / 255.0;
-        var var88: Float = 16777215 >>> 8 & 255;
-        var var95: Float = var88 + ((((var68 >>> 8 & 255 : UInt))) - var88) * 1.0;
-        newSmogGradient.g = Std.int((var95 > 0.0 ? var95 + 0.5 : (var95 < 0.0 ? var95 - 0.5 : 0.0))) / 255.0;
-        var var107: Float = 16777215 & 255;
-        var var112: Float = var107 + (((var68 & 255 : UInt)) - var107) * 1.0;
-        newSmogGradient.b = Std.int((var112 > 0.0 ? var112 + 0.5 : (var112 < 0.0 ? var112 - 0.5 : 0.0))) / 255.0;
+        {
+        var var68: Int;
+        var68 = (isFront ? this.smogGradientFrontColor : this.smogGradientColor);
+        var rtChannelWeight39: Float = 1.0;
+        var var30: Float = (((16777215 : UInt) >>> 16) : UInt);
+        newSmogGradient.r = libs.MLib.round(var30 + (((var68 >>> 16) : UInt) - var30) * rtChannelWeight39) / 255.0;
+        var var88: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        newSmogGradient.g = libs.MLib.round(var88 + (((var68 >>> 8 & 255) : UInt) - var88) * rtChannelWeight39) / 255.0;
+        var var107: Float = (((16777215 : UInt) & 255) : UInt);
+        newSmogGradient.b = libs.MLib.round(var107 + (((var68 & 255) : UInt) - var107) * rtChannelWeight39) / 255.0;
+        }
         newSmogGradient.rotation = 1.5707963267948966;
-        var var122: Float = (isFront ? this.smogGradientFrontHeight : this.smogGradientHeight);
-        newSmogGradient.scaleX = var122 / this.smogGradientImageWidth;
+        newSmogGradient.scaleX = ((isFront ? this.smogGradientFrontHeight : this.smogGradientHeight)) / this.smogGradientImageWidth;
         if (this.manager.smogGradientInBossFightMode) {
             newSmogGradient.scaleX *= this.smogGradiengBossRoomScale;
         }
@@ -692,11 +690,11 @@ class Lighthouse extends DynamicBiomeDisp {
             this.smogGradient = newSmogGradient;
         }
         var assetsFx3: SpriteLib = Assets.fx;
-        var smogGradientSquareName2: String = this.smogGradientSquareName;
+        var squareName: String = this.smogGradientSquareName;
         if (hSpriteBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
             hSpriteBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
         }
-        var newSmogGradientSquare: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsFx3, smogGradientSquareName2, 0);
+        var newSmogGradientSquare: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsFx3, squareName, 0);
         var newSmogGradientSquarePivot: SpritePivot = newSmogGradientSquare.pivot;
         newSmogGradientSquarePivot.centerFactorX = 0.0;
         newSmogGradientSquarePivot.centerFactorY = 0.0;
@@ -709,19 +707,18 @@ class Lighthouse extends DynamicBiomeDisp {
         newSmogGradientSquarePivot2.usingFactor = true;
         newSmogGradientSquarePivot2.isUndefined = false;
         newSmogGradientSquare.updateTile();
+        {
         var var164: Int = (isFront ? this.smogGradientFrontColor : this.smogGradientColor);
-        var var168: Float = 16777215 >>> 16;
-        var var174: Float = var168 + ((((var164 >>> 16 : UInt))) - var168) * 1.0;
-        newSmogGradientSquare.r = Std.int((var174 > 0.0 ? var174 + 0.5 : (var174 < 0.0 ? var174 - 0.5 : 0.0))) / 255.0;
-        var var189: Float = 16777215 >>> 8 & 255;
-        var var197: Float = var189 + ((((var164 >>> 8 & 255 : UInt))) - var189) * 1.0;
-        newSmogGradientSquare.g = Std.int((var197 > 0.0 ? var197 + 0.5 : (var197 < 0.0 ? var197 - 0.5 : 0.0))) / 255.0;
-        var var210: Float = 16777215 & 255;
-        var var216: Float = var210 + (((var164 & 255 : UInt)) - var210) * 1.0;
-        newSmogGradientSquare.b = Std.int((var216 > 0.0 ? var216 + 0.5 : (var216 < 0.0 ? var216 - 0.5 : 0.0))) / 255.0;
+        var rtChannelWeight77: Float = 1.0;
+        var var168: Float = (((16777215 : UInt) >>> 16) : UInt);
+        newSmogGradientSquare.r = libs.MLib.round(var168 + (((var164 >>> 16) : UInt) - var168) * rtChannelWeight77) / 255.0;
+        var var189: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        newSmogGradientSquare.g = libs.MLib.round(var189 + (((var164 >>> 8 & 255) : UInt) - var189) * rtChannelWeight77) / 255.0;
+        var var210: Float = (((16777215 : UInt) & 255) : UInt);
+        newSmogGradientSquare.b = libs.MLib.round(var210 + (((var164 & 255) : UInt) - var210) * rtChannelWeight77) / 255.0;
+        }
         newSmogGradientSquare.scaleX = this.level.viewport.wid * 2;
-        var var232: Float = (isFront ? this.smogGradientFrontSquareHeight : this.smogGradientSquareHeight);
-        newSmogGradientSquare.scaleY = var232 / this.smogGradientSquareImageHeight;
+        newSmogGradientSquare.scaleY = ((isFront ? this.smogGradientFrontSquareHeight : this.smogGradientSquareHeight)) / this.smogGradientSquareImageHeight;
         if (isFront) {
             this.smogGradientFrontSquare = newSmogGradientSquare;
         } else {
@@ -2123,12 +2120,8 @@ class Lighthouse extends DynamicBiomeDisp {
     }
 
     public override function generateParallaxGroup(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): ParallaxGroup {
-        var var31: h2d.BlendMode = cast null;
-        var var43: LibGroup;
-        var tile2: h2d.Tile;
-        var parallaxOnAddCallback: ((Float, Null<Float>, Int) -> Void);
-        var var56: ((Float, Float, Int) -> Void);
-        var density: Null<Float>;
+        var self = this;
+        var var31: h2d.BlendMode;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var limitBounds: h2d.col.Bounds = new h2d.col.Bounds();
         limitBounds.xMin = lmapBounds.xMin;
@@ -2136,7 +2129,8 @@ class Lighthouse extends DynamicBiomeDisp {
         limitBounds.xMax = lmapBounds.xMax;
         limitBounds.yMax = lmapBounds.yMax;
         if (inf.props.aboveSurface == true) {
-            limitBounds.yMax = limitBounds.yMin + this.horizonY;
+            var horizon: Float = this.horizonY;
+            limitBounds.yMax = limitBounds.yMin + horizon;
         } else {
             if (inf.props.aboveSurface == false) {
                 limitBounds.yMin = this.horizonY + 24.0;
@@ -2152,7 +2146,7 @@ class Lighthouse extends DynamicBiomeDisp {
         p.posChanged = true;
         p.y = (limitBounds.yMax - limitBounds.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int) + limitBounds.yMin;
         var infBlendMode: Int = inf.blendMode;
-        switch (infBlendMode) {
+        switch ((infBlendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 var31 = h2d.BlendMode.None;
             case 1:
@@ -2207,13 +2201,8 @@ class Lighthouse extends DynamicBiomeDisp {
         var levelSlib2: SpriteLib = this.level.slib;
         var infTileName: String = inf.tileName;
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        if (infTileName == null) {
-            var43 = levelSlib2.currentGroup;
-        } else {
-            var43 = levelSlib2.groups.get(infTileName);
-        }
-        for (var110 in var43.anim) {
-            tile2 = this.level.slib.getTile(inf.tileName, var110, inf.pivotX, inf.pivotY, null);
+        for (var110 in ((infTileName == null ? levelSlib2.currentGroup : levelSlib2.groups.get(infTileName))).anim) {
+            var tile2: h2d.Tile = self.level.slib.getTile(inf.tileName, var110, inf.pivotX, inf.pivotY, null);
             if (inf.props.flipY == true) {
                 tile2.flipY();
             }
@@ -2225,20 +2214,16 @@ class Lighthouse extends DynamicBiomeDisp {
         if (inf.fill.hfill != 0) {
             var onAdd: ((Float, Float, Int) -> Void) = null;
             if (inf.fill.vfill != 0) {
-                parallaxOnAddCallback = super.getParallaxOnAddCallback(p, tiles, inf);
-                var56 = parallaxOnAddCallback;
+                var parallaxOnAddCallback: ((Float, Null<Float>, Int) -> Void) = super.getParallaxOnAddCallback(p, tiles, inf);
+                var var56: ((Float, Float, Int) -> Void) = parallaxOnAddCallback;
                 onAdd = var56;
             }
             if (inf.fill.hfill == 1) {
-                if (cast(inf.fill.densityX, Float) > 0.0) {
-                    density = inf.fill.densityX;
-                } else {
-                    density = 1.0;
-                }
+                var density: Null<Float> = (cast(inf.fill.densityX, Float) > 0.0 ? inf.fill.densityX : 1.0);
                 p.hfill(tiles, cast(inf.fill.offsetY, Float), null, null, density, this.rng.random, onAdd);
             } else {
                 if (inf.fill.hfill == 2) {
-                    p.hfillRand(tiles, cast(inf.fill.offsetY, Float), null, null, cast(inf.fill.minSpaceX, Int), cast(inf.fill.maxSpaceX, Int), this.rng.random, onAdd, 0.0, null);
+                    p.hfillRand(tiles, cast(inf.fill.offsetY, Float), null, null, cast(inf.fill.minSpaceX, Int), cast(inf.fill.maxSpaceX, Int), this.rng.random, onAdd, (null : h2d.Tile));
                 }
             }
         } else {

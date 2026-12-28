@@ -342,6 +342,7 @@ class MapGenerator {
     }
 
     public function tryPlaceChildren(context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Bool {
+        var self = this;
         if (!this.checkLinkConstraint(context.childRoom, context.parentLink)) {
             return false;
         }
@@ -356,17 +357,18 @@ class MapGenerator {
         context.childRoom.parentLink = chosenTemplate.lnk;
         context.parentRoom.childrenLinks[context.indexChild] = context.parentLink;
         var datId: String = chosenTemplate.tpl.dat.id;
-        this.tplUseCounts.set(datId, (cast(this.tplUseCounts.get(datId) : Int)) + 1);
+        var useCount: Int = (cast this.tplUseCounts : haxe.Constraints.IMap<Dynamic, Null<Int>>).get(datId) + 1;
+        this.tplUseCounts.set(datId, useCount);
         if (context.childRoom.x < this.xMin) {
             this.xMin = context.childRoom.x;
         }
         if (context.childRoom.y < this.yMin) {
             this.yMin = context.childRoom.y;
         }
-        if (this.xMax < context.childRoom.x + context.childRoom.template.wid) {
+        if (context.childRoom.x + context.childRoom.template.wid > this.xMax) {
             this.xMax = context.childRoom.x + context.childRoom.template.wid;
         }
-        if (this.yMax < context.childRoom.y + context.childRoom.template.hei) {
+        if (context.childRoom.y + context.childRoom.template.hei > this.yMax) {
             this.yMax = context.childRoom.y + context.childRoom.template.hei;
         }
         this.placedRooms.push(context.childRoom);

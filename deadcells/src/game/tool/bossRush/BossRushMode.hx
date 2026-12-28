@@ -450,18 +450,16 @@ class BossRushMode {
     }
 
     public function getScrollRepartition(): haxe.Constraints.IMap<Dynamic, Dynamic> {
-        var currentRepartition: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
+        var currentRepartition: haxe.Constraints.IMap<String, Int> = new haxe.ds.StringMap<Int>();
         var countBrutalityUp2: Int = this.game.hero.inventory.countBrutalityUp(false);
         currentRepartition.set("Brutality", countBrutalityUp2);
-        currentRepartition.set("Tactic", this.game.hero.inventory.countTacticUp(false));
-        currentRepartition.set("Survival", this.game.hero.inventory.countSurvivalUp(false));
+        var countTactic: Int = this.game.hero.inventory.countTacticUp(false);
+        currentRepartition.set("Tactic", countTactic);
+        var countSurvival: Int = this.game.hero.inventory.countSurvivalUp(false);
+        currentRepartition.set("Survival", countSurvival);
         var currentStage2: Int = this.currentStage;
         var var12: Int;
-        if (this.get_isCustomRoute()) {
-            var12 = this.skippedStage;
-        } else {
-            var12 = 0;
-        }
+        var12 = (this.get_isCustomRoute() ? this.skippedStage : 0);
         var targetTotalScrolls: Int = this.getEstimatedScrollUpsAtStage(currentStage2 + var12);
         var mainTierRatio: Float = 0.75;
         if (this.mainTier == null) {
@@ -470,7 +468,7 @@ class BossRushMode {
         var allTiers: Array<String> = ["Brutality", "Tactic", "Survival"];
         var sideTiers: Array<String> = cast allTiers.copy();
         sideTiers.remove(this.mainTier);
-        var targetRepartition: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
+        var targetRepartition: haxe.Constraints.IMap<String, Int> = new haxe.ds.StringMap<Int>();
         var mainTier2: String = this.mainTier;
         var var63: Float = targetTotalScrolls * mainTierRatio;
         var var25: Int;
@@ -487,25 +485,25 @@ class BossRushMode {
             }
         }
         targetRepartition.set(mainTier2, var25);
-        var sideTierValue: Int = targetTotalScrolls - (cast(targetRepartition.get(this.mainTier), Int) : Int);
+        var sideTierValue: Int = targetTotalScrolls - targetRepartition.get(this.mainTier);
         if (sideTierValue % 2 != 0) {
             sideTierValue--;
             var mainTier3: String = this.mainTier;
-            var var87: Int = cast(targetRepartition.get(mainTier3), Int) + 1;
+            var var87: Int = targetRepartition.get(mainTier3) + 1;
             targetRepartition.set(mainTier3, var87);
         }
-        var tier: String = null;
-        for (tier_it in sideTiers) {
-            tier = tier_it;
-            targetRepartition.set(tier, sideTierValue >> 1);
+        for (tier in sideTiers) {
+            var half: Int = sideTierValue >> 1;
+            targetRepartition.set(tier, half);
         }
-        var diffRepartition: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
+        var diffRepartition: haxe.Constraints.IMap<String, Int> = new haxe.ds.StringMap<Int>();
         for (tier in allTiers) {
             var var109: Int;
-            var109 = (cast(targetRepartition.get(tier), Int) : Int) - (cast(currentRepartition.get(tier), Int) : Int);
-            diffRepartition.set(tier, (var109 < 0 ? 0 : var109));
+            var109 = targetRepartition.get(tier) - currentRepartition.get(tier);
+            var diff: Int = (var109 < 0 ? 0 : var109);
+            diffRepartition.set(tier, diff);
         }
-        return diffRepartition;
+        return cast diffRepartition;
     }
 
     public function onUpgradePick(item: tool.InventItem): Void {

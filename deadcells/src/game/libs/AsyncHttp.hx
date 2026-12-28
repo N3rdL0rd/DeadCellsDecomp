@@ -1376,15 +1376,8 @@ class AsyncHttpWorker {
     }
 
     public function update(): Void {
-        var var6: Dynamic = null;
-        var req: AsyncHttp;
         var now: Float = Sys.time();
-        var var3 = (@:privateAccess this.actives.h);
-        while (var3 != null) {
-            var6 = var3.item;
-            req = var6;
-            var next2 = var3.next;
-            var3 = var3.next;
+        for (req in (cast this.actives : List<AsyncHttp>)) {
             if (req.cancelled) {
                 this.closeReq(req);
             } else {
@@ -1398,28 +1391,22 @@ class AsyncHttpWorker {
             }
         }
         if (this.waitRead.length > 0 || this.waitWrite.length > 0) {
-            var res: { var others: Array<DynElem>; var read: Array<{ var curLevel: Array<DynElem>; var custom: Dynamic; var gameTimeS: Float; var isTwitch: Bool; var money: Int; var seed: Int; }>; var write: Array<{ var curLevel: Array<DynElem>; var custom: Dynamic; var gameTimeS: Float; var isTwitch: Bool; var money: Int; var seed: Int; }>; } = (cast sys.net.Socket.select(cast this.waitRead, cast this.waitWrite, ([] : Array<sys.net.Socket>), cast 0));
+            var res = sys.net.Socket.select(cast this.waitRead, cast this.waitWrite, ([] : Array<sys.net.Socket>), cast 0);
             if (res.read != null) {
                 for (s in res.read) {
                     try {
-                        var6 = s.custom;
-                        (var6 : AsyncHttp).doRead();
-                        continue;
-                    } catch (var6:Dynamic) {
-                        this.onError(s.custom, HttpError.InternalError(Std.string(var6)));
-                        continue;
+                        (s.custom : AsyncHttp).doRead();
+                    } catch (err:Dynamic) {
+                        this.onError(s.custom, HttpError.InternalError(Std.string(err)));
                     }
                 }
             }
             if (res.write != null) {
                 for (s in res.write) {
                     try {
-                        var6 = s.custom;
-                        (var6 : AsyncHttp).doWrite();
-                        continue;
-                    } catch (var6:Dynamic) {
-                        this.onError(s.custom, HttpError.InternalError(Std.string(var6)));
-                        continue;
+                        (s.custom : AsyncHttp).doWrite();
+                    } catch (err:Dynamic) {
+                        this.onError(s.custom, HttpError.InternalError(Std.string(err)));
                     }
                 }
             }

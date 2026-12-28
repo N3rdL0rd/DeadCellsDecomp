@@ -1938,11 +1938,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var15 = new h2d.col.IPoint();
-            if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+            var pivot: SpritePivot = bg2.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 var15.x = -Std.int(bg2.pivot.coordX + realX2);
                 var15.y = -Std.int(bg2.pivot.coordY + realY2);
             } else {
-                if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                var pivot2: SpritePivot = bg2.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     var15.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                     var15.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                 }
@@ -1951,11 +1953,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth: Float = bg2.rawTile.width;
             var rawTileHeight: Float = bg2.rawTile.height;
             var15 = new h2d.col.IPoint();
-            if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+            var pivot3: SpritePivot = bg2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var15.x = -Std.int(bg2.pivot.coordX);
                 var15.y = -Std.int(bg2.pivot.coordY);
             } else {
-                if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                var pivot4: SpritePivot = bg2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var15.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                     var15.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                 }
@@ -1965,23 +1969,25 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg2.rawTile.dy = var15.y;
         var var114: Float = var43 + bg2.rawTile.width;
         var var119: Float = -67.0 + Math.random() * 234.0;
-        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxWhiteRay", 0.0, 0.0, null, null)), var114, var119, false, null, null);
-        var var125: Float = (this.gameOverVersion ? 1.0 : 0.4 + Math.random() * 0.09999999999999998);
-        p.setFadeS(var125, 0.6, 0.6);
+        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxWhiteRay", (null : ((Int) -> Int)), null)), var114, var119, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        p.setFadeS((this.gameOverVersion ? 1.0 : 0.4 + Math.random() * 0.09999999999999998), 0.6, 0.6);
         p.scaleX = 15.0 + Math.random() * 25.0;
         p.scaleY = 4.0 + Math.random() * 2.0;
         p.scaleMul = 0.97 + Math.random() * 0.040000000000000036;
         p.rotation = 3.14 - 0.35 * (0.8 + Math.random() * 0.3999999999999999);
         var var157: Int = (this.gameOverVersion ? 0 : 16766678);
-        var var161: Float = 16777215 >>> 16;
-        var var167: Float = var161 + ((((var157 >>> 16 : UInt))) - var161) * 1.0;
-        p.r = Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0))) / 255.0;
-        var var182: Float = 16777215 >>> 8 & 255;
-        var var189: Float = var182 + ((((var157 >>> 8 & 255 : UInt))) - var182) * 1.0;
-        p.g = Std.int((var189 > 0.0 ? var189 + 0.5 : (var189 < 0.0 ? var189 - 0.5 : 0.0))) / 255.0;
-        var var201: Float = 16777215 & 255;
-        var var206: Float = var201 + (((var157 & 255 : UInt)) - var201) * 1.0;
-        p.b = Std.int((var206 > 0.0 ? var206 + 0.5 : (var206 < 0.0 ? var206 - 0.5 : 0.0))) / 255.0;
+        {
+            var rtRgbMix: Float = 1.0;
+            var rFrom: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var rMix: Float = rFrom + ((((var157 : UInt) >>> 16) : UInt) - rFrom) * rtRgbMix;
+            p.r = Std.int((rMix > 0.0 ? rMix + 0.5 : (rMix < 0.0 ? rMix - 0.5 : 0.0))) / 255.0;
+            var gFrom: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var gMix: Float = gFrom + ((((var157 : UInt) >>> 8 & 255) : UInt) - gFrom) * rtRgbMix;
+            p.g = Std.int((gMix > 0.0 ? gMix + 0.5 : (gMix < 0.0 ? gMix - 0.5 : 0.0))) / 255.0;
+            var bFrom: Float = (((16777215 : UInt) & 255) : UInt);
+            var bMix: Float = bFrom + ((((var157 : UInt) & 255) : UInt) - bFrom) * rtRgbMix;
+            p.b = Std.int((bMix > 0.0 ? bMix + 0.5 : (bMix < 0.0 ? bMix - 0.5 : 0.0))) / 255.0;
+        }
         p.set_lifeS(0.6 + Math.random() * 0.4);
     }
 

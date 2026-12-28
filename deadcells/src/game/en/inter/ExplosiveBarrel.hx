@@ -494,11 +494,7 @@ class ExplosiveBarrel extends en.Interactive {
                     var158 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     dist = Math.sqrt((var136 - var150) * (var136 - var150) + (var144 - var158) * (var144 - var158));
                 }
-                var forceX: Float;
-                forceX = ratio * cast(this.explosionInf.props.bump, Float) * ((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) / dist;
-                var forceY: Float;
-                forceY = ratio * cast(this.explosionInf.props.bump, Float) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) / dist;
-                e.bump(forceX, forceY, null);
+                e.bump((ratio * cast(this.explosionInf.props.bump, Float) * ((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) / dist), (ratio * cast(this.explosionInf.props.bump, Float) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) / dist), null);
                 if (Std.is(e, en.Hero) && e.collisionMode == CollisionMode.Ladder) {
                     (cast e : en.Hero).stopClimbing();
                 }
@@ -532,11 +528,12 @@ class ExplosiveBarrel extends en.Interactive {
         }
         this._level.lAudio.playEventAt(this.sfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var viewport2: Viewport = this._level.viewport;
+        var padding: Int = 100;
         var var296: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
         var var57: Bool;
-        if (((viewport2.wid >> 1) + 100 : Float) >= (var296 < 0.0 ? -var296 : var296)) {
+        if ((var296 < 0.0 ? -var296 : var296) <= ((viewport2.wid >> 1) + padding : Float)) {
             var var315: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
-            var57 = (var315 < 0.0 ? -var315 : var315) <= ((viewport2.hei >> 1) + 100 : Float);
+            var57 = (var315 < 0.0 ? -var315 : var315) <= ((viewport2.hei >> 1) + padding : Float);
         } else {
             var57 = false;
         }
@@ -553,11 +550,7 @@ class ExplosiveBarrel extends en.Interactive {
             }
             this._level.fx.customMask(7625956, cast(var326, Float), 0.04, cast(var329, Float), cast(var329, Float) * 1.5, null);
             Boot.ME.slowMo(0.05, 0.0, true, null);
-            var var345: pr.Level = this._level;
-            var var349: Float = this.cx + this.xr;
-            var var361: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var var365: Null<Float> = (this.lessBright ? 0.5 : 2.5);
-            FlashLight.create(var345, var349 * 24.0, var361, 7625956, 600.0, var365, 1.5, null);
+            FlashLight.create(this._level, (this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), 7625956, 600.0, ((this.lessBright ? 0.5 : 2.5)), 1.5, null);
             this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.range * 24.0, 300543, 4871097, true, 0.3);
         }
     }

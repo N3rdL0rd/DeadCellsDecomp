@@ -62,9 +62,7 @@ class MapBuilder {
         var ymin: Int = root.y;
         var xmax: Int = xmin + root.template.wid;
         var ymax: Int = ymin + root.template.hei;
-        var r1001: RoomNode = null;
-        for (r1001_it in this.roomNodes) {
-            r1001 = r1001_it;
+        for (r1001 in this.roomNodes) {
             if (r1001.x < xmin) {
                 xmin = r1001.x;
             }
@@ -86,15 +84,7 @@ class MapBuilder {
             r1001.y -= ymin - pad;
         }
         if (this.genMapData.rects != null) {
-            var var21 = (@:privateAccess this.genMapData.rects.h);
-            while (var21 != null) {
-                var item2: Dynamic;
-                item2 = var21.item;
-                var r1: RoomRect;
-                r1 = var21.item;
-                var next2: Dynamic;
-                next2 = var21.next;
-                var21 = var21.next;
+            for (r1 in (cast this.genMapData.rects : haxe.ds.List<RoomRect>)) {
                 r1.x -= xmin - pad;
                 r1.y -= ymin - pad;
             }
@@ -105,46 +95,44 @@ class MapBuilder {
         }
         dat.seed = this.seed;
         var var29: Null<Int> = 1;
+        var lootFlag: Null<Int> = null;
+        var gameplayFlag: Null<Int> = null;
+        var metaFlag: Null<Int> = null;
+        var visualFlag: Null<Int> = null;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
         var var35: Bool;
         if (var29 != null) {
             var35 = infosFlagsProps.genFlags & 1 << cast(var29, Int) != 0;
         } else {
-            if (null != null) {
-                var35 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+            if (lootFlag != null) {
+                var35 = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
             } else {
-                if (null != null) {
-                    var35 = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                if (gameplayFlag != null) {
+                    var35 = infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
                 } else {
-                    if (null != null) {
-                        var35 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                    if (metaFlag != null) {
+                        var35 = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
                     } else {
-                        var35 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        var35 = visualFlag == null || infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
                     }
                 }
             }
         }
         if (var35 && !root.isZRoot) {
-            var datWid: Int = dat.wid;
-            for (cx in 0...datWid) {
-                var datHei: Int;
-                datHei = dat.hei;
-                for (cy in 0...datHei) {
+            for (cx in 0...dat.wid) {
+                for (cy in 0...dat.hei) {
                     dat.setCell(cx, cy, ColType.Invisible);
                 }
             }
         }
         var hasError: Bool = false;
         var drooms: Array<Room> = ([] : Array<Room>);
-        var roomNodesLength: Int = this.roomNodes.length;
-        var rn: RoomNode;
-        var rd: Room;
-        for (i in 0...roomNodesLength) {
-            rn = this.roomNodes[i];
+        for (i in 0...this.roomNodes.length) {
+            var rn: RoomNode = this.roomNodes[i];
             if (rn.template == null) {
                 hasError = true;
             } else {
-                rd = new Room(dat, rn.id, rn.template.dat.id, rn.rType, rn.group);
+                var rd: Room = new Room(dat, rn.id, rn.template.dat.id, rn.rType, rn.group);
                 rd.isZChild = rn.isZRoot;
                 drooms[rn.id] = rd;
                 if (rn.rType == "Lore") {
@@ -158,25 +146,19 @@ class MapBuilder {
             var176[var172 - 1] = cast(null, Bool);
         }
         var inRoomCells: Array<Bool> = var176;
-        var inRoomCellsLength: Int = inRoomCells.length;
-        for (i in 0...inRoomCellsLength) {
+        for (i in 0...inRoomCells.length) {
             inRoomCells[i] = false;
         }
-        var roomNodesLength2: Int = this.roomNodes.length;
-        for (i in 0...roomNodesLength2) {
-            rn = this.roomNodes[i];
+        for (i in 0...this.roomNodes.length) {
+            var rn: RoomNode = this.roomNodes[i];
             if (rn.template == null) {
                 continue;
             }
-            var rnId: Int;
-            rnId = rn.id;
-            rd = drooms[rn.id];
+            var rd: Room = drooms[rn.id];
             this.fillRoomData(rn, rd, dat, inRoomCells, drooms);
         }
         dat.computeCollisionMarkers();
-        var r: Room = null;
-        for (r_it in drooms) {
-            r = r_it;
+        for (r in drooms) {
             if (r == null) {
                 continue;
             }
@@ -185,11 +167,14 @@ class MapBuilder {
                     continue;
                 }
                 for (r2 in drooms) {
-                    if (r != r2 && r2 != null) {
-                        for (m2 in r2.markers) {
-                            if (m2.kind != "Door" || r.x + m.cx != r2.x + m2.cx || r.y + m.cy != r2.y + m2.cy) {
-                                continue;
-                            }
+                    if (r == r2 || r2 == null) {
+                        continue;
+                    }
+                    for (m2 in r2.markers) {
+                        if (m2.kind != "Door") {
+                            continue;
+                        }
+                        if (r.x + m.cx == r2.x + m2.cx && r.y + m.cy == r2.y + m2.cy) {
                             r.markers.remove(m);
                             break;
                         }
@@ -197,22 +182,17 @@ class MapBuilder {
                 }
             }
         }
-        var roomNodesLength3: Int = this.roomNodes.length;
-        for (i in 0...roomNodesLength3) {
-            rn = this.roomNodes[i];
+        for (i in 0...this.roomNodes.length) {
+            var rn: RoomNode = this.roomNodes[i];
             if (rn.template == null) {
                 continue;
             }
-            var rnId2: Int;
-            rnId2 = rn.id;
-            rd = drooms[rn.id];
+            var rd: Room = drooms[rn.id];
             if (rn.parent != null && !rn.isZRoot) {
                 rd.parent = drooms[rn.parent.id];
             }
             rd.children = ([] : Array<Room>);
             for (cn in rn.children) {
-                var cnId: Int;
-                cnId = cn.id;
                 rd.children.push(drooms[cn.id]);
             }
         }
@@ -233,19 +213,13 @@ class MapBuilder {
                             viewportRectYMax = dat.viewportRect.yMax;
                             var var298: Int;
                             var298 = r.y + m.cy;
-                            var datViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-                            datViewportRect = dat.viewportRect;
-                            var var300: Int = (var298 < viewportRectYMax ? var298 : viewportRectYMax);
-                            datViewportRect.yMax = var300;
+                            dat.viewportRect.yMax = ((var298 < viewportRectYMax ? var298 : viewportRectYMax));
                         } else {
                             var viewportRectYMin: Int;
                             viewportRectYMin = dat.viewportRect.yMin;
                             var var305: Int;
                             var305 = r.y + m.cy;
-                            var datViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-                            datViewportRect2 = dat.viewportRect;
-                            var var307: Int = (viewportRectYMin < var305 ? var305 : viewportRectYMin);
-                            datViewportRect2.yMin = var307;
+                            dat.viewportRect.yMin = ((viewportRectYMin < var305 ? var305 : viewportRectYMin));
                         }
                     } else {
                         if (m.height == r.hei) {
@@ -254,19 +228,13 @@ class MapBuilder {
                                 viewportRectXMax = dat.viewportRect.xMax;
                                 var var318: Int;
                                 var318 = r.x + m.cx;
-                                var datViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-                                datViewportRect3 = dat.viewportRect;
-                                var var320: Int = (var318 < viewportRectXMax ? var318 : viewportRectXMax);
-                                datViewportRect3.xMax = var320;
+                                dat.viewportRect.xMax = ((var318 < viewportRectXMax ? var318 : viewportRectXMax));
                             } else {
                                 var viewportRectXMin: Int;
                                 viewportRectXMin = dat.viewportRect.xMin;
                                 var var325: Int;
                                 var325 = r.x + m.cx;
-                                var datViewportRect4: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-                                datViewportRect4 = dat.viewportRect;
-                                var var327: Int = (viewportRectXMin < var325 ? var325 : viewportRectXMin);
-                                datViewportRect4.xMin = var327;
+                                dat.viewportRect.xMin = ((viewportRectXMin < var325 ? var325 : viewportRectXMin));
                             }
                         } else {
                             throw "Invalid ViewportLimit marker";

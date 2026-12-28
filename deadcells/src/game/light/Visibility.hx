@@ -4904,8 +4904,7 @@ class Visibility {
             var eDir: Int = Visibility.getEdgeDir(e);
             var w: Wall = walls;
             while (w != null) {
-                var var21: Bool = (w == null ? false : e.wall == w || e.nextWall == w);
-                if (var21) {
+                if (((w == null ? false : e.wall == w || e.nextWall == w))) {
                     w = w.next;
                 } else {
                     var tmpRay3: h2d.col.Ray = this.tmpRay;
@@ -4917,18 +4916,20 @@ class Visibility {
                     } else {
                         var var87: Float;
                         var87 = (tmpRay3.dx * (w.y - tmpRay3.y) - tmpRay3.dy * (w.x - tmpRay3.x)) / (tmpRay3.dy * w.dx - tmpRay3.dx * w.dy);
-                        if (!(var87 < 0.0) && !(1.0 < var87)) {
+                        if (!(!(var87 < 0.0) && !(1.0 < var87))) {
+                            inter = null;
+                        } else {
                             if (tmpPoint2 == null) {
                                 var11 = new h2d.col.Point();
                             }
                             var11.x = w.x + var87 * w.dx;
                             var11.y = w.y + var87 * w.dy;
                             inter = var11;
-                        } else {
-                            inter = null;
                         }
                     }
-                    if (inter != null && !((inter.x - this.tmpRay.x) * this.tmpRay.dx < 0.0) && !((inter.y - this.tmpRay.y) * this.tmpRay.dy < 0.0)) {
+                    if (!(inter != null && !((inter.x - this.tmpRay.x) * this.tmpRay.dx < 0.0) && !((inter.y - this.tmpRay.y) * this.tmpRay.dy < 0.0))) {
+                        w = w.next;
+                    } else {
                         var center3: IPoint;
                         center3 = this.center;
                         var var119: Float;
@@ -4943,39 +4944,21 @@ class Visibility {
                         }
                         if (e.hasProj) {
                             if (eDir != 0 && Visibility.isSameDir(eDir, Visibility.getDir(inter, w))) {
-                                var wNext: Wall;
-                                wNext = w.next;
                                 w = w.next;
                                 continue;
                             }
                             var onCircle: Bool;
                             onCircle = false;
                             if (rangeSq < interDsq) {
-                                var interX: Float;
-                                interX = inter.x;
-                                var centerX: Float;
-                                centerX = this.center.x;
-                                inter.x = interX - centerX;
-                                var interY: Float;
-                                interY = inter.y;
-                                var centerY: Float;
-                                centerY = this.center.y;
-                                inter.y = interY - centerY;
+                                inter.x = inter.x - this.center.x;
+                                inter.y = inter.y - this.center.y;
                                 inter.normalize();
                                 var range2: Float;
                                 range2 = this.range;
                                 inter.x *= range2;
                                 inter.y *= range2;
-                                var interX2: Float;
-                                interX2 = inter.x;
-                                var centerX2: Float;
-                                centerX2 = this.center.x;
-                                inter.x = interX2 + centerX2;
-                                var interY2: Float;
-                                interY2 = inter.y;
-                                var centerY2: Float;
-                                centerY2 = this.center.y;
-                                inter.y = interY2 + centerY2;
+                                inter.x = inter.x + this.center.x;
+                                inter.y = inter.y + this.center.y;
                                 interDsq = rangeSq;
                                 onCircle = true;
                             }
@@ -4990,8 +4973,6 @@ class Visibility {
                             }
                         }
                         w = w.next;
-                    } else {
-                        w = w.next;
                     }
                 }
             }
@@ -5002,16 +4983,8 @@ class Visibility {
                     e.proj.wall = null;
                     var eProj2: Proj;
                     eProj2 = e.proj;
-                    var eX: Float;
-                    eX = e.x;
-                    var centerX3: Float;
-                    centerX3 = this.center.x;
-                    eProj2.x = eX - centerX3;
-                    var eY: Float;
-                    eY = e.y;
-                    var centerY3: Float;
-                    centerY3 = this.center.y;
-                    eProj2.y = eY - centerY3;
+                    eProj2.x = e.x - this.center.x;
+                    eProj2.y = e.y - this.center.y;
                     e.proj.normalize();
                     var eProj3: Proj;
                     eProj3 = e.proj;
@@ -5021,16 +4994,8 @@ class Visibility {
                     eProj3.y *= range3;
                     var eProj4: Proj;
                     eProj4 = e.proj;
-                    var projX: Float;
-                    projX = e.proj.x;
-                    var centerX4: Float;
-                    centerX4 = this.center.x;
-                    eProj4.x = projX + centerX4;
-                    var projY: Float;
-                    projY = e.proj.y;
-                    var centerY4: Float;
-                    centerY4 = this.center.y;
-                    eProj4.y = projY + centerY4;
+                    eProj4.x = e.proj.x + this.center.x;
+                    eProj4.y = e.proj.y + this.center.y;
                 }
                 var next: Edge = e.next;
                 e.next = null;

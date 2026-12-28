@@ -60,29 +60,26 @@ class Castle extends BiomeDisp {
         while (k.hasNext()) {
             var k1: String;
             k1 = k.next();
-            var frames: Array<FrameData> = cast (groups.get(k1) : LibGroup).frames;
-            var indexOf2: Int;
-            indexOf2 = k1.indexOf(this.getFloorJunkNames(), null);
-            if (indexOf2 == 0 && k1.indexOf("_noblood", null) < 0) {
-                var framesLength: Int = frames.length;
-                for (i in 0...framesLength) {
+            var frames: Array<FrameData> = (groups.get(k1) : LibGroup).frames;
+            if ((k1.indexOf(this.getFloorJunkNames(), null)) == 0 && k1.indexOf("_noblood", null) < 0) {
+                for (i in 0...frames.length) {
                     if (frames[i] != null) {
                         tile = null;
                         var var107: Bool;
-                        if (Main.ME != null && Main.ME.options.noBlood == false) {
-                            var107 = false;
-                        } else {
+                        if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
                             var levelSlib: SpriteLib;
                             levelSlib = this.level.slib;
                             var var22: String;
                             var22 = k1 + "_noblood";
-                            if (var22 != null && i >= 0 && levelSlib.groups.exists(var22)) {
+                            if (var22 == null || i < 0 || !levelSlib.groups.exists(var22)) {
+                                var107 = false;
+                            } else {
                                 var get2: LibGroup;
                                 get2 = levelSlib.groups.get(var22);
-                                var107 = i < get2.frames.length && get2.frames[i] != null;
-                            } else {
-                                var107 = false;
+                                var107 = get2.frames.length > i ? get2.frames[i] != null : false;
                             }
+                        } else {
+                            var107 = false;
                         }
                         if (var107) {
                             tile = this.level.slib.getTile(k1 + "_noblood", i, rx, ry, null);
@@ -94,26 +91,24 @@ class Castle extends BiomeDisp {
                 }
             } else {
                 if (k1.indexOf(wallJunkNameOnce, null) == 0) {
-                    var framesLength2: Int;
-                    framesLength2 = frames.length;
-                    for (i in 0...framesLength2) {
+                    for (i in 0...frames.length) {
                         if (frames[i] != null) {
                             tile = null;
                             var var147: Bool;
-                            if (Main.ME != null && Main.ME.options.noBlood == false) {
-                                var147 = false;
-                            } else {
+                            if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
                                 var levelSlib2: SpriteLib;
                                 levelSlib2 = this.level.slib;
                                 var var144: String;
                                 var144 = k1 + "_noblood";
-                                if (var144 != null && i >= 0 && levelSlib2.groups.exists(var144)) {
+                                if (var144 == null || i < 0 || !levelSlib2.groups.exists(var144)) {
+                                    var147 = false;
+                                } else {
                                     var get3: LibGroup;
                                     get3 = levelSlib2.groups.get(var144);
-                                    var147 = i < get3.frames.length && get3.frames[i] != null;
-                                } else {
-                                    var147 = false;
+                                    var147 = get3.frames.length > i ? get3.frames[i] != null : false;
                                 }
+                            } else {
+                                var147 = false;
                             }
                             if (var147) {
                                 tile = this.level.slib.getTile(k1 + "_noblood", i, 0.5, 0.0, null);
@@ -125,26 +120,24 @@ class Castle extends BiomeDisp {
                     }
                 } else {
                     if (k1.indexOf(wallJunkNameCommon, null) == 0) {
-                        var framesLength3: Int;
-                        framesLength3 = frames.length;
-                        for (i in 0...framesLength3) {
+                        for (i in 0...frames.length) {
                             if (frames[i] != null) {
                                 tile = null;
                                 var var193: Bool;
-                                if (Main.ME != null && Main.ME.options.noBlood == false) {
-                                    var193 = false;
-                                } else {
+                                if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
                                     var levelSlib3: SpriteLib;
                                     levelSlib3 = this.level.slib;
                                     var var190: String;
                                     var190 = k1 + "_noblood";
-                                    if (var190 != null && i >= 0 && levelSlib3.groups.exists(var190)) {
+                                    if (var190 == null || i < 0 || !levelSlib3.groups.exists(var190)) {
+                                        var193 = false;
+                                    } else {
                                         var get4: LibGroup;
                                         get4 = levelSlib3.groups.get(var190);
-                                        var193 = i < get4.frames.length && get4.frames[i] != null;
-                                    } else {
-                                        var193 = false;
+                                        var193 = get4.frames.length > i ? get4.frames[i] != null : false;
                                     }
+                                } else {
+                                    var193 = false;
                                 }
                                 if (var193) {
                                     tile = this.level.slib.getTile(k1 + "_noblood", i, 0.5, 0.0, null);
@@ -161,22 +154,16 @@ class Castle extends BiomeDisp {
         this.wallJunkDeck.shuffle();
         this.floorJunkDeck.shuffle();
         var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-        var var224: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var224[0] = cast { inner: 15554833, outer: 16756224, animationTextureMask: glowAnimationMask };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var224);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 15554833, outer: 16756224, animationTextureMask: glowAnimationMask }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         this.glowShader = new GlowKey(colorsData);
-        var var227: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var227[0] = cast { inner: 15554833, outer: 16756224, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
-        colorsData = cast hl.types.ArrayObj.alloc(var227);
+        colorsData = ([{ inner: 15554833, outer: 16756224, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         this.bgGlowShader = new GlowKey(colorsData);
         this.groupBackWalls.addShader(this.glowShader);
         this.groupBackWallProps.addShader(this.glowShader);
         this.groupBackProps.addShader(this.glowShader);
-        var var239: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var239[0] = cast { inner: 16740864, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
-        colorsData = cast hl.types.ArrayObj.alloc(var239);
-        var ladderGlowShader: GlowKey = new GlowKey(colorsData);
-        this.groupGameplayProps.addShader(ladderGlowShader);
+        colorsData = ([{ inner: 16740864, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var gameplayGlow: GlowKey = new GlowKey(colorsData);
+        this.groupGameplayProps.addShader(gameplayGlow);
         this.sprGc = ([] : Array<h2d.Object<Dynamic>>);
         this.lightFxs = ([] : Array<HSpriteBE>);
         this.torchLights = ([] : Array<PointLight>);

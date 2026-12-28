@@ -511,8 +511,7 @@ class Mushroom extends en.Interactive {
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
         var targets: Array<Entity> = ([] : Array<Entity>);
-        var thCurrents: Array<{ var e: Entity; var out: Bool; var score: Float; }> = cast th.currents;
-        for (var19 in thCurrents) {
+        for (var19 in (cast th.currents : Array<{ var e: Entity; var out: Bool; var score: Float; }>)) {
             if (!var19.out) {
                 targets.push(var19.e);
             }
@@ -533,10 +532,11 @@ class Mushroom extends en.Interactive {
                 if (e == null) {
                     var124 = 99999.0;
                 } else {
+                    var roundtripScale: Float = 0.020833333333333332;
                     var var132: Float;
                     var132 = this.cx + this.xr - (e.cx + e.xr);
                     var var145: Float;
-                    var145 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var145 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     var124 = var132 * var132 + var145 * var145;
                 }
                 distC = Math.sqrt(var124);
@@ -556,7 +556,13 @@ class Mushroom extends en.Interactive {
                     dmg = var153;
                 }
             }
-            if (var153 == 0.0 || Std.is(e, en.Mob) || distC > 3.0) {
+            if (var153 == 0.0) {
+                continue;
+            }
+            if (Std.is(e, en.Mob)) {
+                continue;
+            }
+            if (distC > 3.0) {
                 continue;
             }
             var coll2: en.mob.boss.GardenerBoss;
@@ -589,11 +595,12 @@ class Mushroom extends en.Interactive {
             }
         }
         var viewport2: Viewport = this._level.viewport;
+        var margin: Int = 100;
         var var274: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
         var var52: Bool;
-        if (((viewport2.wid >> 1) + 100 : Float) >= (var274 < 0.0 ? -var274 : var274)) {
+        if ((var274 < 0.0 ? -var274 : var274) <= ((viewport2.wid >> 1) + margin : Float)) {
             var var293: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
-            var52 = (var293 < 0.0 ? -var293 : var293) <= ((viewport2.hei >> 1) + 100 : Float);
+            var52 = (var293 < 0.0 ? -var293 : var293) <= ((viewport2.hei >> 1) + margin : Float);
         } else {
             var52 = false;
         }
@@ -627,6 +634,7 @@ class Mushroom extends en.Interactive {
             this.destroy();
         }
     }
+
 
     public override function destroy(): Void {
         super.destroy();

@@ -320,111 +320,79 @@ class StiltVillage extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         var cx: Int;
-        var t: h2d.Tile;
-        var levelFx: Fx;
-        var e: Emitter;
-        var emitters2: Array<Emitter>;
-        var tWidth: Int;
-        var n: Int;
-        var i: Int;
-        var xmin: Int;
-        var xmax: Int;
-        var ymin: Int;
-        var ymax: Int;
-        var lmap2: LevelMap;
-        var wid3: Int;
-        var var61: Int;
-        var decoGrid2: Array<Int>;
-        var lmap3: LevelMap;
-        var wid4: Int;
-        var var168: Int;
-        var decoGrid3: Array<Int>;
         super.decorateLevel();
         this.decorateSides();
         this.decorateInvisibleCollRoofs();
         var cy: Int = Std.int(this.floorBounds.yMin);
         var floorBounds2: h2d.col.Bounds = this.floorBounds;
-        var var8: Int = Math.ceil((floorBounds2.xMax - floorBounds2.xMin) / 6.0);
-        for (x in 0...var8) {
+        for (x in 0...Math.ceil((floorBounds2.xMax - floorBounds2.xMin) / 6.0)) {
             cx = Std.int(this.floorBounds.xMin + x * 6);
-            t = super.addTile(this.groupGameplayProps, "floorTile", cx, cy, cast 0, 0.5, cast 0, 0.5, null, null, null, null, null, null);
-            levelFx = this.level.fx;
-            e = new Emitter("waterPool", 60);
-            if (null != null) {
-                e.x = cast(null, Float);
-            }
-            if (null != null) {
-                e.y = cast(null, Float);
-            }
-            if (null != null) {
-                e.tickS = cast(null, Float);
-            }
+            var t: h2d.Tile = super.addTile(this.groupGameplayProps, "floorTile", cx, cy, cast 0, 0.5, cast 0, 0.5, null, null, null, null, null, null);
+            var levelFx: Fx = this.level.fx;
+            var ex: Null<Float> = null;
+                var ey: Null<Float> = null;
+                var etick: Null<Float> = null;
+                var e: Emitter = new Emitter("waterPool", 60);
+                if (ex != null) {
+                    e.x = ex;
+                }
+                if (ey != null) {
+                    e.y = ey;
+                }
+                if (etick != null) {
+                    e.tickS = etick;
+                }
             e.padding = 100;
-            emitters2 = cast levelFx.emitters;
             levelFx.emitters.push(e);
             e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) {
+            return false;
         }
-        return false;
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) {
+            return false;
+        }
+        return true;
     };
             e.x = (cx - 1.5) * 24.0;
             e.y = (this.floorBounds.yMin + 2.0) * 24.0 + 2.0;
             e.setSize(72.0, 5.0);
             e.tickS = 0.25;
-            tWidth = t.width;
             e.wid = t.width;
             e.onUpdate = () -> this.level.fx.waterShore(this.sbWaterFx, e);
         }
         var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(5, 520, 133122);
         list = cast list.concat(this.lmap.listDecoPlatforms(5, 8200, 133122));
-        for (p in list) {
+        var pSource = list;
+        for (p in pSource) {
             if ((p.cy + 3) * 24 < this.horizonY) {
                 continue;
             }
-            n = Math.floor(p.wid / 5.0);
+            var n: Int = Math.floor(p.wid / 5.0);
             cx = p.cx + Math.floor((p.wid - n * 5) / 2.0);
-            i = 0;
+            var i: Int = 0;
             while (i < n) {
                 i++;
-                xmin = cx;
-                xmax = cx + 5;
-                ymin = p.cy - 4;
-                ymax = p.cy + 1;
+                var xmin: Int = cx;
+                var xmax: Int = cx + 5;
+                var ymin: Int = p.cy - 4;
+                var ymax: Int = p.cy + 1;
                 if (cx >= 0 && ymin >= 0 && xmax < this.lmap.wid && ymax < this.lmap.hei) {
                     super.addTile(this.groupBackWallProps, "archeSmall", cx, p.cy, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     for (ty in ymin...ymax) {
                         for (tx in cx...xmax) {
-                            lmap2 = this.lmap;
-                            wid3 = lmap2.wid;
-                            var61 = tx + ty * lmap2.wid;
-                            decoGrid2 = lmap2.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid2[var61];
+                            var lmap2: LevelMap = this.lmap;
+                            var var61: Int = tx + ty * lmap2.wid;
+                            var decoGrid2: Array<Int> = lmap2.decoGrid;
+                            var varrmw0: Int = decoGrid2[var61];
                             decoGrid2[var61] = varrmw0 | 262144;
-                            lmap3 = this.lmap;
-                            wid4 = lmap3.wid;
-                            var168 = tx + ty * lmap3.wid;
-                            decoGrid3 = lmap3.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid3[var168];
+                            var lmap3: LevelMap = this.lmap;
+                            var var168: Int = tx + ty * lmap3.wid;
+                            var decoGrid3: Array<Int> = lmap3.decoGrid;
+                            var varrmw0: Int = decoGrid3[var168];
                             decoGrid3[var168] = varrmw0 | 16;
                         }
                     }

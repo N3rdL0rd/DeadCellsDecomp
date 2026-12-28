@@ -113,7 +113,6 @@ class Consume {
         var animationSpeed: Float = 1.0 / ((totalDuration - spreadDuration) / animDurationS);
         var parts2: ParticlePool = this.parts;
         var busyList_DontKillEarly2: HParticleList = parts2.busyList_DontKillEarly;
-        var p: HParticle;
         while (!busyList_DontKillEarly2.isEmpty()) {
             var p2: HParticle = busyList_DontKillEarly2.first().p;
             if (p2.onKill != null) {
@@ -133,35 +132,18 @@ class Consume {
             p3.visible = false;
             parts2.free(p3);
         }
-        var ptsLength: Int = pts.length;
-        for (i in 0...ptsLength) {
-            var pt: h2d.col.Point;
-            pt = pts[i];
-            p = this.parts.alloc(this.batch, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("consumePart")), Std.int(pt.x), Std.int(pt.y), false, null, null);
+        for (i in 0...pts.length) {
+            var pt: h2d.col.Point = pts[i];
+            var p: HParticle = this.parts.alloc(this.batch, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("consumePart", 0)), Std.int(pt.x), Std.int(pt.y), (null : { var __alloc: Int; }), null);
             p.playAnimAndStop(Assets.fx, "consumePart", animationSpeed);
-            var pT: h2d.Tile;
-            pT = p.t;
-            var width2: Int;
-            width2 = pT.width;
+            var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
-            var height2: Int;
-            height2 = pT.height;
             pT.dy = -Std.int(0.5 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.5;
             p.set_lifeS(999.0);
-            var var108: Float;
-            var108 = (i + 1) / pts.length;
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var112: Float;
-            var112 = var108 * spreadDuration * pFps2;
-            var var114: Float;
-            var114 = (var108 * spreadDuration * pFps2 < 0.0 ? 0.0 : var112);
-            p.visible = !p.killed && var114 <= 0.0;
-            p.delayF = var114;
+            var var108: Float = (i + 1) / pts.length;
+            p.set_delayS(var108 * spreadDuration);
         }
     }
 

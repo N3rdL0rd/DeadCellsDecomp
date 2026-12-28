@@ -34,57 +34,63 @@ class SuspendedCage extends en.deco.Pendulum {
         if (this.forcedFrame == null) {
             var slib2: SpriteLib = this._level.slib;
             var bottomName2: String = this.bottomName;
-            if (bottomName2 == null || 0 < 0 || !slib2.groups.exists(bottomName2) || (slib2.groups.get(bottomName2) : LibGroup).frames.length <= 0) {
+            var rnd1: ((Int) -> Int) = null;
+            var zero: Int = 0;
+            if (bottomName2 == null || zero < 0 || !slib2.groups.exists(bottomName2) || (slib2.groups.get(bottomName2) : LibGroup).frames.length <= zero) {
                 throw "Unknown group " + bottomName2;
             }
             var var45: LibGroup = (bottomName2 == null ? slib2.currentGroup : slib2.groups.get(bottomName2));
-            dcFrame = (null == null ? Std.random : null)(var45.frames.length);
+            dcFrame = (rnd1 == null ? Std.random : rnd1)(var45.frames.length);
         } else {
             dcFrame = this.forcedFrame;
         }
         var var60: Bool;
-        if (Main.ME != null && Main.ME.options.noBlood == false) {
-            var60 = false;
-        } else {
+        if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
             var slib3: SpriteLib = this._level.slib;
             var var56: String = this.bottomName + "_noblood";
             var var9: Int = cast(dcFrame, Int);
-            if (var56 != null && var9 >= 0 && slib3.groups.exists(var56)) {
+            if (!(var56 != null && var9 >= 0 && slib3.groups.exists(var56))) {
+                var60 = false;
+            } else {
                 var get2: LibGroup;
                 get2 = slib3.groups.get(var56);
                 var60 = var9 < get2.frames.length && get2.frames[var9] != null;
-            } else {
-                var60 = false;
             }
+        } else {
+            var60 = false;
         }
         if (var60) {
             var var191: Null<Int> = (dcFrame == null ? 0 : dcFrame);
+            var rtSpriteSmooth33: Null<Bool> = null;
+            var rtSpriteParent33: h2d.Object<Dynamic> = null;
             var hSprite: HSprite = new HSprite(this._level.slib, this.bottomName + "_noblood", var191);
-            if (null != null) {
-                null.addChild(hSprite);
+            if (rtSpriteParent33 != null) {
+                rtSpriteParent33.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (rtSpriteSmooth33 != null) {
+                hSprite.smooth = rtSpriteSmooth33;
             }
             this.dc = hSprite;
         } else {
             var var192: Null<Int> = (dcFrame == null ? 0 : dcFrame);
+            var rtSpriteSmooth48: Null<Bool> = null;
+            var rtSpriteParent48: h2d.Object<Dynamic> = null;
             var hSprite2: HSprite = new HSprite(this._level.slib, this.bottomName, var192);
-            if (null != null) {
-                null.addChild(hSprite2);
+            if (rtSpriteParent48 != null) {
+                rtSpriteParent48.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
             pivot3.centerFactorX = 0.0;
             pivot3.centerFactorY = 0.0;
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (null != null) {
-                hSprite2.smooth = null;
+            if (rtSpriteSmooth48 != null) {
+                hSprite2.smooth = rtSpriteSmooth48;
             }
             this.dc = hSprite2;
         }

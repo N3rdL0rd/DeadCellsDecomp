@@ -1010,7 +1010,7 @@ class WallEgg extends en.Interactive {
         core24.posChanged = true;
         var var150: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         core24.y = var150;
-        var e1: HSprite = null;
+        var e1: HSprite;
         for (e1_it in this.veins) {
             e1 = e1_it;
             if (this.mobData == null) {
@@ -1028,8 +1028,6 @@ class WallEgg extends en.Interactive {
             var183 = this.__uid;
             var var185: pr.Game;
             var185 = pr.Game.ME;
-            var ftime2: Float;
-            ftime2 = var185.ftime;
             var var194: Float;
             var194 = Math.cos(var183 + var185.ftime * 0.1 + i * 2);
             e1.posChanged = true;
@@ -1046,8 +1044,6 @@ class WallEgg extends en.Interactive {
             var207 = this.__uid;
             var var209: pr.Game;
             var209 = pr.Game.ME;
-            var ftime3: Float;
-            ftime3 = var209.ftime;
             var var218: Float;
             var218 = Math.cos(var207 + var209.ftime * 0.03 + i * 2);
             eE.posChanged = true;
@@ -1055,10 +1051,12 @@ class WallEgg extends en.Interactive {
             e.e.set_visible(this.mobData == null);
             i++;
         }
-        if (this.mobData == null && !this.cd._hasSetF(872415232, (0.3 + Math.random() * 2.7) * this.cd.baseFps, false)) {
+        var rate1: tool.Cooldown = this.cd;
+        if (this.mobData == null && !this.cd._hasSetF(872415232, (0.3 + Math.random() * 2.7) * rate1.baseFps, false)) {
             this._level.fx.gibDrop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
         }
-        if (this.mobData != null && !this.cd._hasSetF(872415232, (2.0 + Math.random() * 3.0) * this.cd.baseFps, false)) {
+        var rate2: tool.Cooldown = this.cd;
+        if (this.mobData != null && !this.cd._hasSetF(872415232, (2.0 + Math.random() * 3.0) * rate2.baseFps, false)) {
             this._level.fx.gibDrop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
         }
     }

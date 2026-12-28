@@ -2898,10 +2898,11 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (nemesisTarget2 == null) {
                         var75 = 99999.0;
                     } else {
+                        var roundtripScale: Float = 0.020833333333333332;
                         var var82: Float;
                         var82 = this.cx + this.xr - (nemesisTarget2.cx + nemesisTarget2.xr);
                         var var95: Float;
-                        var95 = this.cy + this.yr - 0.020833333333333332 * this.hei - (nemesisTarget2.cy + nemesisTarget2.yr - 0.020833333333333332 * nemesisTarget2.hei);
+                        var95 = this.cy + this.yr - roundtripScale * this.hei - (nemesisTarget2.cy + nemesisTarget2.yr - roundtripScale * nemesisTarget2.hei);
                         var75 = var82 * var82 + var95 * var95;
                     }
                     var74 = Math.sqrt(var75);
@@ -2924,10 +2925,11 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (nemesisTarget3 == null) {
                         var115 = 99999.0;
                     } else {
+                        var roundtripScale: Float = 0.020833333333333332;
                         var var125: Float;
                         var125 = this.cx + this.xr - (nemesisTarget3.cx + nemesisTarget3.xr);
                         var var140: Float;
-                        var140 = this.cy + this.yr - 0.020833333333333332 * this.hei - (nemesisTarget3.cy + nemesisTarget3.yr - 0.020833333333333332 * nemesisTarget3.hei);
+                        var140 = this.cy + this.yr - roundtripScale * this.hei - (nemesisTarget3.cy + nemesisTarget3.yr - roundtripScale * nemesisTarget3.hei);
                         var115 = var125 * var125 + var140 * var140;
                     }
                     var113 = Math.sqrt(var115);
@@ -2935,7 +2937,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var113 < this.dangerRange) {
                     this.timeBeforeDanger += 0.1;
                 }
-                if (this.checkIsDanger < this.timeBeforeDanger && !super.hasSkillCharging()) {
+                if (this.timeBeforeDanger > this.checkIsDanger && !super.hasSkillCharging()) {
                     this.startDanger();
                 }
             }
@@ -2959,7 +2961,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var levelUpRadiusArea2: tool.Area;
                     levelUpRadiusArea2 = this.levelUpRadiusArea;
                     var var168: Bool;
-                    if (e1.life > 0 && !e1.destroyed) {
+                    if (!(e1.life > 0 && !e1.destroyed)) {
+                        var168 = false;
+                    } else {
                         if (e1.useRectHitbox) {
                             if (levelUpRadiusArea2.isCircle) {
                                 var var171: Float;
@@ -2968,67 +2972,19 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 } else {
                                     var relativeTo3: Entity;
                                     relativeTo3 = levelUpRadiusArea2.relativeTo;
-                                    var cx2: Int;
-                                    cx2 = relativeTo3.cx;
-                                    var cx3: Float;
-                                    cx3 = relativeTo3.cx;
-                                    var xr2: Float;
-                                    xr2 = relativeTo3.xr;
-                                    var var178: Float;
-                                    var178 = (cx3 + relativeTo3.xr) * 24.0;
-                                    var relativeTo2: Entity;
-                                    relativeTo2 = levelUpRadiusArea2.relativeTo;
-                                    var171 = var178 + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
+                                    var171 = ((relativeTo3.cx + relativeTo3.xr) * 24.0) + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
                                 }
-                                var e1Cx: Int;
-                                e1Cx = e1.cx;
-                                var e1Cx2: Float;
-                                e1Cx2 = e1.cx;
-                                var e1Xr: Float;
-                                e1Xr = e1.xr;
-                                var var188: Float;
-                                var188 = (e1Cx2 + e1.xr) * 24.0;
-                                var e1Radius: Float;
-                                e1Radius = e1.radius;
-                                var var190: Float;
-                                var190 = var188 - e1.radius;
-                                var widPx2: Float;
-                                widPx2 = levelUpRadiusArea2.widPx;
                                 var var42: Bool;
-                                if (var171 >= var190 - levelUpRadiusArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (var171 >= (((e1.cx + e1.xr) * 24.0) - e1.radius) - levelUpRadiusArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var var202: Float;
                                     if (levelUpRadiusArea2.relativeTo == null) {
                                         var202 = levelUpRadiusArea2.x;
                                     } else {
                                         var relativeTo4: Entity;
                                         relativeTo4 = levelUpRadiusArea2.relativeTo;
-                                        var cx4: Int;
-                                        cx4 = relativeTo4.cx;
-                                        var cx5: Float;
-                                        cx5 = relativeTo4.cx;
-                                        var xr3: Float;
-                                        xr3 = relativeTo4.xr;
-                                        var var209: Float;
-                                        var209 = (cx5 + relativeTo4.xr) * 24.0;
-                                        var relativeTo5: Entity;
-                                        relativeTo5 = levelUpRadiusArea2.relativeTo;
-                                        var202 = var209 + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
+                                        var202 = ((relativeTo4.cx + relativeTo4.xr) * 24.0) + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
                                     }
-                                    var e1Cx3: Int;
-                                    e1Cx3 = e1.cx;
-                                    var e1Cx4: Float;
-                                    e1Cx4 = e1.cx;
-                                    var e1Xr2: Float;
-                                    e1Xr2 = e1.xr;
-                                    var var220: Float;
-                                    var220 = (e1Cx4 + e1.xr) * 24.0;
-                                    var e1Radius2: Float;
-                                    e1Radius2 = e1.radius;
-                                    var var222: Float;
-                                    var222 = var220 + e1.radius;
-                                    var widPx3: Float;
-                                    widPx3 = levelUpRadiusArea2.widPx;
-                                    var42 = var202 < var222 + levelUpRadiusArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    var42 = var202 < (((e1.cx + e1.xr) * 24.0) + e1.radius) + levelUpRadiusArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     var42 = false;
                                 }
@@ -3038,57 +2994,17 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (levelUpRadiusArea2.relativeTo == null) {
                                         var234 = levelUpRadiusArea2.y;
                                     } else {
-                                        var relativeTo6: Entity;
-                                        relativeTo6 = levelUpRadiusArea2.relativeTo;
                                         if (levelUpRadiusArea2.relativeTo.affects[0].length > 0) {
                                             var relativeTo7: Entity;
                                             relativeTo7 = levelUpRadiusArea2.relativeTo;
-                                            var cy2: Int;
-                                            cy2 = relativeTo7.cy;
-                                            var cy3: Float;
-                                            cy3 = relativeTo7.cy;
-                                            var yr2: Float;
-                                            yr2 = relativeTo7.yr;
-                                            var var247: Float;
-                                            var247 = (cy3 + relativeTo7.yr) * 24.0;
-                                            var relativeTo8: Entity;
-                                            relativeTo8 = levelUpRadiusArea2.relativeTo;
-                                            var234 = var247 - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
+                                            var234 = ((relativeTo7.cy + relativeTo7.yr) * 24.0) - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
                                         } else {
                                             var relativeTo9: Entity;
                                             relativeTo9 = levelUpRadiusArea2.relativeTo;
-                                            var cy4: Int;
-                                            cy4 = relativeTo9.cy;
-                                            var cy5: Float;
-                                            cy5 = relativeTo9.cy;
-                                            var yr3: Float;
-                                            yr3 = relativeTo9.yr;
-                                            var var260: Float;
-                                            var260 = (cy5 + relativeTo9.yr) * 24.0;
-                                            var hei2: Float;
-                                            hei2 = relativeTo9.hei;
-                                            var234 = var260 - relativeTo9.hei * 0.5 + levelUpRadiusArea2.y;
+                                            var234 = ((relativeTo9.cy + relativeTo9.yr) * 24.0) - relativeTo9.hei * 0.5 + levelUpRadiusArea2.y;
                                         }
                                     }
-                                    var e1Cy: Int;
-                                    e1Cy = e1.cy;
-                                    var e1Cy2: Float;
-                                    e1Cy2 = e1.cy;
-                                    var e1Yr: Float;
-                                    e1Yr = e1.yr;
-                                    var var271: Float;
-                                    var271 = (e1Cy2 + e1.yr) * 24.0;
-                                    var e1Hei: Float;
-                                    e1Hei = e1.hei;
-                                    var var275: Float;
-                                    var275 = var271 - e1.hei * 0.5;
-                                    var e1Hei2: Float;
-                                    e1Hei2 = e1.hei;
-                                    var var279: Float;
-                                    var279 = var275 - e1.hei * 0.5;
-                                    var widPx4: Float;
-                                    widPx4 = levelUpRadiusArea2.widPx;
-                                    var45 = var234 >= var279 - levelUpRadiusArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    var45 = var234 >= ((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) - e1.hei * 0.5) - levelUpRadiusArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     var45 = false;
                                 }
@@ -3097,57 +3013,17 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (levelUpRadiusArea2.relativeTo == null) {
                                         var291 = levelUpRadiusArea2.y;
                                     } else {
-                                        var relativeTo10: Entity;
-                                        relativeTo10 = levelUpRadiusArea2.relativeTo;
                                         if (levelUpRadiusArea2.relativeTo.affects[0].length > 0) {
                                             var relativeTo11: Entity;
                                             relativeTo11 = levelUpRadiusArea2.relativeTo;
-                                            var cy6: Int;
-                                            cy6 = relativeTo11.cy;
-                                            var cy7: Float;
-                                            cy7 = relativeTo11.cy;
-                                            var yr4: Float;
-                                            yr4 = relativeTo11.yr;
-                                            var var307: Float;
-                                            var307 = (cy7 + relativeTo11.yr) * 24.0;
-                                            var relativeTo12: Entity;
-                                            relativeTo12 = levelUpRadiusArea2.relativeTo;
-                                            var291 = var307 - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
+                                            var291 = ((relativeTo11.cy + relativeTo11.yr) * 24.0) - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
                                         } else {
                                             var relativeTo13: Entity;
                                             relativeTo13 = levelUpRadiusArea2.relativeTo;
-                                            var cy8: Int;
-                                            cy8 = relativeTo13.cy;
-                                            var cy9: Float;
-                                            cy9 = relativeTo13.cy;
-                                            var yr5: Float;
-                                            yr5 = relativeTo13.yr;
-                                            var var320: Float;
-                                            var320 = (cy9 + relativeTo13.yr) * 24.0;
-                                            var hei3: Float;
-                                            hei3 = relativeTo13.hei;
-                                            var291 = var320 - relativeTo13.hei * 0.5 + levelUpRadiusArea2.y;
+                                            var291 = ((relativeTo13.cy + relativeTo13.yr) * 24.0) - relativeTo13.hei * 0.5 + levelUpRadiusArea2.y;
                                         }
                                     }
-                                    var e1Cy3: Int;
-                                    e1Cy3 = e1.cy;
-                                    var e1Cy4: Float;
-                                    e1Cy4 = e1.cy;
-                                    var e1Yr2: Float;
-                                    e1Yr2 = e1.yr;
-                                    var var331: Float;
-                                    var331 = (e1Cy4 + e1.yr) * 24.0;
-                                    var e1Hei3: Float;
-                                    e1Hei3 = e1.hei;
-                                    var var335: Float;
-                                    var335 = var331 - e1.hei * 0.5;
-                                    var e1Hei4: Float;
-                                    e1Hei4 = e1.hei;
-                                    var var339: Float;
-                                    var339 = var335 + e1.hei * 0.5;
-                                    var widPx5: Float;
-                                    widPx5 = levelUpRadiusArea2.widPx;
-                                    var168 = var291 < var339 + levelUpRadiusArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    var168 = var291 < ((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) + e1.hei * 0.5) + levelUpRadiusArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     var168 = false;
                                 }
@@ -3158,67 +3034,19 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 } else {
                                     var relativeTo14: Entity;
                                     relativeTo14 = levelUpRadiusArea2.relativeTo;
-                                    var cx6: Int;
-                                    cx6 = relativeTo14.cx;
-                                    var cx7: Float;
-                                    cx7 = relativeTo14.cx;
-                                    var xr4: Float;
-                                    xr4 = relativeTo14.xr;
-                                    var var360: Float;
-                                    var360 = (cx7 + relativeTo14.xr) * 24.0;
-                                    var relativeTo15: Entity;
-                                    relativeTo15 = levelUpRadiusArea2.relativeTo;
-                                    var353 = var360 + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
+                                    var353 = ((relativeTo14.cx + relativeTo14.xr) * 24.0) + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
                                 }
-                                var e1Cx5: Int;
-                                e1Cx5 = e1.cx;
-                                var e1Cx6: Float;
-                                e1Cx6 = e1.cx;
-                                var e1Xr3: Float;
-                                e1Xr3 = e1.xr;
-                                var var371: Float;
-                                var371 = (e1Cx6 + e1.xr) * 24.0;
-                                var e1Radius3: Float;
-                                e1Radius3 = e1.radius;
-                                var var373: Float;
-                                var373 = var371 - e1.radius;
-                                var widPx6: Float;
-                                widPx6 = levelUpRadiusArea2.widPx;
                                 var var404: Bool;
-                                if (var353 >= var373 - levelUpRadiusArea2.widPx * 0.5) {
+                                if (var353 >= (((e1.cx + e1.xr) * 24.0) - e1.radius) - levelUpRadiusArea2.widPx * 0.5) {
                                     var var379: Float;
                                     if (levelUpRadiusArea2.relativeTo == null) {
                                         var379 = levelUpRadiusArea2.x;
                                     } else {
                                         var relativeTo16: Entity;
                                         relativeTo16 = levelUpRadiusArea2.relativeTo;
-                                        var cx8: Int;
-                                        cx8 = relativeTo16.cx;
-                                        var cx9: Float;
-                                        cx9 = relativeTo16.cx;
-                                        var xr5: Float;
-                                        xr5 = relativeTo16.xr;
-                                        var var386: Float;
-                                        var386 = (cx9 + relativeTo16.xr) * 24.0;
-                                        var relativeTo17: Entity;
-                                        relativeTo17 = levelUpRadiusArea2.relativeTo;
-                                        var379 = var386 + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
+                                        var379 = ((relativeTo16.cx + relativeTo16.xr) * 24.0) + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
                                     }
-                                    var e1Cx7: Int;
-                                    e1Cx7 = e1.cx;
-                                    var e1Cx8: Float;
-                                    e1Cx8 = e1.cx;
-                                    var e1Xr4: Float;
-                                    e1Xr4 = e1.xr;
-                                    var var397: Float;
-                                    var397 = (e1Cx8 + e1.xr) * 24.0;
-                                    var e1Radius4: Float;
-                                    e1Radius4 = e1.radius;
-                                    var var399: Float;
-                                    var399 = var397 + e1.radius;
-                                    var widPx7: Float;
-                                    widPx7 = levelUpRadiusArea2.widPx;
-                                    var404 = var379 < var399 + levelUpRadiusArea2.widPx * 0.5;
+                                    var404 = var379 < (((e1.cx + e1.xr) * 24.0) + e1.radius) + levelUpRadiusArea2.widPx * 0.5;
                                 } else {
                                     var404 = false;
                                 }
@@ -3228,57 +3056,17 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (levelUpRadiusArea2.relativeTo == null) {
                                         var406 = levelUpRadiusArea2.y;
                                     } else {
-                                        var relativeTo18: Entity;
-                                        relativeTo18 = levelUpRadiusArea2.relativeTo;
                                         if (levelUpRadiusArea2.relativeTo.affects[0].length > 0) {
                                             var relativeTo19: Entity;
                                             relativeTo19 = levelUpRadiusArea2.relativeTo;
-                                            var cy10: Int;
-                                            cy10 = relativeTo19.cy;
-                                            var cy11: Float;
-                                            cy11 = relativeTo19.cy;
-                                            var yr6: Float;
-                                            yr6 = relativeTo19.yr;
-                                            var var422: Float;
-                                            var422 = (cy11 + relativeTo19.yr) * 24.0;
-                                            var relativeTo20: Entity;
-                                            relativeTo20 = levelUpRadiusArea2.relativeTo;
-                                            var406 = var422 - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
+                                            var406 = ((relativeTo19.cy + relativeTo19.yr) * 24.0) - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
                                         } else {
                                             var relativeTo21: Entity;
                                             relativeTo21 = levelUpRadiusArea2.relativeTo;
-                                            var cy12: Int;
-                                            cy12 = relativeTo21.cy;
-                                            var cy13: Float;
-                                            cy13 = relativeTo21.cy;
-                                            var yr7: Float;
-                                            yr7 = relativeTo21.yr;
-                                            var var435: Float;
-                                            var435 = (cy13 + relativeTo21.yr) * 24.0;
-                                            var hei4: Float;
-                                            hei4 = relativeTo21.hei;
-                                            var406 = var435 - relativeTo21.hei * 0.5 + levelUpRadiusArea2.y;
+                                            var406 = ((relativeTo21.cy + relativeTo21.yr) * 24.0) - relativeTo21.hei * 0.5 + levelUpRadiusArea2.y;
                                         }
                                     }
-                                    var e1Cy5: Int;
-                                    e1Cy5 = e1.cy;
-                                    var e1Cy6: Float;
-                                    e1Cy6 = e1.cy;
-                                    var e1Yr3: Float;
-                                    e1Yr3 = e1.yr;
-                                    var var446: Float;
-                                    var446 = (e1Cy6 + e1.yr) * 24.0;
-                                    var e1Hei5: Float;
-                                    e1Hei5 = e1.hei;
-                                    var var450: Float;
-                                    var450 = var446 - e1.hei * 0.5;
-                                    var e1Hei6: Float;
-                                    e1Hei6 = e1.hei;
-                                    var var454: Float;
-                                    var454 = var450 - e1.hei * 0.5;
-                                    var heiPx2: Float;
-                                    heiPx2 = levelUpRadiusArea2.heiPx;
-                                    var459 = var406 >= var454 - levelUpRadiusArea2.heiPx * 0.5;
+                                    var459 = var406 >= ((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) - e1.hei * 0.5) - levelUpRadiusArea2.heiPx * 0.5;
                                 } else {
                                     var459 = false;
                                 }
@@ -3287,57 +3075,17 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (levelUpRadiusArea2.relativeTo == null) {
                                         var461 = levelUpRadiusArea2.y;
                                     } else {
-                                        var relativeTo22: Entity;
-                                        relativeTo22 = levelUpRadiusArea2.relativeTo;
                                         if (levelUpRadiusArea2.relativeTo.affects[0].length > 0) {
                                             var relativeTo23: Entity;
                                             relativeTo23 = levelUpRadiusArea2.relativeTo;
-                                            var cy14: Int;
-                                            cy14 = relativeTo23.cy;
-                                            var cy15: Float;
-                                            cy15 = relativeTo23.cy;
-                                            var yr8: Float;
-                                            yr8 = relativeTo23.yr;
-                                            var var477: Float;
-                                            var477 = (cy15 + relativeTo23.yr) * 24.0;
-                                            var relativeTo24: Entity;
-                                            relativeTo24 = levelUpRadiusArea2.relativeTo;
-                                            var461 = var477 - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
+                                            var461 = ((relativeTo23.cy + relativeTo23.yr) * 24.0) - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
                                         } else {
                                             var relativeTo25: Entity;
                                             relativeTo25 = levelUpRadiusArea2.relativeTo;
-                                            var cy16: Int;
-                                            cy16 = relativeTo25.cy;
-                                            var cy17: Float;
-                                            cy17 = relativeTo25.cy;
-                                            var yr9: Float;
-                                            yr9 = relativeTo25.yr;
-                                            var var490: Float;
-                                            var490 = (cy17 + relativeTo25.yr) * 24.0;
-                                            var hei5: Float;
-                                            hei5 = relativeTo25.hei;
-                                            var461 = var490 - relativeTo25.hei * 0.5 + levelUpRadiusArea2.y;
+                                            var461 = ((relativeTo25.cy + relativeTo25.yr) * 24.0) - relativeTo25.hei * 0.5 + levelUpRadiusArea2.y;
                                         }
                                     }
-                                    var e1Cy7: Int;
-                                    e1Cy7 = e1.cy;
-                                    var e1Cy8: Float;
-                                    e1Cy8 = e1.cy;
-                                    var e1Yr4: Float;
-                                    e1Yr4 = e1.yr;
-                                    var var501: Float;
-                                    var501 = (e1Cy8 + e1.yr) * 24.0;
-                                    var e1Hei7: Float;
-                                    e1Hei7 = e1.hei;
-                                    var var505: Float;
-                                    var505 = var501 - e1.hei * 0.5;
-                                    var e1Hei8: Float;
-                                    e1Hei8 = e1.hei;
-                                    var var509: Float;
-                                    var509 = var505 + e1.hei * 0.5;
-                                    var heiPx3: Float;
-                                    heiPx3 = levelUpRadiusArea2.heiPx;
-                                    var168 = var461 < var509 + levelUpRadiusArea2.heiPx * 0.5;
+                                    var168 = var461 < ((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) + e1.hei * 0.5) + levelUpRadiusArea2.heiPx * 0.5;
                                 } else {
                                     var168 = false;
                                 }
@@ -3350,89 +3098,27 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 } else {
                                     var relativeTo26: Entity;
                                     relativeTo26 = levelUpRadiusArea2.relativeTo;
-                                    var cx10: Int;
-                                    cx10 = relativeTo26.cx;
-                                    var cx11: Float;
-                                    cx11 = relativeTo26.cx;
-                                    var xr6: Float;
-                                    xr6 = relativeTo26.xr;
-                                    var var524: Float;
-                                    var524 = cx11 + relativeTo26.xr;
-                                    var relativeTo27: Entity;
-                                    relativeTo27 = levelUpRadiusArea2.relativeTo;
-                                    var519 = var524 * 24.0 + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
+                                    var519 = (relativeTo26.cx + relativeTo26.xr) * 24.0 + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
                                 }
                                 var var535: Float;
                                 if (levelUpRadiusArea2.relativeTo == null) {
                                     var535 = levelUpRadiusArea2.y;
                                 } else {
-                                    var relativeTo28: Entity;
-                                    relativeTo28 = levelUpRadiusArea2.relativeTo;
                                     if (levelUpRadiusArea2.relativeTo.affects[0].length > 0) {
                                         var relativeTo29: Entity;
                                         relativeTo29 = levelUpRadiusArea2.relativeTo;
-                                        var cy18: Int;
-                                        cy18 = relativeTo29.cy;
-                                        var cy19: Float;
-                                        cy19 = relativeTo29.cy;
-                                        var yr10: Float;
-                                        yr10 = relativeTo29.yr;
-                                        var var549: Float;
-                                        var549 = cy19 + relativeTo29.yr;
-                                        var relativeTo30: Entity;
-                                        relativeTo30 = levelUpRadiusArea2.relativeTo;
-                                        var535 = var549 * 24.0 - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
+                                        var535 = (relativeTo29.cy + relativeTo29.yr) * 24.0 - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
                                     } else {
                                         var relativeTo31: Entity;
                                         relativeTo31 = levelUpRadiusArea2.relativeTo;
-                                        var cy20: Int;
-                                        cy20 = relativeTo31.cy;
-                                        var cy21: Float;
-                                        cy21 = relativeTo31.cy;
-                                        var yr11: Float;
-                                        yr11 = relativeTo31.yr;
-                                        var var563: Float;
-                                        var563 = cy21 + relativeTo31.yr;
-                                        var hei6: Float;
-                                        hei6 = relativeTo31.hei;
-                                        var535 = var563 * 24.0 - relativeTo31.hei * 0.5 + levelUpRadiusArea2.y;
+                                        var535 = (relativeTo31.cy + relativeTo31.yr) * 24.0 - relativeTo31.hei * 0.5 + levelUpRadiusArea2.y;
                                     }
                                 }
-                                var e1Cx9: Int;
-                                e1Cx9 = e1.cx;
-                                var e1Cx10: Float;
-                                e1Cx10 = e1.cx;
-                                var e1Xr5: Float;
-                                e1Xr5 = e1.xr;
                                 var var577: Float;
-                                var577 = (e1Cx10 + e1.xr) * 24.0;
-                                var e1Cy9: Int;
-                                e1Cy9 = e1.cy;
-                                var e1Cy10: Float;
-                                e1Cy10 = e1.cy;
-                                var e1Yr5: Float;
-                                e1Yr5 = e1.yr;
-                                var var583: Float;
-                                var583 = (e1Cy10 + e1.yr) * 24.0;
-                                var e1Hei9: Float;
-                                e1Hei9 = e1.hei;
+                                var577 = (e1.cx + e1.xr) * 24.0;
                                 var var587: Float;
-                                var587 = var583 - e1.hei * 0.5;
-                                var widPx8: Float;
-                                widPx8 = levelUpRadiusArea2.widPx;
-                                var var601: Float;
-                                var601 = levelUpRadiusArea2.widPx / 24.0 * 24.0 * 0.5;
-                                var e1Radius5: Float;
-                                e1Radius5 = e1.radius;
-                                var var603: Float;
-                                var603 = var601 + e1.radius;
-                                var widPx9: Float;
-                                widPx9 = levelUpRadiusArea2.widPx;
-                                var var606: Float;
-                                var606 = levelUpRadiusArea2.widPx / 24.0;
-                                var e1Radius6: Float;
-                                e1Radius6 = e1.radius;
-                                var168 = (var519 - var577) * (var519 - var577) + (var535 - var587) * (var535 - var587) <= var603 * (var606 * 24.0 * 0.5 + e1.radius);
+                                var587 = ((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5;
+                                var168 = (var519 - var577) * (var519 - var577) + (var535 - var587) * (var535 - var587) <= ((levelUpRadiusArea2.widPx / 24.0 * 24.0 * 0.5) + e1.radius) * ((levelUpRadiusArea2.widPx / 24.0) * 24.0 * 0.5 + e1.radius);
                             } else {
                                 var var617: Float;
                                 if (levelUpRadiusArea2.relativeTo == null) {
@@ -3440,67 +3126,19 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 } else {
                                     var relativeTo32: Entity;
                                     relativeTo32 = levelUpRadiusArea2.relativeTo;
-                                    var cx12: Int;
-                                    cx12 = relativeTo32.cx;
-                                    var cx13: Float;
-                                    cx13 = relativeTo32.cx;
-                                    var xr7: Float;
-                                    xr7 = relativeTo32.xr;
-                                    var var622: Float;
-                                    var622 = cx13 + relativeTo32.xr;
-                                    var relativeTo33: Entity;
-                                    relativeTo33 = levelUpRadiusArea2.relativeTo;
-                                    var617 = var622 * 24.0 + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
+                                    var617 = (relativeTo32.cx + relativeTo32.xr) * 24.0 + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
                                 }
-                                var e1Cx11: Int;
-                                e1Cx11 = e1.cx;
-                                var e1Cx12: Float;
-                                e1Cx12 = e1.cx;
-                                var e1Xr6: Float;
-                                e1Xr6 = e1.xr;
-                                var var636: Float;
-                                var636 = (e1Cx12 + e1.xr) * 24.0;
-                                var widPx10: Float;
-                                widPx10 = levelUpRadiusArea2.widPx;
-                                var var640: Float;
-                                var640 = var617 - levelUpRadiusArea2.widPx * 0.5;
-                                var e1Radius7: Float;
-                                e1Radius7 = e1.radius;
                                 var var675: Bool;
-                                if (var636 >= var640 - e1.radius * 0.75) {
+                                if (((e1.cx + e1.xr) * 24.0) >= (var617 - levelUpRadiusArea2.widPx * 0.5) - e1.radius * 0.75) {
                                     var var647: Float;
                                     if (levelUpRadiusArea2.relativeTo == null) {
                                         var647 = levelUpRadiusArea2.x;
                                     } else {
                                         var relativeTo34: Entity;
                                         relativeTo34 = levelUpRadiusArea2.relativeTo;
-                                        var cx14: Int;
-                                        cx14 = relativeTo34.cx;
-                                        var cx15: Float;
-                                        cx15 = relativeTo34.cx;
-                                        var xr8: Float;
-                                        xr8 = relativeTo34.xr;
-                                        var var652: Float;
-                                        var652 = cx15 + relativeTo34.xr;
-                                        var relativeTo35: Entity;
-                                        relativeTo35 = levelUpRadiusArea2.relativeTo;
-                                        var647 = var652 * 24.0 + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
+                                        var647 = (relativeTo34.cx + relativeTo34.xr) * 24.0 + levelUpRadiusArea2.x * levelUpRadiusArea2.relativeTo.dir;
                                     }
-                                    var e1Cx13: Int;
-                                    e1Cx13 = e1.cx;
-                                    var e1Cx14: Float;
-                                    e1Cx14 = e1.cx;
-                                    var e1Xr7: Float;
-                                    e1Xr7 = e1.xr;
-                                    var var664: Float;
-                                    var664 = e1Cx14 + e1.xr;
-                                    var widPx11: Float;
-                                    widPx11 = levelUpRadiusArea2.widPx;
-                                    var var670: Float;
-                                    var670 = var647 + levelUpRadiusArea2.widPx * 0.5;
-                                    var e1Radius8: Float;
-                                    e1Radius8 = e1.radius;
-                                    var675 = var664 * 24.0 < var670 + e1.radius * 0.75;
+                                    var675 = (e1.cx + e1.xr) * 24.0 < (var647 + levelUpRadiusArea2.widPx * 0.5) + e1.radius * 0.75;
                                 } else {
                                     var675 = false;
                                 }
@@ -3510,56 +3148,21 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (levelUpRadiusArea2.relativeTo == null) {
                                         var678 = levelUpRadiusArea2.y;
                                     } else {
-                                        var relativeTo36: Entity;
-                                        relativeTo36 = levelUpRadiusArea2.relativeTo;
-                                        if (levelUpRadiusArea2.relativeTo.affects[0].length > 0) {
+                                        var owner19334 = levelUpRadiusArea2.relativeTo;
+                                        if (owner19334.affects[0].length > 0) {
                                             var relativeTo37: Entity;
                                             relativeTo37 = levelUpRadiusArea2.relativeTo;
-                                            var cy22: Int;
-                                            cy22 = relativeTo37.cy;
-                                            var cy23: Float;
-                                            cy23 = relativeTo37.cy;
-                                            var yr12: Float;
-                                            yr12 = relativeTo37.yr;
-                                            var var692: Float;
-                                            var692 = cy23 + relativeTo37.yr;
-                                            var relativeTo38: Entity;
-                                            relativeTo38 = levelUpRadiusArea2.relativeTo;
-                                            var678 = var692 * 24.0 - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
+                                            var678 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
                                         } else {
                                             var relativeTo39: Entity;
                                             relativeTo39 = levelUpRadiusArea2.relativeTo;
-                                            var cy24: Int;
-                                            cy24 = relativeTo39.cy;
-                                            var cy25: Float;
-                                            cy25 = relativeTo39.cy;
-                                            var yr13: Float;
-                                            yr13 = relativeTo39.yr;
-                                            var var706: Float;
-                                            var706 = cy25 + relativeTo39.yr;
-                                            var hei7: Float;
-                                            hei7 = relativeTo39.hei;
-                                            var678 = var706 * 24.0 - relativeTo39.hei * 0.5 + levelUpRadiusArea2.y;
+                                            var678 = (relativeTo39.cy + relativeTo39.yr) * 24.0 - relativeTo39.hei * 0.5 + levelUpRadiusArea2.y;
                                         }
                                     }
-                                    var e1Cy11: Int;
-                                    e1Cy11 = e1.cy;
-                                    var e1Cy12: Float;
-                                    e1Cy12 = e1.cy;
-                                    var e1Yr6: Float;
-                                    e1Yr6 = e1.yr;
-                                    var var720: Float;
-                                    var720 = (e1Cy12 + e1.yr) * 24.0;
-                                    var e1Hei10: Float;
-                                    e1Hei10 = e1.hei;
                                     var var724: Float;
-                                    var724 = var720 - e1.hei * 0.5;
-                                    var heiPx4: Float;
-                                    heiPx4 = levelUpRadiusArea2.heiPx;
+                                    var724 = ((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5;
                                     var var728: Float;
                                     var728 = var678 - levelUpRadiusArea2.heiPx * 0.5;
-                                    var e1Radius9: Float;
-                                    e1Radius9 = e1.radius;
                                     var733 = var724 >= var728 - e1.radius * 0.75;
                                 } else {
                                     var733 = false;
@@ -3569,79 +3172,47 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (levelUpRadiusArea2.relativeTo == null) {
                                         var736 = levelUpRadiusArea2.y;
                                     } else {
-                                        var relativeTo40: Entity;
-                                        relativeTo40 = levelUpRadiusArea2.relativeTo;
                                         if (levelUpRadiusArea2.relativeTo.affects[0].length > 0) {
                                             var relativeTo41: Entity;
                                             relativeTo41 = levelUpRadiusArea2.relativeTo;
-                                            var cy26: Int;
-                                            cy26 = relativeTo41.cy;
                                             var cy27: Float;
                                             cy27 = relativeTo41.cy;
-                                            var yr14: Float;
-                                            yr14 = relativeTo41.yr;
                                             var var750: Float;
                                             var750 = cy27 + relativeTo41.yr;
-                                            var relativeTo42: Entity;
-                                            relativeTo42 = levelUpRadiusArea2.relativeTo;
                                             var736 = var750 * 24.0 - levelUpRadiusArea2.relativeTo.hei * 0.5 + levelUpRadiusArea2.y;
                                         } else {
                                             var relativeTo43: Entity;
                                             relativeTo43 = levelUpRadiusArea2.relativeTo;
-                                            var cy28: Int;
-                                            cy28 = relativeTo43.cy;
                                             var cy29: Float;
                                             cy29 = relativeTo43.cy;
-                                            var yr15: Float;
-                                            yr15 = relativeTo43.yr;
                                             var var764: Float;
                                             var764 = cy29 + relativeTo43.yr;
-                                            var hei8: Float;
-                                            hei8 = relativeTo43.hei;
                                             var736 = var764 * 24.0 - relativeTo43.hei * 0.5 + levelUpRadiusArea2.y;
                                         }
                                     }
-                                    var e1Cy13: Int;
-                                    e1Cy13 = e1.cy;
                                     var e1Cy14: Float;
                                     e1Cy14 = e1.cy;
-                                    var e1Yr7: Float;
-                                    e1Yr7 = e1.yr;
                                     var var778: Float;
                                     var778 = (e1Cy14 + e1.yr) * 24.0;
-                                    var e1Hei11: Float;
-                                    e1Hei11 = e1.hei;
                                     var var782: Float;
                                     var782 = var778 - e1.hei * 0.5;
-                                    var heiPx5: Float;
-                                    heiPx5 = levelUpRadiusArea2.heiPx;
                                     var var786: Float;
                                     var786 = var736 + levelUpRadiusArea2.heiPx * 0.5;
-                                    var e1Radius10: Float;
-                                    e1Radius10 = e1.radius;
                                     var168 = var782 < var786 + e1.radius * 0.75;
                                 } else {
                                     var168 = false;
                                 }
                             }
                         }
-                    } else {
-                        var168 = false;
                     }
                     var var824: Bool;
                     if (var168) {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var var795: Int;
-                        var795 = e1.__uid;
                         var var797: Int;
                         var797 = 1786773504 | (e1.__uid & 2097151);
-                        var cd2: tool.Cooldown;
-                        cd2 = this.cd;
                         var var800: Float;
                         var800 = 0.15 * this.cd.baseFps;
-                        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-                        fastCheck2 = cd3.fastCheck;
                         var var803: Bool;
                         if (cd3.fastCheck.exists(var797)) {
                             var803 = true;
@@ -3654,8 +3225,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var824 = false;
                     }
                     if (var824) {
-                        var brutalityTier2: Int;
-                        brutalityTier2 = this.brutalityTier;
                         var a: tool.atk.AttackData;
                         a = tool.atk.AttackUtils.createFromMob(this, inf.power, this.brutalityTier);
                         tool.atk.AttackUtils.hit(a, e1);
@@ -3671,8 +3240,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         cd5 = this.cd;
                         var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                         oldSkillInfos = super.getOldSkillInfos("swordRain");
+                        var cool: Float = oldSkillInfos.coolDown;
                         var var842: Float;
-                        var842 = (1.0 + Math.random() * (oldSkillInfos.coolDown - 1.0)) * cd5.baseFps;
+                        var842 = (1.0 + Math.random() * (cool - 1.0)) * cd5.baseFps;
                         var var846: Bool;
                         if (cd4.fastCheck.exists(1788870656)) {
                             var846 = true;
@@ -3690,9 +3260,18 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         bs.init();
                         this._level.lAudio.playEventOn(hxd.Res.load(super.getOldSkillInfos("swordRain").sfxRelease).toSound(), bs, null, null, null);
                     }
-                    if (super.get_pf() != null && !this.cd._hasSetF(1790967808, (3.0 + Math.random() * 2.0) * this.cd.baseFps, false)) {
+                    var var880: Bool;
+                    if (super.get_pf() != null) {
+                        var cd6: tool.Cooldown = this.cd;
+                        var cd7: tool.Cooldown = this.cd;
+                        var880 = !cd6._hasSetF(1790967808, (3.0 + Math.random() * 2.0) * cd7.baseFps, false);
+                    } else {
+                        var880 = false;
+                    }
+                    if (var880) {
                         var rndX: Int;
-                        rndX = this.bossRoom.x + this.battleZone.cx + 1 + Std.random(this.battleZone.width - 1 - 1 + 1);
+                        var maxOff: Int = this.battleZone.width - 1;
+                        rndX = this.bossRoom.x + this.battleZone.cx + (1 + Std.random(maxOff - 1 + 1));
                         var bs1: en.mob.boss.TimeKeeperSword;
                         bs1 = new en.mob.boss.TimeKeeperSword(this, this._level, rndX, super.get_pf().walkY - 10);
                         bs1.init();

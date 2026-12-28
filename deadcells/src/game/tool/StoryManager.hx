@@ -130,58 +130,18 @@ class StoryManager implements hxbit.Serializable {
         if (tool.StoryManager.DEBUG_LORE) {
             return false;
         }
-        var var6: User;
-        if (Main.ME != null) {
-            var6 = Main.ME.user;
-        } else {
-            var6 = null;
-        }
-        var var5: Int;
-        if (var6 != null) {
-            var var24: User;
-            if (Main.ME != null) {
-                var24 = Main.ME.user;
-            } else {
-                var24 = null;
-            }
-            if (var24.game == null) {
-                var5 = -1;
-            } else {
-                var5 = Main.ME.user.game.data.curRunId;
-            }
-        } else {
-            var5 = -1;
-        }
-        if (var5 < 0) {
+        var curRunId: Int = (Main.ME != null ? Main.ME.user : null) != null && (Main.ME != null ? Main.ME.user : null).game != null ? Main.ME.user.game.data.curRunId : -1;
+        if (curRunId < 0) {
             return false;
         }
         if (!this.loreRoomRunIds.exists(r)) {
             return false;
         }
-        var loreRoomRunIdsGet: Float = cast(this.loreRoomRunIds.get(r), Int);
-        var var38: User;
-        if (Main.ME != null) {
-            var38 = Main.ME.user;
-        } else {
-            var38 = null;
-        }
-        var var45: Int;
-        if (var38 != null) {
-            var var43: User;
-            if (Main.ME != null) {
-                var43 = Main.ME.user;
-            } else {
-                var43 = null;
-            }
-            if (var43.game == null) {
-                var45 = -1;
-            } else {
-                var45 = Main.ME.user.game.data.curRunId;
-            }
-        } else {
-            var45 = -1;
-        }
-        return loreRoomRunIdsGet >= var45 - (cast 5);
+        var last: Int = (cast this.loreRoomRunIds : haxe.Constraints.IMap<String, Int>).get(r);
+        var lastRun: Float = last;
+        var now: Int = (Main.ME != null ? Main.ME.user : null) != null && (Main.ME != null ? Main.ME.user : null).game != null ? Main.ME.user.game.data.curRunId : -1;
+        var delay: Int = 5;
+        return lastRun >= (now : Float) - delay;
     }
 
     public function levelRequiresLoreRoom(ldata: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }): Bool {

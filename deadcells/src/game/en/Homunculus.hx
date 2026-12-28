@@ -133,7 +133,6 @@ class Homunculus extends Entity {
     }
 
     public override function initGfx(): Void {
-        var n: Int = 0;
         var e: tool.HomunculusLigament;
         super.initGfx();
         var layer: Int = Const.DP_ROOM_FRONT_HERO;
@@ -149,18 +148,20 @@ class Homunculus extends Entity {
         }
         this.backParts = var72;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements.groups.exists("bodyPart") || (assetsGameElements.groups.get("bodyPart") : LibGroup).frames.length <= 0) {
+        var frameZero: Int = 0;
+        if (frameZero < 0 || !assetsGameElements.groups.exists("bodyPart") || (assetsGameElements.groups.get("bodyPart") : LibGroup).frames.length <= frameZero) {
             throw "Unknown group " + "bodyPart";
         }
         var max: Int = (assetsGameElements.groups.get("bodyPart") : LibGroup).frames.length;
-        var partsLength: Int = this.parts.length;
-        for (i in 0...partsLength) {
+        for (i in 0...this.parts.length) {
             var var28: Null<Int>;
             var28 = i % max;
             var var29: Null<Float>;
             var29 = 0.5;
             var var30: Null<Float>;
             var30 = 0.9;
+            var rtSpriteSmooth38: Null<Bool> = null;
+            var rtSpriteParent38: h2d.Object<Dynamic> = null;
             if (var30 == null) {
                 var30 = 0.0;
             }
@@ -172,8 +173,8 @@ class Homunculus extends Entity {
             }
             var e1: HSprite;
             e1 = new HSprite(Assets.gameElements, "bodyPart", var28);
-            if (null != null) {
-                null.addChild(e1);
+            if (rtSpriteParent38 != null) {
+                rtSpriteParent38.addChild(e1);
             }
             var e1Pivot: SpritePivot;
             e1Pivot = e1.pivot;
@@ -181,8 +182,8 @@ class Homunculus extends Entity {
             e1Pivot.centerFactorY = cast(var30, Float);
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
-            if (null != null) {
-                e1.smooth = null;
+            if (rtSpriteSmooth38 != null) {
+                e1.smooth = rtSpriteSmooth38;
             }
             var e1Color: h3d.Vector;
             e1Color = e1.color;
@@ -202,14 +203,15 @@ class Homunculus extends Entity {
             this._level.scroller.addChildAt(e1, layer);
             this.backParts[i] = e1;
         }
-        var partsLength3: Int = this.parts.length;
-        for (i in 0...partsLength3) {
+        for (i in 0...this.parts.length) {
             var var138: Null<Int>;
             var138 = i % max;
             var var140: Null<Float>;
             var140 = 0.5;
             var var142: Null<Float>;
             var142 = 0.9;
+            var rtSpriteSmooth86: Null<Bool> = null;
+            var rtSpriteParent86: h2d.Object<Dynamic> = null;
             if (var142 == null) {
                 var142 = 0.0;
             }
@@ -221,8 +223,8 @@ class Homunculus extends Entity {
             }
             var e11: HSprite;
             e11 = new HSprite(Assets.gameElements, "bodyPart", var138);
-            if (null != null) {
-                null.addChild(e11);
+            if (rtSpriteParent86 != null) {
+                rtSpriteParent86.addChild(e11);
             }
             var e11Pivot: SpritePivot;
             e11Pivot = e11.pivot;
@@ -230,8 +232,8 @@ class Homunculus extends Entity {
             e11Pivot.centerFactorY = cast(var142, Float);
             e11Pivot.usingFactor = true;
             e11Pivot.isUndefined = false;
-            if (null != null) {
-                e11.smooth = null;
+            if (rtSpriteSmooth86 != null) {
+                e11.smooth = rtSpriteSmooth86;
             }
             var var163: Int = (i % 3 == 0 ? 5189122 : this.color);
             var e11Color: h3d.Vector;
@@ -253,6 +255,8 @@ class Homunculus extends Entity {
         var var203: Null<Int> = 0;
         var var205: Null<Float> = 0.5;
         var var207: Null<Float> = 0.5;
+        var rtSpriteSmooth128: Null<Bool> = null;
+        var rtSpriteParent128: h2d.Object<Dynamic> = null;
         if (var207 == null) {
             var207 = 0.0;
         }
@@ -263,16 +267,16 @@ class Homunculus extends Entity {
             var203 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var203);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (rtSpriteParent128 != null) {
+            rtSpriteParent128.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var205, Float);
         pivot2.centerFactorY = cast(var207, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSpriteSmooth128 != null) {
+            hSprite.smooth = rtSpriteSmooth128;
         }
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
@@ -316,11 +320,12 @@ class Homunculus extends Entity {
         this._level.scroller.addChildAt(this.ligamentSb, Const.DP_FOREGROUND);
         this.ligaments = ([] : Array<tool.HomunculusLigament>);
         if (this.attachedToHero) {
+            var n: Int = 4;
             for (i in 0...n) {
                 e = new tool.HomunculusLigament(this.ligamentSb, 8 + i, 0.8 + Math.random() * 0.19999999999999996, null);
                 e.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
                 e.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
-                e.curveDist = 70.0 + 30 * i / (4 - 1) + Math.random() * 15.0;
+                e.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
                 this.ligaments.push(e);
             }
         }

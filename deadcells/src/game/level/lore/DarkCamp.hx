@@ -16,7 +16,6 @@ class DarkCamp extends LoreManager {
 
     public override function onCustomEvent(id: String, e: en.inter.Examinable): Void {
         super.onCustomEvent(id, e);
-        var cx: Int;
         if (id == "fx") {
             var var7: Null<Float> = 0.35;
             var var8: Null<Float> = 1.5;
@@ -45,31 +44,20 @@ class DarkCamp extends LoreManager {
                 if (pf.wid < 6) {
                     continue;
                 }
-                var var111: Int;
-                var111 = pf.left + 1;
-                var var117: Int;
-                var117 = pf.left + pf.wid - 1 - 1;
-                var var122: Float;
-                var122 = (rseed.seed * 16807.0) % 2147483647.0;
+                var var111: Int = pf.left + 1;
+                var var117: Int = pf.left + pf.wid - 1 - 1;
+                var var122: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = var122;
-                cx = var111 + ((Std.int(var122) & 1073741823) : Int) % ((var117 - var111 + 1) : Int);
-                var viewport: Viewport;
-                viewport = this.get_viewport();
-                var var134: Float;
-                var134 = (cx + 0.5) * 24.0;
-                var x2: Float;
-                x2 = viewport.x;
-                var var136: Float;
-                var136 = var134 - viewport.x;
-                var var138: Float;
-                var138 = (var136 < 0.0 ? -var136 : var136);
-                var wid2: Int;
-                wid2 = viewport.wid;
+                var cx: Int = var111 + ((Std.int(var122) & 1073741823) : Int) % ((var117 - var111 + 1) : Int);
+                var viewport: Viewport = this.get_viewport();
+                var margin: Int = 100;
+                var var134: Float = (cx + 0.5) * 24.0;
+                var var136: Float = var134 - viewport.x;
+                var var138: Float = (var136 < 0.0 ? -var136 : var136);
                 var var48: Bool;
-                if ((viewport.wid >> 1) + 100 >= var138) {
-                    var var149: Float;
-                    var149 = (pf.walkY : Int) * 24 - viewport.y;
-                    var48 = (var149 < 0.0 ? -var149 : var149) <= ((viewport.hei >> 1) + 100 : Float);
+                if ((viewport.wid >> 1) + margin >= var138) {
+                    var var149: Float = (pf.walkY : Int) * 24 - viewport.y;
+                    var48 = (var149 < 0.0 ? -var149 : var149) <= ((viewport.hei >> 1) + margin : Float);
                 } else {
                     var48 = false;
                 }
@@ -79,13 +67,10 @@ class DarkCamp extends LoreManager {
                 mobs.push(en.Mob.create(rlist.draw(null), this.level, cx, pf.walkY, this.get_lMap().mobDmgTier));
             }
             if (mobs.length > 0) {
-                var i: Int;
-                i = 0;
-                var var170: Float;
-                var170 = (rseed.seed * 16807.0) % 2147483647.0;
+                var i: Int = 0;
+                var var170: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = var170;
-                var var177: Int;
-                var177 = 50 + ((Std.int(var170) & 1073741823) : Int) % 26;
+                var var177: Int = 50 + ((Std.int(var170) & 1073741823) : Int) % 26;
                 while (i < var177) {
                     i++;
                     (rseed.arrayPick((cast mobs : Array<Dynamic>)) : en.Mob).addToLoot(LootType.GenericCell);

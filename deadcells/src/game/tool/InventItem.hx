@@ -13847,89 +13847,77 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var e0: String = "";
-        var var32: Bool;
-        var var242: String;
-        var var241: String;
-        var var243: String;
-        var var108: Array<String>;
-        var var37: Bool;
-        var var189: Int;
-        var var190: Int;
         var __e: tool.InventItemKind = hxbit.enumSer.Macros.Tool_InventItemKind.doUnserialize(__ctx);
         this.kind = __e;
         this.pairedItem = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var var43: Int = __ctx.input.get(__ctx.inPos++);
-        if (var43 == 128) {
-            var43 = __ctx.input.getInt32(__ctx.inPos);
+        var v1: Int = __ctx.input.get(__ctx.inPos++);
+        if (v1 == 128) {
+            v1 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        this.posID = var43;
-                var var54: Int = __ctx.input.get(__ctx.inPos++);
-        if (var54 == 128) {
-            var54 = __ctx.input.getInt32(__ctx.inPos);
+        this.posID = v1;
+        var v2: Int = __ctx.input.get(__ctx.inPos++);
+        if (v2 == 128) {
+            v2 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        this._itemLevel = var54;
-                var var65: Int = __ctx.input.get(__ctx.inPos++);
-        if (var65 == 128) {
-            var65 = __ctx.input.getInt32(__ctx.inPos);
+        this._itemLevel = v2;
+        var n3: Int = __ctx.input.get(__ctx.inPos++);
+        if (n3 == 128) {
+            n3 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var76 = var65;
-        var var15: Array<String>;
-        if (var65 == 0) {
-            var15 = null;
-        } else {
-            var76--;
-            var15 = ([] : Array<String>);
-            for (var18 in 0...var76) {
-                                var var79: Int = __ctx.input.get(__ctx.inPos++);
-                if (var79 == 128) {
-                    var79 = __ctx.input.getInt32(__ctx.inPos);
+        var len3: Int = n3;
+        this.affixes = if (n3 == 0) null else {
+            len3--;
+            var a3: Array<String> = ([] : Array<String>);
+            for (i in 0...len3) {
+                var s3e: Int = __ctx.input.get(__ctx.inPos++);
+                if (s3e == 128) {
+                    s3e = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                var var79x = var79;
-                if (var79 == 0) {
-                    e0 = null;
-                } else {
-                    var79x--;
-                    e0 = __ctx.input.getString(__ctx.inPos, var79x, null);
-                    __ctx.inPos += var79x;
-                }
-                var15[var18] = e0;
+                var sl3e: Int = s3e;
+                var e3: String = if (s3e == 0) null else {
+                    sl3e--;
+                    var str3e: String = __ctx.input.getString(__ctx.inPos, sl3e, null);
+                    __ctx.inPos += sl3e;
+                    str3e;
+                };
+                a3[i] = e3;
             }
-        }
-        this.affixes = var15;
-                var var98: Int = __ctx.input.get(__ctx.inPos++);
-        if (var98 == 128) {
-            var98 = __ctx.input.getInt32(__ctx.inPos);
+            a3;
+        };
+        var n4: Int = __ctx.input.get(__ctx.inPos++);
+        if (n4 == 128) {
+            n4 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var114 = var98;
-        if (var98 == 0) {
-            var108 = null;
-        } else {
-            var114--;
-            var108 = ([] : Array<String>);
-            for (var115 in 0...var114) {
-                                var var120: Int = __ctx.input.get(__ctx.inPos++);
-                if (var120 == 128) {
-                    var120 = __ctx.input.getInt32(__ctx.inPos);
+        var len4: Int = n4;
+        this.inactiveAffixes = if (n4 == 0) null else {
+            len4--;
+            var a4: Array<String> = ([] : Array<String>);
+            for (i in 0...len4) {
+                var s4e: Int = __ctx.input.get(__ctx.inPos++);
+                if (s4e == 128) {
+                    s4e = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                var var120x = var120;
-                if (var120 == 0) {
-                    e0 = null;
-                } else {
-                    var120x--;
-                    e0 = __ctx.input.getString(__ctx.inPos, var120x, null);
-                    __ctx.inPos += var120x;
-                }
-                var108[var115] = e0;
+                var sl4e: Int = s4e;
+                var e4: String = if (s4e == 0) null else {
+                    sl4e--;
+                    var str4e: String = __ctx.input.getString(__ctx.inPos, sl4e, null);
+                    __ctx.inPos += sl4e;
+                    str4e;
+                };
+                a4[i] = e4;
             }
-        }
-        this.inactiveAffixes = var108;
+            a4;
+        };
+        var var32: Bool;
+        var var37: Bool;
+        var var189: Int;
+        var var190: Int;
                 var var142: Int = __ctx.input.get(__ctx.inPos++);
         if (var142 == 128) {
             var142 = __ctx.input.getInt32(__ctx.inPos);
@@ -13937,8 +13925,8 @@ Main.ME.user.itemMeta.getRecycleCount();
         }
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var32 = false;
-            var242 = e0;
         } else {
+            var var241: String;
             var kind2: tool.InventItemKind = this.kind;
             switch (kind2) {
                 case Weapon(enumParam234):
@@ -13967,15 +13955,13 @@ Main.ME.user.itemMeta.getRecycleCount();
                     var241 = enumParam244;
                 case BossRushStatueUnlock(enumParam245):
                     var241 = enumParam245;
-                default:
-                    var241 = e0;
             }
             var32 = var241 != null;
-            var242 = var241;
-        }
+                    }
         if (var32) {
             if (this._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var var243: String;
                 var kind3: tool.InventItemKind = this.kind;
                 switch (kind3) {
                     case Weapon(enumParam246):
@@ -14004,8 +13990,6 @@ Main.ME.user.itemMeta.getRecycleCount();
                         var243 = enumParam256;
                     case BossRushStatueUnlock(enumParam257):
                         var243 = enumParam257;
-                    default:
-                        var243 = var242;
                 }
                 this._itemData = dataItem.byId.get(var243);
             }

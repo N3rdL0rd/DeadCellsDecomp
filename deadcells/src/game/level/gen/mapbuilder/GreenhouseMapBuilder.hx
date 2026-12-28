@@ -21,11 +21,8 @@ class GreenhouseMapBuilder extends MapBuilder {
     }
 
     public override function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Bool>, drooms: Array<Room>): Void {
-        var var39: ColType = cast null;
-        var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
+                var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
-        var t: RoomLinkType;
-        var peerNode: RoomNode;
         var idx: Int;
         var var205: Bool;
         var lnkVert: Bool;
@@ -63,7 +60,7 @@ class GreenhouseMapBuilder extends MapBuilder {
                 rdFlags.value = rdFlags.value | 1 << Type.enumIndex(var21);
             }
         }
-        if (rn.template.dat.flags & 1 << 3 != 0) {
+        if (rn.template.dat.flags & 1 << (3 : Int) != 0) {
             var rdFlags2: hxbit.EnumFlagsProxy.EnumFlagsData = rd.flags;
             var var89: RoomFlag = RoomFlag.Holes;
             var var94: Int = rdFlags2.value & 1 << Type.enumIndex(var89);
@@ -93,26 +90,18 @@ class GreenhouseMapBuilder extends MapBuilder {
             n = n.parent;
         }
         super.fillRoomCollisions(rn, dat, inRoomCells);
-        var m: Marker = null;
-        for (m_it in rn.template.markers) {
-            m = m_it;
+        for (m in rn.template.markers) {
             rd.markers.push(m);
         }
-        var lnk: RoomTemplateLink = null;
-        for (lnk_it in rn.template.links) {
-            lnk = lnk_it;
-            if (lnk != rn.parentLink && rn.childrenLinks.indexOf(lnk, null) < 0 && !this.shouldKeepUnusedLink(rd, rn, lnk, cast drooms)) {
+        for (lnk in rn.template.links) {
+            if (lnk != rn.parentLink && rn.childrenLinks.indexOf(lnk, null) < 0) {
+                if (this.shouldKeepUnusedLink(rd, rn, lnk, drooms)) {
+                    continue;
+                }
                 for (p in (cast lnk.cells : Array<tool.CPoint>)) {
-                    var var170: Int;
-                    var170 = rn.x + p.cx;
-                    var var172: Int;
-                    var172 = rn.y + p.cy;
-                    var39 = ColType.Plain;
-                    dat.setCell(var170, var172, var39);
+                    dat.setCell(rn.x + p.cx, rn.y + p.cy, ColType.Plain);
                     for (m in rd.markers.copy()) {
-                        dataRoomMarker = Data.roomMarker;
-                        byId2 = dataRoomMarker.byId;
-                        if (!(cast dataRoomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                        if (!(cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
                             rd.markers.remove(m);
                         }
                     }
@@ -120,54 +109,27 @@ class GreenhouseMapBuilder extends MapBuilder {
             }
         }
         for (lnk in rn.template.links) {
-            t = null;
-            peerNode = null;
+            var t: RoomLinkType = null;
+            var peerNode: RoomNode = null;
             if (lnk == rn.parentLink) {
                 t = RoomLinkType.Enter;
                 peerNode = rn.parent;
             } else {
                 idx = rn.childrenLinks.indexOf(lnk, null);
-                if (idx < 0) {
+                if (idx >= 0) {
+                    t = RoomLinkType.Exit;
+                    peerNode = rn.children[idx];
+                } else {
                     continue;
                 }
-                t = RoomLinkType.Exit;
-                peerNode = rn.children[idx];
             }
-            if (lnk.vert) {
-                var205 = lnk.doorY == 0;
-            } else {
-                var205 = lnk.doorX == 0;
-            }
+            var205 = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
             lnkVert = lnk.vert;
             switch (t) {
                 case Enter:
-                    if (lnkVert) {
-                        if (var205) {
-                            dir = Direction.Down;
-                        } else {
-                            dir = Direction.Up;
-                        }
-                    } else {
-                        if (var205) {
-                            dir = Direction.Right;
-                        } else {
-                            dir = Direction.Left;
-                        }
-                    }
+                    dir = (lnkVert ? (var205 ? Direction.Down : Direction.Up) : (var205 ? Direction.Right : Direction.Left));
                 case Exit:
-                    if (lnkVert) {
-                        if (var205) {
-                            dir = Direction.Up;
-                        } else {
-                            dir = Direction.Down;
-                        }
-                    } else {
-                        if (var205) {
-                            dir = Direction.Left;
-                        } else {
-                            dir = Direction.Right;
-                        }
-                    }
+                    dir = (lnkVert ? (var205 ? Direction.Up : Direction.Down) : (var205 ? Direction.Left : Direction.Right));
                 default:
                     dir = null;
             }
@@ -182,22 +144,16 @@ class GreenhouseMapBuilder extends MapBuilder {
         var blocks: Array<RndBlock> = rn.template.getVariant(this.rnd);
         for (b in blocks) {
             var231 = Type.enumIndex(b.type);
-            switch (var231) {
+            switch ((var231 : SwitchCases.ScarfBlendModeCase)) {
                 case 0:
-                    cellValue = ColType.Plain;
-                    var391 = cellValue;
+                    var391 = ColType.Plain;
                 case 1:
-                    cellValue = ColType.Empty;
-                    var391 = cellValue;
-                default:
-                    var391 = var39;
+                    var391 = ColType.Empty;
             }
             for (p in b.cells) {
                 dat.setCell(rn.x + p.cx, rn.y + p.cy, var391);
                 for (m in rd.markers.copy()) {
-                    dataRoomMarker2 = Data.roomMarker;
-                    byId3 = dataRoomMarker2.byId;
-                    if (!(cast dataRoomMarker2.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                    if (!(cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
                     }
                 }

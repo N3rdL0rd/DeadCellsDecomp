@@ -53,7 +53,7 @@ class Atlas {
         var id2: String;
         var group1: LibGroup;
         Atlas.ltick();
-        var contents: haxe.ds.StringMap<Array<Dynamic>> = cast atlas.getContents();
+        var contents: haxe.ds.StringMap<Array<{ var height: Int; var t: h2d.Tile; var width: Int; }>> = cast atlas.getContents();
         Atlas.ltick();
         var bestVariants: haxe.ds.StringMap<Dynamic> = new haxe.ds.StringMap<Dynamic>();
         var propertiesReg: EReg = new EReg("(.*)((\\.[a-z_\\-]+)+)$", "gi");
@@ -70,8 +70,7 @@ class Atlas {
             }
             var score: Int = 0;
             if (groupProps.length > 0) {
-                var groupPropsLength: Int = groupProps.length;
-                for (i in 0...groupPropsLength) {
+                for (i in 0...groupProps.length) {
                     prio = properties.get(groupProps[i]);
                     if (prio != null) {
                         score = score | 1 << cast(prio, Int);
@@ -93,9 +92,7 @@ class Atlas {
         }
         var pageMap: haxe.ds.ObjectMap<Dynamic,Int> = new haxe.ds.ObjectMap<Dynamic,Int>();
         var pages: Array<h2d.Tile> = new Array();
-        var group: { function hasNext(): Bool; function next(): Array<Dynamic>; } = contents.iterator();
-        while (group.hasNext()) {
-            var group11: Array<{ var height: Int; var t: h2d.Tile; var width: Int; }> = cast group.next();
+        for (group11 in contents) {
             for (frame in group11) {
                 tex = frame.t.innerTex;
                 page = pageMap.get(tex);
@@ -110,19 +107,13 @@ class Atlas {
             }
         }
         var nrmPages: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var pagesLength: Int = pages.length;
-        for (i1 in 0...pagesLength) {
+        for (i1 in 0...pages.length) {
             name = pages[i1].innerTex.name;
             nameLength = name.length;
             nrmName = name.substr(0, name.length - 4) + "_n.png";
             Atlas.ltick();
             hl.Gc.enable(false);
-            if (hxd.res.Loader.currentInstance.exists(nrmName)) {
-                var104 = h2d.Tile.fromTexture(AnyExtender.toNormalMap(hxd.Res.load(nrmName)));
-            } else {
-                var104 = null;
-            }
-            nrmPages[i1] = var104;
+            nrmPages[i1] = (hxd.res.Loader.currentInstance.exists(nrmName) ? h2d.Tile.fromTexture(AnyExtender.toNormalMap(hxd.Res.load(nrmName))) : null);
             Atlas.ltick();
             hl.Gc.enable(true);
         }
@@ -133,7 +124,7 @@ class Atlas {
         while (groupName.hasNext()) {
             var groupName1: String = groupName.next();
             var rawName: String = (cast bestVariants.get(groupName1) : { var rawName: String; var score: Int; }).rawName;
-            content = cast contents.get(rawName);
+            content = contents.get(rawName);
             if (content.length == 1) {
                 e = content[0];
                 page = pageMap.get(e.t.innerTex);
@@ -162,8 +153,7 @@ class Atlas {
                 if (indexOf2 >= 0) {
                     k = groupName1.substr(groupName1.lastIndexOf("/", null) + 1, null);
                 }
-                var contentLength: Int = content.length;
-                for (i1 in 0...contentLength) {
+                for (i1 in 0...content.length) {
                     e = content[i1];
                     page = pageMap.get(e.t.innerTex);
                     lib.sliceCustom(k, cast(page, Int), i1, e.t.x, e.t.y, e.t.width, e.t.height, -e.t.dx, -e.t.dy, e.width, e.height);
@@ -174,7 +164,8 @@ class Atlas {
         var id: { function hasNext(): Bool; function next(): String; } = lib.groups.keys();
         while (id.hasNext()) {
             var id1: String = id.next();
-            if (id1 == null || 0 < 0 || !lib.groups.exists(id1) || (lib.groups.get(id1) : LibGroup).frames.length <= 0) {
+            var zero: Int = 0;
+            if (id1 == null || zero < 0 || !lib.groups.exists(id1) || (lib.groups.get(id1) : LibGroup).frames.length <= zero) {
                 throw "Unknown group " + id1;
             }
             if (id1 == null) {

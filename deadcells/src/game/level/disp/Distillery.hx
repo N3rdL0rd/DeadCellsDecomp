@@ -627,44 +627,27 @@ class Distillery extends BiomeDisp {
         var var89: Float = (rng2.seed * 16807.0) % 2147483647.0;
         rng2.seed = var89;
         var padding: Int = ((Std.int(var89) & 1073741823) : Int) % ((var86 + 1) : Int);
-        var var93: Int = 0;
         var var94: Int = count;
         for (i in 0...count) {
-            var var19: Float;
-            var19 = cx + padding;
-            var var21: Float;
-            var21 = i;
-            var21 *= info.w;
-            var19 += var21;
-            var x: Int;
-            x = Math.floor(var19) * 24;
-            var y: Int;
-            y = (cy + 1) * 24;
-            var tile: h2d.Tile;
-            tile = this.level.slib.getTile("arche", info.frame, 0.0, 1.0, null);
+            var var19: Float = cx + padding;
+            var19 += i * info.w;
+            var x: Int = Math.floor(var19) * 24;
+            var y: Int = (cy + 1) * 24;
+            var tile: h2d.Tile = this.level.slib.getTile("arche", info.frame, 0.0, 1.0, null);
             if (super.addPixelTile(this.groupBackWallProps, tile, x, y, this.archSetFlags, this.archAbortFlags, null, this.archParallaxCallback, null, null) != null) {
-                var glow: h2d.Tile;
-                glow = this.level.slib.getTile("archeGlow", info.frame, 0.0, 1.0, null);
+                var glow: h2d.Tile = this.level.slib.getTile("archeGlow", info.frame, 0.0, 1.0, null);
                 super.addPixelTile(this.groupArchesAdd, glow, x, y, null, null, null, null, null, null);
-                var xOffset: Int;
-                xOffset = 49;
+                var xOffset: Int = 49;
                 while (xOffset < tile.width) {
-                    var flameY: Int;
-                    flameY = y + 115 - tile.height;
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    var var119: Int;
-                    var119 = Math.floor((x + xOffset) / 24.0);
-                    var var51: Int;
-                    var51 = Math.floor(flameY / 24.0);
+                    var flameY: Int = y + 115 - tile.height;
+                    var lmap3: LevelMap = this.lmap;
+                    var var119: Int = Math.floor((x + xOffset) / 24.0);
+                    var var51: Int = Math.floor(flameY / 24.0);
                     var var160: Bool;
                     if (!(lmap3.hasColl(var119, var51))) {
-                        var lmap4: LevelMap;
-                        lmap4 = this.lmap;
-                        var var139: Int;
-                        var139 = Math.floor((x + xOffset) / 24.0);
-                        var var145: Int;
-                        var145 = Math.floor((flameY + 1) / 24.0);
+                        var lmap4: LevelMap = this.lmap;
+                        var var139: Int = Math.floor((x + xOffset) / 24.0);
+                        var var145: Int = Math.floor((flameY + 1) / 24.0);
                         var160 = !(lmap4.hasColl(var139, var145));
                     } else {
                         var160 = false;
@@ -674,65 +657,51 @@ class Distillery extends BiomeDisp {
                     }
                     xOffset += 264;
                 }
-                var levelFx: Fx;
-                levelFx = this.level.fx;
-                var e: Emitter;
-                e = new Emitter("arche", 60);
-                if (null != null) {
-                    e.x = cast(null, Float);
+                var levelFx: Fx = this.level.fx;
+                var ex: Null<Float> = null;
+                var ey: Null<Float> = null;
+                var etick: Null<Float> = null;
+                var e: Emitter = new Emitter("arche", 60);
+                if (ex != null) {
+                    e.x = ex;
                 }
-                if (null != null) {
-                    e.y = cast(null, Float);
+                if (ey != null) {
+                    e.y = ey;
                 }
-                if (null != null) {
-                    e.tickS = cast(null, Float);
+                if (etick != null) {
+                    e.tickS = etick;
                 }
                 e.padding = 100;
                 levelFx.emitters.push(e);
                 e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) {
+            return false;
         }
-        return false;
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) {
+            return false;
+        }
+        return true;
     };
+                var ew: Null<Float> = null;
+                var eh: Null<Float> = null;
                 e.x = x;
                 e.y = y;
-                if (null != null) {
-                    e.wid = cast(null, Float);
+                if (ew != null) {
+                    e.wid = ew;
                 }
-                if (null != null) {
-                    e.hei = cast(null, Float);
+                if (eh != null) {
+                    e.hei = eh;
                 }
-                if (null == null && null != null) {
-                    e.hei = cast(null, Float);
+                if (eh == null && ew != null) {
+                    e.hei = ew;
                 }
                 e.padding = tile.width + 50;
                 e.tickS = 0.2;
-                var __cap0: ((h2d.SpriteBatch, h2d.SpriteBatch, Float, Float, Float, Float) -> Void) = this.level.fx.distilleryArche;
-                var __cap1: h2d.SpriteBatch = this.sbDisplaceFx;
-                var __cap2: h2d.SpriteBatch = this.sbEmberFx;
-                var __cap3: Float = e.x;
-                var __cap4: Float = e.y;
-                var __cap5: Float = tile.width;
-                var __cap6: Float = tile.height;
-                e.onUpdate = (function(): Void { __anon_32910(__cap0, __cap1, __cap2, __cap3, __cap4, __cap5, __cap6); });
+                e.onUpdate = this.level.fx.distilleryArche.bind(this.sbDisplaceFx, this.sbEmberFx, e.x, e.y, tile.width, tile.height);
             }
         }
     }
@@ -1239,15 +1208,13 @@ class Distillery extends BiomeDisp {
         be.y = py;
         be.scaleX = pwidth / be.t.width;
         be.scaleY = pheight / be.t.height * 1.5;
-        var var131: Float = 16777215 >>> 16;
-        var var136: Float = var131 + ((((addColor >>> 16 : UInt))) - var131) * 1.0;
-        be.r = Std.int((var136 > 0.0 ? var136 + 0.5 : (var136 < 0.0 ? var136 - 0.5 : 0.0))) / 255.0;
-        var var150: Float = 16777215 >>> 8 & 255;
-        var var157: Float = var150 + ((((addColor >>> 8 & 255 : UInt))) - var150) * 1.0;
-        be.g = Std.int((var157 > 0.0 ? var157 + 0.5 : (var157 < 0.0 ? var157 - 0.5 : 0.0))) / 255.0;
-        var var169: Float = 16777215 & 255;
-        var var174: Float = var169 + (((addColor & 255 : UInt)) - var169) * 1.0;
-        be.b = Std.int((var174 > 0.0 ? var174 + 0.5 : (var174 < 0.0 ? var174 - 0.5 : 0.0))) / 255.0;
+        var rtChannelWeight48: Float = 1.0;
+        var var131: Float = (((16777215 : UInt) >>> 16) : UInt);
+        be.r = libs.MLib.round(var131 + (((addColor >>> 16) : UInt) - var131) * rtChannelWeight48) / 255.0;
+        var var150: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        be.g = libs.MLib.round(var150 + (((addColor >>> 8 & 255) : UInt) - var150) * rtChannelWeight48) / 255.0;
+        var var169: Float = (((16777215 : UInt) & 255) : UInt);
+        be.b = libs.MLib.round(var169 + (((addColor & 255) : UInt) - var169) * rtChannelWeight48) / 255.0;
         var nrays: Int = width * 4;
         var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
         var i: Int = 0;
@@ -1273,59 +1240,31 @@ class Distillery extends BiomeDisp {
             bePivot2.isUndefined = false;
             be.updateTile();
             var rng2: Rand = this.rng;
-            var seed2: Float = rng2.seed;
-            var var215: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var215;
-            var x: Float = px + ((Std.int(var215) & 1073741823) : Int) % 10007 / 10007.0 * pwidth;
+            var x: Float = px + rng2.rand() * pwidth;
             var rng3: Rand = this.rng;
-            var seed3: Float = rng3.seed;
-            var var230: Float = (rng3.seed * 16807.0) % 2147483647.0;
-            rng3.seed = var230;
-            var z: Float = 0.85 + ((Std.int(var230) & 1073741823) : Int) % 10007 / 10007.0 * 0.050000000000000044;
+            var z: Float = 0.85 + rng3.rand() * 0.050000000000000044;
             var y: Float = py - pheight * (0.9 - z);
             be.x = x;
             be.y = y;
             var rng4: Rand = this.rng;
-            var seed4: Float = rng4.seed;
-            var var251: Float = (rng4.seed * 16807.0) % 2147483647.0;
-            rng4.seed = var251;
-            be.scaleX = (z + 0.1) * (0.5 + ((Std.int(var251) & 1073741823) : Int) % 10007 / 10007.0 * 0.5);
+            be.scaleX = (z + 0.1) * (0.5 + rng4.rand() * 0.5);
             var rng5: Rand = this.rng;
-            var seed5: Float = rng5.seed;
-            var var270: Float = (rng5.seed * 16807.0) % 2147483647.0;
-            rng5.seed = var270;
-            var beT: h2d.Tile = be.t;
-            be.scaleY = pheight / be.t.height * (0.5 + ((Std.int(var270) & 1073741823) : Int) % 10007 / 10007.0 * 0.25);
-            var var292: Float = 16777215 >>> 16;
-            var var297: Float = ((((addColor >>> 16 : UInt))) - var292) * 1.0;
-            var var298: Float = var292 + var297;
-            be.r = Std.int((var292 + var297 > 0.0 ? var298 + 0.5 : (var298 < 0.0 ? var298 - 0.5 : 0.0))) / 255.0;
-            var var312: Float = 16777215 >>> 8 & 255;
-            var var319: Float = var312 + ((((addColor >>> 8 & 255 : UInt))) - var312) * 1.0;
-            be.g = Std.int((var319 > 0.0 ? var319 + 0.5 : (var319 < 0.0 ? var319 - 0.5 : 0.0))) / 255.0;
-            var var331: Float = 16777215 & 255;
-            var var335: Float = (((addColor & 255 : UInt)) - var331) * 1.0;
-            var var336: Float = var331 + var335;
-            be.b = Std.int((var331 + var335 > 0.0 ? var336 + 0.5 : (var336 < 0.0 ? var336 - 0.5 : 0.0))) / 255.0;
+            be.scaleY = pheight / be.t.height * (0.5 + rng5.rand() * 0.25);
+            var rtChannelWeight105: Float = 1.0;
+            var var292: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var var297: Float = (((addColor >>> 16) : UInt) - var292) * rtChannelWeight105;
+            be.r = libs.MLib.round(var292 + var297) / 255.0;
+            var var312: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            be.g = libs.MLib.round(var312 + (((addColor >>> 8 & 255) : UInt) - var312) * rtChannelWeight105) / 255.0;
+            var var331: Float = (((16777215 : UInt) & 255) : UInt);
+            var var335: Float = (((addColor & 255) : UInt) - var331) * rtChannelWeight105;
+            be.b = libs.MLib.round(var331 + var335) / 255.0;
             var rng6: Rand = this.rng;
-            var seed6: Float = rng6.seed;
-            var var349: Float = (rng6.seed * 16807.0) % 2147483647.0;
-            rng6.seed = var349;
-            var var357: Float = ((Std.int(var349) & 1073741823) : Int) % 10007 / 10007.0;
+            var var357: Float = rng6.rand();
             var rng7: Rand = this.rng;
-            var seed7: Float = rng7.seed;
             var var364: Float = (rng7.seed * 16807.0) % 2147483647.0;
             rng7.seed = var364;
-            var var72: { var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; } = cast {};
-            var72.be = be;
-            var72.t = var357 * 6.28;
-            var beX: Float = be.x;
-            var72.x = be.x;
-            var beY: Float = be.y;
-            var72.y = be.y;
-            var72.z = z;
-            var72.speed = 1.0 + ((Std.int(var364) & 1073741823) : Int) % 10007 / 10007.0;
-            rays.push(var72);
+            rays.push({ be: be, t: var357 * 6.28, x: be.x, y: be.y, z: z, speed: 1.0 + ((Std.int(var364) & 1073741823) : Int) % 10007 / 10007.0 });
         }
         this.godRays.push(cast { room: this.level.map.getRoomAt(xmin, ymin), mask: bgAddMask, rays: rays });
     }

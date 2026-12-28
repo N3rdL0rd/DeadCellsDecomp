@@ -1756,42 +1756,26 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public override function renderLadders(): Void {
-        var lmapWid: Int;
-        var lmap3: LevelMap;
-        var df: Int;
-        var px: Float;
-        var py: Int;
-        var lmap2: LevelMap;
-        var var61: Int;
         var var18: Bool;
-        var lmapHei: Int = this.lmap.hei;
-        for (cy in 0...lmapHei) {
-            lmapWid = this.lmap.wid;
-            for (cx in 0...lmapWid) {
-                lmap3 = this.lmap;
-                if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                    df = lmap3.decoGrid[cx + cy * lmap3.wid];
-                } else {
-                    df = 0;
-                }
-                px = (cx + 0.5) * 24.0;
-                py = cy * 24;
+        for (cy in 0...this.lmap.hei) {
+            for (cx in 0...this.lmap.wid) {
+                var lmap3: LevelMap = this.lmap;
+                var df: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
+                var px: Float = (cx + 0.5) * 24.0;
+                var py: Int = cy * 24;
                 if (df & 16384 != 0) {
-                    lmap2 = this.lmap;
-                    if (cx >= 0 && cx < lmap2.wid && cy + 1 >= 0 && cy + 1 < lmap2.hei) {
-                        var61 = lmap2.decoGrid[cx + (cy + 1) * lmap2.wid];
-                    } else {
-                        var61 = 0;
-                    }
+                    var lmap2: LevelMap = this.lmap;
+                    var y2: Int = cy + 1;
+                    var var61: Int = (cx >= 0 && cx < lmap2.wid && y2 >= 0 && y2 < lmap2.hei ? lmap2.decoGrid[cx + y2 * lmap2.wid] : 0);
                     var18 = var61 & 16384 == 0;
                 } else {
                     var18 = false;
                 }
                 if (var18) {
-                    this.addCompositeTile("chainDown", px, py, this.groupGameplayProps, this.groupMainAlpha, null, 0.5, 0.0, null, null, null, null);
+                    this.addCompositeTile("chainDown", px, py, this.groupGameplayProps, this.groupMainAlpha, null, 0.5, (null : Null<Float>), null, null, null, null);
                 } else {
                     if (df & 16384 != 0 && df & 128 == 0) {
-                        this.addCompositeTile("chain", px, py, this.groupGameplayProps, this.groupMainAlpha, null, 0.5, 0.0, null, null, null, null);
+                        this.addCompositeTile("chain", px, py, this.groupGameplayProps, this.groupMainAlpha, null, 0.5, (null : Null<Float>), null, null, null, null);
                     } else {
                         if (df & 32768 != 0) {
                             if (df & 24 == 8) {

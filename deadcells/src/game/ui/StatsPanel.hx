@@ -670,21 +670,15 @@ class StatsPanel extends Process {
         for (meta in pr.Game.ME.user.itemMeta.getAllMetaKeys()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            var byId2: haxe.ds.StringMap<Dynamic>;
-            byId2 = dataItem.byId;
             item = dataItem.byId.get(meta);
             var item3: h2d.Tile;
             item3 = Assets.getItem(meta);
             var langT: GetText;
             langT = Lang.t;
-            var itemName: String;
-            itemName = item.name;
             var get2: String;
             get2 = langT.get(item.name, null);
             var langT2: GetText;
             langT2 = Lang.t;
-            var itemGameplayDesc: String;
-            itemGameplayDesc = item.gameplayDesc;
             var get3: String;
             get3 = langT2.get(item.gameplayDesc, null);
             var flow: h2d.Flow;
@@ -711,12 +705,8 @@ class StatsPanel extends Process {
             var9 -= this.fContent.paddingRight;
             var var90: Float;
             var90 = var9;
-            var tile2: h2d.Tile;
-            tile2 = bitmap.tile;
             var tileWidth: Float;
             tileWidth = bitmap.tile.width;
-            var scaleX2: Float;
-            scaleX2 = bitmap.scaleX;
             var9 = Std.int(var90 - tileWidth * bitmap.scaleX - flow.horizontalSpacing);
             var makeText2: Text;
             makeText2 = Assets.makeText(get2, null, true, flow2);
@@ -728,8 +718,9 @@ class StatsPanel extends Process {
             makeText3.onResize();
             b = true;
         }
-        var fContent2: h2d.Flow = this.fContent;
-        var line1: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth5: Null<Bool> = null;
+        var fContent2: h2d.Object<Dynamic> = this.fContent;
+        var line1: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent2 != null) {
             fContent2.addChild(line1);
         }
@@ -738,7 +729,6 @@ class StatsPanel extends Process {
         line1Pivot.centerFactorY = 0.0;
         line1Pivot.usingFactor = true;
         line1Pivot.isUndefined = false;
-        var zzSmooth5: Null<Bool> = null;
         if (zzSmooth5 != null) {
             line1.smooth = zzSmooth5;
         }
@@ -747,9 +737,10 @@ class StatsPanel extends Process {
         var pixelScale2: Float = this.get_pixelScale();
         line1.posChanged = true;
         line1.scaleY = pixelScale2;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey: String = "co_alphaLine";
+        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         line1.alpha = cast(v02, Float);
         line1.set_visible(b);
@@ -861,8 +852,9 @@ class StatsPanel extends Process {
             makeText9.onResize();
             b = true;
         }
-        var fContent3: h2d.Flow = this.fContent;
-        var line2: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth6: Null<Bool> = null;
+        var fContent3: h2d.Object<Dynamic> = this.fContent;
+        var line2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent3 != null) {
             fContent3.addChild(line2);
         }
@@ -871,7 +863,6 @@ class StatsPanel extends Process {
         line2Pivot.centerFactorY = 0.0;
         line2Pivot.usingFactor = true;
         line2Pivot.isUndefined = false;
-        var zzSmooth6: Null<Bool> = null;
         if (zzSmooth6 != null) {
             line2.smooth = zzSmooth6;
         }
@@ -880,9 +871,10 @@ class StatsPanel extends Process {
         var pixelScale6: Float = this.get_pixelScale();
         line2.posChanged = true;
         line2.scaleY = pixelScale6;
-        var v03: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey2: String = "co_alphaLine";
+        var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + layoutKey2;
         }
         line2.alpha = cast(v03, Float);
         line2.set_visible(b);
@@ -975,8 +967,9 @@ class StatsPanel extends Process {
             makeText15.onResize();
             b = true;
         }
-        var fContent4: h2d.Flow = this.fContent;
-        var line3: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth7: Null<Bool> = null;
+        var fContent4: h2d.Object<Dynamic> = this.fContent;
+        var line3: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent4 != null) {
             fContent4.addChild(line3);
         }
@@ -985,7 +978,6 @@ class StatsPanel extends Process {
         line3Pivot.centerFactorY = 0.0;
         line3Pivot.usingFactor = true;
         line3Pivot.isUndefined = false;
-        var zzSmooth7: Null<Bool> = null;
         if (zzSmooth7 != null) {
             line3.smooth = zzSmooth7;
         }
@@ -994,9 +986,10 @@ class StatsPanel extends Process {
         var pixelScale10: Float = this.get_pixelScale();
         line3.posChanged = true;
         line3.scaleY = pixelScale10;
-        var v04: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey3: String = "co_alphaLine";
+        var v04: Null<Float> = (cast Data.gui.byId.get(layoutKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v04 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + layoutKey3;
         }
         line3.alpha = cast(v04, Float);
         line3.set_visible(b);

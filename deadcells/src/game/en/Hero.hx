@@ -1036,30 +1036,28 @@ class Hero extends Entity {
 
     public function addKillCount(mob: en.Mob): Void {
         if ((mob == null || mob != null && mob._team == this._level.teamMob && !mob.isTrashMob()) && this.life > 0 && !this.destroyed) {
-            var gameData: tool.GameData = this._level.game.data;
-            gameData.killCount++;
+            this._level.game.data.killCount++;
             var dataKillCount: Int = this._level.game.data.killCount;
             var dataMaxKillCount: Int = this._level.game.data.maxKillCount;
-            var gameData2: tool.GameData = this._level.game.data;
-            var var11: Int = (dataMaxKillCount < dataKillCount ? dataKillCount : dataMaxKillCount);
-            gameData2.maxKillCount = var11;
-            var gameHud: HUD = this._level.game.hud;
-            var11 = this._level.game.data.killCount;
-            if (gameHud.game.data.maxKillCount >= Std.int(Std.int(cast 60))) {
-                gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect60"));
-                gameHud.killCount.onResize();
-            } else {
-                if (gameHud.game.data.maxKillCount >= Std.int(Std.int(cast 60) * 0.5)) {
-                    gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect30"));
+            this._level.game.data.maxKillCount = (dataMaxKillCount < dataKillCount ? dataKillCount : dataMaxKillCount);
+            {
+                var gameHud: HUD = this._level.game.hud;
+                var var11: Int = this._level.game.data.killCount;
+                if (gameHud.game.data.maxKillCount >= Std.int(Std.int(cast 60))) {
+                    gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect60"));
                     gameHud.killCount.onResize();
+                } else {
+                    if (gameHud.game.data.maxKillCount >= Std.int(Std.int(cast 60) * 0.5)) {
+                        gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect30"));
+                        gameHud.killCount.onResize();
+                    }
                 }
+                if (var11 < 0) {
+                    var11 = 0;
+                }
+                gameHud.killCount.setValue(var11, true);
             }
-            if (var11 < 0) {
-                var11 = 0;
-            }
-            gameHud.killCount.setValue(var11, true);
-            var11 = this._level.game.data.killCount;
-            if (var11 == this._level.game.data.maxKillCount) {
+            if (this._level.game.data.killCount == this._level.game.data.maxKillCount) {
                 if (this._level.game.data.maxKillCount == Std.int(this.perfectKillsCount * 0.5)) {
                     super.popText(Std.string("x" + Std.int(this.perfectKillsCount * 0.5)), 14626093);
                     this._level.fx.perfectKillsDeathFeedback(this, false);

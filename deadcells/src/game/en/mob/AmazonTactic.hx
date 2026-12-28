@@ -1984,145 +1984,45 @@ class AmazonTactic extends en.mob.AmazonBase {
     }
 
     public override function onTouchGround(): Void {
-        var var9: String;
         var var66: Bool;
         var cx: Int;
-        var var30: LevelMap;
-        var var119: Int;
-        var var33: LevelMap;
-        var cy2: Int;
-        var var37: Bool;
         var oldSkill: OldSkill;
-        var is2: Bool;
-        var check: Bool;
-        var var42: tool.skill.OldMobSkill;
-        var delayer2: Delayer;
-        var shockWaveHit2: ((Float, Float) -> Void);
-        var groundY: Int;
-        var var45: __ClosureCtx_12071;
-        var var44: (Void -> Void);
-        var var46: Float;
-        var var180: LevelMap;
-        var var184: Int;
-        var var203: LevelMap;
-        var cy3: Int;
-        var var222: Bool;
         var oldSkill2: OldSkill;
-        var is3: Bool;
-        var check2: Bool;
-        var var232: tool.skill.OldMobSkill;
-        var delayer3: Delayer;
-        var shockWaveHit3: ((Float, Float) -> Void);
-        var groundY2: Int;
-        var var250: __ClosureCtx_12071;
-        var var251: (Void -> Void);
         super.onTouchGround();
         if (this.cd.fastCheck.exists(2097152)) {
             var anim: AnimManager = this.spr.get_anim();
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var9 = anim.stack[0].group;
-            } else {
-                var9 = null;
-            }
-            var66 = var9 != "atkCLand";
+            var66 = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null) != "atkCLand";
         } else {
             var66 = false;
         }
         if (var66) {
             this.checkDiveAttackHit();
             this.dy = 0.0;
-            var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(-1738539008);
-            var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(2097152);
-            var cd4: tool.Cooldown = this.cd;
-            cd4._setF(4194304, 0.5 * this.cd.baseFps, false);
+            this.cd._unsetK(-1738539008);
+            this.cd._unsetK(2097152);
+            this.cd._setF(4194304, 0.5 * this.cd.baseFps, false);
             var dist: Int = Std.int(cast(super.getOldSkillInfos("topDownShoot").props.distance, Float));
-            var var25: Int = dist + 1;
-            for (d in 1...var25) {
+            for (d in 1...dist + 1) {
                 cx = this.cx + d * this.dir;
-                if (this._level == null) {
-                    var30 = null;
-                } else {
-                    var30 = this._level.map;
-                }
-                var119 = this.cy + 1;
-                if (var30.hasColl(cx, var119)) {
-                    if (this._level == null) {
-                        var33 = null;
-                    } else {
-                        var33 = this._level.map;
-                    }
-                    cy2 = this.cy;
-                    var37 = var33.hasColl(cx, cy2);
-                } else {
-                    var37 = true;
-                }
-                if (var37) {
+                if (((this._level == null ? null : this._level.map).hasColl(cx, this.cy + 1) ? (this._level == null ? null : this._level.map).hasColl(cx, this.cy) : true)) {
                     break;
                 }
                 oldSkill = super.getOldSkill("topDownShoot");
-                is2 = Std.is(oldSkill, tool.skill.OldMobSkill);
-                if (!is2) {
+                if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "topDownShoot";
                 }
-                check = Std.is(oldSkill, tool.skill.OldMobSkill);
-                if (check) {
-                    var42 = (cast oldSkill : tool.skill.OldMobSkill);
-                } else {
-                    var42 = null;
-                }
-                delayer2 = var42.delayer;
-                shockWaveHit2 = this.shockWaveHit;
-                groundY = this._level.map.getGroundY(cx, this.cy);
-                var45 = __ClosureCtx_12071.Ctx(shockWaveHit2, (cx + 0.5) * 24.0, (groundY + 1) * 24);
-                var44 = () -> (switch (var45) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (var45) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (var45) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
-                var46 = d;
-                var46 *= 0.05;
-                delayer2.addS(null, var44, var46);
+                Std.downcast(oldSkill, tool.skill.OldMobSkill).delayer.addS(null, this.shockWaveHit.bind((cx + 0.5) * 24.0, (this._level.map.getGroundY(cx, this.cy) + 1) * 24), d * 0.05);
             }
-            var var175: Int = dist + 1;
-            for (d in 1...var175) {
+            for (d in 1...dist + 1) {
                 cx = this.cx - d * this.dir;
-                if (this._level == null) {
-                    var180 = null;
-                } else {
-                    var180 = this._level.map;
-                }
-                var184 = this.cy + 1;
-                if (var180.hasColl(cx, var184)) {
-                    if (this._level == null) {
-                        var203 = null;
-                    } else {
-                        var203 = this._level.map;
-                    }
-                    cy3 = this.cy;
-                    var222 = var203.hasColl(cx, cy3);
-                } else {
-                    var222 = true;
-                }
-                if (var222) {
+                if (((this._level == null ? null : this._level.map).hasColl(cx, this.cy + 1) ? (this._level == null ? null : this._level.map).hasColl(cx, this.cy) : true)) {
                     break;
                 }
                 oldSkill2 = super.getOldSkill("topDownShoot");
-                is3 = Std.is(oldSkill2, tool.skill.OldMobSkill);
-                if (!is3) {
+                if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "topDownShoot";
                 }
-                check2 = Std.is(oldSkill2, tool.skill.OldMobSkill);
-                if (check2) {
-                    var232 = (cast oldSkill2 : tool.skill.OldMobSkill);
-                } else {
-                    var232 = null;
-                }
-                delayer3 = var232.delayer;
-                shockWaveHit3 = this.shockWaveHit;
-                groundY2 = this._level.map.getGroundY(cx, this.cy);
-                var250 = __ClosureCtx_12071.Ctx(shockWaveHit3, (cx + 0.5) * 24.0, (groundY2 + 1) * 24);
-                var251 = () -> (switch (var250) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (var250) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (var250) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
-                var46 = d;
-                var46 *= 0.05;
-                delayer3.addS(null, var251, var46);
+                Std.downcast(oldSkill2, tool.skill.OldMobSkill).delayer.addS(null, this.shockWaveHit.bind((cx + 0.5) * 24.0, (this._level.map.getGroundY(cx, this.cy) + 1) * 24), d * 0.05);
             }
             this.spr.get_anim().play("atkCLand", null, null).stopOnLastFrame();
             var anim2: AnimManager = this.spr.get_anim();
@@ -2133,7 +2033,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.hasGravity = true;
             this.gravity = 0.065;
             this.baseWeight = 1.0;
-            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, super.getOldSkillInfos("topDownShoot").fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, false, 1.0, 1.0);
+            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, super.getOldSkillInfos("topDownShoot").fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, 1.0);
             this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
         }
     }

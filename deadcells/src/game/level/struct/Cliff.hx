@@ -89,39 +89,17 @@ class Cliff extends level.LevelStruct {
 	}
 
     public function createCliffEnigma(): Void {
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.zDoorHost : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var8 in 0...dhElementsCount) {
-            var var16: Bool;
-            if (!dh.all[var8].out) {
-                var item2: RoomNode;
-                item2 = dh.all[var8].item;
-                var16 = item2.parent == null || item2.parent.rType == "GenericZDoor";
-            } else {
-                var16 = false;
-            }
-            if (var16) {
-                dh.all[var8].out = true;
-            }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var51 in 0...dhElementsCount2) {
-            if (!dh.all[var51].out) {
-                var var60: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var60 = dh.all[var51];
-                dh.all[var51].item;
-                var rng2: Rand;
-                rng2 = this.rng;
-                var var71: Float;
-                var71 = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var71;
-                var60.score += ((Std.int(var71) & 1073741823) : Int) % 10007 / 10007.0;
-            }
-        }
-        var parent: RoomNode = dh.getBest();
-        var entrance: RoomNode = super.createNode(null, "CL_Enigma", null, null).addBefore(parent, null).addGenData({ zDoorType: ZDoorType.CliffEnigma });
-        var exit: RoomNode = super.createNode("GenericZDoor", null, null, null);
-        super.createNode(null, "CL_EnigmaReward", null, null).set_parent(exit);
+        var self = this;
+        var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.zDoorHost : Array<RoomNode>));
+        dh.remove(function(element1) return element1.parent == null || element1.parent.rType == "GenericZDoor");
+        dh.score(function(element2) {
+            element2;
+            return self.rng.rand();
+        });
+        var best: RoomNode = dh.getBest();
+        var entrance: RoomNode = this.createNode(null, "CL_Enigma", null, null).addBefore(best, null).addGenData({ zDoorType: ZDoorType.CliffEnigma });
+        var exit: RoomNode = this.createNode("GenericZDoor", null, null, null);
+        this.createNode(null, "CL_EnigmaReward", null, null).set_parent(exit);
         entrance.addZChild(exit, null);
     }
 

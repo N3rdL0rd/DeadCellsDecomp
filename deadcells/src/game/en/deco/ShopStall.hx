@@ -34,26 +34,22 @@ class ShopStall extends en.Deco {
 
     public override function initGfx(): Void {
         var var410: String;
-        var var4: String = "";
         var lightDat: Array<{ var c: Int; var x: Int; var y: Int; }>;
         var el: tool.EntityLight;
         var var186: Int;
         var elL: PointLight;
         super.initGfx();
-        var var2: Int = Type.enumIndex(this.type);
-        switch (var2) {
-            case 0:
+        switch (this.type) {
+            case Mini:
                 throw "Should not happen";
-            case 1:
+            case Actives:
                 var410 = "secretShop";
-            case 2:
+            case Heals:
                 var410 = "secretShopHealBack";
-            case 3:
+            case Weapons:
                 var410 = "secretShopWeapon";
-            case 4:
+            case Talismans:
                 var410 = "secretShopWeapon";
-            default:
-                var410 = var4;
         }
         var slib: SpriteLib = Assets.common;
         var norm: h3d.mat.Texture = Assets.common.getNormalMapFromGroup(var410);
@@ -67,34 +63,16 @@ class ShopStall extends en.Deco {
         var var70: Int = Type.enumIndex(this.type);
         switch (var70) {
             case 1:
-                var var74: hl.NativeArray<{ var c: Int; var x: Int; var y: Int; }> = new hl.NativeArray<{ var c: Int; var x: Int; var y: Int; }>(5);
-                var74[0] = cast { x: 24, y: 174, c: 12555857 };
-                var74[1] = cast { x: 115, y: 162, c: 13619151 };
-                var74[2] = cast { x: 180, y: 147, c: 11908498 };
-                var74[3] = cast { x: 328, y: 142, c: 16777215 };
-                var74[4] = cast { x: 484, y: 175, c: 16762988 };
-                lightDat = cast hl.types.ArrayObj.alloc(var74);
+                lightDat = ([{ x: 24, y: 174, c: 12555857 }, { x: 115, y: 162, c: 13619151 }, { x: 180, y: 147, c: 11908498 }, { x: 328, y: 142, c: 16777215 }, { x: 484, y: 175, c: 16762988 }] : Array<{ var c: Int; var x: Int; var y: Int; }>);
             case 2:
-                var var102: hl.NativeArray<{ var c: Int; var x: Int; var y: Int; }> = new hl.NativeArray<{ var c: Int; var x: Int; var y: Int; }>(5);
-                var102[0] = cast { x: 78, y: 170, c: 16734371 };
-                var102[1] = cast { x: 232, y: 122, c: 16728097 };
-                var102[2] = cast { x: 320, y: 90, c: 6874829 };
-                var102[3] = cast { x: 332, y: 214, c: 16756560 };
-                var102[4] = cast { x: 434, y: 190, c: 6874829 };
-                lightDat = cast hl.types.ArrayObj.alloc(var102);
+                lightDat = ([{ x: 78, y: 170, c: 16734371 }, { x: 232, y: 122, c: 16728097 }, { x: 320, y: 90, c: 6874829 }, { x: 332, y: 214, c: 16756560 }, { x: 434, y: 190, c: 6874829 }] : Array<{ var c: Int; var x: Int; var y: Int; }>);
             case 3, 4:
-                var var131: hl.NativeArray<{ var c: Int; var x: Int; var y: Int; }> = new hl.NativeArray<{ var c: Int; var x: Int; var y: Int; }>(3);
-                var131[0] = cast { x: 192, y: 79, c: 2876666 };
-                var131[1] = cast { x: 8, y: 178, c: 2876666 };
-                var131[2] = cast { x: 405, y: 92, c: 2876666 };
-                lightDat = cast hl.types.ArrayObj.alloc(var131);
+                lightDat = ([{ x: 192, y: 79, c: 2876666 }, { x: 8, y: 178, c: 2876666 }, { x: 405, y: 92, c: 2876666 }] : Array<{ var c: Int; var x: Int; var y: Int; }>);
             default:
                 lightDat = ([] : Array<{ var c: Int; var x: Int; var y: Int; }>);
         }
         if (this.type == MerchantType.Weapons || this.type == MerchantType.Talismans) {
-            var var154: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var154[0] = cast { inner: 16725504, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture(), animationScale: new h3d.Vector(cast 10, cast 10) };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var154);
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 16725504, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture(), animationScale: new h3d.Vector(cast 10, cast 10) }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
             var s: GlowKey = new GlowKey(colorsData);
             (cast this.spr.addShader(s) : GlowKey);
         }
@@ -102,15 +80,10 @@ class ShopStall extends en.Deco {
         var hei: Int = this.spr.frameData.realHei;
         this.hei = hei;
         this.lights = ([] : Array<tool.EntityLight>);
-        this.lightFlickers = [];
+        this.lightFlickers = cast ([] : Array<Bool>);
         for (l in lightDat) {
             el = super.createLight(l.c, cast 2, cast 7, 0.1);
-            if (this.dir < 0) {
-                var186 = wid - l.x;
-            } else {
-                var186 = l.x;
-            }
-            el.offX = var186 - (wid >> 1);
+            el.offX = (this.dir < 0 ? wid - l.x : l.x) - (wid >> 1);
             el.offY = l.y - (hei >> 1);
             el.invalidateDebug = true;
             elL = el.l;
@@ -123,31 +96,10 @@ class ShopStall extends en.Deco {
 
     public override function postUpdate(): Void {
         var updateFlicker: Bool;
-        var cd2: tool.Cooldown;
         var l: tool.EntityLight;
         var offset: Int;
-        var var22: pr.Game;
-        var ftime2: Float;
-        var var64: Float;
-        var var71: pr.Game;
-        var ftime3: Float;
         var intensity: Float;
-        var lightFlickers2: Array<Null<Bool>>;
-        var random2: Float;
         var var97: Float;
-        var var112: pr.Game;
-        var ftime4: Float;
-        var var117: Float;
-        var var124: pr.Game;
-        var ftime5: Float;
-        var cd3: tool.Cooldown;
-        var var190: pr.Game;
-        var ftime6: Float;
-        var var195: Float;
-        var var202: pr.Game;
-        var ftime7: Float;
-        var lightFlickers3: Array<Null<Bool>>;
-        var random3: Float;
         var var230: Float;
         super.postUpdate();
         var var2: Int = Type.enumIndex(this.type);
@@ -155,43 +107,28 @@ class ShopStall extends en.Deco {
             case 1:
                 updateFlicker = false;
                 if (!this.cd.fastCheck.exists(866123776)) {
-                    cd2 = this.cd;
-                    cd2._setF(866123776, 120.0 / (1000.0 / this.cd.baseFps), false);
+                    this.cd._setF(866123776, 120.0 / (1000.0 / this.cd.baseFps), false);
                     updateFlicker = true;
                 }
-                var lightsLength: Int = this.lights.length;
-                for (i in 0...lightsLength) {
+                for (i in 0...this.lights.length) {
                     l = this.lights[i];
                     offset = i * 256;
-                    var22 = pr.Game.ME;
-                    ftime2 = var22.ftime;
-                    var64 = Math.cos(offset + var22.ftime * 0.05);
-                    var71 = pr.Game.ME;
-                    ftime3 = var71.ftime;
-                    intensity = (0.5 + var64 * 0.5) * (0.5 + Math.sin(offset + var71.ftime * 0.033) * 0.5);
+                    intensity = (0.5 + Math.cos(offset + pr.Game.ME.ftime * 0.05) * 0.5) * (0.5 + Math.sin(offset + pr.Game.ME.ftime * 0.033) * 0.5);
                     intensity = (0.75 + intensity * 0.25) * 2.0;
                     if (updateFlicker) {
-                        lightFlickers2 = cast this.lightFlickers;
-                        random2 = Math.random();
-                        lightFlickers2[i] = random2 > 0.5;
+                        (cast this.lightFlickers : Array<Bool>)[i] = Math.random() > 0.5;
                     }
-                    var97 = intensity * (this.lightFlickers[i] ? 0.95 : 1.0);
+                    var97 = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
                     intensity = var97;
                     l.invalidateDebug = true;
                     l.l.shader.intensity__ = var97 * l.globalAlpha;
                     l.intensity = intensity;
                 }
             case 2:
-                var lightsLength2: Int = this.lights.length;
-                for (i in 0...lightsLength2) {
+                for (i in 0...this.lights.length) {
                     l = this.lights[i];
                     offset = i * 256;
-                    var112 = pr.Game.ME;
-                    ftime4 = var112.ftime;
-                    var117 = Math.cos(offset + var112.ftime * 0.05);
-                    var124 = pr.Game.ME;
-                    ftime5 = var124.ftime;
-                    intensity = (0.5 + var117 * 0.5) * (0.5 + Math.sin(offset + var124.ftime * 0.033) * 0.5);
+                    intensity = (0.5 + Math.cos(offset + pr.Game.ME.ftime * 0.05) * 0.5) * (0.5 + Math.sin(offset + pr.Game.ME.ftime * 0.033) * 0.5);
                     intensity = (0.75 + intensity * 0.25) * 3.0;
                     l.invalidateDebug = true;
                     l.l.shader.intensity__ = intensity * l.globalAlpha;
@@ -200,27 +137,18 @@ class ShopStall extends en.Deco {
             case 3, 4:
                 updateFlicker = false;
                 if (!this.cd.fastCheck.exists(866123776)) {
-                    cd3 = this.cd;
-                    cd3._setF(866123776, 120.0 / (1000.0 / this.cd.baseFps), false);
+                    this.cd._setF(866123776, 120.0 / (1000.0 / this.cd.baseFps), false);
                     updateFlicker = true;
                 }
-                var lightsLength3: Int = this.lights.length;
-                for (i in 0...lightsLength3) {
+                for (i in 0...this.lights.length) {
                     l = this.lights[i];
                     offset = i * 256;
-                    var190 = pr.Game.ME;
-                    ftime6 = var190.ftime;
-                    var195 = Math.cos(offset + var190.ftime * 0.05);
-                    var202 = pr.Game.ME;
-                    ftime7 = var202.ftime;
-                    intensity = (0.5 + var195 * 0.5) * (0.5 + Math.sin(offset + var202.ftime * 0.033) * 0.5);
+                    intensity = (0.5 + Math.cos(offset + pr.Game.ME.ftime * 0.05) * 0.5) * (0.5 + Math.sin(offset + pr.Game.ME.ftime * 0.033) * 0.5);
                     intensity = (0.75 + intensity * 0.25) * 3.0;
                     if (updateFlicker) {
-                        lightFlickers3 = cast this.lightFlickers;
-                        random3 = Math.random();
-                        lightFlickers3[i] = random3 > 0.5;
+                        (cast this.lightFlickers : Array<Bool>)[i] = Math.random() > 0.5;
                     }
-                    var230 = intensity * (this.lightFlickers[i] ? 0.95 : 1.0);
+                    var230 = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
                     intensity = var230;
                     l.invalidateDebug = true;
                     l.l.shader.intensity__ = var230 * l.globalAlpha;

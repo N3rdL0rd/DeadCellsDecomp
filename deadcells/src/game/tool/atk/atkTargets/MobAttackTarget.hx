@@ -66,7 +66,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
         super.preHitResultUpdate(atk);
         if (atk.hitResult != HitResult.Miss) {
             var parent2: en.Mob = this.parent;
-            var threshold: Float = Const.scaleMobLifeToTier(cast 5, Std.int((parent2.brutalityTier + parent2.survivalTier + parent2.tacticTier) / 3.0));
+            var threshold: Float = Const.scaleMobLifeToTier(5.0, Std.int((parent2.brutalityTier + parent2.survivalTier + parent2.tacticTier) / 3.0));
             if (this.parent.affects[23].length > 0 && !atk.hasTag(13) && atk.dmgType != DamageType.ExtraDamage && (threshold < atk.finalDmg || atk.dmgType == DamageType.Fire) && atk.dmgType != DamageType.Poison && atk.dmgType != DamageType.Bleed && atk.dmgType != DamageType.Frost && (!this.parent.hasReceivedAffix("StrongIce") || Math.random() < cast((cast Data.affix.byId.get("StrongIce") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct, Float))) {
                 this.parent.removeAllAffects(23);
                 var hero: en.Hero;
@@ -77,6 +77,10 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                     var propsPower: Dynamic;
                     propsPower = inf.props.power;
                     var var101: Float;
+                    var var34: libs.Rand;
+                    var34 = null;
+                    var var99: Bool;
+                    var99 = false;
                     if (propsPower == null) {
                         var101 = 0.0;
                     } else {
@@ -87,56 +91,43 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                                 var101 = cast(propsPower, Float);
                             case TBool:
                                 var101 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                            case TClass(var40):
-                                if (var40 != hl.types.ArrayBase) {
-                                    if (var40 != String) {
-                                        var101 = 0.0;
+                            case TClass(Array):
+                                var var43: Array<Float>;
+                                var43 = propsPower;
+                                if (var43.length == 1) {
+                                    if (var99 || Cdb.NO_RANDOM) {
+                                        var101 = var43[0];
                                     } else {
-                                        var var53: String = (propsPower == null ? null : Std.string(propsPower));
-                                        var101 = cast(Std.parseInt("0x" + var53.substr(1, 999)), Int);
+                                        var var117: Float = var43[0];
+                                        var var46: Float;
+                                        if (var34 == null) {
+                                            var46 = 0.9 + Math.random() * 0.20000000000000007;
+                                        } else {
+                                            var var127: Float = (var34.seed * 16807.0) % 2147483647.0;
+                                            var34.seed = var127;
+                                            var46 = 0.9 + ((Std.int(var127) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        }
+                                        var var139: Float = var117 * var46;
+                                        var101 = (Type.typeof(var43[0]) == Type.ValueType.TInt ? Std.int((var139 > 0.0 ? var139 + 0.5 : (var139 < 0.0 ? var139 - 0.5 : 0.0))) : var139);
                                     }
                                 } else {
-                                    var var43: Array<Float>;
-                                    var43 = propsPower;
-                                    if (var43.length == 1) {
-                                        if (!false && !Cdb.NO_RANDOM) {
-                                            var var117: Float;
-                                            var117 = var43[0];
-                                            var var46: Float;
-                                            if (null == null) {
-                                                var46 = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                var var127: Float;
-                                                var127 = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = var127;
-                                                var46 = 0.9 + ((Std.int(var127) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var var139: Float;
-                                            var139 = var117 * var46;
-                                            var var152: Float = (Type.typeof(var43[0]) == Type.ValueType.TInt ? Std.int((var139 > 0.0 ? var139 + 0.5 : (var139 < 0.0 ? var139 - 0.5 : 0.0))) : var139);
-                                            var101 = var152;
-                                        } else {
-                                            var101 = var43[0];
-                                        }
+                                    if (var99) {
+                                        var101 = (var43[0] + var43[1]) * 0.5;
                                     } else {
-                                        if (false) {
-                                            var101 = (var43[0] + var43[1]) * 0.5;
+                                        if (var34 == null) {
+                                            var var170: Float = var43[0];
+                                            var var176: Float = var43[1];
+                                            var101 = var170 + Math.random() * (var176 - var170);
                                         } else {
-                                            if (null == null) {
-                                                var var170: Float;
-                                                var170 = var43[0];
-                                                var101 = var170 + Math.random() * (var43[1] - var170);
-                                            } else {
-                                                var var186: Float;
-                                                var186 = var43[0];
-                                                var var194: Float;
-                                                var194 = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = var194;
-                                                var101 = var186 + ((Std.int(var194) & 1073741823) : Int) % 10007 / 10007.0 * (var43[1] - var186);
-                                            }
+                                            var var186: Float = var43[0];
+                                            var var194: Float = (var34.seed * 16807.0) % 2147483647.0;
+                                            var34.seed = var194;
+                                            var101 = var186 + ((Std.int(var194) & 1073741823) : Int) % 10007 / 10007.0 * (var43[1] - var186);
                                         }
                                     }
                                 }
+                            case TClass(String):
+                                var101 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                             default:
                                 var101 = 0.0;
                         }

@@ -10142,221 +10142,175 @@ import ui.hud.MiniMap;
         this.teamMob = (cast __ctx.getRef(tool.Team, tool.Team.__clid) : tool.Team);
         this.teamProp = (cast __ctx.getRef(tool.Team, tool.Team.__clid) : tool.Team);
         this.boss = (cast __ctx.getRef(en.mob.Boss, en.mob.Boss.__clid) : en.mob.Boss);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var var92: Int = input2.get(__ctx.inPos++);
-        if (var92 == 128) {
-            var92 = __ctx.input.getInt32(__ctx.inPos);
+        var v1: Int = __ctx.input.get(__ctx.inPos++);
+        if (v1 == 128) {
+            v1 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        this.nbTotalMobs = var92;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var var103: Int = input3.get(__ctx.inPos++);
-        if (var103 == 128) {
-            var103 = __ctx.input.getInt32(__ctx.inPos);
+        this.nbTotalMobs = v1;
+        var v2: Int = __ctx.input.get(__ctx.inPos++);
+        if (v2 == 128) {
+            v2 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        this.nbMobsLeft = var103;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var var114: Int = input4.get(__ctx.inPos++);
-        if (var114 == 128) {
-            var114 = __ctx.input.getInt32(__ctx.inPos);
+        this.nbMobsLeft = v2;
+        var n3: Int = __ctx.input.get(__ctx.inPos++);
+        if (n3 == 128) {
+            n3 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var24: Array<Entity>;
-        if (var114 == 0) {
-            var24 = null;
-        } else {
-            var24 = ([] : Array<Entity>);
-            var var125: Int = var114 - 1;
-            for (var27 in 0...var125) {
-                var e0: Entity;
-                e0 = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-                var24[var27] = e0;
+        var len3: Int = n3;
+        this.savedEntities = if (n3 == 0) null else {
+            len3--;
+            var a3: Array<Entity> = ([] : Array<Entity>);
+            for (i in 0...len3) {
+                var e3: Entity = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
+                a3[i] = e3;
             }
-        }
-        this.savedEntities = var24;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var var132: Int = input5.get(__ctx.inPos++);
-        if (var132 == 128) {
-            var132 = __ctx.input.getInt32(__ctx.inPos);
+            a3;
+        };
+        var v4: Int = __ctx.input.get(__ctx.inPos++);
+        if (v4 == 128) {
+            v4 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        this.nbTeleportOpened = var132;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var var144: Int = input6.get(__ctx.inPos++);
-        if (var144 == 128) {
-            var144 = __ctx.input.getInt32(__ctx.inPos);
+        this.nbTeleportOpened = v4;
+        var n5: Int = __ctx.input.get(__ctx.inPos++);
+        if (n5 == 128) {
+            n5 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var154: Array<LoreManager>;
-        if (var144 == 0) {
-            var154 = null;
-        } else {
-            var154 = ([] : Array<LoreManager>);
-            var var160: Int = var144 - 1;
-            for (var161 in 0...var160) {
-                var e01: LoreManager;
-                e01 = (cast __ctx.getRef(LoreManager, LoreManager.__clid) : LoreManager);
-                var154[var161] = e01;
+        var len5: Int = n5;
+        this.loreManagers = if (n5 == 0) null else {
+            len5--;
+            var a5: Array<LoreManager> = ([] : Array<LoreManager>);
+            for (i in 0...len5) {
+                var e5: LoreManager = (cast __ctx.getRef(LoreManager, LoreManager.__clid) : LoreManager);
+                a5[i] = e5;
             }
-        }
-        this.loreManagers = var154;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var var169: Int = input7.get(__ctx.inPos++);
-        if (var169 == 128) {
-            var169 = __ctx.input.getInt32(__ctx.inPos);
+            a5;
+        };
+        var n6: Int = __ctx.input.get(__ctx.inPos++);
+        if (n6 == 128) {
+            n6 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var23: Array<tool.LevelAreaAffect>;
-        if (var169 == 0) {
-            var23 = null;
-        } else {
-            var var180: Int = var169 - 1;
-            var var184: Array<tool.LevelAreaAffect> = ([] : Array<tool.LevelAreaAffect>);
-            if (var180 > 0) {
-                var184[var180 - 1] = cast null;
+        var len6: Int = n6;
+        this.areaAffects = if (n6 == 0) null else {
+            len6--;
+            var a6: Array<tool.LevelAreaAffect> = ([] : Array<tool.LevelAreaAffect>);
+            if (len6 > 0) {
+                a6[len6 - 1] = cast null;
             }
-            for (var193 in 0...var180) {
-                var e02: tool.LevelAreaAffect;
-                e02 = (cast __ctx.getRef(tool.LevelAreaAffect, tool.LevelAreaAffect.__clid) : tool.LevelAreaAffect);
-                var184[var193] = e02;
+            var arr6: Array<tool.LevelAreaAffect> = a6;
+            for (i in 0...len6) {
+                var e6: tool.LevelAreaAffect = (cast __ctx.getRef(tool.LevelAreaAffect, tool.LevelAreaAffect.__clid) : tool.LevelAreaAffect);
+                arr6[i] = e6;
             }
-            var23 = var184;
-        }
-        this.areaAffects = var23;
+            arr6;
+        };
         this.from = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
-        var input8: haxe.io.Bytes = __ctx.input;
-        var var204: Int = input8.get(__ctx.inPos++);
-        if (var204 == 128) {
-            var204 = __ctx.input.getInt32(__ctx.inPos);
+        var v7: Int = __ctx.input.get(__ctx.inPos++);
+        if (v7 == 128) {
+            v7 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        this.lastHeroCX = var204;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var var216: Int = input9.get(__ctx.inPos++);
-        if (var216 == 128) {
-            var216 = __ctx.input.getInt32(__ctx.inPos);
+        this.lastHeroCX = v7;
+        var v8: Int = __ctx.input.get(__ctx.inPos++);
+        if (v8 == 128) {
+            v8 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        this.lastHeroCY = var216;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var var228: Int = input10.get(__ctx.inPos++);
-        if (var228 == 128) {
-            var228 = __ctx.input.getInt32(__ctx.inPos);
+        this.lastHeroCY = v8;
+        var n9: Int = __ctx.input.get(__ctx.inPos++);
+        if (n9 == 128) {
+            n9 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var238: Array<Power>;
-        if (var228 == 0) {
-            var238 = null;
-        } else {
-            var238 = ([] : Array<Power>);
-            var var244: Int = var228 - 1;
-            for (var245 in 0...var244) {
-                var e03: Power;
-                e03 = (cast __ctx.getRef(Power, Power.__clid) : Power);
-                var238[var245] = e03;
+        var len9: Int = n9;
+        this.powers = if (n9 == 0) null else {
+            len9--;
+            var a9: Array<Power> = ([] : Array<Power>);
+            for (i in 0...len9) {
+                var e9: Power = (cast __ctx.getRef(Power, Power.__clid) : Power);
+                a9[i] = e9;
             }
-        }
-        this.powers = var238;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var var252: Int = input11.get(__ctx.inPos++);
-        if (var252 == 128) {
-            var252 = __ctx.input.getInt32(__ctx.inPos);
+            a9;
+        };
+        var n10: Int = __ctx.input.get(__ctx.inPos++);
+        if (n10 == 128) {
+            n10 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var262: Array<{ var cx: Int; var cy: Int; var k: LootType; var t: Float; }>;
-        if (var252 == 0) {
-            var262 = null;
-        } else {
-            var262 = ([] : Array<{ var cx: Int; var cy: Int; var k: LootType; var t: Float; }>);
-            var var268: Int = var252 - 1;
-            for (var269 in 0...var268) {
-                var input12: haxe.io.Bytes;
-                input12 = __ctx.input;
-                var var274: Int;
-                var274 = input12.get(__ctx.inPos++);
-                if (var274 == 128) {
-                    var274 = __ctx.input.getInt32(__ctx.inPos);
+        var len10: Int = n10;
+        this.newLoots = if (n10 == 0) null else {
+            len10--;
+            var a10: Array<{ var cx: Int; var cy: Int; var k: LootType; var t: Float; }> = ([] : Array<{ var cx: Int; var cy: Int; var k: LootType; var t: Float; }>);
+            for (i in 0...len10) {
+                var n11: Int = __ctx.input.get(__ctx.inPos++);
+                if (n11 == 128) {
+                    n11 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                var e04: { var cx: Int; var cy: Int; var k: LootType; var t: Float; };
-                if (var274 == 0) {
-                    e04 = null;
-                } else {
-                    var var53: LootType;
-                    var53 = null;
-                    var input13: haxe.io.Bytes;
-                    input13 = __ctx.input;
-                    var var287: Int;
-                    var287 = input13.get(__ctx.inPos++);
-                    if (var287 == 128) {
-                        var287 = __ctx.input.getInt32(__ctx.inPos);
+                var bits: Int = n11;
+                var e11: { var cx: Int; var cy: Int; var k: LootType; var t: Float; } = if (n11 == 0) null else {
+                    bits--;
+                    var k: LootType = null;
+                    var cx: Int = __ctx.input.get(__ctx.inPos++);
+                    if (cx == 128) {
+                        cx = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                    var input14: haxe.io.Bytes;
-                    input14 = __ctx.input;
-                    var var297: Int;
-                    var297 = input14.get(__ctx.inPos++);
-                    if (var297 == 128) {
-                        var297 = __ctx.input.getInt32(__ctx.inPos);
+                    var cy: Int = __ctx.input.get(__ctx.inPos++);
+                    if (cy == 128) {
+                        cy = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                    if (var274 - 1 & 1 != 0) {
-                        var53 = hxbit.enumSer.Macros.LootType.doUnserialize(__ctx);
+                    if (bits & 1 != 0) {
+                        k = hxbit.enumSer.Macros.LootType.doUnserialize(__ctx);
                     }
-                    var float: Float;
-                    float = __ctx.input.getFloat(__ctx.inPos);
+                    var t: Float = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
-                    e04 = { cx: var287, cy: var297, k: var53, t: float };
-                }
-                var262[var269] = e04;
+                    { cx: cx, cy: cy, k: k, t: t };
+                };
+                a10[i] = e11;
             }
-        }
-        this.newLoots = var262;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var var317: Int = input15.get(__ctx.inPos++);
-        if (var317 == 128) {
-            var317 = __ctx.input.getInt32(__ctx.inPos);
+            a10;
+        };
+        var n12: Int = __ctx.input.get(__ctx.inPos++);
+        if (n12 == 128) {
+            n12 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var60: haxe.io.Bytes;
-        if (var317 == 0) {
-            var60 = null;
-        } else {
-            var60 = __ctx.input.sub(__ctx.inPos, var317 - 1);
-            __ctx.inPos += var317 - 1;
-        }
-        this.mapFow = var60;
+        var len12: Int = n12;
+        this.mapFow = if (n12 == 0) null else {
+            len12--;
+            var bytes: haxe.io.Bytes = __ctx.input.sub(__ctx.inPos, len12);
+            __ctx.inPos += len12;
+            bytes;
+        };
         this.slm = (cast __ctx.getRef(pr.ChallengeManager, pr.ChallengeManager.__clid) : pr.ChallengeManager);
-        var input16: haxe.io.Bytes = __ctx.input;
-        this.isSecret = input16.get(__ctx.inPos++) != 0;
-        var input17: haxe.io.Bytes = __ctx.input;
-        this.activated = input17.get(__ctx.inPos++) != 0;
+        this.isSecret = __ctx.input.get(__ctx.inPos++) != 0;
+        this.activated = __ctx.input.get(__ctx.inPos++) != 0;
         this.atManager = (cast __ctx.getRef(pr.AncientTempleManager, pr.AncientTempleManager.__clid) : pr.AncientTempleManager);
         this.viewport = (cast __ctx.getRef(Viewport, Viewport.__clid) : Viewport);
-        var input18: haxe.io.Bytes = __ctx.input;
-        var var355: Int = input18.get(__ctx.inPos++);
-        if (var355 == 128) {
-            var355 = __ctx.input.getInt32(__ctx.inPos);
+        var n13: Int = __ctx.input.get(__ctx.inPos++);
+        if (n13 == 128) {
+            n13 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var365: Array<tool.CRect>;
-        if (var355 == 0) {
-            var365 = null;
-        } else {
-            var365 = ([] : Array<tool.CRect>);
-            var var371: Int = var355 - 1;
-            for (var372 in 0...var371) {
-                var e05: tool.CRect;
-                e05 = (cast __ctx.getRef(tool.CRect, tool.CRect.__clid) : tool.CRect);
-                var365[var372] = e05;
+        var len13: Int = n13;
+        this.localViewportLimits = if (n13 == 0) null else {
+            len13--;
+            var a13: Array<tool.CRect> = ([] : Array<tool.CRect>);
+            for (i in 0...len13) {
+                var e13: tool.CRect = (cast __ctx.getRef(tool.CRect, tool.CRect.__clid) : tool.CRect);
+                a13[i] = e13;
             }
-        }
-        this.localViewportLimits = var365;
-        var input19: haxe.io.Bytes = __ctx.input;
-        this.isSubLevel = input19.get(__ctx.inPos++) != 0;
-        var input20: haxe.io.Bytes = __ctx.input;
-        this.isCursed = input20.get(__ctx.inPos++) != 0;
+            a13;
+        };
+        this.isSubLevel = __ctx.input.get(__ctx.inPos++) != 0;
+        this.isCursed = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
 

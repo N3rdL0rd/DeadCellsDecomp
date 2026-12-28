@@ -122,6 +122,11 @@ class Door extends en.Interactive {
     }
 
     public function updateDoorSkin(): Void {
+        inline function clamp(f: Float): Float {
+            var min: Float = 0.0;
+            var max: Float = 1.0;
+            return f < min ? min : (f > max ? max : f);
+        }
         this.gradient.set_visible(this.spr.visible && this.life > 0);
         this.face.set_visible(this.side.set_visible(this.hinge.set_visible(this.spr.visible)));
         if (!this.occlusion.destroyed) {
@@ -131,52 +136,16 @@ class Door extends en.Interactive {
             this.darkColorsApplied = true;
             var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
             var w2: Float = scrollerFogColor.w;
-            var var16: Float;
-            if (w2 < 0.0) {
-                var16 = 0.0;
-            } else {
-                if (w2 > 1.0) {
-                    var16 = 1.0;
-                } else {
-                    var16 = w2;
-                }
-            }
+            var var16: Float = clamp(w2);
             var var110: Int = Std.int(var16 * 255.0 + 0.499) << 24;
             var x2: Float = scrollerFogColor.x;
-            var var20: Float;
-            if (x2 < 0.0) {
-                var20 = 0.0;
-            } else {
-                if (x2 > 1.0) {
-                    var20 = 1.0;
-                } else {
-                    var20 = x2;
-                }
-            }
+            var var20: Float = clamp(x2);
             var var116: Int = var110 | Std.int(var20 * 255.0 + 0.499) << 16;
             var y2: Float = scrollerFogColor.y;
-            var var26: Float;
-            if (y2 < 0.0) {
-                var26 = 0.0;
-            } else {
-                if (y2 > 1.0) {
-                    var26 = 1.0;
-                } else {
-                    var26 = y2;
-                }
-            }
+            var var26: Float = clamp(y2);
             var var123: Int = var116 | Std.int(var26 * 255.0 + 0.499) << 8;
             var z2: Float = scrollerFogColor.z;
-            var var31: Float;
-            if (z2 < 0.0) {
-                var31 = 0.0;
-            } else {
-                if (z2 > 1.0) {
-                    var31 = 1.0;
-                } else {
-                    var31 = z2;
-                }
-            }
+            var var31: Float = clamp(z2);
             var var131: Int = var123 | Std.int(var31 * 255.0 + 0.499) & 16777215;
             var var140: Float = (var131 >> 16 & 255) / 255.0;
             var var142: Float = (var131 >> 8 & 255) / 255.0;
@@ -230,62 +199,51 @@ class Door extends en.Interactive {
                     var41 -= 1.0;
                 }
             }
-            var var184: Int;
-            var var185: Int;
-            var var186: Int;
+            var v: Float = 0.1;
+            var r: Int = 0;
+            var g: Int = 0;
+            var b: Int = 0;
+            var rf: Float = 0.0;
+            var gf: Float = 0.0;
+            var bf: Float = 0.0;
             if (var42 == 0.0) {
-                var var51: Int;
-                var51 = Math.round(0.1 * 255.0);
-                var184 = var51;
-                var185 = var51;
-                var186 = var51;
+                r = g = b = Math.round(v * 255.0);
             } else {
-                var var188: Float;
-                var188 = var41 * 6.0;
-                var var189: Int;
-                var189 = Math.floor(var41 * 6.0);
-                var var191: Float;
-                var191 = 0.1 * (1.0 - var42);
-                var var193: Float;
-                var193 = 0.1 * (1.0 - var42 * (var188 - var189));
-                var var199: Float;
-                var199 = 0.1 * (1.0 - var42 * (1.0 - (var188 - var189)));
-                var var201: Float;
-                var var202: Float;
-                var var203: Float;
-                if (var189 != 0 && var189 != 6) {
-                    switch (var189) {
-                        case 1:
-                            var201 = var193;
-                            var202 = 0.1;
-                            var203 = var191;
-                        case 2:
-                            var201 = var191;
-                            var202 = 0.1;
-                            var203 = var199;
-                        case 3:
-                            var201 = var191;
-                            var202 = var193;
-                            var203 = 0.1;
-                        case 4:
-                            var201 = var199;
-                            var202 = var191;
-                            var203 = 0.1;
-                        default:
-                            var201 = 0.1;
-                            var202 = var191;
-                            var203 = var193;
-                    }
+                var h6: Float = var41 * 6.0;
+                var sector: Int = Math.floor(var41 * 6.0);
+                var p: Float = v * (1.0 - var42);
+                var q: Float = v * (1.0 - var42 * (h6 - sector));
+                var t: Float = v * (1.0 - var42 * (1.0 - (h6 - sector)));
+                if (sector == 0 || sector == 6) {
+                    rf = v;
+                    gf = t;
+                    bf = p;
+                } else if (sector == 1) {
+                    rf = q;
+                    gf = v;
+                    bf = p;
+                } else if (sector == 2) {
+                    rf = p;
+                    gf = v;
+                    bf = t;
+                } else if (sector == 3) {
+                    rf = p;
+                    gf = q;
+                    bf = v;
+                } else if (sector == 4) {
+                    rf = t;
+                    gf = p;
+                    bf = v;
                 } else {
-                    var201 = 0.1;
-                    var202 = var199;
-                    var203 = var191;
+                    rf = v;
+                    gf = p;
+                    bf = q;
                 }
-                var186 = Math.round(var201 * 255.0);
-                var185 = Math.round(var202 * 255.0);
-                var184 = Math.round(var203 * 255.0);
+                r = Math.round(rf * 255.0);
+                g = Math.round(gf * 255.0);
+                b = Math.round(bf * 255.0);
             }
-            var dark: Int = var186 << 16 | var185 << 8 | var184;
+            var dark: Int = r << 16 | g << 8 | b;
             var var61: Null<Float> = 0.7;
             var var62: Null<Float> = null;
             if (var61 == null) {

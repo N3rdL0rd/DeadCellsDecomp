@@ -89,7 +89,8 @@ class CollectorPanel extends Process {
         }
         this.title = Assets.makeMedievalText(titleText, null, this.mainFlow, null);
         var mainFlow2: FlowBox = this.mainFlow;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth0: Null<Bool> = null;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (mainFlow2 != null) {
             mainFlow2.addChild(hSprite);
         }
@@ -98,14 +99,14 @@ class CollectorPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
         this.separator = hSprite;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey: String = "co_alphaLine";
+        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         this.separator.alpha = cast(v02, Float);
         this.subFlow = new h2d.Flow(this.mainFlow);
@@ -142,11 +143,7 @@ class CollectorPanel extends Process {
         var var77: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
         var var218: String = (this.filterEntries ? Lang.t.get("Afficher objets débloqués", null) : Lang.t.get("Masquer objets débloqués", null));
         var get2: String = Lang.t.get("Retour", null);
-        var var228: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-        var228[0] = cast var77;
-        var228[1] = cast { acts: [21], label: var218, cond: (null : (Void -> Bool)) };
-        var228[2] = cast { acts: [16], label: get2, cond: (null : (Void -> Bool)) };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var228));
+        super.createControlLabel(cast ([cast var77, { acts: [21], label: var218, cond: (null : (Void -> Bool)) }, { acts: [16], label: get2, cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         var mainFlow3: FlowBox = this.mainFlow;
         var var260: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         mainFlow3.posChanged = true;
@@ -158,13 +155,11 @@ class CollectorPanel extends Process {
         
         
 
-        var mainFlowY: Float = this.mainFlow.y;
-        var var272: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.mainFlow.y; }, function(_setV: Dynamic) {
         var arg0MainFlow: FlowBox = this.mainFlow;
         arg0MainFlow.posChanged = true;
         arg0MainFlow.y = cast(_setV, Float);
-    }, null, mainFlowY + var272, TType.TBurnIn, 150.0);
+    }, null, this.mainFlow.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
         
         var arg0Tw: Tweenie = this.tw;
@@ -174,7 +169,7 @@ class CollectorPanel extends Process {
 
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
-        this.toHighlight = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
+        this.toHighlight = [];
         for (b in pr.Game.ME.hero.blueprints) {
             var i: Int;
             i = this.metaList.getIndex(b);
@@ -3815,6 +3810,22 @@ class MetaList extends h2d.Flow {
     }
 
     public function onResize(): Void {
+        inline function setPos(o: UIBox, x: Float, y: Float): Void {
+            o.posChanged = true;
+            o.x = x;
+            o.posChanged = true;
+            o.y = y;
+        }
+        inline function setSliderPos(o: HSprite, x: Float, y: Float): Void {
+            o.posChanged = true;
+            o.x = x;
+            o.posChanged = true;
+            o.y = y;
+        }
+        inline function setY(o: Text, v: Float): Void {
+            o.posChanged = true;
+            o.y = v;
+        }
         super.set_minWidth(super.set_maxWidth(this.parentFlow.get_innerWidth()));
         super.set_minHeight(super.set_maxHeight(this.parentFlow.get_innerHeight()));
         this.listMask.width = super.get_innerWidth();
@@ -3824,11 +3835,7 @@ class MetaList extends h2d.Flow {
         this.boxScroller.onResize(Std.int(Main.ME.pixelScale * 10.0), this.listMask.height * 0.9);
         var boxScroller3: UIBox = this.boxScroller;
         var boxScroller2: UIBox = this.boxScroller;
-        var var106: Float = (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2) * 0.5;
-        boxScroller3.posChanged = true;
-        boxScroller3.x = var106;
-        boxScroller3.posChanged = true;
-        boxScroller3.y = this.listMask.height * 0.05;
+        setPos(boxScroller3, (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2) * 0.5, this.listMask.height * 0.05);
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale2: Float = Main.ME.pixelScale;
         sliderScroller2.posChanged = true;
@@ -3842,11 +3849,7 @@ class MetaList extends h2d.Flow {
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller5: UIBox = this.boxScroller;
         var var25: Float = boxScroller5.hei + Std.int(boxScroller5.padV * boxScroller5.get_pixelScale()) * 2;
-        var var151: Float = this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height);
-        sliderScroller3.posChanged = true;
-        sliderScroller3.x = var134;
-        sliderScroller3.posChanged = true;
-        sliderScroller3.y = boxScrollerY + var25 * -var151;
+                setSliderPos(sliderScroller3, var134, boxScrollerY + var25 * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height)));
         this.boxScroller.set_visible(this.sliderScroller.set_visible(this.listFlow.get_outerHeight() > this.listMask.height));
         var listFlow2: h2d.Flow = this.listFlow;
         var outerHeight: Int = this.listFlow.get_outerHeight();
@@ -3875,7 +3878,7 @@ class MetaList extends h2d.Flow {
         ownerSprite2.scaleY = var221;
         var ownerSprite3: HSprite = this.ownerSprite;
         var panelPixelOffset: Float = this.collectorNpc.getPanelPixelOffset();
-        var var231: Int = Std.int(Main.ME.pixelScale * panelPixelOffset);
+        var var231: Int = -Std.int(Main.ME.pixelScale * panelPixelOffset);
         var ownerSpriteScaleX: Float = this.ownerSprite.scaleX;
         var ownerSprite4: HSprite = this.ownerSprite;
         var var42: h2d.col.IPoint;
@@ -3888,11 +3891,13 @@ class MetaList extends h2d.Flow {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var42 = new h2d.col.IPoint();
-            if (!ownerSprite4.pivot.isUndefined && !ownerSprite4.pivot.usingFactor) {
+            var checkedPivot = ownerSprite4.pivot;
+            if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                 var42.x = -Std.int(ownerSprite4.pivot.coordX + realX2);
                 var42.y = -Std.int(ownerSprite4.pivot.coordY + realY2);
             } else {
-                if (!ownerSprite4.pivot.isUndefined && ownerSprite4.pivot.usingFactor) {
+                var checkedPivot2 = ownerSprite4.pivot;
+                if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                     var42.x = -Std.int(realWid2 * ownerSprite4.pivot.centerFactorX + realX2);
                     var42.y = -Std.int(realHei2 * ownerSprite4.pivot.centerFactorY + realY2);
                 }
@@ -3901,11 +3906,13 @@ class MetaList extends h2d.Flow {
             var rawTileWidth: Float = ownerSprite4.rawTile.width;
             var rawTileHeight: Float = ownerSprite4.rawTile.height;
             var42 = new h2d.col.IPoint();
-            if (!ownerSprite4.pivot.isUndefined && !ownerSprite4.pivot.usingFactor) {
+            var checkedPivot3 = ownerSprite4.pivot;
+            if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                 var42.x = -Std.int(ownerSprite4.pivot.coordX);
                 var42.y = -Std.int(ownerSprite4.pivot.coordY);
             } else {
-                if (!ownerSprite4.pivot.isUndefined && ownerSprite4.pivot.usingFactor) {
+                var checkedPivot4 = ownerSprite4.pivot;
+                if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                     var42.x = -Std.int(rawTileWidth * ownerSprite4.pivot.centerFactorX);
                     var42.y = -Std.int(rawTileHeight * ownerSprite4.pivot.centerFactorY);
                 }
@@ -3914,7 +3921,7 @@ class MetaList extends h2d.Flow {
         ownerSprite4.rawTile.dx = var42.x;
         ownerSprite4.rawTile.dy = var42.y;
         ownerSprite3.posChanged = true;
-        ownerSprite3.x = -var231 - ownerSpriteScaleX * ownerSprite4.rawTile.width * 0.5;
+        ownerSprite3.x = var231 - ownerSpriteScaleX * ownerSprite4.rawTile.width * 0.5;
         var ownerSprite5: HSprite = this.ownerSprite;
         ownerSprite5.posChanged = true;
         ownerSprite5.y = this.listMask.height >> 1;
@@ -3931,11 +3938,13 @@ class MetaList extends h2d.Flow {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var347 = new h2d.col.IPoint();
-            if (!ownerSprite6.pivot.isUndefined && !ownerSprite6.pivot.usingFactor) {
+            var checkedPivot5 = ownerSprite6.pivot;
+            if (!checkedPivot5.isUndefined && !checkedPivot5.usingFactor) {
                 var347.x = -Std.int(ownerSprite6.pivot.coordX + realX3);
                 var347.y = -Std.int(ownerSprite6.pivot.coordY + realY3);
             } else {
-                if (!ownerSprite6.pivot.isUndefined && ownerSprite6.pivot.usingFactor) {
+                var checkedPivot6 = ownerSprite6.pivot;
+                if (!checkedPivot6.isUndefined && checkedPivot6.usingFactor) {
                     var347.x = -Std.int(realWid3 * ownerSprite6.pivot.centerFactorX + realX3);
                     var347.y = -Std.int(realHei3 * ownerSprite6.pivot.centerFactorY + realY3);
                 }
@@ -3944,11 +3953,13 @@ class MetaList extends h2d.Flow {
             var rawTileWidth2: Float = ownerSprite6.rawTile.width;
             var rawTileHeight2: Float = ownerSprite6.rawTile.height;
             var347 = new h2d.col.IPoint();
-            if (!ownerSprite6.pivot.isUndefined && !ownerSprite6.pivot.usingFactor) {
+            var checkedPivot7 = ownerSprite6.pivot;
+            if (!checkedPivot7.isUndefined && !checkedPivot7.usingFactor) {
                 var347.x = -Std.int(ownerSprite6.pivot.coordX);
                 var347.y = -Std.int(ownerSprite6.pivot.coordY);
             } else {
-                if (!ownerSprite6.pivot.isUndefined && ownerSprite6.pivot.usingFactor) {
+                var checkedPivot8 = ownerSprite6.pivot;
+                if (!checkedPivot8.isUndefined && checkedPivot8.usingFactor) {
                     var347.x = -Std.int(rawTileWidth2 * ownerSprite6.pivot.centerFactorX);
                     var347.y = -Std.int(rawTileHeight2 * ownerSprite6.pivot.centerFactorY);
                 }
@@ -3960,14 +3971,11 @@ class MetaList extends h2d.Flow {
         emptyMessage2.posChanged = true;
         emptyMessage2.x = var428;
         var emptyMessage3: Text = this.emptyMessage;
-        emptyMessage3.maxWidthWanted = this.listMask.width - this.emptyMessage.x;
+        var emptyWidth: Float;
+        emptyWidth = this.listMask.width - this.emptyMessage.x;
+        emptyMessage3.maxWidthWanted = emptyWidth;
         emptyMessage3.onResize();
-        var emptyMessage4: Text = this.emptyMessage;
-        var listMaskHeight: Int = this.listMask.height;
-        var emptyMessage5: Text = this.emptyMessage;
-        var var444: Int = Std.int(emptyMessage5.get_textHeight() * emptyMessage5.scaleY);
-        emptyMessage4.posChanged = true;
-        emptyMessage4.y = listMaskHeight - var444 >> 1;
+        setY(this.emptyMessage, this.listMask.height - ({ var text: Text = this.emptyMessage; Std.int(text.get_textHeight() * text.scaleY); }) >> 1);
         if (this.nVisibleEntries != 0) {
             var itemTpl: ListEntry = this.entries[0];
             var selCursor2: h2d.TileGroup.ScaleGrid = this.selCursor;
@@ -3993,9 +4001,10 @@ class MetaList extends h2d.Flow {
             var511 = 0.0;
         } else {
             var var514: Float = this.time * 6.0;
-            var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var layoutKey: String = "co_blinkCursorSpeed";
+            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
+                throw "Castle - GUI : there is no float value for " + layoutKey;
             }
             var511 = 0.8 + 0.2 * Math.cos(var514 * cast(v02, Float));
         }
@@ -4005,7 +4014,12 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var35 = null;
         } else {
-            var var66: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            var var66: ListEntry;
+            if (this.entries[this.selIndex].visible == false) {
+                var66 = null;
+            } else {
+                var66 = this.entries[this.selIndex];
+            }
             var35 = var66;
         }
         var var67: Bool;
@@ -4014,7 +4028,12 @@ class MetaList extends h2d.Flow {
             if (this.entries.length == 0) {
                 var546 = null;
             } else {
-                var var68: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+                var var68: ListEntry;
+                if (this.entries[this.selIndex].visible == false) {
+                    var68 = null;
+                } else {
+                    var68 = this.entries[this.selIndex];
+                }
                 var546 = var68;
             }
             var67 = var546.visible;
@@ -4022,12 +4041,11 @@ class MetaList extends h2d.Flow {
             var67 = false;
         }
         if (var67) {
-            this.select(this.selIndex, true, true, null);
+            this.select(this.selIndex, true);
         } else {
-            var entriesLength: Int = this.entries.length;
-            for (i in 0...entriesLength) {
+            for (i in 0...this.entries.length) {
                 if (this.entries[i].visible) {
-                    this.select(i, true, true, null);
+                    this.select(i, true);
                     break;
                 }
             }

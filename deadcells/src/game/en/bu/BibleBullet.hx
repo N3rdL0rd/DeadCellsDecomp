@@ -261,27 +261,26 @@ class BibleBullet extends en.Bullet {
         var var9: Null<Int>;
         var var7: Entity;
         var var15: Bool;
-        if (var67) {
-            parent3 = this.parent;
-            var69 = false;
-            var9 = null;
-            var7 = parent3;
-            if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                var15 = false;
-            } else {
-                var var13: LevelMap = (parent3._level == null ? null : parent3._level.map);
-                var eCx: Int;
-                eCx = e.cx;
-                var eCy: Int;
-                eCy = e.cy;
-                var15 = var13.hasColl(eCx, eCy);
-            }
-        } else {
+        if (!var67) {
             return false;
         }
+        parent3 = this.parent;
+        var69 = false;
+        var9 = null;
+        var7 = parent3;
+        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
+            var var13: LevelMap = (parent3._level == null ? null : parent3._level.map);
+            var eCx: Int;
+            eCx = e.cx;
+            var eCy: Int;
+            eCy = e.cy;
+            var15 = var13.hasColl(eCx, eCy);
+        } else {
+            var15 = false;
+        }
         if (var15) {
-            if (!parent3.sightCheckCase(e.cx - 1, e.cy, false, null)) {
-                return parent3.sightCheckCase(e.cx + 1, e.cy, false, null);
+            if (!parent3.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
+                return parent3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             }
             return true;
         }
@@ -297,56 +296,15 @@ class BibleBullet extends en.Bullet {
             var var138: LevelMap = (parent3._level == null ? null : parent3._level.map);
             var var18: LevelMap;
             var var39: Bool;
-            if (var104 >= 0 && var104 < var138.wid && var115 >= 0 && var115 < var138.hei) {
-                if (var138.hasColl(var104, var115) && var138.collisions[var104 + var115 * var138.wid] & 4 == 0) {
-                    if (var69) {
-                        if (parent3._level == null) {
-                            var18 = null;
-                        } else {
-                            var18 = parent3._level.map;
-                        }
-                        if (var104 >= 0 && var104 < var18.wid && var115 >= 0 && var115 < var18.hei) {
-                            if (var18.collisions[var104 + var115 * var18.wid] & 8 != 0) {
-                                if (var18.hasColl(var104, var115 + 1)) {
-                                    var39 = var104 >= 0 && var104 < var18.wid && var115 - 1 >= 0 && var115 - 1 < var18.hei && var18.collisions[var104 + (var115 - 1) * var18.wid] & 512 != 0;
-                                } else {
-                                    var39 = true;
-                                }
-                            } else {
-                                var39 = false;
-                            }
-                        } else {
-                            var39 = false;
-                        }
-                    } else {
-                        var39 = false;
-                    }
-                } else {
-                    var39 = true;
-                }
-            } else {
+            if (!(var104 >= 0 && var104 < var138.wid && var115 >= 0 && var115 < var138.hei) || var138.hasColl(var104, var115) && var138.collisions[var104 + var115 * var138.wid] & 4 == 0) {
                 if (var69) {
-                    if (parent3._level == null) {
-                        var18 = null;
-                    } else {
-                        var18 = parent3._level.map;
-                    }
-                    if (var104 >= 0 && var104 < var18.wid && var115 >= 0 && var115 < var18.hei) {
-                        if (var18.collisions[var104 + var115 * var18.wid] & 8 != 0) {
-                            if (var18.hasColl(var104, var115 + 1)) {
-                                var39 = var104 >= 0 && var104 < var18.wid && var115 - 1 >= 0 && var115 - 1 < var18.hei && var18.collisions[var104 + (var115 - 1) * var18.wid] & 512 != 0;
-                            } else {
-                                var39 = true;
-                            }
-                        } else {
-                            var39 = false;
-                        }
-                    } else {
-                        var39 = false;
-                    }
+                    var18 = (parent3._level == null ? null : parent3._level.map);
+                    var39 = var104 >= 0 && var104 < var18.wid && var115 >= 0 && var115 < var18.hei && (var18.collisions[var104 + var115 * var18.wid] & 8 != 0 && (!(var18.hasColl(var104, var115 + 1)) || ({ var rtIndex = var115 - 1; var104 >= 0 && var104 < var18.wid && rtIndex >= 0 && rtIndex < var18.hei && var18.collisions[var104 + (rtIndex) * var18.wid] & 512 != 0; })));
                 } else {
                     var39 = false;
                 }
+            } else {
+                var39 = true;
             }
             var var42: Bool;
             if (!var39) {
@@ -370,56 +328,15 @@ class BibleBullet extends en.Bullet {
                 var var240: LevelMap = (parent3._level == null ? null : parent3._level.map);
                 var var37: LevelMap;
                 var var45: Bool;
-                if (var124 >= 0 && var124 < var240.wid && var135 >= 0 && var135 < var240.hei) {
-                    if (var240.hasColl(var124, var135) && var240.collisions[var124 + var135 * var240.wid] & 4 == 0) {
-                        if (var69) {
-                            if (parent3._level == null) {
-                                var37 = null;
-                            } else {
-                                var37 = parent3._level.map;
-                            }
-                            if (var124 >= 0 && var124 < var37.wid && var135 >= 0 && var135 < var37.hei) {
-                                if (var37.collisions[var124 + var135 * var37.wid] & 8 != 0) {
-                                    if (var37.hasColl(var124, var135 + 1)) {
-                                        var45 = var124 >= 0 && var124 < var37.wid && var135 - 1 >= 0 && var135 - 1 < var37.hei && var37.collisions[var124 + (var135 - 1) * var37.wid] & 512 != 0;
-                                    } else {
-                                        var45 = true;
-                                    }
-                                } else {
-                                    var45 = false;
-                                }
-                            } else {
-                                var45 = false;
-                            }
-                        } else {
-                            var45 = false;
-                        }
-                    } else {
-                        var45 = true;
-                    }
-                } else {
+                if (!(var124 >= 0 && var124 < var240.wid && var135 >= 0 && var135 < var240.hei) || var240.hasColl(var124, var135) && var240.collisions[var124 + var135 * var240.wid] & 4 == 0) {
                     if (var69) {
-                        if (parent3._level == null) {
-                            var37 = null;
-                        } else {
-                            var37 = parent3._level.map;
-                        }
-                        if (var124 >= 0 && var124 < var37.wid && var135 >= 0 && var135 < var37.hei) {
-                            if (var37.collisions[var124 + var135 * var37.wid] & 8 != 0) {
-                                if (var37.hasColl(var124, var135 + 1)) {
-                                    var45 = var124 >= 0 && var124 < var37.wid && var135 - 1 >= 0 && var135 - 1 < var37.hei && var37.collisions[var124 + (var135 - 1) * var37.wid] & 512 != 0;
-                                } else {
-                                    var45 = true;
-                                }
-                            } else {
-                                var45 = false;
-                            }
-                        } else {
-                            var45 = false;
-                        }
+                        var37 = (parent3._level == null ? null : parent3._level.map);
+                        var45 = var124 >= 0 && var124 < var37.wid && var135 >= 0 && var135 < var37.hei && (var37.collisions[var124 + var135 * var37.wid] & 8 != 0 && (!(var37.hasColl(var124, var135 + 1)) || ({ var rtIndex = var135 - 1; var124 >= 0 && var124 < var37.wid && rtIndex >= 0 && rtIndex < var37.hei && var37.collisions[var124 + (rtIndex) * var37.wid] & 512 != 0; })));
                     } else {
                         var45 = false;
                     }
+                } else {
+                    var45 = true;
                 }
                 var var46: Bool;
                 if (!var45) {
@@ -450,7 +367,7 @@ class BibleBullet extends en.Bullet {
             var var356: Int = (var353 < 0 ? -var353 : var353);
             var var358: Int = (var354 < 0 ? -var354 : var354);
             var var359: Bool = var356 > var358;
-            if (var356 > var358) {
+            if (var359) {
                 var136 = var115;
                 var31 = var104;
                 var32 = var135;
@@ -468,82 +385,25 @@ class BibleBullet extends en.Bullet {
             }
             var var362: Int = var32 - var136;
             var var363: Int = var33 - var31;
-            var var365: Int = Math.floor((var33 - var31 < 0 ? -var363 : var363));
+            var var365: Int = Math.floor(((var363 < 0 ? -var363 : var363) : Int));
             var var369: Int = Math.floor(var362 / 2.0);
             var var50: Int = var31;
             var var51: Int = (var31 < var33 ? 1 : -1);
             var var370: Bool = true;
             if (var359) {
-                var var53: Int;
-                var53 = var32 + 1;
-                for (var371 in var136...var53) {
+                for (var371 in var136...var32 + 1) {
                     var var373: LevelMap = (var7._level == null ? null : var7._level.map);
                     var var406: LevelMap;
                     var var59: Bool;
-                    if (var50 >= 0 && var50 < var373.wid && var371 >= 0 && var371 < var373.hei) {
-                        var var392: Bool;
-                        if (var50 >= 0 && var50 < var373.wid && var371 >= 0 && var371 < var373.hei) {
-                            var wid2: Int;
-                            wid2 = var373.wid;
-                            var392 = var373.collisions[var50 + var371 * var373.wid] & 1 != 0;
-                        } else {
-                            var392 = true;
-                        }
-                        if (var392) {
-                            var wid3: Int;
-                            wid3 = var373.wid;
-                            if (var373.collisions[var50 + var371 * var373.wid] & 4 == 0) {
-                                if (var69) {
-                                    if (var7._level == null) {
-                                        var406 = null;
-                                    } else {
-                                        var406 = var7._level.map;
-                                    }
-                                    if (var50 >= 0 && var50 < var406.wid && var371 >= 0 && var371 < var406.hei) {
-                                        if (var406.collisions[var50 + var371 * var406.wid] & 8 != 0) {
-                                            if (var406.hasColl(var50, var371 + 1)) {
-                                                var59 = var50 >= 0 && var50 < var406.wid && var371 - 1 >= 0 && var371 - 1 < var406.hei && var406.collisions[var50 + (var371 - 1) * var406.wid] & 512 != 0;
-                                            } else {
-                                                var59 = true;
-                                            }
-                                        } else {
-                                            var59 = false;
-                                        }
-                                    } else {
-                                        var59 = false;
-                                    }
-                                } else {
-                                    var59 = false;
-                                }
-                            } else {
-                                var59 = true;
-                            }
-                        } else {
-                            var59 = true;
-                        }
-                    } else {
+                    if (!(var50 >= 0 && var50 < var373.wid && var371 >= 0 && var371 < var373.hei) || (var50 >= 0 && var50 < var373.wid && var371 >= 0 && var371 < var373.hei ? var373.collisions[var50 + var371 * var373.wid] & 1 != 0 : true) && var373.collisions[var50 + var371 * var373.wid] & 4 == 0) {
                         if (var69) {
-                            if (var7._level == null) {
-                                var406 = null;
-                            } else {
-                                var406 = var7._level.map;
-                            }
-                            if (var50 >= 0 && var50 < var406.wid && var371 >= 0 && var371 < var406.hei) {
-                                if (var406.collisions[var50 + var371 * var406.wid] & 8 != 0) {
-                                    if (var406.hasColl(var50, var371 + 1)) {
-                                        var59 = var50 >= 0 && var50 < var406.wid && var371 - 1 >= 0 && var371 - 1 < var406.hei && var406.collisions[var50 + (var371 - 1) * var406.wid] & 512 != 0;
-                                    } else {
-                                        var59 = true;
-                                    }
-                                } else {
-                                    var59 = false;
-                                }
-                            } else {
-                                var59 = false;
-                            }
+                            var406 = (var7._level == null ? null : var7._level.map);
+                            var59 = var50 >= 0 && var50 < var406.wid && var371 >= 0 && var371 < var406.hei && (var406.collisions[var50 + var371 * var406.wid] & 8 != 0 && (!(var406.hasColl(var50, var371 + 1)) || ({ var rtIndex = var371 - 1; var50 >= 0 && var50 < var406.wid && rtIndex >= 0 && rtIndex < var406.hei && var406.collisions[var50 + (rtIndex) * var406.wid] & 512 != 0; })));
                         } else {
                             var59 = false;
                         }
+                    } else {
+                        var59 = true;
                     }
                     var var61: Bool;
                     if (!var59) {
@@ -551,7 +411,6 @@ class BibleBullet extends en.Bullet {
                         var var462: Int;
                         var462 = cast(var9, Int);
                         var wid4: Int;
-                        wid4 = var460.wid;
                         var var465: Int;
                         var465 = var50 + var371 * var460.wid;
                         if (var465 >= var460.fastSpots.length) {
@@ -577,76 +436,19 @@ class BibleBullet extends en.Bullet {
                     }
                 }
             } else {
-                var var486: Int;
-                var486 = var32 + 1;
-                for (var487 in var136...var486) {
+                for (var487 in var136...var32 + 1) {
                     var var489: LevelMap = (var7._level == null ? null : var7._level.map);
                     var var525: LevelMap;
                     var var580: Bool;
-                    if (var487 >= 0 && var487 < var489.wid && var50 >= 0 && var50 < var489.hei) {
-                        var var511: Bool;
-                        if (var487 >= 0 && var487 < var489.wid && var50 >= 0 && var50 < var489.hei) {
-                            var wid5: Int;
-                            wid5 = var489.wid;
-                            var511 = var489.collisions[var487 + var50 * var489.wid] & 1 != 0;
-                        } else {
-                            var511 = true;
-                        }
-                        if (var511) {
-                            var wid6: Int;
-                            wid6 = var489.wid;
-                            if (var489.collisions[var487 + var50 * var489.wid] & 4 == 0) {
-                                if (var69) {
-                                    if (var7._level == null) {
-                                        var525 = null;
-                                    } else {
-                                        var525 = var7._level.map;
-                                    }
-                                    if (var487 >= 0 && var487 < var525.wid && var50 >= 0 && var50 < var525.hei) {
-                                        if (var525.collisions[var487 + var50 * var525.wid] & 8 != 0) {
-                                            if (var525.hasColl(var487, var50 + 1)) {
-                                                var580 = var487 >= 0 && var487 < var525.wid && var50 - 1 >= 0 && var50 - 1 < var525.hei && var525.collisions[var487 + (var50 - 1) * var525.wid] & 512 != 0;
-                                            } else {
-                                                var580 = true;
-                                            }
-                                        } else {
-                                            var580 = false;
-                                        }
-                                    } else {
-                                        var580 = false;
-                                    }
-                                } else {
-                                    var580 = false;
-                                }
-                            } else {
-                                var580 = true;
-                            }
-                        } else {
-                            var580 = true;
-                        }
-                    } else {
+                    if (!(var487 >= 0 && var487 < var489.wid && var50 >= 0 && var50 < var489.hei) || (var487 >= 0 && var487 < var489.wid && var50 >= 0 && var50 < var489.hei ? var489.collisions[var487 + var50 * var489.wid] & 1 != 0 : true) && var489.collisions[var487 + var50 * var489.wid] & 4 == 0) {
                         if (var69) {
-                            if (var7._level == null) {
-                                var525 = null;
-                            } else {
-                                var525 = var7._level.map;
-                            }
-                            if (var487 >= 0 && var487 < var525.wid && var50 >= 0 && var50 < var525.hei) {
-                                if (var525.collisions[var487 + var50 * var525.wid] & 8 != 0) {
-                                    if (var525.hasColl(var487, var50 + 1)) {
-                                        var580 = var487 >= 0 && var487 < var525.wid && var50 - 1 >= 0 && var50 - 1 < var525.hei && var525.collisions[var487 + (var50 - 1) * var525.wid] & 512 != 0;
-                                    } else {
-                                        var580 = true;
-                                    }
-                                } else {
-                                    var580 = false;
-                                }
-                            } else {
-                                var580 = false;
-                            }
+                            var525 = (var7._level == null ? null : var7._level.map);
+                            var580 = var487 >= 0 && var487 < var525.wid && var50 >= 0 && var50 < var525.hei && (var525.collisions[var487 + var50 * var525.wid] & 8 != 0 && (!(var525.hasColl(var487, var50 + 1)) || ({ var rtIndex = var50 - 1; var487 >= 0 && var487 < var525.wid && rtIndex >= 0 && rtIndex < var525.hei && var525.collisions[var487 + (rtIndex) * var525.wid] & 512 != 0; })));
                         } else {
                             var580 = false;
                         }
+                    } else {
+                        var580 = true;
                     }
                     var var590: Bool;
                     if (!var580) {
@@ -654,7 +456,6 @@ class BibleBullet extends en.Bullet {
                         var var584: Int;
                         var584 = cast(var9, Int);
                         var wid7: Int;
-                        wid7 = var582.wid;
                         var var587: Int;
                         var587 = var487 + var50 * var582.wid;
                         if (var587 >= var582.fastSpots.length) {
@@ -689,16 +490,16 @@ class BibleBullet extends en.Bullet {
         var var62: ((Int, Int) -> Bool) = (var69 ? parent3.isPositionEmptyWithoutOneWay : parent3.isPositionEmpty);
         var var615: Int;
         var var617: Int;
-        if (var62(var104, var115) && var62(var124, var135)) {
+        if (!(var62(var104, var115) && var62(var124, var135))) {
+            return false;
+        } else {
             var var614: Int = var135 - var115;
             var615 = var124 - var104;
             var617 = (var614 < 0 ? -var614 : var614);
-        } else {
-            return false;
         }
         var var619: Int = (var615 < 0 ? -var615 : var615);
         var var620: Bool = var617 > var619;
-        if (var617 > var619) {
+        if (var620) {
             var607 = var115;
             var608 = var104;
             var609 = var135;
@@ -714,14 +515,13 @@ class BibleBullet extends en.Bullet {
         }
         var var623: Int = var609 - var607;
         var var624: Int = var610 - var608;
-        var var628: Int = Math.floor((var610 - var608 < 0 ? -var624 : var624));
+        var var628: Int = Math.floor(((var624 < 0 ? -var624 : var624) : Int));
         var var632: Int = Math.floor(var623 / 2.0);
         var var633: Int = var608;
         var var634: Int = (var608 < var610 ? 1 : -1);
         var var635: Bool = true;
         if (var620) {
-            var var638: Int = var609 + 1;
-            for (var639 in var607...var638) {
+            for (var639 in var607...var609 + 1) {
                 if (!var62(var633, var639)) {
                     var635 = false;
                     break;
@@ -735,8 +535,7 @@ class BibleBullet extends en.Bullet {
                 }
             }
         } else {
-            var var648: Int = var609 + 1;
-            for (var649 in var607...var648) {
+            for (var649 in var607...var609 + 1) {
                 if (!var62(var649, var633)) {
                     var635 = false;
                     break;

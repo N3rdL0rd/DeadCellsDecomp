@@ -51,37 +51,32 @@ class BossRushDoor extends en.Interactive {
         }
         this.fxLockFactor = this.lockFactor;
         var bossRushType2: String = this.bossRushType;
-        var var15: String;
         var spriteName: String;
         switch (bossRushType2) {
             case "custom":
-                var15 = "bossRushDoorCustom";
                 spriteName = "bossRushDoorCustom";
             case "longHard":
-                var15 = "bossRushDoorLongHard";
                 spriteName = "bossRushDoorLongHard";
             case "longSimple":
-                var15 = "bossRushDoorLongSimple";
                 spriteName = "bossRushDoorLongSimple";
             case "shortHard":
-                var15 = "bossRushDoorShortHard";
                 spriteName = "bossRushDoorShortHard";
             case "shortSimple":
-                var15 = "bossRushDoorShortSimple";
                 spriteName = "bossRushDoorShortSimple";
             default:
-                var15 = "smallDoorMetaBack";
                 spriteName = "smallDoorMetaBack";
         }
-        super.initSprite(this._level.slib, var15, 0.5, cast 1, layer, true, 0.85, this._level.norm);
+        super.initSprite(this._level.slib, spriteName, 0.5, cast 1, layer, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         var glowSpriteName: String = spriteName + "_glow";
         var slib2: SpriteLib = this._level.slib;
-        if (glowSpriteName != null && 0 >= 0 && slib2.groups.exists(glowSpriteName) && (slib2.groups.get(glowSpriteName) : LibGroup).frames.length > 0) {
+        var zero: Int = 0;
+        if (glowSpriteName != null && zero >= 0 && slib2.groups.exists(glowSpriteName) && (slib2.groups.get(glowSpriteName) : LibGroup).frames.length > zero) {
             var var107: Null<Int> = 0;
             var var109: Null<Float> = 0.5;
             var var111: Null<Float> = cast 1;
+            var rtSpriteSmooth49: Null<Bool> = null;
             var spr2: h2d.Object<Dynamic> = this.spr;
             if (var111 == null) {
                 var111 = 0.0;
@@ -101,8 +96,8 @@ class BossRushDoor extends en.Interactive {
             pivot2.centerFactorY = cast(var111, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (rtSpriteSmooth49 != null) {
+                hSprite.smooth = rtSpriteSmooth49;
             }
             this.glowSprite = hSprite;
         }
@@ -161,37 +156,39 @@ class BossRushDoor extends en.Interactive {
         var gadd2: HSpriteBE = this.gadd;
         gadd2.x = (this.cx + this.xr) * 24.0;
         gadd2.y = (this.cy + this.yr) * 24.0;
-        var gadd3: HSpriteBE = this.gadd;
-        var glowColor2: Int = this.glowColor;
-        var var189: Float = 16777215 >>> 16;
-        var var58: Float = var189 + ((((glowColor2 >>> 16 : UInt))) - var189) * 1.0;
-        gadd3.r = Std.int((var58 > 0.0 ? var58 + 0.5 : (var58 < 0.0 ? var58 - 0.5 : 0.0))) / 255.0;
-        var var207: Float = 16777215 >>> 8 & 255;
-        var var214: Float = var207 + ((((glowColor2 >>> 8 & 255 : UInt))) - var207) * 1.0;
-        gadd3.g = Std.int((var214 > 0.0 ? var214 + 0.5 : (var214 < 0.0 ? var214 - 0.5 : 0.0))) / 255.0;
-        var var226: Float = 16777215 & 255;
-        var var231: Float = var226 + (((glowColor2 & 255 : UInt)) - var226) * 1.0;
-        gadd3.b = Std.int((var231 > 0.0 ? var231 + 0.5 : (var231 < 0.0 ? var231 - 0.5 : 0.0))) / 255.0;
+        {
+            var gadd3: HSpriteBE = this.gadd;
+            var glowColor2: Int = this.glowColor;
+            var rtChannelWeight121: Float = 1.0;
+            var var189: Float = (((16777215 : UInt) >>> 16) : UInt);
+            gadd3.r = libs.MLib.round(var189 + (((glowColor2 >>> 16) : UInt) - var189) * rtChannelWeight121) / 255.0;
+            var var207: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            gadd3.g = libs.MLib.round(var207 + (((glowColor2 >>> 8 & 255) : UInt) - var207) * rtChannelWeight121) / 255.0;
+            var var226: Float = (((16777215 : UInt) & 255) : UInt);
+            gadd3.b = libs.MLib.round(var226 + (((glowColor2 & 255) : UInt) - var226) * rtChannelWeight121) / 255.0;
+        }
         this.gadd.a = 1.0;
         var var243: Null<Float> = 0.5;
         var var65: Null<Float> = cast 1;
+        var rtSpriteSmooth138: Null<Bool> = null;
+        var rtSpriteParent138: h2d.Object<Dynamic> = null;
         if (var65 == null) {
             var65 = 0.0;
         }
         if (var243 == null) {
             var243 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "exitGrid");
-        if (null != null) {
-            null.addChild(hSprite2);
+        var hSprite2: HSprite = new HSprite(Assets.common, "exitGrid", 0);
+        if (rtSpriteParent138 != null) {
+            rtSpriteParent138.addChild(hSprite2);
         }
         var pivot4: SpritePivot = hSprite2.pivot;
         pivot4.centerFactorX = cast(var243, Float);
         pivot4.centerFactorY = cast(var65, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (rtSpriteSmooth138 != null) {
+            hSprite2.smooth = rtSpriteSmooth138;
         }
         this.grid = hSprite2;
         this._level.scroller.addChildAt(this.grid, layer);

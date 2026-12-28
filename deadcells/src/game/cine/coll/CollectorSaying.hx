@@ -134,7 +134,10 @@ class CollectorSaying extends Pkg_ui_Process {
 
     public override function update(): Void {
         super.update();
-        if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
+        if (!(pr.Game.ME != null && !pr.Game.ME.destroyed)) {
+            this.destroyed = true;
+            return;
+        } else {
             if (!this.cd.fastCheck.exists(859832320) && !this.destroyed && !(this.charId >= this.chars.length - 1)) {
                 var speed: Float;
                 speed = 1.0;
@@ -149,13 +152,14 @@ class CollectorSaying extends Pkg_ui_Process {
                     var var66: Int;
                     var66 = this.chars[i];
                     if (var66 != 33 && var66 != 65281) {
-                        if (var66 != 46) {
+                        var shared46: Int = 46;
+                        if (var66 != shared46) {
                             if (var66 == 63 || var66 == 65311) {
                                 speed = 1.2;
                                 break;
                             }
                         } else {
-                            if (this.chars[i + 1] == 46) {
+                            if (this.chars[i + 1] == shared46) {
                                 speed = 0.6;
                                 break;
                             }
@@ -175,10 +179,7 @@ class CollectorSaying extends Pkg_ui_Process {
                 while (accu > 0.0) {
                     var last: Int;
                     last = Std.int(this.charId);
-                    var var91: Float;
-                    var91 = this.charId + (accu > 1.0 ? 1.0 : accu);
-                    this.charId = var91;
-                    if (Std.int(var91) != last) {
+                    if (Std.int(this.charId += (accu > 1.0 ? 1.0 : accu)) != last) {
                         var t: String;
                         t = this.cleanedText.substr(0, Std.int(this.charId) + 1);
                         for (tag in this.tags) {
@@ -226,7 +227,8 @@ class CollectorSaying extends Pkg_ui_Process {
                             var cd3: Cooldown;
                             cd3 = this.cd;
                             var var224: Float;
-                            cd3._setCd(859832320, (this.chars[Std.int(this.charId) + 1] == 46 || this.chars[Std.int(this.charId) + 1] == 65294 ? 0.2 : 0.3) * this.cd.baseFps, false, null);
+                            var cdFps: Cooldown = this.cd;
+                            cd3._setCd(859832320, ((this.chars[Std.int(this.charId) + 1] : Null<Int>) == 46 || (this.chars[Std.int(this.charId) + 1] : Null<Int>) == 65294 ? 0.2 : 0.3) * cdFps.baseFps, false, null);
                         }
                         if (c == 8230) {
                             var cd4: Cooldown;
@@ -240,8 +242,8 @@ class CollectorSaying extends Pkg_ui_Process {
                             var var330: Float;
                             cd5._setCd(859832320, 0.2 * this.cd.baseFps, false, null);
                         }
-                        if ((this.chars[Std.int(this.charId)] : Null<Int>) != null && (this.chars[Std.int(this.charId) + 1] : Null<Int>) != null && cast(this.chars[Std.int(this.charId)], Int) >= 65 && cast(this.chars[Std.int(this.charId)], Int) <= 90 && cast(this.chars[Std.int(this.charId) + 1], Int) >= 65 && cast(this.chars[Std.int(this.charId) + 1], Int) <= 90) {
-                            this.shake = (punct != 63 && punct != 33 ? 0.4 : 1.0);
+                        if ((this.chars[Std.int(this.charId)] : Null<Int>) != null && (this.chars[Std.int(this.charId) + 1] : Null<Int>) != null && cast((this.chars[Std.int(this.charId)] : Null<Int>), Int) >= 65 && cast((this.chars[Std.int(this.charId)] : Null<Int>), Int) <= 90 && cast((this.chars[Std.int(this.charId) + 1] : Null<Int>), Int) >= 65 && cast((this.chars[Std.int(this.charId) + 1] : Null<Int>), Int) <= 90) {
+                            this.shake = (punct == 63 || punct == 33 ? 1.0 : 0.4);
                         }
                         if (this.cd.fastCheck.exists(859832320)) {
                             accu = 0.0;
@@ -254,9 +256,6 @@ class CollectorSaying extends Pkg_ui_Process {
                     accu -= 1.0;
                 }
             }
-        } else {
-            this.destroyed = true;
-            return;
         }
     }
 

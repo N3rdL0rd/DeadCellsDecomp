@@ -440,21 +440,20 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         this.hero.removeAllAffects(61);
         var hero4: en.Hero = this.hero;
         hero4.dy *= 0.3;
-        var hero5: en.Hero = this.hero;
-        var hero2: en.Hero = this.hero;
-        this.hero.bdy = 0.0;
-        hero2.bdx = 0.0;
-        hero5.dx = 0.0;
+        this.hero.dx = this.hero.bdx = this.hero.bdy = 0.0;
         this.hero.removeAllAffects(45);
         this.hero.bump(0.0, 1.0, null);
         this.hero.disableRepellingForS(2.0, null);
         if (this.sfxEnabled) {
-            this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
-            var e: Event = this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/stomp_air.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var rtMotion854Target = this.hero._level.lAudio;
+            var rtMotion854Loader = hxd.Res.get_loader();
+            rtMotion854Target.playEvent(rtMotion854Loader.loadCache("sfx/hero/jump.wav", hxd.res.Sound), 0.5, null, null);
+            var rtMotion1009Target = this.hero._level.lAudio;
+            var rtMotion1009Loader = hxd.Res.get_loader();
+            var e: Event = rtMotion1009Target.playEvent(rtMotion1009Loader.loadCache("sfx/hero/stomp_air.wav", hxd.res.Sound), null, null, null);
             e.holdWhile(this.isDiving, false, 0.2, null);
         }
-        var var97: Int = this.heightIgnored + 1;
-        for (i in 0...var97) {
+        for (i in 0...this.heightIgnored + 1) {
             var map2: LevelMap;
             map2 = this.hero._level.map;
             var heroCx: Int;
@@ -468,8 +467,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                 }
             }
         }
-        var var123: Int = this.heightIgnored + 1;
-        for (i in 0...var123) {
+        for (i in 0...this.heightIgnored + 1) {
             var map3: LevelMap;
             map3 = this.hero._level.map;
             var heroCx2: Int;
@@ -480,7 +478,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             if (heroCx2 >= 0 && heroCx2 < map3.wid && var131 >= 0 && var131 < map3.hei) {
                 if (map3.collisions[heroCx2 + var131 * map3.wid] & 8 != 0) {
                     if (map3.hasColl(heroCx2, var131 + 1)) {
-                        var50 = heroCx2 >= 0 && heroCx2 < map3.wid && var131 - 1 >= 0 && var131 - 1 < map3.hei && map3.collisions[heroCx2 + (var131 - 1) * map3.wid] & 512 != 0;
+                        var50 = ({ var probeY: Int = var131 - 1; heroCx2 >= 0 && heroCx2 < map3.wid && probeY >= 0 && probeY < map3.hei && map3.collisions[heroCx2 + probeY * map3.wid] & 512 != 0; });
                     } else {
                         var50 = true;
                     }

@@ -377,18 +377,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function initGfx(): Void {
         var var19: User;
         var var154: User;
-        var get11: SpriteLib;
-        var var164: Null<Float>;
-        var var166: Null<Float>;
-        var spr2: h2d.Object<Dynamic>;
-        var hSprite10: HSprite;
-        var pivot2: SpritePivot;
-        var get2: SpriteLib;
-        var var183: Null<Float>;
-        var var30: Null<Float>;
-        var spr3: h2d.Object<Dynamic>;
-        var hSprite11: HSprite;
-        var pivot3: SpritePivot;
         var var136: h2d.col.IPoint;
         super.initGfx();
         super.set_easeSpritePos(true);
@@ -409,50 +397,52 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var154 = this._level.game.user;
                 }
                 if (!var154.itemMeta.hasPermanentItem("BossRune5")) {
-                    get11 = Assets.lib.get("atlas/giant.atlas");
-                    var164 = 0.5;
-                    var166 = 0.75;
-                    spr2 = this.spr;
+                    var get11: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+                    var var164: Null<Float> = 0.5;
+                    var var166: Null<Float> = 0.75;
+                    var rtSpriteSmooth33: Null<Bool> = null;
+                    var spr2: h2d.Object<Dynamic> = this.spr;
                     if (var166 == null) {
                         var166 = 0.0;
                     }
                     if (var164 == null) {
                         var164 = 0.0;
                     }
-                    hSprite10 = new HSprite(get11, "rubyLeft", 0, null);
+                    var hSprite10: HSprite = new HSprite(get11, "rubyLeft", 0, null);
                     if (spr2 != null) {
                         spr2.addChild(hSprite10);
                     }
-                    pivot2 = hSprite10.pivot;
+                    var pivot2: SpritePivot = hSprite10.pivot;
                     pivot2.centerFactorX = cast(var164, Float);
                     pivot2.centerFactorY = cast(var166, Float);
                     pivot2.usingFactor = true;
                     pivot2.isUndefined = false;
-                    if (null != null) {
-                        hSprite10.smooth = null;
+                    if (rtSpriteSmooth33 != null) {
+                        hSprite10.smooth = rtSpriteSmooth33;
                     }
                     this.ruby = hSprite10;
-                    get2 = Assets.lib.get("atlas/giant.atlas");
-                    var183 = 0.5;
-                    var30 = 0.75;
-                    spr3 = this.spr;
+                    var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+                    var var183: Null<Float> = 0.5;
+                    var var30: Null<Float> = 0.75;
+                    var rtSpriteSmooth56: Null<Bool> = null;
+                    var spr3: h2d.Object<Dynamic> = this.spr;
                     if (var30 == null) {
                         var30 = 0.0;
                     }
                     if (var183 == null) {
                         var183 = 0.0;
                     }
-                    hSprite11 = new HSprite(get2, "rubyLeftAdd", 0, null);
+                    var hSprite11: HSprite = new HSprite(get2, "rubyLeftAdd", 0, null);
                     if (spr3 != null) {
                         spr3.addChild(hSprite11);
                     }
-                    pivot3 = hSprite11.pivot;
+                    var pivot3: SpritePivot = hSprite11.pivot;
                     pivot3.centerFactorX = cast(var183, Float);
                     pivot3.centerFactorY = cast(var30, Float);
                     pivot3.usingFactor = true;
                     pivot3.isUndefined = false;
-                    if (null != null) {
-                        hSprite11.smooth = null;
+                    if (rtSpriteSmooth56 != null) {
+                        hSprite11.smooth = rtSpriteSmooth56;
                     }
                     this.rubyGlow = hSprite11;
                     this.rubyGlow.blendMode = h2d.BlendMode.Add;
@@ -483,6 +473,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var231: Null<Int> = 0;
         var var233: Null<Float> = 0.5;
         var var235: Null<Float> = 0.75;
+        var rtSpriteSmooth106: Null<Bool> = null;
+        var rtSpriteParent106: h2d.Object<Dynamic> = null;
         if (var235 == null) {
             var235 = 0.0;
         }
@@ -493,21 +485,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var231 = 0;
         }
         var hSprite12: HSprite = new HSprite(get3, "leftMouthSide", var231, null);
-        if (null != null) {
-            null.addChild(hSprite12);
+        if (rtSpriteParent106 != null) {
+            rtSpriteParent106.addChild(hSprite12);
         }
         var pivot4: SpritePivot = hSprite12.pivot;
         pivot4.centerFactorX = cast(var233, Float);
         pivot4.centerFactorY = cast(var235, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite12.smooth = null;
+        if (rtSpriteSmooth106 != null) {
+            hSprite12.smooth = rtSpriteSmooth106;
         }
         this.jaws = hSprite12;
         var get4: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var255: Null<Float> = 0.5;
         var var257: Null<Float> = 0.25;
+        var rtSpriteSmooth128: Null<Bool> = null;
+        var rtSpriteParent128: h2d.Object<Dynamic> = null;
         if (var257 == null) {
             var257 = 0.0;
         }
@@ -515,21 +509,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var255 = 0.0;
         }
         var hSprite13: HSprite = new HSprite(get4, "body", 0, null);
-        if (null != null) {
-            null.addChild(hSprite13);
+        if (rtSpriteParent128 != null) {
+            rtSpriteParent128.addChild(hSprite13);
         }
         var pivot5: SpritePivot = hSprite13.pivot;
         pivot5.centerFactorX = cast(var255, Float);
         pivot5.centerFactorY = cast(var257, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite13.smooth = null;
+        if (rtSpriteSmooth128 != null) {
+            hSprite13.smooth = rtSpriteSmooth128;
         }
         this.torso = hSprite13;
         var get5: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var277: Null<Float> = 0.66;
         var var52: Null<Float> = 0.5;
+        var rtSpriteSmooth150: Null<Bool> = null;
+        var rtSpriteParent150: h2d.Object<Dynamic> = null;
         if (var52 == null) {
             var52 = 0.0;
         }
@@ -537,21 +533,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var277 = 0.0;
         }
         var hSprite14: HSprite = new HSprite(get5, "leftShoulder", 0, null);
-        if (null != null) {
-            null.addChild(hSprite14);
+        if (rtSpriteParent150 != null) {
+            rtSpriteParent150.addChild(hSprite14);
         }
         var pivot6: SpritePivot = hSprite14.pivot;
         pivot6.centerFactorX = cast(var277, Float);
         pivot6.centerFactorY = cast(var52, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite14.smooth = null;
+        if (rtSpriteSmooth150 != null) {
+            hSprite14.smooth = rtSpriteSmooth150;
         }
         this.leftShoulder = hSprite14;
         var get6: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var295: Null<Float> = 0.66;
         var var59: Null<Float> = 0.5;
+        var rtSpriteSmooth172: Null<Bool> = null;
+        var rtSpriteParent172: h2d.Object<Dynamic> = null;
         if (var59 == null) {
             var59 = 0.0;
         }
@@ -559,21 +557,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var295 = 0.0;
         }
         var hSprite: HSprite = new HSprite(get6, "leftShoulderBack", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (rtSpriteParent172 != null) {
+            rtSpriteParent172.addChild(hSprite);
         }
         var pivot7: SpritePivot = hSprite.pivot;
         pivot7.centerFactorX = cast(var295, Float);
         pivot7.centerFactorY = cast(var59, Float);
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSpriteSmooth172 != null) {
+            hSprite.smooth = rtSpriteSmooth172;
         }
         this.leftShoulderBack = hSprite;
         var get7: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var312: Null<Float> = 0.66;
         var var66: Null<Float> = 0.5;
+        var rtSpriteSmooth194: Null<Bool> = null;
+        var rtSpriteParent194: h2d.Object<Dynamic> = null;
         if (var66 == null) {
             var66 = 0.0;
         }
@@ -581,21 +581,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var312 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(get7, "leftShoulderGlow", 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (rtSpriteParent194 != null) {
+            rtSpriteParent194.addChild(hSprite2);
         }
         var pivot8: SpritePivot = hSprite2.pivot;
         pivot8.centerFactorX = cast(var312, Float);
         pivot8.centerFactorY = cast(var66, Float);
         pivot8.usingFactor = true;
         pivot8.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (rtSpriteSmooth194 != null) {
+            hSprite2.smooth = rtSpriteSmooth194;
         }
         this.leftShoulderGlow = hSprite2;
         var get8: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var329: Null<Float> = 0.33;
         var var73: Null<Float> = 0.5;
+        var rtSpriteSmooth216: Null<Bool> = null;
+        var rtSpriteParent216: h2d.Object<Dynamic> = null;
         if (var73 == null) {
             var73 = 0.0;
         }
@@ -603,21 +605,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var329 = 0.0;
         }
         var hSprite3: HSprite = new HSprite(get8, "rightShoulder", 0, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (rtSpriteParent216 != null) {
+            rtSpriteParent216.addChild(hSprite3);
         }
         var pivot9: SpritePivot = hSprite3.pivot;
         pivot9.centerFactorX = cast(var329, Float);
         pivot9.centerFactorY = cast(var73, Float);
         pivot9.usingFactor = true;
         pivot9.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (rtSpriteSmooth216 != null) {
+            hSprite3.smooth = rtSpriteSmooth216;
         }
         this.rightShoulder = hSprite3;
         var get9: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var346: Null<Float> = 0.33;
         var var80: Null<Float> = 0.5;
+        var rtSpriteSmooth238: Null<Bool> = null;
+        var rtSpriteParent238: h2d.Object<Dynamic> = null;
         if (var80 == null) {
             var80 = 0.0;
         }
@@ -625,21 +629,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var346 = 0.0;
         }
         var hSprite4: HSprite = new HSprite(get9, "rightShoulderBack", 0, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        if (rtSpriteParent238 != null) {
+            rtSpriteParent238.addChild(hSprite4);
         }
         var pivot10: SpritePivot = hSprite4.pivot;
         pivot10.centerFactorX = cast(var346, Float);
         pivot10.centerFactorY = cast(var80, Float);
         pivot10.usingFactor = true;
         pivot10.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (rtSpriteSmooth238 != null) {
+            hSprite4.smooth = rtSpriteSmooth238;
         }
         this.rightShoulderBack = hSprite4;
         var get10: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var363: Null<Float> = 0.33;
         var var87: Null<Float> = 0.5;
+        var rtSpriteSmooth260: Null<Bool> = null;
+        var rtSpriteParent260: h2d.Object<Dynamic> = null;
         if (var87 == null) {
             var87 = 0.0;
         }
@@ -647,20 +653,22 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var363 = 0.0;
         }
         var hSprite5: HSprite = new HSprite(get10, "rightShoulderGlow", 0, null);
-        if (null != null) {
-            null.addChild(hSprite5);
+        if (rtSpriteParent260 != null) {
+            rtSpriteParent260.addChild(hSprite5);
         }
         var pivot11: SpritePivot = hSprite5.pivot;
         pivot11.centerFactorX = cast(var363, Float);
         pivot11.centerFactorY = cast(var87, Float);
         pivot11.usingFactor = true;
         pivot11.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        if (rtSpriteSmooth260 != null) {
+            hSprite5.smooth = rtSpriteSmooth260;
         }
         this.rightShoulderGlow = hSprite5;
         var var377: Null<Float> = 0.66;
         var var94: Null<Float> = 0.5;
+        var rtSpriteSmooth281: Null<Bool> = null;
+        var rtSpriteParent281: h2d.Object<Dynamic> = null;
         if (var94 == null) {
             var94 = 0.0;
         }
@@ -668,20 +676,22 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var377 = 0.0;
         }
         var hSprite6: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
-        if (null != null) {
-            null.addChild(hSprite6);
+        if (rtSpriteParent281 != null) {
+            rtSpriteParent281.addChild(hSprite6);
         }
         var pivot12: SpritePivot = hSprite6.pivot;
         pivot12.centerFactorX = cast(var377, Float);
         pivot12.centerFactorY = cast(var94, Float);
         pivot12.usingFactor = true;
         pivot12.isUndefined = false;
-        if (null != null) {
-            hSprite6.smooth = null;
+        if (rtSpriteSmooth281 != null) {
+            hSprite6.smooth = rtSpriteSmooth281;
         }
         this.leftShoulderSlots = hSprite6;
         var var392: Null<Float> = 0.33;
         var var100: Null<Float> = 0.5;
+        var rtSpriteSmooth302: Null<Bool> = null;
+        var rtSpriteParent302: h2d.Object<Dynamic> = null;
         if (var100 == null) {
             var100 = 0.0;
         }
@@ -689,20 +699,22 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var392 = 0.0;
         }
         var hSprite7: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
-        if (null != null) {
-            null.addChild(hSprite7);
+        if (rtSpriteParent302 != null) {
+            rtSpriteParent302.addChild(hSprite7);
         }
         var pivot13: SpritePivot = hSprite7.pivot;
         pivot13.centerFactorX = cast(var392, Float);
         pivot13.centerFactorY = cast(var100, Float);
         pivot13.usingFactor = true;
         pivot13.isUndefined = false;
-        if (null != null) {
-            hSprite7.smooth = null;
+        if (rtSpriteSmooth302 != null) {
+            hSprite7.smooth = rtSpriteSmooth302;
         }
         this.rightShoulderSlots = hSprite7;
         var var408: Null<Float> = 0.66;
         var var106: Null<Float> = 0.5;
+        var rtSpriteSmooth323: Null<Bool> = null;
+        var rtSpriteParent323: h2d.Object<Dynamic> = null;
         if (var106 == null) {
             var106 = 0.0;
         }
@@ -710,20 +722,22 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var408 = 0.0;
         }
         var hSprite8: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
-        if (null != null) {
-            null.addChild(hSprite8);
+        if (rtSpriteParent323 != null) {
+            rtSpriteParent323.addChild(hSprite8);
         }
         var pivot14: SpritePivot = hSprite8.pivot;
         pivot14.centerFactorX = cast(var408, Float);
         pivot14.centerFactorY = cast(var106, Float);
         pivot14.usingFactor = true;
         pivot14.isUndefined = false;
-        if (null != null) {
-            hSprite8.smooth = null;
+        if (rtSpriteSmooth323 != null) {
+            hSprite8.smooth = rtSpriteSmooth323;
         }
         this.leftShoulderFx = hSprite8;
         var var424: Null<Float> = 0.33;
         var var112: Null<Float> = 0.5;
+        var rtSpriteSmooth344: Null<Bool> = null;
+        var rtSpriteParent344: h2d.Object<Dynamic> = null;
         if (var112 == null) {
             var112 = 0.0;
         }
@@ -731,16 +745,16 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var424 = 0.0;
         }
         var hSprite9: HSprite = new HSprite(Assets.gameElements, "empty", 0, null);
-        if (null != null) {
-            null.addChild(hSprite9);
+        if (rtSpriteParent344 != null) {
+            rtSpriteParent344.addChild(hSprite9);
         }
         var pivot15: SpritePivot = hSprite9.pivot;
         pivot15.centerFactorX = cast(var424, Float);
         pivot15.centerFactorY = cast(var112, Float);
         pivot15.usingFactor = true;
         pivot15.isUndefined = false;
-        if (null != null) {
-            hSprite9.smooth = null;
+        if (rtSpriteSmooth344 != null) {
+            hSprite9.smooth = rtSpriteSmooth344;
         }
         this.rightShoulderFx = hSprite9;
         this.leftShoulderFx.blendMode = h2d.BlendMode.Add;
@@ -778,11 +792,13 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var136 = new h2d.col.IPoint();
-            if (!leftShoulder2.pivot.isUndefined && !leftShoulder2.pivot.usingFactor) {
+            var owner15815 = leftShoulder2.pivot;
+            if (!owner15815.isUndefined && !owner15815.usingFactor) {
                 var136.x = -Std.int(leftShoulder2.pivot.coordX + realX2);
                 var136.y = -Std.int(leftShoulder2.pivot.coordY + realY2);
             } else {
-                if (!leftShoulder2.pivot.isUndefined && leftShoulder2.pivot.usingFactor) {
+                var piv1: SpritePivot = leftShoulder2.pivot;
+                if (!piv1.isUndefined && piv1.usingFactor) {
                     var136.x = -Std.int(realWid2 * leftShoulder2.pivot.centerFactorX + realX2);
                     var136.y = -Std.int(realHei2 * leftShoulder2.pivot.centerFactorY + realY2);
                 }
@@ -791,11 +807,13 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var rawTileWidth: Float = leftShoulder2.rawTile.width;
             var rawTileHeight: Float = leftShoulder2.rawTile.height;
             var136 = new h2d.col.IPoint();
-            if (!leftShoulder2.pivot.isUndefined && !leftShoulder2.pivot.usingFactor) {
+            var piv2: SpritePivot = leftShoulder2.pivot;
+            if (!piv2.isUndefined && !piv2.usingFactor) {
                 var136.x = -Std.int(leftShoulder2.pivot.coordX);
                 var136.y = -Std.int(leftShoulder2.pivot.coordY);
             } else {
-                if (!leftShoulder2.pivot.isUndefined && leftShoulder2.pivot.usingFactor) {
+                var piv3: SpritePivot = leftShoulder2.pivot;
+                if (!piv3.isUndefined && piv3.usingFactor) {
                     var136.x = -Std.int(rawTileWidth * leftShoulder2.pivot.centerFactorX);
                     var136.y = -Std.int(rawTileHeight * leftShoulder2.pivot.centerFactorY);
                 }
