@@ -482,55 +482,21 @@ class Shield extends en.Mob {
 
     public override function behaviourAi(): Void {
         var var19: Bool;
-        if (this._level != null) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
-            if (var3 != null) {
-                var var49: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var51: Int;
-                var51 = this.cy + 1;
-                var var74: LevelMap;
-                var var76: Int;
-                var var77: Int;
-                if (cx2 < 0 || cx2 >= var49.wid || var51 < 0 || var51 >= var49.hei || var49.collisions[cx2 + var51 * var49.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var9: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var19 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var74 = null;
-                            } else {
-                                var74 = this._level.map;
-                            }
-                            var76 = this.cx;
-                            var77 = this.cy;
-                            var19 = var76 >= 0 && var76 < var74.wid && var77 >= 0 && var77 < var74.hei && var74.collisions[var76 + var77 * var74.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
-                    }
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            var groundX: Int = this.cx;
+            var groundY: Int = this.cy + 1;
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeX: Int = this.cx;
+                    var slopeY: Int = this.cy;
+                    var19 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var74 = null;
-                        } else {
-                            var74 = this._level.map;
-                        }
-                        var76 = this.cx;
-                        var77 = this.cy;
-                        var19 = var76 >= 0 && var76 < var74.wid && var77 >= 0 && var77 < var74.hei && var74.collisions[var76 + var77 * var74.wid] & 512 != 0;
-                    } else {
-                        var19 = false;
-                    }
+                    var19 = false;
                 }
             } else {
-                var19 = false;
+                var19 = true;
             }
         } else {
             var19 = false;
@@ -552,7 +518,7 @@ class Shield extends en.Mob {
                         minDist = 3;
                         var aTarget3: Entity;
                         aTarget3 = this.aTarget;
-                        var var103: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        var var103: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
                         var var117: Float;
                         if (super.get_pf() == null) {
                             var117 = 0.0;
@@ -578,8 +544,7 @@ class Shield extends en.Mob {
                             mvWalk = super.get_mvWalk();
                             var aTarget2: Entity;
                             aTarget2 = this.aTarget;
-                            var var162: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                            mvWalk.hJump(-var162 * (minDist - d), 0.2, 0.8, false);
+                            mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * (minDist - d), 0.2, 0.8, false);
                         } else {
                             if (minDist < d) {
                                 var move2: tool.AutoMove;
@@ -593,11 +558,7 @@ class Shield extends en.Mob {
                                 if (var42 == null) {
                                     var42 = 0;
                                 }
-                                var var187: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                                var var203: Int = (var187 == -1 ? pf2.left + cast(var42, Int) : pf2.left + pf2.wid - 1 - cast(var42, Int));
-                                var pf3: Platform;
-                                pf3 = super.get_pf();
-                                move2.goto(var203, pf3.walkY);
+                                move2.goto(((aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)) == -1 ? pf2.left + cast(var42, Int) : pf2.left + pf2.wid - 1 - cast(var42, Int)), super.get_pf().walkY);
                             }
                         }
                     }
@@ -608,10 +569,11 @@ class Shield extends en.Mob {
                     if (aTarget5 == null) {
                         var215 = 99999.0;
                     } else {
+                        var roundtripScale:Float = 0.020833333333333332;
                         var var225: Float;
                         var225 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
                         var var239: Float;
-                        var239 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei);
+                        var239 = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
                         var215 = var225 * var225 + var239 * var239;
                     }
                     if (var215 <= 25.0) {
@@ -637,10 +599,11 @@ class Shield extends en.Mob {
                         if (aTarget6 == null) {
                             var291 = 99999.0;
                         } else {
+                            var roundtripScale:Float = 0.020833333333333332;
                             var var301: Float;
                             var301 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
                             var var315: Float;
-                            var315 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget6.cy + aTarget6.yr - 0.020833333333333332 * aTarget6.hei);
+                            var315 = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
                             var291 = var301 * var301 + var315 * var315;
                         }
                         if (var291 >= 49.0) {

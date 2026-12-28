@@ -13,90 +13,57 @@ class BroadSword extends tool.Cooldown.Weapon {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
         this.owner._level.viewport.shakeS(0.5, 0.8, 0.4);
-        var owner2: en.Hero = this.owner;
-        var var50: Float = 0.1 * this.owner.dir;
-        var var10: Float;
-        var var13: Float;
-        if (owner2.life > 0 && !owner2.destroyed) {
-            var var55: Int = (var50 > 0.0 ? 1 : -1);
-            var10 = 0.5 + (owner2.dx + owner2.bdx + (var50 < 0.0 ? -var50 : var50)) * 5.0;
-            var var60: Float;
-            if (owner2.get_pf() == null) {
-                var60 = 0.0;
-            } else {
-                var13 = owner2.cx + owner2.xr;
-                var var64: Int;
-                if (var55 == -1) {
-                    var64 = owner2.get_pf().left;
+        {
+            var owner2: en.Hero = this.owner;
+            var var50: Float = 0.1 * this.owner.dir;
+            if (owner2.life > 0 && !owner2.destroyed) {
+                var var55: Int = (var50 > 0.0 ? 1 : -1);
+                var var10: Float = 0.5 + (owner2.dx + owner2.bdx + (var50 < 0.0 ? -var50 : var50)) * 5.0;
+                var var60: Float;
+                if (owner2.get_pf() == null) {
+                    var60 = 0.0;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
-                    var64 = pf.left + pf.wid - 1 + 1;
+                    var var13: Float = owner2.cx + owner2.xr;
+                    var var64: Int;
+                    if (var55 == -1) {
+                        var64 = owner2.get_pf().left;
+                    } else {
+                        var pf: Platform;
+                        pf = owner2.get_pf();
+                        var64 = pf.left + pf.wid - 1 + 1;
+                    }
+                    var var71: Float;
+                    var71 = var13 - var64;
+                    var60 = (var71 < 0.0 ? -var71 : var71);
                 }
-                var var71: Float;
-                var71 = var13 - var64;
-                var60 = (var71 < 0.0 ? -var71 : var71);
-            }
-            if (var10 < var60) {
-                (cast owner2 : Entity).bump(var50, 0.0, true);
+                if (var10 < var60) {
+                    (cast owner2 : Entity).bump(var50, 0.0, true);
+                }
             }
         }
         if (super.get_cycle() == 1) {
             var owner3: en.Hero = this.owner;
             var var28: Bool;
-            if (owner3._level != null) {
-                var var21: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                if (var21 != null) {
-                    var var82: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                    var cx2: Int;
-                    cx2 = owner3.cx;
-                    var var87: Int;
-                    var87 = owner3.cy + 1;
-                    var var113: LevelMap;
-                    var var115: Int;
-                    var var116: Int;
-                    if (var82.hasColl(cx2, var87)) {
-                        var yr2: Float;
-                        yr2 = owner3.yr;
-                        var var22: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                        var10 = var22.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
-                        if (yr2 >= var10 && owner3.dy == 0.0) {
-                            var28 = true;
-                        } else {
-                            if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                                if (owner3._level == null) {
-                                    var113 = null;
-                                } else {
-                                    var113 = owner3._level.map;
-                                }
-                                var115 = owner3.cx;
-                                var116 = owner3.cy;
-                                var28 = var115 >= 0 && var115 < var113.wid && var116 >= 0 && var116 < var113.hei && var113.collisions[var115 + var116 * var113.wid] & 512 != 0;
-                            } else {
-                                var28 = false;
-                            }
-                        }
+            if (owner3._level != null && (owner3._level == null ? null : owner3._level.map) != null) {
+                var groundMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                var groundX: Int = owner3.cx;
+                var groundY: Int = owner3.cy + 1;
+                if (!(groundMap2.hasColl(groundX, groundY) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0)) {
+                    if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
+                        var slopeMap: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                        var slopeX: Int = owner3.cx;
+                        var slopeY: Int = owner3.cy;
+                        var28 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                            if (owner3._level == null) {
-                                var113 = null;
-                            } else {
-                                var113 = owner3._level.map;
-                            }
-                            var115 = owner3.cx;
-                            var116 = owner3.cy;
-                            var28 = var115 >= 0 && var115 < var113.wid && var116 >= 0 && var116 < var113.hei && var113.collisions[var115 + var116 * var113.wid] & 512 != 0;
-                        } else {
-                            var28 = false;
-                        }
+                        var28 = false;
                     }
                 } else {
-                    var28 = false;
+                    var28 = true;
                 }
             } else {
                 var28 = false;
             }
-            if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, false, null)) {
+            if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
                 var owner4: en.Hero;
                 owner4 = this.owner;
                 var owner5: en.Hero;
@@ -107,59 +74,26 @@ class BroadSword extends tool.Cooldown.Weapon {
         if (super.get_cycle() == 2) {
             var owner6: en.Hero = this.owner;
             var var228: Bool;
-            if (owner6._level != null) {
-                var var166: LevelMap = (owner6._level == null ? null : owner6._level.map);
-                if (var166 != null) {
-                    var var169: LevelMap = (owner6._level == null ? null : owner6._level.map);
-                    var cx3: Int;
-                    cx3 = owner6.cx;
-                    var var174: Int;
-                    var174 = owner6.cy + 1;
-                    var var208: LevelMap;
-                    var var210: Int;
-                    var var211: Int;
-                    if (var169.hasColl(cx3, var174)) {
-                        var yr3: Float;
-                        yr3 = owner6.yr;
-                        var var194: LevelMap = (owner6._level == null ? null : owner6._level.map);
-                        var13 = var194.getGroundYr(owner6.cx, owner6.cy, owner6.xr, owner6.yr);
-                        if (yr3 >= var13 && owner6.dy == 0.0) {
-                            var228 = true;
-                        } else {
-                            if (!owner6.ignoreSlopes && Math.abs(owner6.dy) < 0.1) {
-                                if (owner6._level == null) {
-                                    var208 = null;
-                                } else {
-                                    var208 = owner6._level.map;
-                                }
-                                var210 = owner6.cx;
-                                var211 = owner6.cy;
-                                var228 = var210 >= 0 && var210 < var208.wid && var211 >= 0 && var211 < var208.hei && var208.collisions[var210 + var211 * var208.wid] & 512 != 0;
-                            } else {
-                                var228 = false;
-                            }
-                        }
+            if (owner6._level != null && (owner6._level == null ? null : owner6._level.map) != null) {
+                var groundMap: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                var groundX: Int = owner6.cx;
+                var groundY: Int = owner6.cy + 1;
+                if (!(groundMap.hasColl(groundX, groundY) && owner6.yr >= (owner6._level == null ? null : owner6._level.map).getGroundYr(owner6.cx, owner6.cy, owner6.xr, owner6.yr) && owner6.dy == 0.0)) {
+                    if (!owner6.ignoreSlopes && Math.abs(owner6.dy) < 0.1) {
+                        var slopeMap: LevelMap = (owner6._level == null ? null : owner6._level.map);
+                        var slopeX: Int = owner6.cx;
+                        var slopeY: Int = owner6.cy;
+                        var228 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        if (!owner6.ignoreSlopes && Math.abs(owner6.dy) < 0.1) {
-                            if (owner6._level == null) {
-                                var208 = null;
-                            } else {
-                                var208 = owner6._level.map;
-                            }
-                            var210 = owner6.cx;
-                            var211 = owner6.cy;
-                            var228 = var210 >= 0 && var210 < var208.wid && var211 >= 0 && var211 < var208.hei && var208.collisions[var210 + var211 * var208.wid] & 512 != 0;
-                        } else {
-                            var228 = false;
-                        }
+                        var228 = false;
                     }
                 } else {
-                    var228 = false;
+                    var228 = true;
                 }
             } else {
                 var228 = false;
             }
-            if (var228 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 4, this.owner.cy, false, null)) {
+            if (var228 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 4, this.owner.cy, (null : Null<Int>))) {
                 var owner7: en.Hero;
                 owner7 = this.owner;
                 var owner8: en.Hero;

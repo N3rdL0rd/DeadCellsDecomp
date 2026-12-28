@@ -16,14 +16,14 @@ class CacheFile extends hxsl.Flatten.Cache {
     public var sourceFile: String;
     public var shaders: haxe.ds.StringMap<Dynamic>;
     public var runtimeShaders: Array<hxsl.RuntimeShader>;
-    public var linkers: Array<{ var shader: hxsl.Shader; var vars: Array<Dynamic>; }>;
+    public var linkers: Array<{ var shader: hxsl.Shader; var vars: Array<hxsl.Output>; }>;
     public var compiledSources: haxe.ds.StringMap<Dynamic>;
     public var allSources: haxe.ds.StringMap<String>;
 
     public function new(allowCompile: Bool, recompileRT: Bool = false) {
         this.allSources = new haxe.ds.StringMap<String>();
         this.compiledSources = new haxe.ds.StringMap<Dynamic>();
-        this.linkers = ([] : Array<{ var shader: hxsl.Shader; var vars: Array<Dynamic>; }>);
+        this.linkers = ([] : Array<{ var shader: hxsl.Shader; var vars: Array<hxsl.Output>; }>);
         this.runtimeShaders = ([] : Array<hxsl.RuntimeShader>);
         this.shaders = new haxe.ds.StringMap<Dynamic>();
         this.waitCount = 0;
@@ -53,8 +53,8 @@ class CacheFile extends hxsl.Flatten.Cache {
         return "gl";
     }
 
-    public override function getLinkShader(vars: Array<Dynamic>): hxsl.Shader {
-        var shader_: hxsl.Shader = super.getLinkShader(cast vars);
+    public override function getLinkShader(vars: Array<hxsl.Output>): hxsl.Shader {
+        var shader_: hxsl.Shader = super.getLinkShader(vars);
         for (l in this.linkers) {
             if (l.shader == shader_) {
                 return shader_;
@@ -175,7 +175,7 @@ class CacheFile extends hxsl.Flatten.Cache {
             throw "assert";
         }
     };
-        this.linkers = ([] : Array<{ var shader: hxsl.Shader; var vars: Array<Dynamic>; }>);
+        this.linkers = ([] : Array<{ var shader: hxsl.Shader; var vars: Array<hxsl.Output>; }>);
         var linkMap: haxe.ds.StringMap<hxsl.Shader> = new haxe.ds.StringMap<hxsl.Shader>();
         while (true) {
             skip();
@@ -458,7 +458,7 @@ class CacheFile extends hxsl.Flatten.Cache {
         out.writeByte(str.length);
         out.writeString(str, null);
     };
-        var linkers2: Array<{ var shader: hxsl.Shader; var vars: Array<Dynamic>; }> = cast this.linkers;
+        var linkers2: Array<{ var shader: hxsl.Shader; var vars: Array<hxsl.Output>; }> = cast this.linkers;
         if (((l1, l2) -> Reflect.compare(l1.shader.shader.data.name, l2.shader.shader.data.name)) == null) {
             var17 = null;
         } else {

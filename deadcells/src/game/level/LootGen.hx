@@ -12089,61 +12089,38 @@ class LootGen {
     }
 
     public function getRandomItemFromGroups(pool: tool.ItemPool, groups: Array<Int>, maxItemsCount: Int, drawnItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>, tier: String): tool.InventItem {
-        var rlist: RandList = new RandList(this.rseed.random, cast null);
-        var getCond: ((Int) -> (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool)) = (function(__a0: Int): (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool) { return __anon_32454(tier, this, __a0); });
+        var rlist: RandList = new RandList(this.rseed.random, cast (null : Array<Int>));
+        var getCond: ((Int) -> (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool)) = (function(__a0: Int): (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool) { return function(item) {
+            if (item.isGroup(__a0) && (tier == null || item.isTierCategory(tier) || !item.hasTierScaling())) {
+                if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
+                    var valid = if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
+                        var mainTier = this.hero.inventory.getMainTier(true);
+                        item.isTierCategory(mainTier) || !item.hasTierScaling();
+                    } else false;
+                    if (valid) return !pr.Game.ME.bossRush.isItemDisabled(item.getItemKind());
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }; });
         var getProportion: ((tool.ItemPool, Int) -> Float) = (pool, group) -> pool.countCond((i) -> i.isGroup(group)) / pool.all.length;
         for (group in groups) {
-            var var19: (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool);
-            var19 = getCond(group);
-            var var20: ((tool.InventItem) -> Bool);
-            var20 = var19;
-            if (pool.countCond(var20) > 0) {
-                var var43: Float;
-                var43 = maxItemsCount * getProportion(pool, group);
-                var var24: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>;
-                var24 = ([] : Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>);
-                for (var29 in drawnItems) {
-                    if (var29.i.isGroup(group)) {
-                        var24.push(var29);
-                    }
-                }
-                var length2: Int;
-                length2 = var24.length;
-                var weight: Float;
-                weight = (var43 - var24.length) * 10.0;
-                var var36: Null<Int>;
-                var36 = group;
-                var var332: Float;
-                if (weight > 0.0) {
-                    weight += 0.5;
-                    var332 = weight;
-                } else {
-                    var var331: Float;
-                    if (weight < 0.0) {
-                        weight -= 0.5;
-                        var331 = weight;
-                    } else {
-                        var331 = 0.0;
-                    }
-                    var332 = var331;
-                }
-                rlist.add(var36, Std.int(var332));
+            if (pool.countCond(getCond(group)) > 0) {
+                var expected = maxItemsCount * getProportion(pool, group);
+                var matches = drawnItems.filter(item -> item.i.isGroup(group));
+                var missing = expected - matches.length;
+                var weight = missing * 10.0;
+                rlist.add(group, Std.int(weight > 0.0 ? weight + 0.5 : weight < 0.0 ? weight - 0.5 : 0.0));
             }
         }
         if (rlist.drawList.length <= 0) {
             return null;
         }
-        var cond: (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool) = getCond(cast(rlist.draw(null), Int));
+        var cond: (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool) = getCond(cast((rlist.draw(null) : Null<Int>), Int));
         var i: tool.InventItem = null;
-        while (i == null) {
-            var var62: ((tool.InventItem) -> Bool);
-            var62 = cond;
-            if (pool.countCond(var62) <= 0) {
-                break;
-            }
-            var var65: ((tool.InventItem) -> Bool);
-            var65 = cond;
-            i = pool.drawCond(var65);
+        while (i == null && pool.countCond(cond) > 0) {
+            i = pool.drawCond(cond);
         }
         return i;
     }

@@ -318,19 +318,9 @@ class ExplosiveBarrel extends en.Interactive {
         if (a.hasTag(12) || a.hasTag(18) || a.hasTag(0)) {
             return;
         }
-        var var41: Entity = (a.carrier != null ? a.carrier : a.source);
         var trueSource: Entity;
-        if (var41 != null) {
-            var var43: Entity = (a.carrier != null ? a.carrier : a.source);
-            var is2: Bool = Std.is(var43, en.Bullet);
-            if (is2) {
-                var var46: Entity = (a.carrier != null ? a.carrier : a.source);
-                var var7: en.Bullet;
-                var7 = (cast var46 : en.Bullet);
-                trueSource = var7.parent;
-            } else {
-                trueSource = a.source;
-            }
+        if ((a.carrier != null ? a.carrier : a.source) != null && Std.is((a.carrier != null ? a.carrier : a.source), en.Bullet)) {
+            trueSource = (cast (a.carrier != null ? a.carrier : a.source) : en.Bullet).parent;
         } else {
             trueSource = a.source;
         }
@@ -342,62 +332,28 @@ class ExplosiveBarrel extends en.Interactive {
             }
         }
         var aSource: Entity = a.source;
-        var var52: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var var52: Int = (aSource == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aSource.cx + aSource.xr) * 24.0 ? -1 : 1));
         var var59: Int = (-var52 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var59) {
             this.onDirChange(var59);
         }
         this.dir = var59;
         var var12: Bool;
-        if (this._level != null) {
-            var var19: LevelMap = (this._level == null ? null : this._level.map);
-            if (var19 != null) {
-                var var66: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var70: Int;
-                var70 = this.cy + 1;
-                var var96: LevelMap;
-                var var98: Int;
-                var var99: Int;
-                if (var66.hasColl(cx2, var70)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var21: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var21.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var12 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var96 = null;
-                            } else {
-                                var96 = this._level.map;
-                            }
-                            var98 = this.cx;
-                            var99 = this.cy;
-                            var12 = var98 >= 0 && var98 < var96.wid && var99 >= 0 && var99 < var96.hei && var96.collisions[var98 + var99 * var96.wid] & 512 != 0;
-                        } else {
-                            var12 = false;
-                        }
-                    }
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            var groundX: Int = this.cx;
+            var groundY: Int = this.cy + 1;
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeX: Int = this.cx;
+                    var slopeY: Int = this.cy;
+                    var12 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var96 = null;
-                        } else {
-                            var96 = this._level.map;
-                        }
-                        var98 = this.cx;
-                        var99 = this.cy;
-                        var12 = var98 >= 0 && var98 < var96.wid && var99 >= 0 && var99 < var96.hei && var96.collisions[var98 + var99 * var96.wid] & 512 != 0;
-                    } else {
-                        var12 = false;
-                    }
+                    var12 = false;
                 }
             } else {
-                var12 = false;
+                var12 = true;
             }
         } else {
             var12 = false;
@@ -407,18 +363,7 @@ class ExplosiveBarrel extends en.Interactive {
         if (a.source != null && Std.is(a.source, en.inter.ExplosiveBarrel)) {
             this.setActivatedByHero((cast a.source : en.inter.ExplosiveBarrel).activatedByHero);
         } else {
-            var var129: Bool;
-            if (a.source != null && a.source._team == this._level.teamHero) {
-                var129 = true;
-            } else {
-                if (a.carrier != null) {
-                    var var125: Entity = (a.carrier != null ? a.carrier : a.source);
-                    var129 = var125._team == this._level.teamHero;
-                } else {
-                    var129 = false;
-                }
-            }
-            this.setActivatedByHero(var129);
+            this.setActivatedByHero(a.source != null && a.source._team == this._level.teamHero || a.carrier != null && (a.carrier != null ? a.carrier : a.source)._team == this._level.teamHero);
         }
         this.addDelayIfNeeded(this.minTimeAfterHit);
     }

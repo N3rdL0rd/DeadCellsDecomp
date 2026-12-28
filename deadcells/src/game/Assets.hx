@@ -441,7 +441,7 @@ class Assets {
         c.onMissingShader = function(shaders: hxsl.ShaderList): hxsl.RuntimeShader {
         var errorData: { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } = tool.ShaderTool.getErrorDataFromShaderList(shaders);
         Assets.onShaderCacheError('Shader missing from cache: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
-        var shaderLinker: hxsl.Shader = c.getLinkShader([hxsl.Output.Value("output.color", null)]);
+        var shaderLinker: hxsl.Shader = c.getLinkShader(([hxsl.Output.Value("output.color", null)] : Array<hxsl.Output>));
         return c.link(tool.ShaderTool.createFallbackShaderList(shaderLinker));
     };
         hxsl.Flatten.Cache.set(c);

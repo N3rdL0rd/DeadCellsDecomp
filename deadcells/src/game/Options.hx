@@ -1429,7 +1429,7 @@ class Options {
         return null;
     }
 
-    public function getKeyFromPadMapping(act: Int): Array<Dynamic> {
+    public function getKeyFromPadMapping(act: Int): Array<Null<Int>> {
         if (this.get_gamepad() == null) {
             this.set_gamepad({});
         }
@@ -1479,7 +1479,7 @@ class Options {
         return Reflect.getProperty(this.get_gamepad(), field);
     }
 
-    public function getKeysFromKeyMapping(act: Int): Array<Dynamic> {
+    public function getKeysFromKeyMapping(act: Int): Array<Null<Int>> {
         if (this.get_keyboard() == null) {
             this.set_keyboard({});
         }

@@ -88,74 +88,57 @@ class Buer extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("superRush");
-        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.addFrontRect(cast(inf.props.distance, Float), 4.0, null, null, null);
-        atk.canUse = () -> {
-        if (this.get_pf() != null && this.get_mvWalk().curJump == null) {
-            return Math.random() < cast(inf.props.chance, Float);
-        }
-        return false;
-    };
-        atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
-        atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
-        atk.dynOnChargeComplete = () -> {
-        var cdInst: tool.Cooldown.CdInst;
-        atk.playReleaseSfx(null, null);
-        this.bump(this.dir * 0.2, -0.1, null);
-        var cd2: tool.Cooldown = this.cd;
-        var var36: Float = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1702887424);
-        if (get2 == null || !(var36 < get2.frames) || !false) {
-            if (var36 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var36;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1702887424, var36);
-                    cd2.fastCheck.set(1702887424, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
+        {
+            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("superRush");
+            var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+            atk.addFrontRect(cast(inf.props.distance, Float), 4.0, null, null, null);
+            atk.canUse = () -> {
+            if (this.get_pf() != null && this.get_mvWalk().curJump == null) {
+                return Math.random() < cast(inf.props.chance, Float);
             }
+            return false;
+        };
+            atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
+            atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
+            atk.dynOnChargeComplete = () -> {
+            atk.playReleaseSfx(null, null);
+            this.bump(this.dir * 0.2, -0.1, null);
+            this.cd._setF(1702887424, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+            var propsDuration: Null<Float> = inf.props.duration;
+            var var61: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
+            this.setAffectS(96, cast(propsDuration, Float), var61, null);
+            return;
+        };
         }
-        var propsDuration: Null<Float> = inf.props.duration;
-        var var61: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
-        this.setAffectS(96, cast(propsDuration, Float), var61, null);
-        return;
-    };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("rush");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addFrontRect(cast(inf1.props.distance, Float), 4.0, null, null, null);
-        atk1.canUse = () -> this.get_pf() != null && this.aTarget != null && this.aTarget.get_pf() == this.get_pf() && this.get_mvWalk().curJump == null;
-        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
-        atk1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
-        atk1.dynOnChargeComplete = () -> {
-        var cdInst: tool.Cooldown.CdInst;
-        atk1.playReleaseSfx(null, null);
-        this.bump(this.dir * 0.2, -0.1, null);
-        this.cd._setS(1700790272, cast(inf1.props.duration, Float), false);
-        return;
-    };
-        this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
-        this.teleJump = super.addAttack_tool_skill_mobSkill_TeleJump(tool.skill.mobSkill.TeleJump, "teleportJump");
-        this.teleJump.setTeleJumpData(this.jumpData);
-        this.teleJump.listAlikes = () -> ([] : Array<Entity>);
-        this.teleJump.chooseDestination = this.findJumpDestination;
-        this.teleJump.chargeAnimSequence = () -> {};
-        this.teleJump.onJumpEndCallback = function() {
-        this.removeAllAffects(64);
-        this.dx = this.dir * this.teleJump.jumpData.jumpSpeed * 2.0;
-    };
-        this.teleJump.dynOnExecute = function(ratio: Float) {
-        var currentSpeed: Float = Math.abs(this.dx);
-        this.teleJump.defaultOnExecute(ratio);
-        this.teleJump.jumpData.jumpSpeed = currentSpeed * 0.15;
-    };
+        {
+            var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("rush");
+            var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
+            atk1.addFrontRect(cast(inf1.props.distance, Float), 4.0, null, null, null);
+            atk1.canUse = () -> this.get_pf() != null && this.aTarget != null && this.aTarget.get_pf() == this.get_pf() && this.get_mvWalk().curJump == null;
+            atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
+            atk1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
+            atk1.dynOnChargeComplete = () -> {
+            atk1.playReleaseSfx(null, null);
+            this.bump(this.dir * 0.2, -0.1, null);
+            this.cd._setF(1700790272, cast(inf1.props.duration, Float) * this.cd.baseFps, false);
+            return;
+        };
+            this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
+            this.teleJump = super.addAttack_tool_skill_mobSkill_TeleJump(tool.skill.mobSkill.TeleJump, "teleportJump");
+            this.teleJump.setTeleJumpData(this.jumpData);
+            this.teleJump.listAlikes = () -> ([] : Array<Entity>);
+            this.teleJump.chooseDestination = this.findJumpDestination;
+            this.teleJump.chargeAnimSequence = () -> {};
+            this.teleJump.onJumpEndCallback = function() {
+            this.removeAllAffects(64);
+            this.dx = this.dir * this.teleJump.jumpData.jumpSpeed * 2.0;
+        };
+            this.teleJump.dynOnExecute = function(ratio: Float) {
+            var currentSpeed: Float = Math.abs(this.dx);
+            this.teleJump.defaultOnExecute(ratio);
+            this.teleJump.jumpData.jumpSpeed = currentSpeed * 0.15;
+        };
+        }
     }
 
     public override function fixedUpdate(): Void {

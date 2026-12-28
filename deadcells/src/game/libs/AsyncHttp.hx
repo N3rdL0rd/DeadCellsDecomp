@@ -1522,16 +1522,8 @@ class AsyncHttpWorker {
     });
         } else {
             this.callbacks.add(function() {
-        var var7: String;
         if (!req.cancelled) {
-            var reqOnError: ((HttpError) -> Void) = req.onError;
-            var reqStatus: Null<Int> = req.status;
-            if (reqStatus == null) {
-                var7 = null;
-            } else {
-                var7 = Std.string(reqStatus);
-            }
-            reqOnError(HttpError.ServerError("Http Status#" + var7));
+            req.onError(HttpError.ServerError("Http Status#" + req.status));
         }
         req.cancelled = true;
     });

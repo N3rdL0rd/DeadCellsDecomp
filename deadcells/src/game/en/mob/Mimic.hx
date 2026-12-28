@@ -468,26 +468,31 @@ class Mimic extends en.Mob {
         var offsetX: Float = (this.radius + 10.0) * Math.cos(angle);
         var offsetY: Float = (this.radius + 10.0) * Math.cos(angle) + dy;
         var p: HParticle = this._level.fx.playAnimOld(name, (this.cx + this.xr) * 24.0 + offsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + offsetY, 1, 0.32 + Math.random() * 0.12, 0.7 + Math.random() * 0.30000000000000004, true);
-        var pT: h2d.Tile = p.t;
-        pT.dx = -Std.int(0.0 * pT.width);
-        pT.dy = -Std.int(0.5 * pT.height);
+        {
+            var pT: h2d.Tile = p.t;
+            pT.dx = -Std.int(0.0 * pT.width);
+            pT.dy = -Std.int(0.5 * pT.height);
+        }
         p.animXr = 0.0;
         p.animYr = 0.5;
-        var var96: Float = 16777215 >>> 16;
-        var var102: Float = var96 + ((((color >>> 16 : UInt))) - var96) * 1.0;
-        p.r = Std.int((var102 > 0.0 ? var102 + 0.5 : (var102 < 0.0 ? var102 - 0.5 : 0.0))) / 255.0;
-        var var116: Float = 16777215 >>> 8 & 255;
-        var var123: Float = var116 + ((((color >>> 8 & 255 : UInt))) - var116) * 1.0;
-        p.g = Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) / 255.0;
-        var var134: Float = 16777215 & 255;
-        var var139: Float = var134 + (((color & 255 : UInt)) - var134) * 1.0;
-        p.b = Std.int((var139 > 0.0 ? var139 + 0.5 : (var139 < 0.0 ? var139 - 0.5 : 0.0))) / 255.0;
+        {
+            var rtChannelWeight14: Float = 1.0;
+            var var96: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var var102: Float = var96 + (((color >>> 16) : UInt) - var96) * rtChannelWeight14;
+            p.r = Std.int((var102 > 0.0 ? var102 + 0.5 : (var102 < 0.0 ? var102 - 0.5 : 0.0))) / 255.0;
+            var var116: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var var123: Float = var116 + (((color >>> 8 & 255) : UInt) - var116) * rtChannelWeight14;
+            p.g = Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) / 255.0;
+            var var134: Float = (((16777215 : UInt) & 255) : UInt);
+            var var139: Float = var134 + (((color & 255) : UInt) - var134) * rtChannelWeight14;
+            p.b = Std.int((var139 > 0.0 ? var139 + 0.5 : (var139 < 0.0 ? var139 - 0.5 : 0.0))) / 255.0;
+        }
         p.rotation = angle;
         p.a = alpha;
-        var var37: ((HParticle) -> Float) = (__lam0: HParticle) -> __anon_28301(__ClosureCtx_13483.Ctx(offsetX, offsetY, p, this), __lam0);
-        var var39: ((HParticle) -> Void);
-        var39 = var37;
-        p.onUpdate = var39;
+        p.onUpdate = (function(particle: HParticle): Float {
+            p.x = (this.cx + this.xr) * 24.0 + offsetX;
+            return p.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + offsetY;
+        } : HParticle -> Float);
         this.angleSign *= -1;
     }
 

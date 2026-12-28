@@ -83,7 +83,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                 owner4.onDirChange(var100);
             }
             owner4.dir = var100;
-            for (e in (this.listAlikes() : Array<Dynamic>)) {
+            for (e in this.listAlikes()) {
                 if (e != this.owner && e.life > 0 && !e.destroyed) {
                     owner6 = this.owner;
                     if (e == null) {
@@ -279,7 +279,7 @@ class TeleJump extends tool.skill.OldMobSkill {
         this.defaultOnExecute(ratio);
     }
 
-    public dynamic function listAlikes(): Dynamic {
+    public dynamic function listAlikes(): Array<Entity> {
         return null;
     }
 

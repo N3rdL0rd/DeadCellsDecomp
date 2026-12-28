@@ -296,108 +296,88 @@ class PirateChief extends en.Mob {
         super.initSkills();
         this.hitArea = new tool.Area(72.0, this.hei + 24.0);
         this.hitArea.setRelativePos(this, 48.0, -24.0);
-        var announced: Array<Bool> = [false];
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("slash");
-        this.maxHitCounts = cast(inf.props.count, Int);
-        this.bashAtk = super.createOldSkill("slash", null);
-        this.bashAtk.setTimers(inf.charge, inf.coolDown, null);
-        this.bashAtk.hitFrame = inf.hitFrame;
-        this.bashAtk.useSoundsFromMob(inf);
-        this.bashAtk.dynOnChargeStart = () -> {
-        var var1: Array<Dynamic> = announced;
-        var1[0] = false;
-        if (this.hitCounts == null) {
-            this.spr.get_anim().play("bashLoad", null, null).loop(null);
-            this.bashAtk.playChargeSfx(null, null);
-            this.hitCounts = 0;
-        }
-        if (this.aTarget != null) {
-            this.lookAt(this.aTarget);
-        }
-        return;
-    };
-        this.bashAtk.dynOnCharging = (this_) -> {
-        var var17: Float;
-        var var11: Bool;
-        var var6: Bool = announced[0];
-        if (!var6) {
-            var bashAtk2: OldSkill = this.bashAtk;
-            if (bashAtk2.chargeF > 0.0) {
-                var17 = bashAtk2.framesToSec(bashAtk2.chargeF);
-            } else {
-                var17 = 0.0;
+        {
+            var announced = false;
+            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("slash");
+            this.maxHitCounts = cast(inf.props.count, Int);
+            this.bashAtk = super.createOldSkill("slash", null);
+            this.bashAtk.setTimers(inf.charge, inf.coolDown, null);
+            this.bashAtk.hitFrame = inf.hitFrame;
+            this.bashAtk.useSoundsFromMob(inf);
+            this.bashAtk.dynOnChargeStart = () -> {
+            announced = false;
+            if (this.hitCounts == null) {
+                this.spr.get_anim().play("bashLoad", null, null).loop(null);
+                this.bashAtk.playChargeSfx(null, null);
+                this.hitCounts = 0;
             }
-            var11 = var17 <= 0.32;
-        } else {
-            var11 = false;
-        }
-        if (var11) {
-            var var19: Array<Dynamic> = announced;
-            var19[0] = true;
-            this._level.fx.attackAnnounce(this);
-        }
-        return;
-    };
-        this.bashAtk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("bash", null, null).stopOnLastFrame();
+            if (this.aTarget != null) {
+                this.lookAt(this.aTarget);
+            }
+            return;
         };
-        this.bashAtk.dynOnExecute = (this_) -> {
-        var bashAtk2: OldSkill;
-        var var33: Float;
-        var var2: en.mob.PirateChief = this;
-        var hitCounts2: Int = cast(var2.hitCounts, Int);
-        var2.hitCounts = hitCounts2 + 1;
-        this.doSlash();
-        if (this.hitCounts != null) {
-            var hitCounts3: Int = cast(this.hitCounts, Int);
-            if (hitCounts3 < this.maxHitCounts) {
+            this.bashAtk.dynOnCharging = (this_) -> {
+            var ready = if (!announced) {
+                var attack = this.bashAtk;
+                (attack.chargeF > 0.0 ? attack.framesToSec(attack.chargeF) : 0.0) <= 0.32;
+            } else false;
+            if (ready) {
+                announced = true;
+                this._level.fx.attackAnnounce(this);
+            }
+        };
+            this.bashAtk.dynOnAttackAnim = function(): Void {
+                this.spr.get_anim().play("bash", null, null).stopOnLastFrame();
+            };
+            this.bashAtk.dynOnExecute = (this_) -> {
+            this.hitCounts++;
+            this.doSlash();
+            if (this.hitCounts != null && cast(this.hitCounts, Int) < this.maxHitCounts) {
                 this.bashAtk.resetCoolDown();
                 this.bashAtk.prepare(null);
-                bashAtk2 = this.bashAtk;
-                if (bashAtk2.chargeF > 0.0) {
-                    var33 = bashAtk2.chargeF - bashAtk2.secToFrames(0.45);
-                    bashAtk2.chargeF = (var33 > 1.0 ? var33 : 1.0);
+                var attack = this.bashAtk;
+                if (attack.chargeF > 0.0) {
+                    var remaining = attack.chargeF - attack.secToFrames(0.45);
+                    attack.chargeF = remaining > 1.0 ? remaining : 1.0;
                 }
             } else {
                 this.hitCounts = null;
                 this.lockAiS(inf.lockAiAfter);
                 this.spr.get_anim().stopWithStateAnims();
             }
-        } else {
-            this.hitCounts = null;
-            this.lockAiS(inf.lockAiAfter);
-            this.spr.get_anim().stopWithStateAnims();
-        }
-        return;
-    };
-        this.bashAtk.dynOnInterrupt = function(r: Float) {
-        this.hitCounts = null;
-        this.spr.get_anim().stopWithStateAnims();
-    };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bomb");
-        this.bombAtk = super.createOldMobSkill(inf1);
-        var a: tool.Area = new tool.Area(cast(inf1.props.distance, Float) * 24.0, cast 240);
-        a.setRelativePos(this, a.widPx * 0.5 + 96.0, a.heiPx * 0.5 - 72.0);
-        this.bombAtk.areas.push(a);
-        this.bombAtk.dynOnChargeStart = function() {
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(2118123520, (5.0 + Math.random() * 5.0) * this.cd.baseFps, false);
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        this.bombAtk.playChargeSfx(null, null);
-    };
-        this.bombAtk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("atk", null, null);
         };
-        this.bombAtk.dynOnExecute = (inf) -> {
-        this.bump(-this.dir * 0.2, 0.0, null);
-        this._level.viewport.shakeS(0.4, 0.0, 0.25);
-        this._level.fx.bombPirateShot(this.get_shootX(), this.get_shootY() - 8.0, this.dir);
-        var b: en.gr.RollingBomb = new en.gr.RollingBomb(this, cast(inf1.props.triggerDelay, Float), false, 0.25, cast 1);
-        b.init();
-        b.onTrigger = () -> this.explosion(inf1, b);
-        this.bombAtk.playReleaseSfx(null, null);
-        return;
-    };
+            this.bashAtk.dynOnInterrupt = function(r: Float) {
+            this.hitCounts = null;
+            this.spr.get_anim().stopWithStateAnims();
+        };
+        }
+        {
+            var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bomb");
+            this.bombAtk = super.createOldMobSkill(inf1);
+            var a: tool.Area = new tool.Area(cast(inf1.props.distance, Float) * 24.0, cast 240);
+            a.setRelativePos(this, a.widPx * 0.5 + 96.0, a.heiPx * 0.5 - 72.0);
+            this.bombAtk.areas.push(a);
+            this.bombAtk.dynOnChargeStart = function() {
+            var arg0Cd: tool.Cooldown = this.cd;
+            var timer = this.cd;
+            arg0Cd._setF(2118123520, (5.0 + Math.random() * 5.0) * timer.baseFps, false);
+            this.spr.get_anim().play("atkLoad", null, null).loop(null);
+            this.bombAtk.playChargeSfx(null, null);
+        };
+            this.bombAtk.dynOnAttackAnim = function(): Void {
+                this.spr.get_anim().play("atk", null, null);
+            };
+            this.bombAtk.dynOnExecute = (inf) -> {
+            this.bump(-this.dir * 0.2, 0.0, null);
+            this._level.viewport.shakeS(0.4, 0.0, 0.25);
+            this._level.fx.bombPirateShot(this.get_shootX(), this.get_shootY() - 8.0, this.dir);
+            var b: en.gr.RollingBomb = new en.gr.RollingBomb(this, cast(inf1.props.triggerDelay, Float), false, 0.25, cast 1);
+            b.init();
+            b.onTrigger = () -> this.explosion(inf1, b);
+            this.bombAtk.playReleaseSfx(null, null);
+            return;
+        };
+        }
     }
 
     public override function reduceThreat(source: Entity, loss: Float): Void {

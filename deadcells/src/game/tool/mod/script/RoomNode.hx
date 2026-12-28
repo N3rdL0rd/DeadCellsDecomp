@@ -106,12 +106,12 @@ class RoomNode {
         return this;
     }
 
-    public function branchBetweenMultipleEnds(_start: String, _ends: Array<Dynamic>, _minSpawnDistance: Int): tool.mod.script.RoomNode {
+    public function branchBetweenMultipleEnds(_start: String, _ends: Array<String>, _minSpawnDistance: Int): tool.mod.script.RoomNode {
         this.p_RoomNode.branchBetween(_start, cast _ends, _minSpawnDistance, null);
         return this;
     }
 
-    public function branchOrAddBetween(_start: String, _ends: Array<Dynamic>, _minSpawnDistance: Int): tool.mod.script.RoomNode {
+    public function branchOrAddBetween(_start: String, _ends: Array<String>, _minSpawnDistance: Int): tool.mod.script.RoomNode {
         this.p_RoomNode.branchOrAddBetween(tool.mod.script.SeededRandom.p_getSeededRandom(), _start, cast _ends, _minSpawnDistance);
         return this;
     }
@@ -136,7 +136,7 @@ class RoomNode {
         return this;
     }
 
-    public function addBetweenMultipleEnds(_firstRoomName: String, _secondRoomNames: Array<Dynamic>, _minSpawnDistance: Int): tool.mod.script.RoomNode {
+    public function addBetweenMultipleEnds(_firstRoomName: String, _secondRoomNames: Array<String>, _minSpawnDistance: Int): tool.mod.script.RoomNode {
         this.p_RoomNode.addBetween(_firstRoomName, cast _secondRoomNames, _minSpawnDistance);
         return this;
     }

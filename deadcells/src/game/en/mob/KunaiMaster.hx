@@ -961,55 +961,21 @@ class KunaiMaster extends en.Mob {
 
     public override function behaviourAi(): Void {
         var var19: Bool;
-        if (this._level != null) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
-            if (var3 != null) {
-                var var44: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var46: Int;
-                var46 = this.cy + 1;
-                var var69: LevelMap;
-                var var71: Int;
-                var var72: Int;
-                if (cx2 < 0 || cx2 >= var44.wid || var46 < 0 || var46 >= var44.hei || var44.collisions[cx2 + var46 * var44.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var9: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var19 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var69 = null;
-                            } else {
-                                var69 = this._level.map;
-                            }
-                            var71 = this.cx;
-                            var72 = this.cy;
-                            var19 = var71 >= 0 && var71 < var69.wid && var72 >= 0 && var72 < var69.hei && var69.collisions[var71 + var72 * var69.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
-                    }
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            var groundX: Int = this.cx;
+            var groundY: Int = this.cy + 1;
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeX: Int = this.cx;
+                    var slopeY: Int = this.cy;
+                    var19 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var69 = null;
-                        } else {
-                            var69 = this._level.map;
-                        }
-                        var71 = this.cx;
-                        var72 = this.cy;
-                        var19 = var71 >= 0 && var71 < var69.wid && var72 >= 0 && var72 < var69.hei && var69.collisions[var71 + var72 * var69.wid] & 512 != 0;
-                    } else {
-                        var19 = false;
-                    }
+                    var19 = false;
                 }
             } else {
-                var19 = false;
+                var19 = true;
             }
         } else {
             var19 = false;
@@ -1017,8 +983,8 @@ class KunaiMaster extends en.Mob {
         if (!var19 || super.get_pf() == null) {
             return;
         }
-        var var87: Bool = (this.queuedOldSkill == null ? false : null == null || this.queuedOldSkill.a == null);
-        if (var87 || super.hasSkillCharging()) {
+        var queuedSkill: tool.skill.OldMobSkill = null;
+        if ((this.queuedOldSkill == null ? false : (queuedSkill == null ? true : this.queuedOldSkill.a == queuedSkill)) || super.hasSkillCharging()) {
             return;
         }
         if (this.aTarget == null) {
@@ -1035,17 +1001,18 @@ class KunaiMaster extends en.Mob {
                     if (aTarget4 == null) {
                         var94 = 99999.0;
                     } else {
+                        var roundtripScale:Float = 0.020833333333333332;
                         var var101: Float;
                         var101 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
                         var var114: Float;
-                        var114 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
+                        var114 = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
                         var94 = var101 * var101 + var114 * var114;
                     }
                     distToTarget = Math.sqrt(var94);
                 }
                 var aTarget2: Entity;
                 aTarget2 = this.aTarget;
-                var var119: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var var119: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
                 var var134: Float;
                 if (super.get_pf() == null) {
                     var134 = 0.0;
@@ -1071,8 +1038,7 @@ class KunaiMaster extends en.Mob {
                     aTarget3 = this.aTarget;
                     var swapSkill2: OldSkill;
                     swapSkill2 = this.swapSkill;
-                    var var161: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    swapSkill2.prepare(var161);
+                    swapSkill2.prepare(((aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) : Int));
                 } else {
                     if (hasSpaceToJumpBack && (this.fleeRange >= distToTarget || !this.flewOnce)) {
                         if (!super.moveBlocked() && super.lookAtDelayed(this.aTarget) && this.fleeSkill.isReady()) {
@@ -1091,7 +1057,7 @@ class KunaiMaster extends en.Mob {
             } else {
                 var aTarget5: Entity;
                 aTarget5 = this.aTarget;
-                var var197: Int = (aTarget5 == null ? this.dir : ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var var197: Int = (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
                 var var212: Float;
                 if (super.get_pf() == null) {
                     var212 = 0.0;
@@ -1121,7 +1087,7 @@ class KunaiMaster extends en.Mob {
                     } else {
                         var aTarget6: Entity;
                         aTarget6 = this.aTarget;
-                        var var250: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        var var250: Int = (aTarget6 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
                         var var265: Float;
                         if (super.get_pf() == null) {
                             var265 = 0.0;
@@ -1147,11 +1113,7 @@ class KunaiMaster extends en.Mob {
                             pf4 = super.get_pf();
                             var aTarget7: Entity;
                             aTarget7 = this.aTarget;
-                            var var288: Int = (aTarget7 == null ? this.dir : ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                            var var302: Int = (var288 == -1 ? pf4.left : pf4.left + pf4.wid - 1);
-                            var pf5: Platform;
-                            pf5 = super.get_pf();
-                            move2.goto(var302, pf5.walkY);
+                            move2.goto(((aTarget7 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1)) == -1 ? pf4.left : pf4.left + pf4.wid - 1), super.get_pf().walkY);
                         } else {
                             this.move.stop();
                         }

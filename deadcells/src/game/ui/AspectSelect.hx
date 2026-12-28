@@ -3189,7 +3189,12 @@ class AspectSelect extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var var67: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var var67: Int;
+        if (libs.Process.CUSTOM_STAGE_WIDTH > 0) {
+            var67 = libs.Process.CUSTOM_STAGE_WIDTH;
+        } else {
+            var67 = hxd.Window.getInstance().get_width();
+        }
         var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_windowWid";
@@ -3198,35 +3203,33 @@ class AspectSelect extends Process {
         var var18: Int = Std.int(this.get_pixelScale() * 180.0);
         this.aspectMask.height = var18;
         this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), this.aspectMask.height * 0.9);
-        var boxScroller2: UIBox = this.boxScroller;
-        var boxScroller3: UIBox = this.boxScroller;
+        var boxScroller2: ui.UIBox = this.boxScroller;
+        var boxScroller3: ui.UIBox = this.boxScroller;
         var var92: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) * 0.5;
         boxScroller2.posChanged = true;
         boxScroller2.x = var92;
         boxScroller2.posChanged = true;
         boxScroller2.y = this.aspectMask.height * 0.05;
-        var sliderScroller2: HSprite = this.sliderScroller;
+        var sliderScroller2: libs.heaps.slib.HSprite = this.sliderScroller;
         var pixelScale: Float = this.get_pixelScale();
         sliderScroller2.posChanged = true;
         sliderScroller2.scaleX = pixelScale;
         sliderScroller2.posChanged = true;
         sliderScroller2.scaleY = pixelScale;
-        var sliderScroller3: HSprite = this.sliderScroller;
+        var sliderScroller3: libs.heaps.slib.HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
-        var boxScroller4: UIBox = this.boxScroller;
+        var boxScroller4: ui.UIBox = this.boxScroller;
         var var116: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
         sliderScroller3.posChanged = true;
         sliderScroller3.x = var116;
         sliderScroller3.posChanged = true;
         sliderScroller3.y = this.boxScroller.y;
-        var aspectInter2: h2d.Interactive = this.aspectInter;
         var aspectMaskWidth: Int = this.aspectMask.width;
-        aspectInter2.width = aspectMaskWidth;
-        var aspectInter3: h2d.Interactive = this.aspectInter;
+        this.aspectInter.width = aspectMaskWidth;
         var aspectMaskHeight: Int = this.aspectMask.height;
-        aspectInter3.height = aspectMaskHeight;
+        this.aspectInter.height = aspectMaskHeight;
         var aspectFlow2: h2d.Flow = this.aspectFlow;
-        var boxScroller5: UIBox = this.boxScroller;
+        var boxScroller5: ui.UIBox = this.boxScroller;
         var var146: Float = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(this.get_pixelScale() * 10.0);
         aspectFlow2.posChanged = true;
         aspectFlow2.x = var146;
@@ -3236,12 +3239,12 @@ class AspectSelect extends Process {
         this.fbMain.getProperties(this.title).paddingBottom = var158;
         this.title.onResize();
         this.warning.onResize();
-        var line3: HSprite = this.line;
+        var line3: libs.heaps.slib.HSprite = this.line;
         var var169: Int = this.aspectMask.width - Std.int(this.get_pixelScale() * 12.0);
-        var line2: HSprite = this.line;
+        var line2: libs.heaps.slib.HSprite = this.line;
         var var47: h2d.col.IPoint;
         if (!line2.destroyed && line2.lib != null && line2.groupName != null && line2.frameData != null) {
-            var frameData2: FrameData = line2.frameData;
+            var frameData2: libs.heaps.slib.SpriteLib.FrameData = line2.frameData;
             line2.rawTile.setPosition(frameData2.x, frameData2.y);
             line2.rawTile.setSize(frameData2.wid, frameData2.hei);
             var realX2: Float = frameData2.realX;
@@ -3249,12 +3252,14 @@ class AspectSelect extends Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var47 = new h2d.col.IPoint();
-            var pivot2: SpritePivot = line2.pivot;
+            var pivot2: libs.heaps.slib.SpritePivot = line2.pivot;
             if (!pivot2.isUndefined && !pivot2.usingFactor) {
                 var47.x = -Std.int(line2.pivot.coordX + realX2);
                 var47.y = -Std.int(line2.pivot.coordY + realY2);
             } else {
-                if (!line2.pivot.isUndefined && line2.pivot.usingFactor) {
+                var pivot3: libs.heaps.slib.SpritePivot;
+                pivot3 = line2.pivot;
+                if (!pivot3.isUndefined && pivot3.usingFactor) {
                     var47.x = -Std.int(realWid2 * line2.pivot.centerFactorX + realX2);
                     var47.y = -Std.int(realHei2 * line2.pivot.centerFactorY + realY2);
                 }
@@ -3263,12 +3268,14 @@ class AspectSelect extends Process {
             var rawTileWidth: Float = line2.rawTile.width;
             var rawTileHeight: Float = line2.rawTile.height;
             var47 = new h2d.col.IPoint();
-            var pivot3: SpritePivot = line2.pivot;
-            if (!pivot3.isUndefined && !pivot3.usingFactor) {
+            var pivot4: libs.heaps.slib.SpritePivot = line2.pivot;
+            if (!pivot4.isUndefined && !pivot4.usingFactor) {
                 var47.x = -Std.int(line2.pivot.coordX);
                 var47.y = -Std.int(line2.pivot.coordY);
             } else {
-                if (!line2.pivot.isUndefined && line2.pivot.usingFactor) {
+                var pivot5: libs.heaps.slib.SpritePivot;
+                pivot5 = line2.pivot;
+                if (!pivot5.isUndefined && pivot5.usingFactor) {
                     var47.x = -Std.int(rawTileWidth * line2.pivot.centerFactorX);
                     var47.y = -Std.int(rawTileHeight * line2.pivot.centerFactorY);
                 }
@@ -3278,33 +3285,38 @@ class AspectSelect extends Process {
         line2.rawTile.dy = var47.y;
         line3.posChanged = true;
         line3.scaleX = var169 / line2.rawTile.width;
-        var line4: HSprite = this.line;
+        var line4: libs.heaps.slib.HSprite = this.line;
         var pixelScale2: Float = this.get_pixelScale();
         line4.posChanged = true;
         line4.scaleY = pixelScale2;
         this.fbMain.reflow();
-        var fbMain2: FlowBox = this.fbMain;
-        var var246: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var fbMainBox: UIBox = this.fbMain.box;
+        var fbMain2: ui.FlowBox = this.fbMain;
+        var var246: Int;
+        if (libs.Process.CUSTOM_STAGE_WIDTH > 0) {
+            var246 = libs.Process.CUSTOM_STAGE_WIDTH;
+        } else {
+            var246 = hxd.Window.getInstance().get_width();
+        }
+        var fbMainBox: ui.UIBox = this.fbMain.box;
         var var262: Float = Std.int(var246 - (fbMainBox.wid + Std.int(fbMainBox.padH * fbMainBox.get_pixelScale()) * 2)) >> 1;
         var var273: Float = Std.int(pr.Game.ME.hud.perkStock.localToGlobal(null).y - this.fbMain.get_outerHeight()) * 0.5;
         fbMain2.posChanged = true;
         fbMain2.x = var262;
         fbMain2.posChanged = true;
         fbMain2.y = var273;
-        var gb2: HSprite = this.gb;
+        var gb2: libs.heaps.slib.HSprite = this.gb;
         var pixelScale3: Int = Std.int(this.get_pixelScale());
         gb2.posChanged = true;
         gb2.x = pixelScale3;
-        var gb3: HSprite = this.gb;
+        var gb3: libs.heaps.slib.HSprite = this.gb;
         gb3.posChanged = true;
         gb3.y = this.aspectMask.height;
-        var gb4: HSprite = this.gb;
+        var gb4: libs.heaps.slib.HSprite = this.gb;
         var aspectMaskWidth2: Int = this.aspectMask.width;
-        var gb5: HSprite = this.gb;
+        var gb5: libs.heaps.slib.HSprite = this.gb;
         var var305: h2d.col.IPoint;
         if (!gb5.destroyed && gb5.lib != null && gb5.groupName != null && gb5.frameData != null) {
-            var frameData3: FrameData = gb5.frameData;
+            var frameData3: libs.heaps.slib.SpriteLib.FrameData = gb5.frameData;
             gb5.rawTile.setPosition(frameData3.x, frameData3.y);
             gb5.rawTile.setSize(frameData3.wid, frameData3.hei);
             var realX3: Float = frameData3.realX;
@@ -3312,12 +3324,14 @@ class AspectSelect extends Process {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var305 = new h2d.col.IPoint();
-            var pivot4: SpritePivot = gb5.pivot;
-            if (!pivot4.isUndefined && !pivot4.usingFactor) {
+            var pivot6: libs.heaps.slib.SpritePivot = gb5.pivot;
+            if (!pivot6.isUndefined && !pivot6.usingFactor) {
                 var305.x = -Std.int(gb5.pivot.coordX + realX3);
                 var305.y = -Std.int(gb5.pivot.coordY + realY3);
             } else {
-                if (!gb5.pivot.isUndefined && gb5.pivot.usingFactor) {
+                var pivot7: libs.heaps.slib.SpritePivot;
+                pivot7 = gb5.pivot;
+                if (!pivot7.isUndefined && pivot7.usingFactor) {
                     var305.x = -Std.int(realWid3 * gb5.pivot.centerFactorX + realX3);
                     var305.y = -Std.int(realHei3 * gb5.pivot.centerFactorY + realY3);
                 }
@@ -3326,12 +3340,14 @@ class AspectSelect extends Process {
             var rawTileWidth2: Float = gb5.rawTile.width;
             var rawTileHeight2: Float = gb5.rawTile.height;
             var305 = new h2d.col.IPoint();
-            var pivot5: SpritePivot = gb5.pivot;
-            if (!pivot5.isUndefined && !pivot5.usingFactor) {
+            var pivot8: libs.heaps.slib.SpritePivot = gb5.pivot;
+            if (!pivot8.isUndefined && !pivot8.usingFactor) {
                 var305.x = -Std.int(gb5.pivot.coordX);
                 var305.y = -Std.int(gb5.pivot.coordY);
             } else {
-                if (!gb5.pivot.isUndefined && gb5.pivot.usingFactor) {
+                var pivot9: libs.heaps.slib.SpritePivot;
+                pivot9 = gb5.pivot;
+                if (!pivot9.isUndefined && pivot9.usingFactor) {
                     var305.x = -Std.int(rawTileWidth2 * gb5.pivot.centerFactorX);
                     var305.y = -Std.int(rawTileHeight2 * gb5.pivot.centerFactorY);
                 }
@@ -3341,20 +3357,20 @@ class AspectSelect extends Process {
         gb5.rawTile.dy = var305.y;
         gb4.posChanged = true;
         gb4.scaleY = aspectMaskWidth2 / gb5.rawTile.height;
-        var gb6: HSprite = this.gb;
+        var gb6: libs.heaps.slib.HSprite = this.gb;
         var var373: Float = this.get_pixelScale() * 0.15;
         gb6.posChanged = true;
         gb6.scaleX = var373;
-        var gt2: HSprite = this.gt;
+        var gt2: libs.heaps.slib.HSprite = this.gt;
         var var378: Float = this.get_pixelScale() * 0.15;
         gt2.posChanged = true;
         gt2.scaleX = var378;
-        var gt3: HSprite = this.gt;
+        var gt3: libs.heaps.slib.HSprite = this.gt;
         var aspectMaskWidth3: Int = this.aspectMask.width;
-        var gt4: HSprite = this.gt;
+        var gt4: libs.heaps.slib.HSprite = this.gt;
         var var401: h2d.col.IPoint;
         if (!gt4.destroyed && gt4.lib != null && gt4.groupName != null && gt4.frameData != null) {
-            var frameData4: FrameData = gt4.frameData;
+            var frameData4: libs.heaps.slib.SpriteLib.FrameData = gt4.frameData;
             gt4.rawTile.setPosition(frameData4.x, frameData4.y);
             gt4.rawTile.setSize(frameData4.wid, frameData4.hei);
             var realX4: Float = frameData4.realX;
@@ -3362,12 +3378,14 @@ class AspectSelect extends Process {
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
             var401 = new h2d.col.IPoint();
-            var pivot6: SpritePivot = gt4.pivot;
-            if (!pivot6.isUndefined && !pivot6.usingFactor) {
+            var pivot10: libs.heaps.slib.SpritePivot = gt4.pivot;
+            if (!pivot10.isUndefined && !pivot10.usingFactor) {
                 var401.x = -Std.int(gt4.pivot.coordX + realX4);
                 var401.y = -Std.int(gt4.pivot.coordY + realY4);
             } else {
-                if (!gt4.pivot.isUndefined && gt4.pivot.usingFactor) {
+                var pivot11: libs.heaps.slib.SpritePivot;
+                pivot11 = gt4.pivot;
+                if (!pivot11.isUndefined && pivot11.usingFactor) {
                     var401.x = -Std.int(realWid4 * gt4.pivot.centerFactorX + realX4);
                     var401.y = -Std.int(realHei4 * gt4.pivot.centerFactorY + realY4);
                 }
@@ -3376,12 +3394,14 @@ class AspectSelect extends Process {
             var rawTileWidth3: Float = gt4.rawTile.width;
             var rawTileHeight3: Float = gt4.rawTile.height;
             var401 = new h2d.col.IPoint();
-            var pivot7: SpritePivot = gt4.pivot;
-            if (!pivot7.isUndefined && !pivot7.usingFactor) {
+            var pivot12: libs.heaps.slib.SpritePivot = gt4.pivot;
+            if (!pivot12.isUndefined && !pivot12.usingFactor) {
                 var401.x = -Std.int(gt4.pivot.coordX);
                 var401.y = -Std.int(gt4.pivot.coordY);
             } else {
-                if (!gt4.pivot.isUndefined && gt4.pivot.usingFactor) {
+                var pivot13: libs.heaps.slib.SpritePivot;
+                pivot13 = gt4.pivot;
+                if (!pivot13.isUndefined && pivot13.usingFactor) {
                     var401.x = -Std.int(rawTileWidth3 * gt4.pivot.centerFactorX);
                     var401.y = -Std.int(rawTileHeight3 * gt4.pivot.centerFactorY);
                 }
@@ -3391,10 +3411,10 @@ class AspectSelect extends Process {
         gt4.rawTile.dy = var401.y;
         gt3.posChanged = true;
         gt3.scaleY = aspectMaskWidth3 / gt4.rawTile.height;
-        var gt5: HSprite = this.gt;
+        var gt5: libs.heaps.slib.HSprite = this.gt;
         gt5.posChanged = true;
         gt5.x = this.aspectMask.width;
-        var gt6: HSprite = this.gt;
+        var gt6: libs.heaps.slib.HSprite = this.gt;
         var pixelScale4: Int = Std.int(this.get_pixelScale());
         gt6.posChanged = true;
         gt6.y = -pixelScale4;

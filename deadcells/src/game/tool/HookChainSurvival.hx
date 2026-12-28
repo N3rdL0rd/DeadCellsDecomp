@@ -38,7 +38,7 @@ class HookChainSurvival extends Process {
     public var dir: Int;
     public var item: tool.InventItem;
     public var atkData: tool.atk.AttackData;
-    public var targetGetter: (Void -> Array<Dynamic>);
+    public var targetGetter: (Void -> Array<Entity>);
     public var atkType: en.mob.BallAtkType;
     public var hand: String;
     public var checkCollDist: Float;
@@ -55,7 +55,7 @@ class HookChainSurvival extends Process {
     }
     public var lastCheck: tool.FPoint;
 
-    public function new(e: en.mob.AmazonSurvival, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Dynamic>), _hand: String) {
+    public function new(e: en.mob.AmazonSurvival, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Entity>), _hand: String) {
         var __dcNp: Null<h2d.Object<Dynamic>> = null;
         var __dcNs: Null<Bool> = null;
         this.hand = "";

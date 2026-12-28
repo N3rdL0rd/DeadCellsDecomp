@@ -131,6 +131,8 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var var76: Null<Int> = 0;
         var var78: Null<Float> = cast 1;
         var var80: Null<Float> = cast 1;
+        var rtSpriteSmooth23: Null<Bool> = null;
+        var rtSpriteParent23: h2d.Object<Dynamic> = null;
         if (var80 == null) {
             var80 = 0.0;
         }
@@ -141,16 +143,16 @@ class ChallengeZDoor extends en.inter.ZDoor {
             var76 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", var76);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (rtSpriteParent23 != null) {
+            rtSpriteParent23.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var78, Float);
         pivot2.centerFactorY = cast(var80, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSpriteSmooth23 != null) {
+            hSprite.smooth = rtSpriteSmooth23;
         }
         this.hsDoor = hSprite;
         this.hsDoor.blendMode = h2d.BlendMode.None;
@@ -161,6 +163,8 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var var114: Null<Int> = 0;
         var var116: Null<Float> = cast 1;
         var var35: Null<Float> = cast 1;
+        var rtSpriteSmooth53: Null<Bool> = null;
+        var rtSpriteParent53: h2d.Object<Dynamic> = null;
         if (var35 == null) {
             var35 = 0.0;
         }
@@ -171,16 +175,16 @@ class ChallengeZDoor extends en.inter.ZDoor {
             var114 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var114);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (rtSpriteParent53 != null) {
+            rtSpriteParent53.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var116, Float);
         pivot3.centerFactorY = cast(var35, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (rtSpriteSmooth53 != null) {
+            hSprite2.smooth = rtSpriteSmooth53;
         }
         this.hsDarkDoor = hSprite2;
         this.hsDarkDoor.set_visible(false);
@@ -193,6 +197,8 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var var147: Null<Int> = 0;
         var var149: Null<Float> = 0.5;
         var var42: Null<Float> = cast 1;
+        var rtSpriteSmooth85: Null<Bool> = null;
+        var rtSpriteParent85: h2d.Object<Dynamic> = null;
         if (var42 == null) {
             var42 = 0.0;
         }
@@ -203,16 +209,16 @@ class ChallengeZDoor extends en.inter.ZDoor {
             var147 = 0;
         }
         var hSprite3: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var147);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (rtSpriteParent85 != null) {
+            rtSpriteParent85.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var149, Float);
         pivot4.centerFactorY = cast(var42, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (rtSpriteSmooth85 != null) {
+            hSprite3.smooth = rtSpriteSmooth85;
         }
         this.hsFront = hSprite3;
         this.hsFront.blendMode = h2d.BlendMode.None;
@@ -223,6 +229,8 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var var189: Null<Int> = 0;
         var var191: Null<Float> = 0.5;
         var var49: Null<Float> = 0.5;
+        var rtSpriteSmooth115: Null<Bool> = null;
+        var rtSpriteParent115: h2d.Object<Dynamic> = null;
         if (var49 == null) {
             var49 = 0.0;
         }
@@ -233,16 +241,16 @@ class ChallengeZDoor extends en.inter.ZDoor {
             var189 = 0;
         }
         var hSprite4: HSprite = new HSprite(Assets.common, "smallDoorMetaRuneOn", var189);
-        if (null != null) {
-            null.addChild(hSprite4);
+        if (rtSpriteParent115 != null) {
+            rtSpriteParent115.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = cast(var191, Float);
         pivot5.centerFactorY = cast(var49, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (rtSpriteSmooth115 != null) {
+            hSprite4.smooth = rtSpriteSmooth115;
         }
         this.hsIndicator = hSprite4;
         this._level.scroller.addChildAt(this.hsIndicator, this.curLayer);
@@ -255,7 +263,9 @@ class ChallengeZDoor extends en.inter.ZDoor {
             case BossRune(_):
             case PerfectKills(n):
                 if (n > 0) {
-                    this.pText.set_text(Std.string(Std.string(n)));
+                    var spriteTextTarget = this.pText;
+                    var spriteTextValue = Std.string(Std.string(n));
+                    spriteTextTarget.set_text(spriteTextValue);
                     this.pText.set_textColor(en.inter.zdoor.ChallengeZDoor.DEF_TEXT_COLOR);
                 }
             case Timed(_):

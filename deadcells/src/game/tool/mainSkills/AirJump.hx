@@ -77,96 +77,36 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function canUse(): Bool {
-        var var45: Bool;
         var airJumps: Int;
         var blackboard2: tool.mainSkills.blackboards.JumpBlackBoard;
         var var58: Bool;
-        var var22: LevelMap;
-        var var68: LevelMap;
-        var cx2: Int;
-        var var72: Int;
-        var yr2: Float;
-        var var24: LevelMap;
-        var groundYr: Float;
         var var34: Bool;
-        var var96: LevelMap;
-        var var98: Int;
-        var var99: Int;
         var var114: Bool;
         var var122: Bool;
-        var var128: Array<Dynamic>;
-        if (super.canUse() && !this.hero.moveBlocked()) {
-            if (Main.ME.options.holdToJump) {
-                var45 = !this.blackboard.isHoldJumpLock && this.hero.collisionMode != CollisionMode.Ladder;
-            } else {
-                var45 = !this.hero.cd.fastCheck.exists(538968064);
-            }
-            if (var45) {
-                airJumps = this.get_airJumps();
-                blackboard2 = this.blackboard;
-                var58 = airJumps < (blackboard2.get_game().hasGameplayMod(GameplayMod.SuperJumps) ? 4 : (blackboard2.get_game().hero.inventory.hasEquipedAffix("QuadrupleJump") ? 3 : (blackboard2.get_game().hero.inventory.hasEquipedAffix("TripleJump") ? 2 : 1)));
-            } else {
-                var58 = false;
-            }
+        if (super.canUse() && !this.hero.moveBlocked() && (Main.ME.options.holdToJump ? !this.blackboard.isHoldJumpLock && this.hero.collisionMode != CollisionMode.Ladder : !this.hero.cd.fastCheck.exists(538968064))) {
+            airJumps = this.get_airJumps();
+            blackboard2 = this.blackboard;
+            var58 = airJumps < (blackboard2.get_game().hasGameplayMod(GameplayMod.SuperJumps) ? 4 : (blackboard2.get_game().hero.inventory.hasEquipedAffix("QuadrupleJump") ? 3 : (blackboard2.get_game().hero.inventory.hasEquipedAffix("TripleJump") ? 2 : 1)));
         } else {
             var58 = false;
         }
         if (var58 && (!this.hero.controlsLocked() || this.hero.weaponsManager.tryToCancelCharge(false))) {
             var hero2: en.Hero = this.hero;
-            if (hero2._level != null) {
-                if (hero2._level == null) {
-                    var22 = null;
-                } else {
-                    var22 = hero2._level.map;
-                }
-                if (var22 != null) {
-                    if (hero2._level == null) {
-                        var68 = null;
+            if (hero2._level != null && (hero2._level == null ? null : hero2._level.map) != null) {
+                var groundMap: LevelMap = (hero2._level == null ? null : hero2._level.map);
+                var groundX: Int = hero2.cx;
+                var groundY: Int = hero2.cy + 1;
+                if (!(groundMap.hasColl(groundX, groundY) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0)) {
+                    if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
+                        var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map);
+                        var slopeX: Int = hero2.cx;
+                        var slopeY: Int = hero2.cy;
+                        var34 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        var68 = hero2._level.map;
-                    }
-                    cx2 = hero2.cx;
-                    var72 = hero2.cy + 1;
-                    if (var68.hasColl(cx2, var72)) {
-                        yr2 = hero2.yr;
-                        if (hero2._level == null) {
-                            var24 = null;
-                        } else {
-                            var24 = hero2._level.map;
-                        }
-                        groundYr = var24.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                        if (yr2 >= groundYr && hero2.dy == 0.0) {
-                            var34 = true;
-                        } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    var96 = null;
-                                } else {
-                                    var96 = hero2._level.map;
-                                }
-                                var98 = hero2.cx;
-                                var99 = hero2.cy;
-                                var34 = var98 >= 0 && var98 < var96.wid && var99 >= 0 && var99 < var96.hei && var96.collisions[var98 + var99 * var96.wid] & 512 != 0;
-                            } else {
-                                var34 = false;
-                            }
-                        }
-                    } else {
-                        if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            if (hero2._level == null) {
-                                var96 = null;
-                            } else {
-                                var96 = hero2._level.map;
-                            }
-                            var98 = hero2.cx;
-                            var99 = hero2.cy;
-                            var34 = var98 >= 0 && var98 < var96.wid && var99 >= 0 && var99 < var96.hei && var96.collisions[var98 + var99 * var96.wid] & 512 != 0;
-                        } else {
-                            var34 = false;
-                        }
+                        var34 = false;
                     }
                 } else {
-                    var34 = false;
+                    var34 = true;
                 }
             } else {
                 var34 = false;
@@ -182,11 +122,9 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
             var122 = false;
         }
         if (var122 && !this.hero.isFallingTooFast()) {
-            var128 = this.hero.affects[45];
-        } else {
-            return false;
+            return this.hero.affects[45].length <= 0;
         }
-        return var128.length <= 0;
+        return false;
     }
 
     public override function isUsingInputs(): Bool {

@@ -170,7 +170,7 @@ class Struct {
         return new tool.mod.script.RoomNode(tool.mod.script.Struct.p_LevelStruct.createNode(_typeName, null, groupID, null));
     }
 
-    public static function createAndAddRoomsBetween(_typeName: String, _groupName: String, _count: Int, _startName: String, _ends: Array<Dynamic>, _minSpawnDistance: Int): Array<tool.mod.script.RoomNode> {
+    public static function createAndAddRoomsBetween(_typeName: String, _groupName: String, _count: Int, _startName: String, _ends: Array<String>, _minSpawnDistance: Int): Array<tool.mod.script.RoomNode> {
         var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
         for (var18 in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
             if (var18.id == _typeName) {

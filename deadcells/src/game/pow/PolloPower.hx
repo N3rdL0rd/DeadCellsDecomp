@@ -436,38 +436,35 @@ class PolloPower extends Entity {
 
     public function tryToJump(): Void {
         var pHeroController: tool.Controller.ControllerAccess = this.pHero.controller;
+        var inputBinding: Int = 0;
         var var102: Bool;
         if (!pHeroController.manualLock && !pHeroController.parent.isLocked && (pHeroController.parent.exclusiveId == null || pHeroController.parent.exclusiveId == pHeroController.id) && !(Sys.time() < pHeroController.parent.suspendTimer)) {
             var parent2: tool.Controller = pHeroController.parent;
-            if (!parent2.padIsDown(parent2.get_bindings().padA[0]) && !parent2.padIsDown(parent2.get_bindings().padB[0]) && !parent2.padIsDown(parent2.get_bindings().padC[0])) {
-                var var68: Int;
-                var68 = parent2.get_bindings().primary[0];
+            if (!parent2.padIsDown(parent2.get_bindings().padA[inputBinding]) && !parent2.padIsDown(parent2.get_bindings().padB[inputBinding]) && !parent2.padIsDown(parent2.get_bindings().padC[inputBinding])) {
+                var var68: Int = parent2.get_bindings().primary[inputBinding];
                 var var76: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var68 >= 0) {
-                    var76 = hxd.Key.isDown(var68);
-                } else {
+                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var68 < 0) {
                     var76 = false;
+                } else {
+                    var76 = hxd.Key.isDown(var68);
                 }
-                var var18: Bool;
                 if (!var76) {
-                    var var80: Int;
-                    var80 = parent2.get_bindings().secondary[0];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var80 >= 0) {
-                        var18 = hxd.Key.isDown(var80);
+                    var var80: Int = parent2.get_bindings().secondary[inputBinding];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var80 < 0) {
+                        var102 = false;
                     } else {
-                        var18 = false;
+                        var102 = hxd.Key.isDown(var80);
                     }
                 } else {
-                    var18 = true;
+                    var102 = true;
                 }
-                if (!var18) {
-                    var var92: Int;
-                    var92 = parent2.get_bindings().third[0];
+                if (!var102) {
+                    var var92: Int = parent2.get_bindings().third[inputBinding];
                     var var20: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var92 >= 0) {
-                        var20 = hxd.Key.isDown(var92);
-                    } else {
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var92 < 0) {
                         var20 = false;
+                    } else {
+                        var20 = hxd.Key.isDown(var92);
                     }
                     var102 = var20;
                 } else {
@@ -481,70 +478,21 @@ class PolloPower extends Entity {
         }
         var var160: Bool;
         if (var102) {
-            if (this._level != null) {
-                var var22: LevelMap;
-                if (this._level == null) {
-                    var22 = null;
-                } else {
-                    var22 = this._level.map;
-                }
-                if (var22 != null) {
-                    var var109: LevelMap;
-                    if (this._level == null) {
-                        var109 = null;
+            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+                var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+                var groundX: Int = this.cx;
+                var groundY: Int = this.cy + 1;
+                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var slopeX: Int = this.cx;
+                        var slopeY: Int = this.cy;
+                        var160 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        var109 = this._level.map;
-                    }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var114: Int;
-                    var114 = this.cy + 1;
-                    var var142: LevelMap;
-                    var var144: Int;
-                    var var145: Int;
-                    if (var109.hasColl(cx2, var114)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var23: LevelMap;
-                        if (this._level == null) {
-                            var23 = null;
-                        } else {
-                            var23 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var23.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var160 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var142 = null;
-                                } else {
-                                    var142 = this._level.map;
-                                }
-                                var144 = this.cx;
-                                var145 = this.cy;
-                                var160 = var144 >= 0 && var144 < var142.wid && var145 >= 0 && var145 < var142.hei && var142.collisions[var144 + var145 * var142.wid] & 512 != 0;
-                            } else {
-                                var160 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var142 = null;
-                            } else {
-                                var142 = this._level.map;
-                            }
-                            var144 = this.cx;
-                            var145 = this.cy;
-                            var160 = var144 >= 0 && var144 < var142.wid && var145 >= 0 && var145 < var142.hei && var142.collisions[var144 + var145 * var142.wid] & 512 != 0;
-                        } else {
-                            var160 = false;
-                        }
+                        var160 = false;
                     }
                 } else {
-                    var160 = false;
+                    var160 = true;
                 }
             } else {
                 var160 = false;

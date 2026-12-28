@@ -1088,7 +1088,7 @@ class Cache {
         return c;
     }
 
-    public function getLinkShader(vars: Array<Dynamic>): hxsl.Shader {
+    public function getLinkShader(vars: Array<hxsl.Output>): hxsl.Shader {
         var key: String = vars.join(",");
         var shader_: hxsl.Shader = this.linkShaders.get(key);
         if (shader_ != null) {

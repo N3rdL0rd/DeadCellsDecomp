@@ -639,49 +639,30 @@ class Homunculus extends Entity {
     }
 
     public function isUsingJumpInputs(): Bool {
-        var var53: Int;
-        var var61: Bool;
-        var var65: Int;
         var var17: Bool;
-        var var77: Int;
-        var var19: Bool;
         var var87: Bool;
-        var parent3: tool.Controller;
-        var var131: Int;
-        var var141: Bool;
-        var var145: Int;
         var var154: Bool;
-        var var158: Int;
-        var var21: Bool;
         var var168: Bool;
         var controller2: tool.Controller.ControllerAccess = this.controller;
+        var __clAction1: Int = 0;
         if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
             var parent2: tool.Controller = controller2.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[0]) && !parent2.padIsPressed(parent2.get_bindings().padB[0]) && !parent2.padIsPressed(parent2.get_bindings().padC[0])) {
-                var53 = parent2.get_bindings().primary[0];
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var53 >= 0) {
-                    var61 = hxd.Key.isPressed(var53);
-                } else {
-                    var61 = false;
-                }
+            if (!parent2.padIsPressed(parent2.get_bindings().padA[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padB[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padC[__clAction1])) {
+                var var53: Int = parent2.get_bindings().primary[__clAction1];
+                var var61: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var53 < 0 ? false : hxd.Key.isPressed(var53));
                 if (!var61) {
-                    var65 = parent2.get_bindings().secondary[0];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var65 >= 0) {
-                        var17 = hxd.Key.isPressed(var65);
-                    } else {
+                    var var65: Int = parent2.get_bindings().secondary[__clAction1];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var65 < 0) {
                         var17 = false;
+                    } else {
+                        var17 = hxd.Key.isPressed(var65);
                     }
                 } else {
                     var17 = true;
                 }
                 if (!var17) {
-                    var77 = parent2.get_bindings().third[0];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var77 >= 0) {
-                        var19 = hxd.Key.isPressed(var77);
-                    } else {
-                        var19 = false;
-                    }
-                    var87 = var19;
+                    var var77: Int = parent2.get_bindings().third[__clAction1];
+                    var87 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var77 < 0 ? false : hxd.Key.isPressed(var77));
                 } else {
                     var87 = true;
                 }
@@ -693,33 +674,25 @@ class Homunculus extends Entity {
         }
         if (!var87) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
+            var __clAction2: Int = 0;
             if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                parent3 = controller3.parent;
-                if (!parent3.padIsDown(parent3.get_bindings().padA[0]) && !parent3.padIsDown(parent3.get_bindings().padB[0]) && !parent3.padIsDown(parent3.get_bindings().padC[0])) {
-                    var131 = parent3.get_bindings().primary[0];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var131 >= 0) {
-                        var141 = hxd.Key.isDown(var131);
-                    } else {
-                        var141 = false;
-                    }
+                var parent3: tool.Controller = controller3.parent;
+                if (!parent3.padIsDown(parent3.get_bindings().padA[__clAction2]) && !parent3.padIsDown(parent3.get_bindings().padB[__clAction2]) && !parent3.padIsDown(parent3.get_bindings().padC[__clAction2])) {
+                    var var131: Int = parent3.get_bindings().primary[__clAction2];
+                    var var141: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var131 < 0 ? false : hxd.Key.isDown(var131));
                     if (!var141) {
-                        var145 = parent3.get_bindings().secondary[0];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var145 >= 0) {
-                            var154 = hxd.Key.isDown(var145);
-                        } else {
+                        var var145: Int = parent3.get_bindings().secondary[__clAction2];
+                        if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var145 < 0) {
                             var154 = false;
+                        } else {
+                            var154 = hxd.Key.isDown(var145);
                         }
                     } else {
                         var154 = true;
                     }
                     if (!var154) {
-                        var158 = parent3.get_bindings().third[0];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var158 >= 0) {
-                            var21 = hxd.Key.isDown(var158);
-                        } else {
-                            var21 = false;
-                        }
-                        var168 = var21;
+                        var var158: Int = parent3.get_bindings().third[__clAction2];
+                        var168 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var158 < 0 ? false : hxd.Key.isDown(var158));
                     } else {
                         var168 = true;
                     }

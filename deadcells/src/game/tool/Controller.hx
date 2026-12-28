@@ -629,44 +629,34 @@ class ControllerAccess {
         }
         var var7: Int = 0;
         for (act in 0...38) {
-            var parent2: tool.Controller;
-            parent2 = this.parent;
+            var parent2: tool.Controller = this.parent;
             var bindings: tool.Controller.BindingProfiles;
             bindings = parent2.get_bindings();
             var padA2: Array<Int>;
             padA2 = bindings.padA;
             var var83: Bool;
             if (!parent2.padIsDown(bindings.padA[act]) && !parent2.padIsDown(parent2.get_bindings().padB[act]) && !parent2.padIsDown(parent2.get_bindings().padC[act])) {
-                var var49: Int;
-                var49 = parent2.get_bindings().primary[act];
+                var var49: Int = parent2.get_bindings().primary[act];
                 var var57: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var49 >= 0) {
-                    var57 = hxd.Key.isDown(var49);
-                } else {
+                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var49 < 0) {
                     var57 = false;
+                } else {
+                    var57 = hxd.Key.isDown(var49);
                 }
                 var var17: Bool;
                 if (!var57) {
-                    var var61: Int;
-                    var61 = parent2.get_bindings().secondary[act];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var61 >= 0) {
-                        var17 = hxd.Key.isDown(var61);
-                    } else {
+                    var var61: Int = parent2.get_bindings().secondary[act];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var61 < 0) {
                         var17 = false;
+                    } else {
+                        var17 = hxd.Key.isDown(var61);
                     }
                 } else {
                     var17 = true;
                 }
                 if (!var17) {
-                    var var73: Int;
-                    var73 = parent2.get_bindings().third[act];
-                    var var19: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var73 >= 0) {
-                        var19 = hxd.Key.isDown(var73);
-                    } else {
-                        var19 = false;
-                    }
-                    var83 = var19;
+                    var var73: Int = parent2.get_bindings().third[act];
+                    var83 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var73 < 0 ? false : hxd.Key.isDown(var73));
                 } else {
                     var83 = true;
                 }

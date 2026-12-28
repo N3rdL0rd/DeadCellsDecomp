@@ -338,8 +338,46 @@ class TimeKeeperSword extends Entity {
             } else {
                 var55 = false;
             }
-            if (var55 && !this.cd.fastCheck.exists(1780482048) && !o1.cd._hasSetF(1782579200, 0.5 * o1.cd.baseFps, false)) {
+            var var705: Bool;
+            if (var55 && !this.cd.fastCheck.exists(1780482048)) {
+                var o1Cd: tool.Cooldown = o1.cd;
+                var var677: Float = 0.5 * o1.cd.baseFps;
+                var var681: Bool;
+                if (o1Cd.fastCheck.exists(1782579200)) {
+                    var681 = true;
+                } else {
+                    var var686: Float;
+                    var686 = Math.ffloor(var677 * 1000.0) / 1000.0;
+                    var get2: tool.Cooldown.CdInst;
+                    get2 = o1Cd.fastCheck.get(1782579200);
+                    if (get2 == null || !(var686 < get2.frames) || !false) {
+                        if (var686 <= 0.0 && get2 != null) {
+                            if (get2 != null) {
+                                o1Cd.cdList.remove(get2);
+                                get2.frames = 0.0;
+                                o1Cd.fastCheck.remove(get2.k);
+                            }
+                        } else {
+                            if (get2 != null) {
+                                get2.frames = var686;
+                            } else {
+                                var cdInst: tool.Cooldown.CdInst;
+                                cdInst = new tool.Cooldown.CdInst(1782579200, var686);
+                                o1Cd.fastCheck.set(1782579200, cdInst);
+                                o1Cd.cdList.push(cdInst);
+                            }
+                        }
+                    }
+                    var681 = false;
+                }
+                var705 = !var681;
+            } else {
+                var705 = false;
+            }
+            if (var705) {
                 var power2: Dynamic = this.be.getOldSkillInfos("swordRain").power;
+                var var34: libs.Rand = null;
+                var var708: Bool = false;
                 var var710: Float;
                 if (power2 == null) {
                     var710 = 0.0;
@@ -351,56 +389,50 @@ class TimeKeeperSword extends Entity {
                             var710 = cast(power2, Float);
                         case TBool:
                             var710 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var39):
-                            if (var39 != hl.types.ArrayBase) {
-                                if (var39 != String) {
-                                    var710 = 0.0;
+                        case TClass(Array):
+                            var var42: Array<Float>;
+                            var42 = power2;
+                            if (var42.length == 1) {
+                                if (var708 || Cdb.NO_RANDOM) {
+                                    var710 = var42[0];
                                 } else {
-                                    var var47: String = (power2 == null ? null : Std.string(power2));
-                                    var710 = cast(Std.parseInt("0x" + var47.substr(1, 999)), Int);
+                                    var var727: Float;
+                                    var727 = var42[0];
+                                    var var736: Float;
+                                    if (var34 == null) {
+                                        var736 = 0.9 + Math.random() * 0.20000000000000007;
+                                    } else {
+                                        var var741: Float;
+                                        var741 = (var34.seed * 16807.0) % 2147483647.0;
+                                        var34.seed = var741;
+                                        var736 = 0.9 + ((Std.int(var741) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    }
+                                    var var754: Float;
+                                    var754 = var727 * var736;
+                                    var710 = (Type.typeof(var42[0]) == Type.ValueType.TInt ? Std.int((var754 > 0.0 ? var754 + 0.5 : (var754 < 0.0 ? var754 - 0.5 : 0.0))) : var754);
                                 }
                             } else {
-                                var var42: Array<Float>;
-                                var42 = power2;
-                                if (var42.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var727: Float;
-                                        var727 = var42[0];
-                                        var var736: Float;
-                                        if (null == null) {
-                                            var736 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var var741: Float;
-                                            var741 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var741;
-                                            var736 = 0.9 + ((Std.int(var741) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var var754: Float;
-                                        var754 = var727 * var736;
-                                        var var767: Float = (Type.typeof(var42[0]) == Type.ValueType.TInt ? Std.int((var754 > 0.0 ? var754 + 0.5 : (var754 < 0.0 ? var754 - 0.5 : 0.0))) : var754);
-                                        var710 = var767;
-                                    } else {
-                                        var710 = var42[0];
-                                    }
+                                if (var708) {
+                                    var710 = (var42[0] + var42[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var710 = (var42[0] + var42[1]) * 0.5;
+                                    if (var34 == null) {
+                                        var var785: Float;
+                                        var785 = var42[0];
+                                        var var791: Float;
+                                        var791 = var42[1];
+                                        var710 = var785 + Math.random() * (var791 - var785);
                                     } else {
-                                        if (null == null) {
-                                            var var785: Float;
-                                            var785 = var42[0];
-                                            var710 = var785 + Math.random() * (var42[1] - var785);
-                                        } else {
-                                            var var801: Float;
-                                            var801 = var42[0];
-                                            var var809: Float;
-                                            var809 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var809;
-                                            var710 = var801 + ((Std.int(var809) & 1073741823) : Int) % 10007 / 10007.0 * (var42[1] - var801);
-                                        }
+                                        var var801: Float;
+                                        var801 = var42[0];
+                                        var var809: Float;
+                                        var809 = (var34.seed * 16807.0) % 2147483647.0;
+                                        var34.seed = var809;
+                                        var710 = var801 + ((Std.int(var809) & 1073741823) : Int) % 10007 / 10007.0 * (var42[1] - var801);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            var710 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
                         default:
                             var710 = 0.0;
                     }
@@ -414,7 +446,26 @@ class TimeKeeperSword extends Entity {
         if (this.be.cy < this.cy && !this.cd.fastCheck.exists(1784676352)) {
             this._level.viewport.shakeS(0.0, 1.0, 0.5);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1784676352, 0.5 * this.cd.baseFps, false);
+            var var859: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
+            var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1784676352);
+            if (get3 == null || !(var859 < get3.frames) || !false) {
+                if (var859 <= 0.0 && get3 != null) {
+                    if (get3 != null) {
+                        cd2.cdList.remove(get3);
+                        get3.frames = 0.0;
+                        cd2.fastCheck.remove(get3.k);
+                    }
+                } else {
+                    if (get3 != null) {
+                        get3.frames = var859;
+                    } else {
+                        var cdInst2: tool.Cooldown.CdInst;
+                        cdInst2 = new tool.Cooldown.CdInst(1784676352, var859);
+                        cd2.fastCheck.set(1784676352, cdInst2);
+                        cd2.cdList.push(cdInst2);
+                    }
+                }
+            }
             this.dy -= this.gravity;
         }
     }

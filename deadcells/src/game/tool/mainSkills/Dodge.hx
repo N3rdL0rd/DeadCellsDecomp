@@ -53,53 +53,32 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function isUsingInputs(): Bool {
-        var parent2: tool.Controller;
-        var var53: Int;
-        var var61: Bool;
-        var var65: Int;
-        var var17: Bool;
-        var var77: Int;
-        var var19: Bool;
         var var87: Bool;
-        var parent3: tool.Controller;
-        var var133: Int;
-        var var143: Bool;
-        var var147: Int;
-        var var157: Bool;
-        var var161: Int;
-        var var171: Bool;
         if (!super.isEnabled()) {
             return false;
         }
         if (this.dodgeHold) {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
+            var rtInputAction559: Int = 1;
             if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
-                parent2 = heroController.parent;
-                if (!parent2.padIsDown(parent2.get_bindings().padA[1]) && !parent2.padIsDown(parent2.get_bindings().padB[1]) && !parent2.padIsDown(parent2.get_bindings().padC[1])) {
-                    var53 = parent2.get_bindings().primary[1];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var53 >= 0) {
-                        var61 = hxd.Key.isDown(var53);
-                    } else {
-                        var61 = false;
-                    }
+                var parent2: tool.Controller = heroController.parent;
+                if (!parent2.padIsDown(parent2.get_bindings().padA[rtInputAction559]) && !parent2.padIsDown(parent2.get_bindings().padB[rtInputAction559]) && !parent2.padIsDown(parent2.get_bindings().padC[rtInputAction559])) {
+                    var var53: Int = parent2.get_bindings().primary[rtInputAction559];
+                    var var61: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var53 < 0 ? false : hxd.Key.isDown(var53));
+                    var var17: Bool;
                     if (!var61) {
-                        var65 = parent2.get_bindings().secondary[1];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var65 >= 0) {
-                            var17 = hxd.Key.isDown(var65);
-                        } else {
+                        var var65: Int = parent2.get_bindings().secondary[rtInputAction559];
+                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var65 < 0) {
                             var17 = false;
+                        } else {
+                            var17 = hxd.Key.isDown(var65);
                         }
                     } else {
                         var17 = true;
                     }
                     if (!var17) {
-                        var77 = parent2.get_bindings().third[1];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var77 >= 0) {
-                            var19 = hxd.Key.isDown(var77);
-                        } else {
-                            var19 = false;
-                        }
-                        var87 = var19;
+                        var var77: Int = parent2.get_bindings().third[rtInputAction559];
+                        var87 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var77 < 0 ? false : hxd.Key.isDown(var77));
                     } else {
                         var87 = true;
                     }
@@ -111,33 +90,26 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             }
         } else {
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
+            var rtInputAction2349: Int = 1;
             if (!heroController2.manualLock && !heroController2.parent.isLocked && (heroController2.parent.exclusiveId == null || heroController2.parent.exclusiveId == heroController2.id) && !(Sys.time() < heroController2.parent.suspendTimer)) {
-                parent3 = heroController2.parent;
-                if (!parent3.padIsPressed(parent3.get_bindings().padA[1]) && !parent3.padIsPressed(parent3.get_bindings().padB[1]) && !parent3.padIsPressed(parent3.get_bindings().padC[1])) {
-                    var133 = parent3.get_bindings().primary[1];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var133 >= 0) {
-                        var143 = hxd.Key.isPressed(var133);
-                    } else {
-                        var143 = false;
-                    }
+                var parent3: tool.Controller = heroController2.parent;
+                if (!parent3.padIsPressed(parent3.get_bindings().padA[rtInputAction2349]) && !parent3.padIsPressed(parent3.get_bindings().padB[rtInputAction2349]) && !parent3.padIsPressed(parent3.get_bindings().padC[rtInputAction2349])) {
+                    var var133: Int = parent3.get_bindings().primary[rtInputAction2349];
+                    var var143: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var133 < 0 ? false : hxd.Key.isPressed(var133));
+                    var var157: Bool;
                     if (!var143) {
-                        var147 = parent3.get_bindings().secondary[1];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var147 >= 0) {
-                            var157 = hxd.Key.isPressed(var147);
-                        } else {
+                        var var147: Int = parent3.get_bindings().secondary[rtInputAction2349];
+                        if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var147 < 0) {
                             var157 = false;
+                        } else {
+                            var157 = hxd.Key.isPressed(var147);
                         }
                     } else {
                         var157 = true;
                     }
                     if (!var157) {
-                        var161 = parent3.get_bindings().third[1];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var161 >= 0) {
-                            var171 = hxd.Key.isPressed(var161);
-                        } else {
-                            var171 = false;
-                        }
-                        var87 = var171;
+                        var var161: Int = parent3.get_bindings().third[rtInputAction2349];
+                        var87 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var161 < 0 ? false : hxd.Key.isPressed(var161));
                     } else {
                         var87 = true;
                     }

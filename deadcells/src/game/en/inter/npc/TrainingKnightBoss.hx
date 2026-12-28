@@ -41,11 +41,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
 
     public override function onGreet(h: en.Hero): Void {
         this.h = h;
-        var progress2: Int = this.progress;
-        var var113: String;
-        var var151: String;
-        var var207: String;
-        switch (progress2) {
+        switch (this.progress) {
             case 0:
                 super.setHeadFlip(false);
                 var gc: GameCinematic = new GameCinematic();
@@ -54,7 +50,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                 gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                 gc.cm.__add(function() { h.heroHead.cineHeadMode = tool.HeadMode.Normal; }, 0, null);
                 gc.cm.__add(function() {}, 400, null);
-                gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, 2.0, null), 0, null);
+                gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : Void -> Void)), 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {}, 100, null);
                 gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "So this is were these doors lead! Neat! || TutoKnight boss room tuto first time", null), null, null, null), 0, null);
@@ -75,7 +71,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                 var sentenceIndex: Int = Std.random(3);
                 switch (sentenceIndex) {
                     case 0:
-                        var113 = GetText.inlineL113(Lang.t, "Once more unto the breach, I see? || TutoKnight boss room emote", null);
+                        var var113 = GetText.inlineL113(Lang.t, "Once more unto the breach, I see? || TutoKnight boss room emote", null);
                         if (this.life > 0 && !this.destroyed) {
                             super.say(var113, null, null, null);
                             if (this.lastSay != null) {
@@ -92,7 +88,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                             }
                         }
                     case 1:
-                        var151 = GetText.inlineL113(Lang.t, "Good training!", null);
+                        var var151 = GetText.inlineL113(Lang.t, "Good training!", null);
                         if (this.life > 0 && !this.destroyed) {
                             super.say(var151, null, null, null);
                             if (this.lastSay != null) {
@@ -109,7 +105,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                             }
                         }
                     case 2:
-                        var207 = GetText.inlineL113(Lang.t, "And once again, don't fear death.", null);
+                        var var207 = GetText.inlineL113(Lang.t, "And once again, don't fear death.", null);
                         if (this.life > 0 && !this.destroyed) {
                             super.say(var207, null, null, null);
                             if (this.lastSay != null) {
@@ -127,7 +123,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                         }
                 }
         }
-        this.cd._setS(520093696, 99999.0, false);
+        this.cd._setF(520093696, 99999.0 * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

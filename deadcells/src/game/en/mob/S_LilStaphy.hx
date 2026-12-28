@@ -2986,72 +2986,23 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public function updatePaws(): Void {
         var var101: Bool;
-        if (!(0.0 < Math.abs(this.dx + this.bdx))) {
+        if (!(Math.abs(this.dx + this.bdx) > 0.0)) {
             var var19: Bool;
-            if (this._level != null) {
-                var var5: LevelMap;
-                if (this._level == null) {
-                    var5 = null;
-                } else {
-                    var5 = this._level.map;
-                }
-                if (var5 != null) {
-                    var var52: LevelMap;
-                    if (this._level == null) {
-                        var52 = null;
+            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+                var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+                var groundX: Int = this.cx;
+                var groundY: Int = this.cy + 1;
+                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var slopeX: Int = this.cx;
+                        var slopeY: Int = this.cy;
+                        var19 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        var52 = this._level.map;
-                    }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var54: Int;
-                    var54 = this.cy + 1;
-                    var var78: LevelMap;
-                    var var80: Int;
-                    var var81: Int;
-                    if (cx2 < 0 || cx2 >= var52.wid || var54 < 0 || var54 >= var52.hei || var52.collisions[cx2 + var54 * var52.wid] & 1 != 0) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var11: LevelMap;
-                        if (this._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var19 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var78 = null;
-                                } else {
-                                    var78 = this._level.map;
-                                }
-                                var80 = this.cx;
-                                var81 = this.cy;
-                                var19 = var80 >= 0 && var80 < var78.wid && var81 >= 0 && var81 < var78.hei && var78.collisions[var80 + var81 * var78.wid] & 512 != 0;
-                            } else {
-                                var19 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var78 = null;
-                            } else {
-                                var78 = this._level.map;
-                            }
-                            var80 = this.cx;
-                            var81 = this.cy;
-                            var19 = var80 >= 0 && var80 < var78.wid && var81 >= 0 && var81 < var78.hei && var78.collisions[var80 + var81 * var78.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
+                        var19 = false;
                     }
                 } else {
-                    var19 = false;
+                    var19 = true;
                 }
             } else {
                 var19 = false;
@@ -3071,7 +3022,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     if (this.cd.fastCheck.exists(943718400) || paw.cd.fastCheck.exists(945815552) || paw.cd.fastCheck.exists(148897792)) {
                         var var193: Float;
                         var193 = (pt.x - (this.cx + this.xr) * 24.0) * (pt.x - (this.cx + this.xr) * 24.0) + (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));
-                        if ((this.get_isGrownUp() ? 4 : 2) * 24 * (this.get_isGrownUp() ? 4 : 2) * 24 >= var193) {
+                        if (!((this.get_isGrownUp() ? 4 : 2) * 24 * (this.get_isGrownUp() ? 4 : 2) * 24 < var193)) {
                             continue;
                         }
                     }
@@ -3081,7 +3032,8 @@ class S_LilStaphy extends en.pet.PetMob {
                     pawMoveTo.x += Std.random(13) * (Std.random(2) * 2 - 1);
                     paw.moveFrom = paw.anchoredPoint;
                     paw.state = en.mob.PawState.Moving;
-                    paw.cd._setS(945815552, paw.moveCD, false);
+                    var pawCooldown = paw.cd;
+                    pawCooldown._setF(945815552, paw.moveCD * paw.cd.baseFps, false);
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     var cd3: tool.Cooldown;
@@ -3089,29 +3041,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
-                    var var259: Float;
-                    var259 = Math.ffloor(cast(this._infos.props.delay, Float) * cd3.baseFps * 1000.0) / 1000.0;
-                    var get3: tool.Cooldown.CdInst;
-                    get3 = cd2.fastCheck.get(943718400);
-                    if (get3 != null && var259 < get3.frames && false) {
-                        continue;
-                    }
-                    if (var259 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var259;
-                        } else {
-                            var cdInst2: tool.Cooldown.CdInst;
-                            cdInst2 = new tool.Cooldown.CdInst(943718400, var259);
-                            cd2.fastCheck.set(943718400, cdInst2);
-                            cd2.cdList.push(cdInst2);
-                        }
-                    }
+                    cd2._setF(943718400, cast(this._infos.props.delay, Float) * cd3.baseFps, false);
                 }
             }
         }

@@ -73,52 +73,33 @@ class Jump extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function isUsingInputs(): Bool {
-        var var59: Int;
-        var var67: Bool;
-        var var71: Int;
         var var18: Bool;
-        var var83: Int;
-        var var20: Bool;
         var var93: Bool;
-        var parent3: tool.Controller;
-        var var138: Int;
-        var var148: Bool;
-        var var152: Int;
         var var161: Bool;
-        var var165: Int;
-        var var22: Bool;
         var var175: Bool;
         if (!super.isEnabled()) {
             return false;
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
+        var __clAction1: Int = 0;
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             var parent2: tool.Controller = heroController.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[0]) && !parent2.padIsPressed(parent2.get_bindings().padB[0]) && !parent2.padIsPressed(parent2.get_bindings().padC[0])) {
-                var59 = parent2.get_bindings().primary[0];
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var59 >= 0) {
-                    var67 = hxd.Key.isPressed(var59);
-                } else {
-                    var67 = false;
-                }
+            if (!parent2.padIsPressed(parent2.get_bindings().padA[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padB[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padC[__clAction1])) {
+                var var59: Int = parent2.get_bindings().primary[__clAction1];
+                var var67: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var59 < 0 ? false : hxd.Key.isPressed(var59));
                 if (!var67) {
-                    var71 = parent2.get_bindings().secondary[0];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var71 >= 0) {
-                        var18 = hxd.Key.isPressed(var71);
-                    } else {
+                    var var71: Int = parent2.get_bindings().secondary[__clAction1];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var71 < 0) {
                         var18 = false;
+                    } else {
+                        var18 = hxd.Key.isPressed(var71);
                     }
                 } else {
                     var18 = true;
                 }
                 if (!var18) {
-                    var83 = parent2.get_bindings().third[0];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var83 >= 0) {
-                        var20 = hxd.Key.isPressed(var83);
-                    } else {
-                        var20 = false;
-                    }
-                    var93 = var20;
+                    var var83: Int = parent2.get_bindings().third[__clAction1];
+                    var93 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var83 < 0 ? false : hxd.Key.isPressed(var83));
                 } else {
                     var93 = true;
                 }
@@ -130,33 +111,25 @@ class Jump extends tool.Cooldown.HeroMainSkill {
         }
         if (!var93) {
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
+            var __clAction2: Int = 0;
             if (!heroController2.manualLock && !heroController2.parent.isLocked && (heroController2.parent.exclusiveId == null || heroController2.parent.exclusiveId == heroController2.id) && !(Sys.time() < heroController2.parent.suspendTimer)) {
-                parent3 = heroController2.parent;
-                if (!parent3.padIsDown(parent3.get_bindings().padA[0]) && !parent3.padIsDown(parent3.get_bindings().padB[0]) && !parent3.padIsDown(parent3.get_bindings().padC[0])) {
-                    var138 = parent3.get_bindings().primary[0];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var138 >= 0) {
-                        var148 = hxd.Key.isDown(var138);
-                    } else {
-                        var148 = false;
-                    }
+                var parent3: tool.Controller = heroController2.parent;
+                if (!parent3.padIsDown(parent3.get_bindings().padA[__clAction2]) && !parent3.padIsDown(parent3.get_bindings().padB[__clAction2]) && !parent3.padIsDown(parent3.get_bindings().padC[__clAction2])) {
+                    var var138: Int = parent3.get_bindings().primary[__clAction2];
+                    var var148: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var138 < 0 ? false : hxd.Key.isDown(var138));
                     if (!var148) {
-                        var152 = parent3.get_bindings().secondary[0];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var152 >= 0) {
-                            var161 = hxd.Key.isDown(var152);
-                        } else {
+                        var var152: Int = parent3.get_bindings().secondary[__clAction2];
+                        if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var152 < 0) {
                             var161 = false;
+                        } else {
+                            var161 = hxd.Key.isDown(var152);
                         }
                     } else {
                         var161 = true;
                     }
                     if (!var161) {
-                        var165 = parent3.get_bindings().third[0];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var165 >= 0) {
-                            var22 = hxd.Key.isDown(var165);
-                        } else {
-                            var22 = false;
-                        }
-                        var175 = var22;
+                        var var165: Int = parent3.get_bindings().third[__clAction2];
+                        var175 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var165 < 0 ? false : hxd.Key.isDown(var165));
                     } else {
                         var175 = true;
                     }

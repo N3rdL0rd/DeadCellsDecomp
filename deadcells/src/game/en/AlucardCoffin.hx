@@ -37,26 +37,28 @@ class AlucardCoffin extends Entity {
     }
 
     public function startDisappearing(): Void {
+        {
         var reverse2: AnimManager = this.spr.get_anim().play("ukood_coffin", null, null).reverse();
         if (!reverse2.destroyed && reverse2.stack.length > 0) {
             reverse2.stack[reverse2.stack.length - 1].speed = 0.5;
         }
+        }
         this.spr.get_anim().stopOnLastFrame();
         var atlas: SpriteLib = this._level.lDisp.level.slib;
         var baseY: Float = (this.cy + this.yr) * 24.0;
-        var hSprite: HSprite = new HSprite(atlas, "ukood_coffin_glowWireframe");
-        if (null != null) {
-            null.addChild(hSprite);
+        {
+            var smooth: Null<Bool> = null;
+            var parent: h2d.Object<Dynamic> = null;
+            var hSprite = new HSprite(atlas, "ukood_coffin_glowWireframe", 0, null);
+            if (parent != null) parent.addChild(hSprite);
+            var pivot2 = hSprite.pivot;
+            pivot2.centerFactorX = 0.0;
+            pivot2.centerFactorY = 0.0;
+            pivot2.usingFactor = true;
+            pivot2.isUndefined = false;
+            if (smooth != null) hSprite.smooth = smooth;
+            this.glow_wireframe = hSprite;
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
-        this.glow_wireframe = hSprite;
         var glow_wireframePivot: SpritePivot = this.glow_wireframe.pivot;
         glow_wireframePivot.centerFactorX = 0.5;
         glow_wireframePivot.centerFactorY = 1.0;
@@ -69,33 +71,30 @@ class AlucardCoffin extends Entity {
         glow_wireframe2.posChanged = true;
         glow_wireframe2.y = this.spr.y;
         this.glow_wireframe.alpha = 0.0;
-        var var81: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var81[0] = cast { inner: 16777215 };
-        var glowColorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var81);
+        var glowColorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 16777215 }];
         var glowSDR: GlowKey = new GlowKey(glowColorsData);
         (cast this.glow_wireframe.addShader(glowSDR) : GlowKey);
         this._level.scroller.addChildAt(this.glow_wireframe, Const.DP_ROOM_MAIN);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { this.setPosPixel((this.cx + this.xr) * 24.0, cast(_setV, Float)); }, baseY, baseY - 40.0, TType.TEaseIn, 1200.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { var y = cast(_setV, Float); this.setPosPixel((this.cx + this.xr) * 24.0, y); }, baseY, baseY - 40.0, TType.TEaseIn, 1200.0);
         _tween.onEnd = function() {
-        
-        
-        
-        
+
+
+
+
         var arg0Glow_wireframe: HSprite = this.glow_wireframe;
         var var19: Float = this.cy + this.yr;
         arg0Glow_wireframe.posChanged = true;
         arg0Glow_wireframe.y = var19 * 24.0;
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
+
+
+
 
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.glow_wireframe.alpha; }, function(_setV: Dynamic): Void { this.glow_wireframe.alpha = cast(_setV, Float); }, cast 0, 1.0, 1500.0);
         var arg0Tw2: Tweenie = this.tw;
-        
-        
-        
+
+
+
 
         _tween = Tweenie.inlineL357(arg0Tw2, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, cast 1, 0.0, cast 1000);
         _tween.onEnd = function() {

@@ -911,23 +911,25 @@ class Astrolab extends BiomeDisp {
                 default:
                     throw "error";
             }
-            var var231: Float = 16777215 >>> 16;
-            var var237: Float = var231 + ((((c >>> 16 : UInt))) - var231) * 1.0;
+            var rtChannelWeight58: Float = 1.0;
+            var var231: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var var237: Float = var231 + (((c >>> 16) : UInt) - var231) * rtChannelWeight58;
             p.r = Std.int((var237 > 0.0 ? var237 + 0.5 : (var237 < 0.0 ? var237 - 0.5 : 0.0))) / 255.0;
-            var var252: Float = 16777215 >>> 8 & 255;
-            var var260: Float = var252 + ((((c >>> 8 & 255 : UInt))) - var252) * 1.0;
+            var var252: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var var260: Float = var252 + (((c >>> 8 & 255) : UInt) - var252) * rtChannelWeight58;
             p.g = Std.int((var260 > 0.0 ? var260 + 0.5 : (var260 < 0.0 ? var260 - 0.5 : 0.0))) / 255.0;
-            var var273: Float = 16777215 & 255;
-            var var279: Float = var273 + (((c & 255 : UInt)) - var273) * 1.0;
+            var var273: Float = (((16777215 : UInt) & 255) : UInt);
+            var var279: Float = var273 + (((c & 255) : UInt) - var273) * rtChannelWeight58;
             p.b = Std.int((var279 > 0.0 ? var279 + 0.5 : (var279 < 0.0 ? var279 - 0.5 : 0.0))) / 255.0;
-            var var292: Float = 16777215 >>> 16;
-            var var298: Float = var292 + ((((c >>> 16 : UInt))) - var292) * 1.0;
+            var rtChannelWeight67: Float = 1.0;
+            var var292: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var var298: Float = var292 + (((c >>> 16) : UInt) - var292) * rtChannelWeight67;
             p2.r = Std.int((var298 > 0.0 ? var298 + 0.5 : (var298 < 0.0 ? var298 - 0.5 : 0.0))) / 255.0;
-            var var313: Float = 16777215 >>> 8 & 255;
-            var var321: Float = var313 + ((((c >>> 8 & 255 : UInt))) - var313) * 1.0;
+            var var313: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var var321: Float = var313 + (((c >>> 8 & 255) : UInt) - var313) * rtChannelWeight67;
             p2.g = Std.int((var321 > 0.0 ? var321 + 0.5 : (var321 < 0.0 ? var321 - 0.5 : 0.0))) / 255.0;
-            var var334: Float = 16777215 & 255;
-            var var340: Float = var334 + (((c & 255 : UInt)) - var334) * 1.0;
+            var var334: Float = (((16777215 : UInt) & 255) : UInt);
+            var var340: Float = var334 + (((c & 255) : UInt) - var334) * rtChannelWeight67;
             p2.b = Std.int((var340 > 0.0 ? var340 + 0.5 : (var340 < 0.0 ? var340 - 0.5 : 0.0))) / 255.0;
             this.starAccu -= 16.0;
         }

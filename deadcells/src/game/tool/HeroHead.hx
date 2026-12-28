@@ -1211,74 +1211,25 @@ class HeroHead implements hxbit.Serializable {
         this.cd.update(pr.Game.ME.tmod);
         this.pool.update(pr.Game.ME.tmod * 0.5, null);
         if (this.hero != null) {
-            var headAddSb2: HSpriteBatch = this.headAddSb;
-            var alpha2: Float = headAddSb2.alpha;
-            var var7: Float = (this.hero.spr.alpha - this.headAddSb.alpha) * 0.35;
-            headAddSb2.alpha = alpha2 + var7;
-            var headNormalSb2: HSpriteBatch = this.headNormalSb;
-            var alpha3: Float = headNormalSb2.alpha;
-            if (!Assets.checkBackFrames(this.hero.spr, 2)) {
-                if (this.hero.affects[48].length > 0) {
-                    var7 = 0.0;
-                } else {
-                    var7 = this.hero.spr.alpha;
-                }
-            } else {
-                var7 = 0.0;
-            }
-            var7 -= this.headNormalSb.alpha;
-            var7 *= 0.35;
-            headNormalSb2.alpha = alpha3 + var7;
+            this.headAddSb.alpha += (this.hero.spr.alpha - this.headAddSb.alpha) * 0.35;
+            this.headNormalSb.alpha += ((Assets.checkBackFrames(this.hero.spr, 2) || this.hero.affects[48].length > 0 ? 0.0 : this.hero.spr.alpha) - this.headNormalSb.alpha) * 0.35;
             var hero2: en.Hero = this.hero;
             var var31: Bool;
-            if (hero2._level != null) {
-                var var21: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                if (var21 != null) {
-                    var var63: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                    var cx2: Int;
-                    cx2 = hero2.cx;
-                    var var67: Int;
-                    var67 = hero2.cy + 1;
-                    var var93: LevelMap;
-                    var var95: Int;
-                    var var96: Int;
-                    if (var63.hasColl(cx2, var67)) {
-                        var yr2: Float;
-                        yr2 = hero2.yr;
-                        var var24: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                        var7 = var24.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                        if (yr2 >= var7 && hero2.dy == 0.0) {
-                            var31 = true;
-                        } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    var93 = null;
-                                } else {
-                                    var93 = hero2._level.map;
-                                }
-                                var95 = hero2.cx;
-                                var96 = hero2.cy;
-                                var31 = var95 >= 0 && var95 < var93.wid && var96 >= 0 && var96 < var93.hei && var93.collisions[var95 + var96 * var93.wid] & 512 != 0;
-                            } else {
-                                var31 = false;
-                            }
-                        }
+            if (hero2._level != null && (hero2._level == null ? null : hero2._level.map) != null) {
+                var groundMap: LevelMap = (hero2._level == null ? null : hero2._level.map);
+                var groundX: Int = hero2.cx;
+                var groundY: Int = hero2.cy + 1;
+                if (!(groundMap.hasColl(groundX, groundY) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0)) {
+                    if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
+                        var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map);
+                        var slopeX: Int = hero2.cx;
+                        var slopeY: Int = hero2.cy;
+                        var31 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            if (hero2._level == null) {
-                                var93 = null;
-                            } else {
-                                var93 = hero2._level.map;
-                            }
-                            var95 = hero2.cx;
-                            var96 = hero2.cy;
-                            var31 = var95 >= 0 && var95 < var93.wid && var96 >= 0 && var96 < var93.hei && var93.collisions[var95 + var96 * var93.wid] & 512 != 0;
-                        } else {
-                            var31 = false;
-                        }
+                        var31 = false;
                     }
                 } else {
-                    var31 = false;
+                    var31 = true;
                 }
             } else {
                 var31 = false;

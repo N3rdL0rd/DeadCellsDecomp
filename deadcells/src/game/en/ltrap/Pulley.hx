@@ -617,7 +617,7 @@ class Pulley extends en.LevelTrap {
         if (this.end) {
             this.updatePulleyForce();
         }
-        var var75: Bool;
+            var var75: Bool;
         if (this.hitArea != null) {
             var hitArea2: tool.Area = this.hitArea;
             var hero2: en.Hero = pr.Game.ME.hero;
@@ -847,22 +847,25 @@ class Pulley extends en.LevelTrap {
         } else {
             var75 = false;
         }
-        var var722: Bool;
+            var var722: Bool;
         if (var75 && this.triggered == false && this.end == false) {
             var hero3: en.Hero = pr.Game.ME.hero;
             var var709: Bool;
-            if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
-                var709 = false;
-            } else {
+            var rtFlag0:Bool = false;
+            var rtLimit0:Null<Int> = null;
+            var rtOwner0:Entity = hero3;
+            if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
                 var var29: LevelMap = (hero3._level == null ? null : hero3._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
                 var709 = var29.hasColl(cx2, cy2);
+            } else {
+                var709 = false;
             }
             if (var709) {
-                var722 = hero3.sightCheckCase(this.cx - 1, this.cy, false, null) || hero3.sightCheckCase(this.cx + 1, this.cy, false, null);
+                var722 = (cast hero3 : Entity).sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || (cast hero3 : Entity).sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
             } else {
                 var var731: Int;
                 var731 = Std.int((hero3.cx + hero3.xr) * 24.0 / 24.0);
@@ -872,7 +875,7 @@ class Pulley extends en.LevelTrap {
                 var753 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                 var var766: Int;
                 var766 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                if (null != null) {
+                if (rtLimit0 != null) {
                     var var767: Int;
                     var767 = var731;
                     var var40: Int;
@@ -884,35 +887,8 @@ class Pulley extends en.LevelTrap {
                     var var769: LevelMap = (hero3._level == null ? null : hero3._level.map);
                     var var33: LevelMap;
                     var var48: Bool;
-                    if (var731 >= 0 && var731 < var769.wid && var744 >= 0 && var744 < var769.hei) {
-                        if (var769.hasColl(var731, var744) && var769.collisions[var731 + var744 * var769.wid] & 4 == 0) {
-                            if (false) {
-                                if (hero3._level == null) {
-                                    var33 = null;
-                                } else {
-                                    var33 = hero3._level.map;
-                                }
-                                if (var731 >= 0 && var731 < var33.wid && var744 >= 0 && var744 < var33.hei) {
-                                    if (var33.collisions[var731 + var744 * var33.wid] & 8 != 0) {
-                                        if (var33.hasColl(var731, var744 + 1)) {
-                                            var48 = var731 >= 0 && var731 < var33.wid && var744 - 1 >= 0 && var744 - 1 < var33.hei && var33.collisions[var731 + (var744 - 1) * var33.wid] & 512 != 0;
-                                        } else {
-                                            var48 = true;
-                                        }
-                                    } else {
-                                        var48 = false;
-                                    }
-                                } else {
-                                    var48 = false;
-                                }
-                            } else {
-                                var48 = false;
-                            }
-                        } else {
-                            var48 = true;
-                        }
-                    } else {
-                        if (false) {
+                    if (!(var731 >= 0 && var731 < var769.wid && var744 >= 0 && var744 < var769.hei) || var769.hasColl(var731, var744) && var769.collisions[var731 + var744 * var769.wid] & 4 == 0) {
+                        if (rtFlag0) {
                             if (hero3._level == null) {
                                 var33 = null;
                             } else {
@@ -921,7 +897,8 @@ class Pulley extends en.LevelTrap {
                             if (var731 >= 0 && var731 < var33.wid && var744 >= 0 && var744 < var33.hei) {
                                 if (var33.collisions[var731 + var744 * var33.wid] & 8 != 0) {
                                     if (var33.hasColl(var731, var744 + 1)) {
-                                        var48 = var731 >= 0 && var731 < var33.wid && var744 - 1 >= 0 && var744 - 1 < var33.hei && var33.collisions[var731 + (var744 - 1) * var33.wid] & 512 != 0;
+                                        var rtIndex = var744 - 1;
+                                        var48 = var731 >= 0 && var731 < var33.wid && rtIndex >= 0 && rtIndex < var33.hei && var33.collisions[var731 + (rtIndex) * var33.wid] & 512 != 0;
                                     } else {
                                         var48 = true;
                                     }
@@ -934,12 +911,14 @@ class Pulley extends en.LevelTrap {
                         } else {
                             var48 = false;
                         }
+                    } else {
+                        var48 = true;
                     }
                     var var50: Bool;
                     if (!var48) {
                         var var855: LevelMap = (hero3._level == null ? null : hero3._level.map);
                         var var857: Int;
-                        var857 = cast(null, Int);
+                        var857 = cast(rtLimit0, Int);
                         var var860: Int;
                         var860 = var731 + var744 * var855.wid;
                         if (var860 >= var855.fastSpots.length) {
@@ -957,35 +936,8 @@ class Pulley extends en.LevelTrap {
                         var var874: LevelMap = (hero3._level == null ? null : hero3._level.map);
                         var var46: LevelMap;
                         var var52: Bool;
-                        if (var753 >= 0 && var753 < var874.wid && var766 >= 0 && var766 < var874.hei) {
-                            if (var874.hasColl(var753, var766) && var874.collisions[var753 + var766 * var874.wid] & 4 == 0) {
-                                if (false) {
-                                    if (hero3._level == null) {
-                                        var46 = null;
-                                    } else {
-                                        var46 = hero3._level.map;
-                                    }
-                                    if (var753 >= 0 && var753 < var46.wid && var766 >= 0 && var766 < var46.hei) {
-                                        if (var46.collisions[var753 + var766 * var46.wid] & 8 != 0) {
-                                            if (var46.hasColl(var753, var766 + 1)) {
-                                                var52 = var753 >= 0 && var753 < var46.wid && var766 - 1 >= 0 && var766 - 1 < var46.hei && var46.collisions[var753 + (var766 - 1) * var46.wid] & 512 != 0;
-                                            } else {
-                                                var52 = true;
-                                            }
-                                        } else {
-                                            var52 = false;
-                                        }
-                                    } else {
-                                        var52 = false;
-                                    }
-                                } else {
-                                    var52 = false;
-                                }
-                            } else {
-                                var52 = true;
-                            }
-                        } else {
-                            if (false) {
+                        if (!(var753 >= 0 && var753 < var874.wid && var766 >= 0 && var766 < var874.hei) || var874.hasColl(var753, var766) && var874.collisions[var753 + var766 * var874.wid] & 4 == 0) {
+                            if (rtFlag0) {
                                 if (hero3._level == null) {
                                     var46 = null;
                                 } else {
@@ -994,7 +946,8 @@ class Pulley extends en.LevelTrap {
                                 if (var753 >= 0 && var753 < var46.wid && var766 >= 0 && var766 < var46.hei) {
                                     if (var46.collisions[var753 + var766 * var46.wid] & 8 != 0) {
                                         if (var46.hasColl(var753, var766 + 1)) {
-                                            var52 = var753 >= 0 && var753 < var46.wid && var766 - 1 >= 0 && var766 - 1 < var46.hei && var46.collisions[var753 + (var766 - 1) * var46.wid] & 512 != 0;
+                                            var rtIndex = var766 - 1;
+                                            var52 = var753 >= 0 && var753 < var46.wid && rtIndex >= 0 && rtIndex < var46.hei && var46.collisions[var753 + (rtIndex) * var46.wid] & 512 != 0;
                                         } else {
                                             var52 = true;
                                         }
@@ -1007,12 +960,14 @@ class Pulley extends en.LevelTrap {
                             } else {
                                 var52 = false;
                             }
+                        } else {
+                            var52 = true;
                         }
                         var var53: Bool;
                         if (!var52) {
                             var var965: LevelMap = (hero3._level == null ? null : hero3._level.map);
                             var var967: Int;
-                            var967 = cast(null, Int);
+                            var967 = cast(rtLimit0, Int);
                             var var970: Int;
                             var970 = var753 + var766 * var965.wid;
                             if (var970 >= var965.fastSpots.length) {
@@ -1042,7 +997,7 @@ class Pulley extends en.LevelTrap {
                         var992 = (var988 < 0 ? -var988 : var988);
                         var var993: Bool;
                         var993 = var990 > var992;
-                        if (var990 > var992) {
+                        if (var993) {
                             var767 = var744;
                             var40 = var731;
                             var41 = var766;
@@ -1075,63 +1030,22 @@ class Pulley extends en.LevelTrap {
                         var1004 = true;
                         if (var993) {
                             var var60: Int;
-                            var60 = var41 + 1;
-                            for (var1005 in var767...var60) {
-                                var var1007: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                            for (var1005 in var767...(var41 + 1)) {
+                                var var1007: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                 var var1040: LevelMap;
                                 var var66: Bool;
-                                if (var57 >= 0 && var57 < var1007.wid && var1005 >= 0 && var1005 < var1007.hei) {
-                                    var var1026: Bool;
-                                    if (var57 >= 0 && var57 < var1007.wid && var1005 >= 0 && var1005 < var1007.hei) {
-                                        var wid2: Int;
-                                        wid2 = var1007.wid;
-                                        var1026 = var1007.collisions[var57 + var1005 * var1007.wid] & 1 != 0;
-                                    } else {
-                                        var1026 = true;
-                                    }
-                                    if (var1026) {
-                                        var wid3: Int;
-                                        wid3 = var1007.wid;
-                                        if (var1007.collisions[var57 + var1005 * var1007.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (hero3._level == null) {
-                                                    var1040 = null;
-                                                } else {
-                                                    var1040 = hero3._level.map;
-                                                }
-                                                if (var57 >= 0 && var57 < var1040.wid && var1005 >= 0 && var1005 < var1040.hei) {
-                                                    if (var1040.collisions[var57 + var1005 * var1040.wid] & 8 != 0) {
-                                                        if (var1040.hasColl(var57, var1005 + 1)) {
-                                                            var66 = var57 >= 0 && var57 < var1040.wid && var1005 - 1 >= 0 && var1005 - 1 < var1040.hei && var1040.collisions[var57 + (var1005 - 1) * var1040.wid] & 512 != 0;
-                                                        } else {
-                                                            var66 = true;
-                                                        }
-                                                    } else {
-                                                        var66 = false;
-                                                    }
-                                                } else {
-                                                    var66 = false;
-                                                }
-                                            } else {
-                                                var66 = false;
-                                            }
-                                        } else {
-                                            var66 = true;
-                                        }
-                                    } else {
-                                        var66 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (hero3._level == null) {
+                                if (!(var57 >= 0 && var57 < var1007.wid && var1005 >= 0 && var1005 < var1007.hei) || (var57 >= 0 && var57 < var1007.wid && var1005 >= 0 && var1005 < var1007.hei ? var1007.collisions[var57 + var1005 * var1007.wid] & 1 != 0 : true) && var1007.collisions[var57 + var1005 * var1007.wid] & 4 == 0) {
+                                    if (rtFlag0) {
+                                        if (rtOwner0._level == null) {
                                             var1040 = null;
                                         } else {
-                                            var1040 = hero3._level.map;
+                                            var1040 = rtOwner0._level.map;
                                         }
                                         if (var57 >= 0 && var57 < var1040.wid && var1005 >= 0 && var1005 < var1040.hei) {
                                             if (var1040.collisions[var57 + var1005 * var1040.wid] & 8 != 0) {
                                                 if (var1040.hasColl(var57, var1005 + 1)) {
-                                                    var66 = var57 >= 0 && var57 < var1040.wid && var1005 - 1 >= 0 && var1005 - 1 < var1040.hei && var1040.collisions[var57 + (var1005 - 1) * var1040.wid] & 512 != 0;
+                                                    var rtIndex = var1005 - 1;
+                                                    var66 = var57 >= 0 && var57 < var1040.wid && rtIndex >= 0 && rtIndex < var1040.hei && var1040.collisions[var57 + (rtIndex) * var1040.wid] & 512 != 0;
                                                 } else {
                                                     var66 = true;
                                                 }
@@ -1144,21 +1058,21 @@ class Pulley extends en.LevelTrap {
                                     } else {
                                         var66 = false;
                                     }
+                                } else {
+                                    var66 = true;
                                 }
                                 var var68: Bool;
                                 if (!var66) {
-                                    var var1094: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                                    var var1094: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                     var var1096: Int;
-                                    var1096 = cast(null, Int);
+                                    var1096 = cast(rtLimit0, Int);
                                     var wid4: Int;
-                                    wid4 = var1094.wid;
                                     var var1099: Int;
                                     var1099 = var57 + var1005 * var1094.wid;
                                     if (var1099 >= var1094.fastSpots.length) {
                                         var68 = false;
                                     } else {
                                         var fastSpots2: Array<SpotFlags>;
-                                        fastSpots2 = cast var1094.fastSpots;
                                         var var1104: SpotFlags;
                                         var1104 = var1094.fastSpots[var1099];
                                         if (var1104 != null && (var1096 > 31 ? var1104.high : var1104.low) & 1 << var1096 != 0) { var68 = true; } else { var68 = false; }
@@ -1180,63 +1094,22 @@ class Pulley extends en.LevelTrap {
                             }
                         } else {
                             var var1120: Int;
-                            var1120 = var41 + 1;
-                            for (var1121 in var767...var1120) {
-                                var var1123: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                            for (var1121 in var767...(var41 + 1)) {
+                                var var1123: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                 var var1159: LevelMap;
                                 var var1214: Bool;
-                                if (var1121 >= 0 && var1121 < var1123.wid && var57 >= 0 && var57 < var1123.hei) {
-                                    var var1145: Bool;
-                                    if (var1121 >= 0 && var1121 < var1123.wid && var57 >= 0 && var57 < var1123.hei) {
-                                        var wid5: Int;
-                                        wid5 = var1123.wid;
-                                        var1145 = var1123.collisions[var1121 + var57 * var1123.wid] & 1 != 0;
-                                    } else {
-                                        var1145 = true;
-                                    }
-                                    if (var1145) {
-                                        var wid6: Int;
-                                        wid6 = var1123.wid;
-                                        if (var1123.collisions[var1121 + var57 * var1123.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (hero3._level == null) {
-                                                    var1159 = null;
-                                                } else {
-                                                    var1159 = hero3._level.map;
-                                                }
-                                                if (var1121 >= 0 && var1121 < var1159.wid && var57 >= 0 && var57 < var1159.hei) {
-                                                    if (var1159.collisions[var1121 + var57 * var1159.wid] & 8 != 0) {
-                                                        if (var1159.hasColl(var1121, var57 + 1)) {
-                                                            var1214 = var1121 >= 0 && var1121 < var1159.wid && var57 - 1 >= 0 && var57 - 1 < var1159.hei && var1159.collisions[var1121 + (var57 - 1) * var1159.wid] & 512 != 0;
-                                                        } else {
-                                                            var1214 = true;
-                                                        }
-                                                    } else {
-                                                        var1214 = false;
-                                                    }
-                                                } else {
-                                                    var1214 = false;
-                                                }
-                                            } else {
-                                                var1214 = false;
-                                            }
-                                        } else {
-                                            var1214 = true;
-                                        }
-                                    } else {
-                                        var1214 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (hero3._level == null) {
+                                if (!(var1121 >= 0 && var1121 < var1123.wid && var57 >= 0 && var57 < var1123.hei) || (var1121 >= 0 && var1121 < var1123.wid && var57 >= 0 && var57 < var1123.hei ? var1123.collisions[var1121 + var57 * var1123.wid] & 1 != 0 : true) && var1123.collisions[var1121 + var57 * var1123.wid] & 4 == 0) {
+                                    if (rtFlag0) {
+                                        if (rtOwner0._level == null) {
                                             var1159 = null;
                                         } else {
-                                            var1159 = hero3._level.map;
+                                            var1159 = rtOwner0._level.map;
                                         }
                                         if (var1121 >= 0 && var1121 < var1159.wid && var57 >= 0 && var57 < var1159.hei) {
                                             if (var1159.collisions[var1121 + var57 * var1159.wid] & 8 != 0) {
                                                 if (var1159.hasColl(var1121, var57 + 1)) {
-                                                    var1214 = var1121 >= 0 && var1121 < var1159.wid && var57 - 1 >= 0 && var57 - 1 < var1159.hei && var1159.collisions[var1121 + (var57 - 1) * var1159.wid] & 512 != 0;
+                                                    var rtIndex = var57 - 1;
+                                                    var1214 = var1121 >= 0 && var1121 < var1159.wid && rtIndex >= 0 && rtIndex < var1159.hei && var1159.collisions[var1121 + (rtIndex) * var1159.wid] & 512 != 0;
                                                 } else {
                                                     var1214 = true;
                                                 }
@@ -1249,21 +1122,21 @@ class Pulley extends en.LevelTrap {
                                     } else {
                                         var1214 = false;
                                     }
+                                } else {
+                                    var1214 = true;
                                 }
                                 var var1224: Bool;
                                 if (!var1214) {
-                                    var var1216: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                                    var var1216: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                     var var1218: Int;
-                                    var1218 = cast(null, Int);
+                                    var1218 = cast(rtLimit0, Int);
                                     var wid7: Int;
-                                    wid7 = var1216.wid;
                                     var var1221: Int;
                                     var1221 = var1121 + var57 * var1216.wid;
                                     if (var1221 >= var1216.fastSpots.length) {
                                         var1224 = false;
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
-                                        fastSpots3 = cast var1216.fastSpots;
                                         var var1227: SpotFlags;
                                         var1227 = var1216.fastSpots[var1221];
                                         if (var1227 != null && (var1218 > 31 ? var1227.high : var1227.low) & 1 << var1218 != 0) { var1224 = true; } else { var1224 = false; }
@@ -1295,8 +1168,10 @@ class Pulley extends en.LevelTrap {
                     var1243 = var753;
                     var var1244: Int;
                     var1244 = var766;
-                    var var69: ((Int, Int) -> Bool) = (false ? hero3.isPositionEmptyWithoutOneWay : hero3.isPositionEmpty);
-                    if (var69(var731, var744) && var69(var753, var766)) {
+                    var var69: ((Int, Int) -> Bool) = (rtFlag0 ? hero3.isPositionEmptyWithoutOneWay : hero3.isPositionEmpty);
+                    if (!(var69(var731, var744) && var69(var753, var766))) {
+                        var722 = false;
+                    } else {
                         var var1248: Int;
                         var1248 = var766 - var744;
                         var var1249: Int;
@@ -1307,7 +1182,7 @@ class Pulley extends en.LevelTrap {
                         var1253 = (var1249 < 0 ? -var1249 : var1249);
                         var var1254: Bool;
                         var1254 = var1251 > var1253;
-                        if (var1251 > var1253) {
+                        if (var1254) {
                             var1241 = var744;
                             var1242 = var731;
                             var1243 = var766;
@@ -1340,8 +1215,7 @@ class Pulley extends en.LevelTrap {
                         var1269 = true;
                         if (var1254) {
                             var var1272: Int;
-                            var1272 = var1243 + 1;
-                            for (var1273 in var1241...var1272) {
+                            for (var1273 in var1241...(var1243 + 1)) {
                                 if (!var69(var1267, var1273)) {
                                     var1269 = false;
                                     break;
@@ -1356,8 +1230,7 @@ class Pulley extends en.LevelTrap {
                             }
                         } else {
                             var var1282: Int;
-                            var1282 = var1243 + 1;
-                            for (var1283 in var1241...var1282) {
+                            for (var1283 in var1241...(var1243 + 1)) {
                                 if (!var69(var1283, var1267)) {
                                     var1269 = false;
                                     break;
@@ -1372,8 +1245,6 @@ class Pulley extends en.LevelTrap {
                             }
                         }
                         var722 = var1269;
-                    } else {
-                        var722 = false;
                     }
                 }
             }

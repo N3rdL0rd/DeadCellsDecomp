@@ -617,55 +617,21 @@ class Mage360 extends en.Mob {
 
     public override function behaviourAi(): Void {
         var var19: Bool;
-        if (this._level != null) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
-            if (var3 != null) {
-                var var52: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var54: Int;
-                var54 = this.cy + 1;
-                var var77: LevelMap;
-                var var79: Int;
-                var var80: Int;
-                if (cx2 < 0 || cx2 >= var52.wid || var54 < 0 || var54 >= var52.hei || var52.collisions[cx2 + var54 * var52.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var9: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var19 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var77 = null;
-                            } else {
-                                var77 = this._level.map;
-                            }
-                            var79 = this.cx;
-                            var80 = this.cy;
-                            var19 = var79 >= 0 && var79 < var77.wid && var80 >= 0 && var80 < var77.hei && var77.collisions[var79 + var80 * var77.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
-                    }
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            var groundX: Int = this.cx;
+            var groundY: Int = this.cy + 1;
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeX: Int = this.cx;
+                    var slopeY: Int = this.cy;
+                    var19 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var77 = null;
-                        } else {
-                            var77 = this._level.map;
-                        }
-                        var79 = this.cx;
-                        var80 = this.cy;
-                        var19 = var79 >= 0 && var79 < var77.wid && var80 >= 0 && var80 < var77.hei && var77.collisions[var79 + var80 * var77.wid] & 512 != 0;
-                    } else {
-                        var19 = false;
-                    }
+                    var19 = false;
                 }
             } else {
-                var19 = false;
+                var19 = true;
             }
         } else {
             var19 = false;
@@ -685,10 +651,11 @@ class Mage360 extends en.Mob {
                 if (aTarget3 == null) {
                     var98 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var105: Float;
                     var105 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
                     var var118: Float;
-                    var118 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
+                    var118 = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
                     var98 = var105 * var105 + var118 * var118;
                 }
                 var97 = Math.sqrt(var98);
@@ -709,7 +676,7 @@ class Mage360 extends en.Mob {
                     cx3 = this.cx;
                     var aTarget4: Entity;
                     aTarget4 = this.aTarget;
-                    var var135: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var var135: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
                     var var151: Int = (-var135 == -1 ? cx3 - pf2.left : pf2.left + pf2.wid - 1 - cx3);
                     var39 = var151 > 2;
                 } else {
@@ -720,8 +687,7 @@ class Mage360 extends en.Mob {
                     aTarget5 = this.aTarget;
                     var dodge2: OldSkill;
                     dodge2 = this.dodge;
-                    var var159: Int = (aTarget5 == null ? this.dir : ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    dodge2.prepare(-var159);
+                    dodge2.prepare(-(aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)));
                 }
                 this.move.stop();
                 var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
@@ -736,10 +702,11 @@ class Mage360 extends en.Mob {
                     if (aTarget6 == null) {
                         var179 = 99999.0;
                     } else {
+                        var roundtripScale:Float = 0.020833333333333332;
                         var var189: Float;
                         var189 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
                         var var203: Float;
-                        var203 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget6.cy + aTarget6.yr - 0.020833333333333332 * aTarget6.hei);
+                        var203 = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
                         var179 = var189 * var189 + var203 * var203;
                     }
                     var177 = Math.sqrt(var179);
@@ -748,7 +715,7 @@ class Mage360 extends en.Mob {
                 if ((cast 11) - cast(inf.props.distance, Float) >= var177) {
                     var aTarget2: Entity;
                     aTarget2 = this.aTarget;
-                    var var212: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var var212: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
                     var var227: Float;
                     if (super.get_pf() == null) {
                         var227 = 0.0;
@@ -776,15 +743,14 @@ class Mage360 extends en.Mob {
                     aTarget7 = this.aTarget;
                     var dodge3: OldSkill;
                     dodge3 = this.dodge;
-                    var var251: Int = (aTarget7 == null ? this.dir : ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    dodge3.prepare(-var251);
+                    dodge3.prepare(-(aTarget7 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1)));
                 } else {
                     super.lookAtDelayed(this.aTarget);
                 }
             } else {
                 var aTarget8: Entity;
                 aTarget8 = this.aTarget;
-                var var270: Int = (aTarget8 == null ? this.dir : ((aTarget8.cx + aTarget8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var var270: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
                 var var285: Float;
                 if (super.get_pf() == null) {
                     var285 = 0.0;
@@ -813,11 +779,7 @@ class Mage360 extends en.Mob {
                     pf5 = super.get_pf();
                     var aTarget9: Entity;
                     aTarget9 = this.aTarget;
-                    var var317: Int = (aTarget9 == null ? this.dir : ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    var var331: Int = (var317 == -1 ? pf5.left : pf5.left + pf5.wid - 1);
-                    var pf: Platform;
-                    pf = super.get_pf();
-                    move2.goto(var331, pf.walkY);
+                    move2.goto(((aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
                 }
             }
         }

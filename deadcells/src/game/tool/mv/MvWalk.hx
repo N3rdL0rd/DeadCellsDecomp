@@ -188,55 +188,21 @@ class MvWalk extends tool.AutoMove {
         if (this.parent.get_pf() != null) {
             var parent3: Entity = this.parent;
             var var25: Bool;
-            if (parent3._level != null) {
-                var var9: LevelMap = (parent3._level == null ? null : parent3._level.map);
-                if (var9 != null) {
-                    var var36: LevelMap = (parent3._level == null ? null : parent3._level.map);
-                    var cx2: Int;
-                    cx2 = parent3.cx;
-                    var var38: Int;
-                    var38 = parent3.cy + 1;
-                    var var61: LevelMap;
-                    var var63: Int;
-                    var var64: Int;
-                    if (cx2 < 0 || cx2 >= var36.wid || var38 < 0 || var38 >= var36.hei || var36.collisions[cx2 + var38 * var36.wid] & 1 != 0) {
-                        var yr2: Float;
-                        yr2 = parent3.yr;
-                        var var15: LevelMap = (parent3._level == null ? null : parent3._level.map);
-                        var groundYr: Float;
-                        groundYr = var15.getGroundYr(parent3.cx, parent3.cy, parent3.xr, parent3.yr);
-                        if (yr2 >= groundYr && parent3.dy == 0.0) {
-                            var25 = true;
-                        } else {
-                            if (!parent3.ignoreSlopes && Math.abs(parent3.dy) < 0.1) {
-                                if (parent3._level == null) {
-                                    var61 = null;
-                                } else {
-                                    var61 = parent3._level.map;
-                                }
-                                var63 = parent3.cx;
-                                var64 = parent3.cy;
-                                var25 = var63 >= 0 && var63 < var61.wid && var64 >= 0 && var64 < var61.hei && var61.collisions[var63 + var64 * var61.wid] & 512 != 0;
-                            } else {
-                                var25 = false;
-                            }
-                        }
+            if (parent3._level != null && (parent3._level == null ? null : parent3._level.map) != null) {
+                var groundMap: LevelMap = (parent3._level == null ? null : parent3._level.map);
+                var groundX: Int = parent3.cx;
+                var groundY: Int = parent3.cy + 1;
+                if (!(groundMap.hasColl(groundX, groundY) && parent3.yr >= (parent3._level == null ? null : parent3._level.map).getGroundYr(parent3.cx, parent3.cy, parent3.xr, parent3.yr) && parent3.dy == 0.0)) {
+                    if (!parent3.ignoreSlopes && Math.abs(parent3.dy) < 0.1) {
+                        var slopeMap: LevelMap = (parent3._level == null ? null : parent3._level.map);
+                        var slopeX: Int = parent3.cx;
+                        var slopeY: Int = parent3.cy;
+                        var25 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        if (!parent3.ignoreSlopes && Math.abs(parent3.dy) < 0.1) {
-                            if (parent3._level == null) {
-                                var61 = null;
-                            } else {
-                                var61 = parent3._level.map;
-                            }
-                            var63 = parent3.cx;
-                            var64 = parent3.cy;
-                            var25 = var63 >= 0 && var63 < var61.wid && var64 >= 0 && var64 < var61.hei && var61.collisions[var63 + var64 * var61.wid] & 512 != 0;
-                        } else {
-                            var25 = false;
-                        }
+                        var25 = false;
                     }
                 } else {
-                    var25 = false;
+                    var25 = true;
                 }
             } else {
                 var25 = false;
@@ -260,16 +226,14 @@ class MvWalk extends tool.AutoMove {
         parent4.dir = var88;
         var parent5: Entity = this.parent;
         var parent2: Entity = this.parent;
-        var var30: { var fx: Float; var hei: Float; var ratio: Float; var spd: Float; var tx: Float; var y: Float; } = cast {};
-        var30.fx = (parent5.cx + parent5.xr) * 24.0;
-        var30.tx = (this.parent.cx + 0.5 + dcx) * 24.0;
-        var30.y = (parent2.cy + parent2.yr) * 24.0;
-        var30.ratio = cast 0;
-        var var118T: Int = (dcx < 0 ? -dcx : dcx);
-        var var118: Float = var118T;
-        var30.spd = spd * 0.3 / var118;
-        var30.hei = cHei * 24.0;
-        this.curJump = var30;
+        this.curJump = {
+            fx: (parent5.cx + parent5.xr) * 24.0,
+            tx: (this.parent.cx + 0.5 + dcx) * 24.0,
+            y: (parent2.cy + parent2.yr) * 24.0,
+            ratio: cast 0,
+            spd: spd * 0.3 / (dcx < 0 ? -(dcx : Float) : (dcx : Float)),
+            hei: cHei * 24.0
+        };
         return true;
     }
 

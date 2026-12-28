@@ -29,7 +29,6 @@ class Tombstone extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        var var16: Float;
         if (super.isLastCycle()) {
             this.owner._level.viewport.shakeS(0.3, 0.8, 0.4);
             this.owner._level.viewport.bumpAng(Math.PI * 0.5, cast 1);
@@ -38,9 +37,7 @@ class Tombstone extends tool.Cooldown.Weapon {
             this.owner._level.viewport.shakeS(0.5, 0.3, 0.4);
             this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
             var owner2: en.Hero = this.owner;
-            var ownerDir: Int = this.owner.dir;
-            var propsSpeed: Float = cast(super.get_curSkillInf().props.speed, Float);
-            var var76: Float = ownerDir * propsSpeed;
+            var var76: Float = this.owner.dir * cast(super.get_curSkillInf().props.speed, Float);
             if (owner2.life > 0 && !owner2.destroyed) {
                 var var81: Int;
                 var81 = (var76 > 0.0 ? 1 : -1);
@@ -50,7 +47,7 @@ class Tombstone extends tool.Cooldown.Weapon {
                 if (owner2.get_pf() == null) {
                     var88 = 0.0;
                 } else {
-                    var16 = owner2.cx + owner2.xr;
+                    var var16: Float = owner2.cx + owner2.xr;
                     var var92: Int;
                     if (var81 == -1) {
                         var92 = owner2.get_pf().left;
@@ -68,74 +65,33 @@ class Tombstone extends tool.Cooldown.Weapon {
                 }
             }
         }
-        var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
-        if (props2.offsetX != null) {
-            var ownerCx: Float = this.owner.cx;
-            var ownerDir2: Int = this.owner.dir;
-            var propsOffsetX: Float = cast(super.get_curSkillInf().props.offsetX, Float);
-            var var117: Float = ownerCx + ownerDir2 * propsOffsetX;
-            var targetCX: Int = Std.int(var117);
+        if (super.get_curSkillInf().props.offsetX != null) {
+            var targetCX: Int = Std.int(this.owner.cx + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float));
             var owner3: en.Hero = this.owner;
-            var var122: Float = owner3.cx + owner3.xr;
-            var ownerDir3: Int = this.owner.dir;
-            var16 = cast(super.get_curSkillInf().props.offsetX, Float);
-            var targetPX: Float = var122 * 24.0 + ownerDir3 * var16 * 24.0;
+            var targetPX: Float = (owner3.cx + owner3.xr) * 24.0 + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float) * 24.0;
             this.owner.breakBreakableGround(targetCX, this.owner.cy);
             var owner4: en.Hero = this.owner;
             var var33: Bool;
-            if (owner4._level != null) {
-                var var25: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                if (var25 != null) {
-                    var var140: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                    var cx2: Int;
-                    cx2 = owner4.cx;
-                    var var145: Int;
-                    var145 = owner4.cy + 1;
-                    var var172: LevelMap;
-                    var var174: Int;
-                    var var175: Int;
-                    if (var140.hasColl(cx2, var145)) {
-                        var yr2: Float;
-                        yr2 = owner4.yr;
-                        var var27: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                        var16 = var27.getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr);
-                        if (yr2 >= var16 && owner4.dy == 0.0) {
-                            var33 = true;
-                        } else {
-                            if (!owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1) {
-                                if (owner4._level == null) {
-                                    var172 = null;
-                                } else {
-                                    var172 = owner4._level.map;
-                                }
-                                var174 = owner4.cx;
-                                var175 = owner4.cy;
-                                var33 = var174 >= 0 && var174 < var172.wid && var175 >= 0 && var175 < var172.hei && var172.collisions[var174 + var175 * var172.wid] & 512 != 0;
-                            } else {
-                                var33 = false;
-                            }
-                        }
+            if (owner4._level != null && (owner4._level == null ? null : owner4._level.map) != null) {
+                var groundMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                var groundX: Int = owner4.cx;
+                var groundY: Int = owner4.cy + 1;
+                if (!(groundMap.hasColl(groundX, groundY) && owner4.yr >= (owner4._level == null ? null : owner4._level.map).getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr) && owner4.dy == 0.0)) {
+                    if (!owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1) {
+                        var slopeMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
+                        var slopeX: Int = owner4.cx;
+                        var slopeY: Int = owner4.cy;
+                        var33 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        if (!owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1) {
-                            if (owner4._level == null) {
-                                var172 = null;
-                            } else {
-                                var172 = owner4._level.map;
-                            }
-                            var174 = owner4.cx;
-                            var175 = owner4.cy;
-                            var33 = var174 >= 0 && var174 < var172.wid && var175 >= 0 && var175 < var172.hei && var172.collisions[var174 + var175 * var172.wid] & 512 != 0;
-                        } else {
-                            var33 = false;
-                        }
+                        var33 = false;
                     }
                 } else {
-                    var33 = false;
+                    var33 = true;
                 }
             } else {
                 var33 = false;
             }
-            if (var33 && this.owner.sightCheckCase(targetCX, this.owner.cy, false, null)) {
+            if (var33 && this.owner.sightCheckCase(targetCX, this.owner.cy, (null : Null<Int>))) {
                 var owner5: en.Hero;
                 owner5 = this.owner;
                 this.owner._level.fx.groundStones(targetPX, (owner5.cy + owner5.yr) * 24.0, null, super.get_curSkillInf().props.scale);

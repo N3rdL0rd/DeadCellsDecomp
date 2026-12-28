@@ -1951,13 +1951,20 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 a.carrier = g;
                 tool.atk.AttackUtils.hit(a, e1);
                 if (a.isSuccess()) {
-                    var var112: Int = (e1 == null ? g.dir : ((e1.cx + e1.xr) * 24.0 < (g.cx + g.xr) * 24.0 ? -1 : 1));
-                    e1.bump(var112 * 0.3, -0.2, null);
+                    var var112: Int;
+                    if (e1 == null) {
+                        var112 = g.dir;
+                    } else {
+                        var112 = ((g.cx + g.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1);
+                    }
+                    e1.bump(var112 * 0.3, -0.2);
                 }
             }
         }
         var infRadius: Float = inf.radius;
         var infPower: Dynamic = inf.power;
+        var var33: libs.Rand = null;
+        var var131: Bool = false;
         var var133: Float;
         if (infPower == null) {
             var133 = 0.0;
@@ -1968,56 +1975,43 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var133 = cast(infPower, Float);
                 case TBool:
                     var133 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(var38):
-                    if (var38 != hl.types.ArrayBase) {
-                        if (var38 != String) {
-                            var133 = 0.0;
+                case TClass(Array):
+                    var var41: Array<Float>;
+                    var41 = infPower;
+                    if (var41.length == 1) {
+                        if (var131 || Cdb.NO_RANDOM) {
+                            var133 = var41[0];
                         } else {
-                            var var46: String = (infPower == null ? null : Std.string(infPower));
-                            var133 = cast(Std.parseInt("0x" + var46.substr(1, 999)), Int);
+                            var var150: Float = var41[0];
+                            var var159: Float;
+                            if (var33 == null) {
+                                var159 = 0.9 + Math.random() * 0.20000000000000007;
+                            } else {
+                                var var164: Float = (var33.seed * 16807.0) % 2147483647.0;
+                                var33.seed = var164;
+                                var159 = 0.9 + ((Std.int(var164) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                            }
+                            var var177: Float = var150 * var159;
+                            var133 = (Type.typeof(var41[0]) == Type.ValueType.TInt ? Std.int((var177 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0))) : var177);
                         }
                     } else {
-                        var var41: Array<Float>;
-                        var41 = infPower;
-                        if (var41.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var var150: Float;
-                                var150 = var41[0];
-                                var var159: Float;
-                                if (null == null) {
-                                    var159 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var var164: Float;
-                                    var164 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var164;
-                                    var159 = 0.9 + ((Std.int(var164) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var var177: Float;
-                                var177 = var150 * var159;
-                                var var190: Float = (Type.typeof(var41[0]) == Type.ValueType.TInt ? Std.int((var177 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0))) : var177);
-                                var133 = var190;
-                            } else {
-                                var133 = var41[0];
-                            }
+                        if (var131) {
+                            var133 = (var41[0] + var41[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var133 = (var41[0] + var41[1]) * 0.5;
+                            if (var33 == null) {
+                                var var208: Float = var41[0];
+                                var var214: Float = var41[1];
+                                var133 = var208 + Math.random() * (var214 - var208);
                             } else {
-                                if (null == null) {
-                                    var var208: Float;
-                                    var208 = var41[0];
-                                    var133 = var208 + Math.random() * (var41[1] - var208);
-                                } else {
-                                    var var224: Float;
-                                    var224 = var41[0];
-                                    var var232: Float;
-                                    var232 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var232;
-                                    var133 = var224 + ((Std.int(var232) & 1073741823) : Int) % 10007 / 10007.0 * (var41[1] - var224);
-                                }
+                                var var224: Float = var41[0];
+                                var var232: Float = (var33.seed * 16807.0) % 2147483647.0;
+                                var33.seed = var232;
+                                var133 = var224 + ((Std.int(var232) & 1073741823) : Int) % 10007 / 10007.0 * (var41[1] - var224);
                             }
                         }
                     }
+                case TClass(String):
+                    var133 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
                 default:
                     var133 = 0.0;
             }
@@ -2032,10 +2026,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (var21 == null) {
                         var267 = 99999.0;
                     } else {
+                        var var268: Float;
+                        var268 = 0.020833333333333332;
                         var var277: Float;
                         var277 = g.cx + g.xr - (var21.cx + var21.xr);
                         var var290: Float;
-                        var290 = g.cy + g.yr - 0.020833333333333332 * g.hei - (var21.cy + var21.yr - 0.020833333333333332 * var21.hei);
+                        var290 = g.cy + g.yr - var268 * g.hei - (var21.cy + var21.yr - var268 * var21.hei);
                         var267 = var277 * var277 + var290 * var290;
                     }
                     var265 = Math.sqrt(var267);
@@ -2086,62 +2082,29 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var var75: Bool;
         if (super.getOldSkill("parry").isReady()) {
-            var var14: Bool = (this.queuedOldSkill == null ? false : null == null || this.queuedOldSkill.a == null);
+            var queuedSkill: tool.skill.OldMobSkill = null;
+            var var14: Bool = (this.queuedOldSkill == null ? false : queuedSkill == null || this.queuedOldSkill.a == queuedSkill);
             var75 = !var14;
         } else {
             var75 = false;
         }
         var var32: Bool;
         if (var75 && this.action != en.mob.boss.KHAction.KH_OutOfCombat) {
-            if (this._level != null) {
-                var var19: LevelMap = (this._level == null ? null : this._level.map);
-                if (var19 != null) {
-                    var var79: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var83: Int;
-                    var83 = this.cy + 1;
-                    var var107: LevelMap;
-                    var var109: Int;
-                    var var110: Int;
-                    if (var79.hasColl(cx2, var83)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var22: LevelMap = (this._level == null ? null : this._level.map);
-                        var groundYr: Float;
-                        groundYr = var22.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var32 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var107 = null;
-                                } else {
-                                    var107 = this._level.map;
-                                }
-                                var109 = this.cx;
-                                var110 = this.cy;
-                                var32 = var109 >= 0 && var109 < var107.wid && var110 >= 0 && var110 < var107.hei && var107.collisions[var109 + var110 * var107.wid] & 512 != 0;
-                            } else {
-                                var32 = false;
-                            }
-                        }
+            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+                var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+                var groundX: Int = this.cx;
+                var groundY: Int = this.cy + 1;
+                if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var slopeX: Int = this.cx;
+                        var slopeY: Int = this.cy;
+                        var32 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var107 = null;
-                            } else {
-                                var107 = this._level.map;
-                            }
-                            var109 = this.cx;
-                            var110 = this.cy;
-                            var32 = var109 >= 0 && var109 < var107.wid && var110 >= 0 && var110 < var107.hei && var107.collisions[var109 + var110 * var107.wid] & 512 != 0;
-                        } else {
-                            var32 = false;
-                        }
+                        var32 = false;
                     }
                 } else {
-                    var32 = false;
+                    var32 = true;
                 }
             } else {
                 var32 = false;
@@ -2160,10 +2123,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (aTarget2 == null) {
                     var130 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var137: Float;
                     var137 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
                     var var150: Float;
-                    var150 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
+                    var150 = this.cy + this.yr - roundtripScale * this.hei - (aTarget2.cy + aTarget2.yr - roundtripScale * aTarget2.hei);
                     var130 = var137 * var137 + var150 * var150;
                 }
                 var129 = Math.sqrt(var130);
@@ -2178,7 +2142,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (e.life > 0 && !e.destroyed && e._team == this._level.teamHero) {
                     var dir2: Int;
                     dir2 = this.dir;
-                    var var168: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var var168: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
                     if (dir2 == var168) {
                         var var182: Float;
                         if (e == null) {
@@ -2188,10 +2152,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (e == null) {
                                 var184 = 99999.0;
                             } else {
+                                var roundtripScale:Float = 0.020833333333333332;
                                 var var194: Float;
                                 var194 = this.cx + this.xr - (e.cx + e.xr);
                                 var var209: Float;
-                                var209 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                                var209 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                                 var184 = var194 * var194 + var209 * var209;
                             }
                             var182 = Math.sqrt(var184);
@@ -2207,7 +2172,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var51) {
                     var eDx: Float;
                     eDx = e.dx;
-                    var52 = (eDx > 0.0 ? 1 : (eDx < 0.0 ? -1 : 0)) == ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1);
+                    var52 = (eDx > 0.0 ? 1 : (eDx < 0.0 ? -1 : 0)) == ((e.cx + e.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
                 } else {
                     var52 = false;
                 }

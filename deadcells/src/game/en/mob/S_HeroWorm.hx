@@ -70,95 +70,83 @@ class S_HeroWorm extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
-        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.addFrontCircle(inf.radius, null, null);
-        atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("friendlyWormAtkLoad", null, null).loop(null);
-        atk.playChargeSfx(0.2, null, false, 0.0, null);
-        return;
-    };
-        atk.dynOnChargeComplete = function(): Void { atk.playReleaseSfx(null, null); };
-        atk.dynOnAttackAnim = function() {
-        var var78: Int;
-        var var86: Float;
-        var var88: Float;
-        var var92: Float;
-        var var94: Int;
-        var pf: Platform;
-        var var101: Float;
-        if (!this.cd._hasSetF(1728053248, (2.0 + Math.random() * 6.0) * this.cd.baseFps, false)) {
-            var var69: Float = this.dir * (0.1 + Math.random() * 0.1);
-            var var74: Float = 0.2 + Math.random() * 0.09999999999999998;
-            if (this.life > 0 && !this.destroyed) {
-                var78 = (var69 > 0.0 ? 1 : -1);
-                var86 = 0.5 + (this.dx + this.bdx + (var69 < 0.0 ? -var69 : var69)) * 5.0;
-                if (this.get_pf() == null) {
-                    var88 = 0.0;
-                } else {
-                    var92 = this.cx + this.xr;
-                    if (var78 == -1) {
-                        var94 = this.get_pf().left;
+        {
+            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+            var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+            atk.addFrontCircle(inf.radius, null, null);
+            atk.dynOnChargeStart = () -> {
+            this.spr.get_anim().play("friendlyWormAtkLoad", null, null).loop(null);
+            atk.playChargeSfx(0.2, null);
+            return;
+        };
+            atk.dynOnChargeComplete = function(): Void { atk.playReleaseSfx(null, null); };
+            atk.dynOnAttackAnim = function() {
+            var cooldown = this.cd;
+            var timer = this.cd;
+            if (!cooldown._hasSetF(1728053248, (2.0 + Math.random() * 6.0) * timer.baseFps, false)) {
+                var bumpX = this.dir * (0.1 + Math.random() * 0.1);
+                var bumpY = 0.2 + Math.random() * 0.09999999999999998;
+                if (this.life > 0 && !this.destroyed) {
+                    var dir = bumpX > 0.0 ? 1 : -1;
+                    var distance = 0.5 + (this.dx + this.bdx + (bumpX < 0.0 ? -bumpX : bumpX)) * 5.0;
+                    var available: Float;
+                    if (this.get_pf() == null) {
+                        available = 0.0;
                     } else {
-                        pf = this.get_pf();
-                        var94 = pf.left + pf.wid - 1 + 1;
+                        var cx = this.cx + this.xr;
+                        var edge = if (dir == -1) this.get_pf().left else {
+                            var pf = this.get_pf();
+                            pf.left + pf.wid - 1 + 1;
+                        };
+                        var diff = cx - edge;
+                        available = (diff < 0.0 ? -diff : diff);
                     }
-                    var101 = var92 - var94;
-                    var88 = (var101 < 0.0 ? -var101 : var101);
-                }
-                if (var86 < var88) {
-                    this.bump(var69, -var74, true);
+                    if (distance < available) {
+                        this.bump(bumpX, -bumpY, true);
+                    }
                 }
             }
-        }
-        var anim: AnimManager = this.spr.get_anim();
-        anim.play("friendlyWormAtk", null, null).loop(null);
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].playDuration = 9.0;
-        }
-        var p: HParticle = this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35, null, null);
-        p.a = 0.5;
-    };
-        atk.dynOnTouchEntity = (this_) -> {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, inf.power, null);
-        if (this.sourceItem != null) {
-            a.useItemAffixes(this.sourceItem);
-        }
-        a.addTag(5);
-        a.addTag(4);
-        a.breachBonus = -1.0;
-        tool.atk.AttackUtils.hit(a, this_);
-        return;
-    };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
-        this.teleport = new OldSkill(inf1.id, this, function(_arg: Float) {
-        var var16: Int;
-        if (this.cx < this.tcx) {
-            var16 = 1;
-        } else {
-            if (this.tcx < this.cx) {
-                var16 = -1;
-            } else {
-                var16 = this.dir;
+            var anim: AnimManager = this.spr.get_anim();
+            anim.play("friendlyWormAtk", null, null).loop(null);
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].playDuration = 9.0;
             }
+            var p: HParticle = this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35, null, null);
+            p.a = 0.5;
+        };
+            atk.dynOnTouchEntity = (this_) -> {
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, inf.power, null);
+            if (this.sourceItem != null) {
+                a.useItemAffixes(this.sourceItem);
+            }
+            a.addTag(5);
+            a.addTag(4);
+            a.breachBonus = -1.0;
+            tool.atk.AttackUtils.hit(a, this_);
+            return;
+        };
         }
-        var var20: Int = (var16 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var20) {
-            this.onDirChange(var20);
+        {
+            var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
+            this.teleport = new OldSkill(inf1.id, this, function(_arg: Float) {
+            var var22: Int = ((this.tcx > this.cx ? 1 : this.tcx < this.cx ? -1 : this.dir) >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var22) {
+                this.onDirChange(var22);
+            }
+            this.dir = var22;
+            this._level.fx.dash(this, this.dir, 16528240);
+            this.setPosCase(this.tcx, this.tcy, null, null);
+            this.teleport.playReleaseSfx(0.1, null);
+        });
+            this.teleport.useSoundsFromMob(inf1);
+            this.teleport.setTimers(inf1.charge + Math.random() * 0.3, inf1.coolDown, null);
+            this.teleport.dynOnChargeStart = function(): Void { this.teleport.playChargeSfx(0.2, null); };
+            this.teleport.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16528240); };
+            var teleport2: OldSkill = this.teleport;
+            var secToFrames2: Float = teleport2.secToFrames(inf1.coolDown * 2.0);
+            teleport2.coolDownF = secToFrames2;
+            teleport2.onSetCooldown(secToFrames2);
         }
-        this.dir = var20;
-        this._level.fx.dash(this, this.dir, 16528240);
-        this.setPosCase(this.tcx, this.tcy, null, null);
-        this.teleport.playReleaseSfx(0.1, null, false, 0.0, null);
-    });
-        this.teleport.useSoundsFromMob(inf1);
-        this.teleport.setTimers(inf1.charge + Math.random() * 0.3, inf1.coolDown, null);
-        this.teleport.dynOnChargeStart = function(): Void { this.teleport.playChargeSfx(0.2, null, false, 0.0, null); };
-        this.teleport.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16528240); };
-        var teleport2: OldSkill = this.teleport;
-        var secToFrames2: Float = teleport2.secToFrames(inf1.coolDown * 2.0);
-        teleport2.coolDownF = secToFrames2;
-        teleport2.onSetCooldown(secToFrames2);
     }
 
     public override function getMoveSpeedMul(): Float {

@@ -339,68 +339,28 @@ class MariaCat extends en.Mob {
             if (gameHero == null) {
                 var49 = 99999.0;
             } else {
+                var roundtripScale:Float = 0.020833333333333332;
                 var var55: Float;
                 var55 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
                 var var68: Float;
-                var68 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                var68 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
                 var49 = var55 * var55 + var68 * var68;
             }
             var48 = Math.sqrt(var49);
         }
-        var var13: Float;
         if (var48 < 2.0 && !this.cd.fastCheck.exists(1610612736)) {
             var cd2: tool.Cooldown = this.cd;
-            var13 = Math.ffloor(2.0 * this.cd.baseFps * 1000.0);
-            var13 /= 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1608515584);
-            if (get2 == null || !(var13 < get2.frames) || !false) {
-                if (var13 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var13;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(1608515584, var13);
-                        cd2.fastCheck.set(1608515584, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1608515584, 2.0 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
-            var13 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0);
-            var13 /= 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1610612736);
-            if (get3 == null || !(var13 < get3.frames) || !false) {
-                if (var13 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var13;
-                    } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(1610612736, var13);
-                        cd3.fastCheck.set(1610612736, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(1610612736, 99999.0 * this.cd.baseFps, false);
             this.spr.get_anim().play("jumpLand", null, null);
             var gameHero2: en.Hero = this._level.game.hero;
-            var var123: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var var123: Int = (gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1));
             var var133: Float = -var123 * 0.4;
             if (this.life > 0 && !this.destroyed) {
                 var var137: Int;
                 var137 = (var133 > 0.0 ? 1 : -1);
-                var13 = 0.5 + (this.dx + this.bdx + (var133 < 0.0 ? -var133 : var133)) * 5.0;
+                var var13: Float = 0.5 + (this.dx + this.bdx + (var133 < 0.0 ? -var133 : var133)) * 5.0;
                 var var147: Float;
                 if (super.get_pf() == null) {
                     var147 = 0.0;
@@ -426,54 +386,21 @@ class MariaCat extends en.Mob {
             this._level.fx.attackAnnounce(this);
         }
         var var40: Bool;
-        if (this._level != null) {
-            var var33: LevelMap = (this._level == null ? null : this._level.map);
-            if (var33 != null) {
-                var var172: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var177: Int;
-                var177 = this.cy + 1;
-                var var205: LevelMap;
-                var var207: Int;
-                var var208: Int;
-                if (var172.hasColl(cx2, var177)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var34: LevelMap = (this._level == null ? null : this._level.map);
-                    var13 = var34.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= var13 && this.dy == 0.0) {
-                        var40 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var205 = null;
-                            } else {
-                                var205 = this._level.map;
-                            }
-                            var207 = this.cx;
-                            var208 = this.cy;
-                            var40 = var207 >= 0 && var207 < var205.wid && var208 >= 0 && var208 < var205.hei && var205.collisions[var207 + var208 * var205.wid] & 512 != 0;
-                        } else {
-                            var40 = false;
-                        }
-                    }
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            var groundX: Int = this.cx;
+            var groundY: Int = this.cy + 1;
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeX: Int = this.cx;
+                    var slopeY: Int = this.cy;
+                    var40 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var205 = null;
-                        } else {
-                            var205 = this._level.map;
-                        }
-                        var207 = this.cx;
-                        var208 = this.cy;
-                        var40 = var207 >= 0 && var207 < var205.wid && var208 >= 0 && var208 < var205.hei && var205.collisions[var207 + var208 * var205.wid] & 512 != 0;
-                    } else {
-                        var40 = false;
-                    }
+                    var40 = false;
                 }
             } else {
-                var40 = false;
+                var40 = true;
             }
         } else {
             var40 = false;

@@ -8,9 +8,9 @@ class BankEntrance extends GameCinematic {
 
     public function new(hero: en.Hero, hasBanker: Bool, goldenSkin: Bool = false) {
         super();
-        this.walkTo = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 37380) : Array<Entity>)[0];
+        this.walkTo = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 37380) : Array<en.inter.npc.Banker>)[0];
         if (this.walkTo == null) {
-            this.walkTo = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 35093) : Array<Entity>)[0];
+            this.walkTo = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 35093) : Array<en.inter.BankDoorSign>)[0];
         }
         if (this.walkTo == null) {
             this.destroyed = true;
@@ -20,61 +20,61 @@ class BankEntrance extends GameCinematic {
             this.cm.__beginNewQueue();
             this.cm.__add(() -> {
         var walkTo2: Entity = this.walkTo;
-        this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, 2.0, null);
+        this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
         return;
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 2000, null);
             this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_1", null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
             this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_2", null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
             this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_3", null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
             this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_4", null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
             this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_5", null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
             this.cm.__add(function(): Void {
         this.dropKey(hasBanker);
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 300, null);
             this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_6", null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
             this.cm.__add(function(): Void {
         this.walkTo.closeSay();
@@ -87,61 +87,61 @@ class BankEntrance extends GameCinematic {
                 this.cm.__beginNewQueue();
                 this.cm.__add(() -> {
         var walkTo2: Entity = this.walkTo;
-        this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, 2.0, null);
+        this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
         return;
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 2000, null);
                 this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_1", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_2", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_3", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_4", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_5", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.dropKey(hasBanker);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 300, null);
                 this.cm.__add(function(): Void {
         this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_6", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.walkTo.closeSay();
@@ -153,19 +153,19 @@ class BankEntrance extends GameCinematic {
                 this.cm.__beginNewQueue();
                 this.cm.__add(() -> {
         var walkTo2: Entity = this.walkTo;
-        this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, 2.0, null);
+        this.heroWalkUntil(hero, (walkTo2.cx + walkTo2.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
         return;
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 2000, null);
                 this.cm.__add(function(): Void {
         hero.say(GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_1", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         hero.closeSay();
@@ -199,7 +199,7 @@ class BankEntrance extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function() {
         var cd2: tool.Cooldown;
@@ -230,7 +230,7 @@ class BankEntrance extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.walkTo.closeSay();
@@ -240,7 +240,7 @@ class BankEntrance extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         hero.closeSay();
@@ -250,7 +250,7 @@ class BankEntrance extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 300, null);
                 this.cm.__add(function(): Void {
         this.destroyed = true;

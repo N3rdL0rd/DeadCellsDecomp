@@ -97,70 +97,21 @@ class Spawnling extends en.Mob {
         var var86: Bool;
         if (!this.destroyed && this.source != null && !this.source.destroyed) {
             var var20: Bool;
-            if (this._level != null) {
-                var var5: LevelMap;
-                if (this._level == null) {
-                    var5 = null;
-                } else {
-                    var5 = this._level.map;
-                }
-                if (var5 != null) {
-                    var var43: LevelMap;
-                    if (this._level == null) {
-                        var43 = null;
+            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+                var groundMap2: LevelMap = (this._level == null ? null : this._level.map);
+                var groundX: Int = this.cx;
+                var groundY: Int = this.cy + 1;
+                if (!(groundMap2.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                        var slopeX: Int = this.cx;
+                        var slopeY: Int = this.cy;
+                        var20 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                     } else {
-                        var43 = this._level.map;
-                    }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var45: Int;
-                    var45 = this.cy + 1;
-                    var var68: LevelMap;
-                    var var70: Int;
-                    var var71: Int;
-                    if (var43.hasColl(cx2, var45)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var10: LevelMap;
-                        if (this._level == null) {
-                            var10 = null;
-                        } else {
-                            var10 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var10.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var20 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var68 = null;
-                                } else {
-                                    var68 = this._level.map;
-                                }
-                                var70 = this.cx;
-                                var71 = this.cy;
-                                var20 = var70 >= 0 && var70 < var68.wid && var71 >= 0 && var71 < var68.hei && var68.collisions[var70 + var71 * var68.wid] & 512 != 0;
-                            } else {
-                                var20 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var68 = null;
-                            } else {
-                                var68 = this._level.map;
-                            }
-                            var70 = this.cx;
-                            var71 = this.cy;
-                            var20 = var70 >= 0 && var70 < var68.wid && var71 >= 0 && var71 < var68.hei && var68.collisions[var70 + var71 * var68.wid] & 512 != 0;
-                        } else {
-                            var20 = false;
-                        }
+                        var20 = false;
                     }
                 } else {
-                    var20 = false;
+                    var20 = true;
                 }
             } else {
                 var20 = false;
@@ -173,70 +124,21 @@ class Spawnling extends en.Mob {
             return;
         }
         var var151: Bool;
-        if (this._level != null) {
-            var var91: LevelMap;
-            if (this._level == null) {
-                var91 = null;
-            } else {
-                var91 = this._level.map;
-            }
-            if (var91 != null) {
-                var var94: LevelMap;
-                if (this._level == null) {
-                    var94 = null;
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            var groundX: Int = this.cx;
+            var groundY: Int = this.cy + 1;
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeX: Int = this.cx;
+                    var slopeY: Int = this.cy;
+                    var151 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    var94 = this._level.map;
-                }
-                var cx3: Int;
-                cx3 = this.cx;
-                var var99: Int;
-                var99 = this.cy + 1;
-                var var131: LevelMap;
-                var var133: Int;
-                var var134: Int;
-                if (var94.hasColl(cx3, var99)) {
-                    var yr3: Float;
-                    yr3 = this.yr;
-                    var var119: LevelMap;
-                    if (this._level == null) {
-                        var119 = null;
-                    } else {
-                        var119 = this._level.map;
-                    }
-                    var groundYr2: Float;
-                    groundYr2 = var119.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr3 >= groundYr2 && this.dy == 0.0) {
-                        var151 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var131 = null;
-                            } else {
-                                var131 = this._level.map;
-                            }
-                            var133 = this.cx;
-                            var134 = this.cy;
-                            var151 = var133 >= 0 && var133 < var131.wid && var134 >= 0 && var134 < var131.hei && var131.collisions[var133 + var134 * var131.wid] & 512 != 0;
-                        } else {
-                            var151 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var131 = null;
-                        } else {
-                            var131 = this._level.map;
-                        }
-                        var133 = this.cx;
-                        var134 = this.cy;
-                        var151 = var133 >= 0 && var133 < var131.wid && var134 >= 0 && var134 < var131.hei && var131.collisions[var133 + var134 * var131.wid] & 512 != 0;
-                    } else {
-                        var151 = false;
-                    }
+                    var151 = false;
                 }
             } else {
-                var151 = false;
+                var151 = true;
             }
         } else {
             var151 = false;
@@ -252,10 +154,11 @@ class Spawnling extends en.Mob {
                 if (source2 == null) {
                     var157 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var164: Float;
                     var164 = this.cx + this.xr - (source2.cx + source2.xr);
                     var var177: Float;
-                    var177 = this.cy + this.yr - 0.020833333333333332 * this.hei - (source2.cy + source2.yr - 0.020833333333333332 * source2.hei);
+                    var177 = this.cy + this.yr - roundtripScale * this.hei - (source2.cy + source2.yr - roundtripScale * source2.hei);
                     var157 = var164 * var164 + var177 * var177;
                 }
                 var156 = Math.sqrt(var157);
@@ -268,12 +171,7 @@ class Spawnling extends en.Mob {
         if (var35 && this.aTarget == null) {
             var source3: en.mob.Spawner = this.source;
             var dir2: Int = this.dir;
-            var var185: Int;
-            if (source3 == null) {
-                var185 = this.dir;
-            } else {
-                var185 = ((source3.cx + source3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var185: Int = (source3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (source3.cx + source3.xr) * 24.0 ? -1 : 1));
             var36 = dir2 != var185;
         } else {
             var36 = false;
@@ -281,12 +179,7 @@ class Spawnling extends en.Mob {
         if (var36) {
             this.move.stop();
             var source4: en.mob.Spawner = this.source;
-            var var199: Int;
-            if (source4 == null) {
-                var199 = this.dir;
-            } else {
-                var199 = ((source4.cx + source4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var199: Int = (source4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (source4.cx + source4.xr) * 24.0 ? -1 : 1));
             super.setDirDelayed(var199);
         }
     }

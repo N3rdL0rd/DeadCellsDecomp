@@ -1211,55 +1211,21 @@ class BodyPart extends Entity {
             this.dy -= 0.07 + Math.random() * 0.13;
         }
         var var21: Bool;
-        if (this._level != null) {
-            var var49: LevelMap = (this._level == null ? null : this._level.map);
-            if (var49 != null) {
-                var var52: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var54: Int;
-                var54 = this.cy + 1;
-                var var80: LevelMap;
-                var var82: Int;
-                var var83: Int;
-                if (cx2 < 0 || cx2 >= var52.wid || var54 < 0 || var54 >= var52.hei || var52.collisions[cx2 + var54 * var52.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var15: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var15.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var21 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var80 = null;
-                            } else {
-                                var80 = this._level.map;
-                            }
-                            var82 = this.cx;
-                            var83 = this.cy;
-                            var21 = var82 >= 0 && var82 < var80.wid && var83 >= 0 && var83 < var80.hei && var80.collisions[var82 + var83 * var80.wid] & 512 != 0;
-                        } else {
-                            var21 = false;
-                        }
-                    }
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            var groundX: Int = this.cx;
+            var groundY: Int = this.cy + 1;
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeX: Int = this.cx;
+                    var slopeY: Int = this.cy;
+                    var21 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var80 = null;
-                        } else {
-                            var80 = this._level.map;
-                        }
-                        var82 = this.cx;
-                        var83 = this.cy;
-                        var21 = var82 >= 0 && var82 < var80.wid && var83 >= 0 && var83 < var80.hei && var80.collisions[var82 + var83 * var80.wid] & 512 != 0;
-                    } else {
-                        var21 = false;
-                    }
+                    var21 = false;
                 }
             } else {
-                var21 = false;
+                var21 = true;
             }
         } else {
             var21 = false;
@@ -1281,14 +1247,18 @@ class BodyPart extends Entity {
                 var162 = (e.cx + e.xr) * 24.0;
                 var var167: Float;
                 var167 = (e.cy + e.yr) * 24.0;
-                if (Math.sqrt((var150 - var162) * (var150 - var162) + (var156 - var167) * (var156 - var167)) <= 16.0 && !this.cd._hasSetF(677380096, (0.4 + Math.random() * 1.1) * this.cd.baseFps, false)) {
+                var canBounce: Bool;
+                if (Math.sqrt((var150 - var162) * (var150 - var162) + (var156 - var167) * (var156 - var167)) <= 16.0) {
+                    var knockCooldown = this.cd;
+                    var activeCooldown = this.cd;
+                    canBounce = !knockCooldown._hasSetF(677380096, (0.4 + Math.random() * 1.1) * activeCooldown.baseFps, false);
+                } else {
+                    canBounce = false;
+                }
+                if (canBounce) {
                     var r: Float;
                     r = 0.2 + Math.random() * 0.45;
-                    var dx2: Float;
-                    dx2 = this.dx;
-                    var var221: Float;
-                    var221 = (e.dx + e.bdx) * r;
-                    this.dx = dx2 + var221;
+                    this.dx += (e.dx + e.bdx) * r;
                     this.dy -= (0.1 + Math.random() * 0.19999999999999998) * r;
                     var be2: HSpriteBE;
                     be2 = this.be;
@@ -1297,8 +1267,10 @@ class BodyPart extends Entity {
             }
         }
         if (!this.cd.fastCheck.exists(132120576)) {
-            var var244: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
-            this.sprScaleX = this.sprScaleY = var244 * 0.993;
+            var part = this;
+            var scale = (part.sprScaleX + part.sprScaleY) * 0.5;
+            scale *= 0.993;
+            part.sprScaleX = part.sprScaleY = scale;
             if ((this.sprScaleX + this.sprScaleY) * 0.5 <= 0.2) {
                 super.destroy();
             }

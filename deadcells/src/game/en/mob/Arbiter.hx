@@ -918,55 +918,21 @@ class Arbiter extends en.Mob {
 
     public override function behaviourAi(): Void {
         var var19: Bool;
-        if (this._level != null) {
-            var var3: LevelMap = (this._level == null ? null : this._level.map);
-            if (var3 != null) {
-                var var53: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var55: Int;
-                var55 = this.cy + 1;
-                var var78: LevelMap;
-                var var80: Int;
-                var var81: Int;
-                if (cx2 < 0 || cx2 >= var53.wid || var55 < 0 || var55 >= var53.hei || var53.collisions[cx2 + var55 * var53.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var9: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var19 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var78 = null;
-                            } else {
-                                var78 = this._level.map;
-                            }
-                            var80 = this.cx;
-                            var81 = this.cy;
-                            var19 = var80 >= 0 && var80 < var78.wid && var81 >= 0 && var81 < var78.hei && var78.collisions[var80 + var81 * var78.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
-                    }
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            var groundX: Int = this.cx;
+            var groundY: Int = this.cy + 1;
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeX: Int = this.cx;
+                    var slopeY: Int = this.cy;
+                    var19 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var78 = null;
-                        } else {
-                            var78 = this._level.map;
-                        }
-                        var80 = this.cx;
-                        var81 = this.cy;
-                        var19 = var80 >= 0 && var80 < var78.wid && var81 >= 0 && var81 < var78.hei && var78.collisions[var80 + var81 * var78.wid] & 512 != 0;
-                    } else {
-                        var19 = false;
-                    }
+                    var19 = false;
                 }
             } else {
-                var19 = false;
+                var19 = true;
             }
         } else {
             var19 = false;
@@ -986,10 +952,11 @@ class Arbiter extends en.Mob {
                 if (aTarget3 == null) {
                     var99 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var106: Float;
                     var106 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
                     var var119: Float;
-                    var119 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
+                    var119 = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
                     var99 = var106 * var106 + var119 * var119;
                 }
                 var98 = Math.sqrt(var99);
@@ -1010,7 +977,7 @@ class Arbiter extends en.Mob {
                     cx3 = this.cx;
                     var aTarget4: Entity;
                     aTarget4 = this.aTarget;
-                    var var136: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var var136: Int = (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
                     var var152: Int = (-var136 == -1 ? cx3 - pf2.left : pf2.left + pf2.wid - 1 - cx3);
                     var40 = var152 > 2;
                 } else {
@@ -1021,8 +988,7 @@ class Arbiter extends en.Mob {
                     aTarget5 = this.aTarget;
                     var dodge2: OldSkill;
                     dodge2 = this.dodge;
-                    var var160: Int = (aTarget5 == null ? this.dir : ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    dodge2.prepare(-var160);
+                    dodge2.prepare(-(aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)));
                 }
                 this.move.stop();
                 var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
@@ -1037,10 +1003,11 @@ class Arbiter extends en.Mob {
                     if (aTarget6 == null) {
                         var180 = 99999.0;
                     } else {
+                        var roundtripScale:Float = 0.020833333333333332;
                         var var190: Float;
                         var190 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
                         var var204: Float;
-                        var204 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget6.cy + aTarget6.yr - 0.020833333333333332 * aTarget6.hei);
+                        var204 = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
                         var180 = var190 * var190 + var204 * var204;
                     }
                     var178 = Math.sqrt(var180);
@@ -1049,7 +1016,7 @@ class Arbiter extends en.Mob {
                 if ((cast 11) - cast(inf.props.distance, Float) >= var178) {
                     var aTarget2: Entity;
                     aTarget2 = this.aTarget;
-                    var var213: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var var213: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
                     var var228: Float;
                     if (super.get_pf() == null) {
                         var228 = 0.0;
@@ -1077,15 +1044,14 @@ class Arbiter extends en.Mob {
                     aTarget7 = this.aTarget;
                     var dodge3: OldSkill;
                     dodge3 = this.dodge;
-                    var var252: Int = (aTarget7 == null ? this.dir : ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    dodge3.prepare(-var252);
+                    dodge3.prepare(-(aTarget7 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0 ? -1 : 1)));
                 } else {
                     super.lookAtDelayed(this.aTarget);
                 }
             } else {
                 var aTarget8: Entity;
                 aTarget8 = this.aTarget;
-                var var271: Int = (aTarget8 == null ? this.dir : ((aTarget8.cx + aTarget8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var var271: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
                 var var286: Float;
                 if (super.get_pf() == null) {
                     var286 = 0.0;
@@ -1114,11 +1080,7 @@ class Arbiter extends en.Mob {
                     pf5 = super.get_pf();
                     var aTarget9: Entity;
                     aTarget9 = this.aTarget;
-                    var var318: Int = (aTarget9 == null ? this.dir : ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    var var332: Int = (var318 == -1 ? pf5.left : pf5.left + pf5.wid - 1);
-                    var pf: Platform;
-                    pf = super.get_pf();
-                    move2.goto(var332, pf.walkY);
+                    move2.goto(((aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1)) == -1 ? pf5.left : pf5.left + pf5.wid - 1), super.get_pf().walkY);
                 }
             }
         }

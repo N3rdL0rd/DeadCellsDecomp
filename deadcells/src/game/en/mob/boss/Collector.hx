@@ -3268,20 +3268,20 @@ class Collector extends en.mob.Boss {
         if (this.nemesisTarget == null || this.nemesisTarget.life <= 0 || this.aiLocked() || super.hasSkillCharging() || this._level.game.hasCinematic() || super.isUnconscious() || this.cd.fastCheck.exists(29360128) || this.mode == en.mob.boss.BCMode.WaitForDeath) {
             return;
         }
-        var var15: Float;
-        var var17: Float;
         if (this.mode == en.mob.boss.BCMode.Idle && !this.cd.fastCheck.exists(31457280)) {
             var nemesisTarget2: Entity = this.nemesisTarget;
             var var14: Float;
+            var var15: Float;
             if (nemesisTarget2 == null) {
                 var14 = 99999.0;
             } else {
                 if (nemesisTarget2 == null) {
                     var15 = 99999.0;
                 } else {
-                    var17 = this.cx + this.xr - (nemesisTarget2.cx + nemesisTarget2.xr);
+                    var roundtripScale:Float = 0.020833333333333332;
+                    var var17: Float = this.cx + this.xr - (nemesisTarget2.cx + nemesisTarget2.xr);
                     var var80: Float;
-                    var80 = this.cy + this.yr - 0.020833333333333332 * this.hei - (nemesisTarget2.cy + nemesisTarget2.yr - 0.020833333333333332 * nemesisTarget2.hei);
+                    var80 = this.cy + this.yr - roundtripScale * this.hei - (nemesisTarget2.cy + nemesisTarget2.yr - roundtripScale * nemesisTarget2.hei);
                     var15 = var17 * var17 + var80 * var80;
                 }
                 var14 = Math.sqrt(var15);
@@ -3298,54 +3298,21 @@ class Collector extends en.mob.Boss {
         if (!this.cd.fastCheck.exists(23068672) && !this.cd.fastCheck.exists(27262976) && !this.cd.fastCheck.exists(25165824)) {
             var var32: Bool;
             if (this.mode == en.mob.boss.BCMode.Idle) {
-                if (this._level != null) {
-                    var var23: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var23 != null) {
-                        var var111: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx2: Int;
-                        cx2 = this.cx;
-                        var var115: Int;
-                        var115 = this.cy + 1;
-                        var var140: LevelMap;
-                        var var142: Int;
-                        var var143: Int;
-                        if (var111.hasColl(cx2, var115)) {
-                            var yr2: Float;
-                            yr2 = this.yr;
-                            var var26: LevelMap = (this._level == null ? null : this._level.map);
-                            var15 = var26.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr2 >= var15 && this.dy == 0.0) {
-                                var32 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var140 = null;
-                                    } else {
-                                        var140 = this._level.map;
-                                    }
-                                    var142 = this.cx;
-                                    var143 = this.cy;
-                                    var32 = var142 >= 0 && var142 < var140.wid && var143 >= 0 && var143 < var140.hei && var140.collisions[var142 + var143 * var140.wid] & 512 != 0;
-                                } else {
-                                    var32 = false;
-                                }
-                            }
+                if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+                    var groundMap2: LevelMap = (this._level == null ? null : this._level.map);
+                    var groundX: Int = this.cx;
+                    var groundY: Int = this.cy + 1;
+                    if (!(groundMap2.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                            var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                            var slopeX: Int = this.cx;
+                            var slopeY: Int = this.cy;
+                            var32 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                         } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var140 = null;
-                                } else {
-                                    var140 = this._level.map;
-                                }
-                                var142 = this.cx;
-                                var143 = this.cy;
-                                var32 = var142 >= 0 && var142 < var140.wid && var143 >= 0 && var143 < var140.hei && var140.collisions[var142 + var143 * var140.wid] & 512 != 0;
-                            } else {
-                                var32 = false;
-                            }
+                            var32 = false;
                         }
                     } else {
-                        var32 = false;
+                        var32 = true;
                     }
                 } else {
                     var32 = false;
@@ -3369,9 +3336,8 @@ class Collector extends en.mob.Boss {
                             smallDashSkill2 = this.smallDashSkill;
                             var var175: Float;
                             var175 = super.getOldSkillInfos("smallDash").charge - cast(super.getOldSkillInfos("smallDash").props.delay, Float);
-                            var17 = smallDashSkill2.chargeF;
-                            if (var17 > 0.0) {
-                                var17 = smallDashSkill2.chargeF - smallDashSkill2.secToFrames(var175);
+                            if (smallDashSkill2.chargeF > 0.0) {
+                                var var17: Float = smallDashSkill2.chargeF - smallDashSkill2.secToFrames(var175);
                                 smallDashSkill2.chargeF = (var17 > 1.0 ? var17 : 1.0);
                             }
                         } else {
@@ -3401,54 +3367,21 @@ class Collector extends en.mob.Boss {
                                 } else {
                                     var var42: Bool;
                                     if (this.mode == en.mob.boss.BCMode.Idle) {
-                                        if (this._level != null) {
-                                            var var207: LevelMap = (this._level == null ? null : this._level.map);
-                                            if (var207 != null) {
-                                                var var210: LevelMap = (this._level == null ? null : this._level.map);
-                                                var cx3: Int;
-                                                cx3 = this.cx;
-                                                var var215: Int;
-                                                var215 = this.cy + 1;
-                                                var var249: LevelMap;
-                                                var var251: Int;
-                                                var var252: Int;
-                                                if (var210.hasColl(cx3, var215)) {
-                                                    var yr3: Float;
-                                                    yr3 = this.yr;
-                                                    var var235: LevelMap = (this._level == null ? null : this._level.map);
-                                                    var17 = var235.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                                    if (yr3 >= var17 && this.dy == 0.0) {
-                                                        var42 = true;
-                                                    } else {
-                                                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                                            if (this._level == null) {
-                                                                var249 = null;
-                                                            } else {
-                                                                var249 = this._level.map;
-                                                            }
-                                                            var251 = this.cx;
-                                                            var252 = this.cy;
-                                                            var42 = var251 >= 0 && var251 < var249.wid && var252 >= 0 && var252 < var249.hei && var249.collisions[var251 + var252 * var249.wid] & 512 != 0;
-                                                        } else {
-                                                            var42 = false;
-                                                        }
-                                                    }
+                                        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+                                            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+                                            var groundX: Int = this.cx;
+                                            var groundY: Int = this.cy + 1;
+                                            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                                                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                                                    var slopeX: Int = this.cx;
+                                                    var slopeY: Int = this.cy;
+                                                    var42 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                                                 } else {
-                                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                                        if (this._level == null) {
-                                                            var249 = null;
-                                                        } else {
-                                                            var249 = this._level.map;
-                                                        }
-                                                        var251 = this.cx;
-                                                        var252 = this.cy;
-                                                        var42 = var251 >= 0 && var251 < var249.wid && var252 >= 0 && var252 < var249.hei && var249.collisions[var251 + var252 * var249.wid] & 512 != 0;
-                                                    } else {
-                                                        var42 = false;
-                                                    }
+                                                    var42 = false;
                                                 }
                                             } else {
-                                                var42 = false;
+                                                var42 = true;
                                             }
                                         } else {
                                             var42 = false;

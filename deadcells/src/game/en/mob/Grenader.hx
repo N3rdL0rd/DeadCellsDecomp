@@ -411,13 +411,20 @@ class Grenader extends en.Mob {
                 a.carrier = g;
                 tool.atk.AttackUtils.hit(a, e1);
                 if (a.isSuccess()) {
-                    var var112: Int = (e1 == null ? g.dir : ((e1.cx + e1.xr) * 24.0 < (g.cx + g.xr) * 24.0 ? -1 : 1));
-                    e1.bump(var112 * 0.3, -0.2, null);
+                    var var112: Int;
+                    if (e1 == null) {
+                        var112 = g.dir;
+                    } else {
+                        var112 = ((g.cx + g.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1);
+                    }
+                    e1.bump(var112 * 0.3, -0.2);
                 }
             }
         }
         var infRadius: Float = inf.radius;
         var infPower: Dynamic = inf.power;
+        var var33: libs.Rand = null;
+        var var131: Bool = false;
         var var133: Float;
         if (infPower == null) {
             var133 = 0.0;
@@ -428,56 +435,43 @@ class Grenader extends en.Mob {
                     var133 = cast(infPower, Float);
                 case TBool:
                     var133 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(var38):
-                    if (var38 != hl.types.ArrayBase) {
-                        if (var38 != String) {
-                            var133 = 0.0;
+                case TClass(Array):
+                    var var41: Array<Float>;
+                    var41 = infPower;
+                    if (var41.length == 1) {
+                        if (var131 || Cdb.NO_RANDOM) {
+                            var133 = var41[0];
                         } else {
-                            var var46: String = (infPower == null ? null : Std.string(infPower));
-                            var133 = cast(Std.parseInt("0x" + var46.substr(1, 999)), Int);
+                            var var150: Float = var41[0];
+                            var var159: Float;
+                            if (var33 == null) {
+                                var159 = 0.9 + Math.random() * 0.20000000000000007;
+                            } else {
+                                var var164: Float = (var33.seed * 16807.0) % 2147483647.0;
+                                var33.seed = var164;
+                                var159 = 0.9 + ((Std.int(var164) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                            }
+                            var var177: Float = var150 * var159;
+                            var133 = (Type.typeof(var41[0]) == Type.ValueType.TInt ? Std.int((var177 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0))) : var177);
                         }
                     } else {
-                        var var41: Array<Float>;
-                        var41 = infPower;
-                        if (var41.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var var150: Float;
-                                var150 = var41[0];
-                                var var159: Float;
-                                if (null == null) {
-                                    var159 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var var164: Float;
-                                    var164 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var164;
-                                    var159 = 0.9 + ((Std.int(var164) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var var177: Float;
-                                var177 = var150 * var159;
-                                var var190: Float = (Type.typeof(var41[0]) == Type.ValueType.TInt ? Std.int((var177 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0))) : var177);
-                                var133 = var190;
-                            } else {
-                                var133 = var41[0];
-                            }
+                        if (var131) {
+                            var133 = (var41[0] + var41[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var133 = (var41[0] + var41[1]) * 0.5;
+                            if (var33 == null) {
+                                var var208: Float = var41[0];
+                                var var214: Float = var41[1];
+                                var133 = var208 + Math.random() * (var214 - var208);
                             } else {
-                                if (null == null) {
-                                    var var208: Float;
-                                    var208 = var41[0];
-                                    var133 = var208 + Math.random() * (var41[1] - var208);
-                                } else {
-                                    var var224: Float;
-                                    var224 = var41[0];
-                                    var var232: Float;
-                                    var232 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var232;
-                                    var133 = var224 + ((Std.int(var232) & 1073741823) : Int) % 10007 / 10007.0 * (var41[1] - var224);
-                                }
+                                var var224: Float = var41[0];
+                                var var232: Float = (var33.seed * 16807.0) % 2147483647.0;
+                                var33.seed = var232;
+                                var133 = var224 + ((Std.int(var232) & 1073741823) : Int) % 10007 / 10007.0 * (var41[1] - var224);
                             }
                         }
                     }
+                case TClass(String):
+                    var133 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
                 default:
                     var133 = 0.0;
             }
@@ -492,10 +486,12 @@ class Grenader extends en.Mob {
                     if (var21 == null) {
                         var267 = 99999.0;
                     } else {
+                        var var268: Float;
+                        var268 = 0.020833333333333332;
                         var var277: Float;
                         var277 = g.cx + g.xr - (var21.cx + var21.xr);
                         var var290: Float;
-                        var290 = g.cy + g.yr - 0.020833333333333332 * g.hei - (var21.cy + var21.yr - 0.020833333333333332 * var21.hei);
+                        var290 = g.cy + g.yr - var268 * g.hei - (var21.cy + var21.yr - var268 * var21.hei);
                         var267 = var277 * var277 + var290 * var290;
                     }
                     var265 = Math.sqrt(var267);

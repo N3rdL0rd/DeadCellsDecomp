@@ -217,53 +217,33 @@ class Confirmation extends Process {
     }
 
     public override function update(): Void {
-        var parent2: tool.Controller;
-        var var62: Int;
-        var var70: Bool;
-        var var74: Int;
         var var18: Bool;
-        var var86: Int;
-        var var20: Bool;
         var var96: Bool;
         var controller2: tool.Controller.ControllerAccess;
-        var parent3: tool.Controller;
-        var var141: Int;
-        var var151: Bool;
-        var var155: Int;
         var var164: Bool;
-        var var168: Int;
-        var var28: Bool;
         var var178: Bool;
         super.update();
         if (this.controller != null) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
+            var __clAction1: Int = 14;
             if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                parent2 = controller3.parent;
-                if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
-                    var62 = parent2.get_bindings().primary[14];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var62 >= 0) {
-                        var70 = hxd.Key.isPressed(var62);
-                    } else {
-                        var70 = false;
-                    }
+                var parent2: tool.Controller = controller3.parent;
+                if (!parent2.padIsPressed(parent2.get_bindings().padA[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padB[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padC[__clAction1])) {
+                    var var62: Int = parent2.get_bindings().primary[__clAction1];
+                    var var70: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var62 < 0 ? false : hxd.Key.isPressed(var62));
                     if (!var70) {
-                        var74 = parent2.get_bindings().secondary[14];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var74 >= 0) {
-                            var18 = hxd.Key.isPressed(var74);
-                        } else {
+                        var var74: Int = parent2.get_bindings().secondary[__clAction1];
+                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var74 < 0) {
                             var18 = false;
+                        } else {
+                            var18 = hxd.Key.isPressed(var74);
                         }
                     } else {
                         var18 = true;
                     }
                     if (!var18) {
-                        var86 = parent2.get_bindings().third[14];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var86 >= 0) {
-                            var20 = hxd.Key.isPressed(var86);
-                        } else {
-                            var20 = false;
-                        }
-                        var96 = var20;
+                        var var86: Int = parent2.get_bindings().third[__clAction1];
+                        var96 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var86 < 0 ? false : hxd.Key.isPressed(var86));
                     } else {
                         var96 = true;
                     }
@@ -280,33 +260,25 @@ class Confirmation extends Process {
             } else {
                 if (this.onCancel != null) {
                     controller2 = this.controller;
+                    var __clAction2: Int = 16;
                     if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                        parent3 = controller2.parent;
-                        if (!parent3.padIsPressed(parent3.get_bindings().padA[16]) && !parent3.padIsPressed(parent3.get_bindings().padB[16]) && !parent3.padIsPressed(parent3.get_bindings().padC[16])) {
-                            var141 = parent3.get_bindings().primary[16];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var141 >= 0) {
-                                var151 = hxd.Key.isPressed(var141);
-                            } else {
-                                var151 = false;
-                            }
+                        var parent3: tool.Controller = controller2.parent;
+                        if (!parent3.padIsPressed(parent3.get_bindings().padA[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padB[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padC[__clAction2])) {
+                            var var141: Int = parent3.get_bindings().primary[__clAction2];
+                            var var151: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var141 < 0 ? false : hxd.Key.isPressed(var141));
                             if (!var151) {
-                                var155 = parent3.get_bindings().secondary[16];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var155 >= 0) {
-                                    var164 = hxd.Key.isPressed(var155);
-                                } else {
+                                var var155: Int = parent3.get_bindings().secondary[__clAction2];
+                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var155 < 0) {
                                     var164 = false;
+                                } else {
+                                    var164 = hxd.Key.isPressed(var155);
                                 }
                             } else {
                                 var164 = true;
                             }
                             if (!var164) {
-                                var168 = parent3.get_bindings().third[16];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var168 >= 0) {
-                                    var28 = hxd.Key.isPressed(var168);
-                                } else {
-                                    var28 = false;
-                                }
-                                var178 = var28;
+                                var var168: Int = parent3.get_bindings().third[__clAction2];
+                                var178 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var168 < 0 ? false : hxd.Key.isPressed(var168));
                             } else {
                                 var178 = true;
                             }

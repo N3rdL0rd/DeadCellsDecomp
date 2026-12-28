@@ -68,15 +68,17 @@ class PurpleGarden extends BiomeDisp {
 
     public function placeTower(x: Float, y: Float, hei: Float, px: Float, py: Float, group: ParallaxGroup): Void {
         var remainingHei: Float = hei;
-        var lastFrameUsed: Array<Int> = [0];
+        var lastFrameUsed = 0;
         while (remainingHei > 0.0) {
             var levelSlib: SpriteLib = this.level.slib;
-            var var19: ((Int) -> Int) = (this_) -> this.towerPartRand(this_, 0.5, lastFrameUsed[0]);
-            if (0 < 0 || !levelSlib.groups.exists("bgFrontTowerMiddle") || (levelSlib.groups.get("bgFrontTowerMiddle") : LibGroup).frames.length <= 0) {
+            var var19: ((Int) -> Int) = (this_) -> this.towerPartRand(this_, 0.5, lastFrameUsed);
+            var firstFrame = 0;
+            if (firstFrame < 0 || !levelSlib.groups.exists("bgFrontTowerMiddle") || (levelSlib.groups.get("bgFrontTowerMiddle") : LibGroup).frames.length <= firstFrame) {
                 throw "Unknown group " + "bgFrontTowerMiddle";
             }
-            lastFrameUsed[0] = (var19 == null ? Std.random : var19)((levelSlib.groups.get("bgFrontTowerMiddle") : LibGroup).frames.length);
-            var t: h2d.Tile = this.level.slib.getTile("bgFrontTowerMiddle", lastFrameUsed[0], px, py, null);
+            var frame = (var19 == null ? Std.random : var19)((levelSlib.groups.get("bgFrontTowerMiddle") : LibGroup).frames.length);
+            lastFrameUsed = frame;
+            var t: h2d.Tile = this.level.slib.getTile("bgFrontTowerMiddle", lastFrameUsed, px, py, null);
             y -= t.height;
             group.parallaxAdd(x, y, t);
             remainingHei -= t.height;

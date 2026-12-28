@@ -651,76 +651,36 @@ class Demon extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
-        spr2.y += this.yFlightOff;
-        var var12: LevelMap;
+        {
+            var spr2: HSprite = this.spr;
+            spr2.posChanged = true;
+            spr2.y += this.yFlightOff;
+            var var12: LevelMap;
+        }
         var var20: Bool;
-        if (this._level != null) {
-            var var7: LevelMap = (this._level == null ? null : this._level.map);
-            if (var7 != null) {
-                var var62: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var64: Int;
-                var64 = this.cy + 1;
-                var var89: LevelMap;
-                var var91: Int;
-                var var92: Int;
-                if (var62.hasColl(cx2, var64)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    if (this._level == null) {
-                        var12 = null;
-                    } else {
-                        var12 = this._level.map;
-                    }
-                    var groundYr: Float;
-                    groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var20 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var89 = null;
-                            } else {
-                                var89 = this._level.map;
-                            }
-                            var91 = this.cx;
-                            var92 = this.cy;
-                            var20 = var91 >= 0 && var91 < var89.wid && var92 >= 0 && var92 < var89.hei && var89.collisions[var91 + var92 * var89.wid] & 512 != 0;
-                        } else {
-                            var20 = false;
-                        }
-                    }
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            var groundMap: LevelMap = (this._level == null ? null : this._level.map);
+            var groundX: Int = this.cx;
+            var groundY: Int = this.cy + 1;
+            if (!(groundMap.hasColl(groundX, groundY) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeX: Int = this.cx;
+                    var slopeY: Int = this.cy;
+                    var20 = slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var89 = null;
-                        } else {
-                            var89 = this._level.map;
-                        }
-                        var91 = this.cx;
-                        var92 = this.cy;
-                        var20 = var91 >= 0 && var91 < var89.wid && var92 >= 0 && var92 < var89.hei && var89.collisions[var91 + var92 * var89.wid] & 512 != 0;
-                    } else {
-                        var20 = false;
-                    }
+                    var20 = false;
                 }
             } else {
-                var20 = false;
+                var20 = true;
             }
         } else {
             var20 = false;
         }
-        if (var20 && !super.isUnconscious()) {
-            var yFlightOff3: Float = this.yFlightOff;
-            var var119: Float = (-18.0 - this.yFlightOff) * 0.1;
-            this.yFlightOff = yFlightOff3 + var119;
+        if (!var20 || super.isUnconscious()) {
+            this.yFlightOff += (0.0 - this.yFlightOff) * 0.25;
         } else {
-            var yFlightOff2: Float = this.yFlightOff;
-            var var112: Float = (0.0 - this.yFlightOff) * 0.25;
-            this.yFlightOff = yFlightOff2 + var112;
+            this.yFlightOff += (-18.0 - this.yFlightOff) * 0.1;
         }
         var anim: AnimManager = this.spr.get_anim();
         var var25: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
@@ -744,31 +704,14 @@ class Demon extends en.Mob {
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                
-
-                
-                
-
-                
-
                 var _tween: Tween;
                 _tween = gameTw2.create_(function(): Dynamic { return this.hoverSprYOffset; }, function(_setV: Dynamic): Void { this.hoverSprYOffset = cast(_setV, Float); }, null, 5.0, TType.TEase, cast(this._infos.props.speed, Float) * 1000.0);
                 _tween.onEnd = function() {
-        var var13: (Void -> Float);
-        var var15: ((Float) -> Void);
         var gameTw: Tweenie = this._level.game.tw;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var var12: (Void -> Dynamic) = () -> this.hoverSprYOffset;
-        if (var12 == null) {
-            var13 = null;
-        } else {
-            var13 = () -> cast(var12(), Float);
-        }
-        var var14: ((Dynamic) -> Void) = (_setV) -> this.hoverSprYOffset = cast(_setV, Float);
-        var15 = var14;
-        var _tween: Tween = gameTw.create_(var13, var15, null, -5.0, TType.TEase, cast(this._infos.props.speed, Float) * 1000.0);
+        gameTw.create_(function(): Dynamic { return this.hoverSprYOffset; }, function(_setV: Dynamic): Void { this.hoverSprYOffset = cast(_setV, Float); }, null, -5.0, TType.TEase, cast(this._infos.props.speed, Float) * 1000.0);
     };
             }
             var spr3: HSprite = this.spr;

@@ -219,8 +219,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.chainRight.getEndY = () -> this.get_ballRightY();
         this.chainRight.getStartX = () -> this.get_handRightX();
         this.chainRight.getStartY = () -> this.get_handRightY();
-        this.chainHookRight = new tool.HookChainSurvival(this, "servanteChain", "ServanteBall", 312.0, () -> pr.Level.inlineL41(this._level.entitiesByClass, 60929), "right");
-        this.chainHookLeft = new tool.HookChainSurvival(this, "servanteChain", "ServanteBall", 312.0, () -> pr.Level.inlineL41(this._level.entitiesByClass, 60929), "left");
+        this.chainHookRight = new tool.HookChainSurvival(this, "servanteChain", "ServanteBall", 312.0, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<Entity>), "right");
+        this.chainHookLeft = new tool.HookChainSurvival(this, "servanteChain", "ServanteBall", 312.0, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<Entity>), "left");
         super.init();
     }
 
