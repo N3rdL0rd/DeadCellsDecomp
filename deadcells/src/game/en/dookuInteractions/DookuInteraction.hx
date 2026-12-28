@@ -227,117 +227,47 @@ class DookuInteraction {
     }
 
     public function getPlatformPointNextToTarget(target: Entity): h2d.col.IPoint {
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(target.cx, target.cy, Std.int((cast Data.dookuInteraction.byId.get(this.parent.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).maxDist)) : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var49 in 0...dhElementsCount) {
-            var var116: Bool;
-            if (!dh.all[var49].out) {
-                var item2: h2d.col.IPoint;
-                item2 = dh.all[var49].item;
-                var var27: LevelMap = (target._level == null ? null : target._level.map);
-                var x2: Int;
-                x2 = item2.x;
-                var var60: Int;
-                var60 = item2.y - 1;
-                var var92: Bool;
-                if (!(var27.hasColl(x2, var60))) {
-                    var var31: LevelMap = (target._level == null ? null : target._level.map);
-                    var x3: Int;
-                    x3 = item2.x;
-                    var y2: Int;
-                    y2 = item2.y;
-                    var92 = !(var31.hasColl(x3, y2));
-                } else {
-                    var92 = false;
-                }
-                var var38: Bool;
-                if (var92) {
-                    var var94: LevelMap = (target._level == null ? null : target._level.map);
-                    var x4: Int;
-                    x4 = item2.x;
-                    var var99: Int;
-                    var99 = item2.y + 1;
-                    var38 = var94.hasColl(x4, var99);
-                } else {
-                    var38 = false;
-                }
-                var116 = !var38;
+        var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(target.cx, target.cy, Std.int((cast Data.dookuInteraction.byId.get(this.parent.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).maxDist)) : Array<h2d.col.IPoint>));
+        dh.keepOnly(function(element1) {
+            var var92: Bool;
+            if (!(((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y - 1)))) {
+                var92 = !(((target._level == null ? null : target._level.map)).hasColl(element1.x, element1.y));
             } else {
-                var116 = false;
+                var92 = false;
             }
-            if (var116) {
-                dh.all[var49].out = true;
+            var var38: Bool;
+            if (var92) {
+                var38 = ((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y + 1));
+            } else {
+                var38 = false;
             }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var126 in 0...dhElementsCount2) {
-            if (!dh.all[var126].out) {
-                var item3: h2d.col.IPoint;
-                item3 = dh.all[var126].item;
-                var var141: LevelMap = (target._level == null ? null : target._level.map);
-                var var145: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var145 = dh.all[var126];
-                var145.score += (var141.platformGrid[item3.x + item3.y * var141.wid] == target.get_pf() ? 10.0 : 0.0);
-            }
-        }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var160 in 0...dhElementsCount3) {
-            if (!dh.all[var160].out) {
-                var item4: h2d.col.IPoint;
-                item4 = dh.all[var160].item;
-                var var177: Float;
-                var177 = target.cx + target.xr;
-                var var183: Float;
-                var183 = target.cy + target.yr - 0.020833333333333332 * target.hei;
-                var var187: Float;
-                var187 = item4.x + 0.5;
-                var var190: Float;
-                var190 = item4.y + 0.5;
-                var var193: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var193 = dh.all[var160];
-                var193.score += -Math.sqrt((var177 - var187) * (var177 - var187) + (var183 - var190) * (var183 - var190));
-            }
-        }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var206 in 0...dhElementsCount4) {
-            if (!dh.all[var206].out) {
-                var item5: h2d.col.IPoint;
-                item5 = dh.all[var206].item;
-                var var223: Float;
-                var223 = target.cx + target.xr;
-                var var231: Float;
-                var231 = target.cy + target.yr - 0.020833333333333332 * target.hei;
-                var var235: Float;
-                var235 = item5.x + 0.5;
-                var var239: Float;
-                var239 = item5.y + 0.5;
-                var var242: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var242 = dh.all[var206];
-                var242.score += (Math.sqrt((var223 - var235) * (var223 - var235) + (var231 - var239) * (var231 - var239)) < (cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).minDist ? -99.0 : 0.0);
-            }
-        }
-        var dhElementsCount5: Int = dh.elementsCount;
-        for (var265 in 0...dhElementsCount5) {
-            if (!dh.all[var265].out) {
-                var item6: h2d.col.IPoint;
-                item6 = dh.all[var265].item;
-                var var282: Float;
-                var282 = target.cx + target.xr;
-                var var290: Float;
-                var290 = target.cy + target.yr - 0.020833333333333332 * target.hei;
-                var var294: Float;
-                var294 = item6.x + 0.5;
-                var var298: Float;
-                var298 = item6.y + 0.5;
-                var var301: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var301 = dh.all[var265];
-                var score2: Float;
-                score2 = var301.score;
-                var var312: Float;
-                var312 = Math.sqrt((var282 - var294) * (var282 - var294) + (var290 - var298) * (var290 - var298));
-                var301.score = score2 + ((cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).maxDist < var312 ? -99.0 : 0.0);
-            }
-        }
+            return var38;
+        });
+        dh.score(function(element2) {
+            var var141: LevelMap = (target._level == null ? null : target._level.map);
+            return var141.platformGrid[element2.x + element2.y * var141.wid] == target.get_pf() ? 10.0 : 0.0;
+        });
+        dh.score(function(element3) {
+            var var177: Float = target.cx + target.xr;
+            var var183: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
+            var var187: Float = element3.x + 0.5;
+            var var190: Float = element3.y + 0.5;
+            return -Math.sqrt((var177 - var187) * (var177 - var187) + (var183 - var190) * (var183 - var190));
+        });
+        dh.score(function(element4) {
+            var var223: Float = target.cx + target.xr;
+            var var231: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
+            var var235: Float = element4.x + 0.5;
+            var var239: Float = element4.y + 0.5;
+            return Math.sqrt((var223 - var235) * (var223 - var235) + (var231 - var239) * (var231 - var239)) < (cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).minDist ? -99.0 : 0.0;
+        });
+        dh.score(function(element5) {
+            var var282: Float = target.cx + target.xr;
+            var var290: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
+            var var294: Float = element5.x + 0.5;
+            var var298: Float = element5.y + 0.5;
+            return Math.sqrt((var282 - var294) * (var282 - var294) + (var290 - var298) * (var290 - var298)) > (cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).maxDist ? -99.0 : 0.0;
+        });
         return dh.getBest();
     }
 

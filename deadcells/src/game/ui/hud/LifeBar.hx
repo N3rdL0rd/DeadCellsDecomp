@@ -70,10 +70,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     public var isInit: Bool;
     public var lastHealTime: Float;
 
-    public function new(colorMode: LifeBarColorMode, p: h2d.Object<Dynamic>) {
-        if (colorMode == null) {
-            colorMode = LifeBarColorMode.Normal;
-        }
+    public function new(colorMode: LifeBarColorMode = LifeBarColorMode.Normal, p: h2d.Object<Dynamic>) {
         this.lastHealTime = 0.0;
         super(p);
         this.stateFade = 1.0;
@@ -81,9 +78,10 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.oldState = new Pkg_ui_hud_LifeBar_State();
         this.colorMode = colorMode;
         this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxHud"), 2, 2, this);
-        var v02: Null<Float> = (cast Data.gui.byId.get("hud_bgOpacity") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey: String = "hud_bgOpacity";
+        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "hud_bgOpacity";
+            throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         this.bg.alpha = cast(v02, Float);
         this.border = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile(this.getBoxName()), 2, 2, this);
@@ -216,15 +214,13 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         hSpriteBE8.updateTile();
         this.beHealGrad = hSpriteBE8;
         var beHealGrad2: HSpriteBE = this.beHealGrad;
-        var var74: Float = 16777215 >>> 16;
-        var var75: Float = var74 + ((16776960 >>> 16) - var74) * 1.0;
-        beHealGrad2.r = Std.int((var75 > 0.0 ? var75 + 0.5 : (var75 < 0.0 ? var75 - 0.5 : 0.0))) / 255.0;
-        var var274: Float = 16777215 >>> 8 & 255;
-        var var282: Float = var274 + ((16776960 >>> 8 & 255) - var274) * 1.0;
-        beHealGrad2.g = Std.int((var282 > 0.0 ? var282 + 0.5 : (var282 < 0.0 ? var282 - 0.5 : 0.0))) / 255.0;
-        var var294: Float = 16777215 & 255;
-        var var300: Float = var294 + ((16776960 & 255) - var294) * 1.0;
-        beHealGrad2.b = Std.int((var300 > 0.0 ? var300 + 0.5 : (var300 < 0.0 ? var300 - 0.5 : 0.0))) / 255.0;
+        var rtChannelWeight146: Float = 1.0;
+        var var74: Float = (((16777215 : UInt) >>> 16) : UInt);
+        beHealGrad2.r = libs.MLib.round(var74 + ((((16776960 : UInt) >>> 16) : UInt) - var74) * rtChannelWeight146) / 255.0;
+        var var274: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        beHealGrad2.g = libs.MLib.round(var274 + ((((16776960 : UInt) >>> 8 & 255) : UInt) - var274) * rtChannelWeight146) / 255.0;
+        var var294: Float = (((16777215 : UInt) & 255) : UInt);
+        beHealGrad2.b = libs.MLib.round(var294 + ((((16776960 : UInt) & 255) : UInt) - var294) * rtChannelWeight146) / 255.0;
         this.fInfection = new h2d.Flow(this);
         this.buffFlow = new h2d.Flow(this);
         this.buffFlow.set_visible(false);

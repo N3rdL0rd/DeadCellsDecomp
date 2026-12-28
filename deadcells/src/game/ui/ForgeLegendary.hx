@@ -1065,60 +1065,13 @@ class ForgeLegendary extends Process {
                 if (!cb2) {
                     if (!this.cd.fastCheck.exists(75497472)) {
                         this.cpBaseX = this.choices[this.currentIdx].f.x;
-                        var cd2: Cooldown;
-                        cd2 = this.cd;
-                        var var56: Float;
-                        var56 = 0.4 * this.cd.baseFps;
-                        var var19: (Void -> Float);
-                        var19 = function(): Float {
-        var f2: FlowBox = this.choices[this.currentIdx].f;
-        var arg0CpBaseX: Float = this.cpBaseX;
-        f2.posChanged = true;
-        f2.x = arg0CpBaseX;
-        return arg0CpBaseX;
-    };
-                        var var20: (Void -> Void);
-                        var20 = var19;
-                        var var60: Float;
-                        var60 = Math.ffloor(var56 * 1000.0) / 1000.0;
-                        var var61: Float;
-                        var61 = var60;
-                        var var22: CdInst;
-                        var22 = cd2._getCdObject(75497472);
-                        if (var22 == null || !(var60 < var22.frames) || !false) {
-                            if (var60 <= 0.0) {
-                                if (var22 != null) {
-                                    cd2.cdList.remove(var22);
-                                    var22.frames = 0.0;
-                                    var22.cb = null;
-                                    cd2.fastCheck.remove(var22.k);
-                                }
-                            } else {
-                                cd2.fastCheck.set(75497472, true);
-                                if (var22 != null) {
-                                    var22.frames = var60;
-                                } else {
-                                    cd2.cdList.push(new CdInst(75497472, var60));
-                                }
-                            }
-                            if (var20 != null) {
-                                if (var61 <= 0.0) {
-                                    var f3: FlowBox;
-                                    f3 = this.choices[this.currentIdx].f;
-                                    var cpBaseX2: Float;
-                                    cpBaseX2 = this.cpBaseX;
-                                    f3.posChanged = true;
-                                    f3.x = cpBaseX2;
-                                } else {
-                                    var var90: CdInst;
-                                    var90 = cd2._getCdObject(75497472);
-                                    if (var90 == null) {
-                                        throw 'cannot bind onComplete(${75497472}): cooldown ${75497472} isn\'t running';
-                                    }
-                                    var90.cb = var20;
-                                }
-                            }
-                        }
+                        this.cd._setCd(75497472, 0.4 * this.cd.baseFps, false, function(): Float {
+                            var f2: FlowBox = this.choices[this.currentIdx].f;
+                            var x: Float = this.cpBaseX;
+                            f2.posChanged = true;
+                            f2.x = x;
+                            return x;
+                        });
                     }
                     var cd3: Cooldown;
                     cd3 = this.cd;
@@ -1143,6 +1096,12 @@ class ForgeLegendary extends Process {
     }
 
     public override function onResize(): Void {
+        inline function setPos(o: h2d.Object<Dynamic>, x: Float, y: Float): Void {
+            o.posChanged = true;
+            o.x = x;
+            o.posChanged = true;
+            o.y = y;
+        }
         super.onResize();
         this.count.onResize();
         this.fCount.reflow();
@@ -1156,9 +1115,10 @@ class ForgeLegendary extends Process {
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
         var var74: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey: String = "co_windowWid";
+        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_windowWid";
+            throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         fb2.set_minWidth(fb3.set_maxWidth(Std.int(var74 * (cast(v02, Float) * 0.01))));
         this.updateChoice();
@@ -1167,9 +1127,7 @@ class ForgeLegendary extends Process {
         this.fb.getProperties(this.title).paddingBottom = var88;
         this.subText.onResize();
         var var31: Int = Std.int(this.get_pixelScale() * 10.0);
-        var properties: h2d.Flow.FlowProperties = this.fb.getProperties(this.subText);
-        this.fb.getProperties(this.subText).paddingBottom = var31;
-        properties.paddingTop = var31;
+        this.fb.getProperties(this.subText).paddingTop = this.fb.getProperties(this.subText).paddingBottom = var31;
         var line2: HSprite = this.line;
         var fbMinWidth: Null<Int> = this.fb.minWidth;
         var var105: Float = this.get_pixelScale() * 12.0;
@@ -1185,11 +1143,11 @@ class ForgeLegendary extends Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var44 = new h2d.col.IPoint();
-            if (!line3.pivot.isUndefined && !line3.pivot.usingFactor) {
+            if (line3.pivot.isUsingCoord()) {
                 var44.x = -Std.int(line3.pivot.coordX + realX2);
                 var44.y = -Std.int(line3.pivot.coordY + realY2);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
+                if (line3.pivot.isUsingFactor()) {
                     var44.x = -Std.int(realWid2 * line3.pivot.centerFactorX + realX2);
                     var44.y = -Std.int(realHei2 * line3.pivot.centerFactorY + realY2);
                 }
@@ -1198,11 +1156,11 @@ class ForgeLegendary extends Process {
             var rawTileWidth: Float = line3.rawTile.width;
             var rawTileHeight: Float = line3.rawTile.height;
             var44 = new h2d.col.IPoint();
-            if (!line3.pivot.isUndefined && !line3.pivot.usingFactor) {
+            if (line3.pivot.isUsingCoord()) {
                 var44.x = -Std.int(line3.pivot.coordX);
                 var44.y = -Std.int(line3.pivot.coordY);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
+                if (line3.pivot.isUsingFactor()) {
                     var44.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
                     var44.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
                 }
@@ -1220,12 +1178,7 @@ class ForgeLegendary extends Process {
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
         var var199: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var205: Float = var199 - this.fb.get_outerWidth() >> 1;
-        var var214: Int = Std.int(this.fCount.y - this.fb.get_outerHeight()) >> 1;
-        fb4.posChanged = true;
-        fb4.x = var205;
-        fb4.posChanged = true;
-        fb4.y = var214;
+        setPos(fb4, var199 - this.fb.get_outerWidth() >> 1, Std.int(this.fCount.y - this.fb.get_outerHeight()) >> 1);
         var cursor2: h2d.TileGroup.ScaleGrid = this.cursor;
         var pixelScale2: Float = this.get_pixelScale();
         cursor2.posChanged = true;

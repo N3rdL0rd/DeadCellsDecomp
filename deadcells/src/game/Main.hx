@@ -541,88 +541,38 @@ class Main extends Process {
     public override function onResize(): Void {
         super.onResize();
         var stage: hxd.Window = hxd.Window.getInstance();
-        var min2: Float = Math.min(stage.get_width() / 1920.0, stage.get_height() / 1080.0);
-        this.pixelScale = Math.max(1.0, (cast 3) * min2);
-        var var42: Int = Math.floor(this.pixelScale * 4.0);
-        this.pixelScale = var42 / 4.0;
+        this.pixelScale = Math.max(1.0, (cast 3) * (Math.min(stage.get_width() / 1920.0, stage.get_height() / 1080.0)));
+        this.pixelScale = Math.floor(this.pixelScale * 4.0) / 4.0;
         var width: Int = stage.get_width();
         var var50: Int = Std.int(this.pixelScale * Viewport.NATIVE_WIDTH);
-        var var12: Int = (var50 < width ? var50 : width);
-        Process.CUSTOM_STAGE_WIDTH = var12;
+        Process.CUSTOM_STAGE_WIDTH = ((var50 < width ? var50 : width));
         var height: Int = stage.get_height();
         var var56: Int = Std.int(this.pixelScale * Viewport.NATIVE_HEIGHT);
-        var var15: Int = (var56 < height ? var56 : height);
-        Process.CUSTOM_STAGE_HEIGHT = var15;
+        Process.CUSTOM_STAGE_HEIGHT = ((var56 < height ? var56 : height));
         var pad: Int = 2;
         this.vpMask.clear();
-        var var16: Int = Process.CUSTOM_STAGE_WIDTH;
-        if (var16 > 0) {
-            var16 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var16 = hxd.Window.getInstance().get_width();
-        }
-        var var18: Int = stage.get_width();
-        if (var16 < var18) {
+        if ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) < stage.get_width()) {
             var root2: h2d.Layers = this.root;
-            var16 = stage.get_width();
-            var18 = Process.CUSTOM_STAGE_WIDTH;
-            if (var18 > 0) {
-                var18 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var18 = hxd.Window.getInstance().get_width();
-            }
-            var16 -= var18;
-            var var65: Float = var16 * 0.5;
-            var16 = Std.int(var65);
+            var rootX: Float = Std.int((stage.get_width() - (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) * 0.5);
             root2.posChanged = true;
-            root2.x = var16;
+            root2.x = rootX;
             this.vpMask.beginFill(0, cast 1);
             this.vpMask.drawRect(-this.root.x - pad, -this.root.y - pad, this.root.x + pad, stage.get_height() + 2 * pad);
-            var vpMask2: h2d.Graphics = this.vpMask;
-            var18 = Process.CUSTOM_STAGE_WIDTH;
-            if (var18 > 0) {
-                var18 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var18 = hxd.Window.getInstance().get_width();
-            }
-            var var90: Float = var18;
-            var var95: Float = -this.root.y - pad;
-            var18 = stage.get_width();
-            var var99: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var18 -= var99;
-            var18 += pad;
-            vpMask2.drawRect(var90, var95, var18, stage.get_height() + 2 * pad);
+            this.vpMask.drawRect(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int), (-this.root.y - pad), stage.get_width() - ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) + pad, stage.get_height() + 2 * pad);
             this.vpMask.endFill();
         } else {
             var root3: h2d.Layers = this.root;
             root3.posChanged = true;
             root3.x = 0.0;
         }
-        var18 = Process.CUSTOM_STAGE_HEIGHT;
-        if (var18 > 0) {
-            var18 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var18 = hxd.Window.getInstance().get_height();
-        }
-        if (var18 < stage.get_height()) {
+        if ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) < stage.get_height()) {
             var root4: h2d.Layers = this.root;
-            var18 = stage.get_height();
-            var var119: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var18 -= var119;
-            var var123: Float = var18 * 0.5;
-            var18 = Std.int(var123);
+            var rootY: Float = Std.int((stage.get_height() - (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) * 0.5);
             root4.posChanged = true;
-            root4.y = var18;
+            root4.y = rootY;
             this.vpMask.beginFill(0, cast 1);
             this.vpMask.drawRect(-this.root.x - pad, -this.root.y - pad, stage.get_width() + 2 * pad, this.root.y + pad);
-            var vpMask3: h2d.Graphics = this.vpMask;
-            var var154: Float = -this.root.x - pad;
-            var var159: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var161: Float = var159;
-            var var166: Float = stage.get_width() + 2 * pad;
-            var height2: Int = stage.get_height();
-            var var171: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            vpMask3.drawRect(var154, var161, var166, height2 - var171 + pad);
+            this.vpMask.drawRect((-this.root.x - pad), ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int), (stage.get_width() + 2 * pad), stage.get_height() - ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) + pad);
             this.vpMask.endFill();
         } else {
             var root5: h2d.Layers = this.root;
@@ -630,10 +580,7 @@ class Main extends Process {
             root5.y = 0.0;
         }
         if (this.loading != null) {
-            var loading2: Loading = this.loading;
-            var var185: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var191: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            loading2.onResize(var185, var191);
+            this.loading.onResize(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())), ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())));
         }
     }
 

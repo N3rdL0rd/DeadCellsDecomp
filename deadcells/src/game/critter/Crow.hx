@@ -29,9 +29,7 @@ class Crow extends Critter {
     public override function init(): Void {
         super.init();
         this.fleeDist2 = 5.0 + Math.random() * 3.0;
-        var fleeDist22: Float = this.fleeDist2;
-        var fleeDist23: Float = this.fleeDist2;
-        this.fleeDist2 = fleeDist22 * fleeDist23;
+        this.fleeDist2 *= this.fleeDist2;
         this.spd = 1.0 + Math.random() * 0.3999999999999999;
         this.fleeSpd = 0.0;
         this.scale = 0.75 + Math.random() * 0.25;
@@ -39,11 +37,14 @@ class Crow extends Critter {
         this.jumps = 0;
         this.fleeing = false;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(331350016, Math.random() * this.cd.baseFps, false, null);
+        var owner585 = this.cd;
+        cd2._setCd(331350016, Math.random() * owner585.baseFps, false, null);
         var cd3: Cooldown = this.cd;
-        cd3._setCd(335544320, (2.0 + Math.random() * 8.0) * this.cd.baseFps, false, null);
+        var owner586: Cooldown = this.cd;
+        cd3._setCd(335544320, (2.0 + Math.random() * 8.0) * owner586.baseFps, false, null);
         var cd4: Cooldown = this.cd;
-        cd4._setCd(339738624, Math.random() * 0.3 * this.cd.baseFps, false, null);
+        var owner587: Cooldown = this.cd;
+        cd4._setCd(339738624, Math.random() * 0.3 * owner587.baseFps, false, null);
         var spr2: HSpriteBE = this.spr;
         var pivot2: SpritePivot = spr2.pivot;
         pivot2.centerFactorX = 0.5;
@@ -107,15 +108,13 @@ class Crow extends Critter {
         }
         spr6._animManager.stopWithStateAnims();
         var spr7: HSpriteBE = this.spr;
-        var var292: Float = 16777215 >>> 16;
-        var var298: Float = var292 + ((0 >>> 16) - var292) * 1.0;
-        spr7.r = Std.int((var298 > 0.0 ? var298 + 0.5 : (var298 < 0.0 ? var298 - 0.5 : 0.0))) / 255.0;
-        var var312: Float = 16777215 >>> 8 & 255;
-        var var320: Float = var312 + ((0 >>> 8 & 255) - var312) * 1.0;
-        spr7.g = Std.int((var320 > 0.0 ? var320 + 0.5 : (var320 < 0.0 ? var320 - 0.5 : 0.0))) / 255.0;
-        var var332: Float = 16777215 & 255;
-        var var338: Float = var332 + ((0 & 255) - var332) * 1.0;
-        spr7.b = Std.int((var338 > 0.0 ? var338 + 0.5 : (var338 < 0.0 ? var338 - 0.5 : 0.0))) / 255.0;
+        var rtChannelWeight82: Float = 1.0;
+        var var292: Float = (((16777215 : UInt) >>> 16) : UInt);
+        spr7.r = libs.MLib.round(var292 + ((((0 : UInt) >>> 16) : UInt) - var292) * rtChannelWeight82) / 255.0;
+        var var312: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        spr7.g = libs.MLib.round(var312 + ((((0 : UInt) >>> 8 & 255) : UInt) - var312) * rtChannelWeight82) / 255.0;
+        var var332: Float = (((16777215 : UInt) & 255) : UInt);
+        spr7.b = libs.MLib.round(var332 + ((((0 : UInt) & 255) : UInt) - var332) * rtChannelWeight82) / 255.0;
         if (Crow.flySounds == null) {
             Crow.flySounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bird_fly1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bird_fly2.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         }

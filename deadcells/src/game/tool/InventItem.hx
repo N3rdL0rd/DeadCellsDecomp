@@ -13,7 +13,9 @@ class InventItem implements hxbit.Serializable {
         if (inf == null) {
             throw "Invalid ItemKind: " + k;
         }
-        if (inf.group != 0 && inf.group != 1 && inf.group != 2 && inf.group != 3) {
+        if (!(inf.group != 0 && inf.group != 1 && inf.group != 2 && inf.group != 3)) {
+            ik = tool.InventItemKind.Active(k);
+        } else {
             if (inf.group == 8) {
                 ik = tool.InventItemKind.BagItem(k);
             } else {
@@ -23,7 +25,9 @@ class InventItem implements hxbit.Serializable {
                     if (inf.group == 11) {
                         ik = tool.InventItemKind.PreciousLoot(k);
                     } else {
-                        if (inf.group != 4 && inf.group != 5 && inf.group != 6) {
+                        if (!(inf.group != 4 && inf.group != 5 && inf.group != 6)) {
+                            ik = tool.InventItemKind.Weapon(k);
+                        } else {
                             if (inf.group == 7) {
                                 ik = tool.InventItemKind.Talisman(k);
                             } else {
@@ -51,14 +55,10 @@ class InventItem implements hxbit.Serializable {
                                     }
                                 }
                             }
-                        } else {
-                            ik = tool.InventItemKind.Weapon(k);
                         }
                     }
                 }
             }
-        } else {
-            ik = tool.InventItemKind.Active(k);
         }
         if (ik == null) {
             throw 'Cannot convert $k(${inf.group}) into InventItem';
@@ -67,10 +67,10 @@ class InventItem implements hxbit.Serializable {
         if (iLevel != null) {
             i.setItemLevel(cast(iLevel, Int));
         }
-        var var11: String;
         if (i._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iKind: tool.InventItemKind = i.kind;
+            var var11: String;
             switch (iKind) {
                 case Weapon(enumParam249):
                     var11 = enumParam249;
@@ -108,6 +108,7 @@ class InventItem implements hxbit.Serializable {
                 dataItem2 = Data.item;
                 var iKind2: tool.InventItemKind;
                 iKind2 = i.kind;
+                var var11: String;
                 switch (iKind2) {
                     case Weapon(enumParam261):
                         var11 = enumParam261;
@@ -149,6 +150,7 @@ class InventItem implements hxbit.Serializable {
                 dataItem3 = Data.item;
                 var iKind3: tool.InventItemKind;
                 iKind3 = i.kind;
+                var var11: String;
                 switch (iKind3) {
                     case Weapon(enumParam273):
                         var11 = enumParam273;
@@ -186,6 +188,7 @@ class InventItem implements hxbit.Serializable {
                     dataItem4 = Data.item;
                     var iKind4: tool.InventItemKind;
                     iKind4 = i.kind;
+                    var var11: String;
                     switch (iKind4) {
                         case Weapon(enumParam285):
                             var11 = enumParam285;
@@ -235,6 +238,7 @@ class InventItem implements hxbit.Serializable {
                 dataItem5 = Data.item;
                 var iKind5: tool.InventItemKind;
                 iKind5 = i.kind;
+                var var11: String;
                 switch (iKind5) {
                     case Weapon(enumParam297):
                         var11 = enumParam297;
@@ -272,6 +276,7 @@ class InventItem implements hxbit.Serializable {
                     dataItem6 = Data.item;
                     var iKind6: tool.InventItemKind;
                     iKind6 = i.kind;
+                    var var11: String;
                     switch (iKind6) {
                         case Weapon(enumParam309):
                             var11 = enumParam309;
@@ -13429,8 +13434,8 @@ Main.ME.user.itemMeta.getRecycleCount();
         if (inf == null) {
             return c;
         }
-        var sTag: { var tag: String; var trigger: Bool; } = null;
-        for (sTag_it in inf.synergy) {
+        var sTag: { var tag: String; var trigger: Bool; };
+        for (sTag_it in (cast inf.synergy : Array<{ var tag: String; var trigger: Bool; }>)) {
             sTag = sTag_it;
             if (sTag.tag == synergy && sTag.trigger == trigger) {
                 c++;
@@ -13439,11 +13444,9 @@ Main.ME.user.itemMeta.getRecycleCount();
         for (k in this.affixes) {
             var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataAffix = Data.affix;
-            var byId2: haxe.ds.StringMap<Dynamic>;
-            byId2 = dataAffix.byId;
             var get2: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
             get2 = dataAffix.byId.get(k);
-            for (sTag in get2.synergy) {
+            for (sTag in (cast get2.synergy : Array<{ var tag: String; var trigger: Bool; }>)) {
                 if (sTag.tag == synergy && sTag.trigger == trigger) {
                     c++;
                 }

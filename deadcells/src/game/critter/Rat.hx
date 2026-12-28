@@ -25,9 +25,7 @@ class Rat extends Critter {
         this.scale = 0.75 + Math.random() * 0.25;
         this.xr = 0.1 + Math.random() * 0.8;
         this.fleeDist2 = 2.0 + Math.random() * 2.0;
-        var fleeDist22: Float = this.fleeDist2;
-        var fleeDist23: Float = this.fleeDist2;
-        this.fleeDist2 = fleeDist22 * fleeDist23;
+        this.fleeDist2 *= this.fleeDist2;
         var spr2: HSpriteBE = this.spr;
         if (spr2._animManager == null) {
             spr2._animManager = new AnimManager(spr2);
@@ -97,8 +95,8 @@ class Rat extends Critter {
             }
         }
         var var122: AnimManager = spr6._animManager;
-        var var26: Array<String> = ["critterRatSit", "critterRatSitBack"];
         var var135_src = ["critterRatRun"];
+        var var26: Array<String> = ["critterRatSit", "critterRatSitBack"];
         for (var135 in var135_src) {
             for (var31 in var26) {
                 var122.registerTransition(var135, var31, "critterRatTransition", 1.0, false, null);
@@ -145,15 +143,13 @@ class Rat extends Critter {
         pivot2.isUndefined = false;
         spr9.updateTile();
         var spr11: HSpriteBE = this.spr;
-        var var195: Float = 16777215 >>> 16;
-        var var201: Float = var195 + ((0 >>> 16) - var195) * 1.0;
-        spr11.r = Std.int((var201 > 0.0 ? var201 + 0.5 : (var201 < 0.0 ? var201 - 0.5 : 0.0))) / 255.0;
-        var var215: Float = 16777215 >>> 8 & 255;
-        var var223: Float = var215 + ((0 >>> 8 & 255) - var215) * 1.0;
-        spr11.g = Std.int((var223 > 0.0 ? var223 + 0.5 : (var223 < 0.0 ? var223 - 0.5 : 0.0))) / 255.0;
-        var var235: Float = 16777215 & 255;
-        var var241: Float = var235 + ((0 & 255) - var235) * 1.0;
-        spr11.b = Std.int((var241 > 0.0 ? var241 + 0.5 : (var241 < 0.0 ? var241 - 0.5 : 0.0))) / 255.0;
+        var rtChannelWeight127: Float = 1.0;
+        var var195: Float = (((16777215 : UInt) >>> 16) : UInt);
+        spr11.r = libs.MLib.round(var195 + ((((0 : UInt) >>> 16) : UInt) - var195) * rtChannelWeight127) / 255.0;
+        var var215: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        spr11.g = libs.MLib.round(var215 + ((((0 : UInt) >>> 8 & 255) : UInt) - var215) * rtChannelWeight127) / 255.0;
+        var var235: Float = (((16777215 : UInt) & 255) : UInt);
+        spr11.b = libs.MLib.round(var235 + ((((0 : UInt) & 255) : UInt) - var235) * rtChannelWeight127) / 255.0;
     }
 
     public override function postUpdate(): Void {

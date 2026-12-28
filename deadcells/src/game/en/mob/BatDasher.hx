@@ -65,9 +65,7 @@ class BatDasher extends en.mob.Bat {
         } else {
             return false;
         }
-        var arg0Cx: Int = this.cx;
-        var arg0Cy: Int = this.cy;
-        return !(var6.hasColl(arg0Cx, arg0Cy));
+        return !(var6.hasColl(this.cx, this.cy));
     };
         atk.dynOnChargeStart = () -> {
         this.cancelVelocities();
@@ -76,30 +74,15 @@ class BatDasher extends en.mob.Bat {
         return;
     };
         atk.dynOnCharging = (this_) -> {
-        var var23: Float;
         var aTarget2: Entity;
-        var var27: Int;
-        var var33: Float;
         var var41: Int;
         this._level.fx.chargeCaster(this, this_, 16711680);
         if (this.shouldDecideAttackAngle(atk)) {
             this.decideChargeAng();
         } else {
-            var chargeF2: Float = atk.chargeF;
-            if (chargeF2 > 0.0) {
-                var23 = atk.framesToSec(atk.chargeF);
-            } else {
-                var23 = 0.0;
-            }
-            if (var23 > 0.35) {
+            if (((atk.chargeF : Float) > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0) > 0.35) {
                 aTarget2 = this.aTarget;
-                if (aTarget2 == null) {
-                    var27 = this.dir;
-                } else {
-                    var33 = this.cx + this.xr;
-                    var27 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var33 * 24.0 ? -1 : 1);
-                }
-                var41 = (var27 >= 0 ? 1 : -1);
+                var41 = ((aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var41) {
                     this.onDirChange(var41);
                 }
@@ -109,66 +92,18 @@ class BatDasher extends en.mob.Bat {
         return;
     };
         atk.dynOnChargeComplete = () -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var var55: Int;
-        var cdInst2: tool.Cooldown.CdInst;
         this.charging = true;
         this.remainingDist = 24.0 * cast(inf.props.distance, Float);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var var39: Float = Math.ffloor((2.0 + Math.random()) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(136314880);
-        if (get2 == null || !(var39 < get2.frames) || !false) {
-            if (var39 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var39;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(136314880, var39);
-                    cd2.fastCheck.set(136314880, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(136314880, (2.0 + Math.random()) * cd3.baseFps, false);
         var aTarget2: Entity = this.aTarget;
-        var var54: en.mob.BatDasher = this;
-        if (aTarget2 == null) {
-            var55 = this.dir;
-        } else {
-            var var61: Float = this.cx + this.xr;
-            var55 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var61 * 24.0 ? -1 : 1);
-        }
-        var54.side = var55;
+        this.side = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
         this.move.stop();
         this.cancelVelocities();
         atk.playReleaseSfx(null, null);
-        var diffLayer2: Int = this.diffLayer;
-        if (diffLayer2 >= 1) {
-            var cd4: tool.Cooldown = this.cd;
-            var var86: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd4.fastCheck.get(2128609280);
-            if (get3 == null || !(var86 < get3.frames) || !false) {
-                if (var86 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd4.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd4.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var86;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(2128609280, var86);
-                        cd4.fastCheck.set(2128609280, cdInst2);
-                        cd4.cdList.push(cdInst2);
-                    }
-                }
-            }
+        if (this.diffLayer >= 1) {
+            this.cd._setF(2128609280, 1.5 * this.cd.baseFps, false);
         }
         return;
     };
@@ -179,21 +114,7 @@ class BatDasher extends en.mob.Bat {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(inf1.radius, 1.0, cast 1, null, null);
         atk1.canUseOn = function(e: Entity): Bool {
-        var var6: LevelMap;
-        var var29: Bool;
-        if (!this.charging && !this.cd.fastCheck.exists(1711276032)) {
-            if (this._level == null) {
-                var6 = null;
-            } else {
-                var6 = this._level.map;
-            }
-            var arg0Cx: Int = this.cx;
-            var arg0Cy: Int = this.cy;
-            var29 = !(var6.hasColl(arg0Cx, arg0Cy));
-        } else {
-            var29 = false;
-        }
-        if (var29 && !this.cd.fastCheck.exists(2128609280)) {
+        if ((!this.charging && !this.cd.fastCheck.exists(1711276032) ? !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy)) : false) && !this.cd.fastCheck.exists(2128609280)) {
             return !this.cd.fastCheck.exists(2130706432);
         }
         return false;
@@ -212,45 +133,17 @@ class BatDasher extends en.mob.Bat {
         return;
     };
         atk1.dynOnChargeComplete = () -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var var54: Int;
-        var cdInst2: tool.Cooldown.CdInst;
         this.charging = true;
         this.remainingDist = 24.0 * cast(inf1.props.distance, Float);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var var38: Float = Math.ffloor((2.0 + Math.random()) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(136314880);
-        if (get2 == null || !(var38 < get2.frames) || !false) {
-            if (var38 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var38;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(136314880, var38);
-                    cd2.fastCheck.set(136314880, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(136314880, (2.0 + Math.random()) * cd3.baseFps, false);
         var aTarget2: Entity = this.aTarget;
-        var var53: en.mob.BatDasher = this;
-        if (aTarget2 == null) {
-            var54 = this.dir;
-        } else {
-            var var60: Float = this.cx + this.xr;
-            var54 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var60 * 24.0 ? -1 : 1);
-        }
-        var53.side = var54;
+        this.side = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
         this.move.stop();
         this.cancelVelocities();
         atk1.playReleaseSfx(null, null);
-        this.cd._setS(2128609280, 1.5, false);
+        this.cd._setF(2128609280, 1.5 * this.cd.baseFps, false);
         return;
     };
         if (this.diffLayer == 0) {
@@ -269,21 +162,12 @@ class BatDasher extends en.mob.Bat {
         return;
     };
         s.dynOnChargeComplete = () -> {
-        var var10: Int;
-        var cdInst: tool.Cooldown.CdInst;
         this.charging = true;
         this.remainingDist = 24.0 * cast(inf2.props.distance, Float);
         var aTarget2: Entity = this.aTarget;
-        var var28: en.mob.BatDasher = this;
-        if (aTarget2 == null) {
-            var10 = this.dir;
-        } else {
-            var var34: Float = this.cx + this.xr;
-            var10 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var34 * 24.0 ? -1 : 1);
-        }
-        var28.side = var10;
+        this.side = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
         s.playReleaseSfx(null, null);
-        this.cd._setS(2130706432, 1.5, false);
+        this.cd._setF(2130706432, 1.5 * this.cd.baseFps, false);
         return;
     };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("multiCharge3");
@@ -299,22 +183,15 @@ class BatDasher extends en.mob.Bat {
         return;
     };
         s1.dynOnChargeComplete = () -> {
-        var var10: Int;
         this.charging = true;
         this.remainingDist = 24.0 * cast(inf3.props.distance, Float);
         var aTarget2: Entity = this.aTarget;
-        var var21: en.mob.BatDasher = this;
-        if (aTarget2 == null) {
-            var10 = this.dir;
-        } else {
-            var var27: Float = this.cx + this.xr;
-            var10 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var27 * 24.0 ? -1 : 1);
-        }
-        var21.side = var10;
+        this.side = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
         s1.playReleaseSfx(null, null);
         return;
     };
     }
+
 
     public function decideChargeAng(): Void {
         var var25: Bool;

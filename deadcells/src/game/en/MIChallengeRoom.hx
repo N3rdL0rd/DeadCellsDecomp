@@ -33,35 +33,13 @@ class MIChallengeRoom extends Entity {
     }
 
     public function getRespawnSpot(): Void {
-        var var4: Room;
-        if (this._level == null) {
-            var4 = null;
-        } else {
-            var var6: LevelMap = (this._level == null ? null : this._level.map);
-            var4 = var6.getRoomAt(this.cx, this.cy);
-        }
-        for (m in var4.markers) {
+        for (m in (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).markers) {
             if (m.kind == "SubTeleportTarget" && m.customId == "MI_BankChallenge") {
-                var var23: Room;
-                if (this._level == null) {
-                    var23 = null;
-                } else {
-                    var var25: LevelMap = (this._level == null ? null : this._level.map);
-                    var23 = var25.getRoomAt(this.cx, this.cy);
-                }
-                var var31: Int;
-                var31 = var23.x + m.cx;
-                var var33: Room;
-                if (this._level == null) {
-                    var33 = null;
-                } else {
-                    var var35: LevelMap = (this._level == null ? null : this._level.map);
-                    var33 = var35.getRoomAt(this.cx, this.cy);
-                }
-                this.respawnSpot = new tool.CPoint(var31, var33.y + m.cy);
+                this.respawnSpot = new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + m.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + m.cy);
             }
         }
     }
+
 
     public function startChallenge(): Void {
         if (this.active) {

@@ -21,21 +21,19 @@ class EnemyPoisonGrenade extends en.Grenade {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var81: LibGroup;
-        var var85: LibGroup;
-        var var27: FrameData;
         super.initGfx();
-        var spr2: HSprite = this.spr;
-        var assetsGameElements: SpriteLib = Assets.gameElements;
-        var lib2: SpriteLib = spr2.lib;
-        if (0 < 0 || !lib2.groups.exists("bodyPart") || (lib2.groups.get("bodyPart") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "bodyPart";
+        {
+            var spr2: HSprite = this.spr;
+            var assetsGameElements: SpriteLib = Assets.gameElements;
+            var rtRandom = Std.random;
+            var lib2: SpriteLib = spr2.lib;
+            var rtFrame = 0;
+            if (rtFrame < 0 || !lib2.groups.exists("bodyPart") || (lib2.groups.get("bodyPart") : LibGroup).frames.length <= rtFrame) {
+                throw "Unknown group " + "bodyPart";
+            }
+            var var9: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("bodyPart") : LibGroup).frames.length);
+            spr2.set(assetsGameElements, "bodyPart", var9);
         }
-        var var19: ((Int) -> Int) = (Std.random == null ? Std.random : Std.random);
-        var var9: Int = (lib2.groups.get("bodyPart") : LibGroup).frames.length;
-        var9 = var19(var9);
-                spr2.set(assetsGameElements, "bodyPart", var9);
         var sprPivot: SpritePivot = this.spr.pivot;
         sprPivot.centerFactorX = 0.5;
         sprPivot.centerFactorY = 0.5;
@@ -44,30 +42,33 @@ class EnemyPoisonGrenade extends en.Grenade {
         super.colorize(7503382, null);
         this.sprScaleX = this.sprScaleY = 1.8;
         super.set_sprAlpha(0.9);
-        var assetsGameElements2: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements2.groups.exists("bodyPart") || (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "bodyPart";
+        {
+            var assetsGameElements2: SpriteLib = Assets.gameElements;
+            var rtSpriteRandom25: ((Int) -> Int) = Std.random;
+            var rtSpriteParent35: h2d.Object<Dynamic> = null;
+            var rtSpriteZero25: Int = 0;
+            if (rtSpriteZero25 < 0 || !assetsGameElements2.groups.exists("bodyPart") || rtSpriteZero25 >= (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length) {
+                throw "Unknown group " + "bodyPart";
+            }
+            var var38: Null<Int> = (rtSpriteRandom25 == null ? Std.random : rtSpriteRandom25)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length);
+            var rtSpriteSmooth35: Null<Bool> = null;
+            if (var38 == null) {
+                var38 = 0;
+            }
+            var hSprite: HSprite = new HSprite(assetsGameElements2, "bodyPart", var38);
+            if (rtSpriteParent35 != null) {
+                rtSpriteParent35.addChild(hSprite);
+            }
+            var pivot3: SpritePivot = hSprite.pivot;
+            pivot3.centerFactorX = 0.0;
+            pivot3.centerFactorY = 0.0;
+            pivot3.usingFactor = true;
+            pivot3.isUndefined = false;
+            if (rtSpriteSmooth35 != null) {
+                hSprite.smooth = rtSpriteSmooth35;
+            }
+            this.sec = hSprite;
         }
-        var var142: ((Int) -> Int) = (Std.random == null ? Std.random : Std.random);
-        var9 = (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length;
-        var9 = var142(var9);
-        var var38: Null<Int> = var9;
-        if (var38 == null) {
-            var38 = 0;
-        }
-        var hSprite: HSprite = new HSprite(assetsGameElements2, "bodyPart", var38);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot3: SpritePivot = hSprite.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
-        this.sec = hSprite;
         var secPivot: SpritePivot = this.sec.pivot;
         secPivot.centerFactorX = 0.5;
         secPivot.centerFactorY = 0.5;

@@ -43,52 +43,16 @@ class DookuManager extends Entity {
     }
 
     public override function init(): Void {
-        var var12: Room;
-        var var43: LevelMap;
-        var var8: Room;
-        var var50: LevelMap;
-        var var59: Room;
-        var var61: LevelMap;
         super.init();
         for (r in this._level.map.rooms) {
-            if (this.middleM != null) {
+            if (this.middleM == null) {
+                this.middleM = (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).getMarker("CustomSpot", "middle", false);
+            } else {
                 break;
             }
-            if (this._level == null) {
-                var12 = null;
-            } else {
-                if (this._level == null) {
-                    var43 = null;
-                } else {
-                    var43 = this._level.map;
-                }
-                var12 = var43.getRoomAt(this.cx, this.cy);
-            }
-            this.middleM = var12.getMarker("CustomSpot", "middle", false);
         }
         if (this.middleM != null) {
-            if (this._level == null) {
-                var8 = null;
-            } else {
-                if (this._level == null) {
-                    var50 = null;
-                } else {
-                    var50 = this._level.map;
-                }
-                var8 = var50.getRoomAt(this.cx, this.cy);
-            }
-            var var57: Int = var8.x + this.middleM.cx;
-            if (this._level == null) {
-                var59 = null;
-            } else {
-                if (this._level == null) {
-                    var61 = null;
-                } else {
-                    var61 = this._level.map;
-                }
-                var59 = var61.getRoomAt(this.cx, this.cy);
-            }
-            this.roomMiddle = new tool.CPoint(var57, var59.y + this.middleM.cy);
+            this.roomMiddle = new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.middleM.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + this.middleM.cy);
         }
         var dookuMainTex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.png", hxd.res.Image); }) : hxd.res.Image).toTile().innerTex;
         ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.satlas", hxd.res.Resource); });

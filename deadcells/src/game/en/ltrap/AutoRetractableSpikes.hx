@@ -38,16 +38,7 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         }
         this.inGround = false;
         var cd2: tool.Cooldown = this.cd;
-        var var6: Float = this.tOut;
-        var var44: Float;
-        if (Main.ME.options.assistMode.easyTrap) {
-            var44 = this.tOut / 2.0;
-        } else {
-            var44 = 0.0;
-        }
-        var6 += var44;
-        var6 *= this.cd.baseFps;
-        cd2._setF(165675008, var6, false);
+        cd2._setF(165675008, (this.tOut + (Main.ME.options.assistMode.easyTrap ? this.tOut / 2.0 : 0.0)) * this.cd.baseFps, false);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         var e: Event = audioRecv.playEventAt((cast loader.loadCache("sfx/env/trap_spike.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);

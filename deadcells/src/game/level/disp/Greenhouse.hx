@@ -1949,12 +1949,8 @@ class Greenhouse extends DynamicBiomeDisp {
     }
 
     public override function generateParallaxGroup(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): ParallaxGroup {
-        var var31: h2d.BlendMode = cast null;
-        var var43: LibGroup;
-        var tile2: h2d.Tile;
-        var parallaxOnAddCallback: ((Float, Null<Float>, Int) -> Void);
-        var var55: ((Float, Float, Int) -> Void);
-        var density: Null<Float>;
+        var self = this;
+        var var31: h2d.BlendMode;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var limitBounds: h2d.col.Bounds = new h2d.col.Bounds();
         limitBounds.xMin = lmapBounds.xMin;
@@ -1978,7 +1974,7 @@ class Greenhouse extends DynamicBiomeDisp {
         p.posChanged = true;
         p.y = (limitBounds.yMax - limitBounds.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int) + limitBounds.yMin;
         var infBlendMode: Int = inf.blendMode;
-        switch (infBlendMode) {
+        switch ((infBlendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 var31 = h2d.BlendMode.None;
             case 1:
@@ -2033,13 +2029,8 @@ class Greenhouse extends DynamicBiomeDisp {
         var levelSlib2: SpriteLib = this.level.slib;
         var infTileName: String = inf.tileName;
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        if (infTileName == null) {
-            var43 = levelSlib2.currentGroup;
-        } else {
-            var43 = levelSlib2.groups.get(infTileName);
-        }
-        for (var112 in var43.anim) {
-            tile2 = this.level.slib.getTile(inf.tileName, var112, inf.pivotX, inf.pivotY, null);
+        for (var112 in ((infTileName == null ? levelSlib2.currentGroup : levelSlib2.groups.get(infTileName))).anim) {
+            var tile2: h2d.Tile = self.level.slib.getTile(inf.tileName, var112, inf.pivotX, inf.pivotY, null);
             if (inf.props.flipY == true) {
                 tile2.flipY();
             }
@@ -2051,20 +2042,16 @@ class Greenhouse extends DynamicBiomeDisp {
         if (inf.fill.hfill != 0) {
             var onAdd: ((Float, Float, Int) -> Void) = null;
             if (inf.fill.vfill != 0) {
-                parallaxOnAddCallback = super.getParallaxOnAddCallback(p, tiles, inf);
-                var55 = parallaxOnAddCallback;
+                var parallaxOnAddCallback: ((Float, Null<Float>, Int) -> Void) = super.getParallaxOnAddCallback(p, tiles, inf);
+                var var55: ((Float, Float, Int) -> Void) = parallaxOnAddCallback;
                 onAdd = var55;
             }
             if (inf.fill.hfill == 1) {
-                if (cast(inf.fill.densityX, Float) > 0.0) {
-                    density = inf.fill.densityX;
-                } else {
-                    density = 1.0;
-                }
+                var density: Null<Float> = (cast(inf.fill.densityX, Float) > 0.0 ? inf.fill.densityX : 1.0);
                 p.hfill(tiles, cast(inf.fill.offsetY, Float), null, null, density, this.rng.random, onAdd);
             } else {
                 if (inf.fill.hfill == 2) {
-                    p.hfillRand(tiles, cast(inf.fill.offsetY, Float), null, null, cast(inf.fill.minSpaceX, Int), cast(inf.fill.maxSpaceX, Int), this.rng.random, onAdd, 0.0, null);
+                    p.hfillRand(tiles, cast(inf.fill.offsetY, Float), null, null, cast(inf.fill.minSpaceX, Int), cast(inf.fill.maxSpaceX, Int), this.rng.random, onAdd, (null : h2d.Tile));
                 }
             }
         } else {
@@ -2313,7 +2300,7 @@ class Greenhouse extends DynamicBiomeDisp {
             decoZone.ymax = z.ymax - 1;
             decoZone.init(this.lmap);
             if (decoZone.flags & 64 != 0) {
-                (deck.draw(null) : RandDeck).pop();
+                var rejected: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = (deck.draw(null) : RandDeck).pop();
             } else {
                 var t1: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = (deck.draw(null) : RandDeck).pop();
                 tiles.push({ px: px, foreground: t1.foreground, alpha: t1.alpha, background: t1.background });
@@ -2323,9 +2310,7 @@ class Greenhouse extends DynamicBiomeDisp {
         }
         Lib.shuffleArray((cast tiles : Array<Dynamic>), this.rng.random);
         var nrm: Int = Math.floor((1.0 - density) * tiles.length);
-        var i: Int = 0;
-        while (i < nrm) {
-            i++;
+        for (i in 0...nrm) {
             tiles.pop();
         }
         var py: Int = z.ymax * 24;
@@ -2345,23 +2330,15 @@ class Greenhouse extends DynamicBiomeDisp {
             }
         }
         for (r in ranges) {
-            var rXmax: Int = r.xmax;
-            for (cx in r.xmin...rXmax) {
+            for (cx in r.xmin...r.xmax) {
                 var lmap2: LevelMap = this.lmap;
                 var var157: Int = z.ymax - 1;
                 var decoGrid2: Array<Int> = lmap2.decoGrid;
-                var wid2: Int = lmap2.wid;
-                var var158: Int = cx + var157 * lmap2.wid;
-                var wid3: Int = lmap2.wid;
-                decoGrid2[var158] = lmap2.decoGrid[cx + var157 * lmap2.wid] | 524288;
-                var rYmax: Int = r.ymax;
-                for (cy in r.ymin...rYmax) {
+                decoGrid2[(cx + var157 * lmap2.wid)] = lmap2.decoGrid[cx + var157 * lmap2.wid] | 524288;
+                for (cy in r.ymin...r.ymax) {
                     var lmap3: LevelMap = this.lmap;
                     var decoGrid3: Array<Int> = lmap3.decoGrid;
-                    var wid4: Int = lmap3.wid;
-                    var var176: Int = cx + cy * lmap3.wid;
-                    var wid5: Int = lmap3.wid;
-                    decoGrid3[var176] = lmap3.decoGrid[cx + cy * lmap3.wid] | 262144;
+                    decoGrid3[(cx + cy * lmap3.wid)] = lmap3.decoGrid[cx + cy * lmap3.wid] | 262144;
                 }
             }
         }

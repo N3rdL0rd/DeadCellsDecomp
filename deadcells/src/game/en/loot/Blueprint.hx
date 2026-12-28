@@ -557,10 +557,9 @@ class Blueprint extends en.Loot {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        var y2: Float = spr2.y;
-        var var4: Float = -4.0 + Math.cos(this.__uid + pr.Game.ME.ftime * 0.03) * 2.0;
+        var bobY: Float = spr2.y + (-4.0 + Math.cos(this.__uid + pr.Game.ME.ftime * 0.03) * 2.0);
         spr2.posChanged = true;
-        spr2.y = y2 + var4;
+        spr2.y = bobY;
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
         var var52: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
@@ -570,74 +569,12 @@ class Blueprint extends en.Loot {
         icon2.y = var59 - 3.0;
         var var24: Bool;
         if (this.active) {
-            if (this._level != null) {
-                var var14: LevelMap = (this._level == null ? null : this._level.map);
-                if (var14 != null) {
-                    var var68: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var71: Int;
-                    var71 = this.cy + 1;
-                    var var98: LevelMap;
-                    var var100: Int;
-                    var var101: Int;
-                    if (var68.hasColl(cx2, var71)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var18: LevelMap = (this._level == null ? null : this._level.map);
-                        var4 = var18.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= var4 && this.dy == 0.0) {
-                            var24 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var98 = null;
-                                } else {
-                                    var98 = this._level.map;
-                                }
-                                var100 = this.cx;
-                                var101 = this.cy;
-                                var24 = var100 >= 0 && var100 < var98.wid && var101 >= 0 && var101 < var98.hei && var98.collisions[var100 + var101 * var98.wid] & 512 != 0;
-                            } else {
-                                var24 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var98 = null;
-                            } else {
-                                var98 = this._level.map;
-                            }
-                            var100 = this.cx;
-                            var101 = this.cy;
-                            var24 = var100 >= 0 && var100 < var98.wid && var101 >= 0 && var101 < var98.hei && var98.collisions[var100 + var101 * var98.wid] & 512 != 0;
-                        } else {
-                            var24 = false;
-                        }
-                    }
-                } else {
-                    var24 = false;
-                }
-            } else {
-                var24 = false;
-            }
+            var24 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var24 = false;
         }
         if (var24 && !this.cd._hasSetF(146800640, 0.06 * this.cd.baseFps, false)) {
-            var fx2: Fx = this._level.fx;
-            var var146: Float = this.cx + this.xr;
-            var var158: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var var169: Int;
-            if (this.rarity != null) {
-                var chance2: Float;
-                chance2 = (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance;
-                var169 = ((cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance >= chance2 ? 15967534 : 2462669);
-            } else {
-                var169 = 2462669;
-            }
-            fx2.blueprintShine(var146 * 24.0, var158, var169);
+            this._level.fx.blueprintShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.rarity != null && (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance <= (cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance) ? 15967534 : 2462669);
         }
     }
 

@@ -3100,21 +3100,21 @@ class Collector extends en.mob.Boss {
     public function prepareDrink(): Void {
         var var95: Float;
         var var97: Float;
-        var var104: Float;
-        var var117: Float;
-        var var148: Int;
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(29360128, 99999.0 * this.cd.baseFps, false);
+        this.cd._setF(29360128, 99999.0 * this.cd.baseFps, false);
         var play2: AnimManager = this.spr.get_anim().play("idleDrink", null, null);
         play2.play("drink", 1, true);
         play2.loop(null);
         this.move.stop();
         super.cleanDOT();
         var temp: Bool = this.drinkPhase >= 4;
-        var audioTmp5 = this._level.lAudio;
-        var loaderTmp5 = hxd.Res.get_loader();
-        audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/enm/enm_collector_potion_grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-        this.delayer.addS(null, () -> __anon_29147(__ClosureCtx_14560.Ctx(temp, this)), 1.3333333333333333);
+        var rtPaired409Obj = this._level.lAudio;
+        var rtPaired409Loader = hxd.Res.get_loader();
+        rtPaired409Obj.playEvent((cast rtPaired409Loader.loadCache("sfx/enm/enm_collector_potion_grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.delayer.addS(null, function(): Void {
+            this.powerHeal = new pow.Heal(this, this.maxLife - this.life, ((temp ? cast 5 : cast 2) : Null<Float>), null);
+            this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_potion_drink_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null).holdWhile(() -> this.cd.fastCheck.exists(29360128), true, 0.25, null);
+            this.powerHeal.onFinish = () -> this.endDrinkPhase();
+        }, 1.3333333333333333);
         if (this.drinkPhase < 4) {
             super.setAffectS(28, 99999.0);
         }
@@ -3130,27 +3130,21 @@ class Collector extends en.mob.Boss {
             if (gameHero == null) {
                 var97 = 99999.0;
             } else {
-                var104 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var117 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                var var104: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var roundtripScale:Float = 0.020833333333333332;
+                var var117: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
                 var97 = var104 * var104 + var117 * var117;
             }
             var95 = Math.sqrt(var97);
         }
         if (var95 <= 5.0) {
             Boot.ME.slowMo(1.0, 0.3, null, null);
-            var audioTmp6 = this._level.lAudio;
-            var loaderTmp6 = hxd.Res.get_loader();
-            audioTmp6.playEvent((cast loaderTmp6.loadCache("sfx/enm/enm_collector_hit_slow.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var rtPaired2128Obj = this._level.lAudio;
+            var rtPaired2128Loader = hxd.Res.get_loader();
+            rtPaired2128Obj.playEvent((cast rtPaired2128Loader.loadCache("sfx/enm/enm_collector_hit_slow.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             this._level.game.hero.setAffectS(8, 1.0);
             var gameHero2: Entity = this._level.game.hero;
-            var gameHero3: en.Hero = this._level.game.hero;
-            if (gameHero2 == null) {
-                var148 = this.dir;
-            } else {
-                var148 = ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
-            var var165: Float = Math.random() * 0.20000000000000007;
-            gameHero3.bump(var148 * (0.6 + var165), -(0.2 + Math.random() * 0.3), null);
+            this._level.game.hero.bump((gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1)) * (0.6 + (Math.random() * 0.20000000000000007 : Float)), -(0.2 + Math.random() * 0.3), null);
         }
         this.drinkPhase++;
     }
@@ -3777,17 +3771,13 @@ class Collector extends en.mob.Boss {
     public function onLastHit(): EndCollectorPreSmash {
         var var88: Float;
         var var90: Float;
-        var var97: Float;
-        var var110: Float;
-        var var122: Int;
         this.life = 1;
         Audio.ME.stopMusic(cast 1);
-        var audioTmp8 = this._level.lAudio;
-        var loaderTmp8 = hxd.Res.get_loader();
-        audioTmp8.playEvent((cast loaderTmp8.loadCache("sfx/enm/enm_collector_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var rtPaired167Obj = this._level.lAudio;
+        var rtPaired167Loader = hxd.Res.get_loader();
+        rtPaired167Obj.playEvent((cast rtPaired167Loader.loadCache("sfx/enm/enm_collector_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         this._level.game.hud.hideBossBar();
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(31457280, 99999.0 * this.cd.baseFps, false);
+        this.cd._setF(31457280, 99999.0 * this.cd.baseFps, false);
         super.lockAiS(99999.0);
         super.interruptSkills();
         if (this.cd.fastCheck.exists(25165824)) {
@@ -3810,22 +3800,15 @@ class Collector extends en.mob.Boss {
             if (gameHero6 == null) {
                 var90 = 99999.0;
             } else {
-                var97 = this.cx + this.xr - (gameHero6.cx + gameHero6.xr);
-                var110 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero6.cy + gameHero6.yr - 0.020833333333333332 * gameHero6.hei);
+                var var97: Float = this.cx + this.xr - (gameHero6.cx + gameHero6.xr);
+                var var110: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero6.cy + gameHero6.yr - 0.020833333333333332 * gameHero6.hei);
                 var90 = var97 * var97 + var110 * var110;
             }
             var88 = Math.sqrt(var90);
         }
         if (var88 <= 5.0) {
             var gameHero7: Entity = this._level.game.hero;
-            var gameHero8: en.Hero = this._level.game.hero;
-            if (gameHero7 == null) {
-                var122 = this.dir;
-            } else {
-                var122 = ((gameHero7.cx + gameHero7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
-            var var139: Float = Math.random() * 0.19999999999999996;
-            gameHero8.bump(var122 * (1.0 + var139), -(0.2 + Math.random() * 0.3), null);
+            this._level.game.hero.bump((gameHero7 == null ? this.dir : ((gameHero7.cx + gameHero7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) * (1.0 + (Math.random() * 0.19999999999999996 : Float)), -(0.2 + Math.random() * 0.3), null);
         }
         super.notifyHeroOfDeath();
         if (this._level.game.isTraining()) {
@@ -3834,43 +3817,29 @@ class Collector extends en.mob.Boss {
         }
         return new EndCollectorPreSmash(this, function() {
         var var6: Float;
-        var var53: Float;
         var var55: Int;
-        var pf: Platform;
-        var var62: Float;
         var var13: Bool;
-        var var65: Int;
         var var17: Bool;
-        var arg0Dir2: Int;
         var var91: Float;
-        var var95: Float;
         var var98: Int;
-        var pf2: Platform;
-        var var107: Float;
         var var21: Bool;
-        var gameHero2: en.Hero;
-        var var114: Int;
         var var22: Bool;
-        var var29: User;
         var var172: Bool;
-        var var177: User;
         var var183: Bool;
-        var var188: User;
-        var var39: (Void -> Void);
         this.cameraTrackingDisabled = true;
         if (this.dir == 1) {
             var arg0Dir: Int = this.dir;
             if (this.get_pf() == null) {
                 var6 = 0.0;
             } else {
-                var53 = this.cx + this.xr;
+                var var53: Float = this.cx + this.xr;
                 if (arg0Dir == -1) {
                     var55 = this.get_pf().left;
                 } else {
-                    pf = this.get_pf();
+                    var pf: Platform = this.get_pf();
                     var55 = pf.left + pf.wid - 1 + 1;
                 }
-                var62 = var53 - var55;
+                var var62: Float = var53 - var55;
                 var6 = (var62 < 0.0 ? -var62 : var62);
             }
             var13 = var6 < 8.0;
@@ -3879,12 +3848,7 @@ class Collector extends en.mob.Boss {
         }
         if (var13) {
             var gameHero: en.Hero = this._level.game.hero;
-            if (this == null) {
-                var65 = gameHero.dir;
-            } else {
-                var65 = ((this.cx + this.xr) * 24.0 < (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
-            }
-            var17 = var65 == -1;
+            var17 = (this == null ? gameHero.dir : ((this.cx + this.xr) * 24.0 < (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)) == -1;
         } else {
             var17 = false;
         }
@@ -3892,18 +3856,18 @@ class Collector extends en.mob.Boss {
             this._level.game.hero.setPosCase(this.cx - 4, this.cy, null, null);
         } else {
             if (this.dir == -1) {
-                arg0Dir2 = this.dir;
+                var arg0Dir2: Int = this.dir;
                 if (this.get_pf() == null) {
                     var91 = 0.0;
                 } else {
-                    var95 = this.cx + this.xr;
+                    var var95: Float = this.cx + this.xr;
                     if (arg0Dir2 == -1) {
                         var98 = this.get_pf().left;
                     } else {
-                        pf2 = this.get_pf();
+                        var pf2: Platform = this.get_pf();
                         var98 = pf2.left + pf2.wid - 1 + 1;
                     }
-                    var107 = var95 - var98;
+                    var var107: Float = var95 - var98;
                     var91 = (var107 < 0.0 ? -var107 : var107);
                 }
                 var21 = var91 < 8.0;
@@ -3911,13 +3875,8 @@ class Collector extends en.mob.Boss {
                 var21 = false;
             }
             if (var21) {
-                gameHero2 = this._level.game.hero;
-                if (this == null) {
-                    var114 = gameHero2.dir;
-                } else {
-                    var114 = ((this.cx + this.xr) * 24.0 < (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1);
-                }
-                var22 = var114 == 1;
+                var gameHero2: en.Hero = this._level.game.hero;
+                var22 = (this == null ? gameHero2.dir : ((this.cx + this.xr) * 24.0 < (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1)) == 1;
             } else {
                 var22 = false;
             }
@@ -3935,34 +3894,19 @@ class Collector extends en.mob.Boss {
         this.kill();
         if (cast(noHit, Bool)) {
             var gameHero3: en.Hero = this._level.game.hero;
-            if (gameHero3._level == null) {
-                var29 = null;
-            } else {
-                var29 = gameHero3._level.game.user;
-            }
-            var172 = var29.itemMeta.hasUnlockedItem("KingDefault") || this._level.game.hero.hasSkin("king", null);
+            var172 = (gameHero3._level == null ? null : gameHero3._level.game.user).itemMeta.hasUnlockedItem("KingDefault") || this._level.game.hero.hasSkin("king", null);
         } else {
             var172 = false;
         }
         if (var172) {
             var gameHero4: en.Hero = this._level.game.hero;
-            if (gameHero4._level == null) {
-                var177 = null;
-            } else {
-                var177 = gameHero4._level.game.user;
-            }
-            var183 = !var177.itemMeta.hasUnlockedItem("KingWhite");
+            var183 = !(gameHero4._level == null ? null : gameHero4._level.game.user).itemMeta.hasUnlockedItem("KingWhite");
         } else {
             var183 = false;
         }
         if (var183) {
             var gameHero5: en.Hero = this._level.game.hero;
-            if (gameHero5._level == null) {
-                var188 = null;
-            } else {
-                var188 = gameHero5._level.game.user;
-            }
-            var188.itemMeta.unlockItem("KingWhite");
+            (gameHero5._level == null ? null : gameHero5._level.game.user).itemMeta.unlockItem("KingWhite");
             var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get("KingWhite");
             var var38: (Void -> GameCinematic) = function(): GameCinematic {
         if (this._level.game.hero.hasSkin("king", null)) {
@@ -3970,8 +3914,7 @@ class Collector extends en.mob.Boss {
         }
         return new EndCollectorPostSmash();
         };
-            var39 = var38;
-            new RewardPopup(get2, var39);
+            new RewardPopup(get2, var38);
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/jingle_unlock_collector1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         } else {
             if (this._level.game.hero.hasSkin("king", null)) {

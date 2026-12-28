@@ -173,7 +173,31 @@ class BootlegBowman extends en.mob.BootlegBase {
         this.lookAt(this.aTarget);
         return;
     };
-        this.bowAtk.dynOnExecute = function(__lam0: Float): Void { __anon_27580(__ClosureCtx_12538.Ctx(inf, this), __lam0); };
+        this.bowAtk.dynOnExecute = function(__lam0: Float): Void {
+                this.bowAtk.playReleaseSfx(null, null);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+                a.onHit = function(__lam0: Entity, f: Entity) {
+                f.cd._setF(1690304512 | (this.__uid & 2097151), f.cd.baseFps, false);
+            };
+                var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
+                for (i in 0...(this.elite ? 2 : 1)) {
+                    var var41: Null<Float>;
+                    var41 = 0.5;
+                    if (var41 == null) {
+                        var41 = 1.0;
+                    }
+                    var b: en.Bullet;
+                    b = new en.Bullet(this, a, ang, var41, "smallArrow");
+                    b.init();
+                    b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + i * 22);
+                    this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+                    b.maxDist = (cast 11) * 2.0 * 24.0;
+                    b.tail = en.BulletTail.Line(16711680, 1.0, null);
+                    b.sprScaleX = b.sprScaleY = 1.0;
+                    b.canHit = (__lam0) -> !__lam0.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
+                    this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+                }
+        };
         this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
         this.teleJump = super.addAttack_tool_skill_mobSkill_TeleJump(tool.skill.mobSkill.TeleJump, "teleportJump");
         this.teleJump.setTeleJumpData(this.jumpData);
@@ -205,6 +229,7 @@ class BootlegBowman extends en.mob.BootlegBase {
         return;
     };
     }
+
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();

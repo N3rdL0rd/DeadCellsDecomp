@@ -1888,14 +1888,12 @@ class LoreManager implements hxbit.Serializable {
                     ptX2 = pt.x;
                     var ptY2: Float;
                     ptY2 = pt.y;
-                    var var75: Float;
-                    var75 = cast(null, Float);
-                    var var77: Float;
-                    var77 = cast(null, Float);
+                    var var75: Null<Float> = null;
+                    var var77: Null<Float> = null;
                     var72 = Math.sqrt((ptX2 - var75) * (ptX2 - var75) + (ptY2 - var77) * (ptY2 - var77));
                 }
                 var var126: Bool;
-                if (var72 <= 192.0 && pr.Game.ME.hero.sightCheckCase(Std.int(pt.x / 24.0), Std.int(pt.y / 24.0), false, null)) {
+                if (var72 <= 192.0 && pr.Game.ME.hero.sightCheckCase(Std.int(pt.x / 24.0), Std.int(pt.y / 24.0), (null : Null<Int>))) {
                     var var30: Bool;
                     if (pr.Game.ME.hero.dir == 1) {
                         var hero4: en.Hero;

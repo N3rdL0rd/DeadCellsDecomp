@@ -42,62 +42,17 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
 
     public override dynamic function onTrigger(): Void {
         var var15: String;
-        var var97: Null<Float>;
-        var item5: tool.InventItem;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var var136: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
         var commonProps2: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; };
-        var explosionRange2: Null<Float>;
-        var explosionRange3: Float;
-        var var149: Null<Float>;
-        var ratio: Float;
-        var item6: tool.InventItem;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
         var var176: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var propsPower2: Dynamic;
         var var179: Float;
-        var typeof2: Type.ValueType;
-        var var291: String;
-        var var47: Array<Float>;
-        var var195: Float;
         var var50: Float;
-        var var205: Float;
-        var var217: Float;
-        var var230: Float;
-        var var248: Float;
-        var var264: Float;
-        var var272: Float;
-        var atk: tool.atk.AttackData;
-        var item4: tool.InventItem;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind5: tool.InventItemKind;
         var var322: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
         var props2: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-        var bonus2: Null<Float>;
-        var var328: Int;
-        var var382: Null<Float>;
         var var415: Float;
-        var var544: String;
-        var var427: Array<Float>;
-        var var440: Float;
         var var449: Float;
-        var var454: Float;
-        var var467: Float;
-        var var483: Float;
-        var var501: Float;
-        var var517: Float;
-        var var525: Float;
-        var var562: Bool;
         var var595: Float;
         var var597: Float;
-        var var607: Float;
-        var var620: Float;
-        var var626: Float;
-        var var628: Bool;
-        var var691: Null<Float>;
-        var var755: Null<Float>;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
@@ -135,13 +90,7 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
             }
             item3._itemData = dataItem.byId.get(var15);
         }
-        var commonPropsExplosionRange: Float = cast(item3._itemData.commonProps.explosionRange, Float);
-        if (this.item.hasAffix("BiggerExplosion")) {
-            var97 = (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct;
-        } else {
-            var97 = cast 1;
-        }
-        th.filterByGrenadeDistance(commonPropsExplosionRange * cast(var97, Float), null);
+        th.filterByGrenadeDistance(cast(item3._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct : cast 1), Float), null);
         var var25: Array<Entity> = ([] : Array<Entity>);
         for (var32 in th.currents) {
             if (!var32.out) {
@@ -150,10 +99,10 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
         }
         var targets: Array<Entity> = var25;
         for (e in targets) {
-            item5 = this.item;
+            var item5: tool.InventItem = this.item;
             if (item5._itemData == null) {
-                dataItem2 = Data.item;
-                kind3 = item5.kind;
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind3: tool.InventItemKind = item5.kind;
                 switch (kind3) {
                     case Weapon(enumParam788):
                         var15 = enumParam788;
@@ -185,19 +134,11 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
                 item5._itemData = dataItem2.byId.get(var15);
             }
             var136 = (cast item5._itemData);
-            commonProps2 = item5._itemData.commonProps;
-            explosionRange2 = commonProps2.explosionRange;
-            explosionRange3 = cast(commonProps2.explosionRange, Float);
-            if (this.item.hasAffix("BiggerExplosion")) {
-                var149 = (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct;
-            } else {
-                var149 = cast 1;
-            }
-            ratio = super.getIntensityFromDist(e, explosionRange3 * cast(var149, Float));
-            item6 = this.item;
+            var ratio: Float = super.getIntensityFromDist(e, cast(item5._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct : cast 1), Float));
+            var item6: tool.InventItem = this.item;
             if (item6._itemData == null) {
-                dataItem3 = Data.item;
-                kind4 = item6.kind;
+                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind4: tool.InventItemKind = item6.kind;
                 switch (kind4) {
                     case Weapon(enumParam800):
                         var15 = enumParam800;
@@ -229,77 +170,62 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
                 item6._itemData = dataItem3.byId.get(var15);
             }
             var176 = (cast item6._itemData);
-            propsPower2 = item6._itemData.props.power2;
+            var propsPower2: Dynamic = item6._itemData.props.power2;
+            var valueRnd1: libs.Rand = null;
+            var valueAvg1: Bool = false;
             if (propsPower2 == null) {
                 var179 = 0.0;
             } else {
-                typeof2 = Type.typeof(propsPower2);
+                var typeof2: Type.ValueType = Type.typeof(propsPower2);
                 switch (typeof2) {
                     case TInt, TFloat:
                         var179 = cast(propsPower2, Float);
                     case TBool:
                         var179 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var44):
-                        if (var44 != hl.types.ArrayBase) {
-                            if (var44 != String) {
-                                var179 = 0.0;
-                            } else {
-                                if (propsPower2 == null) {
-                                    var291 = null;
-                                } else {
-                                    var291 = Std.string(propsPower2);
-                                }
-                                var15 = var291.substr(1, 999);
-                                var179 = cast(Std.parseInt("0x" + var15), Int);
-                            }
-                        } else {
-                            var47 = propsPower2;
+                    case TClass(Array):
+                            var var47: Array<Float> = propsPower2;
                             if (var47.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var195 = var47[0];
-                                    if (null == null) {
+                                if (valueAvg1 || Cdb.NO_RANDOM) {
+                                    var179 = var47[0];
+                                } else {
+                                    var var195: Float = var47[0];
+                                    if (valueRnd1 == null) {
                                         var50 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var205 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var205;
-                                        var50 = 0.9 + ((Std.int(var205) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var50 = 0.9 + valueRnd1.rand() * 0.20000000000000007;
                                     }
-                                    var217 = var195 * var50;
-                                    if (Type.typeof(var47[0]) == Type.ValueType.TInt) {
-                                        var230 = Std.int((var217 > 0.0 ? var217 + 0.5 : (var217 < 0.0 ? var217 - 0.5 : 0.0)));
-                                    } else {
-                                        var230 = var217;
-                                    }
+                                    var var217: Float = var195 * var50;
+                                    var var230: Float = (Type.typeof(var47[0]) == Type.ValueType.TInt ? Std.int((var217 > 0.0 ? var217 + 0.5 : (var217 < 0.0 ? var217 - 0.5 : 0.0))) : var217);
                                     var179 = var230;
-                                } else {
-                                    var179 = var47[0];
                                 }
                             } else {
-                                if (false) {
+                                if (valueAvg1) {
                                     var179 = (var47[0] + var47[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
-                                        var248 = var47[0];
-                                        var179 = var248 + Math.random() * (var47[1] - var248);
+                                    if (valueRnd1 == null) {
+                                        var var248: Float = var47[0];
+                                        var var254: Float;
+                                        var254 = var47[1];
+                                        var179 = var248 + Math.random() * (var254 - var248);
                                     } else {
-                                        var264 = var47[0];
-                                        var272 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var272;
-                                        var179 = var264 + ((Std.int(var272) & 1073741823) : Int) % 10007 / 10007.0 * (var47[1] - var264);
+                                        var var264: Float = var47[0];
+                                        var179 = var264 + valueRnd1.rand() * (var47[1] - var264);
                                     }
                                 }
                             }
-                        }
+                    case TClass(String):
+                        var15 = (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999);
+                        var179 = cast(Std.parseInt("0x" + var15), Int);
                     default:
                         var179 = 0.0;
                 }
             }
-            atk = tool.atk.AttackUtils.createFromHeroGrenade(this, var179 * ratio);
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, var179 * ratio);
             tool.atk.AttackUtils.hit(atk, e);
-            item4 = this.item;
+            var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
-                dataItem4 = Data.item;
-                kind5 = item4.kind;
+                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind5: tool.InventItemKind = item4.kind;
                 switch (kind5) {
                     case Weapon(enumParam812):
                         var15 = enumParam812;
@@ -331,16 +257,9 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
                 item4._itemData = dataItem4.byId.get(var15);
             }
             var322 = (cast item4._itemData);
-            props2 = item4._itemData.props;
-            bonus2 = props2.bonus;
-            atk.breachBonus = cast(props2.bonus, Float);
+            atk.breachBonus = cast(item4._itemData.props.bonus, Float);
             if (atk.isSuccess()) {
-                if (e == null) {
-                    var328 = this.dir;
-                } else {
-                    var328 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
-                e.bump(0.1 * var328 * ratio, ratio * -0.05, null);
+                e.bump(0.1 * (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * ratio, ratio * -0.05);
             }
         }
         var item7: tool.InventItem = this.item;
@@ -377,13 +296,7 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
             }
             item7._itemData = dataItem5.byId.get(var15);
         }
-        var commonPropsExplosionRange2: Float = cast(item7._itemData.commonProps.explosionRange, Float);
-        if (this.item.hasAffix("BiggerExplosion")) {
-            var382 = (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct;
-        } else {
-            var382 = cast 1;
-        }
-        var var386: Float = commonPropsExplosionRange2 * cast(var382, Float);
+        var var386: Float = cast(item7._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct : cast 1), Float);
         var item8: tool.InventItem = this.item;
         if (item8._itemData == null) {
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -419,6 +332,8 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
             item8._itemData = dataItem6.byId.get(var15);
         }
         var propsPower22: Dynamic = item8._itemData.props.power2;
+        var valueRnd2: libs.Rand = null;
+        var valueAvg2: Bool = false;
         if (propsPower22 == null) {
             var415 = 0.0;
         } else {
@@ -428,81 +343,51 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
                     var415 = cast(propsPower22, Float);
                 case TBool:
                     var415 = (cast(propsPower22, Bool) == true ? 1.0 : 0.0);
-                case TClass(var423):
-                    if (var423 != hl.types.ArrayBase) {
-                        if (var423 != String) {
-                            var415 = 0.0;
-                        } else {
-                            if (propsPower22 == null) {
-                                var544 = null;
-                            } else {
-                                var544 = Std.string(propsPower22);
-                            }
-                            var15 = var544.substr(1, 999);
-                            var415 = cast(Std.parseInt("0x" + var15), Int);
-                        }
-                    } else {
-                        var427 = propsPower22;
+                case TClass(Array):
+                        var var427: Array<Float> = propsPower22;
                         if (var427.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var440 = var427[0];
-                                if (null == null) {
+                            if (valueAvg2 || Cdb.NO_RANDOM) {
+                                var415 = var427[0];
+                            } else {
+                                var var440: Float = var427[0];
+                                if (valueRnd2 == null) {
                                     var449 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var454 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var454;
-                                    var449 = 0.9 + ((Std.int(var454) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var449 = 0.9 + valueRnd2.rand() * 0.20000000000000007;
                                 }
-                                var467 = var440 * var449;
-                                if (Type.typeof(var427[0]) == Type.ValueType.TInt) {
-                                    var483 = Std.int((var467 > 0.0 ? var467 + 0.5 : (var467 < 0.0 ? var467 - 0.5 : 0.0)));
-                                } else {
-                                    var483 = var467;
-                                }
+                                var var467: Float = var440 * var449;
+                                var var483: Float = (Type.typeof(var427[0]) == Type.ValueType.TInt ? Std.int((var467 > 0.0 ? var467 + 0.5 : (var467 < 0.0 ? var467 - 0.5 : 0.0))) : var467);
                                 var415 = var483;
-                            } else {
-                                var415 = var427[0];
                             }
                         } else {
-                            if (false) {
+                            if (valueAvg2) {
                                 var415 = (var427[0] + var427[1]) * 0.5;
                             } else {
-                                if (null == null) {
-                                    var501 = var427[0];
-                                    var415 = var501 + Math.random() * (var427[1] - var501);
+                                if (valueRnd2 == null) {
+                                    var var501: Float = var427[0];
+                                    var var507: Float = var427[1];
+                                    var415 = var501 + Math.random() * (var507 - var501);
                                 } else {
-                                    var517 = var427[0];
-                                    var525 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var525;
-                                    var415 = var517 + ((Std.int(var525) & 1073741823) : Int) % 10007 / 10007.0 * (var427[1] - var517);
+                                    var var517: Float = var427[0];
+                                    var415 = var517 + valueRnd2.rand() * (var427[1] - var517);
                                 }
                             }
                         }
-                    }
+                case TClass(String):
+                    var15 = (propsPower22 == null ? null : Std.string(propsPower22)).substr(1, 999);
+                    var415 = cast(Std.parseInt("0x" + var15), Int);
                 default:
                     var415 = 0.0;
             }
         }
         if (!(0.0 >= var415) && this._level != null) {
+            var genBit1: Null<Int> = null;
+            var lootBit1: Null<Int> = null;
             var var60: Null<Int> = 5;
+            var metaBit1: Null<Int> = null;
+            var visualBit1: Null<Int> = null;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-            if (null != null) {
-                var562 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    var562 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (var60 != null) {
-                        var562 = infosFlagsProps.gameplayFlags & 1 << cast(var60, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var562 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            var562 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var var562: Bool = (genBit1 != null ? infosFlagsProps.genFlags & 1 << cast(genBit1, Int) != 0 : (lootBit1 != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit1, Int) != 0 : (var60 != null ? infosFlagsProps.gameplayFlags & 1 << cast(var60, Int) != 0 : (metaBit1 != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit1, Int) != 0 : (visualBit1 != null ? infosFlagsProps.visualFlags & 1 << cast(visualBit1, Int) != 0 : true)))));
             if (var562) {
                 for (var591 in this._level.listCurrentQuadElements) {
                     if (var591 == null) {
@@ -511,18 +396,18 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
                         if (var591 == null) {
                             var597 = 99999.0;
                         } else {
-                            var607 = this.cx + this.xr - (var591.cx + var591.xr);
-                            var620 = this.cy + this.yr - 0.020833333333333332 * this.hei - (var591.cy + var591.yr - 0.020833333333333332 * var591.hei);
+                            var var607: Float = this.cx + this.xr - (var591.cx + var591.xr);
+                            var var620: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (var591.cy + var591.yr - 0.020833333333333332 * var591.hei);
                             var597 = var607 * var607 + var620 * var620;
                         }
                         var595 = Math.sqrt(var597);
                     }
                     if (var595 < var386) {
-                        var626 = var415 * super.getIntensityFromDist(var591, var386);
+                        var var626: Float = var415 * super.getIntensityFromDist(var591, var386);
                         if (var626 <= 0.0) {
                             continue;
                         }
-                        var628 = true;
+                        var var628: Bool = true;
                         if (this.parent != null) {
                             var628 = Std.is(this.parent, en.Hero);
                         }
@@ -536,7 +421,7 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
             }
         }
         var var637: pr.Level = this._level;
-        var var641: Float = this.cx + this.xr;
+        var var641: Float = (this.cx + this.xr) * 24.0;
         var var653: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item9: tool.InventItem = this.item;
         if (item9._itemData == null) {
@@ -572,15 +457,9 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
             }
             item9._itemData = dataItem7.byId.get(var15);
         }
-        var commonPropsExplosionRange3: Float = cast(item9._itemData.commonProps.explosionRange, Float);
-        if (this.item.hasAffix("BiggerExplosion")) {
-            var691 = (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct;
-        } else {
-            var691 = cast 1;
-        }
-        FlashLight.create(var637, var641 * 24.0, var653, 7625956, commonPropsExplosionRange3 * cast(var691, Float) * 24.0 * 1.3, 1.5, 1.5, null);
+        FlashLight.create(var637, var641, var653, 7625956, cast(item9._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct : cast 1), Float) * 24.0 * 1.3, 1.5, 1.5, null);
         var fx2: Fx = this._level.fx;
-        var var706: Float = this.cx + this.xr;
+        var var706: Float = (this.cx + this.xr) * 24.0;
         var var718: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item10: tool.InventItem = this.item;
         if (item10._itemData == null) {
@@ -616,13 +495,7 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
             }
             item10._itemData = dataItem8.byId.get(var15);
         }
-        var commonPropsExplosionRange4: Float = cast(item10._itemData.commonProps.explosionRange, Float);
-        if (this.item.hasAffix("BiggerExplosion")) {
-            var755 = (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct;
-        } else {
-            var755 = cast 1;
-        }
-        fx2.minorDeflagration(var706 * 24.0, var718, commonPropsExplosionRange4 * cast(var755, Float) * 24.0, 300543, cast 1);
+        fx2.minorDeflagration(var706, var718, cast(item10._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct : cast 1), Float) * 24.0, 300543, cast 1);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
         this.onExplode();
     }

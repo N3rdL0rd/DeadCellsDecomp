@@ -183,10 +183,7 @@ class Bat extends Critter {
                     }
                 }
             }
-            var delayF2: Float = this.delayF;
-            var var116: Float = delayF2;
-            this.delayF = delayF2 - 1.0;
-            if (delayF2 > 0.0) {
+            if (this.delayF-- > 0.0) {
                 this.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                 this.dy = 0.05 + Math.random() * 0.020000000000000004 + 0.1;
             } else {
@@ -194,12 +191,11 @@ class Bat extends Critter {
                 s = this.spd * this.accel;
                 this.dx = Math.cos(this.ang) * s;
                 this.dy = Math.sin(this.ang) * s;
-                var ang2: Float;
-                ang2 = this.ang;
-                var ang3: Float;
-                ang3 = this.ang;
+                this.ang += {
                 var var150: Float;
                 var150 = this.tang;
+                var ang3: Float;
+                ang3 = this.ang;
                 while (var150 < -3.141592653589793) {
                     var150 += 6.283185307179586;
                 }
@@ -222,7 +218,8 @@ class Bat extends Critter {
                 while (var164 > 3.141592653589793) {
                     var164 -= 6.283185307179586;
                 }
-                this.ang = ang2 + var164 * 0.02;
+                var164 * 0.02;
+                };
                 var var174: Float;
                 var174 = this.accel + 0.15;
                 this.accel = (var174 > 1.0 ? 1.0 : var174);
@@ -234,7 +231,8 @@ class Bat extends Critter {
                 var cd3: Cooldown;
                 cd3 = this.cd;
                 var var195: Float;
-                cd3._setCd(339738624, (0.15 + Math.random() * 0.1) * this.cd.baseFps, false, null);
+                var owner2: Cooldown = this.cd;
+                cd3._setCd(339738624, (0.15 + Math.random() * 0.1) * owner2.baseFps, false, null);
                 for (e1 in this.level.teamHero.members) {
                     var var244: Float;
                     var244 = this.cx + this.xr;
@@ -244,7 +242,7 @@ class Bat extends Critter {
                     var256 = e1.cx + e1.xr;
                     var var266: Float;
                     var266 = e1.cy + e1.yr - 0.5 * e1.hei / 24.0;
-                    if (d2 >= (var244 - var256) * (var244 - var256) + (var252 - var266) * (var252 - var266) && e1.sightCheckCase(this.cx, this.cy, false, null)) {
+                    if (d2 >= (var244 - var256) * (var244 - var256) + (var252 - var266) * (var252 - var266) && e1.sightCheckCase(this.cx, this.cy, (null : Null<Int>))) {
                         this.flee(e1);
                         break;
                     }

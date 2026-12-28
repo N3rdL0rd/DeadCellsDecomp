@@ -1390,74 +1390,39 @@ class LeapingDuelyst extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var3: Bool;
-        var aTarget2: Entity;
-        var var8: Int;
         var var40: Float;
-        var var43: Float;
         var var46: Int;
-        var pf: Platform;
-        var var53: Float;
         var var18: Bool;
-        var aTarget3: Entity;
         var var58: Float;
         var var60: Float;
-        var var69: Float;
-        var var82: Float;
         var var22: Bool;
-        var aTarget4: Entity;
-        var dodge2: OldSkill;
-        var var92: Int;
-        var aTarget5: Entity;
-        var var111: Int;
         var var126: Float;
-        var var130: Float;
         var var134: Int;
-        var pf2: Platform;
-        var var143: Float;
         var var24: Bool;
-        var aTarget6: Entity;
-        var var148: Int;
         var var163: Float;
-        var var167: Float;
         var var170: Int;
-        var pf3: Platform;
-        var var179: Float;
         var var25: Bool;
-        var aTarget7: Entity;
         var var185: Float;
         var var187: Float;
-        var var197: Float;
-        var var212: Float;
         var var26: Bool;
-        var aTarget8: Entity;
-        var dodge3: OldSkill;
-        var var222: Int;
         super.behaviourAi();
-        if (this.queuedOldSkill == null) {
-            var3 = false;
-        } else {
-            var3 = null == null || this.queuedOldSkill.a == null;
-        }
+        var unavailableSkill: tool.skill.OldMobSkill = null;
+        var var3: Bool = (this.queuedOldSkill == null ? false : unavailableSkill == null || this.queuedOldSkill.a == unavailableSkill);
         if (!var3) {
             if (this.aTarget != null && this.dodge.isReady()) {
-                aTarget2 = this.aTarget;
-                if (aTarget2 == null) {
-                    var8 = this.dir;
-                } else {
-                    var8 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var aTarget2: Entity = this.aTarget;
+                var var8: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
                 if (super.get_pf() == null) {
                     var40 = 0.0;
                 } else {
-                    var43 = this.cx + this.xr;
+                    var var43: Float = this.cx + this.xr;
                     if (-var8 == -1) {
                         var46 = super.get_pf().left;
                     } else {
-                        pf = super.get_pf();
+                        var pf: Platform = super.get_pf();
                         var46 = pf.left + pf.wid - 1 + 1;
                     }
-                    var53 = var43 - var46;
+                    var var53: Float = var43 - var46;
                     var40 = (var53 < 0.0 ? -var53 : var53);
                 }
                 var18 = var40 >= 3.0;
@@ -1465,15 +1430,16 @@ class LeapingDuelyst extends en.Mob {
                 var18 = false;
             }
             if (var18) {
-                aTarget3 = this.aTarget;
+                var aTarget3: Entity = this.aTarget;
                 if (aTarget3 == null) {
                     var58 = 99999.0;
                 } else {
                     if (aTarget3 == null) {
                         var60 = 99999.0;
                     } else {
-                        var69 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                        var82 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
+                        var var69: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var roundtripScale:Float = 0.020833333333333332;
+                        var var82: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
                         var60 = var69 * var69 + var82 * var82;
                     }
                     var58 = Math.sqrt(var60);
@@ -1483,33 +1449,24 @@ class LeapingDuelyst extends en.Mob {
                 var22 = false;
             }
             if (var22) {
-                aTarget4 = this.aTarget;
-                dodge2 = this.dodge;
-                if (aTarget4 == null) {
-                    var92 = this.dir;
-                } else {
-                    var92 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
-                dodge2.prepare(-var92);
+                var aTarget4: Entity = this.aTarget;
+                var dodge2: OldSkill = this.dodge;
+                dodge2.prepare(-(aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)));
             }
             if (this.aTarget != null && this.dodge.isReady()) {
-                aTarget5 = this.aTarget;
-                if (aTarget5 == null) {
-                    var111 = this.dir;
-                } else {
-                    var111 = ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var aTarget5: Entity = this.aTarget;
+                var var111: Int = (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
                 if (super.get_pf() == null) {
                     var126 = 0.0;
                 } else {
-                    var130 = this.cx + this.xr;
+                    var var130: Float = this.cx + this.xr;
                     if (-var111 == -1) {
                         var134 = super.get_pf().left;
                     } else {
-                        pf2 = super.get_pf();
+                        var pf2: Platform = super.get_pf();
                         var134 = pf2.left + pf2.wid - 1 + 1;
                     }
-                    var143 = var130 - var134;
+                    var var143: Float = var130 - var134;
                     var126 = (var143 < 0.0 ? -var143 : var143);
                 }
                 var24 = var126 <= 3.0;
@@ -1517,23 +1474,19 @@ class LeapingDuelyst extends en.Mob {
                 var24 = false;
             }
             if (var24) {
-                aTarget6 = this.aTarget;
-                if (aTarget6 == null) {
-                    var148 = this.dir;
-                } else {
-                    var148 = ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var aTarget6: Entity = this.aTarget;
+                var var148: Int = (aTarget6 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
                 if (super.get_pf() == null) {
                     var163 = 0.0;
                 } else {
-                    var167 = this.cx + this.xr;
+                    var var167: Float = this.cx + this.xr;
                     if (var148 == -1) {
                         var170 = super.get_pf().left;
                     } else {
-                        pf3 = super.get_pf();
+                        var pf3: Platform = super.get_pf();
                         var170 = pf3.left + pf3.wid - 1 + 1;
                     }
-                    var179 = var167 - var170;
+                    var var179: Float = var167 - var170;
                     var163 = (var179 < 0.0 ? -var179 : var179);
                 }
                 var25 = var163 >= this.dodgeDist;
@@ -1541,15 +1494,16 @@ class LeapingDuelyst extends en.Mob {
                 var25 = false;
             }
             if (var25) {
-                aTarget7 = this.aTarget;
+                var aTarget7: Entity = this.aTarget;
                 if (aTarget7 == null) {
                     var185 = 99999.0;
                 } else {
                     if (aTarget7 == null) {
                         var187 = 99999.0;
                     } else {
-                        var197 = this.cx + this.xr - (aTarget7.cx + aTarget7.xr);
-                        var212 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget7.cy + aTarget7.yr - 0.020833333333333332 * aTarget7.hei);
+                        var var197: Float = this.cx + this.xr - (aTarget7.cx + aTarget7.xr);
+                        var roundtripScale:Float = 0.020833333333333332;
+                        var var212: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget7.cy + aTarget7.yr - roundtripScale * aTarget7.hei);
                         var187 = var197 * var197 + var212 * var212;
                     }
                     var185 = Math.sqrt(var187);
@@ -1559,17 +1513,13 @@ class LeapingDuelyst extends en.Mob {
                 var26 = false;
             }
             if (var26) {
-                aTarget8 = this.aTarget;
-                dodge3 = this.dodge;
-                if (aTarget8 == null) {
-                    var222 = this.dir;
-                } else {
-                    var222 = ((aTarget8.cx + aTarget8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
-                dodge3.prepare(var222);
+                var aTarget8: Entity = this.aTarget;
+                var dodge3: OldSkill = this.dodge;
+                dodge3.prepare(((aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1)) : Int));
             }
         }
     }
+
 
     public override function postUpdate(): Void {
         super.postUpdate();

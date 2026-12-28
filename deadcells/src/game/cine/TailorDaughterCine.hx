@@ -27,7 +27,7 @@ class TailorDaughterCine extends GameCinematic {
                 var var49: LevelMap = (tailor._level == null ? null : tailor._level.map);
                 var21 = var49.getRoomAt(tailor.cx, tailor.cy);
             }
-            if (var19 == var21) {
+            if (var21 == var19) {
                 fe.isActive = false;
             }
         }
@@ -35,20 +35,9 @@ class TailorDaughterCine extends GameCinematic {
         this.cm.__add(function(): Void {
         this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
     }, 0, null);
-        this.cm.__add(() -> {
-        var var21: Int;
+        this.cm.__add(function(): Void {
         var hero2: en.Hero = this.hero;
-        var var16: TailorDaughterCine = this;
-        var hero3: en.Hero = this.hero;
-        var var9: Float = (daughter.cx - 3) * 24;
-        if (daughter == null) {
-            var21 = hero2.dir;
-        } else {
-            var var23: Float = hero2.cx + hero2.xr;
-            var21 = ((daughter.cx + daughter.xr) * 24.0 < var23 * 24.0 ? -1 : 1);
-        }
-        var16.heroWalkUntil(hero3, var9, var21, 2.0, null);
-        return;
+        this.heroWalkUntil(this.hero, (daughter.cx - 3) * 24, cast((daughter == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (daughter.cx + daughter.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
 

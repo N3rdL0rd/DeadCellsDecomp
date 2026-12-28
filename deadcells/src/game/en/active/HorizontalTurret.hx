@@ -263,27 +263,17 @@ class HorizontalTurret extends en.active.Turret {
     }
 
     public function subShoot(e: Entity, offY: Float): Void {
-        var var25: String;
         var var126: Float;
         var var239: String;
-        var var37: Array<Float>;
-        var var142: Float;
         var var148: Float;
-        var var153: Float;
-        var var165: Float;
         var var178: Float;
-        var var196: Float;
-        var var212: Float;
-        var var220: Float;
         var var46: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var var274: Float;
         var var317: Float;
         if (e == null) {
             return;
         }
-        var sdir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var sdir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
         if (sdir == -1) {
             this.set_leftBow(true);
             var bow02: HSprite = this.bow0;
@@ -310,10 +300,9 @@ class HorizontalTurret extends en.active.Turret {
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var var25: String;
+                var kind2: tool.InventItemKind = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam341):
                         var25 = enumParam341;
@@ -347,6 +336,8 @@ class HorizontalTurret extends en.active.Turret {
             var20 = (cast item3._itemData);
         }
         var propsDps: Dynamic = var20.props.dps;
+        var var28: libs.Rand = null;
+        var var124: Bool = false;
         if (propsDps == null) {
             var126 = 0.0;
         } else {
@@ -356,57 +347,38 @@ class HorizontalTurret extends en.active.Turret {
                     var126 = cast(propsDps, Float);
                 case TBool:
                     var126 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                case TClass(var34):
-                    if (var34 != hl.types.ArrayBase) {
-                        if (var34 != String) {
-                            var126 = 0.0;
-                        } else {
-                            if (propsDps == null) {
-                                var239 = null;
-                            } else {
-                                var239 = Std.string(propsDps);
-                            }
-                            var25 = var239.substr(1, 999);
-                            var126 = cast(Std.parseInt("0x" + var25), Int);
-                        }
-                    } else {
-                        var37 = propsDps;
+                case TClass(Array):
+                    var var37: Array<Float> = propsDps;
                         if (var37.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var142 = var37[0];
-                                if (null == null) {
+                            if (var124 || Cdb.NO_RANDOM) {
+                                var126 = var37[0];
+                            } else {
+                                var var142: Float = var37[0];
+                                if (var28 == null) {
                                     var148 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var153 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var153;
-                                    var148 = 0.9 + ((Std.int(var153) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var148 = 0.9 + var28.rand() * 0.20000000000000007;
                                 }
-                                var165 = var142 * var148;
-                                if (Type.typeof(var37[0]) == Type.ValueType.TInt) {
-                                    var178 = Std.int((var165 > 0.0 ? var165 + 0.5 : (var165 < 0.0 ? var165 - 0.5 : 0.0)));
-                                } else {
-                                    var178 = var165;
-                                }
+                                var var165: Float = var142 * var148;
+                                var178 = (Type.typeof(var37[0]) == Type.ValueType.TInt ? Std.int((var165 > 0.0 ? var165 + 0.5 : (var165 < 0.0 ? var165 - 0.5 : 0.0))) : var165);
                                 var126 = var178;
-                            } else {
-                                var126 = var37[0];
                             }
                         } else {
-                            if (false) {
+                            if (var124) {
                                 var126 = (var37[0] + var37[1]) * 0.5;
                             } else {
-                                if (null == null) {
-                                    var196 = var37[0];
-                                    var126 = var196 + Math.random() * (var37[1] - var196);
+                                if (var28 == null) {
+                                    var var196: Float = var37[0];
+                                    var var202: Float = var37[1];
+                                    var126 = var196 + Math.random() * (var202 - var196);
                                 } else {
-                                    var212 = var37[0];
-                                    var220 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var220;
-                                    var126 = var212 + ((Std.int(var220) & 1073741823) : Int) % 10007 / 10007.0 * (var37[1] - var212);
+                                    var var212: Float = var37[0];
+                                    var126 = var212 + var28.rand() * (var37[1] - var212);
                                 }
                             }
                         }
-                    }
+                case TClass(String):
+                    var126 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
                 default:
                     var126 = 0.0;
             }
@@ -416,8 +388,9 @@ class HorizontalTurret extends en.active.Turret {
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
-                dataItem2 = Data.item;
-                kind3 = item4.kind;
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var var25: String;
+                var kind3: tool.InventItemKind = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam353):
                         var25 = enumParam353;
@@ -452,27 +425,14 @@ class HorizontalTurret extends en.active.Turret {
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, var126 * cast(var46.props.effectCD, Float));
         atk.breachBonus = -1.0;
-        if (e == null) {
-            var274 = 0.0;
-        } else {
-            var274 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX());
-        }
-        var b: en.Bullet = new en.Bullet(this, atk, var274, 1.0, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this, atk, (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), 1.0, "smallArrow");
         b.init();
         b.offsetOrigin(0.0, offY);
         b.maxDist = this.rangeCase * 1.3 * 24.0;
         b.tail = en.BulletTail.Line(11952445, 0.5, null);
         b.addAllAffixesFrom(this.item);
         this._level.fx.playAnimOld("shot", this.get_shootX(), this.get_shootY(), sdir, null, null, null);
-        var fx2: Fx = this._level.fx;
-        var shootX: Float = this.get_shootX();
-        var shootY: Float = this.get_shootY();
-        if (e == null) {
-            var317 = 0.0;
-        } else {
-            var317 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX());
-        }
-        fx2.shoot(shootX, shootY, var317, b.getTailColor());
+        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), b.getTailColor());
     }
 
     public override function postUpdate(): Void {

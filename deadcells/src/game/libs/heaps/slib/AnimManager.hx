@@ -122,27 +122,22 @@ class AnimManager {
         var a: AnimInstance = new AnimInstance(this.spr, group);
         this.stack.push(a);
         a.reverse = from > to;
-        a.frames = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
+        a.frames = [];
         if (to < from) {
             var tmp: Int = from;
             from = to;
             to = tmp;
         }
-        var end: Int = to + 1;
-        while (true) {
-            if (!(from < end)) {
-                break;
-            }
-            a.frames.push(from);
-            from++;
+        for (f in from...to + 1) {
+        a.frames.push(f);
         }
         this.needUpdates = true;
         if (!cast(queueAnim, Bool)) {
             var transition: Transition = this.getTransition(this.spr.groupName, this.stack[0].group);
             if (transition != null && transition.anim != this.spr.groupName) {
-                var animName: String = transition.anim;
                 var sprLib2: SpriteLib;
                 sprLib2 = this.spr.lib;
+                var animName: String = transition.anim;
                 var zero: Int = 0;
                 if (animName != null && zero >= 0 && sprLib2.groups.exists(animName) && (sprLib2.groups.get(animName) : LibGroup).frames.length > zero) {
                     var animInstance: AnimInstance;

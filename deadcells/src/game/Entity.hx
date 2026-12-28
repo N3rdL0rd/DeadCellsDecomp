@@ -3737,18 +3737,19 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         var e: HSprite;
         var var47: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = ([] : Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>);
-        var47[3] = null;
+        var47[3] = (null : Dynamic);
         this.iceClones = var47;
-        var iceClonesLength: Int = this.iceClones.length;
-        for (i in 0...iceClonesLength) {
+        for (i in 0...this.iceClones.length) {
             var var13: Null<Int>;
             var13 = this.spr.frame;
+            var rtSpriteSmooth14: Null<Bool> = null;
+            var rtSpriteParent14: h2d.Object<Dynamic> = null;
             if (var13 == null) {
                 var13 = 0;
             }
             e = new HSprite(this.spr.lib, this.spr.groupName, var13);
-            if (null != null) {
-                null.addChild(e);
+            if (rtSpriteParent14 != null) {
+                rtSpriteParent14.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -3756,12 +3757,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             ePivot.centerFactorY = 0.0;
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (rtSpriteSmooth14 != null) {
+                e.smooth = rtSpriteSmooth14;
             }
             this._level.scroller.addChildAt(e, this.curLayer);
-            var ePivot2: SpritePivot;
-            ePivot2 = e.pivot;
             e.pivot.copyFrom(this.spr.pivot);
             var var30: Null<Float>;
             var30 = cast 1;
@@ -3781,7 +3780,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var76 = cast(var30, Float) * (cast 197) / 255.0;
             var var40: hl.Bytes;
             var40 = new hl.Bytes(128);
-            var40.setF64(0 << 3, cast(var31, Float) + var68);
+            var input1973 = 0 << 3;
+            var40.setF64(input1973, cast(var31, Float) + var68);
             var var81: Int;
             var81 = 0 + 1;
             var40.setF64(var81 << 3, var72);
@@ -3835,17 +3835,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             e.posChanged = true;
             e.rotation = var142 * var149;
             e.set_visible(this.affects[23].length > 0);
-            var iceClones2: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
-            iceClones2 = cast this.iceClones;
-            var var163: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
-            var163 = cast {};
-            var163.e = e;
-            var163.offX = (i % 2 == 0 ? -2.0 : 1.0);
-            var163.offY = (((i + 1) : Int) % 2 == 0 ? -2.0 : 1.0);
-            var163.scaleBonus = 0.07;
-            var163.notActualClone = false;
-            var163.followHead = false;
-            iceClones2[i] = var163;
+            this.iceClones[i] = { e: e, offX: (i % 2 == 0 ? -2.0 : 1.0), offY: (((i + 1) : Int) % 2 == 0 ? -2.0 : 1.0), scaleBonus: 0.07, notActualClone: false, followHead: false };
         }
         this.updateSpriteClonesVector();
         if (this.affects[23].length > 0 && this.spr._animManager != null) {
@@ -4080,18 +4070,19 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var offX: Int;
         var offY: Int;
         var var55: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = ([] : Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>);
-        var55[5] = null;
+        var55[5] = (null : Dynamic);
         this.rockClones = var55;
-        var rockClonesLength: Int = this.rockClones.length;
-        for (i in 0...rockClonesLength) {
+        for (i in 0...this.rockClones.length) {
             var var13: Null<Int>;
             var13 = this.spr.frame;
+            var rtSpriteSmooth16: Null<Bool> = null;
+            var rtSpriteParent16: h2d.Object<Dynamic> = null;
             if (var13 == null) {
                 var13 = 0;
             }
             e = new HSprite(this.spr.lib, this.spr.groupName, var13);
-            if (null != null) {
-                null.addChild(e);
+            if (rtSpriteParent16 != null) {
+                rtSpriteParent16.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -4099,11 +4090,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             ePivot.centerFactorY = 0.0;
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (rtSpriteSmooth16 != null) {
+                e.smooth = rtSpriteSmooth16;
             }
-            var ePivot2: SpritePivot;
-            ePivot2 = e.pivot;
             e.pivot.copyFrom(this.spr.pivot);
             offX = 0;
             offY = 0;
@@ -4297,17 +4286,17 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 barScaleX = lifeBar3.bar.scaleX;
                 var lastMax2: HSpriteBE;
                 lastMax2 = lifeBar3.lastMax;
-                var var23: Float = (barScaleX < lastMaxScaleX ? lastMaxScaleX : barScaleX);
-                lastMax2.scaleX = var23;
+                lastMax2.scaleX = ((barScaleX < lastMaxScaleX ? lastMaxScaleX : barScaleX));
             }
             lifeBar3.lastV = life2;
             var var63: Float = life2 / lifeBar3.max;
-            lifeBar3.bar.scaleX = (var63 < 0.0 ? 0.0 : (var63 > 1.0 ? 1.0 : var63)) * (lifeBar3.wid - lifeBar3.padding * 2) / lifeBar3.bar.t.width;
+            var clampedRatio: Float = (var63 < 0.0 ? 0.0 : (var63 > 1.0 ? 1.0 : var63));
+            lifeBar3.bar.scaleX = clampedRatio * (lifeBar3.wid - lifeBar3.padding * 2) / lifeBar3.bar.t.width;
             lifeBar3.bar.scaleY = (lifeBar3.hei - lifeBar3.padding * 2) / lifeBar3.bar.t.height;
             lifeBar3.lastMax.scaleY = lifeBar3.bar.scaleY;
             var lifeBar4: LifeBar = this.lifeBar;
-            var var101: Int = Std.int(this.spr.x - this.lifeBar.wid * 0.5);
-            lifeBar4.x = var101;
+            var barX: Float = Std.int(this.spr.x - this.lifeBar.wid * 0.5);
+            lifeBar4.x = barX;
             var outline2: HSpriteBE = lifeBar4.outline;
             outline2.x = lifeBar4.x;
             outline2.y = lifeBar4.y;
@@ -4330,8 +4319,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (this.lifeBarAbove) {
                 var lifeBar5: LifeBar;
                 lifeBar5 = this.lifeBar;
-                var var163: Int;
-                var163 = Std.int(this.spr.y - this.hei - 10.0);
+                var var163: Float = Std.int(this.spr.y - this.hei - 10.0);
                 lifeBar5.y = var163;
                 var outline3: HSpriteBE;
                 outline3 = lifeBar5.outline;
@@ -4361,8 +4349,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var lifeBar6: LifeBar;
                 lifeBar6 = this.lifeBar;
-                var var224: Int;
-                var224 = Std.int(this.spr.y + 2.0);
+                var var224: Float = Std.int(this.spr.y + 2.0);
                 lifeBar6.y = var224;
                 var outline4: HSpriteBE;
                 outline4 = lifeBar6.outline;
@@ -4393,20 +4380,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.lifeBar.update(this.get_tmod());
         }
         if (this.spr != null) {
-            var var305: HSprite;
-            var var317: Float;
-            if (this.affects[23].length > 0 && this.getHighestAffectDurationS(23) <= 0.5) {
-                var305 = this.spr;
-                var317 = var305.x + Std.random(2) * (Std.random(2) * 2 - 1);
-                var305.posChanged = true;
-                var305.x = var317;
-            } else {
-                if (this.affects[46].length > 0 && this.getHighestAffectDurationS(46) <= 0.5) {
-                    var305 = this.spr;
-                    var317 = var305.x + Std.random(2) * (Std.random(2) * 2 - 1);
-                    var305.posChanged = true;
-                    var305.x = var317;
-                }
+            if (this.affects[23].length > 0 && this.getHighestAffectDurationS(23) <= 0.5 || this.affects[46].length > 0 && this.getHighestAffectDurationS(46) <= 0.5) {
+                var shaken: HSprite = this.spr;
+                var shakenX: Float = shaken.x + Std.random(2) * (Std.random(2) * 2 - 1);
+                shaken.posChanged = true;
+                shaken.x = shakenX;
             }
         }
         var var354: Bool;
@@ -4450,7 +4428,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var var444: Bool;
         if (this.affects[79].length > 0) {
             var cd4: tool.Cooldown = this.cd;
-            var var415: Float = (0.3 + Math.random() * 0.3) * this.cd.baseFps;
+            var rtMotionClock7545 = this.cd;
+            var var415: Float = (0.3 + Math.random() * 0.3) * rtMotionClock7545.baseFps;
             var var419: Bool;
             if (cd4.fastCheck.exists(216006656)) {
                 var419 = true;
@@ -4469,7 +4448,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (this.gameplayLabel != null) {
             var gameplayLabel2: Text = this.gameplayLabel;
             var globalUiX: Float = Std.int(this.get_globalUiX());
-            var var460: Int = Std.int(this.get_globalUiY() - (this.hei + 25.0) * this._level.scroller.scaleX);
+            var var460: Float = Std.int(this.get_globalUiY() - (this.hei + 25.0) * this._level.scroller.scaleX);
             gameplayLabel2.posChanged = true;
             gameplayLabel2.x = globalUiX;
             gameplayLabel2.posChanged = true;
@@ -4487,26 +4466,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var var126: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
-        var recoilX2: Float;
-        var var142: Float;
         var var160: Bool;
         var var165: Float;
         var get3: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
-        var hitDistort2: Float;
-        var var185: Float;
-        var spr12: HSprite;
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
         var var25: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var outlineDummy2: HSprite;
-        var sprLib: SpriteLib;
-        var sprGroupName: String;
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
         var groupName2: String;
@@ -4515,21 +4479,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var groupName3: String;
         var var284: LibGroup;
         var var287: FrameData;
-        var outlineDummy3: HSprite;
-        var outlineDummy4: HSprite;
-        var outlineDummy5: HSprite;
-        var outlineDummy6: HSprite;
-        var outlineDummy7: HSprite;
-        var outlineDummy8: HSprite;
-        var outlineDummy9: HSprite;
-        var outlineDummy10: HSprite;
         if (this.easeSpritePos) {
             var r: Float = this._level.accu * 0.5;
             var spr2: HSprite = this.spr;
             var lastSprX2: Float = this.lastSprX;
-            var var62: Float = (this.get_targetSprPosX() - lastSprX2) * r + lastSprX2;
+            var newX: Float = (this.get_targetSprPosX() - lastSprX2) * r + lastSprX2;
             spr2.posChanged = true;
-            spr2.x = var62;
+            spr2.x = newX;
             var spr3: HSprite = this.spr;
             var lastSprY2: Float = this.lastSprY;
             var var69: Float = (this.get_targetSprPosY() - lastSprY2) * r + lastSprY2;
@@ -4545,13 +4501,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             spr4.y = targetSprPosY;
         }
         var spr5: HSprite = this.spr;
-        var var10: Int = Math.round(this.spr.x);
+        var roundedX: Float = Math.round(this.spr.x);
         spr5.posChanged = true;
-        spr5.x = var10;
+        spr5.x = roundedX;
         var spr6: HSprite = this.spr;
-        var10 = Math.round(this.spr.y);
+        var roundedY: Float = Math.round(this.spr.y);
         spr6.posChanged = true;
-        spr6.y = var10;
+        spr6.y = roundedY;
         var spr7: HSprite = this.spr;
         spr7.posChanged = true;
         spr7.scaleX = this.sprScaleX * this.dir;
@@ -4578,9 +4534,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var14 = false;
             }
             if (var14) {
-                recoilX2 = this.recoilX;
-                var142 = (0.0 - this.recoilX) * 0.3;
-                this.recoilX = recoilX2 + var142;
+                this.recoilX += (0.0 - this.recoilX) * 0.3;
             }
         }
         if (this.hitDistort != 0.0) {
@@ -4596,12 +4550,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var160 = false;
             }
             if (var160) {
-                hitDistort2 = this.hitDistort;
-                var185 = (0.0 - this.hitDistort) * 0.4;
-                this.hitDistort = hitDistort2 + var185;
+                this.hitDistort += (0.0 - this.hitDistort) * 0.4;
                 if (this.hitDistort <= 0.02) {
                     this.hitDistort = 0.0;
-                    spr12 = this.spr;
+                    var spr12: HSprite = this.spr;
                     spr12.posChanged = true;
                     spr12.scaleY = this.sprScaleY;
                 }
@@ -4611,32 +4563,36 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var glitchShader2: Glitch = this.glitchShader;
             var spr13: HSprite = this.spr;
             if (!spr13.destroyed && spr13.lib != null && spr13.groupName != null && spr13.frameData != null) {
-                frameData2 = spr13.frameData;
+                var frameData2: FrameData = spr13.frameData;
                 spr13.rawTile.setPosition(frameData2.x, frameData2.y);
                 spr13.rawTile.setSize(frameData2.wid, frameData2.hei);
-                realX2 = frameData2.realX;
-                realY2 = frameData2.realY;
-                realWid2 = frameData2.realWid;
-                realHei2 = frameData2.realHei;
+                var realX2: Float = frameData2.realX;
+                var realY2: Float = frameData2.realY;
+                var realWid2: Float = frameData2.realWid;
+                var realHei2: Float = frameData2.realHei;
                 var25 = new h2d.col.IPoint();
-                if (!spr13.pivot.isUndefined && !spr13.pivot.usingFactor) {
+                var checkedPivot = spr13.pivot;
+                if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                     var25.x = -Std.int(spr13.pivot.coordX + realX2);
                     var25.y = -Std.int(spr13.pivot.coordY + realY2);
                 } else {
-                    if (!spr13.pivot.isUndefined && spr13.pivot.usingFactor) {
+                    var checkedPivot2 = spr13.pivot;
+                    if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                         var25.x = -Std.int(realWid2 * spr13.pivot.centerFactorX + realX2);
                         var25.y = -Std.int(realHei2 * spr13.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
-                rawTileWidth = spr13.rawTile.width;
-                rawTileHeight = spr13.rawTile.height;
+                var rawTileWidth: Float = spr13.rawTile.width;
+                var rawTileHeight: Float = spr13.rawTile.height;
                 var25 = new h2d.col.IPoint();
-                if (!spr13.pivot.isUndefined && !spr13.pivot.usingFactor) {
+                var checkedPivot3 = spr13.pivot;
+                if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                     var25.x = -Std.int(spr13.pivot.coordX);
                     var25.y = -Std.int(spr13.pivot.coordY);
                 } else {
-                    if (!spr13.pivot.isUndefined && spr13.pivot.usingFactor) {
+                    var checkedPivot4 = spr13.pivot;
+                    if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                         var25.x = -Std.int(rawTileWidth * spr13.pivot.centerFactorX);
                         var25.y = -Std.int(rawTileHeight * spr13.pivot.centerFactorY);
                     }
@@ -4659,39 +4615,39 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     this.enableOutline();
                 } else {
                     if (this.outlineDummy.lib != this.spr.lib) {
-                        outlineDummy2 = this.outlineDummy;
-                        sprLib = this.spr.lib;
-                        sprGroupName = this.spr.groupName;
-                        var10 = this.spr.frame;
+                        var outlineDummy2: HSprite = this.outlineDummy;
+                        var sprLib: SpriteLib = this.spr.lib;
+                        var sprGroupName: String = this.spr.groupName;
+                        var var10: Int = this.spr.frame;
                                                 outlineDummy2.set(sprLib, sprGroupName, var10);
                         this.outlineDummy.pivot.copyFrom(this.spr.pivot);
                     }
-                    outlineDummy3 = this.outlineDummy;
+                    var outlineDummy3: HSprite = this.outlineDummy;
                     outlineDummy3.posChanged = true;
                     outlineDummy3.x = this.spr.x;
-                    outlineDummy4 = this.outlineDummy;
+                    var outlineDummy4: HSprite = this.outlineDummy;
                     outlineDummy4.posChanged = true;
                     outlineDummy4.y = this.spr.y;
-                    outlineDummy5 = this.outlineDummy;
+                    var outlineDummy5: HSprite = this.outlineDummy;
                     outlineDummy5.posChanged = true;
                     outlineDummy5.scaleX = this.spr.scaleX;
-                    outlineDummy6 = this.outlineDummy;
+                    var outlineDummy6: HSprite = this.outlineDummy;
                     outlineDummy6.posChanged = true;
                     outlineDummy6.scaleY = this.spr.scaleY;
                 }
             } else {
                 if (this.spr.blendMode == h2d.BlendMode.Add) {
                     this.outlineDummy = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
-                    outlineDummy7 = this.outlineDummy;
+                    var outlineDummy7: HSprite = this.outlineDummy;
                     outlineDummy7.posChanged = true;
                     outlineDummy7.x = this.spr.x;
-                    outlineDummy8 = this.outlineDummy;
+                    var outlineDummy8: HSprite = this.outlineDummy;
                     outlineDummy8.posChanged = true;
                     outlineDummy8.y = this.spr.y;
-                    outlineDummy9 = this.outlineDummy;
+                    var outlineDummy9: HSprite = this.outlineDummy;
                     outlineDummy9.posChanged = true;
                     outlineDummy9.scaleX = this.spr.scaleX;
-                    outlineDummy10 = this.outlineDummy;
+                    var outlineDummy10: HSprite = this.outlineDummy;
                     outlineDummy10.posChanged = true;
                     outlineDummy10.scaleY = this.spr.scaleY;
                     this.outlineDummy.pivot.copyFrom(this.spr.pivot);

@@ -107,6 +107,20 @@ class AssistMode extends OptionsBase {
     }
 
     public function showTuto(): Void {
+        inline function setPos(o: h2d.Flow, x: Float, y: Float): Void {
+            o.posChanged = true;
+            o.x = x;
+            o.posChanged = true;
+            o.y = y;
+        }
+        inline function setScaleX(o: HSprite, v: Float): Void {
+            o.posChanged = true;
+            o.scaleX = v;
+        }
+        inline function setScaleY(o: HSprite, v: Float): Void {
+            o.posChanged = true;
+            o.scaleY = v;
+        }
         Audio.ME.fadeModalEffect(1.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE", null));
         this.tutoBox = FlowBox.createBoxBlueAssist(this.mainFlow, 12, 12, 16777215);
@@ -118,20 +132,16 @@ class AssistMode extends OptionsBase {
         this.tutoBox.set_minHeight(Std.int((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.5));
         this.tutoBox.padBot = cast 35;
         this.mainFlow.set_minWidth(this.mainFlow.maxWidth);
-        var mainFlow2: h2d.Flow = this.mainFlow;
-        var mainFlowMaxHeight: Null<Int> = this.mainFlow.maxHeight;
-        var bg2: BG = this.bg;
-        var var89: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
+        var mf: h2d.Flow = this.mainFlow;
+        var maxH: Null<Int> = this.mainFlow.maxHeight;
+        var bg: BG = this.bg;
+        var var89: String = (bg.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v02: Null<Float> = (cast Data.gui.byId.get(var89) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + var89;
         }
-        var process2: Process = bg2.process;
-        var var93: Float = cast(mainFlowMaxHeight, Int);
-        var var94: Float = cast(v02, Float) * 0.01;
-        var var13: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var minH: Float = var93 - var94 * var13;
-        mainFlow2.set_minHeight(Std.int(minH));
+        var process2: Process = bg.process;
+        mf.set_minHeight(Std.int((cast(maxH, Int) - (cast(v02, Float) * 0.01) * ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())))));
         var properties: h2d.Flow.FlowProperties = this.mainFlow.getProperties(this.tutoBox);
         properties.verticalAlign = h2d.FlowAlign.Middle;
         properties.horizontalAlign = h2d.FlowAlign.Middle;
@@ -141,19 +151,11 @@ class AssistMode extends OptionsBase {
         this.botFlow.set_isVertical(true);
         this.botFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.botFlow.onAfterReflow = function() {
-        var arg0BotFlow: h2d.Flow = this.botFlow;
-        var var7: Float = this.tutoBox.get_outerWidth() - this.botFlow.get_outerWidth() >> 1;
-        var tutoBoxBox: UIBox = this.tutoBox.box;
-        var var27: Int = tutoBoxBox.hei + Std.int(tutoBoxBox.padV * tutoBoxBox.get_pixelScale()) * 2 - this.botFlow.get_outerHeight();
-        var var31: Int = Std.int(this.get_pixelScale() * 12.0);
-        var y: Float = var27 - var31;
-        arg0BotFlow.posChanged = true;
-        arg0BotFlow.x = var7;
-        arg0BotFlow.posChanged = true;
-        arg0BotFlow.y = y;
+        var box: UIBox;
+        setPos(this.botFlow, (this.tutoBox.get_outerWidth() - this.botFlow.get_outerWidth() >> 1), ({ box = this.tutoBox.box; box.hei; }) + Std.int(box.padV * box.get_pixelScale()) * 2 - this.botFlow.get_outerHeight() - Std.int(this.get_pixelScale() * 12.0));
     };
         var zzSmooth0: Null<Bool> = null;
-        var botFlow2: h2d.Flow = this.botFlow;
+        var botFlow2: h2d.Object<Dynamic> = this.botFlow;
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (botFlow2 != null) {
             botFlow2.addChild(line);
@@ -166,12 +168,8 @@ class AssistMode extends OptionsBase {
         if (zzSmooth0 != null) {
             line.smooth = zzSmooth0;
         }
-        var innerWidth: Int = this.tutoBox.get_innerWidth();
-        line.posChanged = true;
-        line.scaleX = innerWidth;
-        var pixelScale: Float = this.get_pixelScale();
-        line.posChanged = true;
-        line.scaleY = pixelScale;
+        setScaleX(line, this.tutoBox.get_innerWidth());
+        setScaleY(line, this.get_pixelScale());
         line.alpha = 0.2;
         this.botFlow.addSpacing(Std.int(this.get_pixelScale() * 8.0));
         this.setTutoPage();

@@ -1420,16 +1420,7 @@ class Lang {
     }
 
     public static function readModPath(path: String, id: String): String {
-        var b: haxe.io.Bytes = cast null;
-        var var46: Int;
-        var var5: Dynamic;
-        var settings: { var lang: { var chars: String; var code: String; var src: String; }; var name: Dynamic; } = null;
-        var langId: String;
-        var langName: String;
-        var var53: Int;
-        var var17: Array<{ var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }> = null;
-        var lg: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = null;
-        if (path == null || !sys.FileSystem.exists(path)) {
+                if (path == null || !sys.FileSystem.exists(path)) {
             return null;
         }
         if (!sys.FileSystem.exists(path + "/settings.json")) {
@@ -1442,31 +1433,22 @@ class Lang {
             return null;
         }
         try {
-            b = sys.io.File.getBytes(path + "/settings.json");
+            var b: haxe.io.Bytes = sys.io.File.getBytes(path + "/settings.json");
             if (b.length > 3 && b.get(0) == 239 && b.get(1) == 187 && b.get(2) == 191) {
-                var46 = b.length - 3;
-                b = b.sub(3, var46);
+                b = b.sub(3, (b.length - 3));
             }
-            var5 = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(b.toString())).doParse());
-            settings = var5;
+            var settings: { var lang: { var chars: String; var code: String; var src: String; }; var name: Dynamic; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(b.toString())).doParse());
+            var langId: String;
             if (id == "_debug") {
                 langId = id;
             } else {
                 langId = settings.lang.code + ":" + id;
             }
-            var5 = settings.name;
-            langName = Std.string(var5);
+            var langName: String = Std.string(settings.name);
             if (langId == "_debug") {
                 langName = langName + " (debug)";
             }
-            var53 = 0;
-            var17 = cast Lang.LANGS;
-            while (true) {
-                if (var53 >= var17.length) {
-                    break;
-                }
-                lg = var17[var53];
-                var53++;
+            for (lg in Lang.LANGS) {
                 if (lg.id == langId) {
                     Lang.LANGS.remove(lg);
                     break;
@@ -1477,9 +1459,8 @@ class Lang {
                 Lang.set(Lang.LANG, true);
             }
             return langId;
-        } catch (var5:Dynamic) {
-            return null;
-        }
+        } catch (e: Dynamic) {}
+        return null;
     }
 
     public static function tryAutoInstallMod(): Void {

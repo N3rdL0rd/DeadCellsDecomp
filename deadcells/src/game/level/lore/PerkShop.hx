@@ -18,91 +18,11 @@ class PerkShop extends LoreManager {
 
     public function new(l: pr.Level, r: Room) {
         super(l, r);
-        var level2: pr.Level = this.level;
-        var var12: tool.CPoint;
-        if (this._pile == null) {
-            var12 = super.getMarkerPoint("pile");
-            this._pile = var12;
-        } else {
-            var12 = this._pile;
-        }
-        var var19: Int = var12.cx + Std.random(3) * (Std.random(2) * 2 - 1);
-        var var22: tool.CPoint;
-        if (this._pile == null) {
-            var22 = super.getMarkerPoint("pile");
-            this._pile = var22;
-        } else {
-            var22 = this._pile;
-        }
-        new Rat(level2, var19, var22.cy);
-        var level3: pr.Level = this.level;
-        var var28: tool.CPoint;
-        if (this._pile == null) {
-            var28 = super.getMarkerPoint("pile");
-            this._pile = var28;
-        } else {
-            var28 = this._pile;
-        }
-        var var39: Int = var28.cx + Std.random(3) * (Std.random(2) * 2 - 1);
-        var var42: tool.CPoint;
-        if (this._pile == null) {
-            var42 = super.getMarkerPoint("pile");
-            this._pile = var42;
-        } else {
-            var42 = this._pile;
-        }
-        new Rat(level3, var39, var42.cy);
-        var level4: pr.Level = this.level;
-        var var48: tool.CPoint;
-        if (this._pile == null) {
-            var48 = super.getMarkerPoint("pile");
-            this._pile = var48;
-        } else {
-            var48 = this._pile;
-        }
-        var var59: Int = var48.cx + Std.random(3) * (Std.random(2) * 2 - 1);
-        var var62: tool.CPoint;
-        if (this._pile == null) {
-            var62 = super.getMarkerPoint("pile");
-            this._pile = var62;
-        } else {
-            var62 = this._pile;
-        }
-        new Rat(level4, var59, var62.cy);
-        var level5: pr.Level = this.level;
-        var var68: tool.CPoint;
-        if (this._pile == null) {
-            var68 = super.getMarkerPoint("pile");
-            this._pile = var68;
-        } else {
-            var68 = this._pile;
-        }
-        var var79: Int = var68.cx + Std.random(3) * (Std.random(2) * 2 - 1);
-        var var82: tool.CPoint;
-        if (this._pile == null) {
-            var82 = super.getMarkerPoint("pile");
-            this._pile = var82;
-        } else {
-            var82 = this._pile;
-        }
-        new Rat(level5, var79, var82.cy);
-        var level6: pr.Level = this.level;
-        var var88: tool.CPoint;
-        if (this._pile == null) {
-            var88 = super.getMarkerPoint("pile");
-            this._pile = var88;
-        } else {
-            var88 = this._pile;
-        }
-        var var99: Int = var88.cx + Std.random(3) * (Std.random(2) * 2 - 1);
-        var var102: tool.CPoint;
-        if (this._pile == null) {
-            var102 = super.getMarkerPoint("pile");
-            this._pile = var102;
-        } else {
-            var102 = this._pile;
-        }
-        new Rat(level6, var99, var102.cy);
+        new Rat(this.level, (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cx + Std.random(3) * (Std.random(2) * 2 - 1), (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cy);
+        new Rat(this.level, (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cx + Std.random(3) * (Std.random(2) * 2 - 1), (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cy);
+        new Rat(this.level, (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cx + Std.random(3) * (Std.random(2) * 2 - 1), (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cy);
+        new Rat(this.level, (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cx + Std.random(3) * (Std.random(2) * 2 - 1), (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cy);
+        new Rat(this.level, (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cx + Std.random(3) * (Std.random(2) * 2 - 1), (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cy);
     }
 
     public function get_pile(): tool.CPoint {

@@ -718,39 +718,21 @@ class HUD extends Process {
 
     public function showBuffFor(hero: en.Hero, tier: String): Void {
         var inv: tool.Inventory = hero.inventory;
-        var skillWeaponsLength: Int = this.skillWeapons.length;
-        for (i in 0...skillWeaponsLength) {
+        for (i in 0...this.skillWeapons.length) {
             if (inv.getEquippedWeaponOn(i) != null && inv.getEquippedWeaponOn(i).isAffectedByTier(hero, tier)) {
-                var var14: Skill;
-                var14 = this.skillWeapons[i];
-                var var28: hl.NativeArray<h2d.Tile>;
-                var28 = new hl.NativeArray<h2d.Tile>(1);
-                var28[0] = Assets.gameElements.getTile("buffLow");
-                var14.showBuff(cast hl.types.ArrayObj.alloc(var28));
+                this.skillWeapons[i].showBuff(cast [Assets.gameElements.getTile("buffLow")]);
             }
         }
-        var skillPowersLength: Int = this.skillPowers.length;
-        for (i in 0...skillPowersLength) {
+        for (i in 0...this.skillPowers.length) {
             if (inv.getActiveOn(i) != null && inv.getActiveOn(i).isAffectedByTier(hero, tier)) {
-                var var39: Skill;
-                var39 = this.skillPowers[i];
-                var var44: hl.NativeArray<h2d.Tile>;
-                var44 = new hl.NativeArray<h2d.Tile>(1);
-                var44[0] = Assets.gameElements.getTile("buffLow");
-                var39.showBuff(cast hl.types.ArrayObj.alloc(var44));
+                this.skillPowers[i].showBuff(cast [Assets.gameElements.getTile("buffLow")]);
             }
         }
         if (inv.getBackpackWeapon() != null && inv.getBackpackWeapon().isAffectedByTier(hero, tier)) {
-            var skillBackpack2: Skill = this.skillBackpack;
-            var var61: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(1);
-            var61[0] = Assets.gameElements.getTile("buffLow");
-            skillBackpack2.showBuff(cast hl.types.ArrayObj.alloc(var61));
+            this.skillBackpack.showBuff(cast [Assets.gameElements.getTile("buffLow")]);
         }
         if (Const.hasLifeUpgradeAtTier(tier, hero.getTierValueFromTierId(tier))) {
-            var heroLifeBar2: LifeBar = this.heroLifeBar;
-            var var76: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(1);
-            var76[0] = Assets.gameElements.getTile("buffLow");
-            heroLifeBar2.showBuff(cast hl.types.ArrayObj.alloc(var76));
+            this.heroLifeBar.showBuff(cast [Assets.gameElements.getTile("buffLow")]);
         }
     }
 
@@ -1789,6 +1771,15 @@ class HUD extends Process {
     }
 
     public override function onResize(): Void {
+        inline function setPaddingLeft(f: h2d.Flow, o: h2d.Object<Dynamic>, v: Int): Void {
+            f.getProperties(o).paddingLeft = v;
+        }
+        inline function setPos(o: h2d.Flow, x: Float, y: Float): Void {
+            o.posChanged = true;
+            o.x = x;
+            o.posChanged = true;
+            o.y = y;
+        }
         super.onResize();
         var wid: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var hei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -1796,17 +1787,14 @@ class HUD extends Process {
         var vmargin: Int = Math.ceil(hei * 0.025);
         this.leftFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 8.0));
         this.skillPotion.onResize();
-        var skill: Skill = null;
+        var skill: Skill;
         for (skill_it in this.skills) {
             skill = skill_it;
             skill.onResize();
         }
         this.leftFlowT.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
         if (this.skillWeapons.length > 0) {
-            var leftFlowT2: h2d.Flow = this.leftFlowT;
-            var var110: Skill = this.skillWeapons[0];
-            var var116: Int = Std.int(this.get_pixelScale() * 5.0);
-            leftFlowT2.getProperties(var110).paddingLeft = var116;
+            setPaddingLeft(this.leftFlowT, this.skillWeapons[0], Std.int(this.get_pixelScale() * 5.0));
         }
         if (this.skillPowers.length > 0) {
             var skillPowers2: Array<Skill> = cast this.skillPowers;
@@ -1838,10 +1826,7 @@ class HUD extends Process {
         }
         this.bossCellCount.get_pixelScale = this.get_pixelScale;
         this.bossCellCount.onResize();
-        var aboveMapFlow2: h2d.Flow = this.aboveMapFlow;
-        var aboveMapFlow3: h2d.Flow = this.aboveMapFlow;
-        var var39: Null<Int> = (this.minimap != null ? this.minimap.get_outerWid() : 0);
-        aboveMapFlow2.set_minWidth(aboveMapFlow3.set_maxWidth(var39));
+        this.aboveMapFlow.set_minWidth(this.aboveMapFlow.set_maxWidth(this.minimap != null ? this.minimap.get_outerWid() : 0));
         this.bossCellBG.get_pixelScale = this.get_pixelScale;
         var bossCellBG4: UIBox = this.bossCellBG;
         var bossCellCount3: Count = this.bossCellCount;
@@ -1857,12 +1842,9 @@ class HUD extends Process {
         var bossCellBG2: UIBox = this.bossCellBG;
         var var228: Int = Std.int(bossCellBG2.padH * bossCellBG2.get_pixelScale());
         this.aboveMapFlow.getProperties(this.bossCellCount).paddingRight = var228;
-        var bossCellBG3: UIBox = this.bossCellBG;
-        this.aboveMapFlow.set_minHeight(bossCellBG3.hei + Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale()) * 2);
+        this.aboveMapFlow.set_minHeight({ var bossCellBG3: UIBox = this.bossCellBG; bossCellBG3.hei + Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale()) * 2; });
         this.gameTime.get_pixelScale = this.get_pixelScale;
-        var gameTime2: Text = this.gameTime;
-        var var60: h2d.Align = (this.bossCellCount.visible ? h2d.Align.Center : h2d.Align.Right);
-        gameTime2.set_textAlign(var60);
+        this.gameTime.set_textAlign(this.bossCellCount.visible ? h2d.Align.Center : h2d.Align.Right);
         var gameTime3: Text = this.gameTime;
         var aboveMapFlowMinWidth: Null<Int> = this.aboveMapFlow.minWidth;
         var var267: Int;
@@ -1874,20 +1856,22 @@ class HUD extends Process {
         } else {
             var267 = 0;
         }
-        gameTime3.maxWidthWanted = cast(aboveMapFlowMinWidth, Int) - var267;
+        var timeWidth: Float;
+        timeWidth = cast(aboveMapFlowMinWidth, Int) - var267;
+        gameTime3.maxWidthWanted = timeWidth;
         gameTime3.onResize();
         this.gameTime.set_visible(this.minimap != null);
         this.aboveMapFlow.getProperties(this.bossCellCount).horizontalAlign = null;
         this.aboveMapFlow.getProperties(this.gameTime).horizontalAlign = null;
-        var aboveMapFlow4: h2d.Flow = this.aboveMapFlow;
-        var var69: h2d.Object<Dynamic> = (this.bossCellCount.visible ? this.bossCellCount : this.gameTime);
-        aboveMapFlow4.getProperties(var69).horizontalAlign = h2d.FlowAlign.Right;
+        this.aboveMapFlow.getProperties((this.bossCellCount.visible ? this.bossCellCount : this.gameTime : h2d.Object<Dynamic>)).horizontalAlign = h2d.FlowAlign.Right;
         this.aboveMapFlow.reflow();
         this.curSeed.get_pixelScale = this.get_pixelScale;
         this.curSeed.set_visible(this.shouldDisplaySeed());
         if (this.minimap != null) {
             var curSeed2: Text = this.curSeed;
-            curSeed2.maxWidthWanted = this.minimap.get_outerWid();
+            var seedWidth: Float;
+            seedWidth = this.minimap.get_outerWid();
+            curSeed2.maxWidthWanted = seedWidth;
             curSeed2.onResize();
         }
         if (this.bossCellCount.visible) {
@@ -1951,12 +1935,7 @@ class HUD extends Process {
             this.comboCount.onResize();
         }
         this.leftFlow.reflow();
-        var leftFlow2: h2d.Flow = this.leftFlow;
-        var outerHeight: Int = this.leftFlow.get_outerHeight();
-        leftFlow2.posChanged = true;
-        leftFlow2.x = hmargin;
-        leftFlow2.posChanged = true;
-        leftFlow2.y = hei - vmargin - outerHeight;
+        setPos(this.leftFlow, hmargin, hei - vmargin - this.leftFlow.get_outerHeight());
         if (this.speedrunTimer != null) {
             this.initSpeedrunPanel();
             var speedrunTimer2: FlowBox = this.speedrunTimer;

@@ -267,16 +267,16 @@ class GameCinematic extends Process {
             throw "game cinematic cannot be launch when the hero is climbing";
         }
         var var15: hl.Bytes = new hl.Bytes(24);
-        var15.setF64(0 << 3, (e.cx + e.xr) * 24.0 - distPx);
+        var input377 = 0 << 3;
+        var15.setF64(input377, (e.cx + e.xr) * 24.0 - distPx);
         var var55: Int = 0 + 1;
         var15.setF64(var55 << 3, (e.cx + e.xr) * 24.0 + distPx);
         var15.setF64(var55 + 1 << 3, (e.cx + e.xr) * 24.0);
         var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper(cast hl.types.ArrayBase.allocF64(var15, 3));
         var lMap: LevelMap = h._level.map;
         var cy: Int = h.cy;
-        var dhElementsCount: Int = dh.elementsCount;
         var var19: Float;
-        for (var24 in 0...dhElementsCount) {
+        for (var24 in 0...dh.elementsCount) {
             var var135: Bool;
             if (!dh.all[var24].out) {
                 var item2: Float;
@@ -304,8 +304,7 @@ class GameCinematic extends Process {
                 dh.all[var24].out = true;
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var146 in 0...dhElementsCount2) {
+        for (var146 in 0...dh.elementsCount) {
             if (!dh.all[var146].out) {
                 var var155: tool.DecisionHelper.DecisionElement<Dynamic>;
                 var155 = dh.all[var146];
@@ -315,15 +314,14 @@ class GameCinematic extends Process {
                 var155.score = score2 + (Math.abs(Math.abs(var19 - (e.cx + e.xr) * 24.0) - distPx) * -1.0 + Math.abs((h.cx + h.xr) * 24.0 - var19) * -0.5);
             }
         }
-        var v: Null<Float> = dh.getBest();
+        var v: Null<Float> = (cast dh : tool.DecisionHelper<Null<Float>>).getBest();
         if (v == null) {
             this.cm.signal("walk");
             return;
         }
         var dir: Null<Int> = null;
-        var var187: Float = cast(v, Float);
         var19 = (e.cx + e.xr) * 24.0;
-        if (var19 < var187) {
+        if (var19 < cast(v, Float)) {
             dir = -1;
         } else {
             if (cast(v, Float) < (e.cx + e.xr) * 24.0) {

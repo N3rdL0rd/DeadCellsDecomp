@@ -97,11 +97,11 @@ class Cliff extends DynamicBiomeDisp {
     public var sbWaterFx: HSpriteBatch;
 
     public function new(p: pr.Level, map: LevelMap, biome: String, biome_outside: String) {
-        this.countParallaxFlash = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
+        this.countParallaxFlash = [];
         this.countLightningFlash = 0;
         this.lightningFlashPower = 0.0;
         this.frontLightningParallaxes = ([] : Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>);
-        this.minScrollerDistCase = (cast 15) * (cast 15);
+        this.minScrollerDistCase = (cast 15 : Float) * (cast 15 : Float);
         this.placedScroller = ([] : Array<{ var cx: Int; var cy: Int; }>);
         this.biome = biome;
         this.biome_outside = biome_outside;
@@ -116,9 +116,7 @@ class Cliff extends DynamicBiomeDisp {
         super.addGroupToScroller(this.groupAlpha, Const.DP_ROOM_BACK);
         super.moveGroupInScroller(this.groupAlpha, ScrollerMovementDirection.Under);
         super.moveGroupInScroller(this.groupBackProps, ScrollerMovementDirection.Under);
-        var var139: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var139[0] = cast { inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsInnerGlow };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var139);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsInnerGlow }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         this.glowShader = new GlowKey(colorsData);
         this.groupBackProps.addShader(this.glowShader);
         this.groupMainAlpha = new StaticGeometryGroup([this.level.slib], null);
@@ -163,42 +161,34 @@ class Cliff extends DynamicBiomeDisp {
         this.level.scroller.under(this.rainLayer);
         var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         var scale: Null<Float> = this.lmap.infos.props.glowTextureScale;
-        var var262: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var var58: { @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var outer: Null<Int>; } = cast {};
-        var58.inner = cast(this.lmap.infos.props.propsOuterGlow, Int);
-        var58.outer = this.lmap.infos.props.propsOuterGlow;
-        var58.animationTextureMask = glowAnimationMask;
-        var58.animationSpeed = this.lmap.infos.props.glowTextureSpeed;
-        var58.animationScale = new h3d.Vector(cast(scale, Float) / glowAnimationMask.width, cast(scale, Float) / glowAnimationMask.height);
-        var262[0] = cast var58;
-        colorsData = cast hl.types.ArrayObj.alloc(var262);
+        colorsData = ([{ inner: cast(this.lmap.infos.props.propsOuterGlow, Int), outer: this.lmap.infos.props.propsOuterGlow, animationTextureMask: glowAnimationMask, animationSpeed: this.lmap.infos.props.glowTextureSpeed, animationScale: new h3d.Vector(cast(scale, Float) / glowAnimationMask.width, cast(scale, Float) / glowAnimationMask.height) }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         this.ladderGlowShader = new GlowKey(colorsData);
         this.groupGameplayProps.addShader(this.ladderGlowShader);
         this.customFxRunSmoke = (x, y, dir, c) -> this.level.fx.waterSmallHit(x, y, false);
         this.customFxLandSmoke = function(x: Float, y: Float, n: Int) {
         var trueN: Int;
-        var var28: Int;
         var var21: Float = n / 10.0;
         if (var21 > 0.0) {
             var var5: Int = Std.int(var21 + 0.5);
             trueN = (var5 < var21 ? var5 + 1 : var5);
         } else {
             if (var21 < 0.0) {
-                var28 = Std.int(var21 - 0.5);
+                var var28: Int = Std.int(var21 - 0.5);
                 trueN = (var28 < var21 ? var28 + 1 : var28);
             } else {
                 trueN = 0;
             }
         }
         for (i in 0...trueN) {
-            this.level.fx.waterSmallHit(x + Math.random() * (i + 1) * 5 * (Std.random(2) * 2 - 1), y, false);
+            var spread: Float = (i + 1) * 5;
+            this.level.fx.waterSmallHit(x + Math.random() * spread * (Std.random(2) * 2 - 1), y, false);
         }
     };
         var var66: Array<{ var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var spriteBatch: HSpriteBatch; }> = ([] : Array<{ var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var spriteBatch: HSpriteBatch; }>);
-        var66[2] = null;
+        var66[2] = (null : Dynamic);
         this.lightningFxInf = var66;
         var var69: Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }> = ([] : Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }>);
-        var69[3] = null;
+        var69[3] = (null : Dynamic);
         this.lightningParallaxes = var69;
         this.thunderSoundsDeck = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         if (this.lmap.id == "T_Castle") {
@@ -209,20 +199,18 @@ class Cliff extends DynamicBiomeDisp {
             for (var84 in levelMap.rooms) {
                 for (var86 in (cast var84.markers : Array<Marker>)) {
                     if (var86.kind == "ReflectWater") {
-                        var var335: Int;
-                        var335 = var84.x + var86.cx;
-                        var var337: Int;
-                        var337 = var84.y + var86.cy;
+                        var var335: Int = var84.x + var86.cx;
+                        var var337: Int = var84.y + var86.cy;
                         if (var321 || var335 < bounds.xMin) {
                             bounds.xMin = var335;
                         }
                         if (var321 || var337 < bounds.yMin) {
                             bounds.yMin = var337;
                         }
-                        if (var321 || bounds.xMax < var335 + var86.width) {
+                        if (var321 || var335 + var86.width > bounds.xMax) {
                             bounds.xMax = var335 + var86.width;
                         }
-                        if (var321 || bounds.yMax < var337 + var86.height) {
+                        if (var321 || var337 + var86.height > bounds.yMax) {
                             bounds.yMax = var337 + var86.height;
                         }
                         var321 = false;
@@ -1295,97 +1283,96 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public function addAlcoves(z: DecoZone): Void {
-    var size: Int = 7;
-    var nalcoves: Int = Std.int((z.xmax - z.xmin) / size);
-    if (nalcoves == 0) {
-        return;
-    }
-    var tile: h2d.Tile = this.level.slib.getTileRandom("alcove", 0.5, 1.0, this.rng.random, null);
-    var margin: Float = ((z.xmax - z.xmin) * 24 - nalcoves * tile.width) / (nalcoves + 1);
-    var floorY: Int = z.ymax * 24;
-    for (i in 0...nalcoves) {
-        var levelSlib: SpriteLib = this.level.slib;
-        var rngRandom: ((Int) -> Int) = this.rng.random;
-        var j: Int = 0;
-        if (j < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "alcove";
+        var size: Int = 7;
+        var nalcoves: Int = Std.int((z.xmax - z.xmin) / size);
+        if (nalcoves == 0) {
+            return;
         }
-        var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("alcove") : LibGroup).frames.length);
-        tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
-        var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
-        var cxMin: Int;
-        var v: Float = (px - tile.width * 0.5) / 24.0;
-        if (v >= 0.0) {
-            cxMin = Std.int(v);
-        } else {
-            var vv: Int = Std.int(v);
-            cxMin = (v == vv ? vv : vv - 1);
-        }
-        var cxMax: Int;
-        var v2: Float = (px + tile.width * 0.5) / 24.0;
-        if (v2 > 0.0) {
-            var vv2: Int = Std.int(v2 + 0.5);
-            cxMax = (vv2 < v2 ? vv2 + 1 : vv2);
-        } else {
-            if (v2 < 0.0) {
-                var vv3: Int = Std.int(v2 - 0.5);
-                cxMax = (vv3 < v2 ? vv3 + 1 : vv3);
+        var tile: h2d.Tile = this.level.slib.getTileRandom("alcove", 0.5, 1.0, this.rng.random, null);
+        var margin: Float = ((z.xmax - z.xmin) * 24 - nalcoves * tile.width) / (nalcoves + 1);
+        var floorY: Int = z.ymax * 24;
+        for (i in 0...nalcoves) {
+            var levelSlib: SpriteLib = this.level.slib;
+            var rngRandom: ((Int) -> Int) = this.rng.random;
+            var j: Int = 0;
+            if (j < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= j) {
+                throw "Unknown group " + "alcove";
+            }
+            var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("alcove") : LibGroup).frames.length);
+            tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
+            var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+            var cxMin: Int;
+            var v: Float = (px - tile.width * 0.5) / 24.0;
+            if (v >= 0.0) {
+                cxMin = Std.int(v);
             } else {
-                cxMax = 0;
+                var vv: Int = Std.int(v);
+                cxMin = (v == vv ? vv : vv - 1);
             }
-        }
-        var underZone: DecoZone = new DecoZone(cxMin, z.ymax, cxMax, z.ymax + 1);
-        underZone.init(this.lmap);
-        if (underZone.flags & 128 != 0 || super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null) == null) {
-            continue;
-        }
-        var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
-        var sbAddWalls: HSpriteBatch = this.sbAddWalls;
-        var tile2: h2d.Tile = sbAddWalls.tile;
-        if (sbAddWalls.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-            sbAddWalls.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-        }
-        var fx: HSpriteBE = new HSpriteBE(sbAddWalls, fxLevelCandle, "fxCliffAlcoveFlame/fxCliffAlcoveFlame", 0);
-        var fxPivot: SpritePivot = fx.pivot;
-        fxPivot.centerFactorX = 0.0;
-        fxPivot.centerFactorY = 0.0;
-        fxPivot.usingFactor = true;
-        fxPivot.isUndefined = false;
-        fx.updateTile();
-        if (fx._animManager == null) {
-            fx._animManager = new AnimManager(fx);
-            if (fx.batch != null) {
-                fx.batch.hasUpdate = true;
+            var cxMax: Int;
+            var v2: Float = (px + tile.width * 0.5) / 24.0;
+            if (v2 > 0.0) {
+                var vv2: Int = Std.int(v2 + 0.5);
+                cxMax = (vv2 < v2 ? vv2 + 1 : vv2);
+            } else {
+                if (v2 < 0.0) {
+                    var vv3: Int = Std.int(v2 - 0.5);
+                    cxMax = (vv3 < v2 ? vv3 + 1 : vv3);
+                } else {
+                    cxMax = 0;
+                }
             }
-            if (fx.onAnimManAlloc != null) {
-                fx.onAnimManAlloc(fx._animManager);
+            var underZone: DecoZone = new DecoZone(cxMin, z.ymax, cxMax, z.ymax + 1);
+            underZone.init(this.lmap);
+            if (underZone.flags & 128 != 0 || super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null) == null) {
+                continue;
             }
-        }
-        fx._animManager.play("fxCliffAlcoveFlame/fxCliffAlcoveFlame", 99999, null);
-        var fxPivot2: SpritePivot = fx.pivot;
-        fxPivot2.centerFactorX = 0.5;
-        fxPivot2.centerFactorY = 1.0;
-        fxPivot2.usingFactor = true;
-        fxPivot2.isUndefined = false;
-        fx.updateTile();
-        fx.x = px;
-        fx.y = floorY;
-        if (fx._animManager == null) {
-            fx._animManager = new AnimManager(fx);
-            if (fx.batch != null) {
-                fx.batch.hasUpdate = true;
+            var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
+            var sbAddWalls: HSpriteBatch = this.sbAddWalls;
+            if (sbAddWalls.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
+                sbAddWalls.tile.setTexture(fxLevelCandle.pages[0].innerTex);
             }
-            if (fx.onAnimManAlloc != null) {
-                fx.onAnimManAlloc(fx._animManager);
+            var fx: HSpriteBE = new HSpriteBE(sbAddWalls, fxLevelCandle, "fxCliffAlcoveFlame/fxCliffAlcoveFlame", 0);
+            var fxPivot: SpritePivot = fx.pivot;
+            fxPivot.centerFactorX = 0.0;
+            fxPivot.centerFactorY = 0.0;
+            fxPivot.usingFactor = true;
+            fxPivot.isUndefined = false;
+            fx.updateTile();
+            if (fx._animManager == null) {
+                fx._animManager = new AnimManager(fx);
+                if (fx.batch != null) {
+                    fx.batch.hasUpdate = true;
+                }
+                if (fx.onAnimManAlloc != null) {
+                    fx.onAnimManAlloc(fx._animManager);
+                }
             }
+            fx._animManager.play("fxCliffAlcoveFlame/fxCliffAlcoveFlame", 99999, null);
+            var fxPivot2: SpritePivot = fx.pivot;
+            fxPivot2.centerFactorX = 0.5;
+            fxPivot2.centerFactorY = 1.0;
+            fxPivot2.usingFactor = true;
+            fxPivot2.isUndefined = false;
+            fx.updateTile();
+            fx.x = px;
+            fx.y = floorY;
+            if (fx._animManager == null) {
+                fx._animManager = new AnimManager(fx);
+                if (fx.batch != null) {
+                    fx.batch.hasUpdate = true;
+                }
+                if (fx.onAnimManAlloc != null) {
+                    fx.onAnimManAlloc(fx._animManager);
+                }
+            }
+            var anim: AnimManager = fx._animManager;
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = 0.5;
+            }
+            super.addDecoLight(px, floorY - 24, "CliffAlcove");
         }
-        var anim: AnimManager = fx._animManager;
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = 0.5;
-        }
-        super.addDecoLight(px, floorY - 24, "CliffAlcove");
     }
-}
 
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);

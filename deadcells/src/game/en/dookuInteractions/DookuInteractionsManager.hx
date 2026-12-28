@@ -75,8 +75,6 @@ class DookuInteractionsManager extends Entity {
         for (interaction in this.allInteractions) {
             var dataDookuInteraction: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataDookuInteraction = Data.dookuInteraction;
-            var byId2: haxe.ds.StringMap<Dynamic>;
-            byId2 = dataDookuInteraction.byId;
             if ((cast dataDookuInteraction.byId.get(interaction.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).ignoreGlobalCd) {
                 this.ignoreCdInteractionList.push(interaction);
             } else {
@@ -84,13 +82,12 @@ class DookuInteractionsManager extends Entity {
             }
         }
         this.interactionDh = new tool.DecisionHelper((cast this.interactionList : Array<Dynamic>));
-        var interactionDh2: tool.DecisionHelper<Dynamic> = this.interactionDh;
-        var elementsCount2: Int = interactionDh2.elementsCount;
-        for (var57 in 0...elementsCount2) {
+        var interactionDh2: tool.DecisionHelper<en.dookuInteractions.DookuInteraction> = cast this.interactionDh;
+        for (var57 in 0...interactionDh2.elementsCount) {
             if (!interactionDh2.all[var57].out) {
-                var var64: tool.DecisionHelper.DecisionElement<Dynamic>;
+                var var64: tool.DecisionHelper.DecisionElement<en.dookuInteractions.DookuInteraction>;
                 var64 = interactionDh2.all[var57];
-                var64.score += (cast Data.dookuInteraction.byId.get((interactionDh2.all[var57].item : en.dookuInteractions.DookuInteraction).type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).chance;
+                var64.score += (cast Data.dookuInteraction.byId.get(interactionDh2.all[var57].item.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).chance;
             }
         }
     }

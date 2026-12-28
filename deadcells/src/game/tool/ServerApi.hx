@@ -49,9 +49,11 @@ class ServerApi {
         if (url.charCodeAt(0) != 47) {
             throw "Invalid URL";
         }
-        var h: AsyncHttp;
-        if (Main.ME != null && Main.ME.options != null && Main.ME.options.uniqId != null) {
-            h = new AsyncHttp(tool.ServerApi.HOST + url);
+        if (!(Main.ME != null && Main.ME.options != null && Main.ME.options.uniqId != null)) {
+            haxe.Timer.delay(() -> onData(tool.Result.Error("Missing uniqId")), 1);
+            return;
+        }
+        var h = new AsyncHttp(tool.ServerApi.HOST + url);
             h.setTimeout(20.0);
             h.setIdleTimeout(10.0);
             h.setParameter("platform", Std.string(Type.enumIndex(tool.ServerApi.getPlatform())));
@@ -67,18 +69,14 @@ class ServerApi {
                     if (k1 == "key_payload") {
                         continue;
                     }
-                    h.setParameter(k1, params.get(k1));
+                    var req: AsyncHttp = h;
+                    req.setParameter(k1, params.get(k1));
                 }
             }
-        } else {
-            haxe.Timer.delay(() -> onData(tool.Result.Error("Missing uniqId")), 1);
-            return;
-        }
         h.onData = function(b: haxe.io.Bytes) {
         var d: Dynamic = null;
         try {
-            var doParse2: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(b.toString())).doParse());
-            d = doParse2;
+            d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(b.toString())).doParse());
         } catch (doParse2:Dynamic) {
         }
         if (d == null) {
@@ -97,7 +95,27 @@ class ServerApi {
             h.setParameter("pfId", "");
             h.request(true);
         } else {
-            tool.ServerApi.getPfUser((__lam0: String, __lam1: String) -> __anon_35073(__ClosureCtx_21489.Ctx(params, userRequired, onData, h), __lam0, __lam1));
+            tool.ServerApi.getPfUser(function(__lam0: String, __lam1: String): Void {
+                if (__lam0 == null && cast(userRequired, Bool)) {
+                    haxe.Timer.delay(() -> onData(tool.Result.Error("Unable to retrieve userId")), 1);
+                    return;
+                }
+                if (__lam0 == null) {
+                    h.setParameter("uname", "");
+                    h.setParameter("pfId", "");
+                } else {
+                    h.setParameter("uname", __lam1);
+                    h.setParameter("pfId", __lam0);
+                    if (params != null && params.exists("key_payload")) {
+                        var payload: String;
+                        payload = params.get("key_payload") + ":" + __lam0;
+                        var hash: String;
+                        hash = sys.ssl.Digest.make(haxe.io.Bytes.ofString(payload, null), cast "SHA256").toHex();
+                        h.setParameter("key", hash);
+                    }
+                }
+                h.request(true);
+            });
         }
     }
 

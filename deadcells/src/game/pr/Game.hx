@@ -1852,18 +1852,14 @@ class Game extends Process implements hxbit.Serializable {
         var lgen: LevelGen = new LevelGen(Boot.tryRender);
         var lvlSeed: Int = this.data.gameSeed + this.getUniqId();
         var maps: Array<LevelMap> = lgen.generate(this.user, lvlSeed, lvlDat);
-        var map: LevelMap = null;
-        for (map_it in maps) {
-            map = map_it;
+        for (map in maps) {
             map.mobDmgTier = refLevel.map.mobDmgTier;
             map.lootLevel = refLevel.map.lootLevel;
         }
         var levels: Array<pr.Level> = ([] : Array<pr.Level>);
         for (map in maps) {
             var lvl: pr.Level;
-            lvl = new pr.Level(this, map, refLevel, true, false, null);
-            var lvlEntitiesByClass: haxe.ds.IntMap<Array<Dynamic>>;
-            lvlEntitiesByClass = lvl.entitiesByClass;
+            lvl = new pr.Level(this, map, refLevel, true, (null : cine.LevelTransition));
             var tc: en.inter.TreasureChest;
             tc = (pr.Level.inlineL41(lvl.entitiesByClass, 5789) : Array<en.inter.TreasureChest>)[0];
             tc.addContent(item);
@@ -1871,8 +1867,6 @@ class Game extends Process implements hxbit.Serializable {
             i = 0;
             var var58: Int;
             var58 = Std.int(cast 8);
-            var lvlMap: LevelMap;
-            lvlMap = lvl.map;
             var var59: Int;
             var59 = var58 * lvl.map.lootLevel;
             while (i < var59) {

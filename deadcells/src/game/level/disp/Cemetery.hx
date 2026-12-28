@@ -461,7 +461,7 @@ class Cemetery extends BiomeDisp {
             var levelSlib: SpriteLib = this.level.slib;
             var rngRandom: ((Int) -> Int) = this.rng.random;
             var j: Int = 0;
-            if (j < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= 0) {
+            if (j < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= j) {
                 throw "Unknown group " + "alcove";
             }
             var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("alcove") : LibGroup).frames.length);

@@ -1575,30 +1575,24 @@ class Bomber extends en.Mob {
         super.postUpdate();
         if (this.cd.fastCheck.exists(-1553989632)) {
             var spr2: HSprite = this.spr;
-            var var42: Float = spr2.scaleY * (0.5 + 0.5 * (1.0 - this.cd._getRatio(-1553989632)));
+            var scaled: Float = spr2.scaleY * (0.5 + 0.5 * (1.0 - this.cd._getRatio(-1553989632)));
             spr2.posChanged = true;
-            spr2.scaleY = var42;
+            spr2.scaleY = scaled;
         }
         if (this.isFlying) {
             var spr3: HSprite = this.spr;
-            var var49: Float = spr3.y + Math.sin(this.flightTime * 0.2) * 3.0;
+            var bobbed: Float = spr3.y + Math.sin(this.flightTime * 0.2) * 3.0;
             spr3.posChanged = true;
-            spr3.y = var49;
+            spr3.y = bobbed;
             this.flightTime += super.get_tmod();
         }
         if (this.cd.fastCheck.exists(-1556086784) && !this.cd._hasSetF(-1551892480, 0.03 * this.cd.baseFps, false)) {
-            tool.OnionSkin.fromEntity(this, null, 16711680, 0.3, false);
+            tool.OnionSkin.fromEntity(this, null, 16711680, false);
         }
         if (this.isFlying && !super.hasSkillCharging()) {
             this._level.fx.tailLine(this, 7812095, 0.6, 1.0, cast 1, cast 0, cast -8);
             if (!this.cd._hasSetF(-1549795328, 0.03 * this.cd.baseFps, false)) {
-                var fx2: Fx;
-                fx2 = this._level.fx;
-                var var120: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                var var130: Float;
-                var130 = var120 - this.dir * 13;
-                var var133: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-                fx2.bomberJetpack(this, var130, var133 - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1, 14522675, 7812095);
+                this._level.fx.bomberJetpack(this, (((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)) - this.dir * 13), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)) - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1, 14522675, 7812095);
             }
             var var37: Bool;
             if (!this.cd._hasSetF(-1547698176, 0.03 * this.cd.baseFps, false)) {
@@ -1615,13 +1609,7 @@ class Bomber extends en.Mob {
                 var37 = false;
             }
             if (var37) {
-                var fx3: Fx;
-                fx3 = this._level.fx;
-                var var202: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                var var212: Float;
-                var212 = var202 - this.dir * 13;
-                var var215: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-                fx3.bomberJetpackSmoke(this, var212, var215 - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1);
+                this._level.fx.bomberJetpackSmoke(this, (((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)) - this.dir * 13), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)) - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1);
             }
         }
     }

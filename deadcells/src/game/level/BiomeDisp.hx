@@ -106,7 +106,7 @@ class BiomeDisp extends LevelDisp {
     public var torchConfLightId: String;
     public var junkDecoFlags: Null<Int>;
 
-    public function new(p: pr.Level, m: LevelMap, parallax_: Dynamic) {
+    public function new(p: pr.Level, m: LevelMap, parallax_: Array<DynElem>) {
         this.junkDecoFlags = null;
         this.wallVerticalTrWidthPool = [3, 1];
         this.wallHorizontalTrHeightPool = [5, 3, 1];
@@ -2896,6 +2896,7 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function addCeilingStamps(name: String, scale: Null<Float> = 0.15, ratio: Null<Float>): Void {
+        var self: BiomeDisp = this;
         var creq: Int = 4194304;
         var cexcl: Int = 256;
         var req: Int = 64;
@@ -2911,8 +2912,7 @@ class BiomeDisp extends LevelDisp {
         var usePerlin: Bool = threshold > 0.0;
         var mask: Int = req | excl;
         var cmask: Int = creq | cexcl;
-        var var55: Int = this.lmap.hei - 1;
-        for (cy in 0...var55) {
+        for (cy in 0...this.lmap.hei - 1) {
             var cx: Int;
             cx = 0;
             while (cx < this.lmap.wid) {
@@ -2921,14 +2921,15 @@ class BiomeDisp extends LevelDisp {
                 while (true) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
-                    var var64: Int = (cx + w >= 0 && cx + w < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + w + cy * lmap3.wid] : 0);
+                    var x1: Int = cx + w;
+                    var var64: Int = (x1 >= 0 && x1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[x1 + cy * lmap3.wid] : 0);
                     var var32: Bool;
                     if (var64 & mask == req) {
                         var lmap2: LevelMap;
                         lmap2 = this.lmap;
-                        var var68: Int;
-                        var68 = cx + w;
-                        var var78: Int = (var68 >= 0 && var68 < lmap2.wid && cy + 1 >= 0 && cy + 1 < lmap2.hei ? lmap2.decoGrid[var68 + (cy + 1) * lmap2.wid] : 0);
+                        var var68: Int = cx + w;
+                        var y2: Int = cy + 1;
+                        var var78: Int = (var68 >= 0 && var68 < lmap2.wid && y2 >= 0 && y2 < lmap2.hei ? lmap2.decoGrid[var68 + y2 * lmap2.wid] : 0);
                         var32 = var78 & cmask == creq;
                     } else {
                         var32 = false;
@@ -2936,8 +2937,6 @@ class BiomeDisp extends LevelDisp {
                     if (var32 && (!usePerlin || (perlin.perlin(this.level.map.seed, (cx + w) * cast(scale, Float), cy * cast(scale, Float), 4) + 1.0) * 0.5 >= threshold)) {
                         var lmap4: LevelMap;
                         lmap4 = this.lmap;
-                        var wid2: Int;
-                        wid2 = lmap4.wid;
                         var var91: Int;
                         var91 = cx + w + cy * lmap4.wid;
                         var decoGrid2: Array<Int>;
@@ -2972,7 +2971,7 @@ class BiomeDisp extends LevelDisp {
                             }
                         }
                         var rng2: Rand;
-                        rng2 = this.rng;
+                        rng2 = self.rng;
                         var var139: Float;
                         var139 = (rng2.seed * 16807.0) % 2147483647.0;
                         rng2.seed = var139;

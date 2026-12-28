@@ -173,22 +173,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var middleM: Marker = var13.getMarker("CustomSpot", "middle", false);
         if (middleM != null) {
-            var var60: Room;
-            if (this._level == null) {
-                var60 = null;
-            } else {
-                var var62: LevelMap = (this._level == null ? null : this._level.map);
-                var60 = var62.getRoomAt(this.cx, this.cy);
-            }
-            var var68: Int = var60.x + middleM.cx;
-            var var70: Room;
-            if (this._level == null) {
-                var70 = null;
-            } else {
-                var var72: LevelMap = (this._level == null ? null : this._level.map);
-                var70 = var72.getRoomAt(this.cx, this.cy);
-            }
-            this.roomMiddle = new tool.CPoint(var68, var70.y + middleM.cy);
+            this.roomMiddle = new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + middleM.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + middleM.cy);
         }
         this.levelUpSteps.push({ curLB: 1, lifeStep: 0.8, cond: null });
         this.levelUpSteps.push({ curLB: 2, lifeStep: 0.45, cond: null });
@@ -248,140 +233,18 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.battleZoneGroundY = (var175.y + battleZone.cy + battleZone.height - 1 : Float);
         }
-        var var192: hl.NativeArray<String> = new hl.NativeArray<String>(5);
-        var langT: GetText = Lang.t;
-        var192[0] = GetText.inlineL113(langT, "DLCP_DOOKU_TAUNT_BOURVIL_1 || Dooku phase Up taunt vs Bourvil 1", null);
-        var langT2: GetText = Lang.t;
-        var192[1] = GetText.inlineL113(langT2, "DLCP_DOOKU_TAUNT_BOURVIL_2 || Dooku phase Up taunt vs Bourvil 2", null);
-        var langT3: GetText = Lang.t;
-        var192[2] = GetText.inlineL113(langT3, "DLCP_DOOKU_TAUNT_BOURVIL_3 || Dooku phase Up taunt vs Bourvil 3", null);
-        var langT4: GetText = Lang.t;
-        var192[3] = GetText.inlineL113(langT4, "DLCP_DOOKU_TAUNT_BOURVIL_4 || Dooku phase Up taunt vs Bourvil 4", null);
-        var langT5: GetText = Lang.t;
-        var192[4] = GetText.inlineL113(langT5, "DLCP_DOOKU_TAUNT_BOURVIL_5 || Dooku phase Up taunt vs Bourvil 5", null);
-        this.levelUptauntsBourvil = cast hl.types.ArrayObj.alloc(var192);
-        var var224: hl.NativeArray<String> = new hl.NativeArray<String>(2);
-        var langT6: GetText = Lang.t;
-        var224[0] = GetText.inlineL113(langT6, "DLCP_DOOKU_TAUNT_DOOKU_1 || Dooku phase Up taunt vs Dooku 1", null);
-        var langT7: GetText = Lang.t;
-        var224[1] = GetText.inlineL113(langT7, "DLCP_DOOKU_TAUNT_DOOKU_2 || Dooku phase Up taunt vs Dooku 2", null);
-        this.levelUptauntsDooku = cast hl.types.ArrayObj.alloc(var224);
-        var var240: hl.NativeArray<String> = new hl.NativeArray<String>(6);
-        var langT8: GetText = Lang.t;
-        var240[0] = GetText.inlineL113(langT8, "DLCP_DOOKU_TAUNT_1 || Dooku taunt 1", null);
-        var langT9: GetText = Lang.t;
-        var240[1] = GetText.inlineL113(langT9, "DLCP_DOOKU_TAUNT_2 || Dooku taunt 2", null);
-        var langT10: GetText = Lang.t;
-        var240[2] = GetText.inlineL113(langT10, "DLCP_DOOKU_TAUNT_3 || Dooku taunt 3", null);
-        var langT11: GetText = Lang.t;
-        var240[3] = GetText.inlineL113(langT11, "DLCP_DOOKU_TAUNT_4 || Dooku taunt 4", null);
-        var langT12: GetText = Lang.t;
-        var240[4] = GetText.inlineL113(langT12, "DLCP_DOOKU_TAUNT_5 || Dooku taunt 5", null);
-        var langT13: GetText = Lang.t;
-        var240[5] = GetText.inlineL113(langT13, "DLCP_DOOKU_TAUNT_6 || Dooku taunt 6", null);
-        this.levelUptaunts = cast hl.types.ArrayObj.alloc(var240);
-        var var280: hl.NativeArray<String> = new hl.NativeArray<String>(6);
-        var langT14: GetText = Lang.t;
-        var280[0] = GetText.inlineL113(langT14, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_1 || Dooku vs bourvil in combat taunt 1", null);
-        var langT15: GetText = Lang.t;
-        var280[1] = GetText.inlineL113(langT15, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_2 || Dooku vs bourvil in combat taunt 2", null);
-        var langT16: GetText = Lang.t;
-        var280[2] = GetText.inlineL113(langT16, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_3 || Dooku vs bourvil in combat taunt 3", null);
-        var langT17: GetText = Lang.t;
-        var280[3] = GetText.inlineL113(langT17, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_4 || Dooku vs bourvil in combat taunt 4", null);
-        var langT18: GetText = Lang.t;
-        var280[4] = GetText.inlineL113(langT18, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_5 || Dooku vs bourvil in combat taunt 5", null);
-        var langT19: GetText = Lang.t;
-        var280[5] = GetText.inlineL113(langT19, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_6 || Dooku vs bourvil in combat taunt 6", null);
-        this.inCombatTauntsBourvil = cast hl.types.ArrayObj.alloc(var280);
-        var var320: hl.NativeArray<String> = new hl.NativeArray<String>(6);
-        var langT20: GetText = Lang.t;
-        var320[0] = GetText.inlineL113(langT20, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_1 || Dooku vs Dooku in combat taunt 1", null);
-        var langT21: GetText = Lang.t;
-        var320[1] = GetText.inlineL113(langT21, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_2 || Dooku vs Dooku in combat taunt 2", null);
-        var langT22: GetText = Lang.t;
-        var320[2] = GetText.inlineL113(langT22, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_3 || Dooku vs Dooku in combat taunt 3", null);
-        var langT23: GetText = Lang.t;
-        var320[3] = GetText.inlineL113(langT23, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_4 || Dooku vs Dooku in combat taunt 4", null);
-        var langT24: GetText = Lang.t;
-        var320[4] = GetText.inlineL113(langT24, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_5 || Dooku vs Dooku in combat taunt 5", null);
-        var langT25: GetText = Lang.t;
-        var320[5] = GetText.inlineL113(langT25, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_6 || Dooku vs Dooku in combat taunt 6", null);
-        this.inCombatTauntsDooku = cast hl.types.ArrayObj.alloc(var320);
-        var var360: hl.NativeArray<String> = new hl.NativeArray<String>(6);
-        var langT26: GetText = Lang.t;
-        var360[0] = GetText.inlineL113(langT26, "DLCP_DOOKU_COMBAT_TAUNT_1 || Dooku vs any in combat taunt 1", null);
-        var langT27: GetText = Lang.t;
-        var360[1] = GetText.inlineL113(langT27, "DLCP_DOOKU_COMBAT_TAUNT_2 || Dooku vs any in combat taunt 2", null);
-        var langT28: GetText = Lang.t;
-        var360[2] = GetText.inlineL113(langT28, "DLCP_DOOKU_COMBAT_TAUNT_3 || Dooku vs any in combat taunt 3", null);
-        var langT29: GetText = Lang.t;
-        var360[3] = GetText.inlineL113(langT29, "DLCP_DOOKU_COMBAT_TAUNT_4 || Dooku vs any in combat taunt 4", null);
-        var langT30: GetText = Lang.t;
-        var360[4] = GetText.inlineL113(langT30, "DLCP_DOOKU_COMBAT_TAUNT_5 || Dooku vs any in combat taunt 5", null);
-        var langT31: GetText = Lang.t;
-        var360[5] = GetText.inlineL113(langT31, "DLCP_DOOKU_COMBAT_TAUNT_6 || Dooku vs any in combat taunt 6", null);
-        this.inCombatTaunts = cast hl.types.ArrayObj.alloc(var360);
-        var var400: hl.NativeArray<String> = new hl.NativeArray<String>(4);
-        var langT32: GetText = Lang.t;
-        var400[0] = GetText.inlineL113(langT32, "DLCP_DOOKU_HIT_CAT_1 || Dooku hit by cat reaction 1", null);
-        var langT33: GetText = Lang.t;
-        var400[1] = GetText.inlineL113(langT33, "DLCP_DOOKU_HIT_CAT_2 || Dooku hit by cat reaction 2", null);
-        var langT34: GetText = Lang.t;
-        var400[2] = GetText.inlineL113(langT34, "DLCP_DOOKU_HIT_CAT_3 || Dooku hit by cat reaction 3", null);
-        var langT35: GetText = Lang.t;
-        var400[3] = GetText.inlineL113(langT35, "DLCP_DOOKU_HIT_CAT_4 || Dooku hit by cat reaction 4", null);
-        this.hitByCatTaunts = cast hl.types.ArrayObj.alloc(var400);
-        var var428: hl.NativeArray<String> = new hl.NativeArray<String>(4);
-        var langT36: GetText = Lang.t;
-        var428[0] = GetText.inlineL113(langT36, "DLCP_DOOKU_HERO_USE_BAT_1 || Dooku vs hero use bat volley 1", null);
-        var langT37: GetText = Lang.t;
-        var428[1] = GetText.inlineL113(langT37, "DLCP_DOOKU_HERO_USE_BAT_2 || Dooku vs hero use bat volley 2", null);
-        var langT38: GetText = Lang.t;
-        var428[2] = GetText.inlineL113(langT38, "DLCP_DOOKU_HERO_USE_BAT_3 || Dooku vs hero use bat volley 3", null);
-        var langT39: GetText = Lang.t;
-        var428[3] = GetText.inlineL113(langT39, "DLCP_DOOKU_HERO_USE_BAT_4 || Dooku vs hero use bat volley 4", null);
-        this.playerUseBatVolleyTaunts = cast hl.types.ArrayObj.alloc(var428);
-        var var456: hl.NativeArray<String> = new hl.NativeArray<String>(4);
-        var langT40: GetText = Lang.t;
-        var456[0] = GetText.inlineL113(langT40, "DLCP_DOOKU_HIT_VK_BOURVIL_1 || Dooku hit by vampire killer as bourvil 1", null);
-        var langT41: GetText = Lang.t;
-        var456[1] = GetText.inlineL113(langT41, "DLCP_DOOKU_HIT_VK_BOURVIL_2 || Dooku hit by vampire killer as bourvil 2", null);
-        var langT42: GetText = Lang.t;
-        var456[2] = GetText.inlineL113(langT42, "DLCP_DOOKU_HIT_VK_BOURVIL_3 || Dooku hit by vampire killer as bourvil 3", null);
-        var langT43: GetText = Lang.t;
-        var456[3] = GetText.inlineL113(langT43, "DLCP_DOOKU_HIT_VK_BOURVIL_4 || Dooku hit by vampire killer as bourvil 4", null);
-        this.hitVampireKillerAsBourvilTaunts = cast hl.types.ArrayObj.alloc(var456);
-        var var484: hl.NativeArray<String> = new hl.NativeArray<String>(4);
-        var langT44: GetText = Lang.t;
-        var484[0] = GetText.inlineL113(langT44, "DLCP_DOOKU_HIT_VK_1 || Dooku hit by vampire killer as any 1", null);
-        var langT45: GetText = Lang.t;
-        var484[1] = GetText.inlineL113(langT45, "DLCP_DOOKU_HIT_VK_2 || Dooku hit by vampire killer as any 2", null);
-        var langT46: GetText = Lang.t;
-        var484[2] = GetText.inlineL113(langT46, "DLCP_DOOKU_HIT_VK_3 || Dooku hit by vampire killer as any 3", null);
-        var langT47: GetText = Lang.t;
-        var484[3] = GetText.inlineL113(langT47, "DLCP_DOOKU_HIT_VK_4 || Dooku hit by vampire killer as any 4", null);
-        this.hitVampireKillerAsAnyTaunts = cast hl.types.ArrayObj.alloc(var484);
-        var var512: hl.NativeArray<String> = new hl.NativeArray<String>(4);
-        var langT48: GetText = Lang.t;
-        var512[0] = GetText.inlineL113(langT48, "DLCP_DOOKU_BOURVIL_DEATH_1 || Dooku kill bourvil 1", null);
-        var langT49: GetText = Lang.t;
-        var512[1] = GetText.inlineL113(langT49, "DLCP_DOOKU_BOURVIL_DEATH_2 || Dooku kill bourvil 2", null);
-        var langT50: GetText = Lang.t;
-        var512[2] = GetText.inlineL113(langT50, "DLCP_DOOKU_BOURVIL_DEATH_3 || Dooku kill bourvil 3", null);
-        var langT51: GetText = Lang.t;
-        var512[3] = GetText.inlineL113(langT51, "DLCP_DOOKU_BOURVIL_DEATH_4 || Dooku kill bourvil 4", null);
-        this.deathTauntsBourvil = cast hl.types.ArrayObj.alloc(var512);
-        var var540: hl.NativeArray<String> = new hl.NativeArray<String>(4);
-        var langT52: GetText = Lang.t;
-        var540[0] = GetText.inlineL113(langT52, "DLCP_DOOKU_ALUCARD_DEATH_1 || Dooku kill ALUCARD 1", null);
-        var langT53: GetText = Lang.t;
-        var540[1] = GetText.inlineL113(langT53, "DLCP_DOOKU_ALUCARD_DEATH_2 || Dooku kill ALUCARD 2", null);
-        var langT54: GetText = Lang.t;
-        var540[2] = GetText.inlineL113(langT54, "DLCP_DOOKU_ALUCARD_DEATH_3 || Dooku kill ALUCARD 3", null);
-        var langT55: GetText = Lang.t;
-        var540[3] = GetText.inlineL113(langT55, "DLCP_DOOKU_ALUCARD_DEATH_4 || Dooku kill ALUCARD 4", null);
-        this.deathTauntsAlucard = cast hl.types.ArrayObj.alloc(var540);
+        this.levelUptauntsBourvil = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_BOURVIL_1 || Dooku phase Up taunt vs Bourvil 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_BOURVIL_2 || Dooku phase Up taunt vs Bourvil 2", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_BOURVIL_3 || Dooku phase Up taunt vs Bourvil 3", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_BOURVIL_4 || Dooku phase Up taunt vs Bourvil 4", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_BOURVIL_5 || Dooku phase Up taunt vs Bourvil 5", null)];
+        this.levelUptauntsDooku = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_DOOKU_1 || Dooku phase Up taunt vs Dooku 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_DOOKU_2 || Dooku phase Up taunt vs Dooku 2", null)];
+        this.levelUptaunts = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_1 || Dooku taunt 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_2 || Dooku taunt 2", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_3 || Dooku taunt 3", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_4 || Dooku taunt 4", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_5 || Dooku taunt 5", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_TAUNT_6 || Dooku taunt 6", null)];
+        this.inCombatTauntsBourvil = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_1 || Dooku vs bourvil in combat taunt 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_2 || Dooku vs bourvil in combat taunt 2", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_3 || Dooku vs bourvil in combat taunt 3", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_4 || Dooku vs bourvil in combat taunt 4", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_5 || Dooku vs bourvil in combat taunt 5", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_BOURVIL_TAUNT_6 || Dooku vs bourvil in combat taunt 6", null)];
+        this.inCombatTauntsDooku = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_1 || Dooku vs Dooku in combat taunt 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_2 || Dooku vs Dooku in combat taunt 2", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_3 || Dooku vs Dooku in combat taunt 3", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_4 || Dooku vs Dooku in combat taunt 4", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_5 || Dooku vs Dooku in combat taunt 5", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_DOOKU_TAUNT_6 || Dooku vs Dooku in combat taunt 6", null)];
+        this.inCombatTaunts = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_TAUNT_1 || Dooku vs any in combat taunt 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_TAUNT_2 || Dooku vs any in combat taunt 2", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_TAUNT_3 || Dooku vs any in combat taunt 3", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_TAUNT_4 || Dooku vs any in combat taunt 4", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_TAUNT_5 || Dooku vs any in combat taunt 5", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_COMBAT_TAUNT_6 || Dooku vs any in combat taunt 6", null)];
+        this.hitByCatTaunts = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_CAT_1 || Dooku hit by cat reaction 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_CAT_2 || Dooku hit by cat reaction 2", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_CAT_3 || Dooku hit by cat reaction 3", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_CAT_4 || Dooku hit by cat reaction 4", null)];
+        this.playerUseBatVolleyTaunts = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_HERO_USE_BAT_1 || Dooku vs hero use bat volley 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HERO_USE_BAT_2 || Dooku vs hero use bat volley 2", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HERO_USE_BAT_3 || Dooku vs hero use bat volley 3", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HERO_USE_BAT_4 || Dooku vs hero use bat volley 4", null)];
+        this.hitVampireKillerAsBourvilTaunts = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_VK_BOURVIL_1 || Dooku hit by vampire killer as bourvil 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_VK_BOURVIL_2 || Dooku hit by vampire killer as bourvil 2", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_VK_BOURVIL_3 || Dooku hit by vampire killer as bourvil 3", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_VK_BOURVIL_4 || Dooku hit by vampire killer as bourvil 4", null)];
+        this.hitVampireKillerAsAnyTaunts = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_VK_1 || Dooku hit by vampire killer as any 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_VK_2 || Dooku hit by vampire killer as any 2", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_VK_3 || Dooku hit by vampire killer as any 3", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_HIT_VK_4 || Dooku hit by vampire killer as any 4", null)];
+        this.deathTauntsBourvil = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_BOURVIL_DEATH_1 || Dooku kill bourvil 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_BOURVIL_DEATH_2 || Dooku kill bourvil 2", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_BOURVIL_DEATH_3 || Dooku kill bourvil 3", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_BOURVIL_DEATH_4 || Dooku kill bourvil 4", null)];
+        this.deathTauntsAlucard = [GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_DEATH_1 || Dooku kill ALUCARD 1", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_DEATH_2 || Dooku kill ALUCARD 2", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_DEATH_3 || Dooku kill ALUCARD 3", null), GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_DEATH_4 || Dooku kill ALUCARD 4", null)];
         this.lastAction = en.mob.boss.DookuAction.Teleport;
         this.nextAnticipatedAttack = en.mob.boss.DookuAction.ShootGrid;
         this.defeatAchievement = EAchievement.FIGHT_BEAT_DOOKU;
@@ -394,6 +257,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
     }
+
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);

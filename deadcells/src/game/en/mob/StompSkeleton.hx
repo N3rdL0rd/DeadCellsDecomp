@@ -190,14 +190,15 @@ class StompSkeleton extends en.Mob {
                             keepLeft = edgeL;
                         } else {
                             edgeL = false;
-                            keepLeft = false;
+                            keepLeft = edgeL;
                         }
                         if (edgeL) {
                             var fnL: (Float, Float, Dynamic) -> Void = this.shockWaveHit;
                             var xL: Float = (cxL + 0.5) * 24.0;
                             var yL: Float = (this.stompGroundY + 1) * 24;
                             var pL: Dynamic = this.hellStompInf.props.power2;
-                            this.delayer.addS(null, () -> fnL(xL, yL, pL), d * 0.05);
+                            var waveL = () -> fnL(xL, yL, pL);
+                            this.delayer.addS(null, waveL, d * 0.05);
                         }
                         var hitR: Bool;
                         if (keepRight) {
@@ -211,14 +212,15 @@ class StompSkeleton extends en.Mob {
                             keepRight = edgeR;
                         } else {
                             edgeR = false;
-                            keepRight = false;
+                            keepRight = edgeR;
                         }
                         if (edgeR) {
                             var fnR: (Float, Float, Dynamic) -> Void = this.shockWaveHit;
                             var xR: Float = (cxR + 0.5) * 24.0;
                             var yR: Float = (this.stompGroundY + 1) * 24;
                             var pR: Dynamic = this.hellStompInf.props.power2;
-                            this.delayer.addS(null, () -> fnR(xR, yR, pR), d * 0.05);
+                            var waveR = () -> fnR(xR, yR, pR);
+                            this.delayer.addS(null, waveR, d * 0.05);
                         }
                     }
                     this._level.viewport.shakeS(0.0, 1.5, 1.0);
@@ -244,19 +246,17 @@ class StompSkeleton extends en.Mob {
                 if (this.consecutiveStompCount > 0) {
                     var targetX: Float = this.stompGroundXStart * 24 + en.mob.StompSkeleton.STOMP_LEN * (en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS - this.consecutiveStompCount + 1) * this.dir;
                     var chargeY: Float = (this.stompGroundY - cast(this.hellStompInf.props.height, Float)) * 24.0;
-                    if (!(targetX < this.stompGroundXMin * 24) && !(this.stompGroundXMax * 24 < targetX)) {
+                    if (targetX < this.stompGroundXMin * 24 || this.stompGroundXMax * 24 < targetX) {
+                        this.stopHellStomp();
+                    } else {
                         this.moveTo(targetX, chargeY, 0.15);
                         var px: Float = (this.cx + this.xr) * 24.0;
                         var py: Float = (this.cy + this.yr) * 24.0;
-                        var ddx: Float = px - targetX;
-                        var ddy: Float = py - chargeY;
-                        if (Math.sqrt(ddx * ddx + ddy * ddy) < 2.0) {
+                        if (Math.sqrt((px - targetX) * (px - targetX) + (py - chargeY) * (py - chargeY)) < 2.0) {
                             this.stopMove();
                             this.cd._setF(144703488, 99999.0 * this.cd.baseFps, false);
                             super.setAffectS(63, 99999.0);
                         }
-                    } else {
-                        this.stopHellStomp();
                     }
                 } else {
                     this.stopHellStomp();

@@ -606,7 +606,8 @@ class MiniMap extends Process {
         var var64: Bool;
         if (iconId != null) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            var64 = !(iconId != null && 0 >= 0 && assetsGameElements.groups.exists(iconId) && (assetsGameElements.groups.get(iconId) : LibGroup).frames.length > 0);
+            var zero: Int = 0;
+            var64 = !(iconId != null && zero >= 0 && assetsGameElements.groups.exists(iconId) && (assetsGameElements.groups.get(iconId) : LibGroup).frames.length > zero);
         } else {
             var64 = false;
         }
@@ -620,7 +621,8 @@ class MiniMap extends Process {
         var isInfectedFood: Bool = Std.is(e, en.inter.ItemDrop) && (cast e : en.inter.ItemDrop).item.isHealing() && ((cast e : en.inter.ItemDrop).item.hasAffix("InfectedFood") || (cast e : en.inter.ItemDrop).item.hasAffix("CursedFood"));
         var isVisitedZDoor: Bool = Std.is(e, en.inter.ZDoor) && (cast e : en.inter.ZDoor).visited;
         var td: MMTracker = new MMTracker(e, null, ([] : Array<h2d.SpriteBatch.BatchElement>), cast(blink, Bool), null, null);
-        if (col != null) {
+        var hasCol: Bool = col != null;
+        if (hasCol) {
             td.dot = Assets.gameElements.be_get(this.sbGame, "miniMapDot");
             var dotT: h2d.Tile = td.dot.t;
             dotT.dx = -Std.int(0.5 * dotT.width);
@@ -629,15 +631,13 @@ class MiniMap extends Process {
             tdDot.scaleX = tdDot.scaleY = 2.0;
             var tdDot2: h2d.SpriteBatch.BatchElement = td.dot;
             var var97: Int = cast(col, Int);
-            var var102: Float = 16777215 >>> 16;
-            var var107: Float = var102 + ((((var97 >>> 16 : UInt))) - var102) * 1.0;
-            tdDot2.r = Std.int((var107 > 0.0 ? var107 + 0.5 : (var107 < 0.0 ? var107 - 0.5 : 0.0))) / 255.0;
-            var var121: Float = 16777215 >>> 8 & 255;
-            var var128: Float = var121 + ((((var97 >>> 8 & 255 : UInt))) - var121) * 1.0;
-            tdDot2.g = Std.int((var128 > 0.0 ? var128 + 0.5 : (var128 < 0.0 ? var128 - 0.5 : 0.0))) / 255.0;
-            var var140: Float = 16777215 & 255;
-            var var145: Float = var140 + (((var97 & 255 : UInt)) - var140) * 1.0;
-            tdDot2.b = Std.int((var145 > 0.0 ? var145 + 0.5 : (var145 < 0.0 ? var145 - 0.5 : 0.0))) / 255.0;
+            var rtChannelWeight27: Float = 1.0;
+            var var102: Float = (((16777215 : UInt) >>> 16) : UInt);
+            tdDot2.r = libs.MLib.round(var102 + (((var97 >>> 16) : UInt) - var102) * rtChannelWeight27) / 255.0;
+            var var121: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            tdDot2.g = libs.MLib.round(var121 + (((var97 >>> 8 & 255) : UInt) - var121) * rtChannelWeight27) / 255.0;
+            var var140: Float = (((16777215 : UInt) & 255) : UInt);
+            tdDot2.b = libs.MLib.round(var140 + (((var97 & 255) : UInt) - var140) * rtChannelWeight27) / 255.0;
         }
         var icon: h2d.SpriteBatch.BatchElement;
         if (iconId != null) {
@@ -651,24 +651,20 @@ class MiniMap extends Process {
                 icon.g = 0.5;
                 icon.b = 0.7;
             }
-            if (forcedIconColor != null) {
+            var hasIconColor: Bool = forcedIconColor != null;
+            if (hasIconColor) {
                 var var177: Int;
                 var177 = cast(forcedIconColor, Int);
                 var var182: Float;
-                var182 = 16777215 >>> 16;
-                var var188: Float;
-                var188 = var182 + (((var177 >>> 16)) - var182) * 1.0;
-                icon.r = Std.int((var188 > 0.0 ? var188 + 0.5 : (var188 < 0.0 ? var188 - 0.5 : 0.0))) / 255.0;
+                var rtChannelWeight53: Float = 1.0;
+                var182 = (((16777215 : UInt) >>> 16) : UInt);
+                icon.r = libs.MLib.round(var182 + (((var177 >>> 16) : UInt) - var182) * rtChannelWeight53) / 255.0;
                 var var203: Float;
-                var203 = 16777215 >>> 8 & 255;
-                var var211: Float;
-                var211 = var203 + (((var177 >>> 8 & 255)) - var203) * 1.0;
-                icon.g = Std.int((var211 > 0.0 ? var211 + 0.5 : (var211 < 0.0 ? var211 - 0.5 : 0.0))) / 255.0;
+                var203 = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                icon.g = libs.MLib.round(var203 + (((var177 >>> 8 & 255) : UInt) - var203) * rtChannelWeight53) / 255.0;
                 var var224: Float;
-                var224 = 16777215 & 255;
-                var var230: Float;
-                var230 = var224 + (((var177 & 255 : UInt)) - var224) * 1.0;
-                icon.b = Std.int((var230 > 0.0 ? var230 + 0.5 : (var230 < 0.0 ? var230 - 0.5 : 0.0))) / 255.0;
+                var224 = (((16777215 : UInt) & 255) : UInt);
+                icon.b = libs.MLib.round(var224 + (((var177 & 255) : UInt) - var224) * rtChannelWeight53) / 255.0;
             }
             td.icons.push(icon);
         }
@@ -4496,42 +4492,26 @@ class MiniMap extends Process {
         var fH: Float = this.innerHei / (this.minScale * this.get_pixelScale());
         var fX: Float = (this.level.map.wid - fW) * 0.5;
         var fY: Float = (this.level.map.hei - fH) * 0.5;
+        var maxX: Float = fX + fW;
+        var maxY: Float = fY + fH;
         var z: Float = Math.random() * 0.5;
-        var p: HParticle = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke", 0, (null : libs.heaps.slib.TileFlipMode))), fX + Math.random() * (fX + fW - fX), fY + Math.random() * (fY + fH - fY), false, null, null);
+        var p: HParticle = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke")), fX + Math.random() * (maxX - fX), fY + Math.random() * (maxY - fY), (null : { var __alloc: Int; }), null);
         var var65: Int = (Std.random(2) == 0 ? 1044884 : 7412698);
-        var var69: Float = 16777215 >>> 16;
-        var var75: Float = var69 + ((((var65 >>> 16 : UInt))) - var69) * 1.0;
-        p.r = Std.int((var75 > 0.0 ? var75 + 0.5 : (var75 < 0.0 ? var75 - 0.5 : 0.0))) / 255.0;
-        var var89: Float = 16777215 >>> 8 & 255;
-        var var96: Float = var89 + ((((var65 >>> 8 & 255 : UInt))) - var89) * 1.0;
-        p.g = Std.int((var96 > 0.0 ? var96 + 0.5 : (var96 < 0.0 ? var96 - 0.5 : 0.0))) / 255.0;
-        var var108: Float = 16777215 & 255;
-        var var113: Float = var108 + (((var65 & 255 : UInt)) - var108) * 1.0;
-        p.b = Std.int((var113 > 0.0 ? var113 + 0.5 : (var113 < 0.0 ? var113 - 0.5 : 0.0))) / 255.0;
+        p.colorize(var65);
         p.setFadeS((0.05 + Math.random() * 0.03) * (0.9 + 0.1 * z), 0.9, 3.0);
         p.rotation = Math.random() * 6.28;
-        var var143: Float = z * (0.4 + Math.random() * 0.09999999999999998);
-        p.scaleX = p.scaleY = 1.5 + var143;
+        p.scaleX = p.scaleY = 1.5 + (z * (0.4 + Math.random() * 0.09999999999999998));
         p.dx = (0.04 + Math.random() * 0.36000000000000004) * (Std.random(2) * 2 - 1) * (0.3 + 0.7 * z);
         p.dy = (0.9 + Math.random() * 0.6) * (Std.random(2) * 2 - 1) * (0.2 + 0.8 * z);
         p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
         p.set_lifeS(2.0 + Math.random() * 2.0);
         z = Math.random() * 0.5;
-        p = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke", 0, (null : libs.heaps.slib.TileFlipMode))), fX + Math.random() * (fX + fW - fX), fY + Math.random() * (fY + fH - fY), false, null, null);
+        p = this.bgPool.alloc(this.bgSb, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("fxLargeSmoke")), fX + Math.random() * (maxX - fX), fY + Math.random() * (maxY - fY), (null : { var __alloc: Int; }), null);
         var var224: Int = (Std.random(2) == 0 ? 1044884 : 7412698);
-        var var229: Float = 16777215 >>> 16;
-        var var235: Float = var229 + ((((var224 >>> 16 : UInt))) - var229) * 1.0;
-        p.r = Std.int((var235 > 0.0 ? var235 + 0.5 : (var235 < 0.0 ? var235 - 0.5 : 0.0))) / 255.0;
-        var var250: Float = 16777215 >>> 8 & 255;
-        var var258: Float = var250 + ((((var224 >>> 8 & 255 : UInt))) - var250) * 1.0;
-        p.g = Std.int((var258 > 0.0 ? var258 + 0.5 : (var258 < 0.0 ? var258 - 0.5 : 0.0))) / 255.0;
-        var var271: Float = 16777215 & 255;
-        var var277: Float = var271 + (((var224 & 255 : UInt)) - var271) * 1.0;
-        p.b = Std.int((var277 > 0.0 ? var277 + 0.5 : (var277 < 0.0 ? var277 - 0.5 : 0.0))) / 255.0;
+        p.colorize(var224);
         p.setFadeS((0.05 + Math.random() * 0.03) * (0.9 + 0.1 * z), 0.9, 3.0);
         p.rotation = Math.random() * 6.28;
-        var var308: Float = z * (0.4 + Math.random() * 0.09999999999999998);
-        p.scaleX = p.scaleY = 1.5 + var308;
+        p.scaleX = p.scaleY = 1.5 + (z * (0.4 + Math.random() * 0.09999999999999998));
         p.dx = (0.04 + Math.random() * 0.36000000000000004) * (Std.random(2) * 2 - 1) * (0.3 + 0.7 * z);
         p.dy = (0.9 + Math.random() * 0.6) * (Std.random(2) * 2 - 1) * (0.2 + 0.8 * z);
         p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;

@@ -41,28 +41,14 @@ class ItemAltar extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var33: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var item3: tool.InventItem;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var var127: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
         var var45: Bool;
-        var item5: tool.InventItem;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
         var var46: Bool;
-        var bmp: h2d.Bitmap;
-        var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
         var affix: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
-        var bmpTile: h2d.Tile;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var var4: Int = Const.DP_ROOM_BACK;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var var19: String = "atlas/gameElements_n.png";
         super.initSprite(assetsGameElements, "steleWeapon", 0.5, cast 1, var4, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
@@ -70,52 +56,42 @@ class ItemAltar extends en.Interactive {
         super.setGlowColor(6808827, 2847654, null, null);
         if (this.isEnabled) {
             var itemKind: tool.InventItemKind = this.item.kind;
+            var var19: String;
             switch (itemKind) {
                 case Weapon(var69):
-                    var33 = var69;
                     var19 = var69;
                 case Active(var70):
-                    var33 = var70;
                     var19 = var70;
                 case Talisman(var71):
-                    var33 = var71;
                     var19 = var71;
                 case BagItem(var72):
-                    var33 = var72;
                     var19 = var72;
                 case __D_Passive:
                     var19 = null;
                 case Consumable(var74):
-                    var33 = var74;
                     var19 = var74;
                 case PreciousLoot(var75):
-                    var33 = var75;
                     var19 = var75;
                 case Meta(var76):
-                    var33 = var76;
                     var19 = var76;
                 case Perk(var77):
-                    var33 = var77;
                     var19 = var77;
                 case Skin(var78):
-                    var33 = var78;
                     var19 = var78;
                 case Head(var79):
-                    var33 = var79;
                     var19 = var79;
                 case Aspect(var80):
-                    var33 = var80;
                     var19 = var80;
                 case BossRushStatueUnlock(var81):
-                    var33 = var81;
                     var19 = var81;
             }
             this.icon = Icon.createItemIcon(var19, null);
             this.icon.setCenterRatio(0.5, 0.5);
+            var var33: String;
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
-                dataItem = Data.item;
-                kind2 = item4.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind2: tool.InventItemKind = item4.kind;
                 switch (kind2) {
                     case Weapon(enumParam236):
                         var33 = enumParam236;
@@ -148,10 +124,10 @@ class ItemAltar extends en.Interactive {
             }
             var var100: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item4._itemData);
             if (var100.group != 4 && var100.group != 5 && var100.group != 6) {
-                item3 = this.item;
+                var item3: tool.InventItem = this.item;
                 if (item3._itemData == null) {
-                    dataItem2 = Data.item;
-                    kind3 = item3.kind;
+                    var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind3: tool.InventItemKind = item3.kind;
                     switch (kind3) {
                         case Weapon(enumParam248):
                             var33 = enumParam248;
@@ -188,10 +164,10 @@ class ItemAltar extends en.Interactive {
                 var45 = true;
             }
             if (!var45) {
-                item5 = this.item;
+                var item5: tool.InventItem = this.item;
                 if (item5._itemData == null) {
-                    dataItem3 = Data.item;
-                    kind4 = item5.kind;
+                    var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind4: tool.InventItemKind = item5.kind;
                     switch (kind4) {
                         case Weapon(enumParam260):
                             var33 = enumParam260;
@@ -227,7 +203,7 @@ class ItemAltar extends en.Interactive {
                 var46 = true;
             }
             if (var46) {
-                bmp = null;
+                var bmp: h2d.Bitmap = null;
                 if (this.item.hasAffix("QuadDamage")) {
                     bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectQuad"), null);
                 } else {
@@ -238,8 +214,7 @@ class ItemAltar extends en.Interactive {
                             bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectLeech"), null);
                         } else {
                             for (a in this.item.affixes) {
-                                dataAffix = Data.affix;
-                                byId2 = dataAffix.byId;
+                                var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                                 affix = dataAffix.byId.get(a);
                                 if (affix.group == 3 && !cast(affix.commonProps.isBadAffix, Bool)) {
                                     bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectStar"), null);
@@ -250,7 +225,7 @@ class ItemAltar extends en.Interactive {
                     }
                 }
                 if (bmp != null) {
-                    bmpTile = bmp.tile;
+                    var bmpTile: h2d.Tile = bmp.tile;
                     bmpTile.dx = -Std.int(0.0 * bmpTile.width);
                     bmpTile.dy = -Std.int(bmpTile.height);
                     bmp.posChanged = true;

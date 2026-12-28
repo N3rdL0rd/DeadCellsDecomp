@@ -168,6 +168,8 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var var82: Null<Int> = 0;
                 var var84: Null<Float> = 0.5;
                 var var86: Null<Float> = 0.5;
+                var rtSpriteSmooth16: Null<Bool> = null;
+                var rtSpriteParent16: h2d.Object<Dynamic> = null;
                 if (var86 == null) {
                     var86 = 0.0;
                 }
@@ -178,21 +180,22 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                     var82 = 0;
                 }
                 var hSprite3: HSprite = new HSprite(Assets.gameElements, "spikeBallBankMedium", var82);
-                if (null != null) {
-                    null.addChild(hSprite3);
+                if (rtSpriteParent16 != null) {
+                    rtSpriteParent16.addChild(hSprite3);
                 }
                 var pivot4: SpritePivot = hSprite3.pivot;
                 pivot4.centerFactorX = cast(var84, Float);
                 pivot4.centerFactorY = cast(var86, Float);
                 pivot4.usingFactor = true;
                 pivot4.isUndefined = false;
-                if (null != null) {
-                    hSprite3.smooth = null;
+                if (rtSpriteSmooth16 != null) {
+                    hSprite3.smooth = rtSpriteSmooth16;
                 }
                 this.ball = hSprite3;
                 var var105: Null<Int> = 0;
                 var var107: Null<Float> = 0.5;
                 var var109: Null<Float> = 0.5;
+                var rtSpriteSmooth42: Null<Bool> = null;
                 var ball3: h2d.Object<Dynamic> = this.ball;
                 if (var109 == null) {
                     var109 = 0.0;
@@ -212,13 +215,15 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 pivot5.centerFactorY = cast(var109, Float);
                 pivot5.usingFactor = true;
                 pivot5.isUndefined = false;
-                if (null != null) {
-                    hSprite4.smooth = null;
+                if (rtSpriteSmooth42 != null) {
+                    hSprite4.smooth = rtSpriteSmooth42;
                 }
             case 12:
                 var var129: Null<Int> = 0;
                 var var131: Null<Float> = 0.5;
                 var var133: Null<Float> = 0.5;
+                var rtSpriteSmooth67: Null<Bool> = null;
+                var rtSpriteParent67: h2d.Object<Dynamic> = null;
                 if (var133 == null) {
                     var133 = 0.0;
                 }
@@ -229,21 +234,22 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                     var129 = 0;
                 }
                 var hSprite5: HSprite = new HSprite(Assets.gameElements, "spikeBallBankBig", var129);
-                if (null != null) {
-                    null.addChild(hSprite5);
+                if (rtSpriteParent67 != null) {
+                    rtSpriteParent67.addChild(hSprite5);
                 }
                 var pivot6: SpritePivot = hSprite5.pivot;
                 pivot6.centerFactorX = cast(var131, Float);
                 pivot6.centerFactorY = cast(var133, Float);
                 pivot6.usingFactor = true;
                 pivot6.isUndefined = false;
-                if (null != null) {
-                    hSprite5.smooth = null;
+                if (rtSpriteSmooth67 != null) {
+                    hSprite5.smooth = rtSpriteSmooth67;
                 }
                 this.ball = hSprite5;
                 var var152: Null<Int> = 0;
                 var var154: Null<Float> = 0.5;
                 var var156: Null<Float> = 0.5;
+                var rtSpriteSmooth93: Null<Bool> = null;
                 var ball4: h2d.Object<Dynamic> = this.ball;
                 if (var156 == null) {
                     var156 = 0.0;
@@ -263,13 +269,15 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 pivot7.centerFactorY = cast(var156, Float);
                 pivot7.usingFactor = true;
                 pivot7.isUndefined = false;
-                if (null != null) {
-                    hSprite6.smooth = null;
+                if (rtSpriteSmooth93 != null) {
+                    hSprite6.smooth = rtSpriteSmooth93;
                 }
             default:
                 var var5: Null<Int> = 0;
                 var var6: Null<Float> = 0.5;
                 var var7: Null<Float> = 0.5;
+                var rtSpriteSmooth118: Null<Bool> = null;
+                var rtSpriteParent118: h2d.Object<Dynamic> = null;
                 if (var7 == null) {
                     var7 = 0.0;
                 }
@@ -280,21 +288,22 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                     var5 = 0;
                 }
                 var hSprite: HSprite = new HSprite(Assets.gameElements, "spikeBallBank", var5);
-                if (null != null) {
-                    null.addChild(hSprite);
+                if (rtSpriteParent118 != null) {
+                    rtSpriteParent118.addChild(hSprite);
                 }
                 var pivot2: SpritePivot = hSprite.pivot;
                 pivot2.centerFactorX = cast(var6, Float);
                 pivot2.centerFactorY = cast(var7, Float);
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
-                if (null != null) {
-                    hSprite.smooth = null;
+                if (rtSpriteSmooth118 != null) {
+                    hSprite.smooth = rtSpriteSmooth118;
                 }
                 this.ball = hSprite;
                 var var64: Null<Int> = 0;
                 var var66: Null<Float> = 0.5;
                 var var24: Null<Float> = 0.5;
+                var rtSpriteSmooth144: Null<Bool> = null;
                 var ball2: h2d.Object<Dynamic> = this.ball;
                 if (var24 == null) {
                     var24 = 0.0;
@@ -314,20 +323,18 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 pivot3.centerFactorY = cast(var24, Float);
                 pivot3.usingFactor = true;
                 pivot3.isUndefined = false;
-                if (null != null) {
-                    hSprite2.smooth = null;
+                if (rtSpriteSmooth144 != null) {
+                    hSprite2.smooth = rtSpriteSmooth144;
                 }
         }
-        var var33: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var33[0] = cast { inner: 6619114 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var33);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 6619114 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.ball.addShader(glowShader) : GlowKey);
         this._level.scroller.addChildAt(this.ball, this.curLayer);
         var ball5: HSprite = this.ball;
         var var184: Float = this.bRadius * 2.0;
         var ball6: HSprite = this.ball;
-        var var49: h2d.col.IPoint;
+        var offset: h2d.col.IPoint;
         if (!ball6.destroyed && ball6.lib != null && ball6.groupName != null && ball6.frameData != null) {
             var frameData2: FrameData = ball6.frameData;
             ball6.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -336,32 +343,36 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var49 = new h2d.col.IPoint();
-            if (!ball6.pivot.isUndefined && !ball6.pivot.usingFactor) {
-                var49.x = -Std.int(ball6.pivot.coordX + realX2);
-                var49.y = -Std.int(ball6.pivot.coordY + realY2);
+            offset = new h2d.col.IPoint();
+            var pivot1: SpritePivot = ball6.pivot;
+            if (!pivot1.isUndefined && !pivot1.usingFactor) {
+                offset.x = -Std.int(ball6.pivot.coordX + realX2);
+                offset.y = -Std.int(ball6.pivot.coordY + realY2);
             } else {
-                if (!ball6.pivot.isUndefined && ball6.pivot.usingFactor) {
-                    var49.x = -Std.int(realWid2 * ball6.pivot.centerFactorX + realX2);
-                    var49.y = -Std.int(realHei2 * ball6.pivot.centerFactorY + realY2);
+                var pivot2: SpritePivot = ball6.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
+                offset.x = -Std.int(realWid2 * ball6.pivot.centerFactorX + realX2);
+                offset.y = -Std.int(realHei2 * ball6.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = ball6.rawTile.width;
             var rawTileHeight: Float = ball6.rawTile.height;
-            var49 = new h2d.col.IPoint();
-            if (!ball6.pivot.isUndefined && !ball6.pivot.usingFactor) {
-                var49.x = -Std.int(ball6.pivot.coordX);
-                var49.y = -Std.int(ball6.pivot.coordY);
+            offset = new h2d.col.IPoint();
+            var pivot3: SpritePivot = ball6.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
+                offset.x = -Std.int(ball6.pivot.coordX);
+                offset.y = -Std.int(ball6.pivot.coordY);
             } else {
-                if (!ball6.pivot.isUndefined && ball6.pivot.usingFactor) {
-                    var49.x = -Std.int(rawTileWidth * ball6.pivot.centerFactorX);
-                    var49.y = -Std.int(rawTileHeight * ball6.pivot.centerFactorY);
+                var pivot4: SpritePivot = ball6.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
+                offset.x = -Std.int(rawTileWidth * ball6.pivot.centerFactorX);
+                offset.y = -Std.int(rawTileHeight * ball6.pivot.centerFactorY);
                 }
             }
         }
-        ball6.rawTile.dx = var49.x;
-        ball6.rawTile.dy = var49.y;
+        ball6.rawTile.dx = offset.x;
+        ball6.rawTile.dy = offset.y;
         var var262: Float = var184 / ball6.rawTile.width;
         ball5.posChanged = true;
         ball5.scaleX = var262;

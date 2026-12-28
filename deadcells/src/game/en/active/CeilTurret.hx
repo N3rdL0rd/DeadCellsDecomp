@@ -27,6 +27,7 @@ class CeilTurret extends en.active.Turret {
     public var balloons: Array<HSprite>;
 
     public function new(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem) {
+        var self = this;
         super(h, cx, cy, i);
         this.hei = 14.399999999999999;
         this.radius = 12.0;
@@ -39,21 +40,20 @@ class CeilTurret extends en.active.Turret {
         this.powerDistMul = 1.5;
         super.set_targetable(false);
         this.launchCy = cy;
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(cx, cy, Std.int(Std.int(cast 11) * 0.7)) : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var77 in 0...dhElementsCount) {
+        var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(cx, cy, Std.int(Std.int(cast 11) * 0.7)) : Array<h2d.col.IPoint>));
+        for (var77 in 0...dh.elementsCount) {
             var var132: Bool;
             if (!dh.all[var77].out) {
                 var item2: h2d.col.IPoint;
                 item2 = dh.all[var77].item;
-                var var23: LevelMap = (this._level == null ? null : this._level.map);
+                var var23: LevelMap = (self._level == null ? null : self._level.map);
                 var x2: Int;
                 x2 = item2.x;
                 var var88: Int;
                 var88 = item2.y - 1;
                 var var120: Bool;
                 if (var23.hasColl(x2, var88)) {
-                    var var28: LevelMap = (this._level == null ? null : this._level.map);
+                    var var28: LevelMap = (self._level == null ? null : self._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
@@ -64,7 +64,7 @@ class CeilTurret extends en.active.Turret {
                 }
                 var var35: Bool;
                 if (var120) {
-                    var var122: LevelMap = (this._level == null ? null : this._level.map);
+                    var var122: LevelMap = (self._level == null ? null : self._level.map);
                     var x4: Int;
                     x4 = item2.x;
                     var var127: Int;
@@ -81,13 +81,12 @@ class CeilTurret extends en.active.Turret {
                 dh.all[var77].out = true;
             }
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var142 in 0...dhElementsCount2) {
+        for (var142 in 0...dh.elementsCount) {
             var var160: Bool;
             if (!dh.all[var142].out) {
                 var item3: h2d.col.IPoint;
                 item3 = dh.all[var142].item;
-                var160 = !super.sightCheckCase(item3.x, item3.y, false, null) || cy < item3.y;
+                var160 = !self.sightCheckCase(item3.x, item3.y, (null : Null<Int>)) || cy < item3.y;
             } else {
                 var160 = false;
             }
@@ -97,9 +96,7 @@ class CeilTurret extends en.active.Turret {
         }
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56728) : Array<en.active.CeilTurret>)) {
             if (e != this && e.target != null) {
-                var dhElementsCount3: Int;
-                dhElementsCount3 = dh.elementsCount;
-                for (var178 in 0...dhElementsCount3) {
+                for (var178 in 0...dh.elementsCount) {
                     var var197: Bool;
                     if (!dh.all[var178].out) {
                         var item4: h2d.col.IPoint;
@@ -114,8 +111,7 @@ class CeilTurret extends en.active.Turret {
                 }
             }
         }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var206 in 0...dhElementsCount4) {
+        for (var206 in 0...dh.elementsCount) {
             var var224: Bool;
             if (!dh.all[var206].out) {
                 var var222: Float;
@@ -128,13 +124,12 @@ class CeilTurret extends en.active.Turret {
                 dh.all[var206].out = true;
             }
         }
-        var dhElementsCount5: Int = dh.elementsCount;
-        for (var233 in 0...dhElementsCount5) {
+        for (var233 in 0...dh.elementsCount) {
             if (!dh.all[var233].out) {
-                var var241: LevelMap = (this._level == null ? null : this._level.map);
+                var var241: LevelMap = (self._level == null ? null : self._level.map);
                 var var283: Bool;
                 if (!(var241.hasColl(cx - 1, cy))) {
-                    var var263: LevelMap = (this._level == null ? null : this._level.map);
+                    var var263: LevelMap = (self._level == null ? null : self._level.map);
                     var283 = var263.hasColl(cx + 1, cy);
                 } else {
                     var283 = true;
@@ -144,15 +139,14 @@ class CeilTurret extends en.active.Turret {
                 var286.score += (var283 ? -4.0 : 0.0);
             }
         }
-        var dhElementsCount6: Int = dh.elementsCount;
-        for (var294 in 0...dhElementsCount6) {
+        for (var294 in 0...dh.elementsCount) {
             if (!dh.all[var294].out) {
                 var item5: h2d.col.IPoint;
                 item5 = dh.all[var294].item;
                 var var311: Float;
-                var311 = this.cx + this.xr;
+                var311 = self.cx + self.xr;
                 var var318: Float;
-                var318 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                var318 = self.cy + self.yr - 0.020833333333333332 * self.hei;
                 var var322: Float;
                 var322 = item5.x + 0.5;
                 var var325: Float;
@@ -162,8 +156,7 @@ class CeilTurret extends en.active.Turret {
                 var328.score += -Math.sqrt((var311 - var322) * (var311 - var322) + (var318 - var325) * (var318 - var325));
             }
         }
-        var dhElementsCount7: Int = dh.elementsCount;
-        for (var341 in 0...dhElementsCount7) {
+        for (var341 in 0...dh.elementsCount) {
             if (!dh.all[var341].out) {
                 var var356: Int;
                 var356 = cx - (dh.all[var341].item : h2d.col.IPoint).x;
@@ -178,7 +171,7 @@ class CeilTurret extends en.active.Turret {
         }
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_ceillingturret_deploy.wav", hxd.res.Sound) : hxd.res.Sound), cx * 24, cy * 24, 0.6, null, null);
+        audioRecv.playEventAt(loader.loadCache("sfx/active/active_ceillingturret_deploy.wav", hxd.res.Sound), cx * 24, cy * 24, 0.6, null, null);
     }
 
     public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.CeilTurret {
@@ -264,10 +257,10 @@ class CeilTurret extends en.active.Turret {
         var item3: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var11: String = "";
+        var var11: String;
         super.initStats();
         if (this.floating) {
-            var shootCdS2: Float = this.shootCdS;
+            this.shootCdS *= cast(({
             if (this.item == null) {
                 var5 = null;
             } else {
@@ -307,7 +300,8 @@ class CeilTurret extends en.active.Turret {
                 }
                 var5 = (cast item3._itemData);
             }
-            this.shootCdS = shootCdS2 * cast(var5.props.debuff, Float);
+                var5;
+            }).props.debuff, Float);
         }
         super.clearActiveCells();
         Bresenham.iterateDisc(0, 0, this.rangeCase, function(x: Int, y: Int) {
@@ -339,25 +333,12 @@ class CeilTurret extends en.active.Turret {
 
     public override function shoot(e: Entity): Void {
         var var16: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var21: String;
         var var114: Float;
         var var226: String;
-        var var34: Array<Float>;
-        var var129: Float;
         var var135: Float;
-        var var140: Float;
-        var var152: Float;
         var var165: Float;
-        var var183: Float;
-        var var199: Float;
-        var var207: Float;
         var var44: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var var261: Float;
-        var pivot2: SpritePivot;
         var var54: LibGroup;
         var var314: LibGroup;
         var var57: FrameData;
@@ -370,8 +351,9 @@ class CeilTurret extends en.active.Turret {
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
-                dataItem = Data.item;
-                kind2 = item3.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var var21: String;
+                var kind2: tool.InventItemKind = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam394):
                         var21 = enumParam394;
@@ -405,6 +387,8 @@ class CeilTurret extends en.active.Turret {
             var16 = (cast item3._itemData);
         }
         var propsDps: Dynamic = var16.props.dps;
+        var var25: libs.Rand = null;
+        var var112: Bool = false;
         if (propsDps == null) {
             var114 = 0.0;
         } else {
@@ -414,57 +398,38 @@ class CeilTurret extends en.active.Turret {
                     var114 = cast(propsDps, Float);
                 case TBool:
                     var114 = (cast(propsDps, Bool) == true ? 1.0 : 0.0);
-                case TClass(var31):
-                    if (var31 != hl.types.ArrayBase) {
-                        if (var31 != String) {
-                            var114 = 0.0;
-                        } else {
-                            if (propsDps == null) {
-                                var226 = null;
-                            } else {
-                                var226 = Std.string(propsDps);
-                            }
-                            var21 = var226.substr(1, 999);
-                            var114 = cast(Std.parseInt("0x" + var21), Int);
-                        }
-                    } else {
-                        var34 = propsDps;
+                case TClass(Array):
+                    var var34: Array<Float> = propsDps;
                         if (var34.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var129 = var34[0];
-                                if (null == null) {
+                            if (var112 || Cdb.NO_RANDOM) {
+                                var114 = var34[0];
+                            } else {
+                                var var129: Float = var34[0];
+                                if (var25 == null) {
                                     var135 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var140 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var140;
-                                    var135 = 0.9 + ((Std.int(var140) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var135 = 0.9 + var25.rand() * 0.20000000000000007;
                                 }
-                                var152 = var129 * var135;
-                                if (Type.typeof(var34[0]) == Type.ValueType.TInt) {
-                                    var165 = Std.int((var152 > 0.0 ? var152 + 0.5 : (var152 < 0.0 ? var152 - 0.5 : 0.0)));
-                                } else {
-                                    var165 = var152;
-                                }
+                                var var152: Float = var129 * var135;
+                                var165 = (Type.typeof(var34[0]) == Type.ValueType.TInt ? Std.int((var152 > 0.0 ? var152 + 0.5 : (var152 < 0.0 ? var152 - 0.5 : 0.0))) : var152);
                                 var114 = var165;
-                            } else {
-                                var114 = var34[0];
                             }
                         } else {
-                            if (false) {
+                            if (var112) {
                                 var114 = (var34[0] + var34[1]) * 0.5;
                             } else {
-                                if (null == null) {
-                                    var183 = var34[0];
-                                    var114 = var183 + Math.random() * (var34[1] - var183);
+                                if (var25 == null) {
+                                    var var183: Float = var34[0];
+                                    var var189: Float = var34[1];
+                                    var114 = var183 + Math.random() * (var189 - var183);
                                 } else {
-                                    var199 = var34[0];
-                                    var207 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var207;
-                                    var114 = var199 + ((Std.int(var207) & 1073741823) : Int) % 10007 / 10007.0 * (var34[1] - var199);
+                                    var var199: Float = var34[0];
+                                    var114 = var199 + var25.rand() * (var34[1] - var199);
                                 }
                             }
                         }
-                    }
+                case TClass(String):
+                    var114 = cast(Std.parseInt("0x" + (propsDps == null ? null : Std.string(propsDps)).substr(1, 999)), Int);
                 default:
                     var114 = 0.0;
             }
@@ -474,8 +439,9 @@ class CeilTurret extends en.active.Turret {
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
-                dataItem2 = Data.item;
-                kind3 = item4.kind;
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var var21: String;
+                var kind3: tool.InventItemKind = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam406):
                         var21 = enumParam406;
@@ -510,60 +476,45 @@ class CeilTurret extends en.active.Turret {
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, var114 * cast(var44.props.effectCD, Float));
         atk.breachBonus = -1.0;
-        if (e == null) {
-            var261 = 0.0;
-        } else {
-            var261 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX());
-        }
-        var b: en.Bullet = new en.Bullet(this, atk, var261, 1.0, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this, atk, (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), 1.0, "smallArrow");
         b.init();
         var bSpr: HSprite = b.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var rtVisualLibrary160:SpriteLib = null;
+        var rtVisualFrame160:Int = 0;
+        if (rtVisualLibrary160 != null) {
+            if (rtVisualLibrary160.pages == null || rtVisualLibrary160.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (bSpr.allocated && bSpr.lib != null) {
                 bSpr.lib.removeChild(bSpr);
             }
-            bSpr.lib = null;
+            bSpr.lib = rtVisualLibrary160;
             if (bSpr.allocated) {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
-                pivot2 = bSpr.pivot;
+                var pivot2: SpritePivot = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
             }
         }
-        if (bSpr.groupName != "organicArrow") {
+        if ("organicArrow" != bSpr.groupName) {
             bSpr.groupName = "organicArrow";
         }
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            if (groupName2 == null) {
-                var54 = lib3.currentGroup;
-            } else {
-                var54 = lib3.groups.get(groupName2);
-            }
+            var54 = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = var54;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            if (groupName3 == null) {
-                var314 = lib2.currentGroup;
-            } else {
-                var314 = lib2.groups.get(groupName3);
-            }
-            if (var314 == null) {
-                var57 = null;
-            } else {
-                var57 = var314.frames[0];
-            }
+            var314 = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var57 = (var314 == null ? null : var314.frames[rtVisualFrame160]);
             bSpr.frameData = var57;
             if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${0})';
+                throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame160})';
             }
             if (bSpr.rawTile == null) {
                 bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
@@ -574,7 +525,7 @@ class CeilTurret extends en.active.Turret {
                 bSpr.onPageChange();
             }
             bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(0);
+            bSpr.setFrame(rtVisualFrame160);
         } else {
             bSpr.setEmptyTexture();
         }
@@ -582,15 +533,7 @@ class CeilTurret extends en.active.Turret {
         b.maxDist = this.rangeCase * 1.3 * 24.0;
         b.tail = en.BulletTail.Line(4370515, 0.5, null);
         b.beforeHit = (e, atk) -> atk.setTag(2, e.affects[90].length > 0);
-        var fx2: Fx = this._level.fx;
-        var shootX: Float = this.get_shootX();
-        var shootY: Float = this.get_shootY();
-        if (e == null) {
-            var364 = 0.0;
-        } else {
-            var364 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX());
-        }
-        fx2.shoot(shootX, shootY, var364, b.getTailColor());
+        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), b.getTailColor());
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_ceillingturret_shot.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5, null, null);
@@ -692,7 +635,6 @@ class CeilTurret extends en.active.Turret {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var20: String;
-        var e: HSprite;
         super.cancelVelocities();
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(413138944, 0.7 * this.cd.baseFps, false);
@@ -739,154 +681,168 @@ class CeilTurret extends en.active.Turret {
             var15 = (cast item3._itemData);
         }
         cd3._setF(-1881145344, cast(var15.props.duration, Float) * cd4.baseFps, false);
-        var e: HSprite;
-        for (e_it in this.balloons) {
-            e = e_it;
+        for (e in this.balloons) {
             if (e != null && e.parent != null) {
                 e.parent.removeChild(e);
             }
         }
         this.balloons = ([] : Array<HSprite>);
-        var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements.groups.exists("ceilTurretBalloon") || (assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "ceilTurretBalloon";
+        {
+            var assetsGameElements: SpriteLib = Assets.gameElements;
+            var rtSpriteRandom61: ((Int) -> Int) = null;
+            var rtSpriteParent71: h2d.Object<Dynamic> = null;
+            var rtSpriteZero61: Int = 0;
+            if (rtSpriteZero61 < 0 || !assetsGameElements.groups.exists("ceilTurretBalloon") || rtSpriteZero61 >= (assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
+                throw "Unknown group " + "ceilTurretBalloon";
+            }
+            var var34: ((Int) -> Int) = (rtSpriteRandom61 == null ? Std.random : rtSpriteRandom61);
+            var var35: Null<Int> = var34((assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
+            var rtSpriteSmooth71: Null<Bool> = null;
+            if (var35 == null) {
+                var35 = 0;
+            }
+            var e: HSprite = new HSprite(assetsGameElements, "ceilTurretBalloon", var35);
+            if (rtSpriteParent71 != null) {
+                rtSpriteParent71.addChild(e);
+            }
+            var ePivot: SpritePivot = e.pivot;
+            ePivot.centerFactorX = 0.0;
+            ePivot.centerFactorY = 0.0;
+            ePivot.usingFactor = true;
+            ePivot.isUndefined = false;
+            if (rtSpriteSmooth71 != null) {
+                e.smooth = rtSpriteSmooth71;
+            }
+            this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
+            this.balloons.push(e);
+            var ePivot2: SpritePivot = e.pivot;
+            ePivot2.centerFactorX = 0.5;
+            ePivot2.centerFactorY = 1.0;
+            ePivot2.usingFactor = true;
+            ePivot2.isUndefined = false;
+            var var150: Float = 0.6 + Math.random() * 0.20000000000000007;
+            e.posChanged = true;
+            e.scaleX = var150;
+            e.posChanged = true;
+            e.scaleY = var150;
         }
-        var var34: ((Int) -> Int) = (null == null ? Std.random : null);
-        var var24: Int = (assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length;
-        var24 = var34(var24);
-        var var35: Null<Int> = var24;
-        if (var35 == null) {
-            var35 = 0;
+        {
+            var assetsGameElements2: SpriteLib = Assets.gameElements;
+            var rtSpriteRandom96: ((Int) -> Int) = null;
+            var rtSpriteParent106: h2d.Object<Dynamic> = null;
+            var rtSpriteZero96: Int = 0;
+            if (rtSpriteZero96 < 0 || !assetsGameElements2.groups.exists("ceilTurretBalloon") || rtSpriteZero96 >= (assetsGameElements2.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
+                throw "Unknown group " + "ceilTurretBalloon";
+            }
+            var var169: ((Int) -> Int) = (rtSpriteRandom96 == null ? Std.random : rtSpriteRandom96);
+            var var175: Null<Int> = var169((assetsGameElements2.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
+            var rtSpriteSmooth106: Null<Bool> = null;
+            if (var175 == null) {
+                var175 = 0;
+            }
+            var e: HSprite = new HSprite(assetsGameElements2, "ceilTurretBalloon", var175);
+            if (rtSpriteParent106 != null) {
+                rtSpriteParent106.addChild(e);
+            }
+            var ePivot: SpritePivot = e.pivot;
+            ePivot.centerFactorX = 0.0;
+            ePivot.centerFactorY = 0.0;
+            ePivot.usingFactor = true;
+            ePivot.isUndefined = false;
+            if (rtSpriteSmooth106 != null) {
+                e.smooth = rtSpriteSmooth106;
+            }
+            this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
+            this.balloons.push(e);
+            var ePivot2: SpritePivot = e.pivot;
+            ePivot2.centerFactorX = 0.5;
+            ePivot2.centerFactorY = 1.0;
+            ePivot2.usingFactor = true;
+            ePivot2.isUndefined = false;
+            var var199: Float = 0.9 + Math.random() * 0.09999999999999998;
+            e.posChanged = true;
+            e.scaleX = var199;
+            e.posChanged = true;
+            e.scaleY = var199;
         }
-        e = new HSprite(assetsGameElements, "ceilTurretBalloon", var35);
-        if (null != null) {
-            null.addChild(e);
+        {
+            var assetsGameElements3: SpriteLib = Assets.gameElements;
+            var rtSpriteRandom131: ((Int) -> Int) = null;
+            var rtSpriteParent141: h2d.Object<Dynamic> = null;
+            var rtSpriteZero131: Int = 0;
+            if (rtSpriteZero131 < 0 || !assetsGameElements3.groups.exists("ceilTurretBalloon") || rtSpriteZero131 >= (assetsGameElements3.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
+                throw "Unknown group " + "ceilTurretBalloon";
+            }
+            var var218: ((Int) -> Int) = (rtSpriteRandom131 == null ? Std.random : rtSpriteRandom131);
+            var var224: Null<Int> = var218((assetsGameElements3.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
+            var rtSpriteSmooth141: Null<Bool> = null;
+            if (var224 == null) {
+                var224 = 0;
+            }
+            var e: HSprite = new HSprite(assetsGameElements3, "ceilTurretBalloon", var224);
+            if (rtSpriteParent141 != null) {
+                rtSpriteParent141.addChild(e);
+            }
+            var ePivot: SpritePivot = e.pivot;
+            ePivot.centerFactorX = 0.0;
+            ePivot.centerFactorY = 0.0;
+            ePivot.usingFactor = true;
+            ePivot.isUndefined = false;
+            if (rtSpriteSmooth141 != null) {
+                e.smooth = rtSpriteSmooth141;
+            }
+            this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
+            this.balloons.push(e);
+            var ePivot2: SpritePivot = e.pivot;
+            ePivot2.centerFactorX = 0.5;
+            ePivot2.centerFactorY = 1.0;
+            ePivot2.usingFactor = true;
+            ePivot2.isUndefined = false;
+            var var248: Float = 0.9 + Math.random() * 0.09999999999999998;
+            e.posChanged = true;
+            e.scaleX = var248;
+            e.posChanged = true;
+            e.scaleY = var248;
         }
-        var ePivot: SpritePivot = e.pivot;
-        ePivot.centerFactorX = 0.0;
-        ePivot.centerFactorY = 0.0;
-        ePivot.usingFactor = true;
-        ePivot.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
+        {
+            var assetsGameElements4: SpriteLib = Assets.gameElements;
+            var rtSpriteRandom166: ((Int) -> Int) = null;
+            var rtSpriteParent176: h2d.Object<Dynamic> = null;
+            var rtSpriteZero166: Int = 0;
+            if (rtSpriteZero166 < 0 || !assetsGameElements4.groups.exists("ceilTurretBalloon") || rtSpriteZero166 >= (assetsGameElements4.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
+                throw "Unknown group " + "ceilTurretBalloon";
+            }
+            var var267: ((Int) -> Int) = (rtSpriteRandom166 == null ? Std.random : rtSpriteRandom166);
+            var var273: Null<Int> = var267((assetsGameElements4.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
+            var rtSpriteSmooth176: Null<Bool> = null;
+            if (var273 == null) {
+                var273 = 0;
+            }
+            var e: HSprite = new HSprite(assetsGameElements4, "ceilTurretBalloon", var273);
+            if (rtSpriteParent176 != null) {
+                rtSpriteParent176.addChild(e);
+            }
+            var ePivot3: SpritePivot = e.pivot;
+            ePivot3.centerFactorX = 0.0;
+            ePivot3.centerFactorY = 0.0;
+            ePivot3.usingFactor = true;
+            ePivot3.isUndefined = false;
+            if (rtSpriteSmooth176 != null) {
+                e.smooth = rtSpriteSmooth176;
+            }
+            this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
+            this.balloons.push(e);
+            var ePivot4: SpritePivot = e.pivot;
+            ePivot4.centerFactorX = 0.5;
+            ePivot4.centerFactorY = 1.0;
+            ePivot4.usingFactor = true;
+            ePivot4.isUndefined = false;
+            var var299: Float = 0.6 + Math.random() * 0.20000000000000007;
+            e.posChanged = true;
+            e.scaleX = var299;
+            e.posChanged = true;
+            e.scaleY = var299;
         }
-        this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
-        this.balloons.push(e);
-        var ePivot2: SpritePivot = e.pivot;
-        ePivot2.centerFactorX = 0.5;
-        ePivot2.centerFactorY = 1.0;
-        ePivot2.usingFactor = true;
-        ePivot2.isUndefined = false;
-        var var150: Float = 0.6 + Math.random() * 0.20000000000000007;
-        e.posChanged = true;
-        e.scaleX = var150;
-        e.posChanged = true;
-        e.scaleY = var150;
-        var assetsGameElements2: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements2.groups.exists("ceilTurretBalloon") || (assetsGameElements2.groups.get("ceilTurretBalloon") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "ceilTurretBalloon";
-        }
-        var var169: ((Int) -> Int) = (null == null ? Std.random : null);
-        var var25: Int = (assetsGameElements2.groups.get("ceilTurretBalloon") : LibGroup).frames.length;
-        var25 = var169(var25);
-        var var175: Null<Int> = var25;
-        if (var175 == null) {
-            var175 = 0;
-        }
-        var e1: HSprite = new HSprite(assetsGameElements2, "ceilTurretBalloon", var175);
-        if (null != null) {
-            null.addChild(e1);
-        }
-        var e1Pivot: SpritePivot = e1.pivot;
-        e1Pivot.centerFactorX = 0.0;
-        e1Pivot.centerFactorY = 0.0;
-        e1Pivot.usingFactor = true;
-        e1Pivot.isUndefined = false;
-        if (null != null) {
-            e1.smooth = null;
-        }
-        this._level.scroller.addChildAt(e1, Const.DP_ROOM_FRONT_HERO);
-        this.balloons.push(e1);
-        var e1Pivot2: SpritePivot = e1.pivot;
-        e1Pivot2.centerFactorX = 0.5;
-        e1Pivot2.centerFactorY = 1.0;
-        e1Pivot2.usingFactor = true;
-        e1Pivot2.isUndefined = false;
-        var var199: Float = 0.9 + Math.random() * 0.09999999999999998;
-        e1.posChanged = true;
-        e1.scaleX = var199;
-        e1.posChanged = true;
-        e1.scaleY = var199;
-        var assetsGameElements3: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements3.groups.exists("ceilTurretBalloon") || (assetsGameElements3.groups.get("ceilTurretBalloon") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "ceilTurretBalloon";
-        }
-        var var218: ((Int) -> Int) = (null == null ? Std.random : null);
-        var var44: Int = (assetsGameElements3.groups.get("ceilTurretBalloon") : LibGroup).frames.length;
-        var44 = var218(var44);
-        var var224: Null<Int> = var44;
-        if (var224 == null) {
-            var224 = 0;
-        }
-        var e11: HSprite = new HSprite(assetsGameElements3, "ceilTurretBalloon", var224);
-        if (null != null) {
-            null.addChild(e11);
-        }
-        var e11Pivot: SpritePivot = e11.pivot;
-        e11Pivot.centerFactorX = 0.0;
-        e11Pivot.centerFactorY = 0.0;
-        e11Pivot.usingFactor = true;
-        e11Pivot.isUndefined = false;
-        if (null != null) {
-            e11.smooth = null;
-        }
-        this._level.scroller.addChildAt(e11, Const.DP_ROOM_FRONT_HERO);
-        this.balloons.push(e11);
-        var e11Pivot2: SpritePivot = e11.pivot;
-        e11Pivot2.centerFactorX = 0.5;
-        e11Pivot2.centerFactorY = 1.0;
-        e11Pivot2.usingFactor = true;
-        e11Pivot2.isUndefined = false;
-        var var248: Float = 0.9 + Math.random() * 0.09999999999999998;
-        e11.posChanged = true;
-        e11.scaleX = var248;
-        e11.posChanged = true;
-        e11.scaleY = var248;
-        var assetsGameElements4: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements4.groups.exists("ceilTurretBalloon") || (assetsGameElements4.groups.get("ceilTurretBalloon") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "ceilTurretBalloon";
-        }
-        var var267: ((Int) -> Int) = (null == null ? Std.random : null);
-        var var45: Int = (assetsGameElements4.groups.get("ceilTurretBalloon") : LibGroup).frames.length;
-        var45 = var267(var45);
-        var var273: Null<Int> = var45;
-        if (var273 == null) {
-            var273 = 0;
-        }
-        e = new HSprite(assetsGameElements4, "ceilTurretBalloon", var273);
-        if (null != null) {
-            null.addChild(e);
-        }
-        var ePivot3: SpritePivot = e.pivot;
-        ePivot3.centerFactorX = 0.0;
-        ePivot3.centerFactorY = 0.0;
-        ePivot3.usingFactor = true;
-        ePivot3.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
-        }
-        this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
-        this.balloons.push(e);
-        var ePivot4: SpritePivot = e.pivot;
-        ePivot4.centerFactorX = 0.5;
-        ePivot4.centerFactorY = 1.0;
-        ePivot4.usingFactor = true;
-        ePivot4.isUndefined = false;
-        var var299: Float = 0.6 + Math.random() * 0.20000000000000007;
-        e.posChanged = true;
-        e.scaleX = var299;
-        e.posChanged = true;
-        e.scaleY = var299;
         this.initStats();
     }
 

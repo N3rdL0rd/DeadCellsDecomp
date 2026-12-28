@@ -117,26 +117,17 @@ class Magnet extends en.Interactive {
             if (Std.is(e, en.Mob) && e._team != this._level.teamMob) {
                 continue;
             }
-            var var20: Float;
             var var25: Bool;
             if (e.canBeHitBy(this)) {
                 var var17: Float;
                 if (e == null) {
                     var17 = 99999.0;
                 } else {
-                    var var49: Float;
-                    var49 = (this.cx + this.xr) * 24.0;
-                    var var53: Float;
-                    var53 = (this.cy + this.yr) * 24.0;
-                    var20 = this.hei;
-                    var var54: Float;
-                    var54 = var53 - this.hei * 0.5;
-                    var20 = e.cx;
-                    var20 += e.xr;
-                    var20 *= 24.0;
-                    var var65: Float;
-                    var65 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    var17 = Math.sqrt((var49 - var20) * (var49 - var20) + (var54 - var65) * (var54 - var65));
+                    var x1: Float = (this.cx + this.xr) * 24.0;
+                    var y1: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var x2: Float = (e.cx + e.xr) * 24.0;
+                    var y2: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var17 = Math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
                 }
                 var25 = var17 <= this.radius;
             } else {
@@ -145,89 +136,9 @@ class Magnet extends en.Interactive {
             if (var25) {
                 var p: Float;
                 p = pow_ * (0.7 / e.frict);
-                var var85: Float;
-                var85 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var var88: Float;
-                var88 = e.cy + e.yr;
-                var20 = e.hei;
-                var var92: Float;
-                var92 = var85 - (var88 * 24.0 - e.hei * 0.5);
-                var var95: Float;
-                var95 = this.cx + this.xr;
-                var20 = e.cx;
-                var20 += e.xr;
-                var20 *= 24.0;
-                var a: Float;
-                a = Math.atan2(var92, var95 * 24.0 - var20);
+                var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
                 var var35: Bool;
-                if (e._level != null) {
-                    var var26: LevelMap;
-                    if (e._level == null) {
-                        var26 = null;
-                    } else {
-                        var26 = e._level.map;
-                    }
-                    if (var26 != null) {
-                        var var105: LevelMap;
-                        if (e._level == null) {
-                            var105 = null;
-                        } else {
-                            var105 = e._level.map;
-                        }
-                        var eCx: Int;
-                        eCx = e.cx;
-                        var var109: Int;
-                        var109 = e.cy + 1;
-                        var var136: LevelMap;
-                        var var138: Int;
-                        var var139: Int;
-                        if (var105.hasColl(eCx, var109)) {
-                            var eYr: Float;
-                            eYr = e.yr;
-                            var var29: LevelMap;
-                            if (e._level == null) {
-                                var29 = null;
-                            } else {
-                                var29 = e._level.map;
-                            }
-                            var20 = e.xr;
-                            var20 = var29.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                            if (eYr >= var20 && e.dy == 0.0) {
-                                var35 = true;
-                            } else {
-                                if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                    if (e._level == null) {
-                                        var136 = null;
-                                    } else {
-                                        var136 = e._level.map;
-                                    }
-                                    var138 = e.cx;
-                                    var139 = e.cy;
-                                    var35 = var138 >= 0 && var138 < var136.wid && var139 >= 0 && var139 < var136.hei && var136.collisions[var138 + var139 * var136.wid] & 512 != 0;
-                                } else {
-                                    var35 = false;
-                                }
-                            }
-                        } else {
-                            if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                if (e._level == null) {
-                                    var136 = null;
-                                } else {
-                                    var136 = e._level.map;
-                                }
-                                var138 = e.cx;
-                                var139 = e.cy;
-                                var35 = var138 >= 0 && var138 < var136.wid && var139 >= 0 && var139 < var136.hei && var136.collisions[var138 + var139 * var136.wid] & 512 != 0;
-                            } else {
-                                var35 = false;
-                            }
-                        }
-                    } else {
-                        var35 = false;
-                    }
-                } else {
-                    var35 = false;
-                }
+                var35 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (var35) {
                     var var155: Float;
                     var155 = Math.cos(a) * p;
@@ -241,16 +152,8 @@ class Magnet extends en.Interactive {
                 }
                 var35 = Std.is(e, en.Grenade);
                 if (var35 && !Std.is(e, en.gr.RepeledGrenade) && e._team == this._level.teamMob) {
-                    var var173: Float;
-                    var173 = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-                    var var41: en.Grenade;
-                    var41 = (cast e : en.Grenade);
-                    var item2: tool.InventItem;
-                    item2 = this.item;
-                    var var174: Int;
-                    var174 = Std.int(var173);
-                    var35 = false;
-                    for (g in var41.counter(item2, var174, false)) {
+                    var tier: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
+                    for (g in (cast e : en.Grenade).counter(this.item, Std.int(tier), false)) {
                         g.cancelVelocities();
                     }
                 }

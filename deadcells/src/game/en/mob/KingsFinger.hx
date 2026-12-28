@@ -477,12 +477,12 @@ class KingsFinger extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760)) {
-            inf = super.getOldSkillInfos("shieldCharge");
+            var inf = super.getOldSkillInfos("shieldCharge");
             super.removeAllAffects(15);
             if (this.delayedVolte == null) {
                 var var9: LevelMap = (this._level == null ? null : this._level.map);
+                var spotK: Int = 17;
                 var var64: Int;
                 var64 = this.cx + this.dir + this.cy * var9.wid;
                 var var16: Bool;
@@ -491,12 +491,12 @@ class KingsFinger extends en.Mob {
                 } else {
                     var var17: SpotFlags;
                     var17 = var9.fastSpots[var64];
-                    var spotK: Int = 17;
                     if (var17 != null && (spotK > 31 ? var17.high : var17.low) & 1 << spotK != 0) { var16 = true; } else { var16 = false; }
                 }
                 var var22: Bool;
                 if (!var16) {
                     var var14: LevelMap = (this._level == null ? null : this._level.map);
+                    var spotK2: Int = 17;
                     var var83: Int;
                     var83 = this.cx + this.dir * 2 + this.cy * var14.wid;
                     if (var83 >= var14.fastSpots.length) {
@@ -504,7 +504,6 @@ class KingsFinger extends en.Mob {
                     } else {
                         var var88: SpotFlags;
                         var88 = var14.fastSpots[var83];
-                        var spotK2: Int = 17;
                         if (var88 != null && (spotK2 > 31 ? var88.high : var88.low) & 1 << spotK2 != 0) { var22 = true; } else { var22 = false; }
                     }
                 } else {
@@ -513,6 +512,7 @@ class KingsFinger extends en.Mob {
                 var var23: Bool;
                 if (!var22) {
                     var var98: LevelMap = (this._level == null ? null : this._level.map);
+                    var spotK3: Int = 17;
                     var var109: Int;
                     var109 = this.cx + this.dir + (this.cy - 1) * var98.wid;
                     if (var109 >= var98.fastSpots.length) {
@@ -520,7 +520,6 @@ class KingsFinger extends en.Mob {
                     } else {
                         var var114: SpotFlags;
                         var114 = var98.fastSpots[var109];
-                        var spotK3: Int = 17;
                         if (var114 != null && (spotK3 > 31 ? var114.high : var114.low) & 1 << spotK3 != 0) { var23 = true; } else { var23 = false; }
                     }
                 } else {
@@ -529,6 +528,7 @@ class KingsFinger extends en.Mob {
                 var var24: Bool;
                 if (!var23) {
                     var var124: LevelMap = (this._level == null ? null : this._level.map);
+                    var spotK4: Int = 17;
                     var var137: Int;
                     var137 = this.cx + this.dir * 2 + (this.cy - 1) * var124.wid;
                     if (var137 >= var124.fastSpots.length) {
@@ -536,7 +536,6 @@ class KingsFinger extends en.Mob {
                     } else {
                         var var142: SpotFlags;
                         var142 = var124.fastSpots[var137];
-                        var spotK4: Int = 17;
                         if (var142 != null && (spotK4 > 31 ? var142.high : var142.low) & 1 << spotK4 != 0) { var24 = true; } else { var24 = false; }
                     }
                 } else {
@@ -582,7 +581,7 @@ class KingsFinger extends en.Mob {
                 if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
                     var dir2: Int;
                     dir2 = this.dir;
-                    var var200: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var var200: Int = (e1 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1));
                     if (dir2 == var200) {
                         var var223: Float;
                         var223 = (this.cx + this.xr) * 24.0 - (e1.cx + e1.xr) * 24.0;
@@ -593,8 +592,9 @@ class KingsFinger extends en.Mob {
                 } else {
                     var227 = false;
                 }
-                if (var227 && e1.cy >= this.cy - 2 && this.cy + 1 >= e1.cy) {
-                    if (!e1.cd._hasSetS(1887436800, cast(inf.props.effectCD, Float), false)) {
+                if (var227 && e1.cy >= this.cy - 2 && e1.cy <= this.cy + 1) {
+                    var eCd: tool.Cooldown = e1.cd;
+                    if (!eCd._hasSetF(1887436800, cast(inf.props.effectCD, Float) * e1.cd.baseFps, false)) {
                         var a: tool.atk.AttackData;
                         a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         tool.atk.AttackUtils.hit(a, e1);
@@ -608,29 +608,7 @@ class KingsFinger extends en.Mob {
                                 super.bump(-this.dir * 0.3, 0.0, null);
                                 var cd3: tool.Cooldown;
                                 cd3 = this.cd;
-                                var var303: Float;
-                                var303 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-                                var get4: tool.Cooldown.CdInst;
-                                get4 = cd3.fastCheck.get(1845493760);
-                                if (get4 != null && var303 < get4.frames && false) {
-                                    continue;
-                                }
-                                if (var303 <= 0.0 && get4 != null) {
-                                    if (get4 != null) {
-                                        cd3.cdList.remove(get4);
-                                        get4.frames = 0.0;
-                                        cd3.fastCheck.remove(get4.k);
-                                    }
-                                } else {
-                                    if (get4 != null) {
-                                        get4.frames = var303;
-                                    } else {
-                                        var cdInst2: tool.Cooldown.CdInst;
-                                        cdInst2 = new tool.Cooldown.CdInst(1845493760, var303);
-                                        cd3.fastCheck.set(1845493760, cdInst2);
-                                        cd3.cdList.push(cdInst2);
-                                    }
-                                }
+                                cd3._setF(1845493760, 0.1 * this.cd.baseFps, false);
                             }
                         }
                     } else {
@@ -641,7 +619,7 @@ class KingsFinger extends en.Mob {
                 }
             }
             var aTarget2: Entity = this.aTarget;
-            var var337: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var var337: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
             if (var337 != this.dir) {
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
@@ -659,7 +637,7 @@ class KingsFinger extends en.Mob {
         if (!super.aiLocked() && this.spr.groupName == "stomp") {
             this.spr.get_anim().stopWithStateAnims();
         }
-        inf = super.getOldSkillInfos("stomp");
+        var inf = super.getOldSkillInfos("stomp");
         var var435: Bool;
         if (this.stompLeft == -1.0 && this.stompRight == -1.0) {
             var435 = false;
@@ -736,6 +714,7 @@ class KingsFinger extends en.Mob {
             }
         }
     }
+
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         switch (k) {

@@ -9115,8 +9115,7 @@ import ui.hud.MiniMap;
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var pt: tool.CPoint;
         for (pf in this.map.getRoomPlatforms(r.id, true)) {
-            var var107: Int;
-            var107 = pf.wid - pf.occupiedCount;
+            var var107: Int = pf.wid - pf.occupiedCount;
             if ((var107 < 0 ? 0 : var107) >= 2 && pf.wid >= 3) {
                 for (pt in pf.getFreePoints()) {
                     pts.push(pt);
@@ -9129,8 +9128,7 @@ import ui.hud.MiniMap;
             if (var123 >= 0.0) {
                 n = Std.int(var123);
             } else {
-                var var125: Int;
-                var125 = Std.int(var123);
+                var var125: Int = Std.int(var123);
                 n = (var123 == var125 ? var125 : var125 - 1);
             }
         } else {
@@ -9140,65 +9138,30 @@ import ui.hud.MiniMap;
         var i: Int = 0;
         while (i < n) {
             i++;
-            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var39 in 0...dhElementsCount) {
-                if (!dh.all[var39].out) {
-                    var var141: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var141 = dh.all[var39];
-                    dh.all[var39].item;
-                    var var153: Float;
-                    var153 = (rseed.seed * 16807.0) % 2147483647.0;
-                    rseed.seed = var153;
-                    var141.score += ((Std.int(var153) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
-                }
-            }
+            var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast pts : Array<tool.CPoint>));
+            dh.score(function(element1) {
+                element1;
+                var var153: Float = (rseed.seed * 16807.0) % 2147483647.0;
+                rseed.seed = var153;
+                return ((Std.int(var153) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
+            });
             for (e in placeds) {
-                var dhElementsCount2: Int;
-                dhElementsCount2 = dh.elementsCount;
-                for (var171 in 0...dhElementsCount2) {
-                    var var48: Bool;
-                    if (!dh.all[var171].out) {
-                        var item2: tool.CPoint;
-                        item2 = dh.all[var171].item;
-                        var var187: Float;
-                        var187 = e.cx + e.xr;
-                        var var195: Float;
-                        var195 = e.cy + e.yr - 0.020833333333333332 * e.hei;
-                        var var199: Float;
-                        var199 = item2.cx + 0.5;
-                        var var202: Float;
-                        var202 = item2.cy + 0.5;
-                        var48 = Math.sqrt((var187 - var199) * (var187 - var199) + (var195 - var202) * (var195 - var202)) <= 14.0;
-                    } else {
-                        var48 = false;
-                    }
-                    if (var48) {
-                        dh.all[var171].out = true;
-                    }
-                }
-                var dhElementsCount3: Int;
-                dhElementsCount3 = dh.elementsCount;
-                for (var218 in 0...dhElementsCount3) {
-                    if (!dh.all[var218].out) {
-                        var item3: tool.CPoint;
-                        item3 = dh.all[var218].item;
-                        var var235: Float;
-                        var235 = e.cx + e.xr;
-                        var var243: Float;
-                        var243 = e.cy + e.yr - 0.020833333333333332 * e.hei;
-                        var var247: Float;
-                        var247 = item3.cx + 0.5;
-                        var var251: Float;
-                        var251 = item3.cy + 0.5;
-                        var var254: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var254 = dh.all[var218];
-                        var254.score += -Math.sqrt((var235 - var247) * (var235 - var247) + (var243 - var251) * (var243 - var251));
-                    }
-                }
+                dh.remove(function(element2) {
+                    var var187: Float = e.cx + e.xr;
+                    var var195: Float = e.cy + e.yr - 0.020833333333333332 * e.hei;
+                    var var199: Float = element2.cx + 0.5;
+                    var var202: Float = element2.cy + 0.5;
+                    return Math.sqrt((var187 - var199) * (var187 - var199) + (var195 - var202) * (var195 - var202)) <= 14.0;
+                });
+                dh.score(function(element3) {
+                    var var235: Float = e.cx + e.xr;
+                    var var243: Float = e.cy + e.yr - 0.020833333333333332 * e.hei;
+                    var var247: Float = element3.cx + 0.5;
+                    var var251: Float = element3.cy + 0.5;
+                    return -Math.sqrt((var235 - var247) * (var235 - var247) + (var243 - var251) * (var243 - var251));
+                });
             }
-            var best: Dynamic = dh.getBest();
-            pt = best;
+            pt = dh.getBest();
             if (pt != null) {
                 var e1: en.inter.DarknessRemover = new en.inter.DarknessRemover(this, pt.cx, pt.cy, null, false);
                 e1.init();

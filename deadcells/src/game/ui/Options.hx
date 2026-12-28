@@ -1876,47 +1876,44 @@ class Options extends OptionsBase {
     }
 
     public override function update(): Void {
+        inline function setY(o: h2d.Object<Dynamic>, v: Float): Void {
+            o.posChanged = true;
+            o.y = v;
+        }
         super.update();
         if (!this.cd.fastCheck.exists(285212672)) {
             if (this.curSection == OptionsSection.S_Credits && this.creditsFlow != null && this.cbmpScroller != null) {
-                var outerHeight: Int;
-                outerHeight = this.creditsFlow.get_outerHeight();
-                if (this.cbmpScroller.height < outerHeight) {
+                if (this.creditsFlow.get_outerHeight() > this.cbmpScroller.height) {
                     var controller2: tool.Controller.ControllerAccess;
                     controller2 = this.controller;
                     var var131: Bool;
+                    var rtInputAction568: Int = 12;
                     if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                        var parent2: tool.Controller;
-                        parent2 = controller2.parent;
+                        var parent2: tool.Controller = controller2.parent;
                         var var111: Bool;
-                        if (!parent2.padIsDown(parent2.get_bindings().padA[12]) && !parent2.padIsDown(parent2.get_bindings().padB[12]) && !parent2.padIsDown(parent2.get_bindings().padC[12])) {
-                            var var77: Int;
-                            var77 = parent2.get_bindings().primary[12];
-                            var var85: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var77 >= 0 ? hxd.Key.isDown(var77) : false);
+                        if (!parent2.padIsDown(parent2.get_bindings().padA[rtInputAction568]) && !parent2.padIsDown(parent2.get_bindings().padB[rtInputAction568]) && !parent2.padIsDown(parent2.get_bindings().padC[rtInputAction568])) {
+                            var var77: Int = parent2.get_bindings().primary[rtInputAction568];
                             var var24: Bool;
-                            if (!var85) {
-                                var var89: Int;
-                                var89 = parent2.get_bindings().secondary[12];
-                                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var89 >= 0) {
-                                    var24 = hxd.Key.isDown(var89);
-                                } else {
+                            if (!((parent2.mode & tool.Controller.ENABLE_KEY == 0 || var77 < 0 ? false : hxd.Key.isDown(var77)))) {
+                                var var89: Int = parent2.get_bindings().secondary[rtInputAction568];
+                                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var89 < 0) {
                                     var24 = false;
+                                } else {
+                                    var24 = hxd.Key.isDown(var89);
                                 }
                             } else {
                                 var24 = true;
                             }
                             if (!var24) {
-                                var var101: Int;
-                                var101 = parent2.get_bindings().third[12];
-                                var var26: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var101 >= 0 ? hxd.Key.isDown(var101) : false);
-                                var111 = var26;
+                                var var101: Int = parent2.get_bindings().third[rtInputAction568];
+                                var111 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var101 < 0 ? false : hxd.Key.isDown(var101));
                             } else {
                                 var111 = true;
                             }
                         } else {
                             var111 = true;
                         }
-                        var131 = var111 || parent2.padIsDown(parent2.defaultInputsForDir(12)[0]) || parent2.padIsDown(parent2.defaultInputsForDir(12)[1]);
+                        var131 = var111 || parent2.padIsDown(parent2.defaultInputsForDir(rtInputAction568)[0]) || parent2.padIsDown(parent2.defaultInputsForDir(rtInputAction568)[1]);
                     } else {
                         var131 = false;
                     }
@@ -1928,44 +1925,38 @@ class Options extends OptionsBase {
                         var var144: Float;
                         var144 = this.cbmpScroller.height - this.creditsFlow.get_outerHeight();
                         creditsFlow2.posChanged = true;
-                        var var31: Float = (var138 < var144 ? var144 : var138);
-                        creditsFlow2.y = var31;
+                        creditsFlow2.y = ((var138 < var144 ? var144 : var138));
                     }
                     var controller3: tool.Controller.ControllerAccess;
                     controller3 = this.controller;
                     var var243: Bool;
+                    var rtInputAction3625: Int = 10;
                     if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                        var parent3: tool.Controller;
-                        parent3 = controller3.parent;
+                        var parent3: tool.Controller = controller3.parent;
                         var var223: Bool;
-                        if (!parent3.padIsDown(parent3.get_bindings().padA[10]) && !parent3.padIsDown(parent3.get_bindings().padB[10]) && !parent3.padIsDown(parent3.get_bindings().padC[10])) {
-                            var var186: Int;
-                            var186 = parent3.get_bindings().primary[10];
-                            var var196: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var186 >= 0 ? hxd.Key.isDown(var186) : false);
+                        if (!parent3.padIsDown(parent3.get_bindings().padA[rtInputAction3625]) && !parent3.padIsDown(parent3.get_bindings().padB[rtInputAction3625]) && !parent3.padIsDown(parent3.get_bindings().padC[rtInputAction3625])) {
+                            var var186: Int = parent3.get_bindings().primary[rtInputAction3625];
                             var var209: Bool;
-                            if (!var196) {
-                                var var200: Int;
-                                var200 = parent3.get_bindings().secondary[10];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var200 >= 0) {
-                                    var209 = hxd.Key.isDown(var200);
-                                } else {
+                            if (!((parent3.mode & tool.Controller.ENABLE_KEY == 0 || var186 < 0 ? false : hxd.Key.isDown(var186)))) {
+                                var var200: Int = parent3.get_bindings().secondary[rtInputAction3625];
+                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var200 < 0) {
                                     var209 = false;
+                                } else {
+                                    var209 = hxd.Key.isDown(var200);
                                 }
                             } else {
                                 var209 = true;
                             }
                             if (!var209) {
-                                var var213: Int;
-                                var213 = parent3.get_bindings().third[10];
-                                var var34: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var213 >= 0 ? hxd.Key.isDown(var213) : false);
-                                var223 = var34;
+                                var var213: Int = parent3.get_bindings().third[rtInputAction3625];
+                                var223 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var213 < 0 ? false : hxd.Key.isDown(var213));
                             } else {
                                 var223 = true;
                             }
                         } else {
                             var223 = true;
                         }
-                        var243 = var223 || parent3.padIsDown(parent3.defaultInputsForDir(10)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(10)[1]);
+                        var243 = var223 || parent3.padIsDown(parent3.defaultInputsForDir(rtInputAction3625)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(rtInputAction3625)[1]);
                     } else {
                         var243 = false;
                     }
@@ -1979,44 +1970,30 @@ class Options extends OptionsBase {
                     }
                     var sliderScroller2: HSprite;
                     sliderScroller2 = this.sliderScroller;
-                    var boxScrollerY: Float;
-                    boxScrollerY = this.boxScroller.y;
-                    var boxScroller2: UIBox;
-                    boxScroller2 = this.boxScroller;
-                    var var270: Float;
-                    var270 = boxScroller2.hei + Std.int(boxScroller2.padV * boxScroller2.get_pixelScale()) * 2;
-                    var var278: Float;
-                    var278 = this.creditsFlow.y / (this.creditsFlow.get_outerHeight() - this.cbmpScroller.height);
-                    sliderScroller2.posChanged = true;
-                    sliderScroller2.y = boxScrollerY + var270 * -var278;
+                    setY(sliderScroller2, this.boxScroller.y + ({ var box: UIBox = this.boxScroller; box.hei + Std.int(box.padV * box.get_pixelScale()) * 2; }) * -(this.creditsFlow.y / (this.creditsFlow.get_outerHeight() - this.cbmpScroller.height)));
                 }
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var var363: Bool;
+            var rtInputAction7225: Int = 9;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                var parent4: tool.Controller;
-                parent4 = controller4.parent;
-                if (!parent4.padIsPressed(parent4.get_bindings().padA[9]) && !parent4.padIsPressed(parent4.get_bindings().padB[9]) && !parent4.padIsPressed(parent4.get_bindings().padC[9])) {
-                    var var324: Int;
-                    var324 = parent4.get_bindings().primary[9];
-                    var var334: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var324 >= 0 ? hxd.Key.isPressed(var324) : false);
+                var parent4: tool.Controller = controller4.parent;
+                if (!parent4.padIsPressed(parent4.get_bindings().padA[rtInputAction7225]) && !parent4.padIsPressed(parent4.get_bindings().padB[rtInputAction7225]) && !parent4.padIsPressed(parent4.get_bindings().padC[rtInputAction7225])) {
+                    var var324: Int = parent4.get_bindings().primary[rtInputAction7225];
                     var var348: Bool;
-                    if (!var334) {
-                        var var338: Int;
-                        var338 = parent4.get_bindings().secondary[9];
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var338 >= 0) {
-                            var348 = hxd.Key.isPressed(var338);
-                        } else {
+                    if (!((parent4.mode & tool.Controller.ENABLE_KEY == 0 || var324 < 0 ? false : hxd.Key.isPressed(var324)))) {
+                        var var338: Int = parent4.get_bindings().secondary[rtInputAction7225];
+                        if (parent4.mode & tool.Controller.ENABLE_KEY == 0 || var338 < 0) {
                             var348 = false;
+                        } else {
+                            var348 = hxd.Key.isPressed(var338);
                         }
                     } else {
                         var348 = true;
                     }
                     if (!var348) {
-                        var var352: Int;
-                        var352 = parent4.get_bindings().third[9];
-                        var var362: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var352 >= 0 ? hxd.Key.isPressed(var352) : false);
-                        var363 = var362;
+                        var var352: Int = parent4.get_bindings().third[rtInputAction7225];
+                        var363 = (parent4.mode & tool.Controller.ENABLE_KEY == 0 || var352 < 0 ? false : hxd.Key.isPressed(var352));
                     } else {
                         var363 = true;
                     }
@@ -2032,9 +2009,7 @@ class Options extends OptionsBase {
                 Pkg_libs_Process.resizeAll();
                 var titleScreen: TitleScreen;
                 titleScreen = TitleScreen.ME;
-                var curSection2: OptionsSection;
-                curSection2 = this.curSection;
-                switch (curSection2) {
+                switch (this.curSection) {
                     case S_Mods(isCustomMode):
                         this.onCloseFromMods(cast(isCustomMode, Bool));
                     default:

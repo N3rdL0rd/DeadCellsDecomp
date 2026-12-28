@@ -3693,22 +3693,10 @@ class PerkSelect extends Process {
                 } else {
                     var36 = false;
                 }
-                if (var36) {
-                    var37 = 0.25;
-                } else {
-                    var37 = var28.get_maxAlpha();
-                }
-                createItemIcon2.alpha = var37;
+                createItemIcon2.alpha = (var36 ? 0.25 : var28.get_maxAlpha());
             }
         }
-        var perkStock3: h2d.Flow = var28.perkStock;
-        var perkStock2: h2d.Flow = var28.perkStock;
-        if (var28.game.hero.inventory.hasPerk()) {
-            var38 = 24;
-        } else {
-            var38 = 0;
-        }
-        perkStock3.set_minWidth(perkStock2.set_minHeight(var38));
+        var28.perkStock.set_minWidth(var28.perkStock.set_minHeight(var28.game.hero.inventory.hasPerk() ? 24 : 0));
         var28.updateLifeSize(null);
         var28.onResize();
         var data2: tool.GameData = pr.Game.ME.data;
@@ -3717,13 +3705,7 @@ class PerkSelect extends Process {
         if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) == 0) {
             this.title.set_text(Lang.t.get("NOMBRE MAXIMUM DE MUTATIONS ATTEINT", null));
         } else {
-            var title2: Text = this.title;
-            if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1) {
-                var180 = Lang.t.get("CHOISISSEZ ::n:: MUTATIONS", { _n: this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) });
-            } else {
-                var180 = Lang.t.get("CHOISISSEZ 1 MUTATION", null);
-            }
-            title2.set_text(var180);
+            this.title.set_text(this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1 ? Lang.t.get("CHOISISSEZ ::n:: MUTATIONS", { _n: this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) }) : Lang.t.get("CHOISISSEZ 1 MUTATION", null));
         }
     }
 

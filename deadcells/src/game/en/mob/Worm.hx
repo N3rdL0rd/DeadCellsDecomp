@@ -77,60 +77,52 @@ class Worm extends en.Mob {
 
     public override function onDie(): Void {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("egg");
-        var propsCount: Null<Int> = inf.props.count;
-        for (i in 0...cast(propsCount, Int)) {
-            var g: en.Grenade;
-            g = new en.Grenade(this, 3.0);
+        for (i in 0...cast(inf.props.count, Int)) {
+            var g: en.Grenade = new en.Grenade(this, 3.0);
             g.init();
             var audioTmp1 = this._level.lAudio;
             var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_leech_egg_charge.wav", hxd.res.Sound) : hxd.res.Sound), g, null, null, null);
-            var var64: Float;
-            var64 = 0.05 + Math.random() * 0.3;
-            var var68: Float;
-            var68 = 0.1 + Math.random() * 0.5;
+            audioTmp1.playEventOn(loaderTmp1.loadCache("sfx/enm/enm_leech_egg_charge.wav", hxd.res.Sound), g, null, null, null);
+            var var64: Float = 0.05 + Math.random() * 0.3;
+            var var68: Float = 0.1 + Math.random() * 0.5;
             g.throwFree(var64 * (i % 2 == 0 ? -1 : 1), -var68);
-            var gSpr: HSprite;
-            gSpr = g.spr;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var gSpr: HSprite = g.spr;
+            var rtVisualLibrary12:SpriteLib = null;
+            var rtVisualFrame12:Int = 0;
+            if (rtVisualLibrary12 != null) {
+                if (rtVisualLibrary12.pages == null || rtVisualLibrary12.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (gSpr.allocated && gSpr.lib != null) {
                     gSpr.lib.removeChild(gSpr);
                 }
-                gSpr.lib = null;
+                gSpr.lib = rtVisualLibrary12;
                 if (gSpr.allocated) {
                     gSpr.lib.addChild(gSpr);
                 }
                 if (gSpr.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = gSpr.pivot;
+                    var pivot2: SpritePivot = gSpr.pivot;
                     pivot2.centerFactorX = gSpr.lib.defaultCenterX;
                     pivot2.centerFactorY = gSpr.lib.defaultCenterY;
                     pivot2.usingFactor = true;
                     pivot2.isUndefined = false;
                 }
             }
-            if (gSpr.groupName != "egg") {
+            if ("egg" != gSpr.groupName) {
                 gSpr.groupName = "egg";
             }
             if (!gSpr.destroyed && gSpr.lib != null && gSpr.groupName != null) {
-                var lib3: SpriteLib;
-                lib3 = gSpr.lib;
-                var groupName2: String;
-                groupName2 = gSpr.groupName;
+                var lib3: SpriteLib = gSpr.lib;
+                var groupName2: String = gSpr.groupName;
                 var var36: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 gSpr.group = var36;
-                var lib2: SpriteLib;
-                lib2 = gSpr.lib;
-                var groupName3: String;
-                groupName3 = gSpr.groupName;
+                var lib2: SpriteLib = gSpr.lib;
+                var groupName3: String = gSpr.groupName;
                 var var99: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var var41: FrameData = (var99 == null ? null : var99.frames[0]);
+                var var41: FrameData = (var99 == null ? null : var99.frames[rtVisualFrame12]);
                 gSpr.frameData = var41;
                 if (gSpr.frameData == null) {
-                    throw 'Unknown frame: ${gSpr.groupName}(${0})';
+                    throw 'Unknown frame: ${gSpr.groupName}(${rtVisualFrame12})';
                 }
                 if (gSpr.rawTile == null) {
                     gSpr.rawTile = gSpr.lib.pages[gSpr.frameData.page].clone();
@@ -141,45 +133,24 @@ class Worm extends en.Mob {
                     gSpr.onPageChange();
                 }
                 gSpr.lastPage = gSpr.frameData.page;
-                gSpr.setFrame(0);
+                gSpr.setFrame(rtVisualFrame12);
             } else {
                 gSpr.setEmptyTexture();
             }
             g.color = 10106010;
-            var var142: Float;
-            var142 = cast(inf.props.triggerDelay, Float) + i * 0.25;
-            var var145: Float;
-            var145 = Math.random() * 0.15;
-            var gCd: tool.Cooldown;
-            gCd = g.cd;
-            var gCd2: tool.Cooldown;
-            gCd2 = g.cd;
+            var var142: Float = cast(inf.props.triggerDelay, Float) + i * 0.25;
+            var var145: Float = Math.random() * 0.15;
+            var gCd: tool.Cooldown = g.cd;
+            var gCd2: tool.Cooldown = g.cd;
             gCd._setF(369098752, (var142 + var145) * g.cd.baseFps, false);
-            g.onTrigger = () -> {
+            g.onTrigger = function(): Void {
         var e: tool.Team.TeamIterator;
-        var e1: Entity;
         var var92: Float;
         var var94: Float;
-        var var104: Float;
-        var var120: Float;
         var var131: Float;
-        var var44: String;
-        var var38: Array<Float>;
-        var var146: Float;
         var var155: Float;
-        var var160: Float;
-        var var173: Float;
-        var var186: Float;
-        var var204: Float;
-        var var220: Float;
-        var var228: Float;
-        var var266: Bool;
         var var298: Float;
         var var300: Float;
-        var var312: Float;
-        var var328: Float;
-        var var335: Float;
-        var var337: Bool;
         var r: Float = inf.radius;
         g._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24.0, 16711680, null);
         g._level.viewport.shakeS(0.15, 0.25, 0.25);
@@ -193,15 +164,15 @@ class Worm extends en.Mob {
             e = var88.opponentsIterator.reset(var88);
         }
         while (e.hasNext()) {
-            e1 = e.next();
+            var e1: Entity = e.next();
             if (e1 == null) {
                 var92 = 99999.0;
             } else {
                 if (e1 == null) {
                     var94 = 99999.0;
                 } else {
-                    var104 = g.cx + g.xr - (e1.cx + e1.xr);
-                    var120 = g.cy + g.yr - 0.020833333333333332 * g.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                    var var104: Float = g.cx + g.xr - (e1.cx + e1.xr);
+                    var var120: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
                     var94 = var104 * var104 + var120 * var120;
                 }
                 var92 = Math.sqrt(var94);
@@ -212,6 +183,8 @@ class Worm extends en.Mob {
         }
         var radius2: Float = inf.radius;
         var power2: Dynamic = inf.power;
+        var rangeRng: libs.Rand = null;
+        var rangeDeterministic: Bool = false;
         if (power2 == null) {
             var131 = 0.0;
         } else {
@@ -226,46 +199,39 @@ class Worm extends en.Mob {
                         if (var35 != String) {
                             var131 = 0.0;
                         } else {
-                            if (power2 == null) {
-                                var44 = null;
-                            } else {
-                                var44 = Std.string(power2);
-                            }
+                            var var44: String = (power2 == null ? null : Std.string(power2));
                             var131 = cast(Std.parseInt("0x" + var44.substr(1, 999)), Int);
                         }
                     } else {
-                        var38 = power2;
+                        var var38: Array<Float> = power2;
                         if (var38.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var146 = var38[0];
-                                if (null == null) {
+                            if (!rangeDeterministic && !Cdb.NO_RANDOM) {
+                                var var146: Float = var38[0];
+                                if (rangeRng == null) {
                                     var155 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var160 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var160;
+                                    var var160: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var160;
                                     var155 = 0.9 + ((Std.int(var160) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var173 = var146 * var155;
-                                if (Type.typeof(var38[0]) == Type.ValueType.TInt) {
-                                    var186 = Std.int((var173 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0)));
-                                } else {
-                                    var186 = var173;
-                                }
+                                var var173: Float = var146 * var155;
+                                var var186: Float = (Type.typeof(var38[0]) == Type.ValueType.TInt ? Std.int((var173 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0))) : var173);
                                 var131 = var186;
                             } else {
                                 var131 = var38[0];
                             }
                         } else {
-                            if (false) {
+                            if (rangeDeterministic) {
                                 var131 = (var38[0] + var38[1]) * 0.5;
                             } else {
-                                if (null == null) {
-                                    var204 = var38[0];
-                                    var131 = var204 + Math.random() * (var38[1] - var204);
+                                if (rangeRng == null) {
+                                    var var204: Float = var38[0];
+                                    var rangeUpper: Float = var38[1];
+                                    var131 = var204 + Math.random() * (rangeUpper - var204);
                                 } else {
-                                    var220 = var38[0];
-                                    var228 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var228;
+                                    var var220: Float = var38[0];
+                                    var var228: Float = (rangeRng.seed * 16807.0) % 2147483647.0;
+                                    rangeRng.seed = var228;
                                     var131 = var220 + ((Std.int(var228) & 1073741823) : Int) % 10007 / 10007.0 * (var38[1] - var220);
                                 }
                             }
@@ -278,23 +244,7 @@ class Worm extends en.Mob {
         if (!(0.0 >= var131) && g._level != null) {
             var var46: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = g._level.map.infos.flagsProps;
-            if (null != null) {
-                var266 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    var266 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (var46 != null) {
-                        var266 = infosFlagsProps.gameplayFlags & 1 << cast(var46, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var266 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            var266 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var var266: Bool = (null != null ? infosFlagsProps.genFlags & 1 << cast(null, Int) != 0 : (null != null ? infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0 : (var46 != null ? infosFlagsProps.gameplayFlags & 1 << cast(var46, Int) != 0 : (null != null ? infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0 : null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0))));
             if (var266) {
                 for (var23 in g._level.listCurrentQuadElements) {
                     if (var23 == null) {
@@ -303,18 +253,18 @@ class Worm extends en.Mob {
                         if (var23 == null) {
                             var300 = 99999.0;
                         } else {
-                            var312 = g.cx + g.xr - (var23.cx + var23.xr);
-                            var328 = g.cy + g.yr - 0.020833333333333332 * g.hei - (var23.cy + var23.yr - 0.020833333333333332 * var23.hei);
+                            var var312: Float = g.cx + g.xr - (var23.cx + var23.xr);
+                            var var328: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (var23.cy + var23.yr - 0.020833333333333332 * var23.hei);
                             var300 = var312 * var312 + var328 * var328;
                         }
                         var298 = Math.sqrt(var300);
                     }
                     if (var298 < radius2) {
-                        var335 = var131 * g.getIntensityFromDist(var23, radius2);
+                        var var335: Float = var131 * g.getIntensityFromDist(var23, radius2);
                         if (var335 <= 0.0) {
                             continue;
                         }
-                        var337 = true;
+                        var var337: Bool = true;
                         if (g.parent != null) {
                             var337 = Std.is(g.parent, en.Hero);
                         }
@@ -327,7 +277,6 @@ class Worm extends en.Mob {
                 }
             }
         }
-        return;
     };
         }
         super.onDie();

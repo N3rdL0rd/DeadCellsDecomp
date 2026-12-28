@@ -296,135 +296,61 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function hitHero(e: en.Hero, from: tool.FPoint): Void {
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(e.lastStablePt.cx, e.lastStablePt.cy, 10) : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var49 in 0...dhElementsCount) {
-            var var116: Bool;
-            if (!dh.all[var49].out) {
-                var item2: h2d.col.IPoint;
-                item2 = dh.all[var49].item;
-                var var19: LevelMap = (this._level == null ? null : this._level.map);
-                var x2: Int;
-                x2 = item2.x;
-                var var59: Int;
-                var59 = item2.y + 1;
-                var var91: Bool;
-                if (var19.hasColl(x2, var59)) {
-                    var var23: LevelMap = (this._level == null ? null : this._level.map);
-                    var x4: Int;
-                    x4 = item2.x;
-                    var y3: Int;
-                    y3 = item2.y;
-                    var91 = !(var23.hasColl(x4, y3));
-                } else {
-                    var91 = false;
-                }
-                var var113: Bool;
-                if (var91) {
-                    var var93: LevelMap = (this._level == null ? null : this._level.map);
-                    var var100: Int;
-                    var100 = item2.x + item2.y * var93.wid;
-                    var var30: Bool;
-                    if (var100 >= var93.fastSpots.length) {
-                        var30 = false;
-                    } else {
-                        var var31: SpotFlags;
-                        var31 = var93.fastSpots[var100];
-                        var spotK: Int = 28;
-                        if (var31 != null && (spotK > 31 ? var31.high : var31.low) & 1 << spotK != 0) { var30 = true; } else { var30 = false; }
-                    }
-                    var113 = !var30;
-                } else {
-                    var113 = false;
-                }
-                var116 = !var113;
+        var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(e.lastStablePt.cx, e.lastStablePt.cy, 10) : Array<h2d.col.IPoint>));
+        dh.keepOnly(function(element1) {
+            var var91: Bool;
+            if (((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1))) {
+                var91 = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
             } else {
-                var116 = false;
+                var91 = false;
             }
-            if (var116) {
-                dh.all[var49].out = true;
-            }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var126 in 0...dhElementsCount2) {
-            if (!dh.all[var126].out) {
-                var var135: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var135 = dh.all[var126];
-                var score2: Float;
-                score2 = var135.score;
-                var item3: h2d.col.IPoint;
-                item3 = dh.all[var126].item;
-                var eLastStablePt: tool.CPoint;
-                eLastStablePt = e.lastStablePt;
-                var x3: Null<Float>;
-                x3 = (item3.x : Float);
-                var y2: Null<Float>;
-                y2 = (item3.y : Float);
-                var var157: Float;
-                if (null != null) {
-                    var cx3: Float;
-                    cx3 = eLastStablePt.cx;
-                    var cy2: Float;
-                    cy2 = eLastStablePt.cy;
-                    var cx2: Float;
-                    cx2 = null.cx;
-                    var cy3: Float;
-                    cy3 = null.cy;
-                    var157 = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy2 - cy3) * (cy2 - cy3));
+            var var113: Bool;
+            if (var91) {
+                var var93: LevelMap = (this._level == null ? null : this._level.map);
+                var var100: Int = element1.x + element1.y * var93.wid;
+                var var30: Bool;
+                if (var100 >= var93.fastSpots.length) {
+                    var30 = false;
                 } else {
-                    var cx4: Float;
-                    cx4 = eLastStablePt.cx;
-                    var cy4: Float;
-                    cy4 = eLastStablePt.cy;
-                    var var162: Float;
-                    var162 = cast(x3, Float);
-                    var var163: Float;
-                    var163 = cast(y2, Float);
-                    var157 = Math.sqrt((cx4 - var162) * (cx4 - var162) + (cy4 - var163) * (cy4 - var163));
+                    var var31: SpotFlags = var93.fastSpots[var100];
+                    var spotK: Int = 28;
+                    if (var31 != null && (spotK > 31 ? var31.high : var31.low) & 1 << spotK != 0) { var30 = true; } else { var30 = false; }
                 }
-                var135.score = score2 + -var157;
+                var113 = !var30;
+            } else {
+                var113 = false;
             }
-        }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var175 in 0...dhElementsCount3) {
-            if (!dh.all[var175].out) {
-                var item4: h2d.col.IPoint;
-                item4 = dh.all[var175].item;
-                var var192: Float;
-                var192 = e.cx + e.xr;
-                var var200: Float;
-                var200 = e.cy + e.yr - 0.020833333333333332 * e.hei;
-                var var204: Float;
-                var204 = item4.x + 0.5;
-                var var208: Float;
-                var208 = item4.y + 0.5;
-                var var211: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var211 = dh.all[var175];
-                var211.score += -Math.sqrt((var192 - var204) * (var192 - var204) + (var200 - var208) * (var200 - var208)) * 0.2;
+            return var113;
+        });
+        dh.score(function(element2) {
+            var eLastStablePt: tool.CPoint = e.lastStablePt;
+            var var157: Float;
+            if (null != null) {
+                var cx3: Float = eLastStablePt.cx;
+                var cy2: Float = eLastStablePt.cy;
+                var cx2: Float = null.cx;
+                var cy3: Float = null.cy;
+                var157 = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy2 - cy3) * (cy2 - cy3));
+            } else {
+                var cx4: Float = eLastStablePt.cx;
+                var cy4: Float = eLastStablePt.cy;
+                var var162: Float = cast(((element2.x : Float)), Float);
+                var var163: Float = cast(((element2.y : Float)), Float);
+                var157 = Math.sqrt((cx4 - var162) * (cx4 - var162) + (cy4 - var163) * (cy4 - var163));
             }
-        }
+            return -var157;
+        });
+        dh.score(function(element3) {
+            var var192: Float = e.cx + e.xr;
+            var var200: Float = e.cy + e.yr - 0.020833333333333332 * e.hei;
+            var var204: Float = element3.x + 0.5;
+            var var208: Float = element3.y + 0.5;
+            return -Math.sqrt((var192 - var204) * (var192 - var204) + (var200 - var208) * (var200 - var208)) * 0.2;
+        });
         if (this.rot != 1 && this.rot != 3) {
-            var dhElementsCount5: Int = dh.elementsCount;
-            for (var266 in 0...dhElementsCount5) {
-                if (!dh.all[var266].out) {
-                    var item6: h2d.col.IPoint;
-                    item6 = dh.all[var266].item;
-                    var var282: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var282 = dh.all[var266];
-                    var282.score += (this.lastStablePt.cx < this.cx && item6.x < this.cx || this.cx < this.lastStablePt.cx && this.cx < item6.x ? 50.0 : 0.0);
-                }
-            }
+            dh.score(function(element4) return this.lastStablePt.cx < this.cx && element4.x < this.cx || this.cx < this.lastStablePt.cx && this.cx < element4.x ? 50.0 : 0.0);
         } else {
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var232 in 0...dhElementsCount4) {
-                if (!dh.all[var232].out) {
-                    var item5: h2d.col.IPoint;
-                    item5 = dh.all[var232].item;
-                    var var248: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var248 = dh.all[var232];
-                    var248.score += (this.cy >= e.lastStablePt.cy && this.cy >= item5.y || this.cy < e.lastStablePt.cy && this.cy < item5.y ? 50.0 : 0.0);
-                }
-            }
+            dh.score(function(element5) return this.cy >= e.lastStablePt.cy && this.cy >= element5.y || this.cy < e.lastStablePt.cy && this.cy < element5.y ? 50.0 : 0.0);
         }
         var to: h2d.col.IPoint = dh.getBest();
         if (to != null) {

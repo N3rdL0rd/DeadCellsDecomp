@@ -59,14 +59,13 @@ class GridSelector extends Process {
         this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
         var mainFlow3: h2d.Flow = this.mainFlow;
         var mainFlow2: h2d.Flow = this.mainFlow;
-        var var3: Int = Std.int(this.get_pixelScale() * 8.0);
-        var3 = mainFlow2.set_verticalSpacing(var3);
-        mainFlow3.set_horizontalSpacing(var3);
+        var sp: Float = this.get_pixelScale() * 8.0;
+        mainFlow3.set_horizontalSpacing(mainFlow2.set_verticalSpacing(Std.int(sp)));
         this.title = new Text(null, false, true);
         this.title.set_text(this.getTitleText());
         this.title.set_textAlign(h2d.Align.Center);
         this.root.addChildAt(this.title, 1);
-        this.fbItems = FlowBox.createBoxValidation(null, cast 5, cast 5, false, null);
+        this.fbItems = FlowBox.createBoxValidation(null, cast 5, cast 5);
         this.mainFlow.addChild(this.fbItems);
         this.mask = new h2d.Mask(0, 0, null);
         this.fbItems.addChild(this.mask);
@@ -96,14 +95,15 @@ class GridSelector extends Process {
         this.mask.addChild(this.boxScroller);
         var var51: Null<Float> = 0.5;
         var var52: Null<Float> = 0.5;
-        var mask2: h2d.Mask = this.mask;
+        var zzSmooth0: Null<Bool> = null;
+        var mask2: h2d.Object<Dynamic> = this.mask;
         if (var52 == null) {
             var52 = 0.0;
         }
         if (var51 == null) {
             var51 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
         if (mask2 != null) {
             mask2.addChild(hSprite);
         }
@@ -112,7 +112,6 @@ class GridSelector extends Process {
         pivot2.centerFactorY = cast(var52, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }

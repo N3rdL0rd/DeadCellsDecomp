@@ -41,7 +41,7 @@ class BootlegRandom {
             }
         }
         var var32: Int = cast(historySize, Int) - var26.length;
-        variantList.add(en.mob.Variant.Sword, (var32 < 0 ? 0 : var32));
+        variantList.add(en.mob.Variant.Sword, ((var32 < 0 ? 0 : var32) : Int));
         var var39: Array<en.mob.Variant> = ([] : Array<en.mob.Variant>);
         for (var43 in en.mob.BootlegRandom.variantHistory) {
             if (var43 == en.mob.Variant.Shovel) {
@@ -49,7 +49,7 @@ class BootlegRandom {
             }
         }
         var var50: Int = cast(historySize, Int) - var39.length;
-        variantList.add(en.mob.Variant.Shovel, (var50 < 0 ? 0 : var50));
+        variantList.add(en.mob.Variant.Shovel, ((var50 < 0 ? 0 : var50) : Int));
         var var59: Array<en.mob.Variant> = ([] : Array<en.mob.Variant>);
         for (var63 in en.mob.BootlegRandom.variantHistory) {
             if (var63 == en.mob.Variant.Bow) {
@@ -57,7 +57,7 @@ class BootlegRandom {
             }
         }
         var var70: Int = cast(historySize, Int) - var59.length;
-        variantList.add(en.mob.Variant.Bow, (var70 < 0 ? 0 : var70));
+        variantList.add(en.mob.Variant.Bow, ((var70 < 0 ? 0 : var70) : Int));
         var var79: Array<en.mob.Variant> = ([] : Array<en.mob.Variant>);
         for (var83 in en.mob.BootlegRandom.variantHistory) {
             if (var83 == en.mob.Variant.Homunculus) {
@@ -65,10 +65,10 @@ class BootlegRandom {
             }
         }
         var var90: Int = cast(historySize, Int) - var79.length;
-        variantList.add(en.mob.Variant.Homunculus, (var90 < 0 ? 0 : var90));
+        variantList.add(en.mob.Variant.Homunculus, ((var90 < 0 ? 0 : var90) : Int));
         var ret: en.mob.Variant = variantList.draw(null);
         en.mob.BootlegRandom.variantHistory.push(ret);
-        if (cast(historySize, Int) < en.mob.BootlegRandom.variantHistory.length) {
+        if (en.mob.BootlegRandom.variantHistory.length > cast(historySize, Int)) {
             en.mob.BootlegRandom.variantHistory.shift();
         }
         if (ret == null) {

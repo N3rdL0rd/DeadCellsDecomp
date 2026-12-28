@@ -41,8 +41,8 @@ class ExitToAdele extends GameCinematic {
         chain.active = false;
         var diveAttackData: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; } = this.getDiveAttackData();
         var diveSkill: tool.mainSkills.ForcedDiveAttack = new tool.mainSkills.ForcedDiveAttack(game.hero, game, diveAttackData, false);
-        var sfxShakeLoop: Array<Dynamic> = [true];
-        var sfxChainLoop: Array<Dynamic> = [true];
+        var sfxShakeLoop = true;
+        var sfxChainLoop = true;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
         HUD.ME.hide(null);
@@ -62,9 +62,9 @@ class ExitToAdele extends GameCinematic {
     
         }, 0, "");
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/env/purpleDLC_DeathChain_Loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> sfxShakeLoop[0], true, 0.1, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/env/purpleDLC_DeathChain_Loop.wav", hxd.res.Sound), null, null, null).holdWhile(() -> sfxShakeLoop, true, 0.1, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(8.0, 8.0, 4.0);
@@ -103,9 +103,9 @@ class ExitToAdele extends GameCinematic {
         pr.Game.ME.curLevel.fx.deathTransitionExplosion((hero.cx + hero.xr) * 24.0, curLevelViewport.realY + curLevelViewport.hei * 0.5 + 24.0, 72.0, 7143676);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/env/purpleDLC_DeathChain_Grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/env/purpleDLC_DeathChain_Grab.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -129,9 +129,9 @@ class ExitToAdele extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEventOn((cast loaderTmp3.loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), chain, null, null, null).holdWhile(() -> sfxChainLoop[0], true, 0.1, null);
+        var rtMotion20Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion20Loader = hxd.Res.get_loader();
+        rtMotion20Target.playEventOn(rtMotion20Loader.loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound), chain, null, null, null).holdWhile(() -> sfxChainLoop, true, 0.1, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -139,28 +139,26 @@ class ExitToAdele extends GameCinematic {
     
         }, 500, null);
         this.cm.__add(function(): Void {
-        sfxShakeLoop[0] = false;
+        sfxShakeLoop = false;
     }, 0, null);
         this.cm.__add(function(): Void {
 
     
         }, 1000, null);
-        this.cm.__add(function() {
+        this.cm.__add(function(): Void {
         
-        var arg0Tw: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.blackScreen.alpha; }, function(_setV: Dynamic): Void { this.blackScreen.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseIn, 500.0);
-        _tween.end(() -> this.cm.signal("fadeToBlack"));
+        this.tw.create_(function(): Dynamic { return this.blackScreen.alpha; }, function(_setV: Dynamic): Void { this.blackScreen.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseIn, 500.0).end(() -> this.cm.signal("fadeToBlack"));
     }, 0, null);
         this.cm.__add(function(): Void {
 
     
         }, 0, "fadeToBlack");
         this.cm.__add(function(): Void {
-        sfxChainLoop[0] = false;
+        sfxChainLoop = false;
     }, 0, null);
         this.cm.__add(function(): Void {
 

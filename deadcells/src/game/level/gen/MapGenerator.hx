@@ -118,16 +118,14 @@ class MapGenerator {
         while (k.hasNext()) {
             var k1: String;
             k1 = k.next();
-            if (Data.room.byId.get(k1) != null && (Data.room.byId.get(k1) : Data.Room).type != null) {
+            if ((Data.room.byId.get(k1) : Data.Room) != null && (Data.room.byId.get(k1) : Data.Room).type != null) {
                 var id2: String = (Data.room.byId.get(k1) : Data.Room).type.id;
-                var v: Null<Int>;
-                switch (id2) {
+                                switch (id2) {
                     case "BasicKeyDoor", "Combat", "Corridor", "Teleport":
-                        v = this.tplUseCounts.get(k1);
-                        if (cast(v, Int) <= 1) {
-                            continue;
+                        var v: Null<Int> = (cast this.tplUseCounts : haxe.Constraints.IMap<Dynamic, Null<Int>>).get(k1);
+                        if (v > 1) {
+                            repeat += v - 1;
                         }
-                        repeat += cast(v, Int) - 1;
                     default:
                         continue;
                 }
@@ -140,21 +138,25 @@ class MapGenerator {
             score = var95 - w * w;
         } else {
             var var31: Null<Int> = 0;
+            var lootFlag: Null<Int> = null;
+            var gameplayFlag: Null<Int> = null;
+            var metaFlag: Null<Int> = null;
+            var visualFlag: Null<Int> = null;
             var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.ldat.flagsProps;
             var var107: Bool;
             if (var31 != null) {
                 var107 = ldatFlagsProps.genFlags & 1 << cast(var31, Int) != 0;
             } else {
-                if (null != null) {
-                    var107 = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                if (lootFlag != null) {
+                    var107 = ldatFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
                 } else {
-                    if (null != null) {
-                        var107 = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    if (gameplayFlag != null) {
+                        var107 = ldatFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
                     } else {
-                        if (null != null) {
-                            var107 = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        if (metaFlag != null) {
+                            var107 = ldatFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
                         } else {
-                            var107 = null == null || ldatFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            var107 = visualFlag == null || ldatFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
                         }
                     }
                 }
@@ -496,8 +498,6 @@ class MapGenerator {
         var on: RoomNode = context.parentRoom;
         var at: RoomTemplateLink = context.parentLink;
         var tmpRect: RoomRect = new RoomRect(null, -1, -1, -1, -1);
-        var cx: Int;
-        var cy: Int;
         var ret: Array<{ var cx: Int; var cy: Int; @:optional var lnk: RoomTemplateLink; var score: Int; @:optional var tpl: RoomTemplate; @:optional var useCount: Null<Int>; }> = ([] : Array<{ var cx: Int; var cy: Int; @:optional var lnk: RoomTemplateLink; var score: Int; @:optional var tpl: RoomTemplate; @:optional var useCount: Null<Int>; }>);
         var validTemplates: Array<RoomTemplate> = cast this.getTemplates(room, null);
         var validTemplatesLength: Int = validTemplates.length;
@@ -511,33 +511,35 @@ class MapGenerator {
             var gotOne: Bool;
             gotOne = false;
             for (lnk in tpl.links) {
-                cx = on.x + at.doorX - (lnk.doorX : Int);
-                cy = on.y + at.doorY - (lnk.doorY : Int);
-                if (lnk.type == RoomLinkType.Exit || lnk.vert != at.vert || lnk.dir == at.dir) {
+                var cx: Int = on.x + at.doorX - (lnk.doorX : Int);
+                var cy: Int = on.y + at.doorY - (lnk.doorY : Int);
+                if (lnk.type == RoomLinkType.Exit) {
+                    continue;
+                }
+                if (lnk.vert != at.vert) {
+                    continue;
+                }
+                if (lnk.dir == at.dir) {
                     continue;
                 }
                 var exitCount: Int;
                 exitCount = 0;
                 for (e in tpl.links) {
-                    if (e != lnk && e.type != RoomLinkType.Enter) {
+                    if (e == lnk || e.type == RoomLinkType.Enter) {
+                        continue;
+                    }
                         if (e.vert) {
                             tmpRect.x = e.doorX;
-                            var var75: Int = (e.doorY > 0 ? e.doorY : -24);
-                            tmpRect.y = var75;
+                            tmpRect.y = ((e.doorY > 0 ? e.doorY : -24));
                         } else {
-                            var var78: Int = (e.doorX > 0 ? e.doorX : -24);
-                            tmpRect.x = var78;
+                            tmpRect.x = ((e.doorX > 0 ? e.doorX : -24));
                             tmpRect.y = (e.doorY : Int) - (e.size : Int) + 1;
                         }
-                        var var85: Int = (e.vert ? e.size : 24);
-                        tmpRect.wid = var85;
-                        var var87: Int = (e.vert ? 24 : e.size);
-                        tmpRect.hei = var87;
-                        if (room.flags & 256 == 0 && !tmpRect.checkFit(placedRects, cx, cy)) {
-                            continue;
+                        tmpRect.wid = ((e.vert ? e.size : 24));
+                        tmpRect.hei = ((e.vert ? 24 : e.size));
+                        if (room.flags & 256 != 0 || tmpRect.checkFit(placedRects, cx, cy)) {
+                            exitCount++;
                         }
-                        exitCount++;
-                    }
                 }
                 if (exitCount < room.children.length) {
                     continue;
@@ -553,7 +555,7 @@ class MapGenerator {
                 if (!valid) {
                     continue;
                 }
-                ret.push({ tpl: tpl, lnk: lnk, cx: cx, cy: cy, score: 0, useCount: this.tplUseCounts.get(tpl.dat.id) });
+                ret.push({ tpl: tpl, lnk: lnk, cx: cx, cy: cy, score: 0, useCount: (cast this.tplUseCounts : haxe.Constraints.IMap<Dynamic, Null<Int>>).get(tpl.dat.id) });
                 gotOne = true;
             }
             if (gotOne) {

@@ -42,47 +42,48 @@ class Torch extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var86: LibGroup;
-        var var90: LibGroup;
-        var var27: FrameData;
         super.initGfx();
-        var spr2: HSprite = this.spr;
-        var assetsGameElements: SpriteLib = Assets.gameElements;
-        var lib2: SpriteLib = spr2.lib;
-        if (0 < 0 || !lib2.groups.exists("torchBullet") || (lib2.groups.get("torchBullet") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "torchBullet";
+        {
+            var spr2: HSprite = this.spr;
+            var assetsGameElements: SpriteLib = Assets.gameElements;
+            var rtRandom = Std.random;
+            var lib2: SpriteLib = spr2.lib;
+            var rtFrame = 0;
+            if (rtFrame < 0 || !lib2.groups.exists("torchBullet") || (lib2.groups.get("torchBullet") : LibGroup).frames.length <= rtFrame) {
+                throw "Unknown group " + "torchBullet";
+            }
+            var var9: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("torchBullet") : LibGroup).frames.length);
+            spr2.set(assetsGameElements, "torchBullet", var9);
         }
-        var var19: ((Int) -> Int) = (Std.random == null ? Std.random : Std.random);
-        var var9: Int = (lib2.groups.get("torchBullet") : LibGroup).frames.length;
-        var9 = var19(var9);
-                spr2.set(assetsGameElements, "torchBullet", var9);
         super.set_sprAlpha(0.9);
         this.tail = en.BulletTail.Line(16757504, 1.0, cast 2);
-        var assetsGameElements2: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements2.groups.exists("torchBullet") || (assetsGameElements2.groups.get("torchBullet") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "torchBullet";
+        {
+            var assetsGameElements2: SpriteLib = Assets.gameElements;
+            var rtSpriteRandom19: ((Int) -> Int) = Std.random;
+            var rtSpriteParent29: h2d.Object<Dynamic> = null;
+            var rtSpriteZero19: Int = 0;
+            if (rtSpriteZero19 < 0 || !assetsGameElements2.groups.exists("torchBullet") || rtSpriteZero19 >= (assetsGameElements2.groups.get("torchBullet") : LibGroup).frames.length) {
+                throw "Unknown group " + "torchBullet";
+            }
+            var var40: Null<Int> = (rtSpriteRandom19 == null ? Std.random : rtSpriteRandom19)((assetsGameElements2.groups.get("torchBullet") : LibGroup).frames.length);
+            var rtSpriteSmooth29: Null<Bool> = null;
+            if (var40 == null) {
+                var40 = 0;
+            }
+            var hSprite: HSprite = new HSprite(assetsGameElements2, "torchBullet", var40);
+            if (rtSpriteParent29 != null) {
+                rtSpriteParent29.addChild(hSprite);
+            }
+            var pivot3: SpritePivot = hSprite.pivot;
+            pivot3.centerFactorX = 0.0;
+            pivot3.centerFactorY = 0.0;
+            pivot3.usingFactor = true;
+            pivot3.isUndefined = false;
+            if (rtSpriteSmooth29 != null) {
+                hSprite.smooth = rtSpriteSmooth29;
+            }
+            this.sec = hSprite;
         }
-        var var141: ((Int) -> Int) = (Std.random == null ? Std.random : Std.random);
-        var9 = (assetsGameElements2.groups.get("torchBullet") : LibGroup).frames.length;
-        var9 = var141(var9);
-        var var40: Null<Int> = var9;
-        if (var40 == null) {
-            var40 = 0;
-        }
-        var hSprite: HSprite = new HSprite(assetsGameElements2, "torchBullet", var40);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot3: SpritePivot = hSprite.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
-        this.sec = hSprite;
         this._level.scroller.addChildAt(this.sec, Const.DP_ROOM_BACK);
         var secPivot: SpritePivot = this.sec.pivot;
         secPivot.centerFactorX = 0.5;

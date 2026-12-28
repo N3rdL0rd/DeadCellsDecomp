@@ -50,16 +50,15 @@ class EnterLighthouse extends GameCinematic {
         hero.resetTpItems();
         hero.resetChargeDashItems();
         var playerFinalPos: Marker = this.entranceRoom.getMarker("CustomSpot", "PlayerFinalPos");
-        var name: String = Lang.t.get(pr.Game.ME.curLevel.map.infos.name, null);
-        var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
+        var nameBossTxt: Text = Assets.makeMedievalText(Lang.t.get(pr.Game.ME.curLevel.map.infos.name, null), true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var var130: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var138: Int = Std.int(var130 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+        var stageW: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var textX: Int = (Std.int(stageW - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1);
         nameBossTxt.posChanged = true;
-        nameBossTxt.x = var138;
-        var var144: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        nameBossTxt.x = textX;
+        var stageH: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         nameBossTxt.posChanged = true;
-        nameBossTxt.y = var144 * 0.18;
+        nameBossTxt.y = stageH * 0.18;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
         var lustreBaseY: Float = lustre.spr.y;
@@ -78,12 +77,11 @@ class EnterLighthouse extends GameCinematic {
 
         
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
         
         
         
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.2, null, 300.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.2, null, 300.0).update(curLevelViewport.updateSizes);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -93,12 +91,11 @@ class EnterLighthouse extends GameCinematic {
         this.cm.__add(function() {
         
         var viewport2: Viewport = hero._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
         
         
         
 
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
+        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
     
@@ -135,60 +132,53 @@ class EnterLighthouse extends GameCinematic {
         this.cm.__add(function(): Void {
 
         
-        var tw2: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
         spr2.posChanged = true;
         spr2.rotation = cast(x_cap, Float);
     }, null, -0.7, TType.TBurnIn, 700.0);
-        var var15: Array<Dynamic> = x;
-        var15[0] = _tween;
+        x[0] = _tween;
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
         x[0].onEnd = function() {
         
-        var tw4: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = tw4.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
         spr2.posChanged = true;
         spr2.rotation = cast(x_cap, Float);
         }, null, 0.3, TType.TBurnIn, 1100.0);
-        var var15: Array<Dynamic> = x;
-        var15[0] = _tween;
+        x[0] = _tween;
         x[0].onEnd = function() {
         
-        var tw3: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = tw3.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
         spr2.posChanged = true;
         spr2.rotation = cast(x_cap, Float);
         }, null, -0.15, TType.TBurnIn, 700.0);
-        var var15: Array<Dynamic> = x;
-        var15[0] = _tween;
+        x[0] = _tween;
         x[0].onEnd = function() {
         
         
         lustre.enableAllPhysics();
-        var tw2: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
         spr2.posChanged = true;
         spr2.rotation = cast(x_cap, Float);
@@ -227,27 +217,24 @@ class EnterLighthouse extends GameCinematic {
         this.cm.__add(function(): Void {
 
         
-        var tw2: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
     
         }, 0, null);
         this.cm.__add(function() {
         var var40: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(528482304, 5.0 * this.cd.baseFps, false, null);
+        this.cd._setCd(528482304, 5.0 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function() {
         
-        var arg0Tw: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.manager.fireAmbientChannel.volume; }, function(_setV: Dynamic): Void { this.manager.fireAmbientChannel.set_volume(cast(_setV, Float)); }, null, 1.0, null, cast 1000);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.manager.fireAmbientChannel.volume; }, function(_setV: Dynamic): Void { this.manager.fireAmbientChannel.set_volume(cast(_setV, Float)); }, null, 1.0, null, cast 1000);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -266,24 +253,21 @@ class EnterLighthouse extends GameCinematic {
         this.cm.__add(function(): Void {
 
         
-        var tw2: Tweenie = game.tw;
         
         
         
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, null, 600.0);
-        _tween.end(nameBossTxt.remove);
+        (game.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, null, 600.0)).end(nameBossTxt.remove);
     
         }, 0, null);
         this.cm.__add(function() {
         
         var viewport2: Viewport = hero._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
         
         
         
 
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
+        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
     

@@ -35,38 +35,12 @@ class Stunning extends en.gr.GrenadeSkill {
 
     public override dynamic function onTrigger(): Void {
         var var15: String;
-        var var102: Null<Float>;
-        var var170: Null<Float>;
-        var var233: Null<Float>;
-        var item7: tool.InventItem;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind5: tool.InventItemKind;
         var var277: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
         var props2: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-        var power4: Dynamic;
-        var a: tool.atk.AttackData;
-        var item4: tool.InventItem;
-        var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind6: tool.InventItemKind;
-        var t: Float;
-        var var363: Null<Float>;
         var var395: Float;
-        var var508: String;
-        var var63: Array<Float>;
-        var var411: Float;
         var var417: Float;
-        var var422: Float;
-        var var434: Float;
-        var var447: Float;
-        var var465: Float;
-        var var481: Float;
-        var var489: Float;
-        var var528: Bool;
         var var562: Float;
         var var564: Float;
-        var var574: Float;
-        var var587: Float;
-        var var593: Bool;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
@@ -104,13 +78,7 @@ class Stunning extends en.gr.GrenadeSkill {
             }
             item3._itemData = dataItem.byId.get(var15);
         }
-        var commonPropsExplosionRange: Float = cast(item3._itemData.commonProps.explosionRange, Float);
-        if (this.item.hasAffix("BiggerExplosion")) {
-            var102 = (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct;
-        } else {
-            var102 = cast 1;
-        }
-        th.filterByGrenadeDistance(commonPropsExplosionRange * cast(var102, Float), null);
+        th.filterByGrenadeDistance(cast(item3._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct : cast 1), Float), null);
         var var108: Null<Float> = 0.1;
         var var25: Null<Float> = 0.1;
         if (var25 == null) {
@@ -121,7 +89,7 @@ class Stunning extends en.gr.GrenadeSkill {
         }
         this._level.fx.customMask(16773303, cast(var108, Float), 0.04, cast(var25, Float), cast(var25, Float) * 1.5, null);
         var var117: pr.Level = this._level;
-        var var121: Float = this.cx + this.xr;
+        var var121: Float = (this.cx + this.xr) * 24.0;
         var var133: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item5: tool.InventItem = this.item;
         if (item5._itemData == null) {
@@ -157,15 +125,9 @@ class Stunning extends en.gr.GrenadeSkill {
             }
             item5._itemData = dataItem2.byId.get(var15);
         }
-        var commonPropsExplosionRange3: Float = cast(item5._itemData.commonProps.explosionRange, Float);
-        if (this.item.hasAffix("BiggerExplosion")) {
-            var170 = (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct;
-        } else {
-            var170 = cast 1;
-        }
-        FlashLight.create(var117, var121 * 24.0, var133, 16773303, commonPropsExplosionRange3 * cast(var170, Float) * 24.0 * 1.3, 1.5, 1.5, null);
+        FlashLight.create(var117, var121, var133, 16773303, cast(item5._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct : cast 1), Float) * 24.0 * 1.3, 1.5, 1.5, null);
         var fx2: Fx = this._level.fx;
-        var var186: Float = this.cx + this.xr;
+        var var186: Float = (this.cx + this.xr) * 24.0;
         var var198: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item6: tool.InventItem = this.item;
         if (item6._itemData == null) {
@@ -201,13 +163,7 @@ class Stunning extends en.gr.GrenadeSkill {
             }
             item6._itemData = dataItem3.byId.get(var15);
         }
-        var commonPropsExplosionRange2: Float = cast(item6._itemData.commonProps.explosionRange, Float);
-        if (this.item.hasAffix("BiggerExplosion")) {
-            var233 = (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct;
-        } else {
-            var233 = cast 1;
-        }
-        fx2.deflagration(var186 * 24.0, var198, commonPropsExplosionRange2 * cast(var233, Float) * 24.0, 16777215, 14869218);
+        fx2.deflagration(var186, var198, cast(item6._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct : cast 1), Float) * 24.0, 16777215, 14869218);
         var var42: Array<Entity> = ([] : Array<Entity>);
         for (var48 in th.currents) {
             if (!var48.out) {
@@ -215,10 +171,10 @@ class Stunning extends en.gr.GrenadeSkill {
             }
         }
         for (e in var42) {
-            item7 = this.item;
+            var item7: tool.InventItem = this.item;
             if (item7._itemData == null) {
-                dataItem4 = Data.item;
-                kind5 = item7.kind;
+                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind5: tool.InventItemKind = item7.kind;
                 switch (kind5) {
                     case Weapon(enumParam643):
                         var15 = enumParam643;
@@ -250,15 +206,13 @@ class Stunning extends en.gr.GrenadeSkill {
                 item7._itemData = dataItem4.byId.get(var15);
             }
             var277 = (cast item7._itemData);
-            props2 = item7._itemData.props;
-            power4 = props2.power;
-            a = tool.atk.AttackUtils.createFromHeroGrenade(this, props2.power);
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, item7._itemData.props.power);
             tool.atk.AttackUtils.hit(a, e);
             if (a.isSuccess()) {
-                item4 = this.item;
+                var item4: tool.InventItem = this.item;
                 if (item4._itemData == null) {
-                    dataItem5 = Data.item;
-                    kind6 = item4.kind;
+                    var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind6: tool.InventItemKind = item4.kind;
                     switch (kind6) {
                         case Weapon(enumParam655):
                             var15 = enumParam655;
@@ -289,7 +243,7 @@ class Stunning extends en.gr.GrenadeSkill {
                     }
                     item4._itemData = dataItem5.byId.get(var15);
                 }
-                t = cast(item4._itemData.props.duration, Float) * e.getDiminishingFactor(18, 10, 35, null);
+                var t: Float = cast(item4._itemData.props.duration, Float) * e.getDiminishingFactor(18, 10, 35, null);
                 if (this.item.hasAffix("LongStun")) {
                     t *= 1.0 + cast((cast Data.affix.byId.get("LongStun") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct, Float);
                 }
@@ -330,13 +284,7 @@ class Stunning extends en.gr.GrenadeSkill {
             }
             item8._itemData = dataItem6.byId.get(var15);
         }
-        var commonPropsExplosionRange4: Float = cast(item8._itemData.commonProps.explosionRange, Float);
-        if (this.item.hasAffix("BiggerExplosion")) {
-            var363 = (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct;
-        } else {
-            var363 = cast 1;
-        }
-        var var367: Float = commonPropsExplosionRange4 * cast(var363, Float);
+        var var367: Float = cast(item8._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct : cast 1), Float);
         var item9: tool.InventItem = this.item;
         if (item9._itemData == null) {
             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -372,6 +320,8 @@ class Stunning extends en.gr.GrenadeSkill {
             item9._itemData = dataItem7.byId.get(var15);
         }
         var propsPower: Dynamic = item9._itemData.props.power;
+        var valueRnd1: libs.Rand = null;
+        var valueAvg1: Bool = false;
         if (propsPower == null) {
             var395 = 0.0;
         } else {
@@ -381,80 +331,51 @@ class Stunning extends en.gr.GrenadeSkill {
                     var395 = cast(propsPower, Float);
                 case TBool:
                     var395 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(var60):
-                    if (var60 != hl.types.ArrayBase) {
-                        if (var60 != String) {
-                            var395 = 0.0;
-                        } else {
-                            if (propsPower == null) {
-                                var508 = null;
-                            } else {
-                                var508 = Std.string(propsPower);
-                            }
-                            var395 = cast(Std.parseInt("0x" + var508.substr(1, 999)), Int);
-                        }
-                    } else {
-                        var63 = propsPower;
+                case TClass(Array):
+                        var var63: Array<Float> = propsPower;
                         if (var63.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var411 = var63[0];
-                                if (null == null) {
+                            if (valueAvg1 || Cdb.NO_RANDOM) {
+                                var395 = var63[0];
+                            } else {
+                                var var411: Float = var63[0];
+                                if (valueRnd1 == null) {
                                     var417 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var422 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var422;
-                                    var417 = 0.9 + ((Std.int(var422) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var417 = 0.9 + valueRnd1.rand() * 0.20000000000000007;
                                 }
-                                var434 = var411 * var417;
-                                if (Type.typeof(var63[0]) == Type.ValueType.TInt) {
-                                    var447 = Std.int((var434 > 0.0 ? var434 + 0.5 : (var434 < 0.0 ? var434 - 0.5 : 0.0)));
-                                } else {
-                                    var447 = var434;
-                                }
+                                var var434: Float = var411 * var417;
+                                var var447: Float = (Type.typeof(var63[0]) == Type.ValueType.TInt ? Std.int((var434 > 0.0 ? var434 + 0.5 : (var434 < 0.0 ? var434 - 0.5 : 0.0))) : var434);
                                 var395 = var447;
-                            } else {
-                                var395 = var63[0];
                             }
                         } else {
-                            if (false) {
+                            if (valueAvg1) {
                                 var395 = (var63[0] + var63[1]) * 0.5;
                             } else {
-                                if (null == null) {
-                                    var465 = var63[0];
-                                    var395 = var465 + Math.random() * (var63[1] - var465);
+                                if (valueRnd1 == null) {
+                                    var var465: Float = var63[0];
+                                    var var471: Float = var63[1];
+                                    var395 = var465 + Math.random() * (var471 - var465);
                                 } else {
-                                    var481 = var63[0];
-                                    var489 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var489;
-                                    var395 = var481 + ((Std.int(var489) & 1073741823) : Int) % 10007 / 10007.0 * (var63[1] - var481);
+                                    var var481: Float = var63[0];
+                                    var395 = var481 + valueRnd1.rand() * (var63[1] - var481);
                                 }
                             }
                         }
-                    }
+                case TClass(String):
+                    var15 = (propsPower == null ? null : Std.string(propsPower)).substr(1, 999);
+                    var395 = cast(Std.parseInt("0x" + var15), Int);
                 default:
                     var395 = 0.0;
             }
         }
         if (!(0.0 >= var395) && this._level != null) {
+            var genBit1: Null<Int> = null;
+            var lootBit1: Null<Int> = null;
             var var72: Null<Int> = 5;
+            var metaBit1: Null<Int> = null;
+            var visualBit1: Null<Int> = null;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-            if (null != null) {
-                var528 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    var528 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (var72 != null) {
-                        var528 = infosFlagsProps.gameplayFlags & 1 << cast(var72, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var528 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            var528 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var var528: Bool = (genBit1 != null ? infosFlagsProps.genFlags & 1 << cast(genBit1, Int) != 0 : (lootBit1 != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit1, Int) != 0 : (var72 != null ? infosFlagsProps.gameplayFlags & 1 << cast(var72, Int) != 0 : (metaBit1 != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit1, Int) != 0 : (visualBit1 != null ? infosFlagsProps.visualFlags & 1 << cast(visualBit1, Int) != 0 : true)))));
             if (var528) {
                 for (var558 in this._level.listCurrentQuadElements) {
                     if (var558 == null) {
@@ -463,14 +384,14 @@ class Stunning extends en.gr.GrenadeSkill {
                         if (var558 == null) {
                             var564 = 99999.0;
                         } else {
-                            var574 = this.cx + this.xr - (var558.cx + var558.xr);
-                            var587 = this.cy + this.yr - 0.020833333333333332 * this.hei - (var558.cy + var558.yr - 0.020833333333333332 * var558.hei);
+                            var var574: Float = this.cx + this.xr - (var558.cx + var558.xr);
+                            var var587: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (var558.cy + var558.yr - 0.020833333333333332 * var558.hei);
                             var564 = var574 * var574 + var587 * var587;
                         }
                         var562 = Math.sqrt(var564);
                     }
                     if (var562 < var367 && !(0.0 >= var395)) {
-                        var593 = true;
+                        var var593: Bool = true;
                         if (this.parent != null) {
                             var593 = Std.is(this.parent, en.Hero);
                         }

@@ -73,88 +73,38 @@ class ImpAltar extends en.Interactive {
     }
 
     public function getSpawnPosition(m: en.mob.Imp): { var x: Int; var y: Int; } {
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(m.cx, m.cy, 3) : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var45 in 0...dhElementsCount) {
-            var var111: Bool;
-            if (!dh.all[var45].out) {
-                var item2: h2d.col.IPoint;
-                item2 = dh.all[var45].item;
-                var var17: LevelMap = (this._level == null ? null : this._level.map);
-                var x2: Int;
-                x2 = item2.x;
-                var var55: Int;
-                var55 = item2.y - 1;
-                var var87: Bool;
-                if (!(var17.hasColl(x2, var55))) {
-                    var var21: LevelMap = (this._level == null ? null : this._level.map);
-                    var x3: Int;
-                    x3 = item2.x;
-                    var y2: Int;
-                    y2 = item2.y;
-                    var87 = !(var21.hasColl(x3, y2));
-                } else {
-                    var87 = false;
-                }
-                var var28: Bool;
-                if (var87) {
-                    var var89: LevelMap = (this._level == null ? null : this._level.map);
-                    var x4: Int;
-                    x4 = item2.x;
-                    var var94: Int;
-                    var94 = item2.y + 1;
-                    var28 = var89.hasColl(x4, var94);
-                } else {
-                    var28 = false;
-                }
-                var111 = !var28;
+        var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(m.cx, m.cy, 3) : Array<h2d.col.IPoint>));
+        dh.keepOnly(function(element1) {
+            var var87: Bool;
+            if (!(((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y - 1)))) {
+                var87 = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
             } else {
-                var111 = false;
+                var87 = false;
             }
-            if (var111) {
-                dh.all[var45].out = true;
+            var var28: Bool;
+            if (var87) {
+                var28 = ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1));
+            } else {
+                var28 = false;
             }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var121 in 0...dhElementsCount2) {
-            if (!dh.all[var121].out) {
-                var item3: h2d.col.IPoint;
-                item3 = dh.all[var121].item;
-                var gameHero: en.Hero;
-                gameHero = this._level.game.hero;
-                var var137: Float;
-                var137 = gameHero.cx + gameHero.xr;
-                var var143: Float;
-                var143 = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
-                var var147: Float;
-                var147 = item3.x + 0.5;
-                var var150: Float;
-                var150 = item3.y + 0.5;
-                var var153: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var153 = dh.all[var121];
-                var153.score += Math.sqrt((var137 - var147) * (var137 - var147) + (var143 - var150) * (var143 - var150)) * 5.0;
-            }
-        }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var167 in 0...dhElementsCount3) {
-            if (!dh.all[var167].out) {
-                var item4: h2d.col.IPoint;
-                item4 = dh.all[var167].item;
-                var var182: LevelMap = (this._level == null ? null : this._level.map);
-                var var186: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var186 = dh.all[var167];
-                var186.score += (var182.platformGrid[item4.x + (item4.y + 1) * var182.wid] != m.get_pf() ? 10.0 : 0.0);
-            }
-        }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var205 in 0...dhElementsCount4) {
-            if (!dh.all[var205].out) {
-                dh.all[var205].item;
-                var var221: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var221 = dh.all[var205];
-                var221.score += 10.0 + Math.random() * 20.0;
-            }
-        }
+            return var28;
+        });
+        dh.score(function(element2) {
+            var gameHero: en.Hero = this._level.game.hero;
+            var var137: Float = gameHero.cx + gameHero.xr;
+            var var143: Float = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
+            var var147: Float = element2.x + 0.5;
+            var var150: Float = element2.y + 0.5;
+            return Math.sqrt((var137 - var147) * (var137 - var147) + (var143 - var150) * (var143 - var150)) * 5.0;
+        });
+        dh.score(function(element3) {
+            var var182: LevelMap = (this._level == null ? null : this._level.map);
+            return var182.platformGrid[element3.x + (element3.y + 1) * var182.wid] != m.get_pf() ? 10.0 : 0.0;
+        });
+        dh.score(function(element4) {
+            element4;
+            return 10.0 + Math.random() * 20.0;
+        });
         return cast dh.getBest();
     }
 

@@ -322,8 +322,10 @@ class PerkMaster extends en.inter.Npc {
         } else {
             var var11: Array<String> = ([] : Array<String>);
             var keys2: { function hasNext(): Bool; function next(): String; } = perkAllowBypass2.keys();
+            var bypass: haxe.Constraints.IMap<String, Bool> = cast perkAllowBypass2;
             while (keys2.hasNext()) {
-                var11.push(keys2.next());
+                var input2480 = keys2.next();
+                var11.push(input2480);
             }
             var var71: Int = var11.length + 1;
             if (var71 >= 0 && var71 < 128) {
@@ -411,7 +413,7 @@ class PerkMaster extends en.inter.Npc {
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
                 }
                 var var154: Int;
-                var154 = (cast(perkAllowBypass2.get(var105), Bool) ? 1 : 0);
+                var154 = (bypass.get(var105) ? 1 : 0);
                 var out14: haxe.io.BytesBuffer;
                 out14 = __ctx.out;
                 if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {

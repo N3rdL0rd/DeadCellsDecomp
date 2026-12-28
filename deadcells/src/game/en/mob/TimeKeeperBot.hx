@@ -175,18 +175,14 @@ class TimeKeeperBot extends en.Mob {
     public function prepareSmokebomb(): Void {
         var radius: Int = Std.int(this.smokebombInf.radius);
         var pfs: Array<Platform> = ([] : Array<Platform>);
-        var var40: Int = this.cy + radius;
-        for (y in this.cy - radius...var40) {
-            var x: Int;
-            x = Std.int(this.cx - radius / 2.0);
+        for (y in this.cy - radius...(this.cy + radius)) {
+            var x: Int = Std.int(this.cx - radius / 2.0);
             while (true) {
                 if (!(x < this.cx + radius / 2.0)) {
                     break;
                 }
-                var map2: LevelMap;
-                map2 = this._level.map;
-                var pf: Platform;
-                pf = map2.platformGrid[x + y * map2.wid];
+                var map2: LevelMap = this._level.map;
+                var pf: Platform = map2.platformGrid[x + y * map2.wid];
                 if (pf != null) {
                     pfs.push(pf);
                     x += pf.wid;
@@ -195,77 +191,28 @@ class TimeKeeperBot extends en.Mob {
                 }
             }
         }
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pfs : Array<Dynamic>));
-        for (var12 in 0...(dh.elementsCount)) {
-            var var31: Bool;
-            if (!dh.all[var12].out) {
-                var item2: Platform;
-                item2 = dh.all[var12].item;
-                var31 = item2.wid <= 6 || item2.wid > 20;
-            } else {
-                var31 = false;
-            }
-            if (var31) {
-                dh.all[var12].out = true;
-            }
-        }
-        for (var77 in 0...(dh.elementsCount)) {
-            if (!dh.all[var77].out) {
-                var var86: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var86 = dh.all[var77];
-                var86.score += (!(dh.all[var77].item : Platform).hasRoomType("Combat") ? -40.0 : 0.0);
-            }
-        }
-        for (var101 in 0...(dh.elementsCount)) {
-            if (!dh.all[var101].out) {
-                var var118: Float;
-                var118 = this.cy - (dh.all[var101].item : Platform).walkY;
-                var var121: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var121 = dh.all[var101];
-                var121.score += (var118 < 0.0 ? -var118 : var118);
-            }
-        }
-        for (var130 in 0...(dh.elementsCount)) {
-            if (!dh.all[var130].out) {
-                var item3: Platform;
-                item3 = dh.all[var130].item;
-                var var146: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var146 = dh.all[var130];
-                var146.score += (this.aTarget != null && this.aTarget.get_pf() != null && item3.walkY == this.aTarget.get_pf().walkY ? -20.0 : 0.0);
-            }
-        }
-        for (var159 in 0...(dh.elementsCount)) {
-            if (!dh.all[var159].out) {
-                var var168: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var168 = dh.all[var159];
-                var168.score += (dh.all[var159].item : Platform).wid - 10;
-            }
-        }
-        for (var186 in 0...(dh.elementsCount)) {
-            if (!dh.all[var186].out) {
-                var var195: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var195 = dh.all[var186];
-                var score2: Float;
-                score2 = var195.score;
-                var var210: Float = (this.aTarget != null ? ((dh.all[var186].item : Platform).walkY < this.aTarget.cy ? 5.0 : 0.0) : 0.0);
-                var195.score = score2 + var210;
-            }
-        }
-        for (var214 in 0...(dh.elementsCount)) {
-            if (!dh.all[var214].out) {
-                dh.all[var214].item;
-                var var230: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var230 = dh.all[var214];
-                var230.score += Std.random(4);
-            }
-        }
+        var dh: tool.DecisionHelper<Platform> = new tool.DecisionHelper<Platform>((cast pfs : Array<Platform>));
+        dh.remove(function(element1) return element1.wid <= 6 || element1.wid > 20);
+        dh.score(function(element2) return !element2.hasRoomType("Combat") ? -40.0 : 0.0);
+        dh.score(function(element3) {
+            var var118: Float = this.cy - element3.walkY;
+            return var118 < 0.0 ? -var118 : var118;
+        });
+        dh.score(function(element4) return this.aTarget != null && this.aTarget.get_pf() != null && element4.walkY == this.aTarget.get_pf().walkY ? -20.0 : 0.0);
+        dh.score(function(element5) return element5.wid - 10);
+        dh.score(function(element6) {
+            return ((this.aTarget != null ? (element6.walkY < this.aTarget.cy ? 5.0 : 0.0) : 0.0));
+        });
+        dh.score(function(element7) {
+            element7;
+            return Std.random(4);
+        });
         var best: Platform = dh.getBest();
         if (best != null) {
             if (this.smokebombDest == null) {
                 this.smokebombDest = new tool.CPoint(this.getPFDestX(best), best.walkY);
             } else {
-                var smokebombDest2: tool.CPoint;
-                smokebombDest2 = this.smokebombDest;
+                var smokebombDest2: tool.CPoint = this.smokebombDest;
                 smokebombDest2.cx = this.getPFDestX(best);
                 smokebombDest2.cy = best.walkY;
             }

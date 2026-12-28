@@ -426,7 +426,7 @@ class StaphyRoomCine extends GameCinematic {
         var up: Int = 0;
         var ig: ItemGen = new ItemGen(Std.random(999999), false);
         var staphyItem: tool.InventItem = tool.InventItem.fromItem("SpawnLilStaphy", pr.Game.ME.curLevel.map.lootLevel);
-        ig.generateStats(staphyItem, pr.Game.ME.user, up, true, true, false, cast null, null);
+        ig.generateStats(staphyItem, pr.Game.ME.user, up, true, true, (null : Null<Bool>), (null : Null<Int>), null);
         ig.finalizeLegendary(staphyItem);
         pr.Game.ME.hero.inventory.add(staphyItem);
         pr.Game.ME.hero.onEquipedItemsChange(true);

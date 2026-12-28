@@ -23,15 +23,11 @@ class SewerTtcl extends en.Mob {
         var level_Map2: LevelMap = level_.map;
         var var35: Int = cy + 1;
         var var20: Bool;
-        if (cx >= 0 && cx < level_Map2.wid && cy + 1 >= 0 && cy + 1 < level_Map2.hei) {
+        if (cx >= 0 && cx < level_Map2.wid && var35 >= 0 && var35 < level_Map2.hei) {
             if (cx >= 0 && cx < level_Map2.wid && var35 >= 0 && var35 < level_Map2.hei) {
                 if (level_Map2.collisions[cx + var35 * level_Map2.wid] & 8 != 0) {
                     if (level_Map2.hasColl(cx, var35 + 1)) {
-                        if (cx >= 0 && cx < level_Map2.wid && var35 - 1 >= 0 && var35 - 1 < level_Map2.hei) {
-                            var20 = level_Map2.collisions[cx + (var35 - 1) * level_Map2.wid] & 512 != 0;
-                        } else {
-                            var20 = false;
-                        }
+                        var20 = ({ var probeY: Int = var35 - 1; cx >= 0 && cx < level_Map2.wid && probeY >= 0 && probeY < level_Map2.hei && level_Map2.collisions[cx + probeY * level_Map2.wid] & 512 != 0; });
                     } else {
                         var20 = true;
                     }
@@ -47,8 +43,7 @@ class SewerTtcl extends en.Mob {
         if (var20) {
             var notPassThrough: Array<{ var cx: Int; var wid: Int; }> = ([] : Array<{ var cx: Int; var wid: Int; }>);
             var count: Int = 0;
-            var pfWid: Int = pf.wid;
-            for (i in 0...pfWid) {
+            for (i in 0...pf.wid) {
                 var level_Map3: LevelMap;
                 level_Map3 = level_.map;
                 var var92: Int;
@@ -56,11 +51,11 @@ class SewerTtcl extends en.Mob {
                 var var23: Int;
                 var23 = cy + 1;
                 var var28: Bool;
-                if (var92 >= 0 && var92 < level_Map3.wid && cy + 1 >= 0 && cy + 1 < level_Map3.hei) {
+                if (var92 >= 0 && var92 < level_Map3.wid && var23 >= 0 && var23 < level_Map3.hei) {
                     if (var92 >= 0 && var92 < level_Map3.wid && var23 >= 0 && var23 < level_Map3.hei) {
                         if (level_Map3.collisions[var92 + var23 * level_Map3.wid] & 8 != 0) {
                             if (level_Map3.hasColl(var92, var23 + 1)) {
-                                var28 = var92 >= 0 && var92 < level_Map3.wid && var23 - 1 >= 0 && var23 - 1 < level_Map3.hei && level_Map3.collisions[var92 + (var23 - 1) * level_Map3.wid] & 512 != 0;
+                                var28 = ({ var probeY: Int = var23 - 1; var92 >= 0 && var92 < level_Map3.wid && probeY >= 0 && probeY < level_Map3.hei && level_Map3.collisions[var92 + probeY * level_Map3.wid] & 512 != 0; });
                             } else {
                                 var28 = true;
                             }
@@ -85,16 +80,17 @@ class SewerTtcl extends en.Mob {
             if (notPassThrough.length == 0) {
                 return null;
             }
-            var var32: ((Dynamic, Dynamic) -> Int) = (((a, b) -> a.wid - b.wid) == null ? null : (a, b) -> a.wid - b.wid);
-            notPassThrough.sort(var32);
-            cx = notPassThrough[0].cx + Std.random(notPassThrough[0].wid + 1);
+            notPassThrough.sort(((((a, b) -> a.wid - b.wid) == null ? null : (a, b) -> a.wid - b.wid)));
+            var spanWid: Int = notPassThrough[0].wid;
+            var spanX: Int = notPassThrough[0].cx;
+            cx = spanX + Std.random(spanWid + 1);
         }
-        var level_Map4: LevelMap = level_.map;
-        if (level_Map4.hasColl(cx, cy)) {
+        if (level_.map.hasColl(cx, cy)) {
             return null;
         }
         return new tool.CPoint(cx, cy);
     }
+
 
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.SewerTtcl {
         var e: en.mob.SewerTtcl = new en.mob.SewerTtcl(lvl, x, y, dmgTier, lifeTier);
@@ -683,19 +679,8 @@ class SewerTtcl extends en.Mob {
 
     public function levelUp(): Int {
         var var68: Float;
-        var var34: String;
-        var var24: Array<Float>;
-        var var84: Float;
         var var27: Float;
-        var var94: Float;
-        var var106: Float;
-        var var119: Float;
-        var var137: Float;
-        var var153: Float;
-        var var161: Float;
-        var e2: HSprite;
-        var var62: Int = this.bLevel + 1;
-        this.bLevel = var62;
+        var var62: Int = ++this.bLevel;
         this.bLevel = (var62 < 3 ? var62 : 3);
         this.resistStun = this.bLevel * 0.2;
         var oldRatio: Float = super.getLifeRatio();
@@ -703,6 +688,8 @@ class SewerTtcl extends en.Mob {
             this._infos = Data.mob.byId.get(this.type);
         }
         var life2: Dynamic = this._infos.life;
+        var var13: libs.Rand = null;
+        var var14: Bool = false;
         if (life2 == null) {
             var68 = 0.0;
         } else {
@@ -712,56 +699,38 @@ class SewerTtcl extends en.Mob {
                     var68 = cast(life2, Float);
                 case TBool:
                     var68 = (cast(life2, Bool) == true ? 1.0 : 0.0);
-                case TClass(var21):
-                    if (var21 != hl.types.ArrayBase) {
-                        if (var21 != String) {
-                            var68 = 0.0;
+                case TClass(Array):
+                    var var24: Array<Float> = life2;
+                    if (var24.length == 1) {
+                        if (var14 || Cdb.NO_RANDOM) {
+                            var68 = var24[0];
                         } else {
-                            if (life2 == null) {
-                                var34 = null;
+                            var var84: Float = var24[0];
+                            if (var13 == null) {
+                                var27 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var34 = Std.string(life2);
+                                var27 = 0.9 + var13.rand() * 0.20000000000000007;
                             }
-                            var68 = cast(Std.parseInt("0x" + var34.substr(1, 999)), Int);
+                            var var106: Float = var84 * var27;
+                            var var119: Float = (Type.typeof(var24[0]) == Type.ValueType.TInt ? Std.int((var106 > 0.0 ? var106 + 0.5 : (var106 < 0.0 ? var106 - 0.5 : 0.0))) : var106);
+                            var68 = var119;
                         }
                     } else {
-                        var24 = life2;
-                        if (var24.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var84 = var24[0];
-                                if (null == null) {
-                                    var27 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var94 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var94;
-                                    var27 = 0.9 + ((Std.int(var94) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var106 = var84 * var27;
-                                if (Type.typeof(var24[0]) == Type.ValueType.TInt) {
-                                    var119 = Std.int((var106 > 0.0 ? var106 + 0.5 : (var106 < 0.0 ? var106 - 0.5 : 0.0)));
-                                } else {
-                                    var119 = var106;
-                                }
-                                var68 = var119;
-                            } else {
-                                var68 = var24[0];
-                            }
+                        if (var14) {
+                            var68 = (var24[0] + var24[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var68 = (var24[0] + var24[1]) * 0.5;
+                            if (var13 == null) {
+                                var var137: Float = var24[0];
+                                var var143: Float = var24[1];
+                                var68 = var137 + Math.random() * (var143 - var137);
                             } else {
-                                if (null == null) {
-                                    var137 = var24[0];
-                                    var68 = var137 + Math.random() * (var24[1] - var137);
-                                } else {
-                                    var153 = var24[0];
-                                    var161 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var161;
-                                    var68 = var153 + ((Std.int(var161) & 1073741823) : Int) % 10007 / 10007.0 * (var24[1] - var153);
-                                }
+                                var var153: Float = var24[0];
+                                var68 = var153 + var13.rand() * (var24[1] - var153);
                             }
                         }
                     }
+                case TClass(String):
+                    var68 = cast(Std.parseInt("0x" + (life2 == null ? null : Std.string(life2)).substr(1, 999)), Int);
                 default:
                     var68 = 0.0;
             }
@@ -770,7 +739,7 @@ class SewerTtcl extends en.Mob {
         this.life = Const.getIdealMobTier(Std.int(this.maxLife * oldRatio));
         if (this.iceClones != null) {
             for (var38 in this.iceClones) {
-                e2 = var38.e;
+                var e2: HSprite = var38.e;
                 if (e2 != null && e2.parent != null) {
                     e2.parent.removeChild(e2);
                 }
@@ -799,6 +768,7 @@ class SewerTtcl extends en.Mob {
         this.sprScaleY = (this.isInGround ? 0.0 : 0.75);
         return this.bLevel;
     }
+
 
     public function getSpeedAnim(): Float {
         var bLevel2: Int = this.bLevel;

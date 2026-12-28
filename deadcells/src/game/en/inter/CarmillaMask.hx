@@ -175,17 +175,17 @@ class CarmillaMask extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.spr, "MainBackProps");
         if (this.activated) {
             var var51: Bool;
-            if (Main.ME != null && Main.ME.options.noBlood == false) {
-                var51 = false;
-            } else {
+            if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
                 var zero: Int = 0;
-                if (zero >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood")) {
+                if (!(zero >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
+                    var51 = false;
+                } else {
                     var get2: LibGroup;
                     get2 = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
-                    var51 = get2.frames.length > 0 && get2.frames[0] != null;
-                } else {
-                    var51 = false;
+                    var51 = zero < get2.frames.length && get2.frames[zero] != null;
                 }
+            } else {
+                var51 = false;
             }
             var blood: HSprite;
             if (var51) {
@@ -241,18 +241,18 @@ class CarmillaMask extends en.Interactive {
     }
 
     public function startBloodLoop(loreAtlas: SpriteLib): Void {
-        var zero: Int = 0;
         var var38: Bool;
-        if (Main.ME != null && Main.ME.options.noBlood == false) {
-            var38 = false;
-        } else {
-            if (zero >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood")) {
+        if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
+            var zero: Int = 0;
+            if (!(zero >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
+                var38 = false;
+            } else {
                 var get2: LibGroup;
                 get2 = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
-                var38 = get2.frames.length > 0 && get2.frames[0] != null;
-            } else {
-                var38 = false;
+                var38 = zero < get2.frames.length && get2.frames[zero] != null;
             }
+        } else {
+            var38 = false;
         }
         var blood: HSprite;
         if (var38) {

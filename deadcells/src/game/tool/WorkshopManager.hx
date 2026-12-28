@@ -629,27 +629,16 @@ class LangMod {
     }
 
     public static function parsePath(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } {
-        var var14: haxe.ds.StringMap<String> = null;
-        var datTexts: haxe.ds.StringMap<String> = null;
-        var str1: String = null;
-        var str1Length: Int = 0;
-        var c: Null<Int> = null;
         var content: haxe.io.Bytes;
         var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = tool.WorkshopManager.LangMod.checkLangModValidity(path);
         var src: haxe.io.Bytes = hxd.Res.load("lang/main." + dat.lang.src + ".mo").entry.getBytes();
         var srcTexts: haxe.ds.StringMap<String> = cast (new MoReader(src)).parse();
-        try {
-            var14 = (new MoReader(sys.io.File.getBytes(path + "/main.mo"))).parse();
-            datTexts = var14;
-        } catch (var12:Dynamic) {
-            var14 = null;
-            datTexts = null;
-        }
-        if (var14 == null) {
+        var datTexts: haxe.ds.StringMap<String> = try (new MoReader(sys.io.File.getBytes(path + "/main.mo"))).parse() catch (e:Dynamic) null;
+        if (datTexts == null) {
             throw "Invalid file main.mo";
         }
-        dat.warnings = (cast GetText.checkSyntax(var14, srcTexts));
-        tool.WorkshopManager.LangMod.checkTags(var14, cast dat.warnings, dat.lang.chars == "schinese" || dat.lang.chars == "tchinese" || dat.lang.chars == "korean" || dat.lang.chars == "japanese");
+        dat.warnings = (cast GetText.checkSyntax(datTexts, srcTexts));
+        tool.WorkshopManager.LangMod.checkTags(datTexts, cast dat.warnings, dat.lang.chars == "schinese" || dat.lang.chars == "tchinese" || dat.lang.chars == "korean" || dat.lang.chars == "japanese");
         var var67: Array<String> = ([] : Array<String>);
         var v: { function hasNext(): Bool; function next(): String; } = srcTexts.iterator();
         while (v.hasNext()) {
@@ -671,14 +660,15 @@ class LangMod {
             var missingChars: Array<Null<Int>> = ([] : Array<Null<Int>>);
             var str: { function hasNext(): Bool; function next(): String; } = datTexts.iterator();
             while (str.hasNext()) {
-                str1 = str.next();
-                str1Length = str1.length;
-                for (i in 0...str1Length) {
-                    c = str1.charCodeAt(i);
-                    if (c != 10 && c != 9 && c != 32 && c != 13 && !glyphs.exists(cast(c, Int)) && missingChars.indexOf(c, null) < 0) {
+                var str1: String = str.next();
+                for (i in 0...str1.length) {
+                    var c: Null<Int> = str1.charCodeAt(i);
+                    if (c == 10 || c == 9 || c == 32 || c == 13) {
+                        continue;
+                    }
+                    if (!glyphs.exists(cast(c, Int)) && missingChars.indexOf(c, null) < 0) {
                         dat.warnings.push('Glyph ${String.fromCharCode(cast(c, Int))} (0x${StringTools.hex(cast(c, Int), null)}) is not available in Dead-Cells font "${dat.lang.chars}" (used in "$str1").');
                         missingChars.push(c);
-                        continue;
                     }
                 }
             }
@@ -686,8 +676,7 @@ class LangMod {
             dat.warnings.push("Unable to check if all glyphs are available in font.");
         }
         dat.previewImage = null;
-        var f_src = ["preview.jpg", "preview.png"];
-        for (f in f_src) {
+        for (f in ["preview.jpg", "preview.png"]) {
             if (!sys.FileSystem.exists(path + "/" + f)) {
                 continue;
             }

@@ -47,75 +47,11 @@ class MiniGrenade extends en.Bullet {
         var random = Std.random;
         var lib2: SpriteLib = spr2.lib;
         var i: Int = 0;
-        var g: String = "miniGrenade";
-        if (i < 0 || !lib2.groups.exists(g) || !(i < (lib2.groups.get(g) : LibGroup).frames.length)) {
-            throw "Unknown group " + g;
+        if (i < 0 || !lib2.groups.exists("miniGrenade") || !(i < (lib2.groups.get("miniGrenade") : LibGroup).frames.length)) {
+            throw "Unknown group " + "miniGrenade";
         }
-        var var54: Int = (random == null ? Std.random : random)((lib2.groups.get(g) : LibGroup).frames.length);
-        if (assetsGameElements != null) {
-            if (assetsGameElements.pages == null || assetsGameElements.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = assetsGameElements;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "miniGrenade") {
-            spr2.groupName = "miniGrenade";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib4: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            var var79: LibGroup;
-            if (groupName2 == null) {
-                var79 = lib4.currentGroup;
-            } else {
-                var79 = lib4.groups.get(groupName2);
-            }
-            spr2.group = var79;
-            var lib3: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var var83: LibGroup;
-            if (groupName3 == null) {
-                var83 = lib3.currentGroup;
-            } else {
-                var83 = lib3.groups.get(groupName3);
-            }
-            var var26: FrameData;
-            if (var83 == null) {
-                var26 = null;
-            } else {
-                var26 = var83.frames[var54];
-            }
-            spr2.frameData = var26;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}($var54)';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(var54);
-        } else {
-            spr2.setEmptyTexture();
-        }
+        var var54: Int = (random == null ? Std.random : random)((lib2.groups.get("miniGrenade") : LibGroup).frames.length);
+        spr2.set(assetsGameElements, "miniGrenade", var54);
         this.tail = en.BulletTail.Line(3318733, 1.0, cast 2);
         var var125: Null<Float> = cast 2;
         if (var125 == null) {

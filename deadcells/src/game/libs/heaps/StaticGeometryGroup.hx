@@ -52,18 +52,17 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
     }
 
     public function getTile(spriteName: String, frame: Int, pivotX: Float = 0.0, pivotY: Float = 0.0, flipMode: Null<TileFlipMode> = TileFlipMode.None, useNoBloodIfExist: Bool = false): h2d.Tile {
-        var var11: Int = 0;
         for (spriteLib in this.spriteLibs) {
             if (useNoBloodIfExist) {
                 var noBloodSpriteName: String = "" + spriteName + "_noblood";
                 var zero: Int = 0;
                 var var25: Bool;
-                if (noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName)) {
+                if (!(noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName))) {
+                    var25 = false;
+                } else {
                     var get2: LibGroup;
                     get2 = spriteLib.groups.get(noBloodSpriteName);
-                    var25 = get2.frames.length > 0 && get2.frames[0] != null;
-                } else {
-                    var25 = false;
+                    var25 = zero < get2.frames.length && get2.frames[zero] != null;
                 }
                 if (var25) {
                     return spriteLib.getTile(noBloodSpriteName, frame, pivotX, pivotY, flipMode);
@@ -77,22 +76,19 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
         return null;
     }
 
-    public function getTileRandom(spriteName: String, pivotX: Float = 0.0, pivotY: Float = 0.0, rndFunc: ((Int) -> Int), flipMode: TileFlipMode, useNoBloodIfExist: Bool = false): h2d.Tile {
-        if (flipMode == null) {
-            flipMode = TileFlipMode.None;
-        }
+    public function getTileRandom(spriteName: String, pivotX: Float = 0.0, pivotY: Float = 0.0, rndFunc: ((Int) -> Int), flipMode: Null<TileFlipMode> = TileFlipMode.None, useNoBloodIfExist: Bool = false): h2d.Tile {
         for (spriteLib in this.spriteLibs) {
             if (useNoBloodIfExist) {
                 var noBloodSpriteName: String;
                 noBloodSpriteName = "" + spriteName + "_noblood";
                 var zero: Int = 0;
                 var var25: Bool;
-                if (noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName)) {
+                if (!(noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName))) {
+                    var25 = false;
+                } else {
                     var get2: LibGroup;
                     get2 = spriteLib.groups.get(noBloodSpriteName);
-                    var25 = get2.frames.length > 0 && get2.frames[0] != null;
-                } else {
-                    var25 = false;
+                    var25 = zero < get2.frames.length && get2.frames[zero] != null;
                 }
                 if (var25) {
                     return spriteLib.getTileRandom(noBloodSpriteName, pivotX, pivotY, rndFunc, flipMode);

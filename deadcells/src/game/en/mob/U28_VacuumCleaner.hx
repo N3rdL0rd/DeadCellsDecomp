@@ -1232,18 +1232,15 @@ class U28_VacuumCleaner extends en.Mob {
             if (var22 && this.fxGoldGorger != null) {
                 var fxGoldGorger2: SpriteLib;
                 fxGoldGorger2 = this.fxGoldGorger;
+                var __dcRandom: ((Int) -> Int) = null;
                 var __dcNp: Null<h2d.Object<Dynamic>> = null;
-                var __dcNs: Null<Bool> = null;
-                if (0 < 0 || !fxGoldGorger2.groups.exists("goldGorgerOrgue") || (fxGoldGorger2.groups.get("goldGorgerOrgue") : LibGroup).frames.length <= 0) {
+                var frame: Int = 0;
+                if (frame < 0 || !fxGoldGorger2.groups.exists("goldGorgerOrgue") || (fxGoldGorger2.groups.get("goldGorgerOrgue") : LibGroup).frames.length <= 0) {
                     throw "Unknown group " + "goldGorgerOrgue";
                 }
-                var var37: ((Int) -> Int);
-                var37 = (__dcNp == null ? Std.random : null);
-                var var24: Int;
-                var24 = (fxGoldGorger2.groups.get("goldGorgerOrgue") : LibGroup).frames.length;
-                var24 = var37(var24);
                 var var38: Null<Int>;
-                var38 = var24;
+                var38 = (__dcRandom == null ? Std.random : __dcRandom)((fxGoldGorger2.groups.get("goldGorgerOrgue") : LibGroup).frames.length);
+                var __dcNs: Null<Bool> = null;
                 if (var38 == null) {
                     var38 = 0;
                 }
@@ -1282,6 +1279,7 @@ class U28_VacuumCleaner extends en.Mob {
             }
         }
     }
+
 
     public function pickUp(value: Int = 1): Void {
         this.moneyValue += value;

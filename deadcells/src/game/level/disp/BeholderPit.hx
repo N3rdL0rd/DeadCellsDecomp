@@ -719,7 +719,8 @@ class BeholderPit extends BiomeDisp {
         for (i in 0...nalcoves) {
             var levelSlib: SpriteLib = this.level.slib;
             var rngRandom: ((Int) -> Int) = this.rng.random;
-            if ((0:Int) < (0:Int) || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= 0) {
+            var zero: Int = 0;
+            if (zero < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= zero) {
                 throw "Unknown group " + "alcove";
             }
             var var36: ((Int) -> Int) = (rngRandom == null ? Std.random : rngRandom);

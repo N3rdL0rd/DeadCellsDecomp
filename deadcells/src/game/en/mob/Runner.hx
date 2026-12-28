@@ -442,94 +442,28 @@ class Runner extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var i: Int;
-        var pfHistory2: Array<Platform>;
-        var pf: Platform;
-        var oldSkill: OldSkill;
         var var84: Bool;
-        var oldSkill2: OldSkill;
         var var94: Bool;
-        var infRadius: Float;
-        var pts: Array<h2d.col.IPoint>;
         var var29: LevelMap;
-        var x2: Int;
-        var y2: Int;
         var var32: LevelMap;
-        var x3: Int;
-        var var127: Int;
         var var36: Bool;
         var var143: LevelMap;
-        var var150: Int;
         var var39: Bool;
-        var var40: SpotFlags;
         var var157: Int;
         var var162: Bool;
         var var165: LevelMap;
         var var180: Bool;
         var var182: LevelMap;
-        var roomAt: Room;
         var var187: LevelMap;
-        var rType2: String;
-        var h: tool.DecisionHelper<Dynamic>;
-        var hElementsCount: Int;
-        var var205: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var score2: Float;
-        var item2: h2d.col.IPoint;
-        var aTarget2: Entity;
-        var var216: Float;
-        var var222: Float;
-        var var226: Float;
-        var var229: Float;
-        var var238: Float;
-        var hElementsCount2: Int;
-        var var255: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var score3: Float;
-        var item3: h2d.col.IPoint;
-        var var269: Float;
-        var var277: Float;
-        var var281: Float;
-        var var285: Float;
-        var var297: Float;
-        var hElementsCount3: Int;
-        var item4: h2d.col.IPoint;
-        var var321: Float;
-        var var324: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var hElementsCount4: Int;
-        var item5: h2d.col.IPoint;
-        var var354: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var hElementsCount5: Int;
-        var var382: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var score4: Float;
-        var item6: h2d.col.IPoint;
-        var pf2: Platform;
-        var x4: Int;
-        var hElementsCount6: Int;
-        var var417: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var score5: Float;
-        var item7: h2d.col.IPoint;
-        var pf3: Platform;
-        var x5: Int;
-        var y3: Int;
         var var442: Bool;
-        var hElementsCount7: Int;
-        var item8: h2d.col.IPoint;
-        var var463: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var hElementsCount8: Int;
-        var item9: h2d.col.IPoint;
-        var var492: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var best: h2d.col.IPoint;
-        var pf4: Platform;
-        var bestX: Int;
         if (this.aTarget != null && this.aTarget.get_pf() != null) {
             if (this.pfHistory[0] != this.aTarget.get_pf()) {
-                i = this.pfHistory.length - 1;
+                var i: Int = this.pfHistory.length - 1;
                 while (i > 0) {
                     this.pfHistory[i] = this.pfHistory[i - 1];
                     i--;
                 }
-                pfHistory2 = cast this.pfHistory;
-                pf = this.aTarget.get_pf();
-                pfHistory2[0] = pf;
+                this.pfHistory[0] = this.aTarget.get_pf();
             }
         }
         if (super.get_pf() == null) {
@@ -540,7 +474,7 @@ class Runner extends en.Mob {
         } else {
             var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
             if (super.canTeleportNow()) {
-                oldSkill = super.getOldSkill("teleport");
+                var oldSkill: OldSkill = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "teleport";
                 }
@@ -549,7 +483,7 @@ class Runner extends en.Mob {
                 var84 = false;
             }
             if (var84) {
-                oldSkill2 = super.getOldSkill("teleport");
+                var oldSkill2: OldSkill = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "teleport";
                 }
@@ -558,39 +492,40 @@ class Runner extends en.Mob {
                 var94 = false;
             }
             if (var94) {
-                infRadius = inf.radius;
-                pts = ([] : Array<h2d.col.IPoint>);
+                var self = this;
+                var infRadius: Float = inf.radius;
+                var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
                 for (var28 in Bresenham.getDisc(this.cx, this.cy, Std.int(infRadius))) {
-                    if (this._level == null) {
+                    if (self._level == null) {
                         var29 = null;
                     } else {
-                        var29 = this._level.map;
+                        var29 = self._level.map;
                     }
-                    x2 = var28.x;
-                    y2 = var28.y;
+                    var x2: Int = var28.x;
+                    var y2: Int = var28.y;
                     if (!(var29.hasColl(x2, y2))) {
-                        if (this._level == null) {
+                        if (self._level == null) {
                             var32 = null;
                         } else {
-                            var32 = this._level.map;
+                            var32 = self._level.map;
                         }
-                        x3 = var28.x;
-                        var127 = var28.y + 1;
+                        var x3: Int = var28.x;
+                        var var127: Int = var28.y + 1;
                         var36 = var32.hasColl(x3, var127);
                     } else {
                         var36 = false;
                     }
                     if (var36) {
-                        if (this._level == null) {
+                        if (self._level == null) {
                             var143 = null;
                         } else {
-                            var143 = this._level.map;
+                            var143 = self._level.map;
                         }
-                        var150 = var28.x + var28.y * var143.wid;
+                        var var150: Int = var28.x + var28.y * var143.wid;
                         if (var150 >= var143.fastSpots.length) {
                             var39 = false;
                         } else {
-                            var40 = var143.fastSpots[var150];
+                            var var40: SpotFlags = var143.fastSpots[var150];
                             var spotK: Int = 17;
                             if (var40 != null && (spotK > 31 ? var40.high : var40.low) & 1 << spotK != 0) { var39 = true; } else { var39 = false; }
                         }
@@ -599,131 +534,81 @@ class Runner extends en.Mob {
                         var162 = false;
                     }
                     if (var162) {
-                        if (this._level == null) {
+                        if (self._level == null) {
                             var165 = null;
                         } else {
-                            var165 = this._level.map;
+                            var165 = self._level.map;
                         }
                         var180 = var165.platformGrid[var28.x + (var28.y + 1) * var165.wid] != null;
                     } else {
                         var180 = false;
                     }
                     if (var180) {
-                        if (this._level == null) {
+                        if (self._level == null) {
                             var182 = null;
                         } else {
-                            var182 = this._level.map;
+                            var182 = self._level.map;
                         }
-                        roomAt = var182.getRoomAt(var28.x, var28.y);
+                        var roomAt: Room = var182.getRoomAt(var28.x, var28.y);
                         if (roomAt != null) {
-                            if (this._level == null) {
+                            if (self._level == null) {
                                 var187 = null;
                             } else {
-                                var187 = this._level.map;
+                                var187 = self._level.map;
                             }
-                            rType2 = var187.getRoomAt(var28.x, var28.y).rType;
+                            var rType2: String = var187.getRoomAt(var28.x, var28.y).rType;
                             if (rType2 != "SpecialPauseGameTime") {
                                 pts.push(var28);
                             }
                         }
                     }
                 }
-                h = new tool.DecisionHelper((cast pts : Array<Dynamic>));
-                hElementsCount = h.elementsCount;
-                for (var197 in 0...hElementsCount) {
-                    if (!h.all[var197].out) {
-                        var205 = h.all[var197];
-                        score2 = var205.score;
-                        item2 = h.all[var197].item;
-                        aTarget2 = this.aTarget;
-                        var216 = aTarget2.cx + aTarget2.xr;
-                        var222 = aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei;
-                        var226 = item2.x + 0.5;
-                        var229 = item2.y + 0.5;
-                        var238 = 1.0 - Math.sqrt((var216 - var226) * (var216 - var226) + (var222 - var229) * (var222 - var229)) / 10.0;
-                        var205.score = score2 + 4.0 * (var238 < 0.0 ? 0.0 : var238);
+                var h: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast pts : Array<h2d.col.IPoint>));
+                h.score(function(element1) {
+                    var aTarget2: Entity = this.aTarget;
+                    var var216: Float = aTarget2.cx + aTarget2.xr;
+                    var var222: Float = aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei;
+                    var var226: Float = element1.x + 0.5;
+                    var var229: Float = element1.y + 0.5;
+                    var var238: Float = 1.0 - Math.sqrt((var216 - var226) * (var216 - var226) + (var222 - var229) * (var222 - var229)) / 10.0;
+                    return 4.0 * (var238 < 0.0 ? 0.0 : var238);
+                });
+                h.score(function(element2) {
+                    var var269: Float = this.cx + this.xr;
+                    var var277: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var var281: Float = element2.x + 0.5;
+                    var var285: Float = element2.y + 0.5;
+                    var var297: Float = 1.0 - Math.sqrt((var269 - var281) * (var269 - var281) + (var277 - var285) * (var277 - var285)) / 10.0;
+                    return var297 < 0.0 ? 0.0 : var297;
+                });
+                h.score(function(element3) {
+                    var var321: Float = element3.x - this.aTarget.cx;
+                    return (var321 < 0.0 ? -var321 : var321) == 1.0 && element3.y == this.aTarget.cy ? 5.0 : 0.0;
+                });
+                h.score(function(element4) return 1.0 - this.getPlatformAge(element4.x, element4.y) / (this.pfHistory.length - 1));
+                h.score(function(element5) {
+                    var pf2: Platform = this.get_pf();
+                    var x4: Int = element5.x;
+                    return x4 >= pf2.left && pf2.left + pf2.wid - 1 >= x4 && element5.y >= pf2.walkY && pf2.collY >= element5.y ? 0.0 : 0.25;
+                });
+                h.score(function(element6) {
+                    if (this.aTarget.get_pf() != null) {
+                        var pf3: Platform = this.aTarget.get_pf();
+                        var x5: Int = element6.x;
+                        var y3: Int = element6.y;
+                        var442 = x5 >= pf3.left && pf3.left + pf3.wid - 1 >= x5 && y3 >= pf3.walkY && pf3.collY >= y3;
+                    } else {
+                        var442 = false;
                     }
-                }
-                hElementsCount2 = h.elementsCount;
-                for (var246 in 0...hElementsCount2) {
-                    if (!h.all[var246].out) {
-                        var255 = h.all[var246];
-                        score3 = var255.score;
-                        item3 = h.all[var246].item;
-                        var269 = this.cx + this.xr;
-                        var277 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                        var281 = item3.x + 0.5;
-                        var285 = item3.y + 0.5;
-                        var297 = 1.0 - Math.sqrt((var269 - var281) * (var269 - var281) + (var277 - var285) * (var277 - var285)) / 10.0;
-                        var255.score = score3 + (var297 < 0.0 ? 0.0 : var297);
-                    }
-                }
-                hElementsCount3 = h.elementsCount;
-                for (var303 in 0...hElementsCount3) {
-                    if (!h.all[var303].out) {
-                        item4 = h.all[var303].item;
-                        var321 = item4.x - this.aTarget.cx;
-                        var324 = h.all[var303];
-                        var324.score += ((var321 < 0.0 ? -var321 : var321) == 1.0 && item4.y == this.aTarget.cy ? 5.0 : 0.0);
-                    }
-                }
-                hElementsCount4 = h.elementsCount;
-                for (var338 in 0...hElementsCount4) {
-                    if (!h.all[var338].out) {
-                        item5 = h.all[var338].item;
-                        var354 = h.all[var338];
-                        var354.score += 1.0 - this.getPlatformAge(item5.x, item5.y) / (this.pfHistory.length - 1);
-                    }
-                }
-                hElementsCount5 = h.elementsCount;
-                for (var373 in 0...hElementsCount5) {
-                    if (!h.all[var373].out) {
-                        var382 = h.all[var373];
-                        score4 = var382.score;
-                        item6 = h.all[var373].item;
-                        pf2 = super.get_pf();
-                        x4 = item6.x;
-                        var382.score = score4 + (x4 >= pf2.left && pf2.left + pf2.wid - 1 >= x4 && item6.y >= pf2.walkY && pf2.collY >= item6.y ? 0.0 : 0.25);
-                    }
-                }
-                hElementsCount6 = h.elementsCount;
-                for (var408 in 0...hElementsCount6) {
-                    if (!h.all[var408].out) {
-                        var417 = h.all[var408];
-                        score5 = var417.score;
-                        item7 = h.all[var408].item;
-                        if (this.aTarget.get_pf() != null) {
-                            pf3 = this.aTarget.get_pf();
-                            x5 = item7.x;
-                            y3 = item7.y;
-                            var442 = x5 >= pf3.left && pf3.left + pf3.wid - 1 >= x5 && y3 >= pf3.walkY && pf3.collY >= y3;
-                        } else {
-                            var442 = false;
-                        }
-                        var417.score = score5 + (var442 ? 1.0 : 0.0);
-                    }
-                }
-                hElementsCount7 = h.elementsCount;
-                for (var447 in 0...hElementsCount7) {
-                    if (!h.all[var447].out) {
-                        item8 = h.all[var447].item;
-                        var463 = h.all[var447];
-                        var463.score += (item8.y >= this.aTarget.cy && item8.y < this.cy ? 1.0 : 0.0);
-                    }
-                }
-                hElementsCount8 = h.elementsCount;
-                for (var476 in 0...hElementsCount8) {
-                    if (!h.all[var476].out) {
-                        item9 = h.all[var476].item;
-                        var492 = h.all[var476];
-                        var492.score += (this.aTarget.cy >= item9.y && this.cy < item9.y ? 1.0 : 0.0);
-                    }
-                }
-                best = h.getBest();
+                    return var442 ? 1.0 : 0.0;
+                });
+                h.score(function(element7) return element7.y >= this.aTarget.cy && element7.y < this.cy ? 1.0 : 0.0);
+                h.score(function(element8) return this.aTarget.cy >= element8.y && this.cy < element8.y ? 1.0 : 0.0);
+                var best: h2d.col.IPoint = h.getBest();
                 if (best != null) {
-                    pf4 = super.get_pf();
-                    bestX = best.x;
-                    if (bestX >= pf4.left && pf4.left + pf4.wid - 1 >= bestX && best.y >= pf4.walkY && pf4.collY >= best.y && super.sightCheckCase(best.x, best.y, false, null)) {
+                    var pf4: Platform = super.get_pf();
+                    var bestX: Int = best.x;
+                    if (bestX >= pf4.left && pf4.left + pf4.wid - 1 >= bestX && best.y >= pf4.walkY && pf4.collY >= best.y && super.sightCheckCase(best.x, best.y, (null : Null<Int>))) {
                         this.walkToTarget();
                     } else {
                         this.teleportTo(best.x, best.y);
@@ -734,6 +619,7 @@ class Runner extends en.Mob {
             }
         }
     }
+
 
     public function walkToTarget(): Void {
         if (super.get_pf() == this.aTarget.get_pf()) {

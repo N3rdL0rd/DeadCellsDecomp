@@ -258,8 +258,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.lockAiS(99999.0);
         super.interruptSkills();
         super.cancelVelocities();
-        var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1828716544);
+        this.cd._unsetK(1828716544);
         super.setAffectS(5, 99999.0);
         if (this.isLast()) {
             Boot.ME.slowMo(1.5, 0.3, true, false);
@@ -283,10 +282,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (var64 <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
-            var gameHero3: en.Hero = this._level.game.hero;
-            var var97: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var var114: Float = Math.random() * 0.19999999999999996;
-            gameHero3.bump(var97 * (1.0 + var114), -(0.2 + Math.random() * 0.3), null);
+            this._level.game.hero.bump(((gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1))) * (1.0 + (Math.random() * 0.19999999999999996)), -(0.2 + Math.random() * 0.3), null);
         }
         if (this.isLast()) {
             var gc: GameCinematic = new GameCinematic();
@@ -294,26 +290,32 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
                 gc.cm.__add(() -> e.open(), 0, null);
             }
-            gc.cm.__add(() -> __anon_28957(__ClosureCtx_14427.Ctx(gc, this)), 0, null);
-            gc.cm.__add(() -> __anon_28959(__ClosureCtx_14427.Ctx(gc, this)), 0, null);
-            gc.cm.__add(() -> __anon_28961(__ClosureCtx_14427.Ctx(gc, this)), 0, null);
-            gc.cm.__add(__anon_28963, 0, "anim");
-            gc.cm.__add(__anon_28964, 500, null);
+            gc.cm.__add(function(): Void {
+                this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame().onEnd(() -> gc.cm.signal("anim"));
+            }, 0, null);
+            gc.cm.__add(function(): Void {
+                gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
+            }, 0, null);
+            gc.cm.__add(function(): Void {
+                gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
+            }, 0, null);
+            gc.cm.__add(function(): Void {
+            }, 0, "anim");
+            gc.cm.__add(function(): Void {
+            }, 500, null);
             gc.cm.__add(() -> this.kill(), 0, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
+            gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
         } else {
             this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame();
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1830813696, this.spr.get_anim().getDurationF(), false);
+            this.cd._setF(1830813696, this.spr.get_anim().getDurationF(), false);
             var var197: Array<en.mob.boss.Behemoth> = ([] : Array<en.mob.boss.Behemoth>);
             for (var46 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>)) {
                 if (var46 != this) {
                     var197.push(var46);
                 }
             }
-            var others: Array<en.mob.boss.Behemoth> = var197;
             var other: en.mob.boss.Behemoth = null;
-            for (o in others) {
+            for (o in var197) {
                 if (o.life > 0 && !o.destroyed) {
                     other = o;
                     break;
@@ -321,8 +323,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             if (other != null) {
                 other.loots = other.loots.concat(cast this.loots);
-                var loots2: Array<Dynamic>;
-                loots2 = this.loots;
+                var loots2 = this.loots;
                 loots2.splice(0, loots2.length);
             }
         }

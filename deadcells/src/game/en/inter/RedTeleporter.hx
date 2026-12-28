@@ -574,8 +574,9 @@ class RedTeleporter extends en.Interactive {
             var var45: Float = tool.Cooldown.inlineL243(spr3.y, Math.random() * 2.0 * (Std.random(2) * 2 - 1), this.cd, 641728512);
             spr3.posChanged = true;
             spr3.y = var45;
-            if (!this.cd._hasSetF(146800640, (0.06 + Math.random() * 0.09) * this.cd.baseFps, false)) {
-                FlashLight.create(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - Math.random() * this.hei, 2071776, 72.0, 1.0 + Math.random() * 2.0, null, null);
+            var rate: tool.Cooldown = this.cd;
+            if (!this.cd._hasSetF(146800640, (0.06 + Math.random() * 0.09) * rate.baseFps, false)) {
+                FlashLight.create(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * Math.random(), 2071776, 72.0, 1.0 + Math.random() * 2.0, null, null);
             }
         }
     }

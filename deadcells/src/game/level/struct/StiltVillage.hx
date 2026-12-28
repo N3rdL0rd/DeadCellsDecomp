@@ -26,10 +26,9 @@ class StiltVillage extends level.LevelStruct {
         this.createLargeBuildingBefore(this.rng.arraySplice((cast pos : Array<Dynamic>)), 0, super.createNode("Treasure", null, 31, null));
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var84 in this.all) {
-            if (var84.group != 28 && var84.uid != "end") {
-                continue;
+            if (var84.group == 28 || var84.uid == "end") {
+                targets.push(var84);
             }
-            targets.push(var84);
         }
         super.createNode("Combat", null, 27, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
         var var23: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -41,7 +40,8 @@ class StiltVillage extends level.LevelStruct {
         var allZDoors: Array<RoomNode> = var23;
         var mid: RoomNode = super.getId("mid");
         var before: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var133 in allZDoors) {
+        var beforeSource: Array<RoomNode> = var23;
+        for (var133 in beforeSource) {
             if (mid.spawnDistance >= var133.spawnDistance) {
                 before.push(var133);
             }
@@ -50,19 +50,20 @@ class StiltVillage extends level.LevelStruct {
         allZDoors.remove(r);
         this.addBuildingContent(r, 1, super.createNode(null, "SVInteriorKey1", null, null), ZDoorContentClue.CKey);
         var after: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var154 in allZDoors) {
+        var afterSource: Array<RoomNode> = allZDoors;
+        for (var154 in afterSource) {
             if (mid.spawnDistance < var154.spawnDistance) {
                 after.push(var154);
             }
         }
-        r = this.rng.arraySplice((cast after : Array<Dynamic>));
-        allZDoors.remove(r);
-        this.addBuildingContent(r, 1, super.createNode(null, "SVInteriorKey2", null, null), ZDoorContentClue.CKey);
-        r = this.rng.arraySplice((cast after : Array<Dynamic>));
-        allZDoors.remove(r);
+        var r2: RoomNode = this.rng.arraySplice((cast after : Array<Dynamic>));
+        allZDoors.remove(r2);
+        this.addBuildingContent(r2, 1, super.createNode(null, "SVInteriorKey2", null, null), ZDoorContentClue.CKey);
+        var r3: RoomNode = this.rng.arraySplice((cast after : Array<Dynamic>));
+        allZDoors.remove(r3);
         var n: RoomNode = super.createNode("TeleportGate", null, 32, null);
         super.createExit("T_Crypt", "SVInteriorExit", null, null).set_parent(n);
-        this.addBuildingContent(r, 0, n, ZDoorContentClue.CExit);
+        this.addBuildingContent(r3, 0, n, ZDoorContentClue.CExit);
         var userStory: tool.StoryManager = this.user.story;
         var var190: Null<Int> = (userStory.counters.exists("cliffUnlocked") ? userStory.counters.get("cliffUnlocked") : 0);
         if (var190 == 1) {

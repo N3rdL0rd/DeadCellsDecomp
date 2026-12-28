@@ -18,32 +18,13 @@ class AlucardPrison extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var6: Int;
         var hero2: en.Hero = this.hero;
-        var var4: en.inter.npc.AlucardNpc = npc;
-        if (hero2 == null) {
-            var6 = npc.dir;
-        } else {
-            var var15: Float = npc.cx + npc.xr;
-            var6 = ((hero2.cx + hero2.xr) * 24.0 < var15 * 24.0 ? -1 : 1);
-        }
-        var4.headFlip = var6 != npc.dir;
+        npc.headFlip = cast((hero2 == null ? npc.dir : ((npc.cx + npc.xr) * 24.0 > (hero2.cx + hero2.xr) * 24.0 ? -1 : 1)), Int) != npc.dir;
     
         }, 0, null);
-        this.cm.__add(() -> {
-        var var25: Int;
+        this.cm.__add(function(): Void {
         var hero2: en.Hero = this.hero;
-        var var17: cine.dlcp.AlucardPrison = this;
-        var hero3: en.Hero = this.hero;
-        var var10: Float = (npc.cx + 3 * -npc.dir) * 24;
-        if (npc == null) {
-            var25 = hero2.dir;
-        } else {
-            var var27: Float = hero2.cx + hero2.xr;
-            var25 = ((npc.cx + npc.xr) * 24.0 < var27 * 24.0 ? -1 : 1);
-        }
-        var17.heroWalkUntil(hero3, var10, var25, 2.0, null);
-        return;
+        this.heroWalkUntil(this.hero, (npc.cx + 3 * -npc.dir) * 24, cast((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
 

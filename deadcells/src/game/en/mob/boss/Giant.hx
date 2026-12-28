@@ -1624,12 +1624,12 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function fxChargeBulletGrid(uid: Int, x: Float, y: Float, radius: Float, ratio: Float, c: Int): Void {
         var cd2: tool.Cooldown = this.cd;
         var var47: Int = -1631584256 | (uid & 2097151);
-        var var48: Float = 0.02 * this.cd.baseFps;
+        var frames: Float = 0.02 * this.cd.baseFps;
         var var17: Bool;
         if (cd2.fastCheck.exists(var47)) {
             var17 = true;
         } else {
-            cd2._setF(var47, var48, false);
+            cd2._setF(var47, frames, false);
             var17 = false;
         }
         if (var17) {
@@ -1641,31 +1641,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var a: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             var d: Float = radius * (1.0 - ratio + Math.random() * 0.2);
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var particlePool2: ParticlePool = this.particlePool;
-            var sbFxAdd2: h2d.SpriteBatch = this.sbFxAdd;
-            var var77: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            var var33: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            var random2: Int = Std.random(assetsFxTile._fxLineWhite.length);
-            var var34: tool.FxTileCache.FxTile = var77[random2];
-            var var82: Float = Math.cos(a);
-            var var85: Float = Math.sin(a);
-            var p: HParticle = particlePool2.alloc(sbFxAdd2, var34, x + var82 * d, y + var85 * d, false, null, null);
-            var var92: Float = 16777215 >>> 16;
-            var var96: Float = ((((c >>> 16 : UInt))) - var92) * 1.0;
-            var var97: Float = var92 + var96;
-            p.r = Std.int((var92 + var96 > 0.0 ? var97 + 0.5 : (var97 < 0.0 ? var97 - 0.5 : 0.0))) / 255.0;
-            var var111: Float = 16777215 >>> 8 & 255;
-            var var118: Float = var111 + ((((c >>> 8 & 255 : UInt))) - var111) * 1.0;
-            p.g = Std.int((var118 > 0.0 ? var118 + 0.5 : (var118 < 0.0 ? var118 - 0.5 : 0.0))) / 255.0;
-            var var130: Float = 16777215 & 255;
-            var var134: Float = (((c & 255 : UInt)) - var130) * 1.0;
-            var var135: Float = var130 + var134;
-            p.b = Std.int((var130 + var134 > 0.0 ? var135 + 0.5 : (var135 < 0.0 ? var135 - 0.5 : 0.0))) / 255.0;
+            var p: HParticle = this.particlePool.alloc(this.sbFxAdd, ((cast assetsFxTile._fxLineWhite)[Std.random(assetsFxTile._fxLineWhite.length)]), x + Math.cos(a) * d, y + Math.sin(a) * d, (null : Null<Bool>), null, null);
+            p.colorize(c);
             p.scaleX = 1.75 + Math.random() * 0.5;
             p.rotation = a;
             p.set_lifeS(0.05 + Math.random() * 0.05);
         }
     }
+
 
     public function updateSlotsGfx(right: Bool, level_: Int): Void { if (right) {
 		if (this.rightSuperCharges == 0) {

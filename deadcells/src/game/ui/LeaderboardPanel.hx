@@ -236,10 +236,15 @@ class LeaderboardPanel extends Process {
     }
 
     public override function onResize(): Void {
+        inline function setPos(o: Text, x: Float, y: Float): Void {
+            o.posChanged = true;
+            o.x = x;
+            o.posChanged = true;
+            o.y = y;
+        }
         super.onResize();
         var var73: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var74: Float = var73 * 0.4;
-        var wid: Int = Std.int(var74);
+        var wid: Int = Std.int((var73 * 0.4));
         var wasInvisible: Bool = true;
         if (this.root != null) {
             wasInvisible = this.root.visible;
@@ -280,22 +285,20 @@ class LeaderboardPanel extends Process {
         var cont: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(this.mainFlow);
         var var153: Int = Std.int(this.get_pixelScale() * 10.0);
         var24 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        if (var24 > 0) {
-            var24 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var24 = hxd.Window.getInstance().get_height();
-        }
-        this.scrollerCont = UIBox.drawBoxMain(var153, Std.int(var24 * 0.55), 0, 0, 856613, null);
+        var24 = (var24 > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var scrollerHei: Float = var24 * 0.55;
+        this.scrollerCont = UIBox.drawBoxMain(var153, Std.int(scrollerHei), 0, 0, 856613, null);
         cont.addChild(this.scrollerCont);
         var var163: Null<Float> = 0.5;
         var var54: Null<Float> = 0.5;
+        var zzSmooth0: Null<Bool> = null;
         if (var54 == null) {
             var54 = 0.0;
         }
         if (var163 == null) {
             var163 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
         if (cont != null) {
             cont.addChild(hSprite);
         }
@@ -304,7 +307,6 @@ class LeaderboardPanel extends Process {
         pivot2.centerFactorY = cast(var54, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -352,14 +354,7 @@ class LeaderboardPanel extends Process {
         root3.posChanged = true;
         root3.y = 0.0;
         this.loadingLabel = Assets.makeText(GetText.inlineL113(Lang.t, "Chargement...", null), null, true, this.entryMask);
-        var loadingLabel2: Text = this.loadingLabel;
-        var var286: Float = this.entryMask.width - Std.int(this.loadingLabel.get_textWidth() * this.loadingLabel.scaleX) >> 1;
-        var entryMaskHeight: Int = this.entryMask.height;
-        var var295: Int = Std.int(this.loadingLabel.get_textHeight() * this.loadingLabel.scaleY);
-        loadingLabel2.posChanged = true;
-        loadingLabel2.x = var286;
-        loadingLabel2.posChanged = true;
-        loadingLabel2.y = entryMaskHeight - var295 >> 1;
+        setPos(this.loadingLabel, this.entryMask.width - Std.int(this.loadingLabel.get_textWidth() * this.loadingLabel.scaleX) >> 1, this.entryMask.height - Std.int(this.loadingLabel.get_textHeight() * this.loadingLabel.scaleY) >> 1);
     }
 
     public override function update(): Void {

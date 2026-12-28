@@ -889,6 +889,12 @@ class ReplaceItem extends Process {
     }
 
     public override function onResize(): Void {
+        inline function setPos(o: h2d.Object<Dynamic>, x: Float, y: Float): Void {
+            o.posChanged = true;
+            o.x = x;
+            o.posChanged = true;
+            o.y = y;
+        }
         super.onResize();
         this.fControlLabel.reflow();
         var wid: Int = Std.int(this.liDesc.wid + this.riDesc.wid + Std.int(this.get_pixelScale() * 10.0));
@@ -912,11 +918,11 @@ class ReplaceItem extends Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var27 = new h2d.col.IPoint();
-            if (!line3.pivot.isUndefined && !line3.pivot.usingFactor) {
+            if (line3.pivot.isUsingCoord()) {
                 var27.x = -Std.int(line3.pivot.coordX + realX2);
                 var27.y = -Std.int(line3.pivot.coordY + realY2);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
+                if (line3.pivot.isUsingFactor()) {
                     var27.x = -Std.int(realWid2 * line3.pivot.centerFactorX + realX2);
                     var27.y = -Std.int(realHei2 * line3.pivot.centerFactorY + realY2);
                 }
@@ -925,11 +931,11 @@ class ReplaceItem extends Process {
             var rawTileWidth: Float = line3.rawTile.width;
             var rawTileHeight: Float = line3.rawTile.height;
             var27 = new h2d.col.IPoint();
-            if (!line3.pivot.isUndefined && !line3.pivot.usingFactor) {
+            if (line3.pivot.isUsingCoord()) {
                 var27.x = -Std.int(line3.pivot.coordX);
                 var27.y = -Std.int(line3.pivot.coordY);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
+                if (line3.pivot.isUsingFactor()) {
                     var27.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
                     var27.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
                 }
@@ -937,11 +943,7 @@ class ReplaceItem extends Process {
         }
         line3.rawTile.dx = var27.x;
         line3.rawTile.dy = var27.y;
-        var var141: Int = Std.int(hei - line3.rawTile.height * this.line.scaleY) >> 1;
-        line5.posChanged = true;
-        line5.x = 0.0;
-        line5.posChanged = true;
-        line5.y = var141;
+                setPos(line5, 0.0, Std.int(hei - line3.rawTile.height * this.line.scaleY) >> 1);
         var redCross2: HSprite = this.redCross;
         var pixelScale2: Float = this.get_pixelScale();
         redCross2.posChanged = true;
@@ -1031,8 +1033,7 @@ class ReplaceItem extends Process {
         this.select(this.curDesc, true);
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var var338: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var344: Float = Std.int(var338 - wid) >> 1;
+        var var344: Float = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - wid) >> 1;
         var var351: Int = Std.int(this.fControlLabel.y - hei) >> 1;
         fb2.posChanged = true;
         fb2.x = var344;

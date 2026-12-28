@@ -453,21 +453,7 @@ class Ammo extends en.Loot {
     }
 
     public override function postUpdate(): Void {
-        var snappedEnt4: Entity;
-        var snappedEnt2: Entity;
-        var var97: Float;
-        var var106: Float;
-        var var116: Float;
-        var snappedEnt3: Entity;
         var var28: Bool;
-        var ang2: Float;
-        var var182: Float;
-        var var189: Float;
-        var var195: Float;
-        var ang3: Float;
-        var var208: Float;
-        var var214: Float;
-        var var220: Float;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var sprScaleX: Float = this.spr.scaleX;
@@ -486,45 +472,44 @@ class Ammo extends en.Loot {
             this.spr.alpha = 0.4;
         } else {
             if (this.snappedEnt != null) {
-                snappedEnt4 = this.snappedEnt;
-                snappedEnt2 = this.snappedEnt;
-                var97 = (snappedEnt4.cx + snappedEnt4.xr) * 24.0 + this.snapOff.ox * this.snappedEnt.dir * this.snapOff.dir;
-                var106 = (snappedEnt2.cy + snappedEnt2.yr) * 24.0 + this.snapOff.oy;
-                if (this.snappedEnt.affects[8].length > 0) {
-                    var116 = this.snappedEnt.hei * 0.35;
-                } else {
-                    var116 = 0.0;
-                }
-                super.setPosPixel(var97, var106 + var116);
-                if (this.snappedEnt.dx + this.snappedEnt.bdx == 0.0) {
-                    snappedEnt3 = this.snappedEnt;
+                var snappedEnt4: Entity = this.snappedEnt;
+                var snappedEnt2: Entity = this.snappedEnt;
+                super.setPosPixel(((snappedEnt4.cx + snappedEnt4.xr) * 24.0 + this.snapOff.ox * this.snappedEnt.dir * this.snapOff.dir), ((snappedEnt2.cy + snappedEnt2.yr) * 24.0 + this.snapOff.oy) + ((this.snappedEnt.affects[8].length > 0 ? this.snappedEnt.hei * 0.35 : 0.0)));
+                var movedEnt: Entity = this.snappedEnt;
+                if (movedEnt.dx + movedEnt.bdx == 0.0) {
+                    var snappedEnt3: Entity = this.snappedEnt;
                     var28 = snappedEnt3.dy + snappedEnt3.bdy != 0.0;
                 } else {
                     var28 = true;
                 }
-                if (var28 && !this.cd._hasSetF(413138944, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false)) {
+                if (var28 && ({
+                    var ownerCd: tool.Cooldown = this.cd;
+                    var ownerCd2: tool.Cooldown = this.cd;
+                    !ownerCd._hasSetF(413138944, (0.1 + Math.random() * 0.1) * ownerCd2.baseFps, false);
+                })) {
                     this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
                     this.shakeRotSpd = 0.07;
                 }
                 this.spr.alpha = this.snappedEnt.sprAlpha;
             }
             if (!this.hasGravity) {
-                ang2 = this.ang;
-                var182 = this.baseAng;
+                var from1: Float = this.baseAng;
+                var to1: Float = this.ang;
+                var var182: Float = from1;
                 while (var182 < -3.141592653589793) {
                     var182 += 6.283185307179586;
                 }
                 while (var182 > 3.141592653589793) {
                     var182 -= 6.283185307179586;
                 }
-                var189 = ang2;
+                var var189: Float = to1;
                 while (var189 < -3.141592653589793) {
                     var189 += 6.283185307179586;
                 }
                 while (var189 > 3.141592653589793) {
                     var189 -= 6.283185307179586;
                 }
-                var195 = var182 - var189;
+                var var195: Float = var182 - var189;
                 while (var195 < -3.141592653589793) {
                     var195 += 6.283185307179586;
                 }
@@ -534,22 +519,23 @@ class Ammo extends en.Loot {
                 if (var195 > 0.1) {
                     this.dr += this.shakeRotSpd * super.get_tmod();
                 }
-                ang3 = this.ang;
-                var208 = this.baseAng;
+                var from2: Float = this.baseAng;
+                var to2: Float = this.ang;
+                var var208: Float = from2;
                 while (var208 < -3.141592653589793) {
                     var208 += 6.283185307179586;
                 }
                 while (var208 > 3.141592653589793) {
                     var208 -= 6.283185307179586;
                 }
-                var214 = ang3;
+                var var214: Float = to2;
                 while (var214 < -3.141592653589793) {
                     var214 += 6.283185307179586;
                 }
                 while (var214 > 3.141592653589793) {
                     var214 -= 6.283185307179586;
                 }
-                var220 = var208 - var214;
+                var var220: Float = var208 - var214;
                 while (var220 < -3.141592653589793) {
                     var220 += 6.283185307179586;
                 }
@@ -579,8 +565,7 @@ class Ammo extends en.Loot {
         if (this.snappedEnt != null && this.snapOff.dir != this.snappedEnt.dir) {
             var spr4: HSprite = this.spr;
             spr4.posChanged = true;
-            var sprRotation: Float = this.spr.rotation;
-            spr4.rotation = 3.14 - sprRotation;
+            spr4.rotation = 3.14 - this.spr.rotation;
         }
     }
 

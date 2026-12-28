@@ -25,13 +25,13 @@ class GameOver extends Process {
         GameOver.ME = this;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MASK);
         var str1: String = StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(Std.string(str), " !", Lang.NBSP + "!"), " ?", Lang.NBSP + "?"), " :", Lang.NBSP + ":"), " ;", Lang.NBSP + ";"), " / ", Lang.NBSP + "/" + Lang.NBSP);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 1500);
+        this.tw.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 1500);
         this.f = new h2d.Flow(this.root);
         this.f.set_isVertical(true);
         this.f.set_horizontalAlign(h2d.FlowAlign.Middle);
+        var zzSmooth0: Null<Bool> = null;
         var f2: h2d.Flow = this.f;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "levelNameLine");
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "levelNameLine", 0);
         if (f2 != null) {
             f2.addChild(hSprite);
         }
@@ -40,7 +40,6 @@ class GameOver extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -73,6 +72,7 @@ class GameOver extends Process {
         var var55: Null<Int> = 0;
         var var151: Null<Float> = cast 0;
         var var153: Null<Float> = cast 1;
+        var zzSmooth1: Null<Bool> = null;
         var f3: h2d.Flow = this.f;
         if (var153 == null) {
             var153 = 0.0;
@@ -92,7 +92,6 @@ class GameOver extends Process {
         pivot3.centerFactorY = cast(var153, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite2.smooth = zzSmooth1;
         }

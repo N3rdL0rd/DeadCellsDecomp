@@ -44,23 +44,7 @@ class PurpleBridge extends en.Interactive {
             var24 = var25.getRoomAt(this.cx, this.cy);
         }
         var leverMarker: Marker = var24.getMarker("CustomSpot", "bridgeLever", false);
-        var var43: pr.Level = this._level;
-        var var44: Room;
-        if (this._level == null) {
-            var44 = null;
-        } else {
-            var var46: LevelMap = (this._level == null ? null : this._level.map);
-            var44 = var46.getRoomAt(this.cx, this.cy);
-        }
-        var var52: Int = var44.x + leverMarker.cx;
-        var var54: Room;
-        if (this._level == null) {
-            var54 = null;
-        } else {
-            var var56: LevelMap = (this._level == null ? null : this._level.map);
-            var54 = var56.getRoomAt(this.cx, this.cy);
-        }
-        (new BridgeLever(var43, var52, var54.y + leverMarker.cy)).init();
+        (new BridgeLever(this._level, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + leverMarker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + leverMarker.cy)).init();
     }
 
     public override function init(): Void {

@@ -557,6 +557,34 @@ class Controller {
         }
     }
 
+
+    extern public inline function keyIsDown(key: Int): Bool {
+        return (this.mode & tool.Controller.ENABLE_KEY == 0 || key < 0 ? false : hxd.Key.isDown(key));
+    }
+
+    extern public inline function isDown(act: Int): Bool {
+        return (this.padIsDown(this.get_bindings().padA[act]) || this.padIsDown(this.get_bindings().padB[act]) || this.padIsDown(this.get_bindings().padC[act])) || ((this.keyIsDown(this.get_bindings().primary[act]) || this.keyIsDown(this.get_bindings().secondary[act])) || this.keyIsDown(this.get_bindings().third[act]));
+    }
+
+    extern public inline function isDownDir(act: Int): Bool {
+        return this.isDown(act) || this.padIsDown(this.defaultInputsForDir(act)[0]) || this.padIsDown(this.defaultInputsForDir(act)[1]);
+    }
+
+    extern public inline function keyIsPressed(key: Int): Bool {
+        return (this.mode & tool.Controller.ENABLE_KEY == 0 || key < 0 ? false : hxd.Key.isPressed(key));
+    }
+
+    extern public inline function isPressed(act: Int): Bool {
+        return (this.padIsPressed(this.get_bindings().padA[act]) || this.padIsPressed(this.get_bindings().padB[act]) || this.padIsPressed(this.get_bindings().padC[act])) || ((this.keyIsPressed(this.get_bindings().primary[act]) || this.keyIsPressed(this.get_bindings().secondary[act])) || this.keyIsPressed(this.get_bindings().third[act]));
+    }
+
+    extern public inline function isPressedDir(act: Int): Bool {
+        return this.isPressed(act) || this.padIsPressed(this.defaultInputsForDir(act)[0]) || this.padIsPressed(this.defaultInputsForDir(act)[1]);
+    }
+
+    extern public inline function isHeld(act: Int): Bool {
+        return (((this.keyIsDown(this.get_bindings().primary[act]) || this.keyIsDown(this.get_bindings().secondary[act])) || this.keyIsDown(this.get_bindings().third[act])) || this.padIsDown(this.get_bindings().padA[act]) || this.padIsDown(this.get_bindings().padB[act])) || this.padIsDown(this.get_bindings().padC[act]);
+    }
 }
 
 class BindingProfiles {
@@ -711,5 +739,52 @@ class ControllerAccess {
     }
 
     public dynamic function onActPressed(act: Int, isKey: Bool): Void {
+    }
+
+    extern public inline function isInputLocked(): Bool {
+        return this.manualLock || this.parent.isLocked || this.parent.exclusiveId != null && this.parent.exclusiveId != this.id || Sys.time() < this.parent.suspendTimer;
+    }
+
+    extern public inline function isDown(act: Int): Bool {
+        var action: Int = act;
+        return !this.isInputLocked() && this.parent.isDown(action);
+    }
+
+    extern public inline function isDownDir(act: Int): Bool {
+        var action: Int = act;
+        return !this.isInputLocked() && this.parent.isDownDir(action);
+    }
+
+    extern public inline function isPressed(act: Int): Bool {
+        var action: Int = act;
+        return !this.isInputLocked() && this.parent.isPressed(action);
+    }
+
+    extern public inline function isPressedDir(act: Int): Bool {
+        var action: Int = act;
+        return !this.isInputLocked() && this.parent.isPressedDir(action);
+    }
+
+    /** Reads a direction as -1 or 1 from its bindings, or else sums the given sticks. */
+    extern public inline function axisValue(negative: Int, positive: Int, sticks: Array<Int>, deadZone: Null<Float>, scale: Float): Float {
+        var back: Int = negative;
+        var forward: Int = positive;
+        return if (!this.isInputLocked()) {
+            if (this.parent.isHeld(back)) {
+                -1.0 * scale;
+            } else if (this.parent.isHeld(forward)) {
+                1.0 * scale;
+            } else if (this.parent.gc == null) {
+                0.0;
+            } else {
+                var total: Float = 0.0;
+                for (stick in sticks) {
+                    total += this.parent.gc.stickValue(stick, deadZone);
+                }
+                total * scale;
+            }
+        } else {
+            0.0;
+        }
     }
 }

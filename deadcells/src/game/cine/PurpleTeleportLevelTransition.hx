@@ -12,10 +12,7 @@ class PurpleTeleportLevelTransition extends cine.LevelTransition {
 
     public function new(mainId: String, map: LevelMap, linkId: Null<Int>) {
         super(mainId, map, linkId, null);
-        var var27: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var5: Null<Int> = var27;
-        var var32: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        this.mask = new h2d.Bitmap(h2d.Tile.fromColor(16777215, var5, var32, null, null), null);
+        this.mask = new h2d.Bitmap(h2d.Tile.fromColor(16777215, cast((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int), cast((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), Int), null, null), null);
         Main.ME.root.addChildAt(this.mask, Const.ROOT_DP_MAIN_MASK);
         Main.ME.root.addChildAt(this.topBar, Const.ROOT_DP_MAIN_MASK);
         Main.ME.root.addChildAt(this.bottomBar, Const.ROOT_DP_MAIN_MASK);

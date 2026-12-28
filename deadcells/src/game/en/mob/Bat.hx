@@ -605,10 +605,7 @@ class Bat extends en.Mob {
     }
 
     public function commonBatAi(): Void {
-        var var3: LevelMap = (this._level == null ? null : this._level.map);
-        var attachCx: Int = this.attach.cx;
-        var var56: Int = this.attach.cy - 1;
-        var attachHasColl: Bool = var3.hasColl(attachCx, var56);
+        var attachHasColl: Bool = ((this._level == null ? null : this._level.map)).hasColl(this.attach.cx, (this.attach.cy - 1));
         if (!this.awake && this.canWakeUp() && (this.aTarget != null || !attachHasColl)) {
             this.wakeUp();
         }
@@ -619,92 +616,43 @@ class Bat extends en.Mob {
             var var84: Float = this.attach.cx + 0.5;
             var var88: Float = this.attach.cy + 0.5;
             if (Math.sqrt((var73 - var84) * (var73 - var84) + (var79 - var88) * (var79 - var88)) >= max || !attachHasColl) {
-                var dh: tool.DecisionHelper<Dynamic>;
-                dh = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, max) : Array<Dynamic>));
-                var dhElementsCount: Int;
-                dhElementsCount = dh.elementsCount;
-                for (var27 in 0...dhElementsCount) {
-                    var var170: Bool;
-                    if (!dh.all[var27].out) {
-                        var item2: h2d.col.IPoint;
-                        item2 = dh.all[var27].item;
-                        var var11: LevelMap = (this._level == null ? null : this._level.map);
-                        var x2: Int;
-                        x2 = item2.x;
-                        var var111: Int;
-                        var111 = item2.y - 1;
-                        var var145: Bool;
-                        if (var11.hasColl(x2, var111)) {
-                            var var37: LevelMap = (this._level == null ? null : this._level.map);
-                            var x3: Int;
-                            x3 = item2.x;
-                            var y2: Int;
-                            y2 = item2.y;
-                            var145 = !(var37.hasColl(x3, y2));
-                        } else {
-                            var145 = false;
-                        }
-                        var var167: Bool;
-                        if (var145) {
-                            var var147: LevelMap = (this._level == null ? null : this._level.map);
-                            var var154: Int;
-                            var154 = item2.x + item2.y * var147.wid;
-                            var var42: Bool;
-                            if (var154 >= var147.fastSpots.length) {
-                                var42 = false;
-                            } else {
-                                var var43: SpotFlags;
-                                var43 = var147.fastSpots[var154];
-                                var spotK: Int = 17;
-                                if (var43 != null && (spotK > 31 ? var43.high : var43.low) & 1 << spotK != 0) { var42 = true; } else { var42 = false; }
-                            }
-                            var167 = !var42;
-                        } else {
-                            var167 = false;
-                        }
-                        var170 = !var167;
+                var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, max) : Array<h2d.col.IPoint>));
+                dh.keepOnly(function(element1) {
+                    var var145: Bool;
+                    if (((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y - 1))) {
+                        var145 = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
                     } else {
-                        var170 = false;
+                        var145 = false;
                     }
-                    if (var170) {
-                        dh.all[var27].out = true;
+                    var var167: Bool;
+                    if (var145) {
+                        var var147: LevelMap = (this._level == null ? null : this._level.map);
+                        var var154: Int = element1.x + element1.y * var147.wid;
+                        var var42: Bool;
+                        if (var154 >= var147.fastSpots.length) {
+                            var42 = false;
+                        } else {
+                            var var43: SpotFlags = var147.fastSpots[var154];
+                            var spotK: Int = 17;
+                            if (var43 != null && (spotK > 31 ? var43.high : var43.low) & 1 << spotK != 0) { var42 = true; } else { var42 = false; }
+                        }
+                        var167 = !var42;
+                    } else {
+                        var167 = false;
                     }
-                }
-                var dhElementsCount2: Int;
-                dhElementsCount2 = dh.elementsCount;
-                for (var180 in 0...dhElementsCount2) {
-                    if (!dh.all[var180].out) {
-                        var item3: h2d.col.IPoint;
-                        item3 = dh.all[var180].item;
-                        var var197: Float;
-                        var197 = this.cx + this.xr;
-                        var var204: Float;
-                        var204 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                        var var208: Float;
-                        var208 = item3.x + 0.5;
-                        var var211: Float;
-                        var211 = item3.y + 0.5;
-                        var var214: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var214 = dh.all[var180];
-                        var214.score += Math.sqrt((var197 - var208) * (var197 - var208) + (var204 - var211) * (var204 - var211)) / max;
-                    }
-                }
-                var dhElementsCount3: Int;
-                dhElementsCount3 = dh.elementsCount;
-                for (var228 in 0...dhElementsCount3) {
-                    if (!dh.all[var228].out) {
-                        var item4: h2d.col.IPoint;
-                        item4 = dh.all[var228].item;
-                        var var244: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var244 = dh.all[var228];
-                        var244.score += (super.sightCheckCase(item4.x, item4.y, false, null) ? 1.0 : 0.0);
-                    }
-                }
-                var pt: h2d.col.IPoint;
-                pt = dh.getBest();
+                    return var167;
+                });
+                dh.score(function(element2) {
+                    var var197: Float = this.cx + this.xr;
+                    var var204: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var var208: Float = element2.x + 0.5;
+                    var var211: Float = element2.y + 0.5;
+                    return Math.sqrt((var197 - var208) * (var197 - var208) + (var204 - var211) * (var204 - var211)) / max;
+                });
+                dh.score(function(element3) return this.sightCheckCase(element3.x, element3.y, (null : Null<Int>)) ? 1.0 : 0.0);
+                var pt: h2d.col.IPoint = dh.getBest();
                 if (pt != null) {
-                    var attach2: tool.CPoint;
-                    attach2 = this.attach;
+                    var attach2: tool.CPoint = this.attach;
                     attach2.cx = pt.x;
                     attach2.cy = pt.y;
                 }

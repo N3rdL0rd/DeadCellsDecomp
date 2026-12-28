@@ -150,38 +150,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function init(): Void {
-        var var4: Room;
-        var var6: LevelMap;
-        var var51: Room;
-        var var53: LevelMap;
         if (this.battleZone == null) {
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                if (this._level == null) {
-                    var6 = null;
-                } else {
-                    var6 = this._level.map;
-                }
-                var4 = var6.getRoomAt(this.cx, this.cy);
-            }
-            this.battleZone = var4.getMarker("CustomSpot", "battleZone", false);
+            this.battleZone = (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).getMarker("CustomSpot", "battleZone", false);
         }
         this.rseed = new Rand(this._level.map.seed);
         var var14: Array<Int> = ([] : Array<Int>);
-        var var49: Int = this.battleZone.width - 1;
-        for (x in 1...var49) {
-            if (this._level == null) {
-                var51 = null;
-            } else {
-                if (this._level == null) {
-                    var53 = null;
-                } else {
-                    var53 = this._level.map;
-                }
-                var51 = var53.getRoomAt(this.cx, this.cy);
-            }
-            var14.push(var51.x + this.battleZone.cx + x);
+        for (x in 1...this.battleZone.width - 1) {
+            var14.push((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + x);
         }
         this.battleground = var14;
         this.leftSide = this.battleground[0];
@@ -205,8 +180,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.levelUpSteps.push({ curLB: 2, lifeStep: emergeRatio, cond: function(): Bool {
         var var39: Bool;
         var var67: Bool;
-        var var71: Array<en.mob.boss.mamaTick.TickArm>;
-        var arg0FuryArms: Array<Dynamic>;
         if (!this.cd.fastCheck.exists(169869312)) {
             var arg0LeftArm: en.mob.boss.mamaTick.TickArm = this.leftArm;
             if (en.mob.boss.mamaTick.TickArm._atks == null) {
@@ -226,27 +199,23 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var67 = false;
         }
         if (var67) {
-            var71 = ([] : Array<en.mob.boss.mamaTick.TickArm>);
-            arg0FuryArms = this.furyArms;
-        } else {
-            return false;
-        }
-        for (var74 in (cast arg0FuryArms : Array<en.mob.boss.mamaTick.TickArm>)) {
-            if (en.mob.boss.mamaTick.TickArm._atks == null) {
-                en.mob.boss.mamaTick.TickArm._atks = ["idleAtkLoad1", "atkLoad1", "atk1", "idleAtkLoad2", "atkLoad2", "atk2", "moulinex"];
+            var var71: Array<en.mob.boss.mamaTick.TickArm> = ([] : Array<en.mob.boss.mamaTick.TickArm>);
+            for (var74 in (cast this.furyArms : Array<en.mob.boss.mamaTick.TickArm>)) {
+                if (en.mob.boss.mamaTick.TickArm._atks == null) {
+                    en.mob.boss.mamaTick.TickArm._atks = ["idleAtkLoad1", "atkLoad1", "atk1", "idleAtkLoad2", "atkLoad2", "atk2", "moulinex"];
+                }
+                if (var74.isPlayingAny(cast en.mob.boss.mamaTick.TickArm._atks) && var74.anim.visible) {
+                    var71.push(var74);
+                }
             }
-            if (var74.isPlayingAny(cast en.mob.boss.mamaTick.TickArm._atks) && var74.anim.visible) {
-                var71.push(var74);
-            }
+            return var71.length == 0;
         }
-        return var71.length == 0;
+        return false;
     } });
         this.levelUpSteps.push({ curLB: 3, lifeStep: 0.5, cond: null });
         this.levelUpSteps.push({ curLB: 4, lifeStep: 0.5, cond: function(): Bool {
         var var39: Bool;
         var var67: Bool;
-        var var71: Array<en.mob.boss.mamaTick.TickArm>;
-        var arg0FuryArms: Array<Dynamic>;
         if (!this.cd.fastCheck.exists(169869312)) {
             var arg0LeftArm: en.mob.boss.mamaTick.TickArm = this.leftArm;
             if (en.mob.boss.mamaTick.TickArm._atks == null) {
@@ -266,20 +235,18 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var67 = false;
         }
         if (var67) {
-            var71 = ([] : Array<en.mob.boss.mamaTick.TickArm>);
-            arg0FuryArms = this.furyArms;
-        } else {
-            return false;
-        }
-        for (var74 in (cast arg0FuryArms : Array<en.mob.boss.mamaTick.TickArm>)) {
-            if (en.mob.boss.mamaTick.TickArm._atks == null) {
-                en.mob.boss.mamaTick.TickArm._atks = ["idleAtkLoad1", "atkLoad1", "atk1", "idleAtkLoad2", "atkLoad2", "atk2", "moulinex"];
+            var var71: Array<en.mob.boss.mamaTick.TickArm> = ([] : Array<en.mob.boss.mamaTick.TickArm>);
+            for (var74 in (cast this.furyArms : Array<en.mob.boss.mamaTick.TickArm>)) {
+                if (en.mob.boss.mamaTick.TickArm._atks == null) {
+                    en.mob.boss.mamaTick.TickArm._atks = ["idleAtkLoad1", "atkLoad1", "atk1", "idleAtkLoad2", "atkLoad2", "atk2", "moulinex"];
+                }
+                if (var74.isPlayingAny(cast en.mob.boss.mamaTick.TickArm._atks) && var74.anim.visible) {
+                    var71.push(var74);
+                }
             }
-            if (var74.isPlayingAny(cast en.mob.boss.mamaTick.TickArm._atks) && var74.anim.visible) {
-                var71.push(var74);
-            }
+            return var71.length == 0;
         }
-        return var71.length == 0;
+        return false;
     } });
         this.defeatAchievement = EAchievement.FIGHT_BEAT_MAMATICK;
         this.defeatFlawlessAchievement = EAchievement.FIGHT_BEAT_MAMATICK_NODAMAGE;
@@ -3682,8 +3649,94 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return false;
     };
-        atk.dynOnChargeStart = function(): Void { __anon_29722(__ClosureCtx_15003.Ctx(atk, this)); };
-        atk.dynOnChargeComplete = function(): Void { __anon_29724(__ClosureCtx_15003.Ctx(atk, this)); };
+        atk.dynOnChargeStart = function(): Void {
+            var var2: en.mob.boss.MamaTick = this;
+            var2.submerge(((this.isOnSide ? this.changeSideInf.charge : this.changePosInf.charge)));
+            this.delayer.addS(null, () -> this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY), 0.4);
+            atk.playChargeSfx(null, null);
+        };
+        atk.dynOnChargeComplete = function(): Void {
+            this.hei = 48.0;
+            this.radius = 24.0;
+            this.eyeSocketSpr.set_visible(true);
+            this.blinkSocketSpr.set_visible(false);
+            this.hitSocketSpr.set_visible(false);
+            var socketEye2: en.mob.boss.mamaTick.TickEye = this.socketEye;
+            socketEye2.sprBack.visible = socketEye2.sprIris.visible = true;
+            var cd2: tool.Cooldown = this.cd;
+            var cd3: tool.Cooldown = this.cd;
+            cd2._setF(1818230784, (1.0 + Math.random() * 4.0) * cd3.baseFps, false);
+            var eyeSocketSpr2: HSprite = this.eyeSocketSpr;
+            eyeSocketSpr2.posChanged = true;
+            eyeSocketSpr2.y = -345.0;
+            this.socketEye.y = -92.0;
+            this.sprOffsetX = 0.0;
+            this.sprOffsetY = 610.0;
+            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast (this.battleground) : Array<Dynamic>));
+            for (var23 in 0...dh.elementsCount) {
+                if (!dh.all[var23].out) {
+                    var item2: Int;
+                    item2 = cast(dh.all[var23].item, Int);
+                    var gameHero: en.Hero;
+                    gameHero = this._level.game.hero;
+                    if (item2 == gameHero.cx) {
+                        dh.all[var23].out = true;
+                    }
+                }
+            }
+            for (var124 in 0...dh.elementsCount) {
+                var var33: Bool;
+                if (!dh.all[var124].out) {
+                    var var136: Float;
+                    var136 = this.cx + this.xr;
+                    var var146: Float;
+                    var146 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var var156: Float;
+                    var156 = cast(dh.all[var124].item, Int) + 0.5;
+                    var var160: Float;
+                    var160 = this.cy + 0.5;
+                    var33 = Math.sqrt((var136 - var156) * (var136 - var156) + (var146 - var160) * (var146 - var160)) <= 3.0;
+                } else {
+                    var33 = false;
+                }
+                if (var33) {
+                    dh.all[var124].out = true;
+                }
+            }
+            for (var176 in 0...dh.elementsCount) {
+                var var225: Bool;
+                if (!dh.all[var176].out) {
+                    var gameHero2: en.Hero;
+                    gameHero2 = this._level.game.hero;
+                    var var190: Float;
+                    var190 = gameHero2.cx + gameHero2.xr;
+                    var var198: Float;
+                    var198 = gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei;
+                    var var208: Float;
+                    var208 = cast(dh.all[var176].item, Int) + 0.5;
+                    var var215: Float;
+                    var215 = this._level.game.hero.cy + 0.5;
+                    var225 = Math.sqrt((var190 - var208) * (var190 - var208) + (var198 - var215) * (var198 - var215)) <= 3.0;
+                } else {
+                    var225 = false;
+                }
+                if (var225) {
+                    dh.all[var176].out = true;
+                }
+            }
+            var best: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getRemainingRandom(this.rseed.random);
+            if (best != null) {
+                this.setPosCase(cast(best, Int), this.cy, null, null);
+                this.delayer.addS(null, () -> this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY), 0.4);
+                this.leftArm.anim.set_visible(false);
+                this.rightArm.anim.set_visible(false);
+                for (arm in this.furyArms) {
+                    arm.anim.set_visible(false);
+                }
+                this.emerge(this.changePosInf.charge, 410.0);
+                atk.playReleaseSfx(null, null);
+            }
+        };
     }
 
     public function goToSide(): Void {

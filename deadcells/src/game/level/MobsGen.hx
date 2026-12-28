@@ -1540,10 +1540,11 @@ class MobsGen {
     }
 
     public function pickBestPlatform(lmob: Pkg_level_MobsGen_MobGenInfos, r: Room): Pkg_level_MobsGen_MobPlatform {
+        var self = this;
         var mob: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(lmob.mobId);
         var mPlatforms: Array<Pkg_level_MobsGen_MobPlatform> = ([] : Array<Pkg_level_MobsGen_MobPlatform>);
         for (var20 in (cast this.pfPerMob.get(mob.id) : Array<Pkg_level_MobsGen_MobPlatform>)) {
-            if (this.testMobConstraint(var20, lmob)) {
+            if (self.testMobConstraint(var20, lmob)) {
                 mPlatforms.push(var20);
             }
         }
@@ -1551,79 +1552,26 @@ class MobsGen {
         if (mPlatforms.length == 0) {
             return null;
         }
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast mPlatforms : Array<Dynamic>));
+        var dh: tool.DecisionHelper<Pkg_level_MobsGen_MobPlatform> = new tool.DecisionHelper<Pkg_level_MobsGen_MobPlatform>((cast mPlatforms : Array<Pkg_level_MobsGen_MobPlatform>));
         if (r != null) {
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var47 in 0...dhElementsCount) {
-                if (!dh.all[var47].out) {
-                    if ((dh.all[var47].item : Pkg_level_MobsGen_MobPlatform).room != r) {
-                        dh.all[var47].out = true;
-                    }
-                }
-            }
+            dh.remove(function(element1) return element1.room != r);
         }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var66 in 0...dhElementsCount2) {
-            if (!dh.all[var66].out) {
-                var var75: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var75 = dh.all[var66];
-                var75.score += (dh.all[var66].item : Pkg_level_MobsGen_MobPlatform).wid * 0.6;
-            }
-        }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var88 in 0...dhElementsCount3) {
-            if (!dh.all[var88].out) {
-                var var97: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var97 = dh.all[var88];
-                var97.score += this.countTotal(null, dh.all[var88].item) * -10.0;
-            }
-        }
-        if (mob.genTags & 1 << 8 != 0) {
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var121 in 0...dhElementsCount4) {
-                if (!dh.all[var121].out && __anon_32570(dh.all[var121].item)) {
-                    dh.all[var121].out = true;
-                }
+        dh.score(function(element2) return element2.wid * 0.6);
+        dh.score(function(element3) return this.countTotal(null, element3) * -10.0);
+        if (!(mob.genTags & 1 << (8 : Int) != 0)) {
+            if (mob.genTags & 1 << (0 : Int) != 0) {
+                dh.score(function(element4) return element4.wid < 7 ? 10.0 : (element4.wid > 10 ? -5.0 : 0.0));
+            } else {
+                dh.score(function(element5) return element5.wid < 7 ? -15.0 : 0.0);
             }
         } else {
-            if (mob.genTags & 1 << 0 != 0) {
-                var dhElementsCount5: Int;
-                dhElementsCount5 = dh.elementsCount;
-                for (var150 in 0...dhElementsCount5) {
-                    if (!dh.all[var150].out) {
-                        var item2: Pkg_level_MobsGen_MobPlatform;
-                        item2 = dh.all[var150].item;
-                        var var166: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var166 = dh.all[var150];
-                        var166.score += (item2.wid < 7 ? 10.0 : (item2.wid > 10 ? -5.0 : 0.0));
-                    }
-                }
-            } else {
-                var dhElementsCount6: Int;
-                dhElementsCount6 = dh.elementsCount;
-                for (var178 in 0...dhElementsCount6) {
-                    if (!dh.all[var178].out) {
-                        var var187: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var187 = dh.all[var178];
-                        var187.score += ((dh.all[var178].item : Pkg_level_MobsGen_MobPlatform).wid < 7 ? -15.0 : 0.0);
-                    }
-                }
-            }
+            dh.remove(function(element6) return __anon_32570(element6));
         }
-        var dhElementsCount7: Int = dh.elementsCount;
-        for (var204 in 0...dhElementsCount7) {
-            if (!dh.all[var204].out) {
-                var var213: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var213 = dh.all[var204];
-                dh.all[var204].item;
-                var rseed2: Rand;
-                rseed2 = this.rseed;
-                var var227: Float;
-                var227 = (rseed2.seed * 16807.0) % 2147483647.0;
-                rseed2.seed = var227;
-                var213.score += ((Std.int(var227) & 1073741823) : Int) % 10;
-            }
-        }
+        dh.score(function(element7) {
+            element7;
+            var rseed2: Rand = this.rseed;
+            return rseed2.random(10);
+        });
         return dh.getBest();
     }
 

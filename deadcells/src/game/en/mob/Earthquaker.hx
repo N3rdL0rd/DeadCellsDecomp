@@ -173,35 +173,28 @@ class Earthquaker extends en.Mob {
             if (!this.cd.fastCheck.exists(2088763392)) {
                 var var10: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 var10 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                var10[0] = cast { inner: 16777215, outer: 5359871 };
-                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                colorsData = cast hl.types.ArrayObj.alloc(var10);
-                var glowShader: GlowKey;
-                glowShader = (cast this.spr.getShader(GlowKey) : GlowKey);
-                glowShader.setGlowDatas(colorsData);
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                cd2._setF(2088763392, 0.06 * this.cd.baseFps, false);
+                var10[0] = cast { inner: 16777215, outer: (5359871 : Null<Int>) };
+                var glowDatas = hl.types.ArrayObj.alloc(var10);
+                ((cast this.spr.getShader(GlowKey) : GlowKey)).setGlowDatas((cast glowDatas));
+                this.cd._setF(2088763392, 0.06 * this.cd.baseFps, false);
             }
             if (!this.cd._hasSetF(2090860544, 0.1 * this.cd.baseFps, false)) {
                 super.colorBlink(16777215, 0.45, 0.1);
             }
             if (a.source != null && Std.is(a.source, en.Hero)) {
-                var audioTmp1 = this._level.lAudio;
-                var loaderTmp1 = hxd.Res.get_loader();
-                audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var rtMotion1412Target = this._level.lAudio;
+                var rtMotion1412Loader = hxd.Res.get_loader();
+                rtMotion1412Target.playEventAt(rtMotion1412Loader.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
             if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                 var aSource2: Entity;
                 aSource2 = a.source;
-                var aSource: Entity;
-                aSource = a.source;
-                var var135: Int = (aSource2 == null ? this.dir : ((aSource2.cx + aSource2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                aSource.bump(var135 * 0.09, 0.0, null);
+                a.source.bump(((aSource2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aSource2.cx + aSource2.xr) * 24.0 ? -1 : 1))) * 0.09, 0.0, null);
                 a.source.setAffectS(8, 0.15);
             }
         }
     }
+
 
     public override function initSkills(): Void {
         super.initSkills();

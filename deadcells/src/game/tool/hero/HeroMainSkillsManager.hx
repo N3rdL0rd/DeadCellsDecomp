@@ -11,9 +11,11 @@ class HeroMainSkillsManager extends tool.HeroManager {
         super(h);
         this.skills = ([] : Array<tool.Cooldown.HeroMainSkill>);
         this.blackBoards = ([] : Array<tool.mainSkills.blackboards.MainSkillBlackBoard>);
-        for (skillData in this.hero.get_infos().skills) {
-            var skill: tool.Cooldown.HeroMainSkill;
-            skill = tool.Cooldown.HeroMainSkill.create(h, game, skillData);
+        var skills: Array<Data.Hero_skills> = cast this.hero.get_infos().skills;
+        var i: Int = 0;
+        while (i < skills.length) {
+            var skillData: Data.Hero_skills = skills[i++];
+            var skill: tool.Cooldown.HeroMainSkill = tool.Cooldown.HeroMainSkill.create(h, game, skillData);
             this.skills.push(skill);
         }
     }

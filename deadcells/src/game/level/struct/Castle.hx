@@ -55,8 +55,8 @@ class Castle extends level.LevelStruct {
     }
 
     public function buildHallways(): Void {
-        var numHallway2: Int = this.numHallway;
-        for (i in 0...numHallway2) {
+        var self: Castle = this;
+        for (i in 0...this.numHallway) {
             var var7: Array<RoomNode>;
             var7 = ([] : Array<RoomNode>);
             for (var14 in this.all) {
@@ -68,11 +68,11 @@ class Castle extends level.LevelStruct {
             targets = var7;
             var rooms: Array<RoomNode>;
             rooms = ([] : Array<RoomNode>);
-            for (var55 in targets) {
-                if (!var55.isParentOf(super.getId("end"), null) && var55 != super.getId("end")) {
-                    continue;
+            var targetsSource: Array<RoomNode> = var7;
+            for (var55 in targetsSource) {
+                if (var55.isParentOf(self.getId("end"), null) || var55 == self.getId("end")) {
+                    rooms.push(var55);
                 }
-                rooms.push(var55);
             }
             var to: RoomNode = (rooms.length > 0 ? rooms[0] : this.rng.arraySplice((cast targets : Array<Dynamic>)));
             targets.remove(to);
@@ -80,49 +80,39 @@ class Castle extends level.LevelStruct {
             e = super.createNode(null, "CastleZDoorRoom", null, "entrance" + i).addToList(cast this.zDoors, null);
             var rng3: Rand;
             rng3 = this.rng;
-            var seed2: Float;
-            seed2 = rng3.seed;
             var var77: Float;
             var77 = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = var77;
-            var c: RoomNode;
             if (((Std.int(var77) & 1073741823) : Int) % 10007 / 10007.0 < 0.66) {
                 e.addBefore(to, null);
             } else {
-                c = super.createNode("Corridor", null, null, null).addBefore(to, null);
+                var c: RoomNode = super.createNode("Corridor", null, null, null).addBefore(to, null);
                 e.set_parent(c);
             }
             rooms = ([] : Array<RoomNode>);
-            for (var101 in targets) {
-                if (!var101.isParentOf(super.getId("end"), null) && var101 != super.getId("end") && !super.getId("end").isParentOf(var101, null)) {
+            var targetsSource2: Array<RoomNode> = targets;
+            for (var101 in targetsSource2) {
+                if (!var101.isParentOf(self.getId("end"), null) && var101 != self.getId("end") && !self.getId("end").isParentOf(var101, null)) {
                     rooms.push(var101);
                 }
             }
-            if (rooms.length > 0) {
-                to = rooms[0];
-            } else {
-                to = this.rng.arraySplice((cast targets : Array<Dynamic>));
-            }
+            to = (rooms.length > 0 ? rooms[0] : this.rng.arraySplice((cast targets : Array<Dynamic>)));
             targets.remove(to);
             var x: RoomNode;
             x = super.createNode(null, "CastleZDoorRoom", null, "exit" + i).addToList(cast this.zDoors, null);
             var rng4: Rand;
             rng4 = this.rng;
-            var seed3: Float;
-            seed3 = rng4.seed;
             var var138: Float;
             var138 = (rng4.seed * 16807.0) % 2147483647.0;
             rng4.seed = var138;
             if (((Std.int(var138) & 1073741823) : Int) % 10007 / 10007.0 < 0.66) {
                 x.addBefore(to, null);
             } else {
-                c = super.createNode("Corridor", null, null, null).addBefore(to, null);
-                x.set_parent(c);
+                var c2: RoomNode = super.createNode("Corridor", null, null, null).addBefore(to, null);
+                x.set_parent(c2);
             }
             var rng2: Rand;
             rng2 = this.rng;
-            var seed4: Float;
-            seed4 = rng2.seed;
             var var159: Float;
             var159 = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var159;

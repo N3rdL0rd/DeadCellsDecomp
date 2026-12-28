@@ -414,32 +414,30 @@ class BeholderTtcl extends en.Mob {
             }
         }
         this.iceClones = null;
-        var bLevel2: Int = this.bLevel;
-        var var13: String = switch (bLevel2) {
+        var var13: String = switch (this.bLevel) {
             case 1: "A";
             case 2: "B";
             case 3: "C";
             default: "A";
         }
         this.idLevel = var13;
-        var get2: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-        var var50: String = "groundTentacleIdle" + this.idLevel;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, var50, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(Assets.lib.get("atlas/beholder.atlas"), ("groundTentacleIdle" + this.idLevel), 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
-        var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA");
-        if (null != null) {
-            null.addChild(hSprite);
+        var rtSpriteSmooth27: Null<Bool> = null;
+        var rtSpriteParent27: h2d.Object<Dynamic> = null;
+        var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA", 0);
+        if (rtSpriteParent27 != null) {
+            rtSpriteParent27.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSpriteSmooth27 != null) {
+            hSprite.smooth = rtSpriteSmooth27;
         }
         this.fxSweep = hSprite;
         var fxSweepPivot: SpritePivot = this.fxSweep.pivot;

@@ -37,11 +37,8 @@ class MLib {
         return (x < 0.0 ? -x : x);
     }
 
-    public static function fclamp(x: Float, min: Float, max: Float): Float {
-        if (x < min) {
-            return min;
-        }
-        return (max < x ? max : x);
+    public static inline function fclamp(x: Float, min: Float, max: Float): Float {
+        return (x < min ? min : (max < x ? max : x));
     }
 
     public static function fwrap(value: Float, lower: Float, upper: Float): Float {

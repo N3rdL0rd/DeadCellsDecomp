@@ -28,8 +28,6 @@ class CliffCraneCage extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         this.sbChain = this._level.sbPendulum_ChainBack;
         var var6: String;
         var dcName: String;
@@ -42,26 +40,30 @@ class CliffCraneCage extends en.deco.Pendulum {
         }
         this.dc = null;
         var slib2: SpriteLib = this._level.slib;
-        if (var6 == null || 0 < 0 || !slib2.groups.exists(var6) || (slib2.groups.get(var6) : LibGroup).frames.length <= 0) {
+        var rnd: ((Int) -> Int) = null;
+        var zero: Int = 0;
+        if (var6 == null || zero < 0 || !slib2.groups.exists(var6) || (slib2.groups.get(var6) : LibGroup).frames.length <= zero) {
             throw "Unknown group " + dcName;
         }
         var var48: LibGroup = (var6 == null ? slib2.currentGroup : slib2.groups.get(var6));
-        var dcFrame: Int = (null == null ? Std.random : null)(var48.frames.length);
+        var dcFrame: Int = (rnd == null ? Std.random : rnd)(var48.frames.length);
         var var60: Bool;
-        if (Main.ME != null && Main.ME.options.noBlood == false) {
-            var60 = false;
-        } else {
+        if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
             var slib3: SpriteLib = this._level.slib;
             var var57: String = var6 + "_noblood";
-            if (var57 != null && dcFrame >= 0 && slib3.groups.exists(var57)) {
+            if (!(var57 != null && dcFrame >= 0 && slib3.groups.exists(var57))) {
+                var60 = false;
+            } else {
                 var get2: LibGroup;
                 get2 = slib3.groups.get(var57);
                 var60 = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
-            } else {
-                var60 = false;
             }
+        } else {
+            var60 = false;
         }
         if (var60) {
+            var __dcNp: h2d.Object<Dynamic> = null;
+            var __dcNs: Null<Bool> = null;
             var var28: Null<Int> = dcFrame;
             if (var28 == null) {
                 var28 = 0;
@@ -80,6 +82,8 @@ class CliffCraneCage extends en.deco.Pendulum {
             }
             this.dc = hSprite;
         } else {
+            var __dcNp: h2d.Object<Dynamic> = null;
+            var __dcNs: Null<Bool> = null;
             var var74: Null<Int> = dcFrame;
             if (var74 == null) {
                 var74 = 0;

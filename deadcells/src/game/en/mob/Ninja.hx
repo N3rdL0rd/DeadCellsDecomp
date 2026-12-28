@@ -340,16 +340,11 @@ class Ninja extends en.Mob {
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("crawl");
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.dynOnChargeStart = function() {
-        var eCd: tool.Cooldown;
-        var var26: Float;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
-            eCd = e.cd;
-            var26 = Math.ffloor(1.2 * e.cd.baseFps * 1000.0) / 1000.0;
-            fastCheck2 = eCd.fastCheck;
-            get2 = eCd.fastCheck.get(-2101346304);
+            var eCd: tool.Cooldown = e.cd;
+            var var26: Float = Math.ffloor(1.2 * e.cd.baseFps * 1000.0) / 1000.0;
+            var fastCheck2: haxe.ds.IntMap<Dynamic> = eCd.fastCheck;
+            var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(-2101346304);
             if (get2 != null && var26 < get2.frames && false) {
                 continue;
             }
@@ -363,7 +358,7 @@ class Ninja extends en.Mob {
                 if (get2 != null) {
                     get2.frames = var26;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(-2101346304, var26);
+                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(-2101346304, var26);
                     eCd.fastCheck.set(-2101346304, cdInst);
                     eCd.cdList.push(cdInst);
                 }
@@ -372,26 +367,14 @@ class Ninja extends en.Mob {
     };
         s.setTimers(inf2.charge, inf2.coolDown, null);
         s.dynOnExecute = function(_arg: Float) {
-        var var7: Int;
-        var var12: LevelMap;
-        var var58: Int;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.aTarget == null) {
             return;
         }
         var arg0ATarget: Entity = this.aTarget;
         var aTargetCx: Int = this.aTarget.cx;
-        if (arg0ATarget == null) {
-            var7 = this.dir;
-        } else {
-            var7 = ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var7: Int = (arg0ATarget == null ? this.dir : ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var tcx: Int = aTargetCx + var7 * 3;
-        if (this._level == null) {
-            var12 = null;
-        } else {
-            var12 = this._level.map;
-        }
+        var var12: LevelMap = (this._level == null ? null : this._level.map);
         var arg0Cy: Int = this.cy;
         if (!(var12.hasColl(tcx, arg0Cy))) {
             this.spr.get_anim().stopWithStateAnims();
@@ -403,11 +386,7 @@ class Ninja extends en.Mob {
             }
             this.unlockAi();
             var arg0ATarget2: Entity = this.aTarget;
-            if (arg0ATarget2 == null) {
-                var58 = this.dir;
-            } else {
-                var58 = ((arg0ATarget2.cx + arg0ATarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var58: Int = (arg0ATarget2 == null ? this.dir : ((arg0ATarget2.cx + arg0ATarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.dx = var58 * 1.2;
             this.crawlX = tcx;
             var arg0Cd: tool.Cooldown = this.cd;
@@ -424,7 +403,7 @@ class Ninja extends en.Mob {
                     if (get2 != null) {
                         get2.frames = var81;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(-2103443456, var81);
+                        var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(-2103443456, var81);
                         arg0Cd.fastCheck.set(-2103443456, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -436,7 +415,6 @@ class Ninja extends en.Mob {
         s = super.createOldSkill(inf3.id, null);
         s.useSoundsFromMob(inf3);
         s.dynOnChargeStart = () -> {
-        var cdInst: tool.Cooldown.CdInst;
         this.spr.get_anim().play("stun", null, null).loop(null);
         s.playChargeSfx(null, null);
         var cd2: tool.Cooldown = this.cd;
@@ -454,7 +432,7 @@ class Ninja extends en.Mob {
                 if (get2 != null) {
                     get2.frames = var39;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(-2099249152, var39);
+                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(-2099249152, var39);
                     cd2.fastCheck.set(-2099249152, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -470,20 +448,37 @@ class Ninja extends en.Mob {
     };
         s.setTimers(inf3.charge, inf3.coolDown, null);
         var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
-        var s1: OldSkill = super.createOldSkill(inf4.id, (__lam0: Float) -> __anon_28368(__ClosureCtx_13563.Ctx(this, s), __lam0));
+        var s1: OldSkill = super.createOldSkill(inf4.id, function(__lam0: Float): Void {
+            this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 9711313);
+            var teleportToCx: Int = this.teleportTo.cx;
+            var var66: Int;
+            if (this.cx < teleportToCx) {
+                var66 = 1;
+            } else {
+                var teleportToCx2: Int = this.teleportTo.cx;
+                if (teleportToCx2 < this.cx) {
+                    var66 = -1;
+                } else {
+                    var66 = this.dir;
+                }
+            }
+            var var74: Int = (var66 >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var74) {
+                this.onDirChange(var74);
+            }
+            this.dir = var74;
+            this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
+            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            s.playReleaseSfx(null, null);
+            this.interruptRunningEliteSkills();
+        });
         s1.useSoundsFromMob(inf4);
         s1.setTimers(inf4.charge, inf4.coolDown, null);
         s1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
         s1.dynOnChargeStart = () -> {
         var var61: Float;
         var var63: Float;
-        var var72: Float;
-        var var88: Float;
         var var31: Bool;
-        var eCd: tool.Cooldown;
-        var var108: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var audioTmp1 = this._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
         audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -495,8 +490,9 @@ class Ninja extends en.Mob {
                     if (e == null) {
                         var63 = 99999.0;
                     } else {
-                        var72 = this.cx + this.xr - (e.cx + e.xr);
-                        var88 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        var roundtripScale: Float = 0.020833333333333332;
+                        var var72: Float = this.cx + this.xr - (e.cx + e.xr);
+                        var var88: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                         var63 = var72 * var72 + var88 * var88;
                     }
                     var61 = Math.sqrt(var63);
@@ -506,32 +502,15 @@ class Ninja extends en.Mob {
                 var31 = false;
             }
             if (var31) {
-                eCd = e.cd;
-                var108 = Math.ffloor(cast(inf4.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * e.cd.baseFps * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(-2097152000);
-                if (get2 != null && var108 < get2.frames && false) {
-                    continue;
-                }
-                if (var108 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var108;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-2097152000, var108);
-                        eCd.fastCheck.set(-2097152000, cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
+                var eCd: tool.Cooldown = e.cd;
+                var eCd2: tool.Cooldown = e.cd;
+                eCd._setF(-2097152000, cast(inf4.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * eCd2.baseFps, false);
             }
         }
         return;
     };
     }
+
 
     public function cancelCrawl(): Void {
         this.crawlX = -1;

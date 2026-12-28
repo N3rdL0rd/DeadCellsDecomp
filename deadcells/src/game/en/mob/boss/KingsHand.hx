@@ -1680,8 +1680,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var width2: Int = var57.width;
         var height2: Int = var57.height;
         var xs: Array<Int> = ([] : Array<Int>);
-        var var80: Int = var70 + width2 - 1 + 1;
-        for (cx in var70...var80) {
+        for (cx in var70...var70 + width2 - 1 + 1) {
             xs.push(cx);
         }
         var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast xs : Array<Dynamic>));
@@ -1725,9 +1724,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var42 = false;
             }
             if (var42 && e.cy >= var73 && var73 + height2 - 1 >= e.cy) {
-                var dhElementsCount2: Int;
-                dhElementsCount2 = dh.elementsCount;
-                for (var152 in 0...dhElementsCount2) {
+                for (var152 in 0...dh.elementsCount) {
                     if (!dh.all[var152].out) {
                         var var167: Float;
                         var167 = (cast(dh.all[var152].item, Int) : Int) - (e.cx : Int);
@@ -1741,19 +1738,20 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        var x: Null<Int> = dh.getBest();
+        var x: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
         var var176: pr.Level = this._level;
         var var177: Int = cast(x, Int);
         var var178: LevelMap = (this._level == null ? null : this._level.map);
         var e1: en.Mob = en.Mob.create(k, var176, var177, var73, var178.mobDmgTier);
-        e1.setAffectS(35, 99999.0);
+        var shared99999_0: Float = 99999.0;
+        e1.setAffectS(35, shared99999_0);
         e1.setAffectS(63, 3.0);
         e1.setNemesisTarget(this.aTarget);
         var i: Int = 0;
         var countAffect2: Int = super.countAffect(115);
         while (i < countAffect2) {
             i++;
-            e1.setAffectS(115, 99999.0, cast 0, null);
+            e1.setAffectS(115, shared99999_0, cast 0, null);
         }
         e1.reveal();
         if (cast(elite, Bool)) {
@@ -4515,20 +4513,22 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var69 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        if (var69 == 0) {
-            var14 = null;
+        var var77: Int = var69;
+        var14 = if (var77 == 0) {
+            null;
         } else {
-            var var77: Int = var69 - 1;
+            var77--;
             var var79: Array<en.mob.boss.KHAction> = ([] : Array<en.mob.boss.KHAction>);
             if (var77 > 0) {
-                var79[var77 - 1] = null;
+                var79[var77 - 1] = (cast null : en.mob.boss.KHAction);
             }
+            var var80: Array<en.mob.boss.KHAction> = var79;
             for (var21 in 0...var77) {
                 e0 = hxbit.enumSer.Macros.En_mob_boss_KHAction.doUnserialize(__ctx);
-                var79[var21] = e0;
+                var80[var21] = e0;
             }
-            var14 = var79;
-        }
+            var80;
+        };
         this.lastActions = var14;
         var __e: en.mob.boss.KHAction = hxbit.enumSer.Macros.En_mob_boss_KHAction.doUnserialize(__ctx);
         this.action = __e;
@@ -4568,6 +4568,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.bossRushModifiers = { chargeChainAttack: chargeChainAttack, enabled: enabled, hasShockers: hasShockers, stompChain: stompChain, stompChainNumber: stompChainNumber, tougherElitePhase: tougherElitePhase };
         }
     }
+
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.KingsHand.__eclids;

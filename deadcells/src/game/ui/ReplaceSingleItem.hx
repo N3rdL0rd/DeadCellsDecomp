@@ -263,6 +263,12 @@ class ReplaceSingleItem extends Process {
     }
 
     public override function onResize(): Void {
+        inline function setPos(o: h2d.Object<Dynamic>, x: Float, y: Float): Void {
+            o.posChanged = true;
+            o.x = x;
+            o.posChanged = true;
+            o.y = y;
+        }
         super.onResize();
         this.niDesc.onResize();
         this.oiDesc.onResize();
@@ -287,11 +293,11 @@ class ReplaceSingleItem extends Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var28 = new h2d.col.IPoint();
-            if (!line3.pivot.isUndefined && !line3.pivot.usingFactor) {
+            if (line3.pivot.isUsingCoord()) {
                 var28.x = -Std.int(line3.pivot.coordX + realX2);
                 var28.y = -Std.int(line3.pivot.coordY + realY2);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
+                if (line3.pivot.isUsingFactor()) {
                     var28.x = -Std.int(realWid2 * line3.pivot.centerFactorX + realX2);
                     var28.y = -Std.int(realHei2 * line3.pivot.centerFactorY + realY2);
                 }
@@ -300,11 +306,11 @@ class ReplaceSingleItem extends Process {
             var rawTileWidth: Float = line3.rawTile.width;
             var rawTileHeight: Float = line3.rawTile.height;
             var28 = new h2d.col.IPoint();
-            if (!line3.pivot.isUndefined && !line3.pivot.usingFactor) {
+            if (line3.pivot.isUsingCoord()) {
                 var28.x = -Std.int(line3.pivot.coordX);
                 var28.y = -Std.int(line3.pivot.coordY);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
+                if (line3.pivot.isUsingFactor()) {
                     var28.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
                     var28.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
                 }
@@ -312,11 +318,7 @@ class ReplaceSingleItem extends Process {
         }
         line3.rawTile.dx = var28.x;
         line3.rawTile.dy = var28.y;
-        var var152: Int = Std.int(hei - line3.rawTile.height * this.line.scaleY) >> 1;
-        line5.posChanged = true;
-        line5.x = 0.0;
-        line5.posChanged = true;
-        line5.y = var152;
+                setPos(line5, 0.0, Std.int(hei - line3.rawTile.height * this.line.scaleY) >> 1);
         if (this.backPackSprite != null) {
             var backPackSprite2: h2d.Bitmap = this.backPackSprite;
             var var160: Float = Main.ME.pixelScale * 1.5;
@@ -376,19 +378,12 @@ class ReplaceSingleItem extends Process {
         selection4.posChanged = true;
         selection4.y = var254;
         var selection5: h2d.TileGroup.ScaleGrid = this.selection;
-        var oiDescWid: Int = this.oiDesc.wid;
-        var var264: Int = Std.int(this.get_pixelScale() * 7.0);
-        var pixelScale6: Float = this.get_pixelScale();
-        selection5.set_width(Std.int((oiDescWid + var264) / pixelScale6));
+        selection5.set_width(Std.int((this.oiDesc.wid + (Std.int(this.get_pixelScale() * 7.0))) / (this.get_pixelScale())));
         var selection2: h2d.TileGroup.ScaleGrid = this.selection;
-        var oiDescHei: Int = this.oiDesc.hei;
-        var var47: Int = Std.int(this.get_pixelScale() * 7.0);
-        var pixelScale7: Float = this.get_pixelScale();
-        selection2.set_height(Std.int((oiDescHei + var47) / pixelScale7));
+        selection2.set_height(Std.int((this.oiDesc.hei + (Std.int(this.get_pixelScale() * 7.0))) / (this.get_pixelScale())));
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var var289: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var51: Float = Std.int(var289 - wid) >> 1;
+        var var51: Float = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - wid) >> 1;
         var var298: Int = Std.int(this.fControlLabel.y - hei) >> 1;
         fb2.posChanged = true;
         fb2.x = var51;

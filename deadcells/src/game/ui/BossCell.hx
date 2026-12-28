@@ -227,61 +227,16 @@ class BossCell extends Pkg_libs_Process {
     }
 
     public function fxNucleus(): Void {
-        var n: Int = 0;
-        var assetsFxTile: tool.FxTileCache;
-        var var12: Array<tool.FxTileCache.FxTile>;
-        var var14: tool.FxTileCache.FxTile;
-        var p: HParticle;
-        var var41: Float;
-        var var46: Float;
-        var var27: Float;
-        var var60: Float;
-        var var68: Float;
-        var var80: Float;
-        var var85: Float;
-        var var86: Float;
-        var assetsFxTile2: tool.FxTileCache;
-        var var143: Array<tool.FxTileCache.FxTile>;
-        var var147: tool.FxTileCache.FxTile;
-        var var163: Float;
-        var var169: Float;
-        var var170: Float;
-        var var185: Float;
-        var var194: Float;
-        var var207: Float;
-        var var213: Float;
-        var var214: Float;
-        var assetsFxTile3: tool.FxTileCache;
-        var var281: Array<tool.FxTileCache.FxTile>;
-        var var283: tool.FxTileCache.FxTile;
-        var var299: Float;
-        var var305: Float;
-        var var306: Float;
-        var var321: Float;
-        var var330: Float;
-        var var343: Float;
-        var var349: Float;
-        var var350: Float;
+        var n: Int = 3;
         var s: Float;
         if (this.hasShineFx) {
             s = 0.4;
             for (i in 0...n) {
-                assetsFxTile = Assets.fxTile;
-                var12 = cast assetsFxTile._fxLongLine;
-                var14 = assetsFxTile._fxLongLine[Std.random(assetsFxTile._fxLongLine.length)];
-                p = this.fxPool.alloc(this.fxNormalSb, var14, 0.0, 0.0, false, null, null);
-                var41 = 16777215 >>> 16;
-                var46 = ((15799836 >>> 16) - var41) * 1.0;
-                var27 = var41 + var46;
-                p.r = Std.int((var41 + var46 > 0.0 ? var27 + 0.5 : (var27 < 0.0 ? var27 - 0.5 : 0.0))) / 255.0;
-                var60 = 16777215 >>> 8 & 255;
-                var68 = var60 + ((15799836 >>> 8 & 255) - var60) * 1.0;
-                p.g = Std.int((var68 > 0.0 ? var68 + 0.5 : (var68 < 0.0 ? var68 - 0.5 : 0.0))) / 255.0;
-                var80 = 16777215 & 255;
-                var85 = ((15799836 & 255) - var80) * 1.0;
-                var86 = var80 + var85;
-                p.b = Std.int((var80 + var85 > 0.0 ? var86 + 0.5 : (var86 < 0.0 ? var86 - 0.5 : 0.0))) / 255.0;
-                p.rotation = this.ftime * 0.2 + 6.28 * i / (cast 3) + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
+                var assetsFxTile: tool.FxTileCache = Assets.fxTile;
+                var var14: tool.FxTileCache.FxTile = assetsFxTile._fxLongLine[Std.random(assetsFxTile._fxLongLine.length)];
+                var p: HParticle = this.fxPool.alloc(this.fxNormalSb, var14, 0.0, 0.0, (null : { var __alloc: Int; }), null);
+                p.colorize(15799836);
+                p.rotation = this.ftime * 0.2 + 6.28 * i / n + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
                 p.scaleX = 0.8;
                 p.dsX = 0.1 + Math.random() * 0.04999999999999999;
                 p.dsFrict = 0.97 + Math.random() * 0.010000000000000009;
@@ -290,52 +245,30 @@ class BossCell extends Pkg_libs_Process {
             }
         }
         s = 0.45;
-        n = 2;
-        for (i in 0...n) {
-            assetsFxTile2 = Assets.fxTile;
-            var143 = cast assetsFxTile2._fxSpikedCircle;
-            var147 = assetsFxTile2._fxSpikedCircle[Std.random(assetsFxTile2._fxSpikedCircle.length)];
-            p = this.fxPool.alloc(this.fxAddSb, var147, 0.0, 0.0, false, null, null);
-            var163 = 16777215 >>> 16;
-            var169 = ((16693302 >>> 16) - var163) * 1.0;
-            var170 = var163 + var169;
-            p.r = Std.int((var163 + var169 > 0.0 ? var170 + 0.5 : (var170 < 0.0 ? var170 - 0.5 : 0.0))) / 255.0;
-            var185 = 16777215 >>> 8 & 255;
-            var194 = var185 + ((16693302 >>> 8 & 255) - var185) * 1.0;
-            p.g = Std.int((var194 > 0.0 ? var194 + 0.5 : (var194 < 0.0 ? var194 - 0.5 : 0.0))) / 255.0;
-            var207 = 16777215 & 255;
-            var213 = ((16693302 & 255) - var207) * 1.0;
-            var214 = var207 + var213;
-            p.b = Std.int((var207 + var213 > 0.0 ? var214 + 0.5 : (var214 < 0.0 ? var214 - 0.5 : 0.0))) / 255.0;
-            p.setFadeS(0.2 + Math.random() * 0.14999999999999997, 0.0, 0.06);
-            p.scaleX = s * (1.0 + 0.1 * Math.cos(this.id + i * 0.9 + this.ftime * 0.1));
-            p.scaleY = s * (1.0 + 0.1 * Math.sin(this.id + i * 0.9 + this.ftime * 0.1));
-            p.rotation = this.id + this.ftime * 0.01 * (i % 2 == 0 ? 1 : -1);
-            p.set_lifeS(0.1);
+        var rtParticleValue20: Int = 2;
+        for (i in 0...rtParticleValue20) {
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
+            var var147: tool.FxTileCache.FxTile = assetsFxTile2._fxSpikedCircle[Std.random(assetsFxTile2._fxSpikedCircle.length)];
+            var rtParticleValue24: HParticle = this.fxPool.alloc(this.fxAddSb, var147, 0.0, 0.0, (null : { var __alloc: Int; }), null);
+            rtParticleValue24.colorize(16693302);
+            rtParticleValue24.setFadeS(0.2 + Math.random() * 0.14999999999999997, 0.0, 0.06);
+            rtParticleValue24.scaleX = s * (1.0 + 0.1 * Math.cos(this.id + i * 0.9 + this.ftime * 0.1));
+            rtParticleValue24.scaleY = s * (1.0 + 0.1 * Math.sin(this.id + i * 0.9 + this.ftime * 0.1));
+            rtParticleValue24.rotation = this.id + this.ftime * 0.01 * (i % 2 == 0 ? 1 : -1);
+            rtParticleValue24.set_lifeS(0.1);
         }
         var s1: Int = 1;
-        n = 2;
-        for (i in 0...n) {
-            assetsFxTile3 = Assets.fxTile;
-            var281 = cast assetsFxTile3._fxNucleusSkin;
-            var283 = assetsFxTile3._fxNucleusSkin[Std.random(assetsFxTile3._fxNucleusSkin.length)];
-            p = this.fxPool.alloc(this.fxAddSb, var283, 0.0, 0.0, false, null, null);
-            var299 = 16777215 >>> 16;
-            var305 = ((16004143 >>> 16) - var299) * 1.0;
-            var306 = var299 + var305;
-            p.r = Std.int((var299 + var305 > 0.0 ? var306 + 0.5 : (var306 < 0.0 ? var306 - 0.5 : 0.0))) / 255.0;
-            var321 = 16777215 >>> 8 & 255;
-            var330 = var321 + ((16004143 >>> 8 & 255) - var321) * 1.0;
-            p.g = Std.int((var330 > 0.0 ? var330 + 0.5 : (var330 < 0.0 ? var330 - 0.5 : 0.0))) / 255.0;
-            var343 = 16777215 & 255;
-            var349 = ((16004143 & 255) - var343) * 1.0;
-            var350 = var343 + var349;
-            p.b = Std.int((var343 + var349 > 0.0 ? var350 + 0.5 : (var350 < 0.0 ? var350 - 0.5 : 0.0))) / 255.0;
-            p.setFadeS((this.inTube ? 0.5 : 1.0) * (0.25 + Math.random() * 0.09999999999999998), 0.0, 0.06);
-            p.scaleX = s1 * (1.0 + 0.1 * Math.cos(this.ftime * 0.05 + i * 0.1));
-            p.scaleY = s1 * (1.0 + 0.1 * Math.sin(this.ftime * 0.05 + i * 0.1));
-            p.rotation = this.id + this.ftime * 0.01 + i * 0.15;
-            p.set_lifeS(0.06);
+        var rtParticleValue33: Int = 2;
+        for (i in 0...rtParticleValue33) {
+            var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
+            var var283: tool.FxTileCache.FxTile = assetsFxTile3._fxNucleusSkin[Std.random(assetsFxTile3._fxNucleusSkin.length)];
+            var rtParticleValue37: HParticle = this.fxPool.alloc(this.fxAddSb, var283, 0.0, 0.0, (null : { var __alloc: Int; }), null);
+            rtParticleValue37.colorize(16004143);
+            rtParticleValue37.setFadeS((this.inTube ? 0.5 : 1.0) * (0.25 + Math.random() * 0.09999999999999998), 0.0, 0.06);
+            rtParticleValue37.scaleX = s1 * (1.0 + 0.1 * Math.cos(this.ftime * 0.05 + i * 0.1));
+            rtParticleValue37.scaleY = s1 * (1.0 + 0.1 * Math.sin(this.ftime * 0.05 + i * 0.1));
+            rtParticleValue37.rotation = this.id + this.ftime * 0.01 + i * 0.15;
+            rtParticleValue37.set_lifeS(0.06);
         }
     }
 

@@ -420,27 +420,14 @@ class IkConstraint implements spine.Constraint {
     public function update(): Void {
         var target: spine.Bone = this.target;
         var bones: Array<spine.Bone> = cast this.bones;
-        var _continueAfterSwitch0: Bool = false;
-        if (true) {
-            var _switchCond0: Int = bones.length;
-            var var9: spine.Bone;
-            var var24: spine.Bone;
-            switch (_switchCond0) {
-                case 1:
-                    if (bones.length > 0) {
-                        var9 = bones[0];
-                    } else {
-                        var9 = null;
-                    }
-                    spine.IkConstraint.applyOne(var9, target.worldX, target.worldY, this.mix);
-                case 2:
-                    if (bones.length > 0) {
-                        var24 = bones[0];
-                    } else {
-                        var24 = null;
-                    }
-                    spine.IkConstraint.applyTwo(var24, bones[1], target.worldX, target.worldY, this.bendDirection, this.mix);
+        while (true) {
+            var count: Int = bones.length;
+            if (count == 1) {
+                spine.IkConstraint.applyOne(bones.length > 0 ? bones[0] : null, target.worldX, target.worldY, this.mix);
+            } else if (count == 2) {
+                spine.IkConstraint.applyTwo(bones.length > 0 ? bones[0] : null, bones[1], target.worldX, target.worldY, this.bendDirection, this.mix);
             }
+            break;
         }
     }
 }

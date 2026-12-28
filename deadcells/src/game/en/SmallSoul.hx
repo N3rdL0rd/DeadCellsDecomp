@@ -135,10 +135,11 @@ class SmallSoul extends Entity {
             var signMod: ((Float, Float) -> Float) = MLib.hMod;
             var sign: ((Float) -> Int) = MLib.sign;
             var round: ((Float) -> Int) = MLib.round;
-            var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+            var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
             var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
             var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
             var rad: ((Float) -> Float) = MLib.toRad;
+            var rtParticlePow = Math.pow;
             var mod: ((Float, Float) -> Float) = MLib.sMod;
             var min: ((Float, Float) -> Float) = MLib.fmin;
             var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -146,7 +147,7 @@ class SmallSoul extends Entity {
             var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
             var isNaN: ((Float) -> Bool) = Math.isNaN;
             var isEven: ((Int) -> Bool) = MLib.isEven;
-            var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+            var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
             var int: ((Int) -> Int) = (v) -> v;
             var imin: ((Int, Int) -> Int) = MLib.min;
             var floor: ((Float) -> Int) = MLib.floor;
@@ -167,8 +168,11 @@ class SmallSoul extends Entity {
             var var57: ((HParticle) -> Void) = this._level.fx._trackEntity;
             var charged2: Bool = this.charged;
             var customSbAdd2: HSpriteBatch = this.customSbAdd;
+            var eyeVisible2: Bool = this.eyeVisible;
+            var eyeColor2: Int = this.eyeColor;
             var mainColor2: Int = this.mainColor;
-            var even: Bool;
+            var sideColor2: Int = this.sideColor;
+            var angTrail2: Float = this.angTrail;
             var updateCore: Bool = this.even;
             var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
             var ceil: ((Float) -> Int) = MLib.ceil;
@@ -187,29 +191,26 @@ class SmallSoul extends Entity {
             var entity: en.SmallSoul = this;
             var charged: Bool = charged2;
             var spriteBatch: HSpriteBatch = customSbAdd2;
-            var eyeVisible: Bool = this.eyeVisible;
-            var eyeColor: Int = this.eyeColor;
+            var eyeVisible: Bool = eyeVisible2;
+            var eyeColor: Int = eyeColor2;
             var colorCore: Int = mainColor2;
-            var colorFlame: Int = this.sideColor;
-            var angTrail: Float = this.angTrail;
+            var colorFlame: Int = sideColor2;
+            var angTrail: Float = angTrail2;
             var p: HParticle;
             if (updateCore) {
                 p = fx2.allocExternal(customSbAdd2, var52, 0.0, 0.0, (null : { var __alloc: Int; }));
-                var var173: Float;
-                var173 = 16777215 >>> 16;
-                var var91: Float;
-                var91 = var173 + ((mainColor2 >>> 16) - var173) * 1.0;
-                p.r = Std.int((var91 > 0.0 ? var91 + 0.5 : (var91 < 0.0 ? var91 - 0.5 : 0.0))) / 255.0;
-                var var191: Float;
-                var191 = 16777215 >>> 8 & 255;
-                var var198: Float;
-                var198 = var191 + ((mainColor2 >>> 8 & 255) - var191) * 1.0;
-                p.g = Std.int((var198 > 0.0 ? var198 + 0.5 : (var198 < 0.0 ? var198 - 0.5 : 0.0))) / 255.0;
-                var var210: Float;
-                var210 = 16777215 & 255;
-                var var215: Float;
-                var215 = var210 + ((mainColor2 & 255) - var210) * 1.0;
-                p.b = Std.int((var215 > 0.0 ? var215 + 0.5 : (var215 < 0.0 ? var215 - 0.5 : 0.0))) / 255.0;
+                {
+                    var tintRatio: Float = 1.0;
+                    var fromR: Float = (cast(16777215, UInt)) >>> 16;
+                    var mixR: Float = fromR + ((cast(mainColor2, UInt) >>> 16) - fromR) * tintRatio;
+                    p.r = Std.int((mixR > 0.0 ? mixR + 0.5 : (mixR < 0.0 ? mixR - 0.5 : 0.0))) / 255.0;
+                    var fromG: Float = (cast(16777215, UInt)) >>> 8 & 255;
+                    var mixG: Float = fromG + ((cast(mainColor2, UInt) >>> 8 & 255) - fromG) * tintRatio;
+                    p.g = Std.int((mixG > 0.0 ? mixG + 0.5 : (mixG < 0.0 ? mixG - 0.5 : 0.0))) / 255.0;
+                    var fromB: Float = (cast(16777215, UInt)) & 255;
+                    var mixB: Float = fromB + ((cast(mainColor2, UInt) & 255) - fromB) * tintRatio;
+                    p.b = Std.int((mixB > 0.0 ? mixB + 0.5 : (mixB < 0.0 ? mixB - 0.5 : 0.0))) / 255.0;
+                }
                 p.dx = 0.0;
                 p.dy = 0.0;
                 p.setFadeS(1.0, 0.2, 0.6);
@@ -217,10 +218,9 @@ class SmallSoul extends Entity {
                 p.scaleX = p.scaleY = 0.12;
                 p.alphaFlicker = 0.05;
                 p.set_lifeS(0.8);
-                var n: Int;
-                n = (charged2 ? 5 : 2);
+                var n: Int = (charged2 ? 5 : 2);
                 for (i in 0...n) {
-                    even = i % 2 == 0;
+                    var even: Bool = i % 2 == 0;
                     p = fx.allocExternal(spriteBatch, assetCore, 0.0, 0.0, (null : { var __alloc: Int; }));
                     p.colorAnimS(colorCore, colorFlame, rnd(0.2, 0.3));
                     p.dx = 0.0;
@@ -229,28 +229,24 @@ class SmallSoul extends Entity {
                     p.rotation = rnd(0.0, 6.28);
                     p.setScale((even ? 0.0 : 0.11));
                     p.ds = (even ? 0.015 : -0.015);
-                    var var265: Float = (charged && !even ? rnd(0.9, 1.0) : rnd(0.8, 0.9));
-                    p.dsFrict = var265;
+                    p.dsFrict = ((charged && !even ? rnd(0.9, 1.0) : rnd(0.8, 0.9)));
                     p.alphaFlicker = 0.05;
                     p.set_lifeS(0.8);
                 }
                 if (charged) {
                     p = fx.allocExternal(spriteBatch, assetSmallStar, 0.0, 0.0, (null : { var __alloc: Int; }));
-                    var var281: Float;
-                    var281 = 16777215 >>> 16;
-                    var var288: Float;
-                    var288 = var281 + ((16777215 >>> 16) - var281) * 1.0;
-                    p.r = Std.int((var288 > 0.0 ? var288 + 0.5 : (var288 < 0.0 ? var288 - 0.5 : 0.0))) / 255.0;
-                    var var303: Float;
-                    var303 = 16777215 >>> 8 & 255;
-                    var var312: Float;
-                    var312 = var303 + ((16777215 >>> 8 & 255) - var303) * 1.0;
-                    p.g = Std.int((var312 > 0.0 ? var312 + 0.5 : (var312 < 0.0 ? var312 - 0.5 : 0.0))) / 255.0;
-                    var var325: Float;
-                    var325 = 16777215 & 255;
-                    var var332: Float;
-                    var332 = var325 + ((16777215 & 255) - var325) * 1.0;
-                    p.b = Std.int((var332 > 0.0 ? var332 + 0.5 : (var332 < 0.0 ? var332 - 0.5 : 0.0))) / 255.0;
+                    {
+                        var tintRatio: Float = 1.0;
+                        var fromR: Float = (cast(16777215, UInt)) >>> 16;
+                        var mixR: Float = fromR + ((cast(16777215, UInt) >>> 16) - fromR) * tintRatio;
+                        p.r = Std.int((mixR > 0.0 ? mixR + 0.5 : (mixR < 0.0 ? mixR - 0.5 : 0.0))) / 255.0;
+                        var fromG: Float = (cast(16777215, UInt)) >>> 8 & 255;
+                        var mixG: Float = fromG + ((cast(16777215, UInt) >>> 8 & 255) - fromG) * tintRatio;
+                        p.g = Std.int((mixG > 0.0 ? mixG + 0.5 : (mixG < 0.0 ? mixG - 0.5 : 0.0))) / 255.0;
+                        var fromB: Float = (cast(16777215, UInt)) & 255;
+                        var mixB: Float = fromB + ((cast(16777215, UInt) & 255) - fromB) * tintRatio;
+                        p.b = Std.int((mixB > 0.0 ? mixB + 0.5 : (mixB < 0.0 ? mixB - 0.5 : 0.0))) / 255.0;
+                    }
                     p.setFadeS(rnd(0.8, 0.9), 0.1, 0.5);
                     p.scaleX = p.scaleY = rnd(1.0, 2.0);
                     p.frictX = p.frictY = 0.9;
@@ -260,21 +256,18 @@ class SmallSoul extends Entity {
             }
             if (eyeVisible) {
                 p = fx.allocExternal(spriteBatch, assetSmallStar, 4.0, 1.0, (null : { var __alloc: Int; }));
-                var var368: Float;
-                var368 = 16777215 >>> 16;
-                var var374: Float;
-                var374 = var368 + ((eyeColor >>> 16) - var368) * 1.0;
-                p.r = Std.int((var374 > 0.0 ? var374 + 0.5 : (var374 < 0.0 ? var374 - 0.5 : 0.0))) / 255.0;
-                var var389: Float;
-                var389 = 16777215 >>> 8 & 255;
-                var var397: Float;
-                var397 = var389 + ((eyeColor >>> 8 & 255) - var389) * 1.0;
-                p.g = Std.int((var397 > 0.0 ? var397 + 0.5 : (var397 < 0.0 ? var397 - 0.5 : 0.0))) / 255.0;
-                var var410: Float;
-                var410 = 16777215 & 255;
-                var var416: Float;
-                var416 = var410 + ((eyeColor & 255) - var410) * 1.0;
-                p.b = Std.int((var416 > 0.0 ? var416 + 0.5 : (var416 < 0.0 ? var416 - 0.5 : 0.0))) / 255.0;
+                {
+                    var tintRatio: Float = 1.0;
+                    var fromR: Float = (cast(16777215, UInt)) >>> 16;
+                    var mixR: Float = fromR + ((cast(eyeColor, UInt) >>> 16) - fromR) * tintRatio;
+                    p.r = Std.int((mixR > 0.0 ? mixR + 0.5 : (mixR < 0.0 ? mixR - 0.5 : 0.0))) / 255.0;
+                    var fromG: Float = (cast(16777215, UInt)) >>> 8 & 255;
+                    var mixG: Float = fromG + ((cast(eyeColor, UInt) >>> 8 & 255) - fromG) * tintRatio;
+                    p.g = Std.int((mixG > 0.0 ? mixG + 0.5 : (mixG < 0.0 ? mixG - 0.5 : 0.0))) / 255.0;
+                    var fromB: Float = (cast(16777215, UInt)) & 255;
+                    var mixB: Float = fromB + ((cast(eyeColor, UInt) & 255) - fromB) * tintRatio;
+                    p.b = Std.int((mixB > 0.0 ? mixB + 0.5 : (mixB < 0.0 ? mixB - 0.5 : 0.0))) / 255.0;
+                }
                 p.setFadeS(rnd(0.3, 0.5), 0.1, 0.5);
                 p.scaleX = p.scaleY = rnd(2.0, 3.0);
                 p.frictX = p.frictY = 0.9;
@@ -285,36 +278,22 @@ class SmallSoul extends Entity {
             var i1: Int = 0;
             while (i1 < 3) {
                 i1++;
-                var ang: Float;
-                ang = rnd(0.0, 6.28);
-                var dist1: Int;
-                dist1 = 2;
-                var var457: Float = (entity.spr != null ? entity.spr.x : (entity.cx + entity.xr) * 24.0);
-                var var462: Float;
-                var462 = cos(ang);
-                var var465: Float;
-                var465 = var457 + var462 * dist1;
-                var var468: Float = (entity.spr != null ? entity.spr.y : (entity.cy + entity.yr) * 24.0);
-                var var474: Float;
-                var474 = sin(ang);
-                p = fx.allocBg(assetFlame, var465, var468 + var474 * dist1, (null : { var __alloc: Int; }));
+                var ang: Float = rnd(0.0, 6.28);
+                var dist1: Int = 2;
+                p = fx.allocBg(assetFlame, (((entity.spr != null ? entity.spr.x : (entity.cx + entity.xr) * 24.0)) + cos(ang) * dist1), ((entity.spr != null ? entity.spr.y : (entity.cy + entity.yr) * 24.0)) + sin(ang) * dist1, (null : { var __alloc: Int; }));
                 p.colorAnimS(colorCore, colorFlame, rnd(0.3, 0.5));
                 p.setFadeS(rnd(0.5, 0.9), 0.2, 0.8);
                 p.dx = 0.0;
                 p.dy = 0.0;
-                var var496: Float;
-                var496 = rnd(1.0, 2.0);
-                p.scaleX = p.scaleY = var496 * scale;
+                p.scaleX = p.scaleY = rnd(1.0, 2.0) * scale;
                 p.rotation = rnd(0.0, 6.28);
                 p.dr = rnd(0.02, 0.05, true);
                 p.ds = 0.1;
                 p.dsFrict = 0.8;
-                var grav: Float;
-                grav = -rnd(0.05, 0.1) * (charged ? 2 : 1) * scale;
+                var grav: Float = -rnd(0.05, 0.1) * (charged ? 2 : 1) * scale;
                 p.gx = cos(angTrail) * grav;
                 p.gy = sin(angTrail) * grav;
-                var var520: Float;
-                var520 = (charged ? 0.8 : 0.9);
+                var var520: Float = (charged ? 0.8 : 0.9);
                 p.frictY = var520;
                 p.frictX = var520;
                 p.scaleMul = 0.97;
@@ -323,8 +302,7 @@ class SmallSoul extends Entity {
                 p.userData = entity;
                 p.onUpdate = _trackEntity;
             }
-            var entityEven: Bool = entity.even;
-            entity.even = !entityEven;
+            this.even = !this.even;
         }
     }
 

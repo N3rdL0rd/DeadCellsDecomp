@@ -693,8 +693,6 @@ class LootGen {
 
     public function initUps(): Array<tool.InventItem> {
         var tripleUpsCnt: Int;
-        var var13: String;
-        var var67: String;
         var var83: Bool;
         var var120: Bool;
         var ups: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
@@ -704,41 +702,33 @@ class LootGen {
         } else {
             tripleUpsCnt = this.lInfos.tripleUps;
         }
-        var i: Int = 0;
-        while (i < tripleUpsCnt) {
-            i++;
-            if (pr.Game.ME != null && pr.Game.ME.data._twitchMode && pr.Game.ME != null && pr.Game.ME.data.twitchCommunityScroll) {
-                var13 = "TwitchAnyUp";
-            } else {
-                var13 = (this.lInfos.group == 4 ? "AllUp" : "AnyUp");
-            }
-            ups.push(tool.InventItem.fromItem(var13, null));
+        for (i in 0...tripleUpsCnt) {
+            ups.push(tool.InventItem.fromItem((pr.Game.ME != null && pr.Game.ME.data._twitchMode && pr.Game.ME != null && pr.Game.ME.data.twitchCommunityScroll ? "TwitchAnyUp" : (this.lInfos.group == 4 ? "AllUp" : "AnyUp")), null));
         }
         if ((cast this.lInfos : Data.Level).bonusTripleScrollAfterBC != null && this.user != null && this.user.br_numActivated() >= (cast this.lInfos : Data.Level).bonusTripleScrollAfterBC.difficultyLevel) {
-            if (pr.Game.ME != null && pr.Game.ME.data._twitchMode && pr.Game.ME != null && pr.Game.ME.data.twitchCommunityScroll) {
-                var67 = "TwitchAnyUp";
-            } else {
-                var67 = (this.lInfos.group == 4 ? "AllUp" : "AnyUp");
-            }
-            ups.push(tool.InventItem.fromItem(var67, null));
+            ups.push(tool.InventItem.fromItem((pr.Game.ME != null && pr.Game.ME.data._twitchMode && pr.Game.ME != null && pr.Game.ME.data.twitchCommunityScroll ? "TwitchAnyUp" : (this.lInfos.group == 4 ? "AllUp" : "AnyUp")), null));
         }
         var concat2: Array<tool.InventItem> = cast ups.concat(this.initDoubleUps());
         ups = concat2;
         var var75: Null<Int> = 13;
+        var lootFlag: Null<Int> = null;
+        var gameplayFlag: Null<Int> = null;
+        var metaFlag: Null<Int> = null;
+        var visualFlag: Null<Int> = null;
         var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
         if (var75 != null) {
             var83 = lInfosFlagsProps.genFlags & 1 << cast(var75, Int) != 0;
         } else {
-            if (null != null) {
-                var83 = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+            if (lootFlag != null) {
+                var83 = lInfosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
             } else {
-                if (null != null) {
-                    var83 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                if (gameplayFlag != null) {
+                    var83 = lInfosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
                 } else {
-                    if (null != null) {
-                        var83 = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                    if (metaFlag != null) {
+                        var83 = lInfosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
                     } else {
-                        var83 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        var83 = visualFlag == null || lInfosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
                     }
                 }
             }
@@ -749,16 +739,14 @@ class LootGen {
         var var112: Int = this.lInfos.quarterUpsBC3 + this.lInfos.quarterUpsBC4;
         if (pr.Game.ME != null) {
             var var116: pr.Game = pr.Game.ME;
-            var120 = var116.bonusQuarterScrollLevels != null && cast(var116.bonusQuarterScrollLevels.get(this.lInfos.id), Bool);
+            var120 = var116.bonusQuarterScrollLevels != null && cast((cast var116.bonusQuarterScrollLevels : haxe.Constraints.IMap<Dynamic, Null<Bool>>).get(this.lInfos.id), Bool);
         } else {
             var120 = false;
         }
         if (var120) {
             var112++;
         }
-        i = 0;
-        while (i < var112) {
-            i++;
+        for (i in 0...var112) {
             ups.push(tool.InventItem.fromItem("QuarterUp", null));
         }
         return ups;

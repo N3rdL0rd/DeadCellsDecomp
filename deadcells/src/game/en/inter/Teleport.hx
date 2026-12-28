@@ -1262,117 +1262,44 @@ class Teleport extends en.Interactive {
     public function isHeroShouldRevealTeleporter(verticalOffset: Int): Bool {
         var hero: en.Hero = this._level.game.hero;
         if (hero != null) {
-            var var124: Bool;
-            if (verticalOffset >= hero.cy - this.cy) {
-                var var7: Room;
+            if (verticalOffset >= hero.cy - this.cy
+                && (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)) != null
+                && (({
+                var id: Int;
+                if (this._level == null) {
+                    id = -1;
+                } else {
+                    var map: LevelMap = (this._level == null ? null : this._level.map);
+                    var cx: Int = this.cx;
+                    var cy: Int = this.cy;
+                    id = (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei ? map.cellToRoom[cx + cy * map.wid] : -1);
+                }
+                id;
+            }) == ({
+                var id: Int;
                 if (hero._level == null) {
-                    var7 = null;
+                    id = -1;
                 } else {
-                    var var8: LevelMap = (hero._level == null ? null : hero._level.map);
-                    var7 = var8.getRoomAt(hero.cx, hero.cy);
+                    var map: LevelMap = (hero._level == null ? null : hero._level.map);
+                    var cx: Int = hero.cx;
+                    var cy: Int = hero.cy;
+                    id = (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei ? map.cellToRoom[cx + cy * map.wid] : -1);
                 }
-                if (var7 != null) {
-                    var var31: Int;
-                    if (this._level == null) {
-                        var31 = -1;
-                    } else {
-                        var var33: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx2: Int;
-                        cx2 = this.cx;
-                        var cy2: Int;
-                        cy2 = this.cy;
-                        var var41: Int = (cx2 >= 0 && cx2 < var33.wid && cy2 >= 0 && cy2 < var33.hei ? var33.cellToRoom[cx2 + cy2 * var33.wid] : -1);
-                        var31 = var41;
-                    }
-                    var var46: Int;
-                    if (hero._level == null) {
-                        var46 = -1;
-                    } else {
-                        var var48: LevelMap = (hero._level == null ? null : hero._level.map);
-                        var heroCx: Int;
-                        heroCx = hero.cx;
-                        var heroCy: Int;
-                        heroCy = hero.cy;
-                        var var60: Int = (heroCx >= 0 && heroCx < var48.wid && heroCy >= 0 && heroCy < var48.hei ? var48.cellToRoom[heroCx + heroCy * var48.wid] : -1);
-                        var46 = var60;
-                    }
-                    var var18: Bool;
-                    if (var31 != var46) {
-                        var var65: Room;
-                        if (hero._level == null) {
-                            var65 = null;
-                        } else {
-                            var var67: LevelMap = (hero._level == null ? null : hero._level.map);
-                            var65 = var67.getRoomAt(hero.cx, hero.cy);
-                        }
-                        if (var65.parent != null) {
-                            var var73: Room;
-                            if (hero._level == null) {
-                                var73 = null;
-                            } else {
-                                var var75: LevelMap = (hero._level == null ? null : hero._level.map);
-                                var73 = var75.getRoomAt(hero.cx, hero.cy);
-                            }
-                            var var81: Int;
-                            if (this._level == null) {
-                                var81 = -1;
-                            } else {
-                                var var83: LevelMap = (this._level == null ? null : this._level.map);
-                                var cx3: Int;
-                                cx3 = this.cx;
-                                var cy3: Int;
-                                cy3 = this.cy;
-                                var var95: Int = (cx3 >= 0 && cx3 < var83.wid && cy3 >= 0 && cy3 < var83.hei ? var83.cellToRoom[cx3 + cy3 * var83.wid] : -1);
-                                var81 = var95;
-                            }
-                            var18 = var73.parent.id == var81;
-                        } else {
-                            var18 = false;
-                        }
-                    } else {
-                        var18 = true;
-                    }
-                    var var20: Bool;
-                    if (!var18) {
-                        var var101: Room;
-                        if (hero._level == null) {
-                            var101 = null;
-                        } else {
-                            var var103: LevelMap = (hero._level == null ? null : hero._level.map);
-                            var101 = var103.getRoomAt(hero.cx, hero.cy);
-                        }
-                        if (var101.children != null) {
-                            var var108: Room;
-                            if (hero._level == null) {
-                                var108 = null;
-                            } else {
-                                var var110: LevelMap = (hero._level == null ? null : hero._level.map);
-                                var108 = var110.getRoomAt(hero.cx, hero.cy);
-                            }
-                            var children2: Array<Dynamic>;
-                            children2 = var108.children;
-                            var var116: Room;
-                            if (this._level == null) {
-                                var116 = null;
-                            } else {
-                                var var118: LevelMap = (this._level == null ? null : this._level.map);
-                                var116 = var118.getRoomAt(this.cx, this.cy);
-                            }
-                            var20 = children2.indexOf(var116, null) > -1;
-                        } else {
-                            var20 = false;
-                        }
-                    } else {
-                        var20 = true;
-                    }
-                    var124 = var20;
+                id;
+            })
+                    || ((hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).parent != null && (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).parent.id == ({
+                var id: Int;
+                if (this._level == null) {
+                    id = -1;
                 } else {
-                    var124 = false;
+                    var map: LevelMap = (this._level == null ? null : this._level.map);
+                    var cx: Int = this.cx;
+                    var cy: Int = this.cy;
+                    id = (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei ? map.cellToRoom[cx + cy * map.wid] : -1);
                 }
-            } else {
-                var124 = false;
-            }
-            if (var124) {
+                id;
+            }))
+                    || ((hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).children != null && (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).children.indexOf((this._level == null ? null : ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy)), null) > -1))) {
                 return true;
             }
         }

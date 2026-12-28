@@ -396,18 +396,11 @@ class SaveChoice extends Process {
     }
 
     public function onValidate(): Void {
-        var add2: String;
-        var var27: (Void -> Void);
-        var var28: (Void -> Bool);
-        var var29: (Void -> Void);
-        var oldX: Float;
-        var fSave2: h2d.Flow;
         if (this.isCopying) {
             if (this.copyFromSlot != this.saves[this.curSaveId].si.index) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 this.fControlLabel.set_visible(false);
-                add2 = ((GetText.inlineL113(Lang.t, "Êtes vous sûr de vouloir copier la sauvegarde de l'emplacement 0::from:: à l'emplacement 0::to:: ?", { _from: this.copyFromSlot + 1, _to: this.saves[this.curSaveId].si.index + 1 }) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(GetText.inlineL113(Lang.t, "(L'actuelle sauvegarde sur l'emplacement 0::to:: sera écrasé !)", { _to: this.saves[this.curSaveId].si.index + 1 }));
-                var27 = function() {
+                new Confirmation(this, ((GetText.inlineL113(Lang.t, "Êtes vous sûr de vouloir copier la sauvegarde de l'emplacement 0::from:: à l'emplacement 0::to:: ?", { _from: this.copyFromSlot + 1, _to: this.saves[this.curSaveId].si.index + 1 }) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(GetText.inlineL113(Lang.t, "(L'actuelle sauvegarde sur l'emplacement 0::to:: sera écrasé !)", { _to: this.saves[this.curSaveId].si.index + 1 })), function() {
         this.fControlLabel.set_visible(true);
         tool.Save.copy(this.copyFromSlot, this.saves[this.curSaveId].si.index);
         this.isCopying = false;
@@ -419,19 +412,16 @@ class SaveChoice extends Process {
         }
         this.fControlLabel.reflow();
         this.fSave.reflow();
-    };
-                var28 = () -> this.fControlLabel.set_visible(true);
-                var29 = var28;
-                new Confirmation(this, add2, var27, var29, null, null, null);
+    }, function(): Bool return this.fControlLabel.set_visible(true), null, null, null);
             }
         } else {
             if (this.saves[this.curSaveId].si.usable) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 Main.ME.options.curSlot = this.saves[this.curSaveId].si.index;
                 Main.ME.options.save();
-                oldX = this.fSave.x;
+                var oldX: Float = this.fSave.x;
                 this.fSave.reflow();
-                fSave2 = this.fSave;
+                var fSave2: h2d.Flow = this.fSave;
                 fSave2.posChanged = true;
                 fSave2.x = oldX;
                 this.moveSelection();

@@ -162,101 +162,36 @@ class QuickFists extends tool.Cooldown.Weapon {
         var canHitEntity: ((Entity) -> Bool) = (this_) -> {
         var var5: Float;
         var var68: Float;
-        var var74: Float;
-        var var87: Float;
         var var25: Bool;
         var var22: LevelMap;
         var sightCheck: Bool;
-        var var166: Int;
-        var var35: Int;
-        var var36: Int;
-        var var37: Int;
         var var168: LevelMap;
         var var28: LevelMap;
         var var43: Bool;
         var var254: LevelMap;
-        var var256: Int;
-        var var259: Int;
         var typeof2: Bool;
-        var var47: SpotFlags;
         var var264: Int;
         var var270: LevelMap;
         var var41: LevelMap;
         var var50: Bool;
         var var361: LevelMap;
-        var var363: Int;
-        var var366: Int;
         var var51: Bool;
-        var var371: SpotFlags;
         var var375: Int;
         var var380: Bool;
-        var var383: Int;
-        var var384: Int;
-        var var386: Int;
-        var var388: Int;
-        var var389: Bool;
-        var var390: Int;
-        var var391: Int;
-        var var392: Int;
-        var var393: Int;
-        var var395: Int;
-        var var399: Int;
-        var var55: Int;
-        var var56: Int;
-        var var400: Bool;
-        var var58: Int;
         var var403: LevelMap;
-        var wid2: Int;
         var var422: Bool;
-        var wid3: Int;
         var var436: LevelMap;
         var var64: Bool;
         var var490: LevelMap;
-        var var492: Int;
-        var wid4: Int;
-        var var495: Int;
         var var66: Bool;
-        var var500: SpotFlags;
         var var504: Int;
-        var var510: Int;
-        var var516: Int;
         var var519: LevelMap;
-        var wid5: Int;
         var var541: Bool;
-        var wid6: Int;
         var var555: LevelMap;
         var var610: Bool;
         var var612: LevelMap;
-        var var614: Int;
-        var wid7: Int;
-        var var617: Int;
         var var620: Bool;
-        var var623: SpotFlags;
         var var627: Int;
-        var var633: Int;
-        var var637: Int;
-        var var638: Int;
-        var var639: Int;
-        var var640: Int;
-        var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool);
-        var var644: Int;
-        var var645: Int;
-        var var647: Int;
-        var var649: Int;
-        var var650: Bool;
-        var var651: Int;
-        var var652: Int;
-        var var653: Int;
-        var var654: Int;
-        var var658: Int;
-        var var662: Int;
-        var var663: Int;
-        var var664: Int;
-        var var665: Bool;
-        var var668: Int;
-        var var672: Int;
-        var var678: Int;
-        var var682: Int;
         var owner2: en.Hero = this.owner;
         if (this_ == null) {
             var5 = 99999.0;
@@ -264,8 +199,8 @@ class QuickFists extends tool.Cooldown.Weapon {
             if (this_ == null) {
                 var68 = 99999.0;
             } else {
-                var74 = owner2.cx + owner2.xr - (this_.cx + this_.xr);
-                var87 = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (this_.cy + this_.yr - 0.020833333333333332 * this_.hei);
+                var var74: Float = owner2.cx + owner2.xr - (this_.cx + this_.xr);
+                var var87: Float = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (this_.cy + this_.yr - 0.020833333333333332 * this_.hei);
                 var68 = var74 * var74 + var87 * var87;
             }
             var5 = Math.sqrt(var68);
@@ -273,9 +208,9 @@ class QuickFists extends tool.Cooldown.Weapon {
         var closeEnough: Bool = var5 <= cast(range, Float);
         var canHit: Bool = this_.canBeHitBy(this.owner);
         var owner3: en.Hero = this.owner;
-        if (!Std.is(this_, en.inter.Door) && !Std.is(this_, en.active.EtheralDoorSocle)) {
-            var25 = false;
-        } else {
+        var rtLimit0:Null<Int> = null;
+        var rtOwner0:Entity = owner3;
+        if (Std.is(this_, en.inter.Door) || Std.is(this_, en.active.EtheralDoorSocle)) {
             if (owner3._level == null) {
                 var22 = null;
             } else {
@@ -284,48 +219,27 @@ class QuickFists extends tool.Cooldown.Weapon {
             var this_Cx: Int = this_.cx;
             var this_Cy: Int = this_.cy;
             var25 = var22.hasColl(this_Cx, this_Cy);
+        } else {
+            var25 = false;
         }
         if (var25) {
-            sightCheck = owner3.sightCheckCase(this_.cx - 1, this_.cy, false, null) || owner3.sightCheckCase(this_.cx + 1, this_.cy, false, null);
+            sightCheck = owner3.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || owner3.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
         } else {
             var var130: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
             var var143: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
             var var152: Int = Std.int((this_.cx + this_.xr) * 24.0 / 24.0);
             var var165: Int = Std.int(((this_.cy + this_.yr) * 24.0 - this_.hei * 0.5) / 24.0);
-            if (null != null) {
-                var166 = var130;
-                var35 = var143;
-                var36 = var152;
-                var37 = var165;
+            if (rtLimit0 != null) {
+                var var166: Int = var130;
+                var var35: Int = var143;
+                var var36: Int = var152;
+                var var37: Int = var165;
                 if (owner3._level == null) {
                     var168 = null;
                 } else {
                     var168 = owner3._level.map;
                 }
-                if (var130 >= 0 && var130 < var168.wid && var143 >= 0 && var143 < var168.hei) {
-                    if (var168.hasColl(var130, var143) && var168.collisions[var130 + var143 * var168.wid] & 4 == 0) {
-                        if (owner3._level == null) {
-                            var28 = null;
-                        } else {
-                            var28 = owner3._level.map;
-                        }
-                        if (var130 >= 0 && var130 < var28.wid && var143 >= 0 && var143 < var28.hei) {
-                            if (var28.collisions[var130 + var143 * var28.wid] & 8 != 0) {
-                                if (var28.hasColl(var130, var143 + 1)) {
-                                    var43 = var130 >= 0 && var130 < var28.wid && var143 - 1 >= 0 && var143 - 1 < var28.hei && var28.collisions[var130 + (var143 - 1) * var28.wid] & 512 != 0;
-                                } else {
-                                    var43 = true;
-                                }
-                            } else {
-                                var43 = false;
-                            }
-                        } else {
-                            var43 = false;
-                        }
-                    } else {
-                        var43 = true;
-                    }
-                } else {
+                if (!(var130 >= 0 && var130 < var168.wid && var143 >= 0 && var143 < var168.hei) || var168.hasColl(var130, var143) && var168.collisions[var130 + var143 * var168.wid] & 4 == 0) {
                     if (owner3._level == null) {
                         var28 = null;
                     } else {
@@ -334,7 +248,8 @@ class QuickFists extends tool.Cooldown.Weapon {
                     if (var130 >= 0 && var130 < var28.wid && var143 >= 0 && var143 < var28.hei) {
                         if (var28.collisions[var130 + var143 * var28.wid] & 8 != 0) {
                             if (var28.hasColl(var130, var143 + 1)) {
-                                var43 = var130 >= 0 && var130 < var28.wid && var143 - 1 >= 0 && var143 - 1 < var28.hei && var28.collisions[var130 + (var143 - 1) * var28.wid] & 512 != 0;
+                                var rtIndex = var143 - 1;
+                                var43 = var130 >= 0 && var130 < var28.wid && rtIndex >= 0 && rtIndex < var28.hei && var28.collisions[var130 + (rtIndex) * var28.wid] & 512 != 0;
                             } else {
                                 var43 = true;
                             }
@@ -344,6 +259,8 @@ class QuickFists extends tool.Cooldown.Weapon {
                     } else {
                         var43 = false;
                     }
+                } else {
+                    var43 = true;
                 }
                 if (!var43) {
                     if (owner3._level == null) {
@@ -351,12 +268,12 @@ class QuickFists extends tool.Cooldown.Weapon {
                     } else {
                         var254 = owner3._level.map;
                     }
-                    var256 = cast(null, Int);
-                    var259 = var130 + var143 * var254.wid;
+                    var var256: Int = cast(rtLimit0, Int);
+                    var var259: Int = var130 + var143 * var254.wid;
                     if (var259 >= var254.fastSpots.length) {
                         typeof2 = false;
                     } else {
-                        var47 = var254.fastSpots[var259];
+                        var var47: SpotFlags = var254.fastSpots[var259];
                         if (var47 != null && (var256 > 31 ? var47.high : var47.low) & 1 << var256 != 0) { typeof2 = true; } else { typeof2 = false; }
                     }
                 } else {
@@ -368,30 +285,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                     } else {
                         var270 = owner3._level.map;
                     }
-                    if (var152 >= 0 && var152 < var270.wid && var165 >= 0 && var165 < var270.hei) {
-                        if (var270.hasColl(var152, var165) && var270.collisions[var152 + var165 * var270.wid] & 4 == 0) {
-                            if (owner3._level == null) {
-                                var41 = null;
-                            } else {
-                                var41 = owner3._level.map;
-                            }
-                            if (var152 >= 0 && var152 < var41.wid && var165 >= 0 && var165 < var41.hei) {
-                                if (var41.collisions[var152 + var165 * var41.wid] & 8 != 0) {
-                                    if (var41.hasColl(var152, var165 + 1)) {
-                                        var50 = var152 >= 0 && var152 < var41.wid && var165 - 1 >= 0 && var165 - 1 < var41.hei && var41.collisions[var152 + (var165 - 1) * var41.wid] & 512 != 0;
-                                    } else {
-                                        var50 = true;
-                                    }
-                                } else {
-                                    var50 = false;
-                                }
-                            } else {
-                                var50 = false;
-                            }
-                        } else {
-                            var50 = true;
-                        }
-                    } else {
+                    if (!(var152 >= 0 && var152 < var270.wid && var165 >= 0 && var165 < var270.hei) || var270.hasColl(var152, var165) && var270.collisions[var152 + var165 * var270.wid] & 4 == 0) {
                         if (owner3._level == null) {
                             var41 = null;
                         } else {
@@ -400,7 +294,8 @@ class QuickFists extends tool.Cooldown.Weapon {
                         if (var152 >= 0 && var152 < var41.wid && var165 >= 0 && var165 < var41.hei) {
                             if (var41.collisions[var152 + var165 * var41.wid] & 8 != 0) {
                                 if (var41.hasColl(var152, var165 + 1)) {
-                                    var50 = var152 >= 0 && var152 < var41.wid && var165 - 1 >= 0 && var165 - 1 < var41.hei && var41.collisions[var152 + (var165 - 1) * var41.wid] & 512 != 0;
+                                    var rtIndex = var165 - 1;
+                                    var50 = var152 >= 0 && var152 < var41.wid && rtIndex >= 0 && rtIndex < var41.hei && var41.collisions[var152 + (rtIndex) * var41.wid] & 512 != 0;
                                 } else {
                                     var50 = true;
                                 }
@@ -410,6 +305,8 @@ class QuickFists extends tool.Cooldown.Weapon {
                         } else {
                             var50 = false;
                         }
+                    } else {
+                        var50 = true;
                     }
                     if (!var50) {
                         if (owner3._level == null) {
@@ -417,12 +314,12 @@ class QuickFists extends tool.Cooldown.Weapon {
                         } else {
                             var361 = owner3._level.map;
                         }
-                        var363 = cast(null, Int);
-                        var366 = var152 + var165 * var361.wid;
+                        var var363: Int = cast(rtLimit0, Int);
+                        var var366: Int = var152 + var165 * var361.wid;
                         if (var366 >= var361.fastSpots.length) {
                             var51 = false;
                         } else {
-                            var371 = var361.fastSpots[var366];
+                            var var371: SpotFlags = var361.fastSpots[var366];
                             if (var371 != null && (var363 > 31 ? var371.high : var371.low) & 1 << var363 != 0) { var51 = true; } else { var51 = false; }
                         }
                     } else {
@@ -435,85 +332,51 @@ class QuickFists extends tool.Cooldown.Weapon {
                 if (var380) {
                     sightCheck = false;
                 } else {
-                    var383 = var165 - var143;
-                    var384 = var152 - var130;
-                    var386 = (var383 < 0 ? -var383 : var383);
-                    var388 = (var384 < 0 ? -var384 : var384);
-                    var389 = var386 > var388;
-                    if (var386 > var388) {
+                    var var383: Int = var165 - var143;
+                    var var384: Int = var152 - var130;
+                    var var386: Int = (var383 < 0 ? -var383 : var383);
+                    var var388: Int = (var384 < 0 ? -var384 : var384);
+                    var var389: Bool = var386 > var388;
+                    if (var389) {
                         var166 = var143;
                         var35 = var130;
                         var36 = var165;
                         var37 = var152;
                     }
                     if (var36 < var166) {
-                        var390 = var166;
+                        var var390: Int = var166;
                         var166 = var36;
                         var36 = var390;
-                        var391 = var35;
+                        var var391: Int = var35;
                         var35 = var37;
                         var37 = var391;
                     }
-                    var392 = var36 - var166;
-                    var393 = var37 - var35;
+                    var var392: Int = var36 - var166;
+                    var var393: Int = var37 - var35;
                     var var395T: Int = (var393 < 0 ? -var393 : var393);
-                    var395 = Math.floor(var395T);
-                    var399 = Math.floor(var392 / 2.0);
-                    var55 = var35;
-                    var56 = (var35 < var37 ? 1 : -1);
-                    var400 = true;
+                    var var395: Int = Math.floor(var395T);
+                    var var399: Int = Math.floor(var392 / 2.0);
+                    var var55: Int = var35;
+                    var var56: Int = (var35 < var37 ? 1 : -1);
+                    var var400: Bool = true;
                     if (var389) {
-                        var58 = var36 + 1;
-                        for (var401 in var166...var58) {
-                            if (owner3._level == null) {
+                        for (var401 in var166...var36 + 1) {
+                            if (rtOwner0._level == null) {
                                 var403 = null;
                             } else {
-                                var403 = owner3._level.map;
+                                var403 = rtOwner0._level.map;
                             }
-                            if (var55 >= 0 && var55 < var403.wid && var401 >= 0 && var401 < var403.hei) {
-                                if (var55 >= 0 && var55 < var403.wid && var401 >= 0 && var401 < var403.hei) {
-                                    wid2 = var403.wid;
-                                    var422 = var403.collisions[var55 + var401 * var403.wid] & 1 != 0;
-                                } else {
-                                    var422 = true;
-                                }
-                                if (var422) {
-                                    wid3 = var403.wid;
-                                    if (var403.collisions[var55 + var401 * var403.wid] & 4 == 0) {
-                                        if (owner3._level == null) {
-                                            var436 = null;
-                                        } else {
-                                            var436 = owner3._level.map;
-                                        }
-                                        if (var55 >= 0 && var55 < var436.wid && var401 >= 0 && var401 < var436.hei) {
-                                            if (var436.collisions[var55 + var401 * var436.wid] & 8 != 0) {
-                                                if (var436.hasColl(var55, var401 + 1)) {
-                                                    var64 = var55 >= 0 && var55 < var436.wid && var401 - 1 >= 0 && var401 - 1 < var436.hei && var436.collisions[var55 + (var401 - 1) * var436.wid] & 512 != 0;
-                                                } else {
-                                                    var64 = true;
-                                                }
-                                            } else {
-                                                var64 = false;
-                                            }
-                                        } else {
-                                            var64 = false;
-                                        }
-                                    } else {
-                                        var64 = true;
-                                    }
-                                } else {
-                                    var64 = true;
-                                }
-                            } else {
-                                if (owner3._level == null) {
+                            if (!(var55 >= 0 && var55 < var403.wid && var401 >= 0 && var401 < var403.hei) || (var55 >= 0 && var55 < var403.wid && var401 >= 0 && var401 < var403.hei ? var403.collisions[var55 + var401 * var403.wid] & 1 != 0 : true) && var403.collisions[var55 + var401 * var403.wid] & 4 == 0) {
+                                if (rtOwner0._level == null) {
                                     var436 = null;
                                 } else {
-                                    var436 = owner3._level.map;
+                                    var436 = rtOwner0._level.map;
                                 }
                                 if (var55 >= 0 && var55 < var436.wid && var401 >= 0 && var401 < var436.hei) {
                                     if (var436.collisions[var55 + var401 * var436.wid] & 8 != 0) {
                                         if (var436.hasColl(var55, var401 + 1)) {
-                                            var64 = var55 >= 0 && var55 < var436.wid && var401 - 1 >= 0 && var401 - 1 < var436.hei && var436.collisions[var55 + (var401 - 1) * var436.wid] & 512 != 0;
+                                            var rtIndex = var401 - 1;
+                                            var64 = var55 >= 0 && var55 < var436.wid && rtIndex >= 0 && rtIndex < var436.hei && var436.collisions[var55 + (rtIndex) * var436.wid] & 512 != 0;
                                         } else {
                                             var64 = true;
                                         }
@@ -523,20 +386,22 @@ class QuickFists extends tool.Cooldown.Weapon {
                                 } else {
                                     var64 = false;
                                 }
+                            } else {
+                                var64 = true;
                             }
                             if (!var64) {
-                                if (owner3._level == null) {
+                                if (rtOwner0._level == null) {
                                     var490 = null;
                                 } else {
-                                    var490 = owner3._level.map;
+                                    var490 = rtOwner0._level.map;
                                 }
-                                var492 = cast(null, Int);
-                                wid4 = var490.wid;
-                                var495 = var55 + var401 * var490.wid;
+                                var var492: Int = cast(rtLimit0, Int);
+                                var wid4: Int = var490.wid;
+                                var var495: Int = var55 + var401 * var490.wid;
                                 if (var495 >= var490.fastSpots.length) {
                                     var66 = false;
                                 } else {
-                                    var500 = var490.fastSpots[var495];
+                                    var var500: SpotFlags = var490.fastSpots[var495];
                                     if (var500 != null && (var492 > 31 ? var500.high : var500.low) & 1 << var492 != 0) { var66 = true; } else { var66 = false; }
                                 }
                             } else {
@@ -546,7 +411,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                                 var400 = false;
                                 break;
                             }
-                            var510 = var399 - var395;
+                            var var510: Int = var399 - var395;
                             var399 = var510;
                             if (var510 < 0) {
                                 var55 += var56;
@@ -554,57 +419,23 @@ class QuickFists extends tool.Cooldown.Weapon {
                             }
                         }
                     } else {
-                        var516 = var36 + 1;
-                        for (var517 in var166...var516) {
-                            if (owner3._level == null) {
+                        for (var517 in var166...var36 + 1) {
+                            if (rtOwner0._level == null) {
                                 var519 = null;
                             } else {
-                                var519 = owner3._level.map;
+                                var519 = rtOwner0._level.map;
                             }
-                            if (var517 >= 0 && var517 < var519.wid && var55 >= 0 && var55 < var519.hei) {
-                                if (var517 >= 0 && var517 < var519.wid && var55 >= 0 && var55 < var519.hei) {
-                                    wid5 = var519.wid;
-                                    var541 = var519.collisions[var517 + var55 * var519.wid] & 1 != 0;
-                                } else {
-                                    var541 = true;
-                                }
-                                if (var541) {
-                                    wid6 = var519.wid;
-                                    if (var519.collisions[var517 + var55 * var519.wid] & 4 == 0) {
-                                        if (owner3._level == null) {
-                                            var555 = null;
-                                        } else {
-                                            var555 = owner3._level.map;
-                                        }
-                                        if (var517 >= 0 && var517 < var555.wid && var55 >= 0 && var55 < var555.hei) {
-                                            if (var555.collisions[var517 + var55 * var555.wid] & 8 != 0) {
-                                                if (var555.hasColl(var517, var55 + 1)) {
-                                                    var610 = var517 >= 0 && var517 < var555.wid && var55 - 1 >= 0 && var55 - 1 < var555.hei && var555.collisions[var517 + (var55 - 1) * var555.wid] & 512 != 0;
-                                                } else {
-                                                    var610 = true;
-                                                }
-                                            } else {
-                                                var610 = false;
-                                            }
-                                        } else {
-                                            var610 = false;
-                                        }
-                                    } else {
-                                        var610 = true;
-                                    }
-                                } else {
-                                    var610 = true;
-                                }
-                            } else {
-                                if (owner3._level == null) {
+                            if (!(var517 >= 0 && var517 < var519.wid && var55 >= 0 && var55 < var519.hei) || (var517 >= 0 && var517 < var519.wid && var55 >= 0 && var55 < var519.hei ? var519.collisions[var517 + var55 * var519.wid] & 1 != 0 : true) && var519.collisions[var517 + var55 * var519.wid] & 4 == 0) {
+                                if (rtOwner0._level == null) {
                                     var555 = null;
                                 } else {
-                                    var555 = owner3._level.map;
+                                    var555 = rtOwner0._level.map;
                                 }
                                 if (var517 >= 0 && var517 < var555.wid && var55 >= 0 && var55 < var555.hei) {
                                     if (var555.collisions[var517 + var55 * var555.wid] & 8 != 0) {
                                         if (var555.hasColl(var517, var55 + 1)) {
-                                            var610 = var517 >= 0 && var517 < var555.wid && var55 - 1 >= 0 && var55 - 1 < var555.hei && var555.collisions[var517 + (var55 - 1) * var555.wid] & 512 != 0;
+                                            var rtIndex = var55 - 1;
+                                            var610 = var517 >= 0 && var517 < var555.wid && rtIndex >= 0 && rtIndex < var555.hei && var555.collisions[var517 + (rtIndex) * var555.wid] & 512 != 0;
                                         } else {
                                             var610 = true;
                                         }
@@ -614,20 +445,22 @@ class QuickFists extends tool.Cooldown.Weapon {
                                 } else {
                                     var610 = false;
                                 }
+                            } else {
+                                var610 = true;
                             }
                             if (!var610) {
-                                if (owner3._level == null) {
+                                if (rtOwner0._level == null) {
                                     var612 = null;
                                 } else {
-                                    var612 = owner3._level.map;
+                                    var612 = rtOwner0._level.map;
                                 }
-                                var614 = cast(null, Int);
-                                wid7 = var612.wid;
-                                var617 = var517 + var55 * var612.wid;
+                                var var614: Int = cast(rtLimit0, Int);
+                                var wid7: Int = var612.wid;
+                                var var617: Int = var517 + var55 * var612.wid;
                                 if (var617 >= var612.fastSpots.length) {
                                     var620 = false;
                                 } else {
-                                    var623 = var612.fastSpots[var617];
+                                    var var623: SpotFlags = var612.fastSpots[var617];
                                     if (var623 != null && (var614 > 31 ? var623.high : var623.low) & 1 << var614 != 0) { var620 = true; } else { var620 = false; }
                                 }
                             } else {
@@ -637,7 +470,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                                 var400 = false;
                                 break;
                             }
-                            var633 = var399 - var395;
+                            var var633: Int = var399 - var395;
                             var399 = var633;
                             if (var633 < 0) {
                                 var55 += var56;
@@ -648,47 +481,48 @@ class QuickFists extends tool.Cooldown.Weapon {
                     sightCheck = var400;
                 }
             } else {
-                var637 = var130;
-                var638 = var143;
-                var639 = var152;
-                var640 = var165;
-                isPositionEmptyWithoutOneWay2 = owner3.isPositionEmptyWithoutOneWay;
-                if (isPositionEmptyWithoutOneWay2(var130, var143) && isPositionEmptyWithoutOneWay2(var152, var165)) {
-                    var644 = var165 - var143;
-                    var645 = var152 - var130;
-                    var647 = (var644 < 0 ? -var644 : var644);
-                    var649 = (var645 < 0 ? -var645 : var645);
-                    var650 = var647 > var649;
-                    if (var647 > var649) {
+                var var637: Int = var130;
+                var var638: Int = var143;
+                var var639: Int = var152;
+                var var640: Int = var165;
+                var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool) = owner3.isPositionEmptyWithoutOneWay;
+                if (!(isPositionEmptyWithoutOneWay2(var130, var143) && isPositionEmptyWithoutOneWay2(var152, var165))) {
+                    sightCheck = false;
+                } else {
+                    var var644: Int = var165 - var143;
+                    var var645: Int = var152 - var130;
+                    var var647: Int = (var644 < 0 ? -var644 : var644);
+                    var var649: Int = (var645 < 0 ? -var645 : var645);
+                    var var650: Bool = var647 > var649;
+                    if (var650) {
                         var637 = var143;
                         var638 = var130;
                         var639 = var165;
                         var640 = var152;
                     }
                     if (var639 < var637) {
-                        var651 = var637;
+                        var var651: Int = var637;
                         var637 = var639;
                         var639 = var651;
-                        var652 = var638;
+                        var var652: Int = var638;
                         var638 = var640;
                         var640 = var652;
                     }
-                    var653 = var639 - var637;
-                    var654 = var640 - var638;
+                    var var653: Int = var639 - var637;
+                    var var654: Int = var640 - var638;
                     var var658T: Int = (var654 < 0 ? -var654 : var654);
-                    var658 = Math.floor(var658T);
-                    var662 = Math.floor(var653 / 2.0);
-                    var663 = var638;
-                    var664 = (var638 < var640 ? 1 : -1);
-                    var665 = true;
+                    var var658: Int = Math.floor(var658T);
+                    var var662: Int = Math.floor(var653 / 2.0);
+                    var var663: Int = var638;
+                    var var664: Int = (var638 < var640 ? 1 : -1);
+                    var var665: Bool = true;
                     if (var650) {
-                        var668 = var639 + 1;
-                        for (var669 in var637...var668) {
+                        for (var669 in var637...var639 + 1) {
                             if (!isPositionEmptyWithoutOneWay2(var663, var669)) {
                                 var665 = false;
                                 break;
                             }
-                            var672 = var662 - var658;
+                            var var672: Int = var662 - var658;
                             var662 = var672;
                             if (var672 < 0) {
                                 var663 += var664;
@@ -696,13 +530,12 @@ class QuickFists extends tool.Cooldown.Weapon {
                             }
                         }
                     } else {
-                        var678 = var639 + 1;
-                        for (var679 in var637...var678) {
+                        for (var679 in var637...var639 + 1) {
                             if (!isPositionEmptyWithoutOneWay2(var679, var663)) {
                                 var665 = false;
                                 break;
                             }
-                            var682 = var662 - var658;
+                            var var682: Int = var662 - var658;
                             var662 = var682;
                             if (var682 < 0) {
                                 var663 += var664;
@@ -711,8 +544,6 @@ class QuickFists extends tool.Cooldown.Weapon {
                         }
                     }
                     sightCheck = var665;
-                } else {
-                    sightCheck = false;
                 }
             }
         }
@@ -727,8 +558,7 @@ class QuickFists extends tool.Cooldown.Weapon {
             opponent = var107.opponentsIterator.reset(var107);
         }
         while (opponent.hasNext()) {
-            var opponent1: Entity;
-            opponent1 = opponent.next();
+            var opponent1: Entity = opponent.next();
             if (canHitEntity(opponent1)) {
                 entitiesToHit.push(opponent1);
             }
@@ -761,8 +591,11 @@ class QuickFists extends tool.Cooldown.Weapon {
             }
         }
         for (target in entitiesToHit) {
-            var propsPower: Dynamic;
-            propsPower = affInf.props.power;
+            var propsPower: Dynamic = affInf.props.power;
+            var var44: libs.Rand;
+            var44 = null;
+            var var160: Bool;
+            var160 = false;
             var dmg: Float;
             if (propsPower == null) {
                 dmg = 0.0;
@@ -782,41 +615,35 @@ class QuickFists extends tool.Cooldown.Weapon {
                                 dmg = cast(Std.parseInt("0x" + var60.substr(1, 999)), Int);
                             }
                         } else {
-                            var var53: Array<Float>;
-                            var53 = propsPower;
+                            var var53: Array<Float> = propsPower;
                             if (var53.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var var177: Float;
-                                    var177 = var53[0];
+                                if (var160 || Cdb.NO_RANDOM) {
+                                    dmg = var53[0];
+                                } else {
+                                    var var177: Float = var53[0];
                                     var var184: Float;
-                                    if (null == null) {
+                                    if (var44 == null) {
                                         var184 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var var189: Float;
-                                        var189 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var189;
-                                        var184 = 0.9 + ((Std.int(var189) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var184 = 0.9 + var44.rand() * 0.20000000000000007;
                                     }
-                                    var var201: Float;
-                                    var201 = var177 * var184;
+                                    var var201: Float = var177 * var184;
                                     var var214: Float = (Type.typeof(var53[0]) == Type.ValueType.TInt ? Std.int((var201 > 0.0 ? var201 + 0.5 : (var201 < 0.0 ? var201 - 0.5 : 0.0))) : var201);
                                     dmg = var214;
-                                } else {
-                                    dmg = var53[0];
                                 }
                             } else {
-                                if (false) {
+                                if (var160) {
                                     dmg = (var53[0] + var53[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
-                                        var var232: Float;
-                                        var232 = var53[0];
-                                        dmg = var232 + Math.random() * (var53[1] - var232);
+                                    if (var44 == null) {
+                                        var var232: Float = var53[0];
+                                        var var238: Float;
+                                        var238 = var53[1];
+                                        dmg = var232 + Math.random() * (var238 - var232);
                                     } else {
-                                        var var248: Float;
-                                        var248 = var53[0];
-                                        var256 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var256;
+                                        var var248: Float = var53[0];
+                                        var256 = (var44.seed * 16807.0) % 2147483647.0;
+                                        var44.seed = var256;
                                         dmg = var248 + ((Std.int(var256) & 1073741823) : Int) % 10007 / 10007.0 * (var53[1] - var248);
                                     }
                                 }
@@ -826,8 +653,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                         dmg = 0.0;
                 }
             }
-            var atk: tool.atk.AttackData;
-            atk = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, dmg);
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, dmg);
             atk.addTag(14);
             atk.addTag(2);
             tool.atk.AttackUtils.hit(atk, target);

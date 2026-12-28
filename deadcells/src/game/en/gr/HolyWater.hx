@@ -518,30 +518,15 @@ class HolyWater extends en.gr.GrenadeSkill {
 
     public override dynamic function onTrigger(): Void {
         var var16: String;
-        var item3: tool.InventItem;
-        var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind6: tool.InventItemKind;
         var var126: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
         var props2: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-        var power4: Dynamic;
-        var a: tool.atk.AttackData;
         var var39: Float;
         var var266: String;
-        var var48: Array<Float>;
-        var var170: Float;
         var var51: Float;
-        var var180: Float;
-        var var192: Float;
         var var205: Float;
-        var var223: Float;
-        var var239: Float;
-        var var247: Float;
         var var285: Bool;
         var var318: Float;
         var var320: Float;
-        var var330: Float;
-        var var343: Float;
-        var var349: Bool;
         if (this.item.hasAffix("ItemCrash")) {
             (new en.gr.HolyWater.HolyRain(this.parent, this.item, this._level)).init();
             return;
@@ -593,10 +578,10 @@ class HolyWater extends en.gr.GrenadeSkill {
         }
         var targets: Array<Entity> = var26;
         for (e in targets) {
-            item3 = this.item;
+            var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
-                dataItem5 = Data.item;
-                kind6 = item3.kind;
+                var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind6: tool.InventItemKind = item3.kind;
                 switch (kind6) {
                     case Weapon(enumParam444):
                         var16 = enumParam444;
@@ -628,9 +613,7 @@ class HolyWater extends en.gr.GrenadeSkill {
                 item3._itemData = dataItem5.byId.get(var16);
             }
             var126 = (cast item3._itemData);
-            props2 = item3._itemData.props;
-            power4 = props2.power;
-            a = tool.atk.AttackUtils.createFromHeroGrenade(this, props2.power);
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, item3._itemData.props.power);
             tool.atk.AttackUtils.hit(a, e);
         }
         var var128: Float = cast(range, Float);
@@ -669,6 +652,8 @@ class HolyWater extends en.gr.GrenadeSkill {
             item5._itemData = dataItem6.byId.get(var16);
         }
         var propsPower: Dynamic = item5._itemData.props.power;
+        var valueRnd1: libs.Rand = null;
+        var valueAvg1: Bool = false;
         if (propsPower == null) {
             var39 = 0.0;
         } else {
@@ -678,81 +663,51 @@ class HolyWater extends en.gr.GrenadeSkill {
                     var39 = cast(propsPower, Float);
                 case TBool:
                     var39 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(var45):
-                    if (var45 != hl.types.ArrayBase) {
-                        if (var45 != String) {
-                            var39 = 0.0;
-                        } else {
-                            if (propsPower == null) {
-                                var266 = null;
-                            } else {
-                                var266 = Std.string(propsPower);
-                            }
-                            var16 = var266.substr(1, 999);
-                            var39 = cast(Std.parseInt("0x" + var16), Int);
-                        }
-                    } else {
-                        var48 = propsPower;
+                case TClass(Array):
+                        var var48: Array<Float> = propsPower;
                         if (var48.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var170 = var48[0];
-                                if (null == null) {
+                            if (valueAvg1 || Cdb.NO_RANDOM) {
+                                var39 = var48[0];
+                            } else {
+                                var var170: Float = var48[0];
+                                if (valueRnd1 == null) {
                                     var51 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var180 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var180;
-                                    var51 = 0.9 + ((Std.int(var180) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var51 = 0.9 + valueRnd1.rand() * 0.20000000000000007;
                                 }
-                                var192 = var170 * var51;
-                                if (Type.typeof(var48[0]) == Type.ValueType.TInt) {
-                                    var205 = Std.int((var192 > 0.0 ? var192 + 0.5 : (var192 < 0.0 ? var192 - 0.5 : 0.0)));
-                                } else {
-                                    var205 = var192;
-                                }
+                                var var192: Float = var170 * var51;
+                                var205 = (Type.typeof(var48[0]) == Type.ValueType.TInt ? Std.int((var192 > 0.0 ? var192 + 0.5 : (var192 < 0.0 ? var192 - 0.5 : 0.0))) : var192);
                                 var39 = var205;
-                            } else {
-                                var39 = var48[0];
                             }
                         } else {
-                            if (false) {
+                            if (valueAvg1) {
                                 var39 = (var48[0] + var48[1]) * 0.5;
                             } else {
-                                if (null == null) {
-                                    var223 = var48[0];
-                                    var39 = var223 + Math.random() * (var48[1] - var223);
+                                if (valueRnd1 == null) {
+                                    var var223: Float = var48[0];
+                                    var var229: Float = var48[1];
+                                    var39 = var223 + Math.random() * (var229 - var223);
                                 } else {
-                                    var239 = var48[0];
-                                    var247 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var247;
-                                    var39 = var239 + ((Std.int(var247) & 1073741823) : Int) % 10007 / 10007.0 * (var48[1] - var239);
+                                    var var239: Float = var48[0];
+                                    var39 = var239 + valueRnd1.rand() * (var48[1] - var239);
                                 }
                             }
                         }
-                    }
+                case TClass(String):
+                    var16 = (propsPower == null ? null : Std.string(propsPower)).substr(1, 999);
+                    var39 = cast(Std.parseInt("0x" + var16), Int);
                 default:
                     var39 = 0.0;
             }
         }
         if (!(0.0 >= var39) && this._level != null) {
+            var genBit1: Null<Int> = null;
+            var lootBit1: Null<Int> = null;
             var var58: Null<Int> = 5;
+            var metaBit1: Null<Int> = null;
+            var visualBit1: Null<Int> = null;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-            if (null != null) {
-                var285 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    var285 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (var58 != null) {
-                        var285 = infosFlagsProps.gameplayFlags & 1 << cast(var58, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var285 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            var285 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var285 = (genBit1 != null ? infosFlagsProps.genFlags & 1 << cast(genBit1, Int) != 0 : (lootBit1 != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit1, Int) != 0 : (var58 != null ? infosFlagsProps.gameplayFlags & 1 << cast(var58, Int) != 0 : (metaBit1 != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit1, Int) != 0 : (visualBit1 != null ? infosFlagsProps.visualFlags & 1 << cast(visualBit1, Int) != 0 : true)))));
             if (var285) {
                 for (var314 in this._level.listCurrentQuadElements) {
                     if (var314 == null) {
@@ -761,14 +716,14 @@ class HolyWater extends en.gr.GrenadeSkill {
                         if (var314 == null) {
                             var320 = 99999.0;
                         } else {
-                            var330 = this.cx + this.xr - (var314.cx + var314.xr);
-                            var343 = this.cy + this.yr - 0.020833333333333332 * this.hei - (var314.cy + var314.yr - 0.020833333333333332 * var314.hei);
+                            var var330: Float = this.cx + this.xr - (var314.cx + var314.xr);
+                            var var343: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (var314.cy + var314.yr - 0.020833333333333332 * var314.hei);
                             var320 = var330 * var330 + var343 * var343;
                         }
                         var318 = Math.sqrt(var320);
                     }
                     if (var318 < var128 && !(0.0 >= var39)) {
-                        var349 = true;
+                        var var349: Bool = true;
                         if (this.parent != null) {
                             var349 = Std.is(this.parent, en.Hero);
                         }
@@ -828,19 +783,13 @@ class HolyWater extends en.gr.GrenadeSkill {
             item6._itemData = dataItem7.byId.get(var16);
         }
         Bresenham.iterateDisc(cx3, cy2, Std.int(cast(item6._itemData.props.distance, Float)), function(x: Int, y: Int) {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var16: String = "";
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
-        if (this.sightCheckCase(x, y, false, null)) {
+        var var16: String;
+        if (this.sightCheckCase(x, y, (null : Null<Int>))) {
             var var8: pr.Level = this._level;
             var arg0Item: tool.InventItem = this.item;
             if (arg0Item._itemData == null) {
-                dataItem = Data.item;
-                kind2 = arg0Item.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind2: tool.InventItemKind = arg0Item.kind;
                 switch (kind2) {
                     case Weapon(enumParam98):
                         var16 = enumParam98;
@@ -874,8 +823,8 @@ class HolyWater extends en.gr.GrenadeSkill {
             var propsDuration: Null<Float> = arg0Item._itemData.props.duration;
             var arg0Item2: tool.InventItem = this.item;
             if (arg0Item2._itemData == null) {
-                dataItem2 = Data.item;
-                kind3 = arg0Item2.kind;
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind3: tool.InventItemKind = arg0Item2.kind;
                 switch (kind3) {
                     case Weapon(enumParam110):
                         var16 = enumParam110;
@@ -909,8 +858,8 @@ class HolyWater extends en.gr.GrenadeSkill {
             var propsDuration2: Null<Float> = arg0Item2._itemData.props.duration;
             var arg0Item3: tool.InventItem = this.item;
             if (arg0Item3._itemData == null) {
-                dataItem3 = Data.item;
-                kind4 = arg0Item3.kind;
+                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind4: tool.InventItemKind = arg0Item3.kind;
                 switch (kind4) {
                     case Weapon(enumParam122):
                         var16 = enumParam122;

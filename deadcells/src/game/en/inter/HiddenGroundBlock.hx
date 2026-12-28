@@ -176,7 +176,7 @@ class HiddenGroundBlock extends en.Interactive {
         var kind2: tool.InventItemKind;
         var var15: String;
         var var100: Bool;
-        var var29: h2d.Tile = cast null;
+        var var29: h2d.Tile;
         var var181: Int;
         var var64: LibGroup;
         var var225: String;
@@ -273,31 +273,21 @@ class HiddenGroundBlock extends en.Interactive {
         e.xr = 0.5;
         e.yr = 1.0;
         var var179: Float = 0.05 + Math.random() * 0.020000000000000004;
-        if (this.lastAtkData != null) {
-            var181 = this.lastAtkData.dirSourceToTarget();
-        } else {
-            var181 = Std.random(2) * 2 - 1;
-        }
+        var181 = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : Std.random(2) * 2 - 1);
         e.dx = var179 * var181;
         e.dy = -(0.6 + Math.random() * 0.09999999999999998);
         var eCd: tool.Cooldown = e.cd;
         eCd._setF(234881024, 99999.0 * e.cd.baseFps, false);
         e.minimapTracking();
         var spr2: HSprite = this.spr;
+        var rtVisualLibrary113: SpriteLib = null;
         var slib2: SpriteLib = this._level.slib;
         var var221: String = "override_" + "wallSecretBroken";
-        if (var221 == null) {
-            var64 = slib2.currentGroup;
-        } else {
-            var64 = slib2.groups.get(var221);
-        }
-        if (var64 != null) {
-            var225 = "override_" + "wallSecretBroken";
-        } else {
-            var225 = "wallSecretBroken";
-        }
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var64 = (var221 == null ? slib2.currentGroup : slib2.groups.get(var221));
+        var225 = (var64 != null ? "override_" + "wallSecretBroken" : "wallSecretBroken");
+        var rtVisualFrame113:Int = 0;
+        if (rtVisualLibrary113 != null) {
+            if (rtVisualLibrary113.pages == null || rtVisualLibrary113.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (var225 == null) {
@@ -308,7 +298,7 @@ class HiddenGroundBlock extends en.Interactive {
             if (spr2.allocated && spr2.lib != null) {
                 spr2.lib.removeChild(spr2);
             }
-            spr2.lib = null;
+            spr2.lib = rtVisualLibrary113;
             if (spr2.allocated) {
                 spr2.lib.addChild(spr2);
             }
@@ -326,27 +316,15 @@ class HiddenGroundBlock extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            if (groupName2 == null) {
-                var252 = lib3.currentGroup;
-            } else {
-                var252 = lib3.groups.get(groupName2);
-            }
+            var252 = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var252;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            if (groupName3 == null) {
-                var256 = lib2.currentGroup;
-            } else {
-                var256 = lib2.groups.get(groupName3);
-            }
-            if (var256 == null) {
-                var259 = null;
-            } else {
-                var259 = var256.frames[0];
-            }
+            var256 = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var259 = (var256 == null ? null : var256.frames[rtVisualFrame113]);
             spr2.frameData = var259;
             if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}(${0})';
+                throw 'Unknown frame: ${spr2.groupName}(${rtVisualFrame113})';
             }
             if (spr2.rawTile == null) {
                 spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
@@ -357,7 +335,7 @@ class HiddenGroundBlock extends en.Interactive {
                 spr2.onPageChange();
             }
             spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(0);
+            spr2.setFrame(rtVisualFrame113);
         } else {
             spr2.setEmptyTexture();
         }

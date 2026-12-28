@@ -61,9 +61,8 @@ class TitleScreen extends Pkg_ui_Process {
     public var newsSelected: Bool;
 
     public function new(playMusic: Null<Bool>) {
-        var __dcNs: Null<Bool> = null;
         if (playMusic == null) {
-            true;
+            playMusic = true;
         }
         this.newsSelected = false;
         this.sizeFactorY = 1.0;
@@ -84,8 +83,9 @@ class TitleScreen extends Pkg_ui_Process {
         this.mainFlow = new h2d.Flow(this.root);
         this.mainFlow.set_isVertical(true);
         this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Left);
-        var mainFlow2: h2d.Flow = this.mainFlow;
-        var hSprite: HSprite = new HSprite(titleLib, "logo");
+        var smooth1: Null<Bool> = null;
+        var mainFlow2: h2d.Object<Dynamic> = this.mainFlow;
+        var hSprite: HSprite = new HSprite(titleLib, "logo", 0);
         if (mainFlow2 != null) {
             mainFlow2.addChild(hSprite);
         }
@@ -94,13 +94,14 @@ class TitleScreen extends Pkg_ui_Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
+        if (smooth1 != null) {
+            hSprite.smooth = smooth1;
         }
         this.logo = hSprite;
         this.logo.smooth = true;
-        var mainFlow3: h2d.Flow = this.mainFlow;
-        var hSprite2: HSprite = new HSprite(titleLib, "updateBanner");
+        var smooth2: Null<Bool> = null;
+        var mainFlow3: h2d.Object<Dynamic> = this.mainFlow;
+        var hSprite2: HSprite = new HSprite(titleLib, "updateBanner", 0);
         if (mainFlow3 != null) {
             mainFlow3.addChild(hSprite2);
         }
@@ -109,8 +110,8 @@ class TitleScreen extends Pkg_ui_Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
+        if (smooth2 != null) {
+            hSprite2.smooth = smooth2;
         }
         this.updateBtn = hSprite2;
         if (this.updateBtn != null) {
@@ -119,7 +120,8 @@ class TitleScreen extends Pkg_ui_Process {
         var var39: Null<Int> = 0;
         var var40: Null<Float> = cast 0;
         var var41: Null<Float> = cast 0;
-        var mainFlow4: h2d.Flow = this.mainFlow;
+        var smooth3: Null<Bool> = null;
+        var mainFlow4: h2d.Object<Dynamic> = this.mainFlow;
         if (var41 == null) {
             var41 = 0.0;
         }
@@ -138,8 +140,8 @@ class TitleScreen extends Pkg_ui_Process {
         pivot4.centerFactorY = cast(var41, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite3.smooth = __dcNs;
+        if (smooth3 != null) {
+            hSprite3.smooth = smooth3;
         }
         this.selection = hSprite3;
         this.mainFlow.getProperties(this.selection).set_isAbsolute(true);
@@ -147,10 +149,10 @@ class TitleScreen extends Pkg_ui_Process {
         this.menuItemsWrapper.set_isVertical(true);
         this.menuItemsWrapper.set_horizontalAlign(h2d.FlowAlign.Left);
         this.setControlLabel();
-        this.help = new Text(this.mainFlow, null, null, 1.0, null, null);
-        this.build = new Text(this.root, null, null, 1.0, null, null);
+        this.help = new Text(this.mainFlow, null, null, (null : Null<Float>), null, null);
+        this.build = new Text(this.root, null, null, (null : Null<Float>), null, null);
         this.build.set_textColor(8028539);
-        this.padWarning = new Text(this.root, true, null, 1.0, null, null);
+        this.padWarning = new Text(this.root, true, null, (null : Null<Float>), null, null);
         this.padWarning.set_textColor(16711680);
         this.padWarning.set_textAlign(h2d.Align.Center);
         this.oldUserWarningSeen = false;
@@ -161,7 +163,7 @@ class TitleScreen extends Pkg_ui_Process {
         var cloudEnabled: Bool = Cloud.isEnabled();
         var wasEnabled: Null<Bool> = tool.File.getSteamCloudStatus();
         if (cast(wasEnabled, Bool) && !cloudEnabled) {
-            var p: ModalPopUp = new ModalPopUp(true, null);
+            var p: ModalPopUp = new ModalPopUp();
             p.text(GetText.inlineL113(Lang.t, "Sauvegarde inaccessible", null), null, true);
             p.text(GetText.inlineL113(Lang.t, "Votre sauvegarde synchronisée sur Steam Cloud n'est pas accessible actuellement (mode hors-ligne ou problème de connexion).", null), null);
             p.text(GetText.inlineL113(Lang.t, "Vous pouvez jouer sur une nouvelle sauvegarde ou relancer le jeu après avoir vérifié vos paramètres.", null), null);
@@ -170,7 +172,7 @@ class TitleScreen extends Pkg_ui_Process {
                 new Confirmation(null, GetText.inlineL113(Lang.t, "Steam Cloud est maintenant activé, mais votre précédente sauvegarde a été effectuée en local.\nSouhaitez-vous continuer avec Steam Cloud ?", null), function(): Void {
 
         tool.File.saveSteamCloudStatus();
-        new Confirmation(null, GetText.inlineL113(Lang.t, "Souhaitez-vous transférer vos sauvegardes locales sur Steam Cloud ?\nAttention, si vous aviez déjà des sauvegardes sur Steam Cloud, elles seront définitivement perdues !", null), () -> tool.File.transferLocalToCloud(), function(): Void {
+        new Confirmation(null, GetText.inlineL113(Lang.t, "Souhaitez-vous transférer vos sauvegardes locales sur Steam Cloud ?\nAttention, si vous aviez déjà des sauvegardes sur Steam Cloud, elles seront définitivement perdues !", null), function(): Void { tool.File.transferLocalToCloud(); }, function(): Void {
 
     
         }, null, null, null);
@@ -775,7 +777,7 @@ class TitleScreen extends Pkg_ui_Process {
         
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.sizeFactorX; }, function(_setV: Dynamic): Void { this.sizeFactorX = cast(_setV, Float); }, scale, scale * 1.1, TType.TEaseOut, (d : Float));
-        _tween.update(function() {
+        _tween.update(function(): Void {
         var var41: Int;
         var var14: HSprite;
         var var26: h2d.col.IPoint;
@@ -791,7 +793,7 @@ class TitleScreen extends Pkg_ui_Process {
         } else {
             var41 = hxd.Window.getInstance().get_width();
         }
-        var var43: Int = var41 + Std.int(this.get_pixelScale() * this.pan);
+        var var43: Int = var41 + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
         if (this.titleScreenBg != null) {
             var14 = this.titleScreenBg.bg;
         } else {
@@ -806,11 +808,13 @@ class TitleScreen extends Pkg_ui_Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var26 = new h2d.col.IPoint();
-            if (!var14.pivot.isUndefined && !var14.pivot.usingFactor) {
+            var checkedPivot = var14.pivot;
+            if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                 var26.x = -Std.int(var14.pivot.coordX + realX2);
                 var26.y = -Std.int(var14.pivot.coordY + realY2);
             } else {
-                if (!var14.pivot.isUndefined && var14.pivot.usingFactor) {
+                var checkedPivot2 = var14.pivot;
+                if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                     var26.x = -Std.int(realWid2 * var14.pivot.centerFactorX + realX2);
                     var26.y = -Std.int(realHei2 * var14.pivot.centerFactorY + realY2);
                 }
@@ -819,11 +823,13 @@ class TitleScreen extends Pkg_ui_Process {
             var rawTileWidth: Float = var14.rawTile.width;
             var rawTileHeight: Float = var14.rawTile.height;
             var26 = new h2d.col.IPoint();
-            if (!var14.pivot.isUndefined && !var14.pivot.usingFactor) {
+            var checkedPivot3 = var14.pivot;
+            if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                 var26.x = -Std.int(var14.pivot.coordX);
                 var26.y = -Std.int(var14.pivot.coordY);
             } else {
-                if (!var14.pivot.isUndefined && var14.pivot.usingFactor) {
+                var checkedPivot4 = var14.pivot;
+                if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                     var26.x = -Std.int(rawTileWidth * var14.pivot.centerFactorX);
                     var26.y = -Std.int(rawTileHeight * var14.pivot.centerFactorY);
                 }
@@ -837,7 +843,7 @@ class TitleScreen extends Pkg_ui_Process {
         } else {
             var121 = hxd.Window.getInstance().get_height();
         }
-        var var127: Int = var121 + Std.int(this.get_pixelScale() * this.pan);
+        var var127: Int = var121 + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
         if (this.titleScreenBg != null) {
             var17 = this.titleScreenBg.bg;
         } else {
@@ -852,11 +858,13 @@ class TitleScreen extends Pkg_ui_Process {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var148 = new h2d.col.IPoint();
-            if (!var17.pivot.isUndefined && !var17.pivot.usingFactor) {
+            var checkedPivot5 = var17.pivot;
+            if (!checkedPivot5.isUndefined && !checkedPivot5.usingFactor) {
                 var148.x = -Std.int(var17.pivot.coordX + realX3);
                 var148.y = -Std.int(var17.pivot.coordY + realY3);
             } else {
-                if (!var17.pivot.isUndefined && var17.pivot.usingFactor) {
+                var checkedPivot6 = var17.pivot;
+                if (!checkedPivot6.isUndefined && checkedPivot6.usingFactor) {
                     var148.x = -Std.int(realWid3 * var17.pivot.centerFactorX + realX3);
                     var148.y = -Std.int(realHei3 * var17.pivot.centerFactorY + realY3);
                 }
@@ -865,11 +873,13 @@ class TitleScreen extends Pkg_ui_Process {
             var rawTileWidth2: Float = var17.rawTile.width;
             var rawTileHeight2: Float = var17.rawTile.height;
             var148 = new h2d.col.IPoint();
-            if (!var17.pivot.isUndefined && !var17.pivot.usingFactor) {
+            var checkedPivot7 = var17.pivot;
+            if (!checkedPivot7.isUndefined && !checkedPivot7.usingFactor) {
                 var148.x = -Std.int(var17.pivot.coordX);
                 var148.y = -Std.int(var17.pivot.coordY);
             } else {
-                if (!var17.pivot.isUndefined && var17.pivot.usingFactor) {
+                var checkedPivot8 = var17.pivot;
+                if (!checkedPivot8.isUndefined && checkedPivot8.usingFactor) {
                     var148.x = -Std.int(rawTileWidth2 * var17.pivot.centerFactorX);
                     var148.y = -Std.int(rawTileHeight2 * var17.pivot.centerFactorY);
                 }
@@ -910,7 +920,7 @@ class TitleScreen extends Pkg_ui_Process {
         
         
 
-        _tween = tw4.create_(function(): Dynamic { return this.wrapper.y; }, function(_setV: Dynamic) {
+        tw4.create_(function(): Dynamic { return this.wrapper.y; }, function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object<Dynamic> = this.wrapper;
         arg0Wrapper.posChanged = true;
         arg0Wrapper.y = cast(_setV, Float);
@@ -932,11 +942,13 @@ class TitleScreen extends Pkg_ui_Process {
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
             var34 = new h2d.col.IPoint();
-            if (!var25.pivot.isUndefined && !var25.pivot.usingFactor) {
+            var checkedPivot9 = var25.pivot;
+            if (!checkedPivot9.isUndefined && !checkedPivot9.usingFactor) {
                 var34.x = -Std.int(var25.pivot.coordX + realX4);
                 var34.y = -Std.int(var25.pivot.coordY + realY4);
             } else {
-                if (!var25.pivot.isUndefined && var25.pivot.usingFactor) {
+                var checkedPivot10 = var25.pivot;
+                if (!checkedPivot10.isUndefined && checkedPivot10.usingFactor) {
                     var34.x = -Std.int(realWid4 * var25.pivot.centerFactorX + realX4);
                     var34.y = -Std.int(realHei4 * var25.pivot.centerFactorY + realY4);
                 }
@@ -945,11 +957,13 @@ class TitleScreen extends Pkg_ui_Process {
             var rawTileWidth3: Float = var25.rawTile.width;
             var rawTileHeight3: Float = var25.rawTile.height;
             var34 = new h2d.col.IPoint();
-            if (!var25.pivot.isUndefined && !var25.pivot.usingFactor) {
+            var checkedPivot11 = var25.pivot;
+            if (!checkedPivot11.isUndefined && !checkedPivot11.usingFactor) {
                 var34.x = -Std.int(var25.pivot.coordX);
                 var34.y = -Std.int(var25.pivot.coordY);
             } else {
-                if (!var25.pivot.isUndefined && var25.pivot.usingFactor) {
+                var checkedPivot12 = var25.pivot;
+                if (!checkedPivot12.isUndefined && checkedPivot12.usingFactor) {
                     var34.x = -Std.int(rawTileWidth3 * var25.pivot.centerFactorX);
                     var34.y = -Std.int(rawTileHeight3 * var25.pivot.centerFactorY);
                 }
@@ -984,7 +998,7 @@ class TitleScreen extends Pkg_ui_Process {
         
         
 
-        _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
+        Tweenie.inlineL357(tw6, function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
         if (this.news != null) {
             var tw7: Tweenie = this.tw;
             
@@ -1061,7 +1075,7 @@ class TitleScreen extends Pkg_ui_Process {
         Audio.ME.stopMusic(2.0);
         var audioTmp5 = Audio.ME;
         var loaderTmp5 = hxd.Res.get_loader();
-        audioTmp5.playUIEvent((cast loaderTmp5.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        audioTmp5.playUIEvent(loaderTmp5.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound), null);
     }
 
     public override function onResize(): Void {
@@ -1971,9 +1985,10 @@ class TitleScreen extends Pkg_ui_Process {
         this.titleScreenBg.updateTitleScreen();
         if (!this.done) {
             var var56: Float = this.ftime * 0.1;
-            var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var layoutKey = "co_blinkCursorSpeed";
+            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
+                throw "Castle - GUI : there is no float value for " + layoutKey;
             }
             var var60: Float = 0.2 * Math.cos(var56 * cast(v02, Float));
             this.selection.alpha = 0.8 + var60;
@@ -2001,11 +2016,13 @@ class TitleScreen extends Pkg_ui_Process {
                 var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var28 = new h2d.col.IPoint();
-                if (!var82.pivot.isUndefined && !var82.pivot.usingFactor) {
+                var checkedPivot = var82.pivot;
+                if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                     var28.x = -Std.int(var82.pivot.coordX + realX2);
                     var28.y = -Std.int(var82.pivot.coordY + realY2);
                 } else {
-                    if (!var82.pivot.isUndefined && var82.pivot.usingFactor) {
+                    var checkedPivot2 = var82.pivot;
+                    if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                         var28.x = -Std.int(realWid2 * var82.pivot.centerFactorX + realX2);
                         var28.y = -Std.int(realHei2 * var82.pivot.centerFactorY + realY2);
                     }
@@ -2016,11 +2033,13 @@ class TitleScreen extends Pkg_ui_Process {
                 var rawTileHeight: Float;
                 rawTileHeight = var82.rawTile.height;
                 var28 = new h2d.col.IPoint();
-                if (!var82.pivot.isUndefined && !var82.pivot.usingFactor) {
+                var checkedPivot3 = var82.pivot;
+                if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                     var28.x = -Std.int(var82.pivot.coordX);
                     var28.y = -Std.int(var82.pivot.coordY);
                 } else {
-                    if (!var82.pivot.isUndefined && var82.pivot.usingFactor) {
+                    var checkedPivot4 = var82.pivot;
+                    if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                         var28.x = -Std.int(rawTileWidth * var82.pivot.centerFactorX);
                         var28.y = -Std.int(rawTileHeight * var82.pivot.centerFactorY);
                     }
@@ -2030,7 +2049,7 @@ class TitleScreen extends Pkg_ui_Process {
             var82.rawTile.dy = var28.y;
             var rawTileHeight2: Float = var82.rawTile.height;
             var var163: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var168: Int = var163 + Std.int(this.get_pixelScale() * this.pan);
+            var var168: Int = var163 + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
             var var23: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var var189: h2d.col.IPoint;
             if (!var23.destroyed && var23.lib != null && var23.groupName != null && var23.frameData != null) {
@@ -2047,11 +2066,13 @@ class TitleScreen extends Pkg_ui_Process {
                 var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var189 = new h2d.col.IPoint();
-                if (!var23.pivot.isUndefined && !var23.pivot.usingFactor) {
+                var checkedPivot5 = var23.pivot;
+                if (!checkedPivot5.isUndefined && !checkedPivot5.usingFactor) {
                     var189.x = -Std.int(var23.pivot.coordX + realX3);
                     var189.y = -Std.int(var23.pivot.coordY + realY3);
                 } else {
-                    if (!var23.pivot.isUndefined && var23.pivot.usingFactor) {
+                    var checkedPivot6 = var23.pivot;
+                    if (!checkedPivot6.isUndefined && checkedPivot6.usingFactor) {
                         var189.x = -Std.int(realWid3 * var23.pivot.centerFactorX + realX3);
                         var189.y = -Std.int(realHei3 * var23.pivot.centerFactorY + realY3);
                     }
@@ -2062,11 +2083,13 @@ class TitleScreen extends Pkg_ui_Process {
                 var rawTileHeight3: Float;
                 rawTileHeight3 = var23.rawTile.height;
                 var189 = new h2d.col.IPoint();
-                if (!var23.pivot.isUndefined && !var23.pivot.usingFactor) {
+                var checkedPivot7 = var23.pivot;
+                if (!checkedPivot7.isUndefined && !checkedPivot7.usingFactor) {
                     var189.x = -Std.int(var23.pivot.coordX);
                     var189.y = -Std.int(var23.pivot.coordY);
                 } else {
-                    if (!var23.pivot.isUndefined && var23.pivot.usingFactor) {
+                    var checkedPivot8 = var23.pivot;
+                    if (!checkedPivot8.isUndefined && checkedPivot8.usingFactor) {
                         var189.x = -Std.int(rawTileWidth2 * var23.pivot.centerFactorX);
                         var189.y = -Std.int(rawTileHeight3 * var23.pivot.centerFactorY);
                     }
@@ -2076,7 +2099,7 @@ class TitleScreen extends Pkg_ui_Process {
             var23.rawTile.dy = var189.y;
             var var257: Float = var168 / var23.rawTile.width;
             var var262: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var var268: Int = var262 + Std.int(this.get_pixelScale() * this.pan);
+            var var268: Int = var262 + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
             var var39: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var var289: h2d.col.IPoint;
             if (!var39.destroyed && var39.lib != null && var39.groupName != null && var39.frameData != null) {
@@ -2093,11 +2116,13 @@ class TitleScreen extends Pkg_ui_Process {
                 var realHei4: Float;
                 realHei4 = frameData4.realHei;
                 var289 = new h2d.col.IPoint();
-                if (!var39.pivot.isUndefined && !var39.pivot.usingFactor) {
+                var checkedPivot9 = var39.pivot;
+                if (!checkedPivot9.isUndefined && !checkedPivot9.usingFactor) {
                     var289.x = -Std.int(var39.pivot.coordX + realX4);
                     var289.y = -Std.int(var39.pivot.coordY + realY4);
                 } else {
-                    if (!var39.pivot.isUndefined && var39.pivot.usingFactor) {
+                    var checkedPivot10 = var39.pivot;
+                    if (!checkedPivot10.isUndefined && checkedPivot10.usingFactor) {
                         var289.x = -Std.int(realWid4 * var39.pivot.centerFactorX + realX4);
                         var289.y = -Std.int(realHei4 * var39.pivot.centerFactorY + realY4);
                     }
@@ -2108,11 +2133,13 @@ class TitleScreen extends Pkg_ui_Process {
                 var rawTileHeight4: Float;
                 rawTileHeight4 = var39.rawTile.height;
                 var289 = new h2d.col.IPoint();
-                if (!var39.pivot.isUndefined && !var39.pivot.usingFactor) {
+                var checkedPivot11 = var39.pivot;
+                if (!checkedPivot11.isUndefined && !checkedPivot11.usingFactor) {
                     var289.x = -Std.int(var39.pivot.coordX);
                     var289.y = -Std.int(var39.pivot.coordY);
                 } else {
-                    if (!var39.pivot.isUndefined && var39.pivot.usingFactor) {
+                    var checkedPivot12 = var39.pivot;
+                    if (!checkedPivot12.isUndefined && checkedPivot12.usingFactor) {
                         var289.x = -Std.int(rawTileWidth3 * var39.pivot.centerFactorX);
                         var289.y = -Std.int(rawTileHeight4 * var39.pivot.centerFactorY);
                     }

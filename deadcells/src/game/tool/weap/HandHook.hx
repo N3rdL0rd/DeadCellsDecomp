@@ -109,15 +109,14 @@ class HandHook extends tool.Cooldown.Weapon {
             for (e in this.enemiesToDrag) {
                 if (e.life > 0 && !e.destroyed) {
                     e.setAffectS(74, 0.1);
-                    var item2: tool.InventItem;
+                    e.setAffectS(104, 0.66, Const.scaleHeroValueToTier({
+var item2: tool.InventItem;
                     item2 = this.item;
                     if (item2._itemData == null) {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
-                        var kind2: tool.InventItemKind;
-                        kind2 = item2.kind;
                         var var27: String;
-                        switch (kind2) {
+                        switch (item2.kind) {
                             case Weapon(enumParam185):
                                 var27 = enumParam185;
                             case Active(enumParam186):
@@ -147,13 +146,8 @@ class HandHook extends tool.Cooldown.Weapon {
                         }
                         item2._itemData = dataItem.byId.get(var27);
                     }
-                    var var29: Float;
-                    var29 = Const.scaleHeroValueToTier(item2._itemData.props.power2, this.owner.getRelevantTierFor(this.item));
-                    var29 *= 1.0 + this.item.getDamageBonus();
-                    e.setAffectS(104, 0.66, var29, null);
-                    var var90: Float;
-                    var90 = cast(super.get_curSkillInf().props.duration2, Float) * e.getDiminishingFactor(70, 1, 8, null);
-                    e.setAffectS(8, var90);
+item2._itemData.props.power2; }, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
+                    e.setAffectS(8, (cast(super.get_curSkillInf().props.duration2, Float) * e.getDiminishingFactor(70, 1, 8, null)));
                     e.bump(-this.owner.dir * cast(this.wInfos.strikeChain[1].props.bump, Float), -0.4, null);
                     this.owner._level.fx.tailLineFree((e.cx + e.xr) * 24.0 - this.owner.dir * 24, (e.cy + e.yr) * 24.0 - e.hei * 0.5, (e.cx + e.xr) * 24.0 - this.owner.dir * 206, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 16717848, 0.6, 1.5, 0.6);
                     var eCd: tool.Cooldown;

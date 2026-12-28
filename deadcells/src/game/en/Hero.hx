@@ -21376,7 +21376,8 @@ this.applyHudLockFade();
                 }
                 var tutorial2: tool.Tutorial;
                 tutorial2 = var16.tutorial;
-                var21 = !(null == null && tutorial2.current != null || null != null && tutorial2.current == null);
+                var only: String = null;
+                var21 = !(only == null && tutorial2.current != null || only != null && tutorial2.current == only);
             } else {
                 var21 = true;
             }

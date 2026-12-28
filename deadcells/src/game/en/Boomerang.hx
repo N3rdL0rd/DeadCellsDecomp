@@ -380,7 +380,7 @@ class Boomerang extends Entity {
                 this.dx *= 0.85;
                 this.dy *= 0.85;
             }
-            var ang3: Float = this.ang;
+this.ang += ({
             var parent2: Entity = this.parent;
             var var116: Float = (parent2 == null ? 0.0 : Math.atan2((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent2.cx + parent2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
             var ang4: Float = this.ang;
@@ -405,7 +405,8 @@ class Boomerang extends Entity {
             while (var162 > 3.141592653589793) {
                 var162 -= 6.283185307179586;
             }
-            this.ang = ang3 + var162 * cast(this.inf.props.ang, Float);
+            var162;
+            }) * cast(this.inf.props.ang, Float);
         } else {
             var origin2: tool.FPoint = this.origin;
             var x2: Float = origin2.x;

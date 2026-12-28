@@ -2016,7 +2016,7 @@ class Lighthouse extends DynamicBiomeDisp {
     }
 
     public override function generateParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): Parallax {
-        var var36: h2d.BlendMode = cast null;
+        var var36: h2d.BlendMode;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var limitBounds: h2d.col.Bounds = new h2d.col.Bounds();
         limitBounds.xMin = lmapBounds.xMin;
@@ -2025,7 +2025,8 @@ class Lighthouse extends DynamicBiomeDisp {
         limitBounds.yMax = lmapBounds.yMax;
         var tile: h2d.Tile = this.level.slib.getTileRandom(inf.tileName, inf.pivotX, inf.pivotY, this.rng.random, null);
         if (inf.props.aboveSurface == true) {
-            limitBounds.yMax = limitBounds.yMin + (this.horizonY - tile.height * (1.0 - inf.pivotY));
+            var horizon: Float = this.horizonY - tile.height * (1.0 - inf.pivotY);
+            limitBounds.yMax = limitBounds.yMin + horizon;
         } else {
             if (inf.props.aboveSurface == false) {
                 limitBounds.yMin = this.horizonY + 24.0;
@@ -2033,10 +2034,7 @@ class Lighthouse extends DynamicBiomeDisp {
         }
         var p: Parallax = super.createBoundedParallax(super.getDepthFromInfos(inf), limitBounds, inf.scrollX, inf.scrollY);
         p.posChanged = true;
-        var var21: Float = (limitBounds.xMax - limitBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
-        var var63: Float = (cast(inf.props.customCentered, Bool) ? this.centerX : 0.0);
-        var21 += var63;
-        p.x = var21;
+        p.x = (limitBounds.xMax - limitBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int) + ((cast(inf.props.customCentered, Bool) ? this.centerX : 0.0));
         p.posChanged = true;
         p.y = (limitBounds.yMax - limitBounds.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int) + limitBounds.yMin;
         var bitmap: h2d.Bitmap;
@@ -2049,23 +2047,17 @@ class Lighthouse extends DynamicBiomeDisp {
         }
         if (inf.scaling.type != 0) {
             if (inf.scaling.type == 1) {
-                var21 = p.vwid;
+                var vwid: Float = p.vwid;
                 bitmap.posChanged = true;
-                bitmap.scaleX = ((limitBounds.xMax - limitBounds.xMin - var21) * p.scrollX + var21) / tile.width;
-                var21 = p.vhei;
+                bitmap.scaleX = ((limitBounds.xMax - limitBounds.xMin - vwid) * p.scrollX + vwid) / tile.width;
+                var vhei: Float = p.vhei;
                 bitmap.posChanged = true;
-                bitmap.scaleY = ((limitBounds.yMax - limitBounds.yMin - var21) * p.scrollY + var21) / tile.height;
+                bitmap.scaleY = ((limitBounds.yMax - limitBounds.yMin - vhei) * p.scrollY + vhei) / tile.height;
             }
             bitmap.posChanged = true;
-            var21 = bitmap.scaleX;
-            var var103: Null<Float> = (cast(inf.scaling.scaleX, Float) > 0.0 ? inf.scaling.scaleX : cast 1);
-            var21 *= cast(var103, Float);
-            bitmap.scaleX = var21;
+            bitmap.scaleX *= cast(((cast(inf.scaling.scaleX, Float) > 0.0 ? inf.scaling.scaleX : cast 1)), Float);
             bitmap.posChanged = true;
-            var21 = bitmap.scaleY;
-            var var112: Null<Float> = (cast(inf.scaling.scaleY, Float) > 0.0 ? inf.scaling.scaleY : cast 1);
-            var21 *= cast(var112, Float);
-            bitmap.scaleY = var21;
+            bitmap.scaleY *= cast(((cast(inf.scaling.scaleY, Float) > 0.0 ? inf.scaling.scaleY : cast 1)), Float);
         }
         if (inf.props.flipY == true) {
             tile.flipY();
@@ -2073,8 +2065,7 @@ class Lighthouse extends DynamicBiomeDisp {
         if (inf.props.flipX == true) {
             tile.flipX();
         }
-        var infBlendMode: Int = inf.blendMode;
-        switch (infBlendMode) {
+        switch ((inf.blendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 var36 = h2d.BlendMode.None;
             case 1:
@@ -2108,12 +2099,10 @@ class Lighthouse extends DynamicBiomeDisp {
             bitmapColor.w = (var137 >>> 24) / 255.0;
         }
         if (inf.props.alpha != null) {
-            var propsAlpha: Null<Float> = inf.props.alpha;
-            bitmap.alpha = cast(propsAlpha, Float);
+            bitmap.alpha = cast(inf.props.alpha, Float);
         }
         if (inf.reflected) {
-            var reflected2: Reflected = new Reflected(this.level.scroller.reflectFarY);
-            (cast bitmap.addShader(reflected2) : Reflected);
+            (cast bitmap.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
         }
         if (inf.isCloud) {
             if (this.cloudShader == null) {

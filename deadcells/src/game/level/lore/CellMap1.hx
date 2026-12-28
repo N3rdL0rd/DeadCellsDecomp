@@ -11,40 +11,8 @@ class CellMap1 extends LoreManager {
 
     public function new(l: pr.Level, r: Room) {
         super(l, r);
-        var level2: pr.Level = this.level;
-        var var12: tool.CPoint;
-        if (this._pile == null) {
-            var12 = super.getMarkerPoint("pile");
-            this._pile = var12;
-        } else {
-            var12 = this._pile;
-        }
-        var var19: Int = var12.cx + Std.random(2) * (Std.random(2) * 2 - 1);
-        var var22: tool.CPoint;
-        if (this._pile == null) {
-            var22 = super.getMarkerPoint("pile");
-            this._pile = var22;
-        } else {
-            var22 = this._pile;
-        }
-        new Rat(level2, var19, var22.cy);
-        var level3: pr.Level = this.level;
-        var var28: tool.CPoint;
-        if (this._pile == null) {
-            var28 = super.getMarkerPoint("pile");
-            this._pile = var28;
-        } else {
-            var28 = this._pile;
-        }
-        var var39: Int = var28.cx + Std.random(2) * (Std.random(2) * 2 - 1);
-        var var42: tool.CPoint;
-        if (this._pile == null) {
-            var42 = super.getMarkerPoint("pile");
-            this._pile = var42;
-        } else {
-            var42 = this._pile;
-        }
-        new Rat(level3, var39, var42.cy);
+        new Rat(this.level, (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cx + Std.random(2) * (Std.random(2) * 2 - 1), (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cy);
+        new Rat(this.level, (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cx + Std.random(2) * (Std.random(2) * 2 - 1), (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cy);
     }
 
     public function get_pile(): tool.CPoint {

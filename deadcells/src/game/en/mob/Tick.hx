@@ -213,38 +213,14 @@ class Tick extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = () -> {
-        var fx2: Fx = this._level.fx;
-        var sbFx2: HSpriteBatch = this.sbFx;
-        var var25: Float = this.cx + this.xr;
-        var var32: Float = this.cy + this.yr;
-        var dir2: Int = this.dir;
-        var castSpeed: Float = atk.getCastSpeed();
-        fx2.playDynamicAtlasAnim(sbFx2, DynamicLoadAtlas.FxTick, fxId, var25 * 24.0, var32 * 24.0, dir2, false, 90, 1.0, castSpeed);
+        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxTick, fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk.getCastSpeed());
         return;
     };
         atk.dynOnTouchEntity = (this_) -> {
-        var propsBump: Float;
-        var var14: Int;
-        var var27: Float;
-        var propsBump2: Float;
-        var var40: Float;
-        var var46: Float;
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
-        if (atk.hitResult != HitResult.Miss) {
-            var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; } = inf.props;
-            if (props2.bump != null) {
-                propsBump = cast(inf.props.bump, Float);
-                if (propsBump > 0.0) {
-                    if (this_ == null) {
-                        var14 = this.dir;
-                    } else {
-                        var27 = this.cx + this.xr;
-                        var14 = ((this_.cx + this_.xr) * 24.0 < var27 * 24.0 ? -1 : 1);
-                    }
-                    propsBump2 = cast(inf.props.bump, Float);
-                    var40 = var14 * propsBump2;
-                    var46 = -0.1 * cast(inf.props.bump, Float);
-                    this_.bump(var40, var46, null);
+        if (tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_).hitResult != HitResult.Miss) {
+            if (inf.props.bump != null) {
+                if (cast(inf.props.bump, Float) > 0.0) {
+                    this_.bump(((this_ == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (this_.cx + this_.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float) : Float), -0.1 * cast(inf.props.bump, Float), null);
                 }
             }
         }
@@ -257,12 +233,12 @@ class Tick extends en.Mob {
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + var11;
         }
-        var var9: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-        this.queueAttack(var9, false, null);
+        this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
         return;
     };
         }
     }
+
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);

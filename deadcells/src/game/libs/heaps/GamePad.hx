@@ -137,4 +137,16 @@ class GamePad {
     public dynamic function onDisable(pad: libs.heaps.GamePad): Void {
     }
 
+
+    extern public inline function stickValue(stick: Int, limit: Null<Float>): Float {
+        var requested: Float = limit == null ? -1.0 : libs.MLib.fclamp(cast(limit, Float), 0.0, 1.0);
+        return if (this.device != null) {
+            var index: Int = GamePad.MAPPING[stick];
+            var value: Float = index > -1 && index < this.device.values.length ? this.device.values[index] : 0.0;
+            var dead: Float = requested < 0.0 ? this.deadZone : requested;
+            -dead < value && value < dead ? 0.0 : value;
+        } else {
+            0.0;
+        }
+    }
 }

@@ -80,34 +80,19 @@ class RandomWeaponSpawner extends Entity {
     }
 
     public function spawnItem(inArmory: Bool): en.inter.ItemDrop {
-        var random2: Int = Std.random(999);
-        this.rseed = new Rand(this.baseSeed + random2);
-        var possibleWeapons: { var map(default, never): (((({ var id: String; }) -> tool.InventItem)) -> Array<Dynamic>); } = this.getPossibleWeapons();
-        var possibleItems: Array<Dynamic> = possibleWeapons.map((i) -> tool.InventItem.fromItem(i.id, null));
-        var decisionHelper: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast possibleItems : Array<Dynamic>));
-        var decisionHelperElementsCount: Int = decisionHelper.elementsCount;
-        for (var7 in 0...decisionHelperElementsCount) {
-            if (!decisionHelper.all[var7].out && !this.isUnique(decisionHelper.all[var7].item)) {
-                decisionHelper.all[var7].out = true;
-            }
-        }
-        var decisionHelperElementsCount2: Int = decisionHelper.elementsCount;
-        for (var58 in 0...decisionHelperElementsCount2) {
-            if (!decisionHelper.all[var58].out) {
-                var var67: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var67 = decisionHelper.all[var58];
-                decisionHelper.all[var58].item;
-                var rseed2: Rand;
-                rseed2 = this.rseed;
-                var var79: Float;
-                var79 = (rseed2.seed * 16807.0) % 2147483647.0;
-                rseed2.seed = var79;
-                var67.score += ((Std.int(var79) & 1073741823) : Int) % 10007 / 10007.0;
-            }
-        }
+        var rnd: Int = Std.random(999);
+        this.rseed = new Rand(this.baseSeed + rnd);
+        var possible: { var map: ({ id: String } -> tool.InventItem) -> Array<tool.InventItem>; } = this.getPossibleWeapons();
+        var decisionHelper: tool.DecisionHelper<tool.InventItem> = new tool.DecisionHelper<tool.InventItem>((possible.map((i) -> tool.InventItem.fromItem(i.id, null))));
+        decisionHelper.remove(function(element1) return !this.isUnique(element1));
+        decisionHelper.score(function(element2) {
+            element2;
+            var owner773 = this.rseed;
+            return owner773.rand();
+        });
         var itemToSpawn: tool.InventItem = decisionHelper.getBest();
         if (itemToSpawn != null) {
-            en.inter.RandomWeaponSpawner.lootGen.finalizeItem(itemToSpawn, null, false, null, null);
+            en.inter.RandomWeaponSpawner.lootGen.finalizeItem(itemToSpawn, null, (null : level.Room), null);
             this.applyQualities(itemToSpawn);
             var spawnedItem: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, itemToSpawn, true, inArmory);
             spawnedItem.init();

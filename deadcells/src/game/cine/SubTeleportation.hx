@@ -40,31 +40,13 @@ class SubTeleportation extends GameCinematic {
         var tang: Float = Math.atan2((t.cy + 0.5) * 24.0 - ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5), (t.cx + 0.5) * 24.0 - (hero.cx + hero.xr) * 24.0);
         if (hero.cy != teleporter.cy) {
             var teleporterCx: Int = teleporter.cx;
-            var var103: Int = (hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1));
+            var var103: Int = cast((hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int);
             hero.setPosCase(teleporterCx + var103, teleporter.cy, null, null);
         }
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
 
-        var var8: Int;
-        var var40: Int;
-        var var2: cine.SubTeleportation = this;
-        var var3: en.Hero = hero;
-        var var18: Float = (teleporter.cx + teleporter.xr) * 24.0;
-        if (hero == null) {
-            var8 = teleporter.dir;
-        } else {
-            var var25: Float = teleporter.cx + teleporter.xr;
-            var8 = ((hero.cx + hero.xr) * 24.0 < var25 * 24.0 ? -1 : 1);
-        }
-        var var37: Float = var18 + 15 * var8;
-        if (teleporter == null) {
-            var40 = hero.dir;
-        } else {
-            var var46: Float = hero.cx + hero.xr;
-            var40 = ((teleporter.cx + teleporter.xr) * 24.0 < var46 * 24.0 ? -1 : 1);
-        }
-        var2.heroWalkUntil(var3, var37, var40, () -> this.cm.signal(null));
+        this.heroWalkUntil(hero, (teleporter.cx + teleporter.xr) * 24.0 + 15 * cast((hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int), cast((teleporter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1)), Int), () -> this.cm.signal(null));
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -111,13 +93,7 @@ class SubTeleportation extends GameCinematic {
         pr.Game.ME.curLevel.fx.customMask(59537, 1.0, 0.0, 0.0, 1.0, null);
     }, 0, null);
         this.cm.__add(() -> {
-        var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
-        var var20: Float = hero.cx + hero.xr;
-        var var33: Float = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
-        var var39: Float = (t.cx + 0.5) * 24.0;
-        var var44: Int = (t.cy + 1) * 24;
-        var var47: Float = hero.hei * 0.5;
-        curLevelFx.entityTeleport(var20 * 24.0, var33, var39, var44 - var47, c);
+        pr.Game.ME.curLevel.fx.entityTeleport((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, (t.cx + 0.5) * 24.0, (t.cy + 1) * 24 - hero.hei * 0.5, c);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {

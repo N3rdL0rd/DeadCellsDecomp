@@ -272,7 +272,7 @@ class SecretRooms extends BiomeDisp {
             var levelSlib: SpriteLib = this.level.slib;
             var rngRandom: ((Int) -> Int) = this.rng.random;
             var zero: Int = 0;
-            if (zero < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= 0) {
+            if (zero < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= zero) {
                 throw "Unknown group " + "alcove";
             }
             var var37: ((Int) -> Int) = (rngRandom == null ? Std.random : rngRandom);
@@ -302,8 +302,7 @@ class SecretRooms extends BiomeDisp {
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
         var var158: Int = z.xmax - z.xmin;
-        var var162: Int = z.ymax - z.ymin;
-        for (var163 in 0...var162) {
+        for (var163 in 0...z.ymax - z.ymin) {
             for (var166 in 0...var158) {
                 var var170: Int = zXmin + var166 + (zYmin + var163) * lmap2.wid;
                 var decoGrid2: Array<Int> = lmap2.decoGrid;

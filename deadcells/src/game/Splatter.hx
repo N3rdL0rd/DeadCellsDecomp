@@ -182,14 +182,10 @@ class Splatter {
             var e1: Splatter;
             e1 = Splatter.create(var19, "bloodSplatter", var68, var76 + var77 * (d + Math.random() * var79), null);
             if (e1 != null) {
-                var var83: Float;
-                var83 = Math.random() * 6.28;
-                e1.spr.rotation = var83;
+                e1.spr.rotation = (Math.random() * 6.28 : Float);
                 var e1Spr: HSpriteBE;
                 e1Spr = e1.spr;
-                var var88: Float;
-                var88 = Math.random() * 0.5;
-                e1Spr.scaleX = e1Spr.scaleY = 1.0 + var88;
+                e1Spr.scaleX = e1Spr.scaleY = 1.0 + (Math.random() * 0.5 : Float);
                 var var92: Float;
                 var92 = Math.random() * 0.05;
                 if (!(var92 < 0.0)) {
@@ -198,7 +194,7 @@ class Splatter {
                     var var95: Float;
                     var95 = var92 * e1.cd.baseFps;
                     var var33: (Void -> Void);
-                    var33 = () -> e1.spr.visible = true;
+                    var33 = function(): Void { e1.spr.visible = true; };
                     var var100: Float;
                     var100 = Math.ffloor(var95 * 1000.0) / 1000.0;
                     var var34: CdInst;
@@ -244,14 +240,10 @@ class Splatter {
             var e2: Splatter;
             e2 = Splatter.create(e._level, "bloodDots", (e.cx + e.xr) * 24.0 + Math.cos(a) * d, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(a) * d, null);
             if (e2 != null) {
-                var var180: Float;
-                var180 = Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-                e2.spr.rotation = a + var180;
+                e2.spr.rotation = a + (Math.random() * 0.3 * (Std.random(2) * 2 - 1) : Float);
                 var e2Spr: HSpriteBE;
                 e2Spr = e2.spr;
-                var var187: Float;
-                var187 = Math.random() * 0.4;
-                e2Spr.scaleX = e2Spr.scaleY = 0.6 + var187;
+                e2Spr.scaleX = e2Spr.scaleY = 0.6 + (Math.random() * 0.4 : Float);
                 var var191: Float;
                 var191 = Math.random() * 0.25;
                 if (!(var191 < 0.0)) {
@@ -260,7 +252,7 @@ class Splatter {
                     var var196: Float;
                     var196 = var191 * e2.cd.baseFps;
                     var var197: (Void -> Void);
-                    var197 = () -> e2.spr.visible = true;
+                    var197 = function(): Void { e2.spr.visible = true; };
                     var var202: Float;
                     var202 = Math.ffloor(var196 * 1000.0) / 1000.0;
                     var var205: CdInst;

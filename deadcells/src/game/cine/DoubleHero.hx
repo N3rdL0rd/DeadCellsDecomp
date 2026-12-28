@@ -656,8 +656,97 @@ class DoubleHero extends GameCinematic {
         this.onResize();
     }
 
-    public function showLogo(): Void {        super.disableBars();        this.hero.applySkin(this.previousSkin);        var _tween: Tween = Main.ME.tw.create_(function(): Dynamic { return this.whiteFlash.alpha; }, function(_setV: Dynamic): Void { this.whiteFlash.alpha = cast(_setV, Float); }, null, 0.0, null, 200.0);        this.blackMask.alpha = 1.0;        var logoLib: SpriteLib = Assets.lib.get("atlas/titleScreen.atlas");        var logoSpr: HSprite = new HSprite(logoLib, "logo", 0, null);        var logoPivot: SpritePivot = logoSpr.pivot;        logoPivot.centerFactorX = 0.5;        logoPivot.centerFactorY = 0.5;        logoPivot.usingFactor = true;        logoPivot.isUndefined = false;        this.logo = logoSpr;        this.logo.smooth = true;        this.root.addChildAt(this.logo, 1);        this.onResize();        _tween = this.tw.create_(function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, 0, 1.0, null, 200.0);        _tween = this.tw.create_(function(): Dynamic { return this.logo.scaleX; }, function(_setV: Dynamic): Void { var arg0Logo: HSprite = this.logo; arg0Logo.posChanged = true; arg0Logo.scaleX = cast(_setV, Float); }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);        _tween = this.tw.create_(function(): Dynamic { return this.logo.scaleY; }, function(_setV: Dynamic): Void { var arg0Logo: HSprite = this.logo; arg0Logo.posChanged = true; arg0Logo.scaleY = cast(_setV, Float); }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);        this.delayer.addS(null, function(): Void {        var _tween2: Tween = this.tw.create_(function(): Dynamic { return this.logo.scaleX; }, function(_setV: Dynamic): Void { var arg0Logo: HSprite = this.logo; arg0Logo.posChanged = true; arg0Logo.scaleX = cast(_setV, Float); }, null, Main.ME.pixelScale * 0.5, null, 50.0);        _tween2 = this.tw.create_(function(): Dynamic { return this.logo.scaleY; }, function(_setV: Dynamic): Void { var arg0Logo: HSprite = this.logo; arg0Logo.posChanged = true; arg0Logo.scaleY = cast(_setV, Float); }, null, Main.ME.pixelScale * 0.5, null, 50.0);    }, 0.21);        this.delayer.addS(null, function(): Void {        var _tween3: Tween = this.tw.create_(function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, null, 0.0, null, 1300.0);        _tween3.onEnd = function() {        var cr: Credits = new Credits(EndRunKind.CollectorKilledByKing);        cr.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {        pr.Game.ME.user.endMainGame();        Main.ME.writeSave();        Main.ME.transition(null, () -> new TitleScreen(null), true, null, null);    });        };    }, 3.0);    }
-
+    public function showLogo(): Void {
+        super.disableBars();
+        this.hero.applySkin(this.previousSkin);
+        var _tween: Tween = Main.ME.tw.create_(function(): Dynamic {
+            return this.whiteFlash.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.whiteFlash.alpha = cast(_setV, Float);
+        }, null, 0.0, null, 200.0);
+        this.blackMask.alpha = 1.0;
+        var logoLib: SpriteLib = Assets.lib.get("atlas/titleScreen.atlas");
+        var frame: Null<Int> = 0;
+        var xr: Null<Float> = 0.5;
+        var yr: Null<Float> = 0.5;
+        var smooth: Null<Bool> = null;
+        var parent: h2d.Object<Dynamic> = null;
+        if (yr == null) {
+            yr = 0.0;
+        }
+        if (xr == null) {
+            xr = 0.0;
+        }
+        if (frame == null) {
+            frame = 0;
+        }
+        var logoSpr: HSprite = new HSprite(logoLib, "logo", frame, null);
+        if (parent != null) {
+            parent.addChild(logoSpr);
+        }
+        var logoPivot: SpritePivot = logoSpr.pivot;
+        logoPivot.centerFactorX = cast(xr, Float);
+        logoPivot.centerFactorY = cast(yr, Float);
+        logoPivot.usingFactor = true;
+        logoPivot.isUndefined = false;
+        if (smooth != null) {
+            logoSpr.smooth = smooth;
+        }
+        this.logo = logoSpr;
+        this.logo.smooth = true;
+        this.root.addChildAt(this.logo, 1);
+        this.onResize();
+        _tween = this.tw.create_(function(): Dynamic {
+            return this.logo.alpha;
+        }, function(_setV: Dynamic): Void {
+            this.logo.alpha = cast(_setV, Float);
+        }, 0, 1.0, null, 200.0);
+        _tween = this.tw.create_(function(): Dynamic {
+            return this.logo.scaleX;
+        }, function(_setV: Dynamic): Void {
+            var arg0Logo: HSprite = this.logo;
+            arg0Logo.posChanged = true;
+            arg0Logo.scaleX = cast(_setV, Float);
+        }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
+        _tween = this.tw.create_(function(): Dynamic {
+            return this.logo.scaleY;
+        }, function(_setV: Dynamic): Void {
+            var arg0Logo: HSprite = this.logo;
+            arg0Logo.posChanged = true;
+            arg0Logo.scaleY = cast(_setV, Float);
+        }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
+        this.delayer.addS(null, function(): Void {
+            var _tween2: Tween = this.tw.create_(function(): Dynamic {
+                return this.logo.scaleX;
+            }, function(_setV: Dynamic): Void {
+                var arg0Logo: HSprite = this.logo;
+                arg0Logo.posChanged = true;
+                arg0Logo.scaleX = cast(_setV, Float);
+            }, null, Main.ME.pixelScale * 0.5, null, 50.0);
+            _tween2 = this.tw.create_(function(): Dynamic {
+                return this.logo.scaleY;
+            }, function(_setV: Dynamic): Void {
+                var arg0Logo: HSprite = this.logo;
+                arg0Logo.posChanged = true;
+                arg0Logo.scaleY = cast(_setV, Float);
+            }, null, Main.ME.pixelScale * 0.5, null, 50.0);
+        }, 0.21);
+        this.delayer.addS(null, function(): Void {
+            var _tween3: Tween = this.tw.create_(function(): Dynamic {
+                return this.logo.alpha;
+            }, function(_setV: Dynamic): Void {
+                this.logo.alpha = cast(_setV, Float);
+            }, null, 0.0, null, 1300.0);
+            _tween3.onEnd = function() {
+                var cr: Credits = new Credits(EndRunKind.CollectorKilledByKing);
+                cr.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {
+                    pr.Game.ME.user.endMainGame();
+                    Main.ME.writeSave();
+                    Main.ME.transition(null, () -> new TitleScreen(null), (null : Null<Bool>), null, null);
+                });
+            };
+        }, 3.0);
+    }
     public override function onResize(): Void {
         super.onResize();
         if (this.whiteFlash != null) {
