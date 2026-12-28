@@ -542,29 +542,23 @@ class Golem extends en.Mob {
         for (i in 0...n) {
             var assetsFxEnemy: SpriteLib;
             assetsFxEnemy = Assets.fxEnemy;
-            if (0 < 0 || !assetsFxEnemy.groups.exists("golemOrgue") || (assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length <= 0) {
+            var rtChooser:Int->Int = null;
+            var rtParent:Null<h2d.Object<Dynamic>> = null;
+            var rtFirst = 0;
+            if (rtFirst < 0 || !assetsFxEnemy.groups.exists("golemOrgue") || (assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length <= rtFirst) {
                 throw "Unknown group " + "golemOrgue";
             }
             var var22: ((Int) -> Int);
-            var22 = (null == null ? Std.random : null);
-            var groups2: haxe.ds.StringMap<LibGroup>;
-            groups2 = assetsFxEnemy.groups;
-            var get2: LibGroup;
-            get2 = assetsFxEnemy.groups.get("golemOrgue");
-            var frames2: Array<Dynamic>;
-            frames2 = get2.frames;
-            var var13: Int;
-            var13 = get2.frames.length;
-            var13 = var22(get2.frames.length);
-            var var23: Null<Int>;
-            var23 = var13;
+            var22 = (rtChooser == null ? Std.random : rtChooser);
+            var var23: Null<Int> = var22((assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length);
+            var rtSmooth:Null<Bool> = null;
             if (var23 == null) {
                 var23 = 0;
             }
             var e: HSprite;
             e = new HSprite(assetsFxEnemy, "golemOrgue", var23);
-            if (null != null) {
-                null.addChild(e);
+            if (rtParent != null) {
+                rtParent.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -572,8 +566,8 @@ class Golem extends en.Mob {
             ePivot.centerFactorY = 0.0;
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (rtSmooth != null) {
+                e.smooth = rtSmooth;
             }
             var ePivot2: SpritePivot;
             ePivot2 = e.pivot;

@@ -63,14 +63,13 @@ class UIDlc extends Process {
         } else {
             var36 = hxd.Window.getInstance().get_width();
         }
-        this.mask.width = Std.int(var36);
+        this.mask.width = Std.int((var36:Float));
         this.fMenu.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
         var wid: Int = Std.int(this.get_pixelScale() * 220.0);
         var hei: Int = Std.int(this.get_pixelScale() * 220.0);
         this.dlcs = ([] : Array<DLCWindow>);
-        var dlcIds: Array<Dynamic> = Type.allEnums(tool.DLCId);
-        var dlcIdsLength: Int = dlcIds.length;
-        for (i in 0...dlcIdsLength) {
+        var dlcIds: Array<tool.DLCId> = Type.allEnums(tool.DLCId);
+        for (i in 0...dlcIds.length) {
             dlcId = dlcIds[i];
             if (!tool.DLC.dlcIsPressHidden(tool.DLC.getCdbIdFromEnum(dlcId))) {
                 sw = new DLCWindow(this, wid, hei, dlcId);
@@ -85,14 +84,15 @@ class UIDlc extends Process {
         this.mask.addChild(this.boxScroller);
         var var56: Null<Float> = 0.5;
         var var57: Null<Float> = 0.5;
-        var mask2: h2d.Mask = this.mask;
+        var zzSmooth0: Null<Bool> = null;
+        var mask2: h2d.Object<Dynamic> = this.mask;
         if (var57 == null) {
             var57 = 0.0;
         }
         if (var56 == null) {
             var56 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
         if (mask2 != null) {
             mask2.addChild(hSprite);
         }
@@ -101,7 +101,6 @@ class UIDlc extends Process {
         pivot2.centerFactorY = cast(var57, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -121,7 +120,7 @@ class UIDlc extends Process {
         var outerWidth: Int;
         var maskWidth: Int;
         var var163: Int;
-        
+
         var var40: ((Float) -> Void);
         if (this.controller != null) {
             var arg0Controller: tool.Controller.ControllerAccess = this.controller;
@@ -183,9 +182,9 @@ class UIDlc extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            
-            
-            
+
+
+
 
             var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sliderScroller.x; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
@@ -203,24 +202,22 @@ class UIDlc extends Process {
         fb2.y = y2 - var153;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
-        var fbY: Float = this.fb.y;
-        var var167: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+
+
+
+
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    }, null, fbY + var167, TType.TBurnIn, 150.0);
+    }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        
+
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
+
+
+
 
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };

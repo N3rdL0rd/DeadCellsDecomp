@@ -138,7 +138,7 @@ class Minimoth extends en.Mob {
             this.spr.get_anim().play("atk", null, null);
         };
         this.wave.dynOnAnnounce = function(): Void { this.lookAt(this.aTarget); };
-        var shockDir: Array<Int> = [0];
+        var shockDir: Int = 0;
         var shockWaveHit: ((Float, Float) -> Void) = (this_, x) -> {
         var e: tool.Team.TeamIterator;
         var var42: Float;
@@ -218,21 +218,17 @@ class Minimoth extends en.Mob {
         var var283: en.mob.Minimoth;
         var cy7: Int;
         this.wave.playReleaseSfx(null, null);
-        var var9: Array<Int> = shockDir;
-        var var41: en.mob.Minimoth = this;
-        var9[0] = var41.dir;
-        this._level.fx.playEnmAnim("exportFxBehe/fxBeheAtkB", (this.cx + this.xr) * 24.0 + shockDir[0] * 45, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 7.0, shockDir[0], null, null, null);
-        this._level.fx.dispLine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (shockDir[0] == 1 ? 0.85 : 2.29), 96.0);
-        var var127: Int = Std.int(cast(inf.props.range, Int) + cast(inf.props.distance, Float));
-        for (d in 1...var127) {
-            cx = this.cx + d * shockDir[0];
+        shockDir = this.dir;
+        this._level.fx.playEnmAnim("exportFxBehe/fxBeheAtkB", (this.cx + this.xr) * 24.0 + shockDir * 45, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 7.0, shockDir, null, null, null);
+        this._level.fx.dispLine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (shockDir == 1 ? 0.85 : 2.29), 96.0);
+        for (d in 1...Std.int(cast(inf.props.range, Int) + cast(inf.props.distance, Float))) {
+            cx = this.cx + d * shockDir;
             if (this._level == null) {
                 var30 = null;
             } else {
                 var30 = this._level.map;
             }
             var138 = this;
-            cy2 = var138.cy;
             var141 = var138.cy + 1;
             if (var30.hasColl(cx, var141)) {
                 if (this._level == null) {
@@ -249,27 +245,22 @@ class Minimoth extends en.Mob {
                 break;
             }
             var178 = this;
-            wave2 = var178.wave;
             waveDelayer = var178.wave.delayer;
             var37 = shockWaveHit;
             var180 = cx;
-            var185 = this;
-            var186 = var185._level;
-            map2 = var185._level.map;
-            var188 = this;
-            cy4 = var188.cy;
-            waveDelayer.addS(null, () -> __anon_28314(__ClosureCtx_12071.Ctx(var37, (var180 + 0.5) * 24.0, (map2.getGroundY(cx, var188.cy) + 1) * 24)), d * 0.05);
+            var rtHit = var37;
+            var rtHitX:Float = (var180 + 0.5) * 24.0;
+            var rtHitY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
+            waveDelayer.addS(null, function():Void { rtHit(rtHitX,rtHitY); }, d * 0.05);
         }
-        var var210: Int = Std.int(cast(inf.props.range, Int) + cast(inf.props.distance, Float));
-        for (d in 1...var210) {
-            cx = this.cx - d * shockDir[0];
+        for (d in 1...Std.int(cast(inf.props.range, Int) + cast(inf.props.distance, Float))) {
+            cx = this.cx - d * shockDir;
             if (this._level == null) {
                 var223 = null;
             } else {
                 var223 = this._level.map;
             }
             var226 = this;
-            cy5 = var226.cy;
             var229 = var226.cy + 1;
             if (var223.hasColl(cx, var229)) {
                 if (this._level == null) {
@@ -286,16 +277,13 @@ class Minimoth extends en.Mob {
                 break;
             }
             var271 = this;
-            wave3 = var271.wave;
             waveDelayer2 = var271.wave.delayer;
             var274 = shockWaveHit;
             var275 = cx;
-            var280 = this;
-            var281 = var280._level;
-            map3 = var280._level.map;
-            var283 = this;
-            cy7 = var283.cy;
-            waveDelayer2.addS(null, () -> __anon_28315(__ClosureCtx_12071.Ctx(var274, (var275 + 0.5) * 24.0, (map3.getGroundY(cx, var283.cy) + 1) * 24)), d * 0.05);
+            var rtHit = var274;
+            var rtHitX:Float = (var275 + 0.5) * 24.0;
+            var rtHitY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
+            waveDelayer2.addS(null, function():Void { rtHit(rtHitX,rtHitY); }, d * 0.05);
         }
         return;
     };
@@ -304,7 +292,7 @@ class Minimoth extends en.Mob {
         this.roll.dynOnExecute = function(_arg: Float) {
         var cdInst: tool.Cooldown.CdInst;
         var arg0ATarget: Entity = this.aTarget;
-        var var4: Int = (arg0ATarget == null ? this.dir : ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var var4: Int = (arg0ATarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0ATarget.cx + arg0ATarget.xr) * 24.0 ? -1 : 1));
         var var43: Int = (-var4 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var43) {
             this.onDirChange(var43);

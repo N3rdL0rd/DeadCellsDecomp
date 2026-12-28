@@ -205,28 +205,8 @@ class AnchorGuy extends en.Mob {
                 var var55: LevelMap;
                 var var57: Int;
                 var var58: Int;
-                if (cx2 < 0 || cx2 >= var30.wid || var32 < 0 || var32 >= var30.hei || var30.collisions[cx2 + var32 * var30.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var8: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var55 = null;
-                            } else {
-                                var55 = this._level.map;
-                            }
-                            var57 = this.cx;
-                            var58 = this.cy;
-                            var18 = var57 >= 0 && var57 < var55.wid && var58 >= 0 && var58 < var55.hei && var55.collisions[var57 + var58 * var55.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((cx2 >= 0 && cx2 < var30.wid && var32 >= 0 && var32 < var30.hei ? var30.collisions[cx2 + var32 * var30.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -1564,28 +1544,8 @@ class AnchorGuy extends en.Mob {
                 var var53: LevelMap;
                 var var55: Int;
                 var var56: Int;
-                if (cx2 < 0 || cx2 >= var28.wid || var30 < 0 || var30 >= var28.hei || var28.collisions[cx2 + var30 * var28.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var8: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var53 = null;
-                            } else {
-                                var53 = this._level.map;
-                            }
-                            var55 = this.cx;
-                            var56 = this.cy;
-                            var18 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((cx2 >= 0 && cx2 < var28.wid && var30 >= 0 && var30 < var28.hei ? var28.collisions[cx2 + var30 * var28.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {

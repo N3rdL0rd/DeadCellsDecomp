@@ -102,99 +102,57 @@ class TeslaCoil extends en.active.Turret {
             var var68: tool.Team = this._team;
             var8 = var68.opponentMobsIterator.reset(var68);
         }
-        while (true) {
-            var team2: tool.Team = var8.team;
-            if (var8.team.opposingTeams == null) {
-                break;
-            }
-            var team3: tool.Team = var8.team;
-            if (var8.teamIdx >= var8.team.opposingTeams.length) {
-                break;
-            }
-            var team4: tool.Team = var8.team;
-            if (var8.team.opposingTeams[var8.teamIdx] == null) {
-                break;
-            }
-            var team5: tool.Team = var8.team;
-            if (var8.memberIdx >= var8.team.opposingTeams[var8.teamIdx].asMobs.length) {
-                break;
-            }
+        while (var8.team.opposingTeams != null && var8.teamIdx < var8.team.opposingTeams.length && var8.team.opposingTeams[var8.teamIdx] != null && var8.memberIdx < var8.team.opposingTeams[var8.teamIdx].asMobs.length) {
             var e: en.Mob;
             e = var8.next();
-            var cx3: Int = this.cx;
-            var var95: Int = e.cx - this.cx;
-            var cy2: Int = this.cy;
             var exists2: Bool;
-            exists2 = this.activeCells.exists(Const.coordId(var95, e.cy - this.cy));
+            exists2 = this.activeCells.exists(Const.coordId(e.cx - this.cx, e.cy - this.cy));
             var var134: Bool;
             if (exists2 && e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
+                var var104:Bool = false;
+                var var14:Null<Int> = null;
+                var roundtripReceiver:Entity = this;
                 var var20: Bool;
-                if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                    var20 = false;
-                } else {
+                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     var var18: LevelMap = (this._level == null ? null : this._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
                     if (eCx >= 0 && eCx < var18.wid && eCy >= 0 && eCy < var18.hei) {
-                        var wid2: Int;
-                        wid2 = var18.wid;
                         var20 = var18.collisions[eCx + eCy * var18.wid] & 1 != 0;
                     } else {
                         var20 = true;
                     }
+                } else {
+                    var20 = false;
                 }
                 if (var20) {
-                    var eCx2: Int;
-                    eCx2 = e.cx;
                     var var124: Int;
                     var124 = e.cx - 1;
-                    var eCy2: Int;
-                    eCy2 = e.cy;
-                    var134 = super.sightCheckCase(var124, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
+                    var134 = super.sightCheckCase(var124, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var cx4: Int;
-                    cx4 = this.cx;
                     var cx2: Float;
                     cx2 = this.cx;
-                    var xr2: Float;
-                    xr2 = this.xr;
                     var var141: Int;
                     var141 = Std.int((cx2 + this.xr) * 24.0 / 24.0);
-                    var cy3: Int;
-                    cy3 = this.cy;
                     var cy4: Float;
                     cy4 = this.cy;
-                    var yr2: Float;
-                    yr2 = this.yr;
                     var var146: Float;
                     var146 = (cy4 + this.yr) * 24.0;
-                    var hei2: Float;
-                    hei2 = this.hei;
                     var var152: Int;
                     var152 = Std.int((var146 - this.hei * 0.5) / 24.0);
-                    var eCx3: Int;
-                    eCx3 = e.cx;
                     var eCx4: Float;
                     eCx4 = e.cx;
-                    var eXr: Float;
-                    eXr = e.xr;
                     var var161: Int;
                     var161 = Std.int((eCx4 + e.xr) * 24.0 / 24.0);
-                    var eCy3: Int;
-                    eCy3 = e.cy;
                     var eCy4: Float;
                     eCy4 = e.cy;
-                    var eYr: Float;
-                    eYr = e.yr;
                     var var166: Float;
                     var166 = (eCy4 + e.yr) * 24.0;
-                    var eHei: Float;
-                    eHei = e.hei;
                     var var172: Int;
                     var172 = Std.int((var166 - e.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (var14 != null) {
                         var var173: Int;
                         var173 = var141;
                         var var35: Int;
@@ -203,61 +161,21 @@ class TeslaCoil extends en.active.Turret {
                         var36 = var161;
                         var var37: Int;
                         var37 = var172;
-                        var var175: LevelMap = (this._level == null ? null : this._level.map);
+                        var var175: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var22: LevelMap;
                         var var43: Bool;
-                        if (var141 >= 0 && var141 < var175.wid && var152 >= 0 && var152 < var175.hei) {
-                            var var194: Bool;
-                            if (var141 >= 0 && var141 < var175.wid && var152 >= 0 && var152 < var175.hei) {
-                                var wid3: Int;
-                                wid3 = var175.wid;
-                                var194 = var175.collisions[var141 + var152 * var175.wid] & 1 != 0;
-                            } else {
-                                var194 = true;
-                            }
-                            if (var194) {
-                                var wid5: Int;
-                                wid5 = var175.wid;
-                                if (var175.collisions[var141 + var152 * var175.wid] & 4 == 0) {
-                                    if (false) {
-                                        if (this._level == null) {
-                                            var22 = null;
-                                        } else {
-                                            var22 = this._level.map;
-                                        }
-                                        if (var141 >= 0 && var141 < var22.wid && var152 >= 0 && var152 < var22.hei) {
-                                            if (var22.collisions[var141 + var152 * var22.wid] & 8 != 0) {
-                                                if (var22.hasColl(var141, var152 + 1)) {
-                                                    var43 = var141 >= 0 && var141 < var22.wid && var152 - 1 >= 0 && var152 - 1 < var22.hei && var22.collisions[var141 + (var152 - 1) * var22.wid] & 512 != 0;
-                                                } else {
-                                                    var43 = true;
-                                                }
-                                            } else {
-                                                var43 = false;
-                                            }
-                                        } else {
-                                            var43 = false;
-                                        }
-                                    } else {
-                                        var43 = false;
-                                    }
-                                } else {
-                                    var43 = true;
-                                }
-                            } else {
-                                var43 = true;
-                            }
-                        } else {
-                            if (false) {
-                                if (this._level == null) {
+                        if (!(var141 >= 0 && var141 < var175.wid && var152 >= 0 && var152 < var175.hei) || (var141 >= 0 && var141 < var175.wid && var152 >= 0 && var152 < var175.hei ? var175.collisions[var141 + var152 * var175.wid] & 1 != 0 : true) && var175.collisions[var141 + var152 * var175.wid] & 4 == 0) {
+                            if (var104) {
+                                if ((this : Entity)._level == null) {
                                     var22 = null;
                                 } else {
-                                    var22 = this._level.map;
+                                    var22 = (this : Entity)._level.map;
                                 }
                                 if (var141 >= 0 && var141 < var22.wid && var152 >= 0 && var152 < var22.hei) {
                                     if (var22.collisions[var141 + var152 * var22.wid] & 8 != 0) {
                                         if (var22.hasColl(var141, var152 + 1)) {
-                                            var43 = var141 >= 0 && var141 < var22.wid && var152 - 1 >= 0 && var152 - 1 < var22.hei && var22.collisions[var141 + (var152 - 1) * var22.wid] & 512 != 0;
+                                            var roundtripIndex = var152 - 1;
+                                            var43 = var141 >= 0 && var141 < var22.wid && roundtripIndex >= 0 && roundtripIndex < var22.hei && var22.collisions[var141 + (roundtripIndex) * var22.wid] & 512 != 0;
                                         } else {
                                             var43 = true;
                                         }
@@ -270,14 +188,14 @@ class TeslaCoil extends en.active.Turret {
                             } else {
                                 var43 = false;
                             }
+                        } else {
+                            var43 = true;
                         }
                         var var45: Bool;
                         if (!var43) {
-                            var var261: LevelMap = (this._level == null ? null : this._level.map);
+                            var var261: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var var263: Int;
-                            var263 = cast(null, Int);
-                            var wid6: Int;
-                            wid6 = var261.wid;
+                            var263 = cast(var14, Int);
                             var var266: Int;
                             var266 = var141 + var152 * var261.wid;
                             if (var266 >= var261.fastSpots.length) {
@@ -292,61 +210,21 @@ class TeslaCoil extends en.active.Turret {
                         }
                         var var390: Bool;
                         if (var45) {
-                            var var280: LevelMap = (this._level == null ? null : this._level.map);
+                            var var280: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var var41: LevelMap;
                             var var47: Bool;
-                            if (var161 >= 0 && var161 < var280.wid && var172 >= 0 && var172 < var280.hei) {
-                                var var302: Bool;
-                                if (var161 >= 0 && var161 < var280.wid && var172 >= 0 && var172 < var280.hei) {
-                                    var wid7: Int;
-                                    wid7 = var280.wid;
-                                    var302 = var280.collisions[var161 + var172 * var280.wid] & 1 != 0;
-                                } else {
-                                    var302 = true;
-                                }
-                                if (var302) {
-                                    var wid8: Int;
-                                    wid8 = var280.wid;
-                                    if (var280.collisions[var161 + var172 * var280.wid] & 4 == 0) {
-                                        if (false) {
-                                            if (this._level == null) {
-                                                var41 = null;
-                                            } else {
-                                                var41 = this._level.map;
-                                            }
-                                            if (var161 >= 0 && var161 < var41.wid && var172 >= 0 && var172 < var41.hei) {
-                                                if (var41.collisions[var161 + var172 * var41.wid] & 8 != 0) {
-                                                    if (var41.hasColl(var161, var172 + 1)) {
-                                                        var47 = var161 >= 0 && var161 < var41.wid && var172 - 1 >= 0 && var172 - 1 < var41.hei && var41.collisions[var161 + (var172 - 1) * var41.wid] & 512 != 0;
-                                                    } else {
-                                                        var47 = true;
-                                                    }
-                                                } else {
-                                                    var47 = false;
-                                                }
-                                            } else {
-                                                var47 = false;
-                                            }
-                                        } else {
-                                            var47 = false;
-                                        }
-                                    } else {
-                                        var47 = true;
-                                    }
-                                } else {
-                                    var47 = true;
-                                }
-                            } else {
-                                if (false) {
-                                    if (this._level == null) {
+                            if (!(var161 >= 0 && var161 < var280.wid && var172 >= 0 && var172 < var280.hei) || (var161 >= 0 && var161 < var280.wid && var172 >= 0 && var172 < var280.hei ? var280.collisions[var161 + var172 * var280.wid] & 1 != 0 : true) && var280.collisions[var161 + var172 * var280.wid] & 4 == 0) {
+                                if (var104) {
+                                    if ((this : Entity)._level == null) {
                                         var41 = null;
                                     } else {
-                                        var41 = this._level.map;
+                                        var41 = (this : Entity)._level.map;
                                     }
                                     if (var161 >= 0 && var161 < var41.wid && var172 >= 0 && var172 < var41.hei) {
                                         if (var41.collisions[var161 + var172 * var41.wid] & 8 != 0) {
                                             if (var41.hasColl(var161, var172 + 1)) {
-                                                var47 = var161 >= 0 && var161 < var41.wid && var172 - 1 >= 0 && var172 - 1 < var41.hei && var41.collisions[var161 + (var172 - 1) * var41.wid] & 512 != 0;
+                                                var roundtripIndex = var172 - 1;
+                                                var47 = var161 >= 0 && var161 < var41.wid && roundtripIndex >= 0 && roundtripIndex < var41.hei && var41.collisions[var161 + (roundtripIndex) * var41.wid] & 512 != 0;
                                             } else {
                                                 var47 = true;
                                             }
@@ -359,14 +237,14 @@ class TeslaCoil extends en.active.Turret {
                                 } else {
                                     var47 = false;
                                 }
+                            } else {
+                                var47 = true;
                             }
                             var var48: Bool;
                             if (!var47) {
-                                var var371: LevelMap = (this._level == null ? null : this._level.map);
+                                var var371: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                 var var373: Int;
-                                var373 = cast(null, Int);
-                                var wid9: Int;
-                                wid9 = var371.wid;
+                                var373 = cast(var14, Int);
                                 var var376: Int;
                                 var376 = var161 + var172 * var371.wid;
                                 if (var376 >= var371.fastSpots.length) {
@@ -396,7 +274,7 @@ class TeslaCoil extends en.active.Turret {
                             var398 = (var394 < 0 ? -var394 : var394);
                             var var399: Bool;
                             var399 = var396 > var398;
-                            if (var396 > var398) {
+                            if (var399) {
                                 var173 = var152;
                                 var35 = var141;
                                 var36 = var172;
@@ -428,64 +306,22 @@ class TeslaCoil extends en.active.Turret {
                             var var410: Bool;
                             var410 = true;
                             if (var399) {
-                                var var55: Int;
-                                var55 = var36 + 1;
-                                for (var411 in var173...var55) {
-                                    var var413: LevelMap = (this._level == null ? null : this._level.map);
+                                for (var411 in var173...(var36 + 1)) {
+                                    var var413: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var446: LevelMap;
                                     var var61: Bool;
-                                    if (var52 >= 0 && var52 < var413.wid && var411 >= 0 && var411 < var413.hei) {
-                                        var var432: Bool;
-                                        if (var52 >= 0 && var52 < var413.wid && var411 >= 0 && var411 < var413.hei) {
-                                            var wid4: Int;
-                                            wid4 = var413.wid;
-                                            var432 = var413.collisions[var52 + var411 * var413.wid] & 1 != 0;
-                                        } else {
-                                            var432 = true;
-                                        }
-                                        if (var432) {
-                                            var wid10: Int;
-                                            wid10 = var413.wid;
-                                            if (var413.collisions[var52 + var411 * var413.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (this._level == null) {
-                                                        var446 = null;
-                                                    } else {
-                                                        var446 = this._level.map;
-                                                    }
-                                                    if (var52 >= 0 && var52 < var446.wid && var411 >= 0 && var411 < var446.hei) {
-                                                        if (var446.collisions[var52 + var411 * var446.wid] & 8 != 0) {
-                                                            if (var446.hasColl(var52, var411 + 1)) {
-                                                                var61 = var52 >= 0 && var52 < var446.wid && var411 - 1 >= 0 && var411 - 1 < var446.hei && var446.collisions[var52 + (var411 - 1) * var446.wid] & 512 != 0;
-                                                            } else {
-                                                                var61 = true;
-                                                            }
-                                                        } else {
-                                                            var61 = false;
-                                                        }
-                                                    } else {
-                                                        var61 = false;
-                                                    }
-                                                } else {
-                                                    var61 = false;
-                                                }
-                                            } else {
-                                                var61 = true;
-                                            }
-                                        } else {
-                                            var61 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (this._level == null) {
+                                    if (!(var52 >= 0 && var52 < var413.wid && var411 >= 0 && var411 < var413.hei) || (var52 >= 0 && var52 < var413.wid && var411 >= 0 && var411 < var413.hei ? var413.collisions[var52 + var411 * var413.wid] & 1 != 0 : true) && var413.collisions[var52 + var411 * var413.wid] & 4 == 0) {
+                                        if (var104) {
+                                            if (roundtripReceiver._level == null) {
                                                 var446 = null;
                                             } else {
-                                                var446 = this._level.map;
+                                                var446 = roundtripReceiver._level.map;
                                             }
                                             if (var52 >= 0 && var52 < var446.wid && var411 >= 0 && var411 < var446.hei) {
                                                 if (var446.collisions[var52 + var411 * var446.wid] & 8 != 0) {
                                                     if (var446.hasColl(var52, var411 + 1)) {
-                                                        var61 = var52 >= 0 && var52 < var446.wid && var411 - 1 >= 0 && var411 - 1 < var446.hei && var446.collisions[var52 + (var411 - 1) * var446.wid] & 512 != 0;
+                                                        var roundtripIndex = var411 - 1;
+                                                        var61 = var52 >= 0 && var52 < var446.wid && roundtripIndex >= 0 && roundtripIndex < var446.hei && var446.collisions[var52 + (roundtripIndex) * var446.wid] & 512 != 0;
                                                     } else {
                                                         var61 = true;
                                                     }
@@ -498,14 +334,14 @@ class TeslaCoil extends en.active.Turret {
                                         } else {
                                             var61 = false;
                                         }
+                                    } else {
+                                        var61 = true;
                                     }
                                     var var63: Bool;
                                     if (!var61) {
-                                        var var500: LevelMap = (this._level == null ? null : this._level.map);
+                                        var var500: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                         var var502: Int;
-                                        var502 = cast(null, Int);
-                                        var wid11: Int;
-                                        wid11 = var500.wid;
+                                        var502 = cast(var14, Int);
                                         var var505: Int;
                                         var505 = var52 + var411 * var500.wid;
                                         if (var505 >= var500.fastSpots.length) {
@@ -531,64 +367,22 @@ class TeslaCoil extends en.active.Turret {
                                     }
                                 }
                             } else {
-                                var var526: Int;
-                                var526 = var36 + 1;
-                                for (var527 in var173...var526) {
-                                    var var529: LevelMap = (this._level == null ? null : this._level.map);
+                                for (var527 in var173...(var36 + 1)) {
+                                    var var529: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var565: LevelMap;
                                     var var620: Bool;
-                                    if (var527 >= 0 && var527 < var529.wid && var52 >= 0 && var52 < var529.hei) {
-                                        var var551: Bool;
-                                        if (var527 >= 0 && var527 < var529.wid && var52 >= 0 && var52 < var529.hei) {
-                                            var wid12: Int;
-                                            wid12 = var529.wid;
-                                            var551 = var529.collisions[var527 + var52 * var529.wid] & 1 != 0;
-                                        } else {
-                                            var551 = true;
-                                        }
-                                        if (var551) {
-                                            var wid13: Int;
-                                            wid13 = var529.wid;
-                                            if (var529.collisions[var527 + var52 * var529.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (this._level == null) {
-                                                        var565 = null;
-                                                    } else {
-                                                        var565 = this._level.map;
-                                                    }
-                                                    if (var527 >= 0 && var527 < var565.wid && var52 >= 0 && var52 < var565.hei) {
-                                                        if (var565.collisions[var527 + var52 * var565.wid] & 8 != 0) {
-                                                            if (var565.hasColl(var527, var52 + 1)) {
-                                                                var620 = var527 >= 0 && var527 < var565.wid && var52 - 1 >= 0 && var52 - 1 < var565.hei && var565.collisions[var527 + (var52 - 1) * var565.wid] & 512 != 0;
-                                                            } else {
-                                                                var620 = true;
-                                                            }
-                                                        } else {
-                                                            var620 = false;
-                                                        }
-                                                    } else {
-                                                        var620 = false;
-                                                    }
-                                                } else {
-                                                    var620 = false;
-                                                }
-                                            } else {
-                                                var620 = true;
-                                            }
-                                        } else {
-                                            var620 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (this._level == null) {
+                                    if (!(var527 >= 0 && var527 < var529.wid && var52 >= 0 && var52 < var529.hei) || (var527 >= 0 && var527 < var529.wid && var52 >= 0 && var52 < var529.hei ? var529.collisions[var527 + var52 * var529.wid] & 1 != 0 : true) && var529.collisions[var527 + var52 * var529.wid] & 4 == 0) {
+                                        if (var104) {
+                                            if (roundtripReceiver._level == null) {
                                                 var565 = null;
                                             } else {
-                                                var565 = this._level.map;
+                                                var565 = roundtripReceiver._level.map;
                                             }
                                             if (var527 >= 0 && var527 < var565.wid && var52 >= 0 && var52 < var565.hei) {
                                                 if (var565.collisions[var527 + var52 * var565.wid] & 8 != 0) {
                                                     if (var565.hasColl(var527, var52 + 1)) {
-                                                        var620 = var527 >= 0 && var527 < var565.wid && var52 - 1 >= 0 && var52 - 1 < var565.hei && var565.collisions[var527 + (var52 - 1) * var565.wid] & 512 != 0;
+                                                        var roundtripIndex = var52 - 1;
+                                                        var620 = var527 >= 0 && var527 < var565.wid && roundtripIndex >= 0 && roundtripIndex < var565.hei && var565.collisions[var527 + (roundtripIndex) * var565.wid] & 512 != 0;
                                                     } else {
                                                         var620 = true;
                                                     }
@@ -601,14 +395,14 @@ class TeslaCoil extends en.active.Turret {
                                         } else {
                                             var620 = false;
                                         }
+                                    } else {
+                                        var620 = true;
                                     }
                                     var var630: Bool;
                                     if (!var620) {
-                                        var var622: LevelMap = (this._level == null ? null : this._level.map);
+                                        var var622: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                         var var624: Int;
-                                        var624 = cast(null, Int);
-                                        var wid14: Int;
-                                        wid14 = var622.wid;
+                                        var624 = cast(var14, Int);
                                         var var627: Int;
                                         var627 = var527 + var52 * var622.wid;
                                         if (var627 >= var622.fastSpots.length) {
@@ -645,8 +439,10 @@ class TeslaCoil extends en.active.Turret {
                         var649 = var161;
                         var var650: Int;
                         var650 = var172;
-                        var var64: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                        if (var64(var141, var152) && var64(var161, var172)) {
+                        var var64: ((Int, Int) -> Bool) = (var104 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                        if (!(var64(var141, var152) && var64(var161, var172))) {
+                            var134 = false;
+                        } else {
                             var var654: Int;
                             var654 = var172 - var152;
                             var var655: Int;
@@ -657,7 +453,7 @@ class TeslaCoil extends en.active.Turret {
                             var659 = (var655 < 0 ? -var655 : var655);
                             var var660: Bool;
                             var660 = var657 > var659;
-                            if (var657 > var659) {
+                            if (var660) {
                                 var647 = var152;
                                 var648 = var141;
                                 var649 = var172;
@@ -689,9 +485,7 @@ class TeslaCoil extends en.active.Turret {
                             var var675: Bool;
                             var675 = true;
                             if (var660) {
-                                var var678: Int;
-                                var678 = var649 + 1;
-                                for (var679 in var647...var678) {
+                                for (var679 in var647...(var649 + 1)) {
                                     if (!var64(var673, var679)) {
                                         var675 = false;
                                         break;
@@ -705,9 +499,7 @@ class TeslaCoil extends en.active.Turret {
                                     }
                                 }
                             } else {
-                                var var688: Int;
-                                var688 = var649 + 1;
-                                for (var689 in var647...var688) {
+                                for (var689 in var647...(var649 + 1)) {
                                     if (!var64(var689, var673)) {
                                         var675 = false;
                                         break;
@@ -722,8 +514,6 @@ class TeslaCoil extends en.active.Turret {
                                 }
                             }
                             var134 = var675;
-                        } else {
-                            var134 = false;
                         }
                     }
                 }

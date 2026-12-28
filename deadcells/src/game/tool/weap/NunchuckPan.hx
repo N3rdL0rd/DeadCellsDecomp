@@ -168,8 +168,10 @@ class NunchuckPan extends tool.Cooldown.Weapon {
         if (kickGrenades) {
             this.owner.tryToKickGrenades(area, this.item, 1.4 + Math.random() * 0.6000000000000001, this.owner.getRelevantTierFor(this.item), null, null);
         }
-        var areaHits: Bool;
-        if (e.life > 0 && !e.destroyed) {
+            var areaHits: Bool;
+        if (e.life <= 0 || e.destroyed) {
+            areaHits = false;
+        } else {
             if (e.useRectHitbox) {
                 if (area.isCircle) {
                     var var110: Float;
@@ -389,21 +391,19 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                     }
                 }
             }
-        } else {
-            areaHits = false;
         }
         super.setCycleLossCD();
         if (ui.Console.ME.flags.exists("area")) {
             this.owner._level.fx.debugArea(area, null);
         }
-        var var740: Bool;
+            var var740: Bool;
         if (!this.destroyed && e.life > 0 && !e.destroyed) {
             var owner2: en.Hero = this.owner;
             var740 = owner2.life > 0 && !owner2.destroyed;
         } else {
             var740 = false;
         }
-        var var793: Bool;
+            var var793: Bool;
         if (var740 && areaHits && e.canBeHit()) {
             var map2: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
@@ -412,18 +412,21 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                 var owner3: en.Hero;
                 owner3 = this.owner;
                 var var52: Bool;
-                if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                    var52 = false;
-                } else {
+                var rtFlag0:Bool = false;
+                var rtLimit0:Null<Int> = null;
+                var rtOwner0:Entity = owner3;
+                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     var var46: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var eCx2: Int;
                     eCx2 = e.cx;
                     var eCy2: Int;
                     eCy2 = e.cy;
                     var52 = var46.hasColl(eCx2, eCy2);
+                } else {
+                    var52 = false;
                 }
                 if (var52) {
-                    var793 = owner3.sightCheckCase(e.cx - 1, e.cy, false, null) || owner3.sightCheckCase(e.cx + 1, e.cy, false, null);
+                    var793 = owner3.sightCheckCase(e.cx - 1, e.cy, (null:Null<Int>)) || owner3.sightCheckCase(e.cx + 1, e.cy, (null:Null<Int>));
                 } else {
                     var var802: Int;
                     var802 = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
@@ -433,7 +436,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                     var824 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
                     var var837: Int;
                     var837 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (rtLimit0 != null) {
                         var var838: Int;
                         var838 = var802;
                         var var58: Int;
@@ -445,35 +448,8 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                         var var840: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var var54: LevelMap;
                         var var66: Bool;
-                        if (var802 >= 0 && var802 < var840.wid && var815 >= 0 && var815 < var840.hei) {
-                            if (var840.hasColl(var802, var815) && var840.collisions[var802 + var815 * var840.wid] & 4 == 0) {
-                                if (false) {
-                                    if (owner3._level == null) {
-                                        var54 = null;
-                                    } else {
-                                        var54 = owner3._level.map;
-                                    }
-                                    if (var802 >= 0 && var802 < var54.wid && var815 >= 0 && var815 < var54.hei) {
-                                        if (var54.collisions[var802 + var815 * var54.wid] & 8 != 0) {
-                                            if (var54.hasColl(var802, var815 + 1)) {
-                                                var66 = var802 >= 0 && var802 < var54.wid && var815 - 1 >= 0 && var815 - 1 < var54.hei && var54.collisions[var802 + (var815 - 1) * var54.wid] & 512 != 0;
-                                            } else {
-                                                var66 = true;
-                                            }
-                                        } else {
-                                            var66 = false;
-                                        }
-                                    } else {
-                                        var66 = false;
-                                    }
-                                } else {
-                                    var66 = false;
-                                }
-                            } else {
-                                var66 = true;
-                            }
-                        } else {
-                            if (false) {
+                        if (!(var802 >= 0 && var802 < var840.wid && var815 >= 0 && var815 < var840.hei) || var840.hasColl(var802, var815) && var840.collisions[var802 + var815 * var840.wid] & 4 == 0) {
+                            if (rtFlag0) {
                                 if (owner3._level == null) {
                                     var54 = null;
                                 } else {
@@ -482,7 +458,8 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 if (var802 >= 0 && var802 < var54.wid && var815 >= 0 && var815 < var54.hei) {
                                     if (var54.collisions[var802 + var815 * var54.wid] & 8 != 0) {
                                         if (var54.hasColl(var802, var815 + 1)) {
-                                            var66 = var802 >= 0 && var802 < var54.wid && var815 - 1 >= 0 && var815 - 1 < var54.hei && var54.collisions[var802 + (var815 - 1) * var54.wid] & 512 != 0;
+                                            var rtIndex = var815 - 1;
+                                            var66 = var802 >= 0 && var802 < var54.wid && rtIndex >= 0 && rtIndex < var54.hei && var54.collisions[var802 + (rtIndex) * var54.wid] & 512 != 0;
                                         } else {
                                             var66 = true;
                                         }
@@ -495,12 +472,14 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             } else {
                                 var66 = false;
                             }
+                        } else {
+                            var66 = true;
                         }
                         var var68: Bool;
                         if (!var66) {
                             var var926: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var928: Int;
-                            var928 = cast(null, Int);
+                            var928 = cast(rtLimit0, Int);
                             var var931: Int;
                             var931 = var802 + var815 * var926.wid;
                             if (var931 >= var926.fastSpots.length) {
@@ -518,35 +497,8 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             var var945: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var64: LevelMap;
                             var var70: Bool;
-                            if (var824 >= 0 && var824 < var945.wid && var837 >= 0 && var837 < var945.hei) {
-                                if (var945.hasColl(var824, var837) && var945.collisions[var824 + var837 * var945.wid] & 4 == 0) {
-                                    if (false) {
-                                        if (owner3._level == null) {
-                                            var64 = null;
-                                        } else {
-                                            var64 = owner3._level.map;
-                                        }
-                                        if (var824 >= 0 && var824 < var64.wid && var837 >= 0 && var837 < var64.hei) {
-                                            if (var64.collisions[var824 + var837 * var64.wid] & 8 != 0) {
-                                                if (var64.hasColl(var824, var837 + 1)) {
-                                                    var70 = var824 >= 0 && var824 < var64.wid && var837 - 1 >= 0 && var837 - 1 < var64.hei && var64.collisions[var824 + (var837 - 1) * var64.wid] & 512 != 0;
-                                                } else {
-                                                    var70 = true;
-                                                }
-                                            } else {
-                                                var70 = false;
-                                            }
-                                        } else {
-                                            var70 = false;
-                                        }
-                                    } else {
-                                        var70 = false;
-                                    }
-                                } else {
-                                    var70 = true;
-                                }
-                            } else {
-                                if (false) {
+                            if (!(var824 >= 0 && var824 < var945.wid && var837 >= 0 && var837 < var945.hei) || var945.hasColl(var824, var837) && var945.collisions[var824 + var837 * var945.wid] & 4 == 0) {
+                                if (rtFlag0) {
                                     if (owner3._level == null) {
                                         var64 = null;
                                     } else {
@@ -555,7 +507,8 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                     if (var824 >= 0 && var824 < var64.wid && var837 >= 0 && var837 < var64.hei) {
                                         if (var64.collisions[var824 + var837 * var64.wid] & 8 != 0) {
                                             if (var64.hasColl(var824, var837 + 1)) {
-                                                var70 = var824 >= 0 && var824 < var64.wid && var837 - 1 >= 0 && var837 - 1 < var64.hei && var64.collisions[var824 + (var837 - 1) * var64.wid] & 512 != 0;
+                                                var rtIndex = var837 - 1;
+                                                var70 = var824 >= 0 && var824 < var64.wid && rtIndex >= 0 && rtIndex < var64.hei && var64.collisions[var824 + (rtIndex) * var64.wid] & 512 != 0;
                                             } else {
                                                 var70 = true;
                                             }
@@ -568,12 +521,14 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 } else {
                                     var70 = false;
                                 }
+                            } else {
+                                var70 = true;
                             }
                             var var71: Bool;
                             if (!var70) {
                                 var var1036: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                 var var1038: Int;
-                                var1038 = cast(null, Int);
+                                var1038 = cast(rtLimit0, Int);
                                 var var1041: Int;
                                 var1041 = var824 + var837 * var1036.wid;
                                 if (var1041 >= var1036.fastSpots.length) {
@@ -603,7 +558,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             var1063 = (var1059 < 0 ? -var1059 : var1059);
                             var var1064: Bool;
                             var1064 = var1061 > var1063;
-                            if (var1061 > var1063) {
+                            if (var1064) {
                                 var838 = var815;
                                 var58 = var802;
                                 var59 = var837;
@@ -636,75 +591,27 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             var1075 = true;
                             if (var1064) {
                                 var var78: Int;
-                                var78 = var59 + 1;
-                                for (var1076 in var838...var78) {
-                                    var var1078: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                for (var1076 in var838...(var59 + 1)) {
+                                    var var1078: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                     var var1111: LevelMap;
                                     var var1117: Array<Int>;
                                     var var1118: Int;
                                     var var1120: Int;
                                     var var1122: Int;
                                     var var84: Bool;
-                                    if (var75 >= 0 && var75 < var1078.wid && var1076 >= 0 && var1076 < var1078.hei) {
-                                        var var1097: Bool;
-                                        if (var75 >= 0 && var75 < var1078.wid && var1076 >= 0 && var1076 < var1078.hei) {
-                                            var wid2: Int;
-                                            wid2 = var1078.wid;
-                                            var1097 = var1078.collisions[var75 + var1076 * var1078.wid] & 1 != 0;
-                                        } else {
-                                            var1097 = true;
-                                        }
-                                        if (var1097) {
-                                            var wid3: Int;
-                                            wid3 = var1078.wid;
-                                            if (var1078.collisions[var75 + var1076 * var1078.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (owner3._level == null) {
-                                                        var1111 = null;
-                                                    } else {
-                                                        var1111 = owner3._level.map;
-                                                    }
-                                                    if (var75 >= 0 && var75 < var1111.wid && var1076 >= 0 && var1076 < var1111.hei) {
-                                                        var1117 = var1111.collisions;
-                                                        var1118 = var1111.wid;
-                                                        var1120 = var75 + var1076 * var1118;
-                                                        var1122 = var1117[var1120];
-                                                        if (var1122 & 8 != 0) {
-                                                            if (var1111.hasColl(var75, var1076 + 1)) {
-                                                                var84 = var75 >= 0 && var75 < var1111.wid && var1076 - 1 >= 0 && var1076 - 1 < var1111.hei && var1111.collisions[var75 + (var1076 - 1) * var1111.wid] & 512 != 0;
-                                                            } else {
-                                                                var84 = true;
-                                                            }
-                                                        } else {
-                                                            var84 = false;
-                                                        }
-                                                    } else {
-                                                        var84 = false;
-                                                    }
-                                                } else {
-                                                    var84 = false;
-                                                }
-                                            } else {
-                                                var84 = true;
-                                            }
-                                        } else {
-                                            var84 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (owner3._level == null) {
+                                    if (!(var75 >= 0 && var75 < var1078.wid && var1076 >= 0 && var1076 < var1078.hei) || (var75 >= 0 && var75 < var1078.wid && var1076 >= 0 && var1076 < var1078.hei ? var1078.collisions[var75 + var1076 * var1078.wid] & 1 != 0 : true) && var1078.collisions[var75 + var1076 * var1078.wid] & 4 == 0) {
+                                        if (rtFlag0) {
+                                            if (rtOwner0._level == null) {
                                                 var1111 = null;
                                             } else {
-                                                var1111 = owner3._level.map;
+                                                var1111 = rtOwner0._level.map;
                                             }
                                             if (var75 >= 0 && var75 < var1111.wid && var1076 >= 0 && var1076 < var1111.hei) {
-                                                var1117 = var1111.collisions;
-                                                var1118 = var1111.wid;
-                                                var1120 = var75 + var1076 * var1118;
-                                                var1122 = var1117[var1120];
+                                                var1122 = var1111.collisions[var75 + var1076 * var1111.wid];
                                                 if (var1122 & 8 != 0) {
                                                     if (var1111.hasColl(var75, var1076 + 1)) {
-                                                        var84 = var75 >= 0 && var75 < var1111.wid && var1076 - 1 >= 0 && var1076 - 1 < var1111.hei && var1111.collisions[var75 + (var1076 - 1) * var1111.wid] & 512 != 0;
+                                                        var rtIndex = var1076 - 1;
+                                                        var84 = var75 >= 0 && var75 < var1111.wid && rtIndex >= 0 && rtIndex < var1111.hei && var1111.collisions[var75 + (rtIndex) * var1111.wid] & 512 != 0;
                                                     } else {
                                                         var84 = true;
                                                     }
@@ -717,21 +624,21 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                         } else {
                                             var84 = false;
                                         }
+                                    } else {
+                                        var84 = true;
                                     }
                                     var var86: Bool;
                                     if (!var84) {
-                                        var var1165: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                        var var1165: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                         var var1167: Int;
-                                        var1167 = cast(null, Int);
+                                        var1167 = cast(rtLimit0, Int);
                                         var wid4: Int;
-                                        wid4 = var1165.wid;
                                         var var1170: Int;
                                         var1170 = var75 + var1076 * var1165.wid;
                                         if (var1170 >= var1165.fastSpots.length) {
                                             var86 = false;
                                         } else {
                                             var fastSpots2: Array<SpotFlags>;
-                                            fastSpots2 = cast var1165.fastSpots;
                                             var var1175: SpotFlags;
                                             var1175 = var1165.fastSpots[var1170];
                                             if (var1175 != null && (var1167 > 31 ? var1175.high : var1175.low) & 1 << var1167 != 0) { var86 = true; } else { var86 = false; }
@@ -753,75 +660,27 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 }
                             } else {
                                 var var1191: Int;
-                                var1191 = var59 + 1;
-                                for (var1192 in var838...var1191) {
-                                    var var1194: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                for (var1192 in var838...(var59 + 1)) {
+                                    var var1194: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                     var var1230: LevelMap;
                                     var var1236: Array<Int>;
                                     var var1237: Int;
                                     var var1239: Int;
                                     var var1241: Int;
                                     var var1285: Bool;
-                                    if (var1192 >= 0 && var1192 < var1194.wid && var75 >= 0 && var75 < var1194.hei) {
-                                        var var1216: Bool;
-                                        if (var1192 >= 0 && var1192 < var1194.wid && var75 >= 0 && var75 < var1194.hei) {
-                                            var wid5: Int;
-                                            wid5 = var1194.wid;
-                                            var1216 = var1194.collisions[var1192 + var75 * var1194.wid] & 1 != 0;
-                                        } else {
-                                            var1216 = true;
-                                        }
-                                        if (var1216) {
-                                            var wid6: Int;
-                                            wid6 = var1194.wid;
-                                            if (var1194.collisions[var1192 + var75 * var1194.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (owner3._level == null) {
-                                                        var1230 = null;
-                                                    } else {
-                                                        var1230 = owner3._level.map;
-                                                    }
-                                                    if (var1192 >= 0 && var1192 < var1230.wid && var75 >= 0 && var75 < var1230.hei) {
-                                                        var1236 = var1230.collisions;
-                                                        var1237 = var1230.wid;
-                                                        var1239 = var1192 + var75 * var1237;
-                                                        var1241 = var1236[var1239];
-                                                        if (var1241 & 8 != 0) {
-                                                            if (var1230.hasColl(var1192, var75 + 1)) {
-                                                                var1285 = var1192 >= 0 && var1192 < var1230.wid && var75 - 1 >= 0 && var75 - 1 < var1230.hei && var1230.collisions[var1192 + (var75 - 1) * var1230.wid] & 512 != 0;
-                                                            } else {
-                                                                var1285 = true;
-                                                            }
-                                                        } else {
-                                                            var1285 = false;
-                                                        }
-                                                    } else {
-                                                        var1285 = false;
-                                                    }
-                                                } else {
-                                                    var1285 = false;
-                                                }
-                                            } else {
-                                                var1285 = true;
-                                            }
-                                        } else {
-                                            var1285 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (owner3._level == null) {
+                                    if (!(var1192 >= 0 && var1192 < var1194.wid && var75 >= 0 && var75 < var1194.hei) || (var1192 >= 0 && var1192 < var1194.wid && var75 >= 0 && var75 < var1194.hei ? var1194.collisions[var1192 + var75 * var1194.wid] & 1 != 0 : true) && var1194.collisions[var1192 + var75 * var1194.wid] & 4 == 0) {
+                                        if (rtFlag0) {
+                                            if (rtOwner0._level == null) {
                                                 var1230 = null;
                                             } else {
-                                                var1230 = owner3._level.map;
+                                                var1230 = rtOwner0._level.map;
                                             }
                                             if (var1192 >= 0 && var1192 < var1230.wid && var75 >= 0 && var75 < var1230.hei) {
-                                                var1236 = var1230.collisions;
-                                                var1237 = var1230.wid;
-                                                var1239 = var1192 + var75 * var1237;
-                                                var1241 = var1236[var1239];
+                                                var1241 = var1230.collisions[var1192 + var75 * var1230.wid];
                                                 if (var1241 & 8 != 0) {
                                                     if (var1230.hasColl(var1192, var75 + 1)) {
-                                                        var1285 = var1192 >= 0 && var1192 < var1230.wid && var75 - 1 >= 0 && var75 - 1 < var1230.hei && var1230.collisions[var1192 + (var75 - 1) * var1230.wid] & 512 != 0;
+                                                        var rtIndex = var75 - 1;
+                                                        var1285 = var1192 >= 0 && var1192 < var1230.wid && rtIndex >= 0 && rtIndex < var1230.hei && var1230.collisions[var1192 + (rtIndex) * var1230.wid] & 512 != 0;
                                                     } else {
                                                         var1285 = true;
                                                     }
@@ -834,21 +693,21 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                         } else {
                                             var1285 = false;
                                         }
+                                    } else {
+                                        var1285 = true;
                                     }
                                     var var1295: Bool;
                                     if (!var1285) {
-                                        var var1287: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                        var var1287: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                         var var1289: Int;
-                                        var1289 = cast(null, Int);
+                                        var1289 = cast(rtLimit0, Int);
                                         var wid7: Int;
-                                        wid7 = var1287.wid;
                                         var var1292: Int;
                                         var1292 = var1192 + var75 * var1287.wid;
                                         if (var1292 >= var1287.fastSpots.length) {
                                             var1295 = false;
                                         } else {
                                             var fastSpots3: Array<SpotFlags>;
-                                            fastSpots3 = cast var1287.fastSpots;
                                             var var1298: SpotFlags;
                                             var1298 = var1287.fastSpots[var1292];
                                             if (var1298 != null && (var1289 > 31 ? var1298.high : var1298.low) & 1 << var1289 != 0) { var1295 = true; } else { var1295 = false; }
@@ -880,8 +739,10 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                         var1314 = var824;
                         var var1315: Int;
                         var1315 = var837;
-                        var var87: ((Int, Int) -> Bool) = (false ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
-                        if (var87(var802, var815) && var87(var824, var837)) {
+                        var var87: ((Int, Int) -> Bool) = (rtFlag0 ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
+                        if (!(var87(var802, var815) && var87(var824, var837))) {
+                            var793 = false;
+                        } else {
                             var var1319: Int;
                             var1319 = var837 - var815;
                             var var1320: Int;
@@ -892,7 +753,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             var1324 = (var1320 < 0 ? -var1320 : var1320);
                             var var1325: Bool;
                             var1325 = var1322 > var1324;
-                            if (var1322 > var1324) {
+                            if (var1325) {
                                 var1312 = var815;
                                 var1313 = var802;
                                 var1314 = var837;
@@ -925,8 +786,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             var1340 = true;
                             if (var1325) {
                                 var var1343: Int;
-                                var1343 = var1314 + 1;
-                                for (var1344 in var1312...var1343) {
+                                for (var1344 in var1312...(var1314 + 1)) {
                                     var var1345: Bool;
                                     var1345 = var87(var1338, var1344);
                                     if (!var1345) {
@@ -943,8 +803,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 }
                             } else {
                                 var var1353: Int;
-                                var1353 = var1314 + 1;
-                                for (var1354 in var1312...var1353) {
+                                for (var1354 in var1312...(var1314 + 1)) {
                                     var var1355: Bool;
                                     var1355 = var87(var1354, var1338);
                                     if (!var1355) {
@@ -961,8 +820,6 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 }
                             }
                             var793 = var1340;
-                        } else {
-                            var793 = false;
                         }
                     }
                 }

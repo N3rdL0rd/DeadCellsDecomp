@@ -21,27 +21,29 @@ class RoofJail extends en.deco.Pendulum {
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
         var slib2: SpriteLib = this._level.slib;
-        if (0 < 0 || !slib2.groups.exists("jail") || (slib2.groups.get("jail") : LibGroup).frames.length <= 0) {
+        var rtChooser:Int->Int = null;
+        var rtParent:Null<h2d.Object<Dynamic>> = null;
+        var rtFirst = 0;
+        if (rtFirst < 0 || !slib2.groups.exists("jail") || (slib2.groups.get("jail") : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + "jail";
         }
-        var var17: ((Int) -> Int) = (null == null ? Std.random : null);
-        var var8: Int = (slib2.groups.get("jail") : LibGroup).frames.length;
-        var8 = var17(var8);
-        var var18: Null<Int> = var8;
+        var var17: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
+        var var18: Null<Int> = var17((slib2.groups.get("jail") : LibGroup).frames.length);
+        var rtSmooth:Null<Bool> = null;
         if (var18 == null) {
             var18 = 0;
         }
         var dc: HSprite = new HSprite(slib2, "jail", var18);
-        if (null != null) {
-            null.addChild(dc);
+        if (rtParent != null) {
+            rtParent.addChild(dc);
         }
         var dcPivot: SpritePivot = dc.pivot;
         dcPivot.centerFactorX = 0.0;
         dcPivot.centerFactorY = 0.0;
         dcPivot.usingFactor = true;
         dcPivot.isUndefined = false;
-        if (null != null) {
-            dc.smooth = null;
+        if (rtSmooth != null) {
+            dc.smooth = rtSmooth;
         }
         var dcPivot2: SpritePivot = dc.pivot;
         dcPivot2.centerFactorX = 0.5;

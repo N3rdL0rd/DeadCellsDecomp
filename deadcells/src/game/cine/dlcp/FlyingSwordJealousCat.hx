@@ -27,34 +27,26 @@ class FlyingSwordJealousCat extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 200, null);
         this.cm.__add(function(): Void {
         this.catTp();
     }, 0, null);
         this.cm.__add(() -> {
-        var var20: Int;
         var move2: tool.mv.MvFly = sword.move;
-        var var16: Float = (cat.cx + cat.xr) * 24.0;
-        if (cat == null) {
-            var20 = sword.dir;
-        } else {
-            var var24: Float = sword.cx + sword.xr;
-            var20 = ((cat.cx + cat.xr) * 24.0 < var24 * 24.0 ? -1 : 1);
-        }
-        move2.gotoPixel(var16 - 36.0 * var20, (cat.cy + cat.yr) * 24.0 - 24.0);
+        move2.gotoPixel(((cat.cx + cat.xr) * 24.0) - 36.0 * (cat == null ? sword.dir : ((sword.cx + sword.xr) * 24.0 > (cat.cx + cat.xr) * 24.0 ? -1 : 1)), (cat.cy + cat.yr) * 24.0 - 24.0);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "targetReached");
         this.cm.__add(function(): Void {
         sword.lockAiS(99999.0);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
@@ -64,28 +56,28 @@ class FlyingSwordJealousCat extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.catCharge();
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 100, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(sword);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 400, null);
         this.cm.__add(function(): Void {
         this.catAttack();
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 200, null);
         this.cm.__add(function(): Void {
         sword.depop();
@@ -98,7 +90,6 @@ class FlyingSwordJealousCat extends GameCinematic {
         var var35: Float;
         var var37: Int;
         var pf: Platform;
-        var var44: Float;
         var arg0Hero: en.Hero = this.hero;
         var var19: Float = -this.hero.dir * 0.15;
         if (arg0Hero.life > 0 && !arg0Hero.destroyed) {
@@ -114,31 +105,31 @@ class FlyingSwordJealousCat extends GameCinematic {
                     pf = arg0Hero.get_pf();
                     var37 = pf.left + pf.wid - 1 + 1;
                 }
-                var44 = var35 - var37;
+                var var44: Float = var35 - var37;
                 var31 = (var44 < 0.0 ? -var44 : var44);
             }
             if (var29 < var31) {
-                arg0Hero.bump(var19, -0.1, true);
+                (arg0Hero : Entity).bump(var19, -0.1, true);
             }
         }
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.heroWalkUntil(this.hero, (cat.cx + cat.xr) * 24.0 - this.hero.dir * 0.8 * 24.0, this.hero.dir, 2.0, null);
+        this.heroWalkUntil(this.hero, (cat.cx + cat.xr) * 24.0 - this.hero.dir * 0.8 * 24.0, this.hero.dir, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "walk");
         this.cm.__add(function(): Void {
 
-    
+
         }, 300, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("Petting", null, null).loop(null);
@@ -149,11 +140,11 @@ class FlyingSwordJealousCat extends GameCinematic {
         this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        audioTmp1.playEvent(loaderTmp1.loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 3000, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();

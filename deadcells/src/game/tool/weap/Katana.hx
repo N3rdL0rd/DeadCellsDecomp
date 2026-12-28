@@ -1079,11 +1079,11 @@ class Katana extends tool.Cooldown.Weapon {
         atkTp.setTag(2, true);
         tool.atk.AttackUtils.hit(atkTp, m);
         if (atkTp.isSuccess()) {
-            super.playHitSfx(null, null, false, null, null);
+            super.playHitSfx(null, null, (null : Null<Float>), null);
             if (m.life <= 0 || m.destroyed) {
                 this.addDashKillWithoutHit();
                 if (slowMo) {
-                    Boot.ME.slowMo(0.25, 0.2, false, null);
+                    Boot.ME.slowMo(0.25, 0.2, false);
                 }
             }
             var owner2: en.Hero = this.owner;
@@ -1095,16 +1095,18 @@ class Katana extends tool.Cooldown.Weapon {
                 if (m == null) {
                     var44 = 99999.0;
                 } else {
+                    var var45: Float;
+                    var45 = 0.020833333333333332;
                     var var51: Float;
                     var51 = owner2.cx + owner2.xr - (m.cx + m.xr);
                     var var64: Float;
-                    var64 = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (m.cy + m.yr - 0.020833333333333332 * m.hei);
+                    var64 = owner2.cy + owner2.yr - var45 * owner2.hei - (m.cy + m.yr - var45 * m.hei);
                     var44 = var51 * var51 + var64 * var64;
                 }
                 var43 = Math.sqrt(var44);
             }
             if (var43 >= super.get_curSkillInf().area.width * 0.5) {
-                m.bump(-this.owner.dir * 0.2, -0.1, null);
+                (m : Entity).bump(-this.owner.dir * 0.2, -0.1);
             }
         }
     }

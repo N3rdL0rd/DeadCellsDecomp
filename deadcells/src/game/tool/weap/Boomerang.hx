@@ -137,7 +137,7 @@ class Boomerang extends tool.Cooldown.Weapon {
     };
         b.onObstacle = () -> {
         if (!this.destroyed && !b.destroyed) {
-            this.playHitSfx(null, null, false, null, null);
+            this.playHitSfx(null, null);
         }
         return;
     };

@@ -159,7 +159,7 @@ class FisherBarqueExit extends en.inter.Exit {
             gc.cm.__add(() -> h.lookAt(this), 0, null);
             gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
             gc.cm.__add(function() {}, 400, null);
-            gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.5, -this.dir, 2.0, null), 0, null);
+            gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.5, -this.dir, (null : (Void -> Void))), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> h.lookAt(this), 0, null);
             gc.cm.__add(function() {}, 100, null);
@@ -252,10 +252,11 @@ class FisherBarqueExit extends en.inter.Exit {
                 if (gameHero == null) {
                     var123 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var133: Float;
                     var133 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
                     var var147: Float;
-                    var147 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    var147 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
                     var123 = var133 * var133 + var147 * var147;
                 }
                 var121 = Math.sqrt(var123);
@@ -267,19 +268,22 @@ class FisherBarqueExit extends en.inter.Exit {
         var var186: Bool;
         if (var27) {
             var gameHero2: en.Hero = this._level.game.hero;
+            var var157:Bool = false;
+            var var158:Null<Int> = null;
+            var roundtripReceiver:Entity = this;
             var var33: Bool;
-            if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
-                var33 = false;
-            } else {
+            if (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var var31: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = gameHero2.cx;
                 var cy2: Int;
                 cy2 = gameHero2.cy;
                 var33 = var31.hasColl(cx2, cy2);
+            } else {
+                var33 = false;
             }
             if (var33) {
-                var186 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
+                var186 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, (null : Null<Int>));
             } else {
                 var var195: Int;
                 var195 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -289,7 +293,7 @@ class FisherBarqueExit extends en.inter.Exit {
                 var217 = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
                 var var230: Int;
                 var230 = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
-                if (null != null) {
+                if (var158 != null) {
                     var var231: Int;
                     var231 = var195;
                     var var43: Int;
@@ -298,47 +302,21 @@ class FisherBarqueExit extends en.inter.Exit {
                     var44 = var217;
                     var var45: Int;
                     var45 = var230;
-                    var var233: LevelMap = (this._level == null ? null : this._level.map);
+                    var var233: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var var36: LevelMap;
                     var var51: Bool;
-                    if (var195 >= 0 && var195 < var233.wid && var208 >= 0 && var208 < var233.hei) {
-                        if (var233.hasColl(var195, var208) && var233.collisions[var195 + var208 * var233.wid] & 4 == 0) {
-                            if (false) {
-                                if (this._level == null) {
-                                    var36 = null;
-                                } else {
-                                    var36 = this._level.map;
-                                }
-                                if (var195 >= 0 && var195 < var36.wid && var208 >= 0 && var208 < var36.hei) {
-                                    if (var36.collisions[var195 + var208 * var36.wid] & 8 != 0) {
-                                        if (var36.hasColl(var195, var208 + 1)) {
-                                            var51 = var195 >= 0 && var195 < var36.wid && var208 - 1 >= 0 && var208 - 1 < var36.hei && var36.collisions[var195 + (var208 - 1) * var36.wid] & 512 != 0;
-                                        } else {
-                                            var51 = true;
-                                        }
-                                    } else {
-                                        var51 = false;
-                                    }
-                                } else {
-                                    var51 = false;
-                                }
-                            } else {
-                                var51 = false;
-                            }
-                        } else {
-                            var51 = true;
-                        }
-                    } else {
-                        if (false) {
-                            if (this._level == null) {
+                    if (!(var195 >= 0 && var195 < var233.wid && var208 >= 0 && var208 < var233.hei) || var233.hasColl(var195, var208) && var233.collisions[var195 + var208 * var233.wid] & 4 == 0) {
+                        if (var157) {
+                            if ((this : Entity)._level == null) {
                                 var36 = null;
                             } else {
-                                var36 = this._level.map;
+                                var36 = (this : Entity)._level.map;
                             }
                             if (var195 >= 0 && var195 < var36.wid && var208 >= 0 && var208 < var36.hei) {
                                 if (var36.collisions[var195 + var208 * var36.wid] & 8 != 0) {
                                     if (var36.hasColl(var195, var208 + 1)) {
-                                        var51 = var195 >= 0 && var195 < var36.wid && var208 - 1 >= 0 && var208 - 1 < var36.hei && var36.collisions[var195 + (var208 - 1) * var36.wid] & 512 != 0;
+                                        var roundtripIndex = var208 - 1;
+                                        var51 = var195 >= 0 && var195 < var36.wid && roundtripIndex >= 0 && roundtripIndex < var36.hei && var36.collisions[var195 + (roundtripIndex) * var36.wid] & 512 != 0;
                                     } else {
                                         var51 = true;
                                     }
@@ -351,12 +329,14 @@ class FisherBarqueExit extends en.inter.Exit {
                         } else {
                             var51 = false;
                         }
+                    } else {
+                        var51 = true;
                     }
                     var var54: Bool;
                     if (!var51) {
-                        var var319: LevelMap = (this._level == null ? null : this._level.map);
+                        var var319: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var321: Int;
-                        var321 = cast(null, Int);
+                        var321 = cast(var158, Int);
                         var var324: Int;
                         var324 = var195 + var208 * var319.wid;
                         if (var324 >= var319.fastSpots.length) {
@@ -371,47 +351,21 @@ class FisherBarqueExit extends en.inter.Exit {
                     }
                     var var445: Bool;
                     if (var54) {
-                        var var335: LevelMap = (this._level == null ? null : this._level.map);
+                        var var335: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var49: LevelMap;
                         var var58: Bool;
-                        if (var217 >= 0 && var217 < var335.wid && var230 >= 0 && var230 < var335.hei) {
-                            if (var335.hasColl(var217, var230) && var335.collisions[var217 + var230 * var335.wid] & 4 == 0) {
-                                if (false) {
-                                    if (this._level == null) {
-                                        var49 = null;
-                                    } else {
-                                        var49 = this._level.map;
-                                    }
-                                    if (var217 >= 0 && var217 < var49.wid && var230 >= 0 && var230 < var49.hei) {
-                                        if (var49.collisions[var217 + var230 * var49.wid] & 8 != 0) {
-                                            if (var49.hasColl(var217, var230 + 1)) {
-                                                var58 = var217 >= 0 && var217 < var49.wid && var230 - 1 >= 0 && var230 - 1 < var49.hei && var49.collisions[var217 + (var230 - 1) * var49.wid] & 512 != 0;
-                                            } else {
-                                                var58 = true;
-                                            }
-                                        } else {
-                                            var58 = false;
-                                        }
-                                    } else {
-                                        var58 = false;
-                                    }
-                                } else {
-                                    var58 = false;
-                                }
-                            } else {
-                                var58 = true;
-                            }
-                        } else {
-                            if (false) {
-                                if (this._level == null) {
+                        if (!(var217 >= 0 && var217 < var335.wid && var230 >= 0 && var230 < var335.hei) || var335.hasColl(var217, var230) && var335.collisions[var217 + var230 * var335.wid] & 4 == 0) {
+                            if (var157) {
+                                if ((this : Entity)._level == null) {
                                     var49 = null;
                                 } else {
-                                    var49 = this._level.map;
+                                    var49 = (this : Entity)._level.map;
                                 }
                                 if (var217 >= 0 && var217 < var49.wid && var230 >= 0 && var230 < var49.hei) {
                                     if (var49.collisions[var217 + var230 * var49.wid] & 8 != 0) {
                                         if (var49.hasColl(var217, var230 + 1)) {
-                                            var58 = var217 >= 0 && var217 < var49.wid && var230 - 1 >= 0 && var230 - 1 < var49.hei && var49.collisions[var217 + (var230 - 1) * var49.wid] & 512 != 0;
+                                            var roundtripIndex = var230 - 1;
+                                            var58 = var217 >= 0 && var217 < var49.wid && roundtripIndex >= 0 && roundtripIndex < var49.hei && var49.collisions[var217 + (roundtripIndex) * var49.wid] & 512 != 0;
                                         } else {
                                             var58 = true;
                                         }
@@ -424,12 +378,14 @@ class FisherBarqueExit extends en.inter.Exit {
                             } else {
                                 var58 = false;
                             }
+                        } else {
+                            var58 = true;
                         }
                         var var59: Bool;
                         if (!var58) {
-                            var var426: LevelMap = (this._level == null ? null : this._level.map);
+                            var var426: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var var428: Int;
-                            var428 = cast(null, Int);
+                            var428 = cast(var158, Int);
                             var var431: Int;
                             var431 = var217 + var230 * var426.wid;
                             if (var431 >= var426.fastSpots.length) {
@@ -459,7 +415,7 @@ class FisherBarqueExit extends en.inter.Exit {
                         var453 = (var449 < 0 ? -var449 : var449);
                         var var454: Bool;
                         var454 = var451 > var453;
-                        if (var451 > var453) {
+                        if (var454) {
                             var231 = var208;
                             var43 = var195;
                             var44 = var230;
@@ -491,64 +447,22 @@ class FisherBarqueExit extends en.inter.Exit {
                         var var465: Bool;
                         var465 = true;
                         if (var454) {
-                            var var66: Int;
-                            var66 = var44 + 1;
-                            for (var466 in var231...var66) {
-                                var var468: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var466 in var231...(var44 + 1)) {
+                                var var468: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var501: LevelMap;
                                 var var72: Bool;
-                                if (var63 >= 0 && var63 < var468.wid && var466 >= 0 && var466 < var468.hei) {
-                                    var var487: Bool;
-                                    if (var63 >= 0 && var63 < var468.wid && var466 >= 0 && var466 < var468.hei) {
-                                        var wid2: Int;
-                                        wid2 = var468.wid;
-                                        var487 = var468.collisions[var63 + var466 * var468.wid] & 1 != 0;
-                                    } else {
-                                        var487 = true;
-                                    }
-                                    if (var487) {
-                                        var wid3: Int;
-                                        wid3 = var468.wid;
-                                        if (var468.collisions[var63 + var466 * var468.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var501 = null;
-                                                } else {
-                                                    var501 = this._level.map;
-                                                }
-                                                if (var63 >= 0 && var63 < var501.wid && var466 >= 0 && var466 < var501.hei) {
-                                                    if (var501.collisions[var63 + var466 * var501.wid] & 8 != 0) {
-                                                        if (var501.hasColl(var63, var466 + 1)) {
-                                                            var72 = var63 >= 0 && var63 < var501.wid && var466 - 1 >= 0 && var466 - 1 < var501.hei && var501.collisions[var63 + (var466 - 1) * var501.wid] & 512 != 0;
-                                                        } else {
-                                                            var72 = true;
-                                                        }
-                                                    } else {
-                                                        var72 = false;
-                                                    }
-                                                } else {
-                                                    var72 = false;
-                                                }
-                                            } else {
-                                                var72 = false;
-                                            }
-                                        } else {
-                                            var72 = true;
-                                        }
-                                    } else {
-                                        var72 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var63 >= 0 && var63 < var468.wid && var466 >= 0 && var466 < var468.hei) || (var63 >= 0 && var63 < var468.wid && var466 >= 0 && var466 < var468.hei ? var468.collisions[var63 + var466 * var468.wid] & 1 != 0 : true) && var468.collisions[var63 + var466 * var468.wid] & 4 == 0) {
+                                    if (var157) {
+                                        if (roundtripReceiver._level == null) {
                                             var501 = null;
                                         } else {
-                                            var501 = this._level.map;
+                                            var501 = roundtripReceiver._level.map;
                                         }
                                         if (var63 >= 0 && var63 < var501.wid && var466 >= 0 && var466 < var501.hei) {
                                             if (var501.collisions[var63 + var466 * var501.wid] & 8 != 0) {
                                                 if (var501.hasColl(var63, var466 + 1)) {
-                                                    var72 = var63 >= 0 && var63 < var501.wid && var466 - 1 >= 0 && var466 - 1 < var501.hei && var501.collisions[var63 + (var466 - 1) * var501.wid] & 512 != 0;
+                                                    var roundtripIndex = var466 - 1;
+                                                    var72 = var63 >= 0 && var63 < var501.wid && roundtripIndex >= 0 && roundtripIndex < var501.hei && var501.collisions[var63 + (roundtripIndex) * var501.wid] & 512 != 0;
                                                 } else {
                                                     var72 = true;
                                                 }
@@ -561,14 +475,14 @@ class FisherBarqueExit extends en.inter.Exit {
                                     } else {
                                         var72 = false;
                                     }
+                                } else {
+                                    var72 = true;
                                 }
                                 var var74: Bool;
                                 if (!var72) {
-                                    var var555: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var555: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var557: Int;
-                                    var557 = cast(null, Int);
-                                    var wid4: Int;
-                                    wid4 = var555.wid;
+                                    var557 = cast(var158, Int);
                                     var var560: Int;
                                     var560 = var63 + var466 * var555.wid;
                                     if (var560 >= var555.fastSpots.length) {
@@ -594,64 +508,22 @@ class FisherBarqueExit extends en.inter.Exit {
                                 }
                             }
                         } else {
-                            var var581: Int;
-                            var581 = var44 + 1;
-                            for (var582 in var231...var581) {
-                                var var584: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var582 in var231...(var44 + 1)) {
+                                var var584: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var620: LevelMap;
                                 var var675: Bool;
-                                if (var582 >= 0 && var582 < var584.wid && var63 >= 0 && var63 < var584.hei) {
-                                    var var606: Bool;
-                                    if (var582 >= 0 && var582 < var584.wid && var63 >= 0 && var63 < var584.hei) {
-                                        var wid5: Int;
-                                        wid5 = var584.wid;
-                                        var606 = var584.collisions[var582 + var63 * var584.wid] & 1 != 0;
-                                    } else {
-                                        var606 = true;
-                                    }
-                                    if (var606) {
-                                        var wid6: Int;
-                                        wid6 = var584.wid;
-                                        if (var584.collisions[var582 + var63 * var584.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var620 = null;
-                                                } else {
-                                                    var620 = this._level.map;
-                                                }
-                                                if (var582 >= 0 && var582 < var620.wid && var63 >= 0 && var63 < var620.hei) {
-                                                    if (var620.collisions[var582 + var63 * var620.wid] & 8 != 0) {
-                                                        if (var620.hasColl(var582, var63 + 1)) {
-                                                            var675 = var582 >= 0 && var582 < var620.wid && var63 - 1 >= 0 && var63 - 1 < var620.hei && var620.collisions[var582 + (var63 - 1) * var620.wid] & 512 != 0;
-                                                        } else {
-                                                            var675 = true;
-                                                        }
-                                                    } else {
-                                                        var675 = false;
-                                                    }
-                                                } else {
-                                                    var675 = false;
-                                                }
-                                            } else {
-                                                var675 = false;
-                                            }
-                                        } else {
-                                            var675 = true;
-                                        }
-                                    } else {
-                                        var675 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var582 >= 0 && var582 < var584.wid && var63 >= 0 && var63 < var584.hei) || (var582 >= 0 && var582 < var584.wid && var63 >= 0 && var63 < var584.hei ? var584.collisions[var582 + var63 * var584.wid] & 1 != 0 : true) && var584.collisions[var582 + var63 * var584.wid] & 4 == 0) {
+                                    if (var157) {
+                                        if (roundtripReceiver._level == null) {
                                             var620 = null;
                                         } else {
-                                            var620 = this._level.map;
+                                            var620 = roundtripReceiver._level.map;
                                         }
                                         if (var582 >= 0 && var582 < var620.wid && var63 >= 0 && var63 < var620.hei) {
                                             if (var620.collisions[var582 + var63 * var620.wid] & 8 != 0) {
                                                 if (var620.hasColl(var582, var63 + 1)) {
-                                                    var675 = var582 >= 0 && var582 < var620.wid && var63 - 1 >= 0 && var63 - 1 < var620.hei && var620.collisions[var582 + (var63 - 1) * var620.wid] & 512 != 0;
+                                                    var roundtripIndex = var63 - 1;
+                                                    var675 = var582 >= 0 && var582 < var620.wid && roundtripIndex >= 0 && roundtripIndex < var620.hei && var620.collisions[var582 + (roundtripIndex) * var620.wid] & 512 != 0;
                                                 } else {
                                                     var675 = true;
                                                 }
@@ -664,14 +536,14 @@ class FisherBarqueExit extends en.inter.Exit {
                                     } else {
                                         var675 = false;
                                     }
+                                } else {
+                                    var675 = true;
                                 }
                                 var var685: Bool;
                                 if (!var675) {
-                                    var var677: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var677: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var679: Int;
-                                    var679 = cast(null, Int);
-                                    var wid7: Int;
-                                    wid7 = var677.wid;
+                                    var679 = cast(var158, Int);
                                     var var682: Int;
                                     var682 = var582 + var63 * var677.wid;
                                     if (var682 >= var677.fastSpots.length) {
@@ -708,8 +580,10 @@ class FisherBarqueExit extends en.inter.Exit {
                     var704 = var217;
                     var var705: Int;
                     var705 = var230;
-                    var var75: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (var75(var195, var208) && var75(var217, var230)) {
+                    var var75: ((Int, Int) -> Bool) = (var157 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                    if (!(var75(var195, var208) && var75(var217, var230))) {
+                        var186 = false;
+                    } else {
                         var var709: Int;
                         var709 = var230 - var208;
                         var var710: Int;
@@ -720,7 +594,7 @@ class FisherBarqueExit extends en.inter.Exit {
                         var714 = (var710 < 0 ? -var710 : var710);
                         var var715: Bool;
                         var715 = var712 > var714;
-                        if (var712 > var714) {
+                        if (var715) {
                             var702 = var208;
                             var703 = var195;
                             var704 = var230;
@@ -752,9 +626,7 @@ class FisherBarqueExit extends en.inter.Exit {
                         var var730: Bool;
                         var730 = true;
                         if (var715) {
-                            var var733: Int;
-                            var733 = var704 + 1;
-                            for (var734 in var702...var733) {
+                            for (var734 in var702...(var704 + 1)) {
                                 if (!var75(var728, var734)) {
                                     var730 = false;
                                     break;
@@ -768,9 +640,7 @@ class FisherBarqueExit extends en.inter.Exit {
                                 }
                             }
                         } else {
-                            var var743: Int;
-                            var743 = var704 + 1;
-                            for (var744 in var702...var743) {
+                            for (var744 in var702...(var704 + 1)) {
                                 if (!var75(var744, var728)) {
                                     var730 = false;
                                     break;
@@ -785,8 +655,6 @@ class FisherBarqueExit extends en.inter.Exit {
                             }
                         }
                         var186 = var730;
-                    } else {
-                        var186 = false;
                     }
                 }
             }

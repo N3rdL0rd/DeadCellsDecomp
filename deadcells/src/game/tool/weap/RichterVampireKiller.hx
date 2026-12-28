@@ -10,7 +10,7 @@ class RichterVampireKiller extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        super.playReleaseSfx(null, null, false, null, null);
+        super.playReleaseSfx(null, null);
         var anyHit: Bool = false;
         var crouchArea: tool.Area = new tool.Area(super.get_curSkillInf().area.width * 24.0, super.get_curSkillInf().area.height * 0.75 * 24.0);
         crouchArea.setRelativePos(this.owner, crouchArea.widPx * 0.5, 0.0);

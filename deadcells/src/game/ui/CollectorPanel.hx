@@ -2059,39 +2059,8 @@ class CollectorPanel extends Process {
         if (cd2.fastCheck.exists(50331648)) {
             var28 = true;
         } else {
-            var var30: Float = Math.ffloor(var82 * 1000.0);
-            var30 /= 1000.0;
-            var var32: CdInst = cd2._getCdObject(50331648);
-            if (var32 == null || !(var30 < var32.frames) || !false) {
-                if (var30 <= 0.0) {
-                    if (var32 != null) {
-                        cd2.cdList.remove(var32);
-                        var32.frames = 0.0;
-                        var32.cb = null;
-                        cd2.fastCheck.remove(var32.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(50331648, true);
-                    if (var32 != null) {
-                        var32.frames = var30;
-                    } else {
-                        cd2.cdList.push(new CdInst(50331648, var30));
-                    }
-                }
-                var zzCb0: (Void -> Dynamic) = null;
-                if (zzCb0 != null) {
-                    if (var30 <= 0.0) {
-                        (zzCb0 : () -> Dynamic)();
-                    } else {
-                        var var94: CdInst;
-                        var94 = cd2._getCdObject(50331648);
-                        if (var94 == null) {
-                            throw 'cannot bind onComplete(${50331648}): cooldown ${50331648} isn\'t running';
-                        }
-                        var94.cb = null;
-                    }
-                }
-            }
+            var rtCallback: Void->Void = null;
+            cd2._setCd(50331648, var82, false, rtCallback);
             var28 = false;
         }
         if (!var28 || done) {
@@ -2112,44 +2081,44 @@ class CollectorPanel extends Process {
             icon.posChanged = true;
             icon.y = from.y;
             var tw2: Tweenie = this.tw;
-            
-            
-            
-            
-            
+
+
+
+
+
 
             var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return icon.scaleX; }, function(_setV: Dynamic) {
         icon.posChanged = true;
         icon.scaleX = cast(_setV, Float);
     }, null, icon.scaleX * 0.5, 100.0);
             var tw3: Tweenie = this.tw;
-            
-            
-            
-            
-            
+
+
+
+
+
 
             _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return icon.scaleY; }, function(_setV: Dynamic) {
         icon.posChanged = true;
         icon.scaleY = cast(_setV, Float);
     }, null, icon.scaleY * 0.5, 100.0);
             var tw4: Tweenie = this.tw;
-            
-            
-            
-            
-            
+
+
+
+
+
 
             _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return icon.x; }, function(_setV: Dynamic) {
         icon.posChanged = true;
         icon.x = cast(_setV, Float);
     }, null, tx, 100.0);
             var tw5: Tweenie = this.tw;
-            
-            
-            
-            
-            
+
+
+
+
+
 
             _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return icon.y; }, function(_setV: Dynamic) {
         icon.posChanged = true;
@@ -2159,7 +2128,74 @@ class CollectorPanel extends Process {
             if (done) {
                 this.controller.manualLock = true;
             }
-            _tween.onEnd = () -> __anon_36519(__ClosureCtx_23733.Ctx(entry, itemData, done, sb, icon, this));
+            _tween.onEnd = function():Void {
+            var leftFlow2: h2d.Flow = this.leftFlow;
+            var t = leftFlow2.globalToLocal(sb.localToGlobal(new h2d.col.Point(sb.padX + sb.innerWid * sb.primaryPos.to, sb.padY)));
+            for (i in 0...20) {
+                var assetsFxTile: tool.FxTileCache;
+                assetsFxTile = Assets.fxTile;
+                var var21: tool.FxTileCache.FxTile;
+                var21 = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
+                var tX: Float;
+                tX = t.x;
+                var tY: Float;
+                tY = t.y;
+                var var73: Bar;
+                var73 = sb;
+                var innerHei2: Int;
+                innerHei2 = var73.innerHei;
+                var var78: Float;
+                var78 = tY + innerHei2 / 20.0 * i;
+                var var81: Float;
+                var81 = Math.random() * 3.0;
+                var p: HParticle;
+                p = this.fxPool.alloc(this.fxSb, var21, tX, var78 + var81, (null:{var __alloc:Int;}), null);
+                var get2: Int;
+                get2 = cast(Text.COLORS.get("CE"), Int);
+                var rtFactor = 1.0;
+                var var90: Float;
+                var rtWhitevar90 = 16777215;
+                var90 = (rtWhitevar90 >>> 16 : UInt);
+                var var41: Float;
+                var41 = (get2 >>> 16 : UInt);
+                var var31: Float;
+                var31 = var90 + (var41 - var90) * rtFactor;
+                p.r = Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) / 255.0;
+                var var108: Float;
+                var rtWhitevar108 = 16777215;
+                var108 = (rtWhitevar108 >>> 8 & 255 : UInt);
+                var var43: Float;
+                var43 = (get2 >>> 8 & 255 : UInt);
+                var var115: Float;
+                var115 = var108 + (var43 - var108) * rtFactor;
+                p.g = Std.int((var115 > 0.0 ? var115 + 0.5 : (var115 < 0.0 ? var115 - 0.5 : 0.0))) / 255.0;
+                var var127: Float;
+                var rtWhitevar127 = 16777215;
+                var127 = (rtWhitevar127 & 255 : UInt);
+                var var45: Float;
+                var45 = (get2 & 255 : UInt);
+                var var132: Float;
+                var132 = var127 + (var45 - var127) * rtFactor;
+                p.b = Std.int((var132 > 0.0 ? var132 + 0.5 : (var132 < 0.0 ? var132 - 0.5 : 0.0))) / 255.0;
+                p.dx = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
+                p.dy = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
+                var var167: CollectorPanel;
+                var167 = this;
+                var pixelScale: (Void -> Float);
+                p.scaleX = p.scaleY = var167.get_pixelScale();
+                p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            }
+            if (icon != null && icon.parent != null) {
+                icon.parent.removeChild(icon);
+            }
+            if (done) {
+                this.updateEntry(itemData, entry, true);
+                this.onComplete(itemData);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/jingle_unlock_collector1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            } else {
+                this.updateEntry(itemData, entry, false);
+            }
+            };
         }
         return (done ? 2 : 1);
     }

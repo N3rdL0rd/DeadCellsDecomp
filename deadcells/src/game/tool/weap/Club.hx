@@ -76,7 +76,7 @@ class Club extends tool.Cooldown.Weapon {
             skill.dynOnChargeStart = () -> {
         this.trueChargeF = 0.0;
         this.fullChargeAnnounceDone = false;
-        this.playChargeSfx(null, null, false, null, null);
+        this.playChargeSfx(null, null);
         var play2: AnimManager = this.owner.spr.get_anim().play(chainInf.animId, null, null);
         play2.play(chainInf.props.altAnim, 99999, true);
         if (!play2.destroyed && play2.stack.length > 0) {

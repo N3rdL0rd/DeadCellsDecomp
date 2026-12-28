@@ -1078,28 +1078,8 @@ class ZDoor extends en.Interactive {
                     var var66: LevelMap;
                     var var68: Int;
                     var var69: Int;
-                    if (var40.hasColl(byCx, var42)) {
-                        var byYr: Float;
-                        byYr = by.yr;
-                        var var14: LevelMap = (by._level == null ? null : by._level.map);
-                        var groundYr: Float;
-                        groundYr = var14.getGroundYr(by.cx, by.cy, by.xr, by.yr);
-                        if (byYr >= groundYr && by.dy == 0.0) {
-                            var24 = true;
-                        } else {
-                            if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                                if (by._level == null) {
-                                    var66 = null;
-                                } else {
-                                    var66 = by._level.map;
-                                }
-                                var68 = by.cx;
-                                var69 = by.cy;
-                                var24 = var68 >= 0 && var68 < var66.wid && var69 >= 0 && var69 < var66.hei && var66.collisions[var68 + var69 * var66.wid] & 512 != 0;
-                            } else {
-                                var24 = false;
-                            }
-                        }
+                    if ((var40.hasColl(byCx, var42)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                        var24 = true;
                     } else {
                         if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
                             if (by._level == null) {

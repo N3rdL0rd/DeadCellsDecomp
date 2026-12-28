@@ -838,259 +838,325 @@ class AspectSelect extends Process {
             }
             var icon: Icon = Icon.createItemIcon(var22, fbAspect);
             var tName: Text = new Text(fbAspect, true, null);
-            var var23: String = "Legendary";
+            var var23: String;
+            var rtTier:String = null;
+            var rtBatchNames = false;
             if (ii.hasAffix("Legendary")) {
-                langT = Lang.t;
-                iiKind2 = ii.kind;
+                var langT = Lang.t;
+                var iiKind2 = ii.kind;
+                var var37:String;
                 switch (iiKind2) {
-                    case Weapon(_):
-                        onlyName = ii.getOnlyName(false);
+                    case Weapon(rtValue):
+                        var onlyName = ii.getOnlyName(rtBatchNames);
+                        var var231: String;
                         if (ii.hasLevels()) {
-                            var231 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var231 = rtSuffix;
                         } else {
-                            var231 = "";
+                            var rtSuffix = "";
+                            var231 = rtSuffix;
                         }
                         var37 = (onlyName : LocaleString).add(var231);
-                    case Active(_):
-                        onlyName2 = ii.getOnlyName(false);
+                    case Active(rtValue):
+                        var onlyName2 = ii.getOnlyName(rtBatchNames);
+                        var var239: String;
                         if (ii.hasLevels()) {
-                            var239 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var239 = rtSuffix;
                         } else {
-                            var239 = "";
+                            var rtSuffix = "";
+                            var239 = rtSuffix;
                         }
                         var37 = (onlyName2 : LocaleString).add(var239);
-                    case Talisman(_):
-                        onlyName3 = ii.getOnlyName(false);
+                    case Talisman(rtValue):
+                        var onlyName3 = ii.getOnlyName(rtBatchNames);
+                        var var248: String;
                         if (ii.hasLevels()) {
-                            var248 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var248 = rtSuffix;
                         } else {
-                            var248 = "";
+                            var rtSuffix = "";
+                            var248 = rtSuffix;
                         }
                         var37 = (onlyName3 : LocaleString).add(var248);
-                    case BagItem(_):
-                        onlyName4 = ii.getOnlyName(false);
+                    case BagItem(rtValue):
+                        var onlyName4 = ii.getOnlyName(rtBatchNames);
+                        var var257: String;
                         if (ii.hasLevels()) {
-                            var257 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var257 = rtSuffix;
                         } else {
-                            var257 = "";
+                            var rtSuffix = "";
+                            var257 = rtSuffix;
                         }
                         var37 = (onlyName4 : LocaleString).add(var257);
                     case __D_Passive:
                         var37 = "";
-                    case Consumable(_):
-                        onlyName5 = ii.getOnlyName(false);
+                    case Consumable(rtValue):
+                        var onlyName5 = ii.getOnlyName(rtBatchNames);
+                        var var267: String;
                         if (ii.hasLevels()) {
-                            var267 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var267 = rtSuffix;
                         } else {
-                            var267 = "";
+                            var rtSuffix = "";
+                            var267 = rtSuffix;
                         }
                         var37 = (onlyName5 : LocaleString).add(var267);
-                    case PreciousLoot(_):
-                        onlyName6 = ii.getOnlyName(false);
+                    case PreciousLoot(rtValue):
+                        var onlyName6 = ii.getOnlyName(rtBatchNames);
+                        var var276: String;
                         if (ii.hasLevels()) {
-                            var276 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var276 = rtSuffix;
                         } else {
-                            var276 = "";
+                            var rtSuffix = "";
+                            var276 = rtSuffix;
                         }
                         var37 = (onlyName6 : LocaleString).add(var276);
-                    case Meta(_):
-                        onlyName7 = ii.getOnlyName(false);
+                    case Meta(rtValue):
+                        var onlyName7 = ii.getOnlyName(rtBatchNames);
+                        var var285: String;
                         if (ii.hasLevels()) {
-                            var285 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var285 = rtSuffix;
                         } else {
-                            var285 = "";
+                            var rtSuffix = "";
+                            var285 = rtSuffix;
                         }
                         var37 = (onlyName7 : LocaleString).add(var285);
-                    case Perk(_):
-                        onlyName8 = ii.getOnlyName(false);
+                    case Perk(rtValue):
+                        var onlyName8 = ii.getOnlyName(rtBatchNames);
+                        var var294: String;
                         if (ii.hasLevels()) {
-                            var294 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var294 = rtSuffix;
                         } else {
-                            var294 = "";
+                            var rtSuffix = "";
+                            var294 = rtSuffix;
                         }
                         var37 = (onlyName8 : LocaleString).add(var294);
-                    case Skin(_):
-                        onlyName9 = ii.getOnlyName(false);
+                    case Skin(rtValue):
+                        var onlyName9 = ii.getOnlyName(rtBatchNames);
+                        var var303: String;
                         if (ii.hasLevels()) {
-                            var303 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var303 = rtSuffix;
                         } else {
-                            var303 = "";
+                            var rtSuffix = "";
+                            var303 = rtSuffix;
                         }
                         var37 = (onlyName9 : LocaleString).add(var303);
-                    case Head(_):
-                        onlyName10 = ii.getOnlyName(false);
+                    case Head(rtValue):
+                        var onlyName10 = ii.getOnlyName(rtBatchNames);
+                        var var312: String;
                         if (ii.hasLevels()) {
-                            var312 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var312 = rtSuffix;
                         } else {
-                            var312 = "";
+                            var rtSuffix = "";
+                            var312 = rtSuffix;
                         }
                         var37 = (onlyName10 : LocaleString).add(var312);
-                    case Aspect(_):
-                        onlyName11 = ii.getOnlyName(false);
+                    case Aspect(rtValue):
+                        var onlyName11 = ii.getOnlyName(rtBatchNames);
+                        var var321: String;
                         if (ii.hasLevels()) {
-                            var321 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var321 = rtSuffix;
                         } else {
-                            var321 = "";
+                            var rtSuffix = "";
+                            var321 = rtSuffix;
                         }
                         var37 = (onlyName11 : LocaleString).add(var321);
-                    case BossRushStatueUnlock(_):
-                        onlyName12 = ii.getOnlyName(false);
+                    case BossRushStatueUnlock(rtValue):
+                        var onlyName12 = ii.getOnlyName(rtBatchNames);
+                        var var330: String;
                         if (ii.hasLevels()) {
-                            var330 = (" " : LocaleString).add(ii.getNameSuffix());
+                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                            var330 = rtSuffix;
                         } else {
-                            var330 = "";
+                            var rtSuffix = "";
+                            var330 = rtSuffix;
                         }
                         var37 = (onlyName12 : LocaleString).add(var330);
                 }
                 var23 = langT.untranslated("{" + var37 + "@LE}");
             } else {
                 if (ii.hasAffix("Colorless")) {
-                    langT2 = Lang.t;
-                    iiKind3 = ii.kind;
+                    var langT2 = Lang.t;
+                    var iiKind3 = ii.kind;
+                    var var38:String;
                     switch (iiKind3) {
-                        case Weapon(_):
-                            onlyName13 = ii.getOnlyName(false);
+                        case Weapon(rtValue):
+                            var onlyName13 = ii.getOnlyName(rtBatchNames);
+                            var var348: String;
                             if (ii.hasLevels()) {
-                                var348 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var348 = rtSuffix;
                             } else {
-                                var348 = "";
+                                var rtSuffix = "";
+                                var348 = rtSuffix;
                             }
                             var38 = (onlyName13 : LocaleString).add(var348);
-                        case Active(_):
-                            onlyName14 = ii.getOnlyName(false);
+                        case Active(rtValue):
+                            var onlyName14 = ii.getOnlyName(rtBatchNames);
+                            var var356: String;
                             if (ii.hasLevels()) {
-                                var356 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var356 = rtSuffix;
                             } else {
-                                var356 = "";
+                                var rtSuffix = "";
+                                var356 = rtSuffix;
                             }
                             var38 = (onlyName14 : LocaleString).add(var356);
-                        case Talisman(_):
-                            onlyName15 = ii.getOnlyName(false);
+                        case Talisman(rtValue):
+                            var onlyName15 = ii.getOnlyName(rtBatchNames);
+                            var var365: String;
                             if (ii.hasLevels()) {
-                                var365 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var365 = rtSuffix;
                             } else {
-                                var365 = "";
+                                var rtSuffix = "";
+                                var365 = rtSuffix;
                             }
                             var38 = (onlyName15 : LocaleString).add(var365);
-                        case BagItem(_):
-                            onlyName16 = ii.getOnlyName(false);
+                        case BagItem(rtValue):
+                            var onlyName16 = ii.getOnlyName(rtBatchNames);
+                            var var374: String;
                             if (ii.hasLevels()) {
-                                var374 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var374 = rtSuffix;
                             } else {
-                                var374 = "";
+                                var rtSuffix = "";
+                                var374 = rtSuffix;
                             }
                             var38 = (onlyName16 : LocaleString).add(var374);
                         case __D_Passive:
                             var38 = "";
-                        case Consumable(_):
-                            onlyName17 = ii.getOnlyName(false);
+                        case Consumable(rtValue):
+                            var onlyName17 = ii.getOnlyName(rtBatchNames);
+                            var var384: String;
                             if (ii.hasLevels()) {
-                                var384 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var384 = rtSuffix;
                             } else {
-                                var384 = "";
+                                var rtSuffix = "";
+                                var384 = rtSuffix;
                             }
                             var38 = (onlyName17 : LocaleString).add(var384);
-                        case PreciousLoot(_):
-                            onlyName18 = ii.getOnlyName(false);
+                        case PreciousLoot(rtValue):
+                            var onlyName18 = ii.getOnlyName(rtBatchNames);
+                            var var393: String;
                             if (ii.hasLevels()) {
-                                var393 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var393 = rtSuffix;
                             } else {
-                                var393 = "";
+                                var rtSuffix = "";
+                                var393 = rtSuffix;
                             }
                             var38 = (onlyName18 : LocaleString).add(var393);
-                        case Meta(_):
-                            onlyName19 = ii.getOnlyName(false);
+                        case Meta(rtValue):
+                            var onlyName19 = ii.getOnlyName(rtBatchNames);
+                            var var402: String;
                             if (ii.hasLevels()) {
-                                var402 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var402 = rtSuffix;
                             } else {
-                                var402 = "";
+                                var rtSuffix = "";
+                                var402 = rtSuffix;
                             }
                             var38 = (onlyName19 : LocaleString).add(var402);
-                        case Perk(_):
-                            onlyName20 = ii.getOnlyName(false);
+                        case Perk(rtValue):
+                            var onlyName20 = ii.getOnlyName(rtBatchNames);
+                            var var411: String;
                             if (ii.hasLevels()) {
-                                var411 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var411 = rtSuffix;
                             } else {
-                                var411 = "";
+                                var rtSuffix = "";
+                                var411 = rtSuffix;
                             }
                             var38 = (onlyName20 : LocaleString).add(var411);
-                        case Skin(_):
-                            onlyName21 = ii.getOnlyName(false);
+                        case Skin(rtValue):
+                            var onlyName21 = ii.getOnlyName(rtBatchNames);
+                            var var420: String;
                             if (ii.hasLevels()) {
-                                var420 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var420 = rtSuffix;
                             } else {
-                                var420 = "";
+                                var rtSuffix = "";
+                                var420 = rtSuffix;
                             }
                             var38 = (onlyName21 : LocaleString).add(var420);
-                        case Head(_):
-                            onlyName22 = ii.getOnlyName(false);
+                        case Head(rtValue):
+                            var onlyName22 = ii.getOnlyName(rtBatchNames);
+                            var var429: String;
                             if (ii.hasLevels()) {
-                                var429 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var429 = rtSuffix;
                             } else {
-                                var429 = "";
+                                var rtSuffix = "";
+                                var429 = rtSuffix;
                             }
                             var38 = (onlyName22 : LocaleString).add(var429);
-                        case Aspect(_):
-                            onlyName23 = ii.getOnlyName(false);
+                        case Aspect(rtValue):
+                            var onlyName23 = ii.getOnlyName(rtBatchNames);
+                            var var438: String;
                             if (ii.hasLevels()) {
-                                var438 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var438 = rtSuffix;
                             } else {
-                                var438 = "";
+                                var rtSuffix = "";
+                                var438 = rtSuffix;
                             }
                             var38 = (onlyName23 : LocaleString).add(var438);
-                        case BossRushStatueUnlock(_):
-                            onlyName24 = ii.getOnlyName(false);
+                        case BossRushStatueUnlock(rtValue):
+                            var onlyName24 = ii.getOnlyName(rtBatchNames);
+                            var var447: String;
                             if (ii.hasLevels()) {
-                                var447 = (" " : LocaleString).add(ii.getNameSuffix());
+                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                var447 = rtSuffix;
                             } else {
-                                var447 = "";
+                                var rtSuffix = "";
+                                var447 = rtSuffix;
                             }
                             var38 = (onlyName24 : LocaleString).add(var447);
                     }
                     var23 = langT2.untranslated("{" + var38 + "@CL}");
                 } else {
-                    if (null == null) {
+                    var var71:Bool;
+                    if (rtTier == null) {
                         if (ii._itemData == null) {
-                            dataItem = Data.item;
-                            iiKind4 = ii.kind;
+                            var dataItem = Data.item;
+                            var iiKind4 = ii.kind;
+                            var var37:String;
                             switch (iiKind4) {
                                 case Weapon(var456):
-                                    var38 = var456;
                                     var37 = var456;
                                 case Active(var457):
-                                    var38 = var457;
                                     var37 = var457;
                                 case Talisman(var458):
-                                    var38 = var458;
                                     var37 = var458;
                                 case BagItem(var459):
-                                    var38 = var459;
                                     var37 = var459;
                                 case __D_Passive:
                                     var37 = null;
                                 case Consumable(var461):
-                                    var38 = var461;
                                     var37 = var461;
                                 case PreciousLoot(var462):
-                                    var38 = var462;
                                     var37 = var462;
                                 case Meta(var463):
-                                    var38 = var463;
                                     var37 = var463;
                                 case Perk(var464):
-                                    var38 = var464;
                                     var37 = var464;
                                 case Skin(var465):
-                                    var38 = var465;
                                     var37 = var465;
                                 case Head(var466):
-                                    var38 = var466;
                                     var37 = var466;
                                 case Aspect(var467):
-                                    var38 = var467;
                                     var37 = var467;
                                 case BossRushStatueUnlock(var468):
-                                    var38 = var468;
                                     var37 = var468;
                             }
                             ii._itemData = dataItem.byId.get(var37);
@@ -1101,303 +1167,357 @@ class AspectSelect extends Process {
                     }
                     if (var71) {
                         if (ii._itemData == null) {
-                            dataItem2 = Data.item;
-                            iiKind5 = ii.kind;
+                            var dataItem2 = Data.item;
+                            var iiKind5 = ii.kind;
+                            var var37:String;
                             switch (iiKind5) {
                                 case Weapon(var476):
-                                    var38 = var476;
                                     var37 = var476;
                                 case Active(var477):
-                                    var38 = var477;
                                     var37 = var477;
                                 case Talisman(var478):
-                                    var38 = var478;
                                     var37 = var478;
                                 case BagItem(var479):
-                                    var38 = var479;
                                     var37 = var479;
                                 case __D_Passive:
                                     var37 = null;
                                 case Consumable(var481):
-                                    var38 = var481;
                                     var37 = var481;
                                 case PreciousLoot(var482):
-                                    var38 = var482;
                                     var37 = var482;
                                 case Meta(var483):
-                                    var38 = var483;
                                     var37 = var483;
                                 case Perk(var484):
-                                    var38 = var484;
                                     var37 = var484;
                                 case Skin(var485):
-                                    var38 = var485;
                                     var37 = var485;
                                 case Head(var486):
-                                    var38 = var486;
                                     var37 = var486;
                                 case Aspect(var487):
-                                    var38 = var487;
                                     var37 = var487;
                                 case BossRushStatueUnlock(var488):
-                                    var38 = var488;
                                     var37 = var488;
                             }
                             ii._itemData = dataItem2.byId.get(var37);
                         }
-                        tier12 = ii._itemData.tier1;
+                        var tier12 = ii._itemData.tier1;
+                        var rtInner = false;
                         if (ii.hasAffix("Legendary")) {
-                            langT3 = Lang.t;
-                            iiKind6 = ii.kind;
+                            var langT3 = Lang.t;
+                            var iiKind6 = ii.kind;
+                            var var39:String;
                             switch (iiKind6) {
-                                case Weapon(_):
-                                    onlyName25 = ii.getOnlyName(false);
+                                case Weapon(rtValue):
+                                    var onlyName25 = ii.getOnlyName(rtInner);
+                                    var var504: String;
                                     if (ii.hasLevels()) {
-                                        var504 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var504 = rtSuffix;
                                     } else {
-                                        var504 = "";
+                                        var rtSuffix = "";
+                                        var504 = rtSuffix;
                                     }
                                     var39 = (onlyName25 : LocaleString).add(var504);
-                                case Active(_):
-                                    onlyName26 = ii.getOnlyName(false);
+                                case Active(rtValue):
+                                    var onlyName26 = ii.getOnlyName(rtInner);
+                                    var var512: String;
                                     if (ii.hasLevels()) {
-                                        var512 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var512 = rtSuffix;
                                     } else {
-                                        var512 = "";
+                                        var rtSuffix = "";
+                                        var512 = rtSuffix;
                                     }
                                     var39 = (onlyName26 : LocaleString).add(var512);
-                                case Talisman(_):
-                                    onlyName27 = ii.getOnlyName(false);
+                                case Talisman(rtValue):
+                                    var onlyName27 = ii.getOnlyName(rtInner);
+                                    var var521: String;
                                     if (ii.hasLevels()) {
-                                        var521 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var521 = rtSuffix;
                                     } else {
-                                        var521 = "";
+                                        var rtSuffix = "";
+                                        var521 = rtSuffix;
                                     }
                                     var39 = (onlyName27 : LocaleString).add(var521);
-                                case BagItem(_):
-                                    onlyName28 = ii.getOnlyName(false);
+                                case BagItem(rtValue):
+                                    var onlyName28 = ii.getOnlyName(rtInner);
+                                    var var530: String;
                                     if (ii.hasLevels()) {
-                                        var530 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var530 = rtSuffix;
                                     } else {
-                                        var530 = "";
+                                        var rtSuffix = "";
+                                        var530 = rtSuffix;
                                     }
                                     var39 = (onlyName28 : LocaleString).add(var530);
                                 case __D_Passive:
                                     var39 = "";
-                                case Consumable(_):
-                                    onlyName29 = ii.getOnlyName(false);
+                                case Consumable(rtValue):
+                                    var onlyName29 = ii.getOnlyName(rtInner);
+                                    var var540: String;
                                     if (ii.hasLevels()) {
-                                        var540 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var540 = rtSuffix;
                                     } else {
-                                        var540 = "";
+                                        var rtSuffix = "";
+                                        var540 = rtSuffix;
                                     }
                                     var39 = (onlyName29 : LocaleString).add(var540);
-                                case PreciousLoot(_):
-                                    onlyName30 = ii.getOnlyName(false);
+                                case PreciousLoot(rtValue):
+                                    var onlyName30 = ii.getOnlyName(rtInner);
+                                    var var549: String;
                                     if (ii.hasLevels()) {
-                                        var549 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var549 = rtSuffix;
                                     } else {
-                                        var549 = "";
+                                        var rtSuffix = "";
+                                        var549 = rtSuffix;
                                     }
                                     var39 = (onlyName30 : LocaleString).add(var549);
-                                case Meta(_):
-                                    onlyName31 = ii.getOnlyName(false);
+                                case Meta(rtValue):
+                                    var onlyName31 = ii.getOnlyName(rtInner);
+                                    var var558: String;
                                     if (ii.hasLevels()) {
-                                        var558 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var558 = rtSuffix;
                                     } else {
-                                        var558 = "";
+                                        var rtSuffix = "";
+                                        var558 = rtSuffix;
                                     }
                                     var39 = (onlyName31 : LocaleString).add(var558);
-                                case Perk(_):
-                                    onlyName32 = ii.getOnlyName(false);
+                                case Perk(rtValue):
+                                    var onlyName32 = ii.getOnlyName(rtInner);
+                                    var var567: String;
                                     if (ii.hasLevels()) {
-                                        var567 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var567 = rtSuffix;
                                     } else {
-                                        var567 = "";
+                                        var rtSuffix = "";
+                                        var567 = rtSuffix;
                                     }
                                     var39 = (onlyName32 : LocaleString).add(var567);
-                                case Skin(_):
-                                    onlyName33 = ii.getOnlyName(false);
+                                case Skin(rtValue):
+                                    var onlyName33 = ii.getOnlyName(rtInner);
+                                    var var576: String;
                                     if (ii.hasLevels()) {
-                                        var576 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var576 = rtSuffix;
                                     } else {
-                                        var576 = "";
+                                        var rtSuffix = "";
+                                        var576 = rtSuffix;
                                     }
                                     var39 = (onlyName33 : LocaleString).add(var576);
-                                case Head(_):
-                                    onlyName34 = ii.getOnlyName(false);
+                                case Head(rtValue):
+                                    var onlyName34 = ii.getOnlyName(rtInner);
+                                    var var585: String;
                                     if (ii.hasLevels()) {
-                                        var585 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var585 = rtSuffix;
                                     } else {
-                                        var585 = "";
+                                        var rtSuffix = "";
+                                        var585 = rtSuffix;
                                     }
                                     var39 = (onlyName34 : LocaleString).add(var585);
-                                case Aspect(_):
-                                    onlyName35 = ii.getOnlyName(false);
+                                case Aspect(rtValue):
+                                    var onlyName35 = ii.getOnlyName(rtInner);
+                                    var var594: String;
                                     if (ii.hasLevels()) {
-                                        var594 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var594 = rtSuffix;
                                     } else {
-                                        var594 = "";
+                                        var rtSuffix = "";
+                                        var594 = rtSuffix;
                                     }
                                     var39 = (onlyName35 : LocaleString).add(var594);
-                                case BossRushStatueUnlock(_):
-                                    onlyName36 = ii.getOnlyName(false);
+                                case BossRushStatueUnlock(rtValue):
+                                    var onlyName36 = ii.getOnlyName(rtInner);
+                                    var var603: String;
                                     if (ii.hasLevels()) {
-                                        var603 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var603 = rtSuffix;
                                     } else {
-                                        var603 = "";
+                                        var rtSuffix = "";
+                                        var603 = rtSuffix;
                                     }
                                     var39 = (onlyName36 : LocaleString).add(var603);
                             }
                             var23 = langT3.untranslated("{" + var39 + "@LE}");
                         } else {
                             if (ii.hasAffix("Colorless")) {
-                                langT4 = Lang.t;
-                                iiKind7 = ii.kind;
+                                var langT4 = Lang.t;
+                                var iiKind7 = ii.kind;
+                                var var39:String;
                                 switch (iiKind7) {
-                                    case Weapon(_):
-                                        onlyName37 = ii.getOnlyName(false);
+                                    case Weapon(rtValue):
+                                        var onlyName37 = ii.getOnlyName(rtInner);
+                                        var var621: String;
                                         if (ii.hasLevels()) {
-                                            var621 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var621 = rtSuffix;
                                         } else {
-                                            var621 = "";
+                                            var rtSuffix = "";
+                                            var621 = rtSuffix;
                                         }
                                         var39 = (onlyName37 : LocaleString).add(var621);
-                                    case Active(_):
-                                        onlyName38 = ii.getOnlyName(false);
+                                    case Active(rtValue):
+                                        var onlyName38 = ii.getOnlyName(rtInner);
+                                        var var630: String;
                                         if (ii.hasLevels()) {
-                                            var630 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var630 = rtSuffix;
                                         } else {
-                                            var630 = "";
+                                            var rtSuffix = "";
+                                            var630 = rtSuffix;
                                         }
                                         var39 = (onlyName38 : LocaleString).add(var630);
-                                    case Talisman(_):
-                                        onlyName39 = ii.getOnlyName(false);
+                                    case Talisman(rtValue):
+                                        var onlyName39 = ii.getOnlyName(rtInner);
+                                        var var639: String;
                                         if (ii.hasLevels()) {
-                                            var639 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var639 = rtSuffix;
                                         } else {
-                                            var639 = "";
+                                            var rtSuffix = "";
+                                            var639 = rtSuffix;
                                         }
                                         var39 = (onlyName39 : LocaleString).add(var639);
-                                    case BagItem(_):
-                                        onlyName40 = ii.getOnlyName(false);
+                                    case BagItem(rtValue):
+                                        var onlyName40 = ii.getOnlyName(rtInner);
+                                        var var648: String;
                                         if (ii.hasLevels()) {
-                                            var648 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var648 = rtSuffix;
                                         } else {
-                                            var648 = "";
+                                            var rtSuffix = "";
+                                            var648 = rtSuffix;
                                         }
                                         var39 = (onlyName40 : LocaleString).add(var648);
                                     case __D_Passive:
                                         var39 = "";
-                                    case Consumable(_):
-                                        onlyName41 = ii.getOnlyName(false);
+                                    case Consumable(rtValue):
+                                        var onlyName41 = ii.getOnlyName(rtInner);
+                                        var var658: String;
                                         if (ii.hasLevels()) {
-                                            var658 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var658 = rtSuffix;
                                         } else {
-                                            var658 = "";
+                                            var rtSuffix = "";
+                                            var658 = rtSuffix;
                                         }
                                         var39 = (onlyName41 : LocaleString).add(var658);
-                                    case PreciousLoot(_):
-                                        onlyName42 = ii.getOnlyName(false);
+                                    case PreciousLoot(rtValue):
+                                        var onlyName42 = ii.getOnlyName(rtInner);
+                                        var var667: String;
                                         if (ii.hasLevels()) {
-                                            var667 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var667 = rtSuffix;
                                         } else {
-                                            var667 = "";
+                                            var rtSuffix = "";
+                                            var667 = rtSuffix;
                                         }
                                         var39 = (onlyName42 : LocaleString).add(var667);
-                                    case Meta(_):
-                                        onlyName43 = ii.getOnlyName(false);
+                                    case Meta(rtValue):
+                                        var onlyName43 = ii.getOnlyName(rtInner);
+                                        var var676: String;
                                         if (ii.hasLevels()) {
-                                            var676 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var676 = rtSuffix;
                                         } else {
-                                            var676 = "";
+                                            var rtSuffix = "";
+                                            var676 = rtSuffix;
                                         }
                                         var39 = (onlyName43 : LocaleString).add(var676);
-                                    case Perk(_):
-                                        onlyName44 = ii.getOnlyName(false);
+                                    case Perk(rtValue):
+                                        var onlyName44 = ii.getOnlyName(rtInner);
+                                        var var685: String;
                                         if (ii.hasLevels()) {
-                                            var685 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var685 = rtSuffix;
                                         } else {
-                                            var685 = "";
+                                            var rtSuffix = "";
+                                            var685 = rtSuffix;
                                         }
                                         var39 = (onlyName44 : LocaleString).add(var685);
-                                    case Skin(_):
-                                        onlyName45 = ii.getOnlyName(false);
+                                    case Skin(rtValue):
+                                        var onlyName45 = ii.getOnlyName(rtInner);
+                                        var var694: String;
                                         if (ii.hasLevels()) {
-                                            var694 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var694 = rtSuffix;
                                         } else {
-                                            var694 = "";
+                                            var rtSuffix = "";
+                                            var694 = rtSuffix;
                                         }
                                         var39 = (onlyName45 : LocaleString).add(var694);
-                                    case Head(_):
-                                        onlyName46 = ii.getOnlyName(false);
+                                    case Head(rtValue):
+                                        var onlyName46 = ii.getOnlyName(rtInner);
+                                        var var703: String;
                                         if (ii.hasLevels()) {
-                                            var703 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var703 = rtSuffix;
                                         } else {
-                                            var703 = "";
+                                            var rtSuffix = "";
+                                            var703 = rtSuffix;
                                         }
                                         var39 = (onlyName46 : LocaleString).add(var703);
-                                    case Aspect(_):
-                                        onlyName47 = ii.getOnlyName(false);
+                                    case Aspect(rtValue):
+                                        var onlyName47 = ii.getOnlyName(rtInner);
+                                        var var712: String;
                                         if (ii.hasLevels()) {
-                                            var712 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var712 = rtSuffix;
                                         } else {
-                                            var712 = "";
+                                            var rtSuffix = "";
+                                            var712 = rtSuffix;
                                         }
                                         var39 = (onlyName47 : LocaleString).add(var712);
-                                    case BossRushStatueUnlock(_):
-                                        onlyName48 = ii.getOnlyName(false);
+                                    case BossRushStatueUnlock(rtValue):
+                                        var onlyName48 = ii.getOnlyName(rtInner);
+                                        var var721: String;
                                         if (ii.hasLevels()) {
-                                            var721 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var721 = rtSuffix;
                                         } else {
-                                            var721 = "";
+                                            var rtSuffix = "";
+                                            var721 = rtSuffix;
                                         }
                                         var39 = (onlyName48 : LocaleString).add(var721);
                                 }
                                 var23 = langT4.untranslated("{" + var39 + "@CL}");
                             } else {
+                                var var98:Bool;
                                 if (tier12 == null) {
                                     if (ii._itemData == null) {
-                                        dataItem3 = Data.item;
-                                        iiKind8 = ii.kind;
+                                        var dataItem3 = Data.item;
+                                        var iiKind8 = ii.kind;
+                                        var var38:String;
                                         switch (iiKind8) {
                                             case Weapon(var733):
-                                                var39 = var733;
                                                 var38 = var733;
                                             case Active(var734):
-                                                var39 = var734;
                                                 var38 = var734;
                                             case Talisman(var735):
-                                                var39 = var735;
                                                 var38 = var735;
                                             case BagItem(var736):
-                                                var39 = var736;
                                                 var38 = var736;
                                             case __D_Passive:
                                                 var38 = null;
                                             case Consumable(var738):
-                                                var39 = var738;
                                                 var38 = var738;
                                             case PreciousLoot(var739):
-                                                var39 = var739;
                                                 var38 = var739;
                                             case Meta(var740):
-                                                var39 = var740;
                                                 var38 = var740;
                                             case Perk(var741):
-                                                var39 = var741;
                                                 var38 = var741;
                                             case Skin(var742):
-                                                var39 = var742;
                                                 var38 = var742;
                                             case Head(var743):
-                                                var39 = var743;
                                                 var38 = var743;
                                             case Aspect(var744):
-                                                var39 = var744;
                                                 var38 = var744;
                                             case BossRushStatueUnlock(var745):
-                                                var39 = var745;
                                                 var38 = var745;
                                         }
                                         ii._itemData = dataItem3.byId.get(var38);
@@ -1408,8 +1528,9 @@ class AspectSelect extends Process {
                                 }
                                 if (var98) {
                                     if (ii._itemData == null) {
-                                        dataItem4 = Data.item;
-                                        iiKind9 = ii.kind;
+                                        var dataItem4 = Data.item;
+                                        var iiKind9 = ii.kind;
+                                        var var38:String;
                                         switch (iiKind9) {
                                             case Weapon(enumParam1730):
                                                 var38 = enumParam1730;
@@ -1443,418 +1564,565 @@ class AspectSelect extends Process {
                                     var23 = ii.getHtmlName(ii._itemData.tier1);
                                 } else {
                                     if (tier12 == "Brutality") {
-                                        langT5 = Lang.t;
-                                        iiKind10 = ii.kind;
+                                        var langT5 = Lang.t;
+                                        var iiKind10 = ii.kind;
+                                        var var39:String;
                                         switch (iiKind10) {
-                                            case Weapon(_):
-                                                onlyName49 = ii.getOnlyName(false);
+                                            case Weapon(rtValue):
+                                                var onlyName49 = ii.getOnlyName(rtInner);
+                                                var var785: String;
                                                 if (ii.hasLevels()) {
-                                                    var785 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var785 = rtSuffix;
                                                 } else {
-                                                    var785 = "";
+                                                    var rtSuffix = "";
+                                                    var785 = rtSuffix;
                                                 }
                                                 var39 = (onlyName49 : LocaleString).add(var785);
-                                            case Active(_):
-                                                onlyName50 = ii.getOnlyName(false);
+                                            case Active(rtValue):
+                                                var onlyName50 = ii.getOnlyName(rtInner);
+                                                var var794: String;
                                                 if (ii.hasLevels()) {
-                                                    var794 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var794 = rtSuffix;
                                                 } else {
-                                                    var794 = "";
+                                                    var rtSuffix = "";
+                                                    var794 = rtSuffix;
                                                 }
                                                 var39 = (onlyName50 : LocaleString).add(var794);
-                                            case Talisman(_):
-                                                onlyName51 = ii.getOnlyName(false);
+                                            case Talisman(rtValue):
+                                                var onlyName51 = ii.getOnlyName(rtInner);
+                                                var var803: String;
                                                 if (ii.hasLevels()) {
-                                                    var803 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var803 = rtSuffix;
                                                 } else {
-                                                    var803 = "";
+                                                    var rtSuffix = "";
+                                                    var803 = rtSuffix;
                                                 }
                                                 var39 = (onlyName51 : LocaleString).add(var803);
-                                            case BagItem(_):
-                                                onlyName52 = ii.getOnlyName(false);
+                                            case BagItem(rtValue):
+                                                var onlyName52 = ii.getOnlyName(rtInner);
+                                                var var812: String;
                                                 if (ii.hasLevels()) {
-                                                    var812 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var812 = rtSuffix;
                                                 } else {
-                                                    var812 = "";
+                                                    var rtSuffix = "";
+                                                    var812 = rtSuffix;
                                                 }
                                                 var39 = (onlyName52 : LocaleString).add(var812);
                                             case __D_Passive:
                                                 var39 = "";
-                                            case Consumable(_):
-                                                onlyName53 = ii.getOnlyName(false);
+                                            case Consumable(rtValue):
+                                                var onlyName53 = ii.getOnlyName(rtInner);
+                                                var var822: String;
                                                 if (ii.hasLevels()) {
-                                                    var822 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var822 = rtSuffix;
                                                 } else {
-                                                    var822 = "";
+                                                    var rtSuffix = "";
+                                                    var822 = rtSuffix;
                                                 }
                                                 var39 = (onlyName53 : LocaleString).add(var822);
-                                            case PreciousLoot(_):
-                                                onlyName54 = ii.getOnlyName(false);
+                                            case PreciousLoot(rtValue):
+                                                var onlyName54 = ii.getOnlyName(rtInner);
+                                                var var831: String;
                                                 if (ii.hasLevels()) {
-                                                    var831 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var831 = rtSuffix;
                                                 } else {
-                                                    var831 = "";
+                                                    var rtSuffix = "";
+                                                    var831 = rtSuffix;
                                                 }
                                                 var39 = (onlyName54 : LocaleString).add(var831);
-                                            case Meta(_):
-                                                onlyName55 = ii.getOnlyName(false);
+                                            case Meta(rtValue):
+                                                var onlyName55 = ii.getOnlyName(rtInner);
+                                                var var840: String;
                                                 if (ii.hasLevels()) {
-                                                    var840 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var840 = rtSuffix;
                                                 } else {
-                                                    var840 = "";
+                                                    var rtSuffix = "";
+                                                    var840 = rtSuffix;
                                                 }
                                                 var39 = (onlyName55 : LocaleString).add(var840);
-                                            case Perk(_):
-                                                onlyName56 = ii.getOnlyName(false);
+                                            case Perk(rtValue):
+                                                var onlyName56 = ii.getOnlyName(rtInner);
+                                                var var849: String;
                                                 if (ii.hasLevels()) {
-                                                    var849 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var849 = rtSuffix;
                                                 } else {
-                                                    var849 = "";
+                                                    var rtSuffix = "";
+                                                    var849 = rtSuffix;
                                                 }
                                                 var39 = (onlyName56 : LocaleString).add(var849);
-                                            case Skin(_):
-                                                onlyName57 = ii.getOnlyName(false);
+                                            case Skin(rtValue):
+                                                var onlyName57 = ii.getOnlyName(rtInner);
+                                                var var858: String;
                                                 if (ii.hasLevels()) {
-                                                    var858 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var858 = rtSuffix;
                                                 } else {
-                                                    var858 = "";
+                                                    var rtSuffix = "";
+                                                    var858 = rtSuffix;
                                                 }
                                                 var39 = (onlyName57 : LocaleString).add(var858);
-                                            case Head(_):
-                                                onlyName58 = ii.getOnlyName(false);
+                                            case Head(rtValue):
+                                                var onlyName58 = ii.getOnlyName(rtInner);
+                                                var var867: String;
                                                 if (ii.hasLevels()) {
-                                                    var867 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var867 = rtSuffix;
                                                 } else {
-                                                    var867 = "";
+                                                    var rtSuffix = "";
+                                                    var867 = rtSuffix;
                                                 }
                                                 var39 = (onlyName58 : LocaleString).add(var867);
-                                            case Aspect(_):
-                                                onlyName59 = ii.getOnlyName(false);
+                                            case Aspect(rtValue):
+                                                var onlyName59 = ii.getOnlyName(rtInner);
+                                                var var876: String;
                                                 if (ii.hasLevels()) {
-                                                    var876 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var876 = rtSuffix;
                                                 } else {
-                                                    var876 = "";
+                                                    var rtSuffix = "";
+                                                    var876 = rtSuffix;
                                                 }
                                                 var39 = (onlyName59 : LocaleString).add(var876);
-                                            case BossRushStatueUnlock(_):
-                                                onlyName60 = ii.getOnlyName(false);
+                                            case BossRushStatueUnlock(rtValue):
+                                                var onlyName60 = ii.getOnlyName(rtInner);
+                                                var var885: String;
                                                 if (ii.hasLevels()) {
-                                                    var885 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    var885 = rtSuffix;
                                                 } else {
-                                                    var885 = "";
+                                                    var rtSuffix = "";
+                                                    var885 = rtSuffix;
                                                 }
                                                 var39 = (onlyName60 : LocaleString).add(var885);
                                         }
                                         var23 = langT5.untranslated("{" + var39 + "@BR}");
                                     } else {
                                         if (tier12 == "Tactic") {
-                                            langT6 = Lang.t;
-                                            iiKind11 = ii.kind;
+                                            var langT6 = Lang.t;
+                                            var iiKind11 = ii.kind;
+                                            var var39:String;
                                             switch (iiKind11) {
-                                                case Weapon(_):
-                                                    onlyName61 = ii.getOnlyName(false);
+                                                case Weapon(rtValue):
+                                                    var onlyName61 = ii.getOnlyName(rtInner);
+                                                    var var903: String;
                                                     if (ii.hasLevels()) {
-                                                        var903 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var903 = rtSuffix;
                                                     } else {
-                                                        var903 = "";
+                                                        var rtSuffix = "";
+                                                        var903 = rtSuffix;
                                                     }
                                                     var39 = (onlyName61 : LocaleString).add(var903);
-                                                case Active(_):
-                                                    onlyName62 = ii.getOnlyName(false);
+                                                case Active(rtValue):
+                                                    var onlyName62 = ii.getOnlyName(rtInner);
+                                                    var var912: String;
                                                     if (ii.hasLevels()) {
-                                                        var912 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var912 = rtSuffix;
                                                     } else {
-                                                        var912 = "";
+                                                        var rtSuffix = "";
+                                                        var912 = rtSuffix;
                                                     }
                                                     var39 = (onlyName62 : LocaleString).add(var912);
-                                                case Talisman(_):
-                                                    onlyName63 = ii.getOnlyName(false);
+                                                case Talisman(rtValue):
+                                                    var onlyName63 = ii.getOnlyName(rtInner);
+                                                    var var921: String;
                                                     if (ii.hasLevels()) {
-                                                        var921 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var921 = rtSuffix;
                                                     } else {
-                                                        var921 = "";
+                                                        var rtSuffix = "";
+                                                        var921 = rtSuffix;
                                                     }
                                                     var39 = (onlyName63 : LocaleString).add(var921);
-                                                case BagItem(_):
-                                                    onlyName64 = ii.getOnlyName(false);
+                                                case BagItem(rtValue):
+                                                    var onlyName64 = ii.getOnlyName(rtInner);
+                                                    var var930: String;
                                                     if (ii.hasLevels()) {
-                                                        var930 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var930 = rtSuffix;
                                                     } else {
-                                                        var930 = "";
+                                                        var rtSuffix = "";
+                                                        var930 = rtSuffix;
                                                     }
                                                     var39 = (onlyName64 : LocaleString).add(var930);
                                                 case __D_Passive:
                                                     var39 = "";
-                                                case Consumable(_):
-                                                    onlyName65 = ii.getOnlyName(false);
+                                                case Consumable(rtValue):
+                                                    var onlyName65 = ii.getOnlyName(rtInner);
+                                                    var var940: String;
                                                     if (ii.hasLevels()) {
-                                                        var940 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var940 = rtSuffix;
                                                     } else {
-                                                        var940 = "";
+                                                        var rtSuffix = "";
+                                                        var940 = rtSuffix;
                                                     }
                                                     var39 = (onlyName65 : LocaleString).add(var940);
-                                                case PreciousLoot(_):
-                                                    onlyName66 = ii.getOnlyName(false);
+                                                case PreciousLoot(rtValue):
+                                                    var onlyName66 = ii.getOnlyName(rtInner);
+                                                    var var949: String;
                                                     if (ii.hasLevels()) {
-                                                        var949 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var949 = rtSuffix;
                                                     } else {
-                                                        var949 = "";
+                                                        var rtSuffix = "";
+                                                        var949 = rtSuffix;
                                                     }
                                                     var39 = (onlyName66 : LocaleString).add(var949);
-                                                case Meta(_):
-                                                    onlyName67 = ii.getOnlyName(false);
+                                                case Meta(rtValue):
+                                                    var onlyName67 = ii.getOnlyName(rtInner);
+                                                    var var958: String;
                                                     if (ii.hasLevels()) {
-                                                        var958 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var958 = rtSuffix;
                                                     } else {
-                                                        var958 = "";
+                                                        var rtSuffix = "";
+                                                        var958 = rtSuffix;
                                                     }
                                                     var39 = (onlyName67 : LocaleString).add(var958);
-                                                case Perk(_):
-                                                    onlyName68 = ii.getOnlyName(false);
+                                                case Perk(rtValue):
+                                                    var onlyName68 = ii.getOnlyName(rtInner);
+                                                    var var967: String;
                                                     if (ii.hasLevels()) {
-                                                        var967 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var967 = rtSuffix;
                                                     } else {
-                                                        var967 = "";
+                                                        var rtSuffix = "";
+                                                        var967 = rtSuffix;
                                                     }
                                                     var39 = (onlyName68 : LocaleString).add(var967);
-                                                case Skin(_):
-                                                    onlyName69 = ii.getOnlyName(false);
+                                                case Skin(rtValue):
+                                                    var onlyName69 = ii.getOnlyName(rtInner);
+                                                    var var976: String;
                                                     if (ii.hasLevels()) {
-                                                        var976 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var976 = rtSuffix;
                                                     } else {
-                                                        var976 = "";
+                                                        var rtSuffix = "";
+                                                        var976 = rtSuffix;
                                                     }
                                                     var39 = (onlyName69 : LocaleString).add(var976);
-                                                case Head(_):
-                                                    onlyName70 = ii.getOnlyName(false);
+                                                case Head(rtValue):
+                                                    var onlyName70 = ii.getOnlyName(rtInner);
+                                                    var var985: String;
                                                     if (ii.hasLevels()) {
-                                                        var985 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var985 = rtSuffix;
                                                     } else {
-                                                        var985 = "";
+                                                        var rtSuffix = "";
+                                                        var985 = rtSuffix;
                                                     }
                                                     var39 = (onlyName70 : LocaleString).add(var985);
-                                                case Aspect(_):
-                                                    onlyName71 = ii.getOnlyName(false);
+                                                case Aspect(rtValue):
+                                                    var onlyName71 = ii.getOnlyName(rtInner);
+                                                    var var994: String;
                                                     if (ii.hasLevels()) {
-                                                        var994 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var994 = rtSuffix;
                                                     } else {
-                                                        var994 = "";
+                                                        var rtSuffix = "";
+                                                        var994 = rtSuffix;
                                                     }
                                                     var39 = (onlyName71 : LocaleString).add(var994);
-                                                case BossRushStatueUnlock(_):
-                                                    onlyName72 = ii.getOnlyName(false);
+                                                case BossRushStatueUnlock(rtValue):
+                                                    var onlyName72 = ii.getOnlyName(rtInner);
+                                                    var var1003: String;
                                                     if (ii.hasLevels()) {
-                                                        var1003 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        var1003 = rtSuffix;
                                                     } else {
-                                                        var1003 = "";
+                                                        var rtSuffix = "";
+                                                        var1003 = rtSuffix;
                                                     }
                                                     var39 = (onlyName72 : LocaleString).add(var1003);
                                             }
                                             var23 = langT6.untranslated("{" + var39 + "@TA}");
                                         } else {
                                             if (tier12 == "Survival") {
-                                                langT7 = Lang.t;
-                                                iiKind12 = ii.kind;
+                                                var langT7 = Lang.t;
+                                                var iiKind12 = ii.kind;
+                                                var var39:String;
                                                 switch (iiKind12) {
-                                                    case Weapon(_):
-                                                        onlyName73 = ii.getOnlyName(false);
+                                                    case Weapon(rtValue):
+                                                        var onlyName73 = ii.getOnlyName(rtInner);
+                                                        var var1021: String;
                                                         if (ii.hasLevels()) {
-                                                            var1021 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1021 = rtSuffix;
                                                         } else {
-                                                            var1021 = "";
+                                                            var rtSuffix = "";
+                                                            var1021 = rtSuffix;
                                                         }
                                                         var39 = (onlyName73 : LocaleString).add(var1021);
-                                                    case Active(_):
-                                                        onlyName74 = ii.getOnlyName(false);
+                                                    case Active(rtValue):
+                                                        var onlyName74 = ii.getOnlyName(rtInner);
+                                                        var var1030: String;
                                                         if (ii.hasLevels()) {
-                                                            var1030 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1030 = rtSuffix;
                                                         } else {
-                                                            var1030 = "";
+                                                            var rtSuffix = "";
+                                                            var1030 = rtSuffix;
                                                         }
                                                         var39 = (onlyName74 : LocaleString).add(var1030);
-                                                    case Talisman(_):
-                                                        onlyName75 = ii.getOnlyName(false);
+                                                    case Talisman(rtValue):
+                                                        var onlyName75 = ii.getOnlyName(rtInner);
+                                                        var var1039: String;
                                                         if (ii.hasLevels()) {
-                                                            var1039 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1039 = rtSuffix;
                                                         } else {
-                                                            var1039 = "";
+                                                            var rtSuffix = "";
+                                                            var1039 = rtSuffix;
                                                         }
                                                         var39 = (onlyName75 : LocaleString).add(var1039);
-                                                    case BagItem(_):
-                                                        onlyName76 = ii.getOnlyName(false);
+                                                    case BagItem(rtValue):
+                                                        var onlyName76 = ii.getOnlyName(rtInner);
+                                                        var var1048: String;
                                                         if (ii.hasLevels()) {
-                                                            var1048 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1048 = rtSuffix;
                                                         } else {
-                                                            var1048 = "";
+                                                            var rtSuffix = "";
+                                                            var1048 = rtSuffix;
                                                         }
                                                         var39 = (onlyName76 : LocaleString).add(var1048);
                                                     case __D_Passive:
                                                         var39 = "";
-                                                    case Consumable(_):
-                                                        onlyName77 = ii.getOnlyName(false);
+                                                    case Consumable(rtValue):
+                                                        var onlyName77 = ii.getOnlyName(rtInner);
+                                                        var var1058: String;
                                                         if (ii.hasLevels()) {
-                                                            var1058 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1058 = rtSuffix;
                                                         } else {
-                                                            var1058 = "";
+                                                            var rtSuffix = "";
+                                                            var1058 = rtSuffix;
                                                         }
                                                         var39 = (onlyName77 : LocaleString).add(var1058);
-                                                    case PreciousLoot(_):
-                                                        onlyName78 = ii.getOnlyName(false);
+                                                    case PreciousLoot(rtValue):
+                                                        var onlyName78 = ii.getOnlyName(rtInner);
+                                                        var var1067: String;
                                                         if (ii.hasLevels()) {
-                                                            var1067 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1067 = rtSuffix;
                                                         } else {
-                                                            var1067 = "";
+                                                            var rtSuffix = "";
+                                                            var1067 = rtSuffix;
                                                         }
                                                         var39 = (onlyName78 : LocaleString).add(var1067);
-                                                    case Meta(_):
-                                                        onlyName79 = ii.getOnlyName(false);
+                                                    case Meta(rtValue):
+                                                        var onlyName79 = ii.getOnlyName(rtInner);
+                                                        var var1076: String;
                                                         if (ii.hasLevels()) {
-                                                            var1076 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1076 = rtSuffix;
                                                         } else {
-                                                            var1076 = "";
+                                                            var rtSuffix = "";
+                                                            var1076 = rtSuffix;
                                                         }
                                                         var39 = (onlyName79 : LocaleString).add(var1076);
-                                                    case Perk(_):
-                                                        onlyName80 = ii.getOnlyName(false);
+                                                    case Perk(rtValue):
+                                                        var onlyName80 = ii.getOnlyName(rtInner);
+                                                        var var1085: String;
                                                         if (ii.hasLevels()) {
-                                                            var1085 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1085 = rtSuffix;
                                                         } else {
-                                                            var1085 = "";
+                                                            var rtSuffix = "";
+                                                            var1085 = rtSuffix;
                                                         }
                                                         var39 = (onlyName80 : LocaleString).add(var1085);
-                                                    case Skin(_):
-                                                        onlyName81 = ii.getOnlyName(false);
+                                                    case Skin(rtValue):
+                                                        var onlyName81 = ii.getOnlyName(rtInner);
+                                                        var var1094: String;
                                                         if (ii.hasLevels()) {
-                                                            var1094 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1094 = rtSuffix;
                                                         } else {
-                                                            var1094 = "";
+                                                            var rtSuffix = "";
+                                                            var1094 = rtSuffix;
                                                         }
                                                         var39 = (onlyName81 : LocaleString).add(var1094);
-                                                    case Head(_):
-                                                        onlyName82 = ii.getOnlyName(false);
+                                                    case Head(rtValue):
+                                                        var onlyName82 = ii.getOnlyName(rtInner);
+                                                        var var1103: String;
                                                         if (ii.hasLevels()) {
-                                                            var1103 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1103 = rtSuffix;
                                                         } else {
-                                                            var1103 = "";
+                                                            var rtSuffix = "";
+                                                            var1103 = rtSuffix;
                                                         }
                                                         var39 = (onlyName82 : LocaleString).add(var1103);
-                                                    case Aspect(_):
-                                                        onlyName83 = ii.getOnlyName(false);
+                                                    case Aspect(rtValue):
+                                                        var onlyName83 = ii.getOnlyName(rtInner);
+                                                        var var1112: String;
                                                         if (ii.hasLevels()) {
-                                                            var1112 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1112 = rtSuffix;
                                                         } else {
-                                                            var1112 = "";
+                                                            var rtSuffix = "";
+                                                            var1112 = rtSuffix;
                                                         }
                                                         var39 = (onlyName83 : LocaleString).add(var1112);
-                                                    case BossRushStatueUnlock(_):
-                                                        onlyName84 = ii.getOnlyName(false);
+                                                    case BossRushStatueUnlock(rtValue):
+                                                        var onlyName84 = ii.getOnlyName(rtInner);
+                                                        var var1121: String;
                                                         if (ii.hasLevels()) {
-                                                            var1121 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1121 = rtSuffix;
                                                         } else {
-                                                            var1121 = "";
+                                                            var rtSuffix = "";
+                                                            var1121 = rtSuffix;
                                                         }
                                                         var39 = (onlyName84 : LocaleString).add(var1121);
                                                 }
                                                 var23 = langT7.untranslated("{" + var39 + "@SU}");
                                             } else {
-                                                iiKind13 = ii.kind;
+                                                var iiKind13 = ii.kind;
                                                 switch (iiKind13) {
-                                                    case Weapon(_):
-                                                        onlyName85 = ii.getOnlyName(false);
+                                                    case Weapon(rtValue):
+                                                        var onlyName85 = ii.getOnlyName(rtInner);
+                                                        var var1136: String;
                                                         if (ii.hasLevels()) {
-                                                            var1136 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1136 = rtSuffix;
                                                         } else {
-                                                            var1136 = "";
+                                                            var rtSuffix = "";
+                                                            var1136 = rtSuffix;
                                                         }
                                                         var23 = (onlyName85 : LocaleString).add(var1136);
-                                                    case Active(_):
-                                                        onlyName86 = ii.getOnlyName(false);
+                                                    case Active(rtValue):
+                                                        var onlyName86 = ii.getOnlyName(rtInner);
+                                                        var var1145: String;
                                                         if (ii.hasLevels()) {
-                                                            var1145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1145 = rtSuffix;
                                                         } else {
-                                                            var1145 = "";
+                                                            var rtSuffix = "";
+                                                            var1145 = rtSuffix;
                                                         }
                                                         var23 = (onlyName86 : LocaleString).add(var1145);
-                                                    case Talisman(_):
-                                                        onlyName87 = ii.getOnlyName(false);
+                                                    case Talisman(rtValue):
+                                                        var onlyName87 = ii.getOnlyName(rtInner);
+                                                        var var1154: String;
                                                         if (ii.hasLevels()) {
-                                                            var1154 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1154 = rtSuffix;
                                                         } else {
-                                                            var1154 = "";
+                                                            var rtSuffix = "";
+                                                            var1154 = rtSuffix;
                                                         }
                                                         var23 = (onlyName87 : LocaleString).add(var1154);
-                                                    case BagItem(_):
-                                                        onlyName88 = ii.getOnlyName(false);
+                                                    case BagItem(rtValue):
+                                                        var onlyName88 = ii.getOnlyName(rtInner);
+                                                        var var1163: String;
                                                         if (ii.hasLevels()) {
-                                                            var1163 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1163 = rtSuffix;
                                                         } else {
-                                                            var1163 = "";
+                                                            var rtSuffix = "";
+                                                            var1163 = rtSuffix;
                                                         }
                                                         var23 = (onlyName88 : LocaleString).add(var1163);
                                                     case __D_Passive:
                                                         var23 = "";
-                                                    case Consumable(_):
-                                                        onlyName89 = ii.getOnlyName(false);
+                                                    case Consumable(rtValue):
+                                                        var onlyName89 = ii.getOnlyName(rtInner);
+                                                        var var1173: String;
                                                         if (ii.hasLevels()) {
-                                                            var1173 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1173 = rtSuffix;
                                                         } else {
-                                                            var1173 = "";
+                                                            var rtSuffix = "";
+                                                            var1173 = rtSuffix;
                                                         }
                                                         var23 = (onlyName89 : LocaleString).add(var1173);
-                                                    case PreciousLoot(_):
-                                                        onlyName90 = ii.getOnlyName(false);
+                                                    case PreciousLoot(rtValue):
+                                                        var onlyName90 = ii.getOnlyName(rtInner);
+                                                        var var1182: String;
                                                         if (ii.hasLevels()) {
-                                                            var1182 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1182 = rtSuffix;
                                                         } else {
-                                                            var1182 = "";
+                                                            var rtSuffix = "";
+                                                            var1182 = rtSuffix;
                                                         }
                                                         var23 = (onlyName90 : LocaleString).add(var1182);
-                                                    case Meta(_):
-                                                        onlyName91 = ii.getOnlyName(false);
+                                                    case Meta(rtValue):
+                                                        var onlyName91 = ii.getOnlyName(rtInner);
+                                                        var var1191: String;
                                                         if (ii.hasLevels()) {
-                                                            var1191 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1191 = rtSuffix;
                                                         } else {
-                                                            var1191 = "";
+                                                            var rtSuffix = "";
+                                                            var1191 = rtSuffix;
                                                         }
                                                         var23 = (onlyName91 : LocaleString).add(var1191);
-                                                    case Perk(_):
-                                                        onlyName92 = ii.getOnlyName(false);
+                                                    case Perk(rtValue):
+                                                        var onlyName92 = ii.getOnlyName(rtInner);
+                                                        var var1200: String;
                                                         if (ii.hasLevels()) {
-                                                            var1200 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1200 = rtSuffix;
                                                         } else {
-                                                            var1200 = "";
+                                                            var rtSuffix = "";
+                                                            var1200 = rtSuffix;
                                                         }
                                                         var23 = (onlyName92 : LocaleString).add(var1200);
-                                                    case Skin(_):
-                                                        onlyName93 = ii.getOnlyName(false);
+                                                    case Skin(rtValue):
+                                                        var onlyName93 = ii.getOnlyName(rtInner);
+                                                        var var1209: String;
                                                         if (ii.hasLevels()) {
-                                                            var1209 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1209 = rtSuffix;
                                                         } else {
-                                                            var1209 = "";
+                                                            var rtSuffix = "";
+                                                            var1209 = rtSuffix;
                                                         }
                                                         var23 = (onlyName93 : LocaleString).add(var1209);
-                                                    case Head(_):
-                                                        onlyName94 = ii.getOnlyName(false);
+                                                    case Head(rtValue):
+                                                        var onlyName94 = ii.getOnlyName(rtInner);
+                                                        var var1218: String;
                                                         if (ii.hasLevels()) {
-                                                            var1218 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1218 = rtSuffix;
                                                         } else {
-                                                            var1218 = "";
+                                                            var rtSuffix = "";
+                                                            var1218 = rtSuffix;
                                                         }
                                                         var23 = (onlyName94 : LocaleString).add(var1218);
-                                                    case Aspect(_):
-                                                        onlyName95 = ii.getOnlyName(false);
+                                                    case Aspect(rtValue):
+                                                        var onlyName95 = ii.getOnlyName(rtInner);
+                                                        var var1227: String;
                                                         if (ii.hasLevels()) {
-                                                            var1227 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1227 = rtSuffix;
                                                         } else {
-                                                            var1227 = "";
+                                                            var rtSuffix = "";
+                                                            var1227 = rtSuffix;
                                                         }
                                                         var23 = (onlyName95 : LocaleString).add(var1227);
-                                                    case BossRushStatueUnlock(_):
-                                                        onlyName96 = ii.getOnlyName(false);
+                                                    case BossRushStatueUnlock(rtValue):
+                                                        var onlyName96 = ii.getOnlyName(rtInner);
+                                                        var var1236: String;
                                                         if (ii.hasLevels()) {
-                                                            var1236 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            var1236 = rtSuffix;
                                                         } else {
-                                                            var1236 = "";
+                                                            var rtSuffix = "";
+                                                            var1236 = rtSuffix;
                                                         }
                                                         var23 = (onlyName96 : LocaleString).add(var1236);
                                                 }
@@ -1865,419 +2133,566 @@ class AspectSelect extends Process {
                             }
                         }
                     } else {
-                        if (null == "Brutality") {
-                            langT8 = Lang.t;
-                            iiKind14 = ii.kind;
+                        if (rtTier == "Brutality") {
+                            var langT8 = Lang.t;
+                            var iiKind14 = ii.kind;
+                            var var38:String;
                             switch (iiKind14) {
-                                case Weapon(_):
-                                    onlyName97 = ii.getOnlyName(false);
+                                case Weapon(rtValue):
+                                    var onlyName97 = ii.getOnlyName(rtBatchNames);
+                                    var var1249: String;
                                     if (ii.hasLevels()) {
-                                        var1249 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1249 = rtSuffix;
                                     } else {
-                                        var1249 = "";
+                                        var rtSuffix = "";
+                                        var1249 = rtSuffix;
                                     }
                                     var38 = (onlyName97 : LocaleString).add(var1249);
-                                case Active(_):
-                                    onlyName98 = ii.getOnlyName(false);
+                                case Active(rtValue):
+                                    var onlyName98 = ii.getOnlyName(rtBatchNames);
+                                    var var1258: String;
                                     if (ii.hasLevels()) {
-                                        var1258 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1258 = rtSuffix;
                                     } else {
-                                        var1258 = "";
+                                        var rtSuffix = "";
+                                        var1258 = rtSuffix;
                                     }
                                     var38 = (onlyName98 : LocaleString).add(var1258);
-                                case Talisman(_):
-                                    onlyName99 = ii.getOnlyName(false);
+                                case Talisman(rtValue):
+                                    var onlyName99 = ii.getOnlyName(rtBatchNames);
+                                    var var1267: String;
                                     if (ii.hasLevels()) {
-                                        var1267 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1267 = rtSuffix;
                                     } else {
-                                        var1267 = "";
+                                        var rtSuffix = "";
+                                        var1267 = rtSuffix;
                                     }
                                     var38 = (onlyName99 : LocaleString).add(var1267);
-                                case BagItem(_):
-                                    onlyName100 = ii.getOnlyName(false);
+                                case BagItem(rtValue):
+                                    var onlyName100 = ii.getOnlyName(rtBatchNames);
+                                    var var1276: String;
                                     if (ii.hasLevels()) {
-                                        var1276 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1276 = rtSuffix;
                                     } else {
-                                        var1276 = "";
+                                        var rtSuffix = "";
+                                        var1276 = rtSuffix;
                                     }
                                     var38 = (onlyName100 : LocaleString).add(var1276);
                                 case __D_Passive:
                                     var38 = "";
-                                case Consumable(_):
-                                    onlyName101 = ii.getOnlyName(false);
+                                case Consumable(rtValue):
+                                    var onlyName101 = ii.getOnlyName(rtBatchNames);
+                                    var var1286: String;
                                     if (ii.hasLevels()) {
-                                        var1286 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1286 = rtSuffix;
                                     } else {
-                                        var1286 = "";
+                                        var rtSuffix = "";
+                                        var1286 = rtSuffix;
                                     }
                                     var38 = (onlyName101 : LocaleString).add(var1286);
-                                case PreciousLoot(_):
-                                    onlyName102 = ii.getOnlyName(false);
+                                case PreciousLoot(rtValue):
+                                    var onlyName102 = ii.getOnlyName(rtBatchNames);
+                                    var var1295: String;
                                     if (ii.hasLevels()) {
-                                        var1295 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1295 = rtSuffix;
                                     } else {
-                                        var1295 = "";
+                                        var rtSuffix = "";
+                                        var1295 = rtSuffix;
                                     }
                                     var38 = (onlyName102 : LocaleString).add(var1295);
-                                case Meta(_):
-                                    onlyName103 = ii.getOnlyName(false);
+                                case Meta(rtValue):
+                                    var onlyName103 = ii.getOnlyName(rtBatchNames);
+                                    var var1304: String;
                                     if (ii.hasLevels()) {
-                                        var1304 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1304 = rtSuffix;
                                     } else {
-                                        var1304 = "";
+                                        var rtSuffix = "";
+                                        var1304 = rtSuffix;
                                     }
                                     var38 = (onlyName103 : LocaleString).add(var1304);
-                                case Perk(_):
-                                    onlyName104 = ii.getOnlyName(false);
+                                case Perk(rtValue):
+                                    var onlyName104 = ii.getOnlyName(rtBatchNames);
+                                    var var1313: String;
                                     if (ii.hasLevels()) {
-                                        var1313 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1313 = rtSuffix;
                                     } else {
-                                        var1313 = "";
+                                        var rtSuffix = "";
+                                        var1313 = rtSuffix;
                                     }
                                     var38 = (onlyName104 : LocaleString).add(var1313);
-                                case Skin(_):
-                                    onlyName105 = ii.getOnlyName(false);
+                                case Skin(rtValue):
+                                    var onlyName105 = ii.getOnlyName(rtBatchNames);
+                                    var var1322: String;
                                     if (ii.hasLevels()) {
-                                        var1322 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1322 = rtSuffix;
                                     } else {
-                                        var1322 = "";
+                                        var rtSuffix = "";
+                                        var1322 = rtSuffix;
                                     }
                                     var38 = (onlyName105 : LocaleString).add(var1322);
-                                case Head(_):
-                                    onlyName106 = ii.getOnlyName(false);
+                                case Head(rtValue):
+                                    var onlyName106 = ii.getOnlyName(rtBatchNames);
+                                    var var1331: String;
                                     if (ii.hasLevels()) {
-                                        var1331 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1331 = rtSuffix;
                                     } else {
-                                        var1331 = "";
+                                        var rtSuffix = "";
+                                        var1331 = rtSuffix;
                                     }
                                     var38 = (onlyName106 : LocaleString).add(var1331);
-                                case Aspect(_):
-                                    onlyName107 = ii.getOnlyName(false);
+                                case Aspect(rtValue):
+                                    var onlyName107 = ii.getOnlyName(rtBatchNames);
+                                    var var1340: String;
                                     if (ii.hasLevels()) {
-                                        var1340 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1340 = rtSuffix;
                                     } else {
-                                        var1340 = "";
+                                        var rtSuffix = "";
+                                        var1340 = rtSuffix;
                                     }
                                     var38 = (onlyName107 : LocaleString).add(var1340);
-                                case BossRushStatueUnlock(_):
-                                    onlyName108 = ii.getOnlyName(false);
+                                case BossRushStatueUnlock(rtValue):
+                                    var onlyName108 = ii.getOnlyName(rtBatchNames);
+                                    var var1349: String;
                                     if (ii.hasLevels()) {
-                                        var1349 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                        var1349 = rtSuffix;
                                     } else {
-                                        var1349 = "";
+                                        var rtSuffix = "";
+                                        var1349 = rtSuffix;
                                     }
                                     var38 = (onlyName108 : LocaleString).add(var1349);
                             }
                             var23 = langT8.untranslated("{" + var38 + "@BR}");
                         } else {
-                            if (null == "Tactic") {
-                                langT9 = Lang.t;
-                                iiKind15 = ii.kind;
+                            if (rtTier == "Tactic") {
+                                var langT9 = Lang.t;
+                                var iiKind15 = ii.kind;
+                                var var38:String;
                                 switch (iiKind15) {
-                                    case Weapon(_):
-                                        onlyName109 = ii.getOnlyName(false);
+                                    case Weapon(rtValue):
+                                        var onlyName109 = ii.getOnlyName(rtBatchNames);
+                                        var var1367: String;
                                         if (ii.hasLevels()) {
-                                            var1367 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1367 = rtSuffix;
                                         } else {
-                                            var1367 = "";
+                                            var rtSuffix = "";
+                                            var1367 = rtSuffix;
                                         }
                                         var38 = (onlyName109 : LocaleString).add(var1367);
-                                    case Active(_):
-                                        onlyName110 = ii.getOnlyName(false);
+                                    case Active(rtValue):
+                                        var onlyName110 = ii.getOnlyName(rtBatchNames);
+                                        var var1376: String;
                                         if (ii.hasLevels()) {
-                                            var1376 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1376 = rtSuffix;
                                         } else {
-                                            var1376 = "";
+                                            var rtSuffix = "";
+                                            var1376 = rtSuffix;
                                         }
                                         var38 = (onlyName110 : LocaleString).add(var1376);
-                                    case Talisman(_):
-                                        onlyName111 = ii.getOnlyName(false);
+                                    case Talisman(rtValue):
+                                        var onlyName111 = ii.getOnlyName(rtBatchNames);
+                                        var var1385: String;
                                         if (ii.hasLevels()) {
-                                            var1385 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1385 = rtSuffix;
                                         } else {
-                                            var1385 = "";
+                                            var rtSuffix = "";
+                                            var1385 = rtSuffix;
                                         }
                                         var38 = (onlyName111 : LocaleString).add(var1385);
-                                    case BagItem(_):
-                                        onlyName112 = ii.getOnlyName(false);
+                                    case BagItem(rtValue):
+                                        var onlyName112 = ii.getOnlyName(rtBatchNames);
+                                        var var1394: String;
                                         if (ii.hasLevels()) {
-                                            var1394 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1394 = rtSuffix;
                                         } else {
-                                            var1394 = "";
+                                            var rtSuffix = "";
+                                            var1394 = rtSuffix;
                                         }
                                         var38 = (onlyName112 : LocaleString).add(var1394);
                                     case __D_Passive:
                                         var38 = "";
-                                    case Consumable(_):
-                                        onlyName113 = ii.getOnlyName(false);
+                                    case Consumable(rtValue):
+                                        var onlyName113 = ii.getOnlyName(rtBatchNames);
+                                        var var1404: String;
                                         if (ii.hasLevels()) {
-                                            var1404 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1404 = rtSuffix;
                                         } else {
-                                            var1404 = "";
+                                            var rtSuffix = "";
+                                            var1404 = rtSuffix;
                                         }
                                         var38 = (onlyName113 : LocaleString).add(var1404);
-                                    case PreciousLoot(_):
-                                        onlyName114 = ii.getOnlyName(false);
+                                    case PreciousLoot(rtValue):
+                                        var onlyName114 = ii.getOnlyName(rtBatchNames);
+                                        var var1413: String;
                                         if (ii.hasLevels()) {
-                                            var1413 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1413 = rtSuffix;
                                         } else {
-                                            var1413 = "";
+                                            var rtSuffix = "";
+                                            var1413 = rtSuffix;
                                         }
                                         var38 = (onlyName114 : LocaleString).add(var1413);
-                                    case Meta(_):
-                                        onlyName115 = ii.getOnlyName(false);
+                                    case Meta(rtValue):
+                                        var onlyName115 = ii.getOnlyName(rtBatchNames);
+                                        var var1422: String;
                                         if (ii.hasLevels()) {
-                                            var1422 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1422 = rtSuffix;
                                         } else {
-                                            var1422 = "";
+                                            var rtSuffix = "";
+                                            var1422 = rtSuffix;
                                         }
                                         var38 = (onlyName115 : LocaleString).add(var1422);
-                                    case Perk(_):
-                                        onlyName116 = ii.getOnlyName(false);
+                                    case Perk(rtValue):
+                                        var onlyName116 = ii.getOnlyName(rtBatchNames);
+                                        var var1431: String;
                                         if (ii.hasLevels()) {
-                                            var1431 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1431 = rtSuffix;
                                         } else {
-                                            var1431 = "";
+                                            var rtSuffix = "";
+                                            var1431 = rtSuffix;
                                         }
                                         var38 = (onlyName116 : LocaleString).add(var1431);
-                                    case Skin(_):
-                                        onlyName117 = ii.getOnlyName(false);
+                                    case Skin(rtValue):
+                                        var onlyName117 = ii.getOnlyName(rtBatchNames);
+                                        var var1440: String;
                                         if (ii.hasLevels()) {
-                                            var1440 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1440 = rtSuffix;
                                         } else {
-                                            var1440 = "";
+                                            var rtSuffix = "";
+                                            var1440 = rtSuffix;
                                         }
                                         var38 = (onlyName117 : LocaleString).add(var1440);
-                                    case Head(_):
-                                        onlyName118 = ii.getOnlyName(false);
+                                    case Head(rtValue):
+                                        var onlyName118 = ii.getOnlyName(rtBatchNames);
+                                        var var1449: String;
                                         if (ii.hasLevels()) {
-                                            var1449 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1449 = rtSuffix;
                                         } else {
-                                            var1449 = "";
+                                            var rtSuffix = "";
+                                            var1449 = rtSuffix;
                                         }
                                         var38 = (onlyName118 : LocaleString).add(var1449);
-                                    case Aspect(_):
-                                        onlyName119 = ii.getOnlyName(false);
+                                    case Aspect(rtValue):
+                                        var onlyName119 = ii.getOnlyName(rtBatchNames);
+                                        var var1458: String;
                                         if (ii.hasLevels()) {
-                                            var1458 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1458 = rtSuffix;
                                         } else {
-                                            var1458 = "";
+                                            var rtSuffix = "";
+                                            var1458 = rtSuffix;
                                         }
                                         var38 = (onlyName119 : LocaleString).add(var1458);
-                                    case BossRushStatueUnlock(_):
-                                        onlyName120 = ii.getOnlyName(false);
+                                    case BossRushStatueUnlock(rtValue):
+                                        var onlyName120 = ii.getOnlyName(rtBatchNames);
+                                        var var1467: String;
                                         if (ii.hasLevels()) {
-                                            var1467 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                            var1467 = rtSuffix;
                                         } else {
-                                            var1467 = "";
+                                            var rtSuffix = "";
+                                            var1467 = rtSuffix;
                                         }
                                         var38 = (onlyName120 : LocaleString).add(var1467);
                                 }
                                 var23 = langT9.untranslated("{" + var38 + "@TA}");
                             } else {
-                                if (null == "Survival") {
-                                    langT10 = Lang.t;
-                                    iiKind16 = ii.kind;
+                                if (rtTier == "Survival") {
+                                    var langT10 = Lang.t;
+                                    var iiKind16 = ii.kind;
+                                    var var38:String;
                                     switch (iiKind16) {
-                                        case Weapon(_):
-                                            onlyName121 = ii.getOnlyName(false);
+                                        case Weapon(rtValue):
+                                            var onlyName121 = ii.getOnlyName(rtBatchNames);
+                                            var var1485: String;
                                             if (ii.hasLevels()) {
-                                                var1485 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1485 = rtSuffix;
                                             } else {
-                                                var1485 = "";
+                                                var rtSuffix = "";
+                                                var1485 = rtSuffix;
                                             }
                                             var38 = (onlyName121 : LocaleString).add(var1485);
-                                        case Active(_):
-                                            onlyName122 = ii.getOnlyName(false);
+                                        case Active(rtValue):
+                                            var onlyName122 = ii.getOnlyName(rtBatchNames);
+                                            var var1494: String;
                                             if (ii.hasLevels()) {
-                                                var1494 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1494 = rtSuffix;
                                             } else {
-                                                var1494 = "";
+                                                var rtSuffix = "";
+                                                var1494 = rtSuffix;
                                             }
                                             var38 = (onlyName122 : LocaleString).add(var1494);
-                                        case Talisman(_):
-                                            onlyName123 = ii.getOnlyName(false);
+                                        case Talisman(rtValue):
+                                            var onlyName123 = ii.getOnlyName(rtBatchNames);
+                                            var var1503: String;
                                             if (ii.hasLevels()) {
-                                                var1503 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1503 = rtSuffix;
                                             } else {
-                                                var1503 = "";
+                                                var rtSuffix = "";
+                                                var1503 = rtSuffix;
                                             }
                                             var38 = (onlyName123 : LocaleString).add(var1503);
-                                        case BagItem(_):
-                                            onlyName124 = ii.getOnlyName(false);
+                                        case BagItem(rtValue):
+                                            var onlyName124 = ii.getOnlyName(rtBatchNames);
+                                            var var1512: String;
                                             if (ii.hasLevels()) {
-                                                var1512 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1512 = rtSuffix;
                                             } else {
-                                                var1512 = "";
+                                                var rtSuffix = "";
+                                                var1512 = rtSuffix;
                                             }
                                             var38 = (onlyName124 : LocaleString).add(var1512);
                                         case __D_Passive:
                                             var38 = "";
-                                        case Consumable(_):
-                                            onlyName125 = ii.getOnlyName(false);
+                                        case Consumable(rtValue):
+                                            var onlyName125 = ii.getOnlyName(rtBatchNames);
+                                            var var1522: String;
                                             if (ii.hasLevels()) {
-                                                var1522 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1522 = rtSuffix;
                                             } else {
-                                                var1522 = "";
+                                                var rtSuffix = "";
+                                                var1522 = rtSuffix;
                                             }
                                             var38 = (onlyName125 : LocaleString).add(var1522);
-                                        case PreciousLoot(_):
-                                            onlyName126 = ii.getOnlyName(false);
+                                        case PreciousLoot(rtValue):
+                                            var onlyName126 = ii.getOnlyName(rtBatchNames);
+                                            var var1531: String;
                                             if (ii.hasLevels()) {
-                                                var1531 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1531 = rtSuffix;
                                             } else {
-                                                var1531 = "";
+                                                var rtSuffix = "";
+                                                var1531 = rtSuffix;
                                             }
                                             var38 = (onlyName126 : LocaleString).add(var1531);
-                                        case Meta(_):
-                                            onlyName127 = ii.getOnlyName(false);
+                                        case Meta(rtValue):
+                                            var onlyName127 = ii.getOnlyName(rtBatchNames);
+                                            var var1540: String;
                                             if (ii.hasLevels()) {
-                                                var1540 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1540 = rtSuffix;
                                             } else {
-                                                var1540 = "";
+                                                var rtSuffix = "";
+                                                var1540 = rtSuffix;
                                             }
                                             var38 = (onlyName127 : LocaleString).add(var1540);
-                                        case Perk(_):
-                                            onlyName128 = ii.getOnlyName(false);
+                                        case Perk(rtValue):
+                                            var onlyName128 = ii.getOnlyName(rtBatchNames);
+                                            var var1549: String;
                                             if (ii.hasLevels()) {
-                                                var1549 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1549 = rtSuffix;
                                             } else {
-                                                var1549 = "";
+                                                var rtSuffix = "";
+                                                var1549 = rtSuffix;
                                             }
                                             var38 = (onlyName128 : LocaleString).add(var1549);
-                                        case Skin(_):
-                                            onlyName129 = ii.getOnlyName(false);
+                                        case Skin(rtValue):
+                                            var onlyName129 = ii.getOnlyName(rtBatchNames);
+                                            var var1558: String;
                                             if (ii.hasLevels()) {
-                                                var1558 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1558 = rtSuffix;
                                             } else {
-                                                var1558 = "";
+                                                var rtSuffix = "";
+                                                var1558 = rtSuffix;
                                             }
                                             var38 = (onlyName129 : LocaleString).add(var1558);
-                                        case Head(_):
-                                            onlyName130 = ii.getOnlyName(false);
+                                        case Head(rtValue):
+                                            var onlyName130 = ii.getOnlyName(rtBatchNames);
+                                            var var1567: String;
                                             if (ii.hasLevels()) {
-                                                var1567 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1567 = rtSuffix;
                                             } else {
-                                                var1567 = "";
+                                                var rtSuffix = "";
+                                                var1567 = rtSuffix;
                                             }
                                             var38 = (onlyName130 : LocaleString).add(var1567);
-                                        case Aspect(_):
-                                            onlyName131 = ii.getOnlyName(false);
+                                        case Aspect(rtValue):
+                                            var onlyName131 = ii.getOnlyName(rtBatchNames);
+                                            var var1576: String;
                                             if (ii.hasLevels()) {
-                                                var1576 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1576 = rtSuffix;
                                             } else {
-                                                var1576 = "";
+                                                var rtSuffix = "";
+                                                var1576 = rtSuffix;
                                             }
                                             var38 = (onlyName131 : LocaleString).add(var1576);
-                                        case BossRushStatueUnlock(_):
-                                            onlyName132 = ii.getOnlyName(false);
+                                        case BossRushStatueUnlock(rtValue):
+                                            var onlyName132 = ii.getOnlyName(rtBatchNames);
+                                            var var1585: String;
                                             if (ii.hasLevels()) {
-                                                var1585 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1585 = rtSuffix;
                                             } else {
-                                                var1585 = "";
+                                                var rtSuffix = "";
+                                                var1585 = rtSuffix;
                                             }
                                             var38 = (onlyName132 : LocaleString).add(var1585);
                                     }
                                     var23 = langT10.untranslated("{" + var38 + "@SU}");
                                 } else {
-                                    iiKind17 = ii.kind;
+                                    var iiKind17 = ii.kind;
                                     switch (iiKind17) {
-                                        case Weapon(_):
-                                            onlyName133 = ii.getOnlyName(false);
+                                        case Weapon(rtValue):
+                                            var onlyName133 = ii.getOnlyName(rtBatchNames);
+                                            var var1600: String;
                                             if (ii.hasLevels()) {
-                                                var1600 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1600 = rtSuffix;
                                             } else {
-                                                var1600 = "";
+                                                var rtSuffix = "";
+                                                var1600 = rtSuffix;
                                             }
                                             var23 = (onlyName133 : LocaleString).add(var1600);
-                                        case Active(_):
-                                            onlyName134 = ii.getOnlyName(false);
+                                        case Active(rtValue):
+                                            var onlyName134 = ii.getOnlyName(rtBatchNames);
+                                            var var1609: String;
                                             if (ii.hasLevels()) {
-                                                var1609 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1609 = rtSuffix;
                                             } else {
-                                                var1609 = "";
+                                                var rtSuffix = "";
+                                                var1609 = rtSuffix;
                                             }
                                             var23 = (onlyName134 : LocaleString).add(var1609);
-                                        case Talisman(_):
-                                            onlyName135 = ii.getOnlyName(false);
+                                        case Talisman(rtValue):
+                                            var onlyName135 = ii.getOnlyName(rtBatchNames);
+                                            var var1618: String;
                                             if (ii.hasLevels()) {
-                                                var1618 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1618 = rtSuffix;
                                             } else {
-                                                var1618 = "";
+                                                var rtSuffix = "";
+                                                var1618 = rtSuffix;
                                             }
                                             var23 = (onlyName135 : LocaleString).add(var1618);
-                                        case BagItem(_):
-                                            onlyName136 = ii.getOnlyName(false);
+                                        case BagItem(rtValue):
+                                            var onlyName136 = ii.getOnlyName(rtBatchNames);
+                                            var var1627: String;
                                             if (ii.hasLevels()) {
-                                                var1627 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1627 = rtSuffix;
                                             } else {
-                                                var1627 = "";
+                                                var rtSuffix = "";
+                                                var1627 = rtSuffix;
                                             }
                                             var23 = (onlyName136 : LocaleString).add(var1627);
                                         case __D_Passive:
                                             var23 = "";
-                                        case Consumable(_):
-                                            onlyName137 = ii.getOnlyName(false);
+                                        case Consumable(rtValue):
+                                            var onlyName137 = ii.getOnlyName(rtBatchNames);
+                                            var var1637: String;
                                             if (ii.hasLevels()) {
-                                                var1637 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1637 = rtSuffix;
                                             } else {
-                                                var1637 = "";
+                                                var rtSuffix = "";
+                                                var1637 = rtSuffix;
                                             }
                                             var23 = (onlyName137 : LocaleString).add(var1637);
-                                        case PreciousLoot(_):
-                                            onlyName138 = ii.getOnlyName(false);
+                                        case PreciousLoot(rtValue):
+                                            var onlyName138 = ii.getOnlyName(rtBatchNames);
+                                            var var1646: String;
                                             if (ii.hasLevels()) {
-                                                var1646 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1646 = rtSuffix;
                                             } else {
-                                                var1646 = "";
+                                                var rtSuffix = "";
+                                                var1646 = rtSuffix;
                                             }
                                             var23 = (onlyName138 : LocaleString).add(var1646);
-                                        case Meta(_):
-                                            onlyName139 = ii.getOnlyName(false);
+                                        case Meta(rtValue):
+                                            var onlyName139 = ii.getOnlyName(rtBatchNames);
+                                            var var1655: String;
                                             if (ii.hasLevels()) {
-                                                var1655 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1655 = rtSuffix;
                                             } else {
-                                                var1655 = "";
+                                                var rtSuffix = "";
+                                                var1655 = rtSuffix;
                                             }
                                             var23 = (onlyName139 : LocaleString).add(var1655);
-                                        case Perk(_):
-                                            onlyName140 = ii.getOnlyName(false);
+                                        case Perk(rtValue):
+                                            var onlyName140 = ii.getOnlyName(rtBatchNames);
+                                            var var1664: String;
                                             if (ii.hasLevels()) {
-                                                var1664 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1664 = rtSuffix;
                                             } else {
-                                                var1664 = "";
+                                                var rtSuffix = "";
+                                                var1664 = rtSuffix;
                                             }
                                             var23 = (onlyName140 : LocaleString).add(var1664);
-                                        case Skin(_):
-                                            onlyName141 = ii.getOnlyName(false);
+                                        case Skin(rtValue):
+                                            var onlyName141 = ii.getOnlyName(rtBatchNames);
+                                            var var1673: String;
                                             if (ii.hasLevels()) {
-                                                var1673 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1673 = rtSuffix;
                                             } else {
-                                                var1673 = "";
+                                                var rtSuffix = "";
+                                                var1673 = rtSuffix;
                                             }
                                             var23 = (onlyName141 : LocaleString).add(var1673);
-                                        case Head(_):
-                                            onlyName142 = ii.getOnlyName(false);
+                                        case Head(rtValue):
+                                            var onlyName142 = ii.getOnlyName(rtBatchNames);
+                                            var var1682: String;
                                             if (ii.hasLevels()) {
-                                                var1682 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1682 = rtSuffix;
                                             } else {
-                                                var1682 = "";
+                                                var rtSuffix = "";
+                                                var1682 = rtSuffix;
                                             }
                                             var23 = (onlyName142 : LocaleString).add(var1682);
-                                        case Aspect(_):
-                                            onlyName143 = ii.getOnlyName(false);
+                                        case Aspect(rtValue):
+                                            var onlyName143 = ii.getOnlyName(rtBatchNames);
+                                            var var1691: String;
                                             if (ii.hasLevels()) {
-                                                var1691 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1691 = rtSuffix;
                                             } else {
-                                                var1691 = "";
+                                                var rtSuffix = "";
+                                                var1691 = rtSuffix;
                                             }
                                             var23 = (onlyName143 : LocaleString).add(var1691);
-                                        case BossRushStatueUnlock(_):
-                                            onlyName144 = ii.getOnlyName(false);
+                                        case BossRushStatueUnlock(rtValue):
+                                            var onlyName144 = ii.getOnlyName(rtBatchNames);
+                                            var var1700: String;
                                             if (ii.hasLevels()) {
-                                                var1700 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
+                                                var1700 = rtSuffix;
                                             } else {
-                                                var1700 = "";
+                                                var rtSuffix = "";
+                                                var1700 = rtSuffix;
                                             }
                                             var23 = (onlyName144 : LocaleString).add(var1700);
                                     }
@@ -2289,8 +2704,9 @@ class AspectSelect extends Process {
             }
             tName.set_text(var23);
             var tDesc: Text = Assets.makeText(ii.getGameplayDesc(null), null, true, fbAspect);
-            var subIcon: HSprite = new HSprite(Assets.ui, "unlocked");
+            var zzSmooth4: Null<Bool> = null;
             var zzParent2: h2d.Object<Dynamic> = null;
+            var subIcon: HSprite = new HSprite(Assets.ui, "unlocked", 0, null);
             if (zzParent2 != null) {
                 zzParent2.addChild(subIcon);
             }
@@ -2299,7 +2715,6 @@ class AspectSelect extends Process {
             subIconPivot.centerFactorY = 0.0;
             subIconPivot.usingFactor = true;
             subIconPivot.isUndefined = false;
-            var zzSmooth4: Null<Bool> = null;
             if (zzSmooth4 != null) {
                 subIcon.smooth = zzSmooth4;
             }
@@ -2372,17 +2787,63 @@ class AspectSelect extends Process {
                 var26 = enumParam234;
         }
         if (this.isEquipped(var26)) {
-                        subIcon.set(null, "unlocked");
+                        {
+                                var rtSheet:SpriteLib = null;
+                                var rtFrame = 0;
+                                if (rtSheet != null) {
+                                    if (rtSheet.pages == null || rtSheet.pages.length == 0) {
+                                        throw "sprite sheet has no backing texture, please generate one";
+                                    }
+                                    if (subIcon.allocated && subIcon.lib != null) {
+                                        subIcon.lib.removeChild(subIcon);
+                                    }
+                                    subIcon.lib = rtSheet;
+                                    if (subIcon.allocated) {
+                                        subIcon.lib.addChild(subIcon);
+                                    }
+                                    if (subIcon.pivot.isUndefined) {
+                                        var rtY = subIcon.lib.defaultCenterY;
+                                        var pivot2: SpritePivot;
+                                        pivot2 = subIcon.pivot;
+                                        pivot2.centerFactorX = subIcon.lib.defaultCenterX;
+                                        pivot2.centerFactorY = rtY;
+                                        pivot2.usingFactor = true;
+                                        pivot2.isUndefined = false;
+                                    }
+                                }
+                                if ("unlocked" != subIcon.groupName) {
+                                    subIcon.groupName = "unlocked";
+                                }
+                                if (!subIcon.destroyed && subIcon.lib != null && subIcon.groupName != null) {
+                                    var lib3: SpriteLib = subIcon.lib;
+                                    var groupName2: String = subIcon.groupName;
+                                    var var54: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                                    subIcon.group = var54;
+                                    var lib2: SpriteLib = subIcon.lib;
+                                    var groupName3: String = subIcon.groupName;
+                                    var var56: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                                    subIcon.frameData = (var56 == null ? null : var56.frames[rtFrame]);
+                                    if (subIcon.frameData == null) {
+                                        throw 'Unknown frame: ${subIcon.groupName}($rtFrame)';
+                                    }
+                                    if (subIcon.rawTile == null) {
+                                        subIcon.rawTile = subIcon.lib.pages[subIcon.frameData.page].clone();
+                                    } else {
+                                        subIcon.rawTile.setTexture(subIcon.lib.pages[subIcon.frameData.page].innerTex);
+                                    }
+                                    if (subIcon.lastPage != subIcon.frameData.page && subIcon.onPageChange != null) {
+                                        subIcon.onPageChange();
+                                    }
+                                    subIcon.lastPage = subIcon.frameData.page;
+                                    subIcon.setFrame(rtFrame);
+                                } else {
+                                    subIcon.setEmptyTexture();
+                                }
+                            }
             subIcon.set_visible(true);
-            var var212: Icon = icon;
-            var var213: Text = tName;
-            var var52: Text = tDesc;
-            var212.alpha = var213.alpha = var52.alpha = 0.5;
+            icon.alpha = tName.alpha = tDesc.alpha = 0.5;
         } else {
-            var var215: Icon = icon;
-            var var216: Text = tName;
-            var var217: Text = tDesc;
-            var215.alpha = var216.alpha = var217.alpha = 1.0;
+            icon.alpha = tName.alpha = tDesc.alpha = 1.0;
             subIcon.set_visible(false);
         }
         return;
@@ -2415,26 +2876,28 @@ class AspectSelect extends Process {
         var fbBox: UIBox = this.aspects[this.curAspectId].fb.box;
         var var117: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2;
         var var122: Int = Std.int(this.get_pixelScale() * 4.0);
-        var pixelScale: Float = this.get_pixelScale();
-        selection4.set_width(Std.int((var117 + var122) / pixelScale));
+        var rtSpanpixelScale:Float = (var117 + var122);
+        var pixelScale:Float = this.get_pixelScale();
+        selection4.set_width(Std.int(rtSpanpixelScale / pixelScale));
         var selection2: h2d.TileGroup.ScaleGrid = this.selection;
         var fbBox2: UIBox = this.aspects[this.curAspectId].fb.box;
         var var144: Int = fbBox2.hei + Std.int(fbBox2.padV * fbBox2.get_pixelScale()) * 2;
         var var149: Int = Std.int(this.get_pixelScale() * 5.0);
-        var pixelScale2: Float = this.get_pixelScale();
-        selection2.set_height(Std.int((var144 + var149) / pixelScale2));
+        var rtSpanpixelScale2:Float = (var144 + var149);
+        var pixelScale2:Float = this.get_pixelScale();
+        selection2.set_height(Std.int(rtSpanpixelScale2 / pixelScale2));
         var newY: Float = this.aspectFlow.y;
         var _tween: Tween;
         if (scroll) {
             var var51: Float = newY + this.aspects[this.curAspectId].fb.y;
             var fbBox3: UIBox = this.aspects[this.curAspectId].fb.box;
-            var var178: Float = var51 + fbBox3.hei + Std.int(fbBox3.padV * fbBox3.get_pixelScale()) * 2;
+            var var178: Float = var51 + (fbBox3.hei + Std.int(fbBox3.padV * fbBox3.get_pixelScale()) * 2);
             if (this.aspectMask.height * 0.75 < var178 && -(this.aspectFlow.get_outerHeight() - this.aspectMask.height) < newY) {
                 var fbY: Float;
                 fbY = this.aspects[this.curAspectId].fb.y;
                 var fbBox4: UIBox;
                 fbBox4 = this.aspects[this.curAspectId].fb.box;
-                newY = -(fbY + fbBox4.hei + Std.int(fbBox4.padV * fbBox4.get_pixelScale()) * 2 - this.aspectMask.height * 0.75);
+                newY = -(fbY + (fbBox4.hei + Std.int(fbBox4.padV * fbBox4.get_pixelScale()) * 2) - this.aspectMask.height * 0.75);
             } else {
                 var var228: Float;
                 var228 = newY + this.aspects[this.curAspectId].fb.y;
@@ -2457,16 +2920,17 @@ class AspectSelect extends Process {
                 var tw2: Tweenie;
                 tw2 = this.tw;
                 var v02: Null<Float>;
-                v02 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var rtGuits_speedCursor = "ts_speedCursor";
+                v02 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v02 == null) {
-                    throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                    throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
-                
 
-                
-                
 
-                
+
+
+
+
 
                 _tween = tw2.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
@@ -2478,64 +2942,66 @@ class AspectSelect extends Process {
             var var287: Null<Float>;
             if (instant) {
                 var v03: Null<Float>;
-                v03 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var rtGuits_speedCursor = "ts_speedCursor";
+                v03 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v03 == null) {
-                    throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                    throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
                 var287 = v03;
             } else {
                 var287 = cast 0;
             }
-            
-            
-            
-            
 
-            var var297: Float = (newY < 0.0 ? 1.0 : 0.0);
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.gt.alpha; }, function(_setV: Dynamic): Void { this.gt.alpha = cast(_setV, Float); }, null, var297, cast(var287, Float) * 1000.0);
+
+
+
+
+            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.gt.alpha; }, function(_setV: Dynamic): Void { this.gt.alpha = cast(_setV, Float); }, null, (newY < 0.0 ? 1.0 : 0.0), cast(var287, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
             var var307: Float = newY + this.aspectFlow.get_outerHeight();
             var var311: Float = (this.aspectMask.height < var307 ? 1.0 : 0.0);
             var var321: Null<Float>;
             if (instant) {
                 var v04: Null<Float>;
-                v04 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var rtGuits_speedCursor = "ts_speedCursor";
+                v04 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v04 == null) {
-                    throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                    throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
                 var321 = v04;
             } else {
                 var321 = cast 0;
             }
-            
-            
-            
-            
+
+
+
+
 
             _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.gb.alpha; }, function(_setV: Dynamic): Void { this.gb.alpha = cast(_setV, Float); }, null, var311, cast(var321, Float) * 1000.0);
         } else {
             var var343: Float = newY + this.aspects[this.curAspectId].fb.y;
             var fbBox5: UIBox = this.aspects[this.curAspectId].fb.box;
-            var var363: Float = var343 + fbBox5.hei + Std.int(fbBox5.padV * fbBox5.get_pixelScale()) * 2;
+            var var363: Float = var343 + (fbBox5.hei + Std.int(fbBox5.padV * fbBox5.get_pixelScale()) * 2);
             if (this.aspectMask.height < var363 && -(this.aspectFlow.get_outerHeight() - this.aspectMask.height) < newY) {
                 var fbY2: Float;
                 fbY2 = this.aspects[this.curAspectId].fb.y;
                 var fbBox6: UIBox;
                 fbBox6 = this.aspects[this.curAspectId].fb.box;
-                newY = -(fbY2 + fbBox6.hei + Std.int(fbBox6.padV * fbBox6.get_pixelScale()) * 2 - this.aspectMask.height);
+                newY = -(fbY2 + (fbBox6.hei + Std.int(fbBox6.padV * fbBox6.get_pixelScale()) * 2) - this.aspectMask.height);
                 var tw5: Tweenie;
                 tw5 = this.tw;
                 var v05: Null<Float>;
-                v05 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var rtGuits_speedCursor = "ts_speedCursor";
+                v05 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v05 == null) {
-                    throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                    throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
-                
 
-                
-                
 
-                
+
+
+
+
 
                 _tween = tw5.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
@@ -2550,16 +3016,17 @@ class AspectSelect extends Process {
                     var tw6: Tweenie;
                     tw6 = this.tw;
                     var v06: Null<Float>;
-                    v06 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    var rtGuits_speedCursor = "ts_speedCursor";
+                    v06 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v06 == null) {
-                        throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                        throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                     }
-                    
 
-                    
-                    
 
-                    
+
+
+
+
 
                     _tween = tw6.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
@@ -2574,10 +3041,10 @@ class AspectSelect extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var hei2: Int = boxScroller2.hei;
         var var476: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
-        
-        
-        
-        
+
+
+
+
 
         _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;

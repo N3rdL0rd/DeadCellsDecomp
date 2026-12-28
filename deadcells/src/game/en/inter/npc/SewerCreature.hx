@@ -337,28 +337,8 @@ class SewerCreature extends en.inter.Npc {
                     var var57: LevelMap;
                     var var59: Int;
                     var var60: Int;
-                    if (hCx < 0 || hCx >= var32.wid || var34 < 0 || var34 >= var32.hei || var32.collisions[hCx + var34 * var32.wid] & 1 != 0) {
-                        var hYr: Float;
-                        hYr = h.yr;
-                        var var11: LevelMap = (h._level == null ? null : h._level.map);
-                        var groundYr: Float;
-                        groundYr = var11.getGroundYr(h.cx, h.cy, h.xr, h.yr);
-                        if (hYr >= groundYr && h.dy == 0.0) {
-                            var21 = true;
-                        } else {
-                            if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
-                                if (h._level == null) {
-                                    var57 = null;
-                                } else {
-                                    var57 = h._level.map;
-                                }
-                                var59 = h.cx;
-                                var60 = h.cy;
-                                var21 = var59 >= 0 && var59 < var57.wid && var60 >= 0 && var60 < var57.hei && var57.collisions[var59 + var60 * var57.wid] & 512 != 0;
-                            } else {
-                                var21 = false;
-                            }
-                        }
+                    if ((hCx >= 0 && hCx < var32.wid && var34 >= 0 && var34 < var32.hei ? var32.collisions[hCx + var34 * var32.wid] & 1 != 0 : true) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
+                        var21 = true;
                     } else {
                         if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
                             if (h._level == null) {

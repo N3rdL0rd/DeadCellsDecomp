@@ -36,28 +36,8 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     var var91: LevelMap;
                     var var93: Int;
                     var var94: Int;
-                    if (var66.hasColl(cx2, var68)) {
-                        var yr2: Float;
-                        yr2 = hero2.yr;
-                        var var19: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                        var groundYr: Float;
-                        groundYr = var19.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                        if (yr2 >= groundYr && hero2.dy == 0.0) {
-                            var29 = true;
-                        } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    var91 = null;
-                                } else {
-                                    var91 = hero2._level.map;
-                                }
-                                var93 = hero2.cx;
-                                var94 = hero2.cy;
-                                var29 = var93 >= 0 && var93 < var91.wid && var94 >= 0 && var94 < var91.hei && var91.collisions[var93 + var94 * var91.wid] & 512 != 0;
-                            } else {
-                                var29 = false;
-                            }
-                        }
+                    if ((var66.hasColl(cx2, var68)) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                        var29 = true;
                     } else {
                         if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
                             if (hero2._level == null) {
@@ -138,28 +118,8 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                             var var259: LevelMap;
                             var var261: Int;
                             var var262: Int;
-                            if (var222.hasColl(cx3, var227)) {
-                                var yr3: Float;
-                                yr3 = hero3.yr;
-                                var var247: LevelMap = (hero3._level == null ? null : hero3._level.map);
-                                var groundYr2: Float;
-                                groundYr2 = var247.getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr);
-                                if (yr3 >= groundYr2 && hero3.dy == 0.0) {
-                                    var46 = true;
-                                } else {
-                                    if (!hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1) {
-                                        if (hero3._level == null) {
-                                            var259 = null;
-                                        } else {
-                                            var259 = hero3._level.map;
-                                        }
-                                        var261 = hero3.cx;
-                                        var262 = hero3.cy;
-                                        var46 = var261 >= 0 && var261 < var259.wid && var262 >= 0 && var262 < var259.hei && var259.collisions[var261 + var262 * var259.wid] & 512 != 0;
-                                    } else {
-                                        var46 = false;
-                                    }
-                                }
+                            if ((var222.hasColl(cx3, var227)) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0) {
+                                var46 = true;
                             } else {
                                 if (!hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1) {
                                     if (hero3._level == null) {

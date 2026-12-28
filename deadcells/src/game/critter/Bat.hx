@@ -98,14 +98,15 @@ class Bat extends Critter {
         }
         spr4._animManager.stopWithStateAnims();
         var spr5: HSpriteBE = this.spr;
-        var var163: Float = 16777215 >>> 16;
-        var var169: Float = var163 + ((0 >>> 16) - var163) * 1.0;
+        var rtRgbMix74: Float = 1.0;
+        var var163: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var var169: Float = var163 + (((0 >>> 16) : UInt) - var163) * rtRgbMix74;
         spr5.r = Std.int((var169 > 0.0 ? var169 + 0.5 : (var169 < 0.0 ? var169 - 0.5 : 0.0))) / 255.0;
-        var var183: Float = 16777215 >>> 8 & 255;
-        var var191: Float = var183 + ((0 >>> 8 & 255) - var183) * 1.0;
+        var var183: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var var191: Float = var183 + (((0 >>> 8 & 255) : UInt) - var183) * rtRgbMix74;
         spr5.g = Std.int((var191 > 0.0 ? var191 + 0.5 : (var191 < 0.0 ? var191 - 0.5 : 0.0))) / 255.0;
-        var var203: Float = 16777215 & 255;
-        var var209: Float = var203 + ((0 & 255) - var203) * 1.0;
+        var var203: Float = (((16777215 : UInt) & 255) : UInt);
+        var var209: Float = var203 + (((0 & 255) : UInt) - var203) * rtRgbMix74;
         spr5.b = Std.int((var209 > 0.0 ? var209 + 0.5 : (var209 < 0.0 ? var209 - 0.5 : 0.0))) / 255.0;
         if (Bat.flySounds == null) {
             Bat.flySounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bat_fly1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bat_fly2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bat_fly3.wav", hxd.res.Sound); }) : hxd.res.Sound)];

@@ -128,30 +128,24 @@ class OldShopCategory extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var60: Bool;
-        var var3: Null<Int>;
-        var var4: Entity;
         var var12: Bool;
         if (super.canBeActivated(by)) {
-            var60 = false;
-            var3 = null;
-            var4 = by;
-            if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
-                var12 = false;
-            } else {
+            var var60: Bool = false;
+            var var3: Null<Int> = null;
+            var var4: Entity = by;
+            if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
                 var var8: LevelMap = (by._level == null ? null : by._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
                 var12 = var8.hasColl(cx2, cy2);
+            } else {
+                var12 = false;
             }
-        } else {
-            return false;
-        }
         if (var12) {
-            if (!by.sightCheckCase(this.cx - 1, this.cy, false, null)) {
-                return by.sightCheckCase(this.cx + 1, this.cy, false, null);
+            if (!by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>))) {
+                return by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
             }
             return true;
         }
@@ -167,34 +161,7 @@ class OldShopCategory extends en.Interactive {
             var var127: LevelMap = (by._level == null ? null : by._level.map);
             var var15: LevelMap;
             var var36: Bool;
-            if (var93 >= 0 && var93 < var127.wid && var104 >= 0 && var104 < var127.hei) {
-                if (var127.hasColl(var93, var104) && var127.collisions[var93 + var104 * var127.wid] & 4 == 0) {
-                    if (var60) {
-                        if (by._level == null) {
-                            var15 = null;
-                        } else {
-                            var15 = by._level.map;
-                        }
-                        if (var93 >= 0 && var93 < var15.wid && var104 >= 0 && var104 < var15.hei) {
-                            if (var15.collisions[var93 + var104 * var15.wid] & 8 != 0) {
-                                if (var15.hasColl(var93, var104 + 1)) {
-                                    var36 = var93 >= 0 && var93 < var15.wid && var104 - 1 >= 0 && var104 - 1 < var15.hei && var15.collisions[var93 + (var104 - 1) * var15.wid] & 512 != 0;
-                                } else {
-                                    var36 = true;
-                                }
-                            } else {
-                                var36 = false;
-                            }
-                        } else {
-                            var36 = false;
-                        }
-                    } else {
-                        var36 = false;
-                    }
-                } else {
-                    var36 = true;
-                }
-            } else {
+            if (!(var93 >= 0 && var93 < var127.wid && var104 >= 0 && var104 < var127.hei) || var127.hasColl(var93, var104) && var127.collisions[var93 + var104 * var127.wid] & 4 == 0) {
                 if (var60) {
                     if (by._level == null) {
                         var15 = null;
@@ -204,7 +171,8 @@ class OldShopCategory extends en.Interactive {
                     if (var93 >= 0 && var93 < var15.wid && var104 >= 0 && var104 < var15.hei) {
                         if (var15.collisions[var93 + var104 * var15.wid] & 8 != 0) {
                             if (var15.hasColl(var93, var104 + 1)) {
-                                var36 = var93 >= 0 && var93 < var15.wid && var104 - 1 >= 0 && var104 - 1 < var15.hei && var15.collisions[var93 + (var104 - 1) * var15.wid] & 512 != 0;
+                                var rtIndex = var104 - 1;
+                                var36 = var93 >= 0 && var93 < var15.wid && rtIndex >= 0 && rtIndex < var15.hei && var15.collisions[var93 + (rtIndex) * var15.wid] & 512 != 0;
                             } else {
                                 var36 = true;
                             }
@@ -217,6 +185,8 @@ class OldShopCategory extends en.Interactive {
                 } else {
                     var36 = false;
                 }
+            } else {
+                var36 = true;
             }
             var var39: Bool;
             if (!var36) {
@@ -240,34 +210,7 @@ class OldShopCategory extends en.Interactive {
                 var var229: LevelMap = (by._level == null ? null : by._level.map);
                 var var34: LevelMap;
                 var var42: Bool;
-                if (var113 >= 0 && var113 < var229.wid && var124 >= 0 && var124 < var229.hei) {
-                    if (var229.hasColl(var113, var124) && var229.collisions[var113 + var124 * var229.wid] & 4 == 0) {
-                        if (var60) {
-                            if (by._level == null) {
-                                var34 = null;
-                            } else {
-                                var34 = by._level.map;
-                            }
-                            if (var113 >= 0 && var113 < var34.wid && var124 >= 0 && var124 < var34.hei) {
-                                if (var34.collisions[var113 + var124 * var34.wid] & 8 != 0) {
-                                    if (var34.hasColl(var113, var124 + 1)) {
-                                        var42 = var113 >= 0 && var113 < var34.wid && var124 - 1 >= 0 && var124 - 1 < var34.hei && var34.collisions[var113 + (var124 - 1) * var34.wid] & 512 != 0;
-                                    } else {
-                                        var42 = true;
-                                    }
-                                } else {
-                                    var42 = false;
-                                }
-                            } else {
-                                var42 = false;
-                            }
-                        } else {
-                            var42 = false;
-                        }
-                    } else {
-                        var42 = true;
-                    }
-                } else {
+                if (!(var113 >= 0 && var113 < var229.wid && var124 >= 0 && var124 < var229.hei) || var229.hasColl(var113, var124) && var229.collisions[var113 + var124 * var229.wid] & 4 == 0) {
                     if (var60) {
                         if (by._level == null) {
                             var34 = null;
@@ -277,7 +220,8 @@ class OldShopCategory extends en.Interactive {
                         if (var113 >= 0 && var113 < var34.wid && var124 >= 0 && var124 < var34.hei) {
                             if (var34.collisions[var113 + var124 * var34.wid] & 8 != 0) {
                                 if (var34.hasColl(var113, var124 + 1)) {
-                                    var42 = var113 >= 0 && var113 < var34.wid && var124 - 1 >= 0 && var124 - 1 < var34.hei && var34.collisions[var113 + (var124 - 1) * var34.wid] & 512 != 0;
+                                    var rtIndex = var124 - 1;
+                                    var42 = var113 >= 0 && var113 < var34.wid && rtIndex >= 0 && rtIndex < var34.hei && var34.collisions[var113 + (rtIndex) * var34.wid] & 512 != 0;
                                 } else {
                                     var42 = true;
                                 }
@@ -290,6 +234,8 @@ class OldShopCategory extends en.Interactive {
                     } else {
                         var42 = false;
                     }
+                } else {
+                    var42 = true;
                 }
                 var var43: Bool;
                 if (!var42) {
@@ -320,7 +266,7 @@ class OldShopCategory extends en.Interactive {
             var var345: Int = (var342 < 0 ? -var342 : var342);
             var var347: Int = (var343 < 0 ? -var343 : var343);
             var var348: Bool = var345 > var347;
-            if (var345 > var347) {
+            if (var348) {
                 var125 = var104;
                 var28 = var93;
                 var29 = var124;
@@ -346,53 +292,11 @@ class OldShopCategory extends en.Interactive {
             var var359: Bool = true;
             if (var348) {
                 var var50: Int;
-                var50 = var29 + 1;
-                for (var360 in var125...var50) {
+                for (var360 in var125...(var29 + 1)) {
                     var var362: LevelMap = (var4._level == null ? null : var4._level.map);
                     var var395: LevelMap;
                     var var56: Bool;
-                    if (var47 >= 0 && var47 < var362.wid && var360 >= 0 && var360 < var362.hei) {
-                        var var381: Bool;
-                        if (var47 >= 0 && var47 < var362.wid && var360 >= 0 && var360 < var362.hei) {
-                            var wid2: Int;
-                            wid2 = var362.wid;
-                            var381 = var362.collisions[var47 + var360 * var362.wid] & 1 != 0;
-                        } else {
-                            var381 = true;
-                        }
-                        if (var381) {
-                            var wid3: Int;
-                            wid3 = var362.wid;
-                            if (var362.collisions[var47 + var360 * var362.wid] & 4 == 0) {
-                                if (var60) {
-                                    if (var4._level == null) {
-                                        var395 = null;
-                                    } else {
-                                        var395 = var4._level.map;
-                                    }
-                                    if (var47 >= 0 && var47 < var395.wid && var360 >= 0 && var360 < var395.hei) {
-                                        if (var395.collisions[var47 + var360 * var395.wid] & 8 != 0) {
-                                            if (var395.hasColl(var47, var360 + 1)) {
-                                                var56 = var47 >= 0 && var47 < var395.wid && var360 - 1 >= 0 && var360 - 1 < var395.hei && var395.collisions[var47 + (var360 - 1) * var395.wid] & 512 != 0;
-                                            } else {
-                                                var56 = true;
-                                            }
-                                        } else {
-                                            var56 = false;
-                                        }
-                                    } else {
-                                        var56 = false;
-                                    }
-                                } else {
-                                    var56 = false;
-                                }
-                            } else {
-                                var56 = true;
-                            }
-                        } else {
-                            var56 = true;
-                        }
-                    } else {
+                    if (!(var47 >= 0 && var47 < var362.wid && var360 >= 0 && var360 < var362.hei) || (var47 >= 0 && var47 < var362.wid && var360 >= 0 && var360 < var362.hei ? var362.collisions[var47 + var360 * var362.wid] & 1 != 0 : true) && var362.collisions[var47 + var360 * var362.wid] & 4 == 0) {
                         if (var60) {
                             if (var4._level == null) {
                                 var395 = null;
@@ -402,7 +306,8 @@ class OldShopCategory extends en.Interactive {
                             if (var47 >= 0 && var47 < var395.wid && var360 >= 0 && var360 < var395.hei) {
                                 if (var395.collisions[var47 + var360 * var395.wid] & 8 != 0) {
                                     if (var395.hasColl(var47, var360 + 1)) {
-                                        var56 = var47 >= 0 && var47 < var395.wid && var360 - 1 >= 0 && var360 - 1 < var395.hei && var395.collisions[var47 + (var360 - 1) * var395.wid] & 512 != 0;
+                                        var rtIndex = var360 - 1;
+                                        var56 = var47 >= 0 && var47 < var395.wid && rtIndex >= 0 && rtIndex < var395.hei && var395.collisions[var47 + (rtIndex) * var395.wid] & 512 != 0;
                                     } else {
                                         var56 = true;
                                     }
@@ -415,6 +320,8 @@ class OldShopCategory extends en.Interactive {
                         } else {
                             var56 = false;
                         }
+                    } else {
+                        var56 = true;
                     }
                     var var58: Bool;
                     if (!var56) {
@@ -422,7 +329,6 @@ class OldShopCategory extends en.Interactive {
                         var var451: Int;
                         var451 = cast(var3, Int);
                         var wid4: Int;
-                        wid4 = var449.wid;
                         var var454: Int;
                         var454 = var47 + var360 * var449.wid;
                         if (var454 >= var449.fastSpots.length) {
@@ -449,53 +355,11 @@ class OldShopCategory extends en.Interactive {
                 }
             } else {
                 var var475: Int;
-                var475 = var29 + 1;
-                for (var476 in var125...var475) {
+                for (var476 in var125...(var29 + 1)) {
                     var var478: LevelMap = (var4._level == null ? null : var4._level.map);
                     var var514: LevelMap;
                     var var569: Bool;
-                    if (var476 >= 0 && var476 < var478.wid && var47 >= 0 && var47 < var478.hei) {
-                        var var500: Bool;
-                        if (var476 >= 0 && var476 < var478.wid && var47 >= 0 && var47 < var478.hei) {
-                            var wid5: Int;
-                            wid5 = var478.wid;
-                            var500 = var478.collisions[var476 + var47 * var478.wid] & 1 != 0;
-                        } else {
-                            var500 = true;
-                        }
-                        if (var500) {
-                            var wid6: Int;
-                            wid6 = var478.wid;
-                            if (var478.collisions[var476 + var47 * var478.wid] & 4 == 0) {
-                                if (var60) {
-                                    if (var4._level == null) {
-                                        var514 = null;
-                                    } else {
-                                        var514 = var4._level.map;
-                                    }
-                                    if (var476 >= 0 && var476 < var514.wid && var47 >= 0 && var47 < var514.hei) {
-                                        if (var514.collisions[var476 + var47 * var514.wid] & 8 != 0) {
-                                            if (var514.hasColl(var476, var47 + 1)) {
-                                                var569 = var476 >= 0 && var476 < var514.wid && var47 - 1 >= 0 && var47 - 1 < var514.hei && var514.collisions[var476 + (var47 - 1) * var514.wid] & 512 != 0;
-                                            } else {
-                                                var569 = true;
-                                            }
-                                        } else {
-                                            var569 = false;
-                                        }
-                                    } else {
-                                        var569 = false;
-                                    }
-                                } else {
-                                    var569 = false;
-                                }
-                            } else {
-                                var569 = true;
-                            }
-                        } else {
-                            var569 = true;
-                        }
-                    } else {
+                    if (!(var476 >= 0 && var476 < var478.wid && var47 >= 0 && var47 < var478.hei) || (var476 >= 0 && var476 < var478.wid && var47 >= 0 && var47 < var478.hei ? var478.collisions[var476 + var47 * var478.wid] & 1 != 0 : true) && var478.collisions[var476 + var47 * var478.wid] & 4 == 0) {
                         if (var60) {
                             if (var4._level == null) {
                                 var514 = null;
@@ -505,7 +369,8 @@ class OldShopCategory extends en.Interactive {
                             if (var476 >= 0 && var476 < var514.wid && var47 >= 0 && var47 < var514.hei) {
                                 if (var514.collisions[var476 + var47 * var514.wid] & 8 != 0) {
                                     if (var514.hasColl(var476, var47 + 1)) {
-                                        var569 = var476 >= 0 && var476 < var514.wid && var47 - 1 >= 0 && var47 - 1 < var514.hei && var514.collisions[var476 + (var47 - 1) * var514.wid] & 512 != 0;
+                                        var rtIndex = var47 - 1;
+                                        var569 = var476 >= 0 && var476 < var514.wid && rtIndex >= 0 && rtIndex < var514.hei && var514.collisions[var476 + (rtIndex) * var514.wid] & 512 != 0;
                                     } else {
                                         var569 = true;
                                     }
@@ -518,6 +383,8 @@ class OldShopCategory extends en.Interactive {
                         } else {
                             var569 = false;
                         }
+                    } else {
+                        var569 = true;
                     }
                     var var579: Bool;
                     if (!var569) {
@@ -525,7 +392,6 @@ class OldShopCategory extends en.Interactive {
                         var var573: Int;
                         var573 = cast(var3, Int);
                         var wid7: Int;
-                        wid7 = var571.wid;
                         var var576: Int;
                         var576 = var476 + var47 * var571.wid;
                         if (var576 >= var571.fastSpots.length) {
@@ -560,16 +426,16 @@ class OldShopCategory extends en.Interactive {
         var var59: ((Int, Int) -> Bool) = (var60 ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
         var var604: Int;
         var var606: Int;
-        if (var59(var93, var104) && var59(var113, var124)) {
+        if (!(var59(var93, var104) && var59(var113, var124))) {
+            return false;
+        } else {
             var var603: Int = var124 - var104;
             var604 = var113 - var93;
             var606 = (var603 < 0 ? -var603 : var603);
-        } else {
-            return false;
         }
         var var608: Int = (var604 < 0 ? -var604 : var604);
         var var609: Bool = var606 > var608;
-        if (var606 > var608) {
+        if (var609) {
             var596 = var104;
             var597 = var93;
             var598 = var124;
@@ -592,8 +458,7 @@ class OldShopCategory extends en.Interactive {
         var var623: Int = (var597 < var599 ? 1 : -1);
         var var624: Bool = true;
         if (var609) {
-            var var627: Int = var598 + 1;
-            for (var628 in var596...var627) {
+            for (var628 in var596...(var598 + 1)) {
                 if (!var59(var622, var628)) {
                     var624 = false;
                     break;
@@ -607,8 +472,7 @@ class OldShopCategory extends en.Interactive {
                 }
             }
         } else {
-            var var637: Int = var598 + 1;
-            for (var638 in var596...var637) {
+            for (var638 in var596...(var598 + 1)) {
                 if (!var59(var638, var622)) {
                     var624 = false;
                     break;
@@ -623,6 +487,8 @@ class OldShopCategory extends en.Interactive {
             }
         }
         return var624;
+        }
+        return false;
     }
 
     public override function onFocus(): Void {

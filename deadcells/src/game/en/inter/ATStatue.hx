@@ -59,16 +59,19 @@ class ATStatue extends Entity {
         sprPivot.usingFactor = true;
         sprPivot.isUndefined = false;
         var sprLib: SpriteLib = this.spr.lib;
-        if (0 >= 0 && sprLib.groups.exists("atkA") && (sprLib.groups.get("atkA") : LibGroup).frames.length > 0) {
+        var rtFirstFrame = 0;
+        if (rtFirstFrame >= 0 && sprLib.groups.exists("atkA") && (sprLib.groups.get("atkA") : LibGroup).frames.length > rtFirstFrame) {
             var spr2: HSprite = this.spr;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var rtLibA:SpriteLib = null;
+            var rtFrameA = 0;
+            if (rtLibA != null) {
+                if (rtLibA.pages == null || rtLibA.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (spr2.allocated && spr2.lib != null) {
                     spr2.lib.removeChild(spr2);
                 }
-                spr2.lib = null;
+                spr2.lib = rtLibA;
                 if (spr2.allocated) {
                     spr2.lib.addChild(spr2);
                 }
@@ -81,7 +84,7 @@ class ATStatue extends Entity {
                     pivot2.isUndefined = false;
                 }
             }
-            if (spr2.groupName != "atkA") {
+            if ("atkA" != spr2.groupName) {
                 spr2.groupName = "atkA";
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
@@ -96,10 +99,10 @@ class ATStatue extends Entity {
                 var groupName3: String;
                 groupName3 = spr2.groupName;
                 var var118: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var var28: FrameData = (var118 == null ? null : var118.frames[0]);
+                var var28: FrameData = (var118 == null ? null : var118.frames[rtFrameA]);
                 spr2.frameData = var28;
                 if (spr2.frameData == null) {
-                    throw 'Unknown frame: ${spr2.groupName}(${0})';
+                    throw 'Unknown frame: ${spr2.groupName}($rtFrameA)';
                 }
                 if (spr2.rawTile == null) {
                     spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
@@ -110,23 +113,26 @@ class ATStatue extends Entity {
                     spr2.onPageChange();
                 }
                 spr2.lastPage = spr2.frameData.page;
-                spr2.setFrame(0);
+                spr2.setFrame(rtFrameA);
             } else {
                 spr2.setEmptyTexture();
             }
         }
         var spr3: HSprite = this.spr;
+        var rtRandom:Int->Int = Std.random;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null) {
+            var rtLibB:SpriteLib = null;
             var groupName4: String = spr3.groupName;
-            var var39: ((Int) -> Int) = (Std.random == null ? Std.random : Std.random);
+            var var39: ((Int) -> Int) = (rtRandom == null ? Std.random : rtRandom);
             var lib4: SpriteLib = spr3.lib;
-            if (groupName4 == null || 0 < 0 || !lib4.groups.exists(groupName4) || (lib4.groups.get(groupName4) : LibGroup).frames.length <= 0) {
+            var rtFirstB = 0;
+            if (groupName4 == null || rtFirstB < 0 || !lib4.groups.exists(groupName4) || (lib4.groups.get(groupName4) : LibGroup).frames.length <= rtFirstB) {
                 throw "Unknown group " + groupName4;
             }
             var var162: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
             var var5: Int = (var39 == null ? Std.random : var39)(var162.frames.length);
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            if (rtLibB != null) {
+                if (rtLibB.pages == null || rtLibB.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (groupName4 == null) {
@@ -137,7 +143,7 @@ class ATStatue extends Entity {
                 if (spr3.allocated && spr3.lib != null) {
                     spr3.lib.removeChild(spr3);
                 }
-                spr3.lib = null;
+                spr3.lib = rtLibB;
                 if (spr3.allocated) {
                     spr3.lib.addChild(spr3);
                 }
@@ -208,11 +214,13 @@ class ATStatue extends Entity {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var59 = new h2d.col.IPoint();
-            if (!spr4.pivot.isUndefined && !spr4.pivot.usingFactor) {
+            var rtPivot = spr4.pivot;
+            if (!rtPivot.isUndefined && !rtPivot.usingFactor) {
                 var59.x = -Std.int(spr4.pivot.coordX + realX2);
                 var59.y = -Std.int(spr4.pivot.coordY + realY2);
             } else {
-                if (!spr4.pivot.isUndefined && spr4.pivot.usingFactor) {
+                var rtPivot = spr4.pivot;
+                if (!rtPivot.isUndefined && rtPivot.usingFactor) {
                     var59.x = -Std.int(realWid2 * spr4.pivot.centerFactorX + realX2);
                     var59.y = -Std.int(realHei2 * spr4.pivot.centerFactorY + realY2);
                 }
@@ -221,11 +229,13 @@ class ATStatue extends Entity {
             var rawTileWidth: Float = spr4.rawTile.width;
             var rawTileHeight: Float = spr4.rawTile.height;
             var59 = new h2d.col.IPoint();
-            if (!spr4.pivot.isUndefined && !spr4.pivot.usingFactor) {
+            var rtPivot = spr4.pivot;
+            if (!rtPivot.isUndefined && !rtPivot.usingFactor) {
                 var59.x = -Std.int(spr4.pivot.coordX);
                 var59.y = -Std.int(spr4.pivot.coordY);
             } else {
-                if (!spr4.pivot.isUndefined && spr4.pivot.usingFactor) {
+                var rtPivot = spr4.pivot;
+                if (!rtPivot.isUndefined && rtPivot.usingFactor) {
                     var59.x = -Std.int(rawTileWidth * spr4.pivot.centerFactorX);
                     var59.y = -Std.int(rawTileHeight * spr4.pivot.centerFactorY);
                 }
@@ -245,11 +255,13 @@ class ATStatue extends Entity {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var359 = new h2d.col.IPoint();
-            if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {
+            var rtPivot = spr5.pivot;
+            if (!rtPivot.isUndefined && !rtPivot.usingFactor) {
                 var359.x = -Std.int(spr5.pivot.coordX + realX3);
                 var359.y = -Std.int(spr5.pivot.coordY + realY3);
             } else {
-                if (!spr5.pivot.isUndefined && spr5.pivot.usingFactor) {
+                var rtPivot = spr5.pivot;
+                if (!rtPivot.isUndefined && rtPivot.usingFactor) {
                     var359.x = -Std.int(realWid3 * spr5.pivot.centerFactorX + realX3);
                     var359.y = -Std.int(realHei3 * spr5.pivot.centerFactorY + realY3);
                 }
@@ -258,11 +270,13 @@ class ATStatue extends Entity {
             var rawTileWidth2: Float = spr5.rawTile.width;
             var rawTileHeight2: Float = spr5.rawTile.height;
             var359 = new h2d.col.IPoint();
-            if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {
+            var rtPivot = spr5.pivot;
+            if (!rtPivot.isUndefined && !rtPivot.usingFactor) {
                 var359.x = -Std.int(spr5.pivot.coordX);
                 var359.y = -Std.int(spr5.pivot.coordY);
             } else {
-                if (!spr5.pivot.isUndefined && spr5.pivot.usingFactor) {
+                var rtPivot = spr5.pivot;
+                if (!rtPivot.isUndefined && rtPivot.usingFactor) {
                     var359.x = -Std.int(rawTileWidth2 * spr5.pivot.centerFactorX);
                     var359.y = -Std.int(rawTileHeight2 * spr5.pivot.centerFactorY);
                 }

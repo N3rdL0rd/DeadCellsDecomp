@@ -24,23 +24,14 @@ class RichterUpsideDown extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
     }, 0, null);
         this.cm.__add(() -> {
-        var var25: Int;
         var hero2: en.Hero = this.hero;
         var var17: RichterUpsideDown = this;
-        var hero3: en.Hero = this.hero;
-        var var10: Float = (npc.cx + 3 * -npc.dir) * 24;
-        if (npc == null) {
-            var25 = hero2.dir;
-        } else {
-            var var27: Float = hero2.cx + hero2.xr;
-            var25 = ((npc.cx + npc.xr) * 24.0 < var27 * 24.0 ? -1 : 1);
-        }
-        var17.heroWalkUntil(hero3, var10, var25, 2.0, null);
+        var17.heroWalkUntil(this.hero, ((npc.cx + 3 * -npc.dir) * 24), ((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.lookAt(npc);
@@ -50,54 +41,45 @@ class RichterUpsideDown extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 100, null);
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(() -> {
-        var var25: Int;
         var hero2: en.Hero = this.hero;
         var var17: RichterUpsideDown = this;
-        var hero3: en.Hero = this.hero;
-        var var10: Float = (npc.cx + 2 * -npc.dir) * 24;
-        if (npc == null) {
-            var25 = hero2.dir;
-        } else {
-            var var27: Float = hero2.cx + hero2.xr;
-            var25 = ((npc.cx + npc.xr) * 24.0 < var27 * 24.0 ? -1 : 1);
-        }
-        var17.heroWalkUntil(hero3, var10, var25, 2.0, null);
+        var17.heroWalkUntil(this.hero, ((npc.cx + 2 * -npc.dir) * 24), ((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("kickChest", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 600, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.footKick(this.hero);
@@ -120,7 +102,7 @@ class RichterUpsideDown extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
         this.cm.__add(function(): Void {
 
@@ -129,22 +111,22 @@ class RichterUpsideDown extends GameCinematic {
             play2.stack[play2.stack.length - 1].speed = 0.3;
         }
         play2.onEnd(() -> this.cm.signal("jumped"));
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 200, null);
         this.cm.__add(function(): Void {
         npc.setDepth(Const.DP_ROOM_MAIN);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "jumped");
         this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);

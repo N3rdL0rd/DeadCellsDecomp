@@ -109,33 +109,8 @@ class HookWhip extends tool.Cooldown.Weapon {
                 var var121: LevelMap;
                 var var123: Int;
                 var var124: Int;
-                if (var90.hasColl(cx2, var95)) {
-                    var yr2: Float;
-                    yr2 = owner3.yr;
-                    var var35: LevelMap;
-                    if (owner3._level == null) {
-                        var35 = null;
-                    } else {
-                        var35 = owner3._level.map;
-                    }
-                    var groundYr: Float;
-                    groundYr = var35.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
-                    if (yr2 >= groundYr && owner3.dy == 0.0) {
-                        var139 = true;
-                    } else {
-                        if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                            if (owner3._level == null) {
-                                var121 = null;
-                            } else {
-                                var121 = owner3._level.map;
-                            }
-                            var123 = owner3.cx;
-                            var124 = owner3.cy;
-                            var139 = var123 >= 0 && var123 < var121.wid && var124 >= 0 && var124 < var121.hei && var121.collisions[var123 + var124 * var121.wid] & 512 != 0;
-                        } else {
-                            var139 = false;
-                        }
-                    }
+                if ((var90.hasColl(cx2, var95)) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
+                    var139 = true;
                 } else {
                     if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
                         if (owner3._level == null) {
@@ -167,10 +142,11 @@ class HookWhip extends tool.Cooldown.Weapon {
                 if (e == null) {
                     var142 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var149: Float;
                     var149 = owner4.cx + owner4.xr - (e.cx + e.xr);
                     var var162: Float;
-                    var162 = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var162 = owner4.cy + owner4.yr - roundtripScale * owner4.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     var142 = var149 * var149 + var162 * var162;
                 }
                 var141 = Math.sqrt(var142);

@@ -297,28 +297,8 @@ class SoreLooser extends en.Mob {
                     var var98: LevelMap;
                     var var100: Int;
                     var var101: Int;
-                    if (var71.hasColl(cx2, var74)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var17: LevelMap = (this._level == null ? null : this._level.map);
-                        var groundYr2: Float;
-                        groundYr2 = var17.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr2 && this.dy == 0.0) {
-                            var26 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var98 = null;
-                                } else {
-                                    var98 = this._level.map;
-                                }
-                                var100 = this.cx;
-                                var101 = this.cy;
-                                var26 = var100 >= 0 && var100 < var98.wid && var101 >= 0 && var101 < var98.hei && var98.collisions[var100 + var101 * var98.wid] & 512 != 0;
-                            } else {
-                                var26 = false;
-                            }
-                        }
+                    if ((var71.hasColl(cx2, var74)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var26 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                             if (this._level == null) {
@@ -354,28 +334,8 @@ class SoreLooser extends en.Mob {
                         var var157: LevelMap;
                         var var159: Int;
                         var var160: Int;
-                        if (var121.hasColl(cx3, var126)) {
-                            var yr3: Float;
-                            yr3 = aTarget2.yr;
-                            var var146: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
-                            var groundYr3: Float;
-                            groundYr3 = var146.getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr);
-                            if (yr3 >= groundYr3 && aTarget2.dy == 0.0) {
-                                var31 = true;
-                            } else {
-                                if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
-                                    if (aTarget2._level == null) {
-                                        var157 = null;
-                                    } else {
-                                        var157 = aTarget2._level.map;
-                                    }
-                                    var159 = aTarget2.cx;
-                                    var160 = aTarget2.cy;
-                                    var31 = var159 >= 0 && var159 < var157.wid && var160 >= 0 && var160 < var157.hei && var157.collisions[var159 + var160 * var157.wid] & 512 != 0;
-                                } else {
-                                    var31 = false;
-                                }
-                            }
+                        if ((var121.hasColl(cx3, var126)) && aTarget2.yr >= (aTarget2._level == null ? null : aTarget2._level.map).getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0) {
+                            var31 = true;
                         } else {
                             if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
                                 if (aTarget2._level == null) {
@@ -428,28 +388,8 @@ class SoreLooser extends en.Mob {
                 var var247: LevelMap;
                 var var249: Int;
                 var var250: Int;
-                if (var210.hasColl(cx4, var215)) {
-                    var yr4: Float;
-                    yr4 = this.yr;
-                    var var235: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var235.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr4 >= groundYr && this.dy == 0.0) {
-                        var267 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var247 = null;
-                            } else {
-                                var247 = this._level.map;
-                            }
-                            var249 = this.cx;
-                            var250 = this.cy;
-                            var267 = var249 >= 0 && var249 < var247.wid && var250 >= 0 && var250 < var247.hei && var247.collisions[var249 + var250 * var247.wid] & 512 != 0;
-                        } else {
-                            var267 = false;
-                        }
-                    }
+                if ((var210.hasColl(cx4, var215)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var267 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -484,28 +424,8 @@ class SoreLooser extends en.Mob {
                     var var321: LevelMap;
                     var var323: Int;
                     var var324: Int;
-                    if (var283.hasColl(cx5, var288)) {
-                        var yr5: Float;
-                        yr5 = aTarget5.yr;
-                        var var308: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
-                        var groundYr4: Float;
-                        groundYr4 = var308.getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr);
-                        if (yr5 >= groundYr4 && aTarget5.dy == 0.0) {
-                            var341 = true;
-                        } else {
-                            if (!aTarget5.ignoreSlopes && Math.abs(aTarget5.dy) < 0.1) {
-                                if (aTarget5._level == null) {
-                                    var321 = null;
-                                } else {
-                                    var321 = aTarget5._level.map;
-                                }
-                                var323 = aTarget5.cx;
-                                var324 = aTarget5.cy;
-                                var341 = var323 >= 0 && var323 < var321.wid && var324 >= 0 && var324 < var321.hei && var321.collisions[var323 + var324 * var321.wid] & 512 != 0;
-                            } else {
-                                var341 = false;
-                            }
-                        }
+                    if ((var283.hasColl(cx5, var288)) && aTarget5.yr >= (aTarget5._level == null ? null : aTarget5._level.map).getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr) && aTarget5.dy == 0.0) {
+                        var341 = true;
                     } else {
                         if (!aTarget5.ignoreSlopes && Math.abs(aTarget5.dy) < 0.1) {
                             if (aTarget5._level == null) {
@@ -540,10 +460,11 @@ class SoreLooser extends en.Mob {
                 if (aTarget6 == null) {
                     var346 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var353: Float;
                     var353 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
                     var var366: Float;
-                    var366 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget6.cy + aTarget6.yr - 0.020833333333333332 * aTarget6.hei);
+                    var366 = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
                     var346 = var353 * var353 + var366 * var366;
                 }
                 var345 = Math.sqrt(var346);
@@ -565,10 +486,11 @@ class SoreLooser extends en.Mob {
                     if (aTarget7 == null) {
                         var379 = 99999.0;
                     } else {
+                        var roundtripScale:Float = 0.020833333333333332;
                         var var389: Float;
                         var389 = this.cx + this.xr - (aTarget7.cx + aTarget7.xr);
                         var var404: Float;
-                        var404 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget7.cy + aTarget7.yr - 0.020833333333333332 * aTarget7.hei);
+                        var404 = this.cy + this.yr - roundtripScale * this.hei - (aTarget7.cy + aTarget7.yr - roundtripScale * aTarget7.hei);
                         var379 = var389 * var389 + var404 * var404;
                     }
                     var377 = Math.sqrt(var379);

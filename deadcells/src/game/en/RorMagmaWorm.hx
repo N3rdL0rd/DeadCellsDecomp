@@ -55,7 +55,7 @@ class RorMagmaWorm extends Entity {
         var i: Int = 0;
         while (i < 10) {
             i++;
-            var bodySpr: HSprite = new HSprite(friendsAtlas, "magmaWorm_body", 0, null);
+            var bodySpr: HSprite = new HSprite(friendsAtlas, "magmaWorm_body");
             var bodySprPivot: SpritePivot = bodySpr.pivot;
             bodySprPivot.centerFactorX = 0.5;
             bodySprPivot.centerFactorY = 0.5;
@@ -107,7 +107,7 @@ class RorMagmaWorm extends Entity {
             super.setGlowColor(16769576, null, glowPower, bodySpr);
             this.bodySprites.push(bodySpr);
         }
-        var tailSpr: HSprite = new HSprite(friendsAtlas, "magmaWorm_tail", 0, null);
+        var tailSpr: HSprite = new HSprite(friendsAtlas, "magmaWorm_tail");
         var tailSprPivot: SpritePivot = tailSpr.pivot;
         tailSprPivot.centerFactorX = 0.5;
         tailSprPivot.centerFactorY = 0.5;
@@ -154,7 +154,7 @@ class RorMagmaWorm extends Entity {
         super.setGlowColor(16769576, null, glowPower, tailSpr);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEvent((cast loader.loadCache("sfx/inter/loreroom_ror.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        audioRecv.playEvent(loader.loadCache("sfx/inter/loreroom_ror.wav", hxd.res.Sound), null, null, null);
     }
 
     public function comeDown(): Void {

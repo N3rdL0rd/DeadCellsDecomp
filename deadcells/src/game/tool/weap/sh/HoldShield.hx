@@ -104,7 +104,7 @@ class HoldShield extends tool.weap.BaseShield {
             var30 = false;
         }
         if (var30 && !this.owner.cd._hasSetF(1484783616, 0.1 * this.owner.cd.baseFps, false)) {
-            super.playHitSfx(null, null, false, null, null);
+            super.playHitSfx(null, null);
             if (!this.parriedOnce) {
                 this.owner._level.fx.shieldWarning(this.owner, 26367, 1.0);
             }

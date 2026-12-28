@@ -496,20 +496,7 @@ class Tick extends en.Mob {
                 var var17: LevelMap = (d._level == null ? null : d._level.map);
                 var15 = var17.getRoomAt(d.cx, d.cy);
             }
-            var var40: Int;
-            if (var15.parent.rGroup == 71) {
-                var var33: Room;
-                if (d._level == null) {
-                    var33 = null;
-                } else {
-                    var var35: LevelMap = (d._level == null ? null : d._level.map);
-                    var33 = var35.getRoomAt(d.cx, d.cy);
-                }
-                var40 = (var33.parent.rType == "Combat" ? 1 : -1);
-            } else {
-                var40 = -1;
-            }
-            d.openAndUnlock(var40);
+            d.openAndUnlock(var15.parent.rGroup == 71 && (d._level == null ? null : (d._level == null ? null : d._level.map).getRoomAt(d.cx, d.cy)).parent.rType == "Combat" ? 1 : -1);
         }
     }
 

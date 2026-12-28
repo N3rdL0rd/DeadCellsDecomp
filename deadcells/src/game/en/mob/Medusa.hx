@@ -262,30 +262,8 @@ class Medusa extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (pivot2.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((pivot2.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -340,30 +318,8 @@ class Medusa extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (pivot2.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((pivot2.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {

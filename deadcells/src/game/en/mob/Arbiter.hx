@@ -245,17 +245,15 @@ class Arbiter extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var shootId: Array<Int> = [0];
-        var angDelta: Array<Float> = [0.0];
-        var baseAng: Array<Null<Float>> = [null];
-        var baseDir: hl.NativeArray<Int> = untyped cast [this.dir];
+        var shootId: Int = 0;
+        var angDelta: Float = 0.0;
+        var baseAng: Null<Float> = null;
+        var baseDir: Int = this.dir;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot0");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(cast 11);
         atk.canUse = () -> !this.cd.fastCheck.exists(-2128609280);
         atk.dynOnChargeStart = () -> {
-        var var63: Float;
-        var var85: Int;
         var var90: Float;
         var var21: Null<Float>;
         var dir2: Int;
@@ -275,18 +273,11 @@ class Arbiter extends en.Mob {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
         var aTarget2: Entity = this.aTarget;
-        if (aTarget2 != null && aTarget2.life > 0 && !aTarget2.destroyed) {
-            if (aTarget2 == null) {
-                var63 = 0.0;
-            } else {
-                var63 = Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX());
-            }
-            if (aTarget2 == null) {
-                var85 = this.dir;
-            } else {
-                var90 = this.cx + this.xr;
-                var85 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var90 * 24.0 ? -1 : 1);
-            }
+        if (!(aTarget2 != null && aTarget2.life > 0 && !aTarget2.destroyed)) {
+            var21 = null;
+        } else {
+            var var63: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
+            var var85: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
             var var99: Float = (var85 == 1 ? 0.0 : 3.14);
             var var100: Float = var63;
             while (var100 < -3.141592653589793) {
@@ -328,22 +319,12 @@ class Arbiter extends en.Mob {
                     }
                 }
             }
-        } else {
-            var21 = null;
         }
-        var var162: Array<Null<Float>> = baseAng;
-        var162[0] = var21;
+        baseAng = var21;
         var aTarget3: Entity = this.aTarget;
-        var var32: hl.NativeArray<Int> = baseDir;
-        if (aTarget3 == null) {
-            var169 = this.dir;
-        } else {
-            var var175: Float = this.cx + this.xr;
-            var169 = ((aTarget3.cx + aTarget3.xr) * 24.0 < var175 * 24.0 ? -1 : 1);
-        }
-        var32[0] = var169;
-        var var186: Array<Int> = shootId;
-        var186[0] = 0;
+    
+        baseDir = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
+        shootId = 0;
         atk.playChargeSfx(null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 41524) : Array<en.mob.Arbiter>)) {
             if (e != this && e.life > 0 && !e.destroyed) {
@@ -353,8 +334,9 @@ class Arbiter extends en.Mob {
                     if (e == null) {
                         var209 = 99999.0;
                     } else {
+                        var roundtripScale:Float = 0.020833333333333332;
                         var220 = this.cx + this.xr - (e.cx + e.xr);
-                        var238 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        var238 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                         var209 = var220 * var220 + var238 * var238;
                     }
                     var207 = Math.sqrt(var209);
@@ -367,22 +349,21 @@ class Arbiter extends en.Mob {
                 eCd = e.cd;
                 var253 = Math.ffloor(cast(inf.props.lock, Float) * e.cd.baseFps * 1000.0) / 1000.0;
                 get2 = eCd.fastCheck.get(-2128609280);
-                if (get2 != null && var253 < get2.frames && false) {
-                    continue;
-                }
-                if (var253 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var253;
+                if (!(get2 != null && var253 < get2.frames && false)) {
+                    if (var253 <= 0.0 && get2 != null) {
+                        if (get2 != null) {
+                            eCd.cdList.remove(get2);
+                            get2.frames = 0.0;
+                            eCd.fastCheck.remove(get2.k);
+                        }
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(-2128609280, var253);
-                        eCd.fastCheck.set(-2128609280, cdInst);
-                        eCd.cdList.push(cdInst);
+                        if (get2 != null) {
+                            get2.frames = var253;
+                        } else {
+                            cdInst = new tool.Cooldown.CdInst(-2128609280, var253);
+                            eCd.fastCheck.set(-2128609280, cdInst);
+                            eCd.cdList.push(cdInst);
+                        }
                     }
                 }
             }
@@ -393,7 +374,7 @@ class Arbiter extends en.Mob {
         atk.dynOnCharging = (r) -> {};
         atk.dynOnAttackAnim = () -> {
         var var23: String;
-        var var10: Float = cast(baseAng[0], Float);
+        var var10: Float = cast(baseAng, Float);
         while (var10 < -3.141592653589793) {
             var10 += 6.283185307179586;
         }
@@ -417,7 +398,7 @@ class Arbiter extends en.Mob {
         if ((var45 < 0.0 ? -var45 : var45) <= 1.2) {
             this.vShootDir = -1;
         } else {
-            var var17: Float = cast(baseAng[0], Float);
+            var var17: Float = cast(baseAng, Float);
             while (var17 < -3.141592653589793) {
                 var17 += 6.283185307179586;
             }
@@ -458,13 +439,10 @@ class Arbiter extends en.Mob {
         return;
     };
         atk.dynOnAnnounce = () -> {
-        var var9: Float;
-        var var57: Int;
         var var62: Float;
         var newAng: Null<Float>;
         var dir2: Int;
         var dir3: Int;
-        var var141: Int;
         var var147: Float;
         var var20: Bool;
         var var810: Null<Float>;
@@ -479,18 +457,11 @@ class Arbiter extends en.Mob {
         var var259: en.mob.Arbiter;
         var var260: pr.Level;
         var aTarget2: Entity = this.aTarget;
-        if (aTarget2 != null && aTarget2.life > 0 && !aTarget2.destroyed) {
-            if (aTarget2 == null) {
-                var9 = 0.0;
-            } else {
-                var9 = Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX());
-            }
-            if (aTarget2 == null) {
-                var57 = this.dir;
-            } else {
-                var62 = this.cx + this.xr;
-                var57 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var62 * 24.0 ? -1 : 1);
-            }
+        if (!(aTarget2 != null && aTarget2.life > 0 && !aTarget2.destroyed)) {
+            newAng = null;
+        } else {
+            var var9: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
+            var var57: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
             var var71: Float = (var57 == 1 ? 0.0 : 3.14);
             var var72: Float = var9;
             while (var72 < -3.141592653589793) {
@@ -532,56 +503,48 @@ class Arbiter extends en.Mob {
                     }
                 }
             }
-        } else {
-            newAng = null;
         }
         if (newAng != null) {
             var aTarget3: Entity = this.aTarget;
-            var var137: Int = baseDir[0];
-            if (aTarget3 == null) {
-                var141 = this.dir;
-            } else {
-                var147 = this.cx + this.xr;
-                var141 = ((aTarget3.cx + aTarget3.xr) * 24.0 < var147 * 24.0 ? -1 : 1);
-            }
+            var var137: Int = baseDir;
+            var var141: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
             var20 = var137 == var141;
         } else {
             var20 = false;
         }
-        var var23: Array<Null<Float>> = baseAng;
-        if (var20) {
-            var810 = newAng;
-        } else {
-            var810 = baseAng[0];
-        }
-        var23[0] = var810;
-        this._level.fx.linePreviewFaded(this.get_shootX() + Math.cos(cast(baseAng[0], Float)) * 20.0, this.get_shootY() + Math.sin(cast(baseAng[0], Float)) * 20.0, cast(baseAng[0], Float), 240.0, 0.5, 15745551, null);
+        baseAng = (var20 ? newAng : baseAng);
+        this._level.fx.linePreviewFaded(this.get_shootX() + Math.cos(cast(baseAng, Float)) * 20.0, this.get_shootY() + Math.sin(cast(baseAng, Float)) * 20.0, cast(baseAng, Float), 240.0, 0.5, 15745551, null);
+        var rtCounter = 1;
         var propsCount: Null<Int> = inf.props.count;
-        for (i in 1...cast(propsCount, Int)) {
-            oldSkillInfos = this.getOldSkillInfos("shoot0");
-            props2 = oldSkillInfos.props;
-            var207 = 0.5 * cast(oldSkillInfos.props.ang, Float) * i;
+        while (rtCounter < cast(propsCount, Int)) {
+            var i = rtCounter++;
+            var207 = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * i;
             var208 = inf;
-            props3 = var208.props;
             ad = var207 / ((cast(var208.props.count, Int) : Int) - 1);
             var213 = this;
-            var214 = var213._level;
-            var213._level.fx.linePreviewFaded(this.get_shootX() + Math.cos(cast(baseAng[0], Float) - ad) * 20.0, this.get_shootY() + Math.sin(cast(baseAng[0], Float) - ad) * 20.0, cast(baseAng[0], Float) - ad, 240.0, 0.5, 15745551, i * 0.35);
+            var213._level.fx.linePreviewFaded(this.get_shootX() + Math.cos(cast(baseAng, Float) - ad) * 20.0, this.get_shootY() + Math.sin(cast(baseAng, Float) - ad) * 20.0, cast(baseAng, Float) - ad, 240.0, 0.5, 15745551, i * 0.35);
             var259 = this;
-            var260 = var259._level;
-            var259._level.fx.linePreviewFaded(this.get_shootX() + Math.cos(cast(baseAng[0], Float) + ad) * 20.0, this.get_shootY() + Math.sin(cast(baseAng[0], Float) + ad) * 20.0, cast(baseAng[0], Float) + ad, 240.0, 0.5, 15745551, i * 0.35);
+            var259._level.fx.linePreviewFaded(this.get_shootX() + Math.cos(cast(baseAng, Float) + ad) * 20.0, this.get_shootY() + Math.sin(cast(baseAng, Float) + ad) * 20.0, cast(baseAng, Float) + ad, 240.0, 0.5, 15745551, i * 0.35);
         }
         return;
     };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_27331(__ClosureCtx_12192.Ctx(shootId, baseAng, inf, atk, this), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float) {
+            atk.playReleaseSfx(null, null);
+            this.shoot(inf, cast(baseAng, Float), cast(baseAng, Float));
+            var var39: Int = ++shootId;
+            var propsCount: Int = cast(this.getOldSkillInfos("shoot0").props.count, Int);
+            if (var39 < propsCount) {
+                var oldSkill: OldSkill = this.getOldSkill("shoot1");
+                if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                    throw "Not a OldMobSkill: " + "shoot1";
+                }
+                var var49: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+                this.queueAttack(var49, false, null);
+            }
+        };
         atk.canUseOn = function(e: Entity): Bool {
-        var var31: Int;
         var ang: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX()));
-        if (e == null) {
-            var31 = this.dir;
-        } else {
-            var31 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var31: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
         var var42: Float = (var31 == 1 ? 0.0 : 3.14);
         var var43: Float = ang;
         while (var43 < -3.141592653589793) {
@@ -611,9 +574,8 @@ class Arbiter extends en.Mob {
         atk1.addSurroundingCircle(cast 11);
         atk1.dynOnChargeStart = () -> {
         atk1.playChargeSfx(null, null);
-        var var35: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId[0] / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
-        var var19: Array<Float> = angDelta;
-        var19[0] = var35;
+        var var35: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
+        angDelta = var35;
         return;
     };
         atk1.dynOnAttackAnim = () -> {
@@ -626,15 +588,28 @@ class Arbiter extends en.Mob {
         play2.stopOnLastFrame();
         return;
     };
-        atk1.dynOnExecute = function(__lam0: Float): Void { __anon_27335(__ClosureCtx_12199.Ctx(shootId, angDelta, baseAng, this, inf1, atk1), __lam0); };
+        atk1.dynOnExecute = function(__lam0: Float) {
+            atk1.playReleaseSfx(null, null);
+            this.shoot(inf1, cast(baseAng, Float), cast(baseAng, Float) - angDelta);
+            this.shoot(inf1, cast(baseAng, Float), cast(baseAng, Float) + angDelta);
+            var var71: Int = ++shootId;
+            var propsCount: Int = cast(this.getOldSkillInfos("shoot0").props.count, Int);
+            if (var71 < propsCount) {
+                var oldSkill: OldSkill = this.getOldSkill("shoot2");
+                if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                    throw "Not a OldMobSkill: " + "shoot2";
+                }
+                var var81: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+                this.queueAttack(var81, false, null);
+            }
+        };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot2");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(cast 11);
         atk2.dynOnChargeStart = () -> {
         atk2.playChargeSfx(null, null);
-        var var35: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId[0] / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
-        var var19: Array<Float> = angDelta;
-        var19[0] = var35;
+        var var35: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
+        angDelta = var35;
         return;
     };
         atk2.dynOnAttackAnim = () -> {
@@ -647,7 +622,21 @@ class Arbiter extends en.Mob {
         play2.stopOnLastFrame();
         return;
     };
-        atk2.dynOnExecute = function(__lam0: Float): Void { __anon_27338(__ClosureCtx_12199.Ctx(shootId, angDelta, baseAng, this, inf2, atk2), __lam0); };
+        atk2.dynOnExecute = function(__lam0: Float) {
+            atk2.playReleaseSfx(null, null);
+            this.shoot(inf2, cast(baseAng, Float), cast(baseAng, Float) - angDelta);
+            this.shoot(inf2, cast(baseAng, Float), cast(baseAng, Float) + angDelta);
+            var var71: Int = ++shootId;
+            var propsCount: Int = cast(this.getOldSkillInfos("shoot0").props.count, Int);
+            if (var71 < propsCount) {
+                var oldSkill: OldSkill = this.getOldSkill("shoot2");
+                if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                    throw "Not a OldMobSkill: " + "shoot2";
+                }
+                var var81: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+                this.queueAttack(var81, false, null);
+            }
+        };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("dodge");
         this.dodge = new OldSkill(inf3.id, this, null);
         this.dodge.useSoundsFromMob(inf3);
@@ -655,9 +644,7 @@ class Arbiter extends en.Mob {
         this.dodge.dynOnExecute = (this_) -> {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
-        var dodgeData: Int = cast(this.dodge.data, Int);
-        var propsDistance: Float = cast(inf3.props.distance, Float);
-        mvWalk.hJump(dodgeData * propsDistance, 0.5, 2.0, false);
+        mvWalk.hJump(cast(this.dodge.data, Int) * cast(inf3.props.distance, Float), 0.5, 2.0, false);
         this.dodge.playReleaseSfx(null, null);
         return;
     };
@@ -877,25 +864,7 @@ class Arbiter extends en.Mob {
                     var var67: Int = (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei ? var55.cellToRoom[eCx + eCy * var55.wid] : -1);
                     var53 = var67;
                 }
-                if (var38 != var53) {
-                    var var72: Room;
-                    if (this._level == null) {
-                        var72 = null;
-                    } else {
-                        var var74: LevelMap = (this._level == null ? null : this._level.map);
-                        var72 = var74.getRoomAt(this.cx, this.cy);
-                    }
-                    var var15: Room;
-                    if (e._level == null) {
-                        var15 = null;
-                    } else {
-                        var var80: LevelMap = (e._level == null ? null : e._level.map);
-                        var15 = var80.getRoomAt(e.cx, e.cy);
-                    }
-                    var84 = var72.isConnected(var15);
-                } else {
-                    var84 = true;
-                }
+                var84 = var38 == var53 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
             } else {
                 var84 = false;
             }
@@ -911,17 +880,16 @@ class Arbiter extends en.Mob {
                 if (e == null) {
                     var85 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var92: Float;
                     var92 = this.cx + this.xr - (e.cx + e.xr);
                     var var105: Float;
-                    var105 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var105 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     var85 = var92 * var92 + var105 * var105;
                 }
                 var16 = Math.sqrt(var85);
             }
-        } else {
-            return false;
-        }
+
         var var123: Float;
         if (this.affects[33].length > 0) {
             var var118: Float = this.cy - e.cy;
@@ -930,6 +898,9 @@ class Arbiter extends en.Mob {
             var123 = 1.0;
         }
         return var16 <= (cast 15) * var123;
+        } else {
+            return false;
+        }
     }
 
     public override function postUpdate(): Void {

@@ -632,7 +632,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
-                e.openAndUnlock(-(e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)));
+                e.openAndUnlock(-(e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)));
             }
         } else {
             var managerCd: tool.Cooldown = this.manager.cd;
@@ -679,12 +679,15 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var taunt: String;
         if (!this._level.game.hero.hasSkin(null, "RichterROB") && !this._level.game.hero.hasSkin(null, "Simon") && !this._level.game.hero.hasSkin(null, "Trevor")) {
             if (this._level.game.hero.hasSkin("beheadedDooku", null)) {
-                taunt = this.levelUptauntsDooku[Std.random(this.levelUptauntsDooku.length - 1 + 1)];
+                var rtMotionLast291 = this.levelUptauntsDooku.length - 1;
+                taunt = this.levelUptauntsDooku[Std.random(rtMotionLast291 + 1)];
             } else {
-                taunt = this.levelUptaunts[Std.random(this.levelUptaunts.length - 1 + 1)];
+                var rtMotionLast405 = this.levelUptaunts.length - 1;
+                taunt = this.levelUptaunts[Std.random(rtMotionLast405 + 1)];
             }
         } else {
-            taunt = this.levelUptauntsBourvil[Std.random(this.levelUptauntsBourvil.length - 1 + 1)];
+            var rtMotionLast515 = this.levelUptauntsBourvil.length - 1;
+            taunt = this.levelUptauntsBourvil[Std.random(rtMotionLast515 + 1)];
         }
         this.sayTaunt(taunt, 5, 8);
     }
@@ -734,9 +737,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (a.sourceWeapon != null && Std.is(a.sourceWeapon, tool.weap.VampireKiller)) {
             if (!this._level.game.hero.hasSkin(null, "RichterROB") && !this._level.game.hero.hasSkin(null, "Simon") && !this._level.game.hero.hasSkin(null, "Trevor")) {
-                taunt = this.hitVampireKillerAsAnyTaunts[Std.random(this.hitVampireKillerAsAnyTaunts.length - 1 + 1)];
+                var rtMotionLast591 = this.hitVampireKillerAsAnyTaunts.length - 1;
+                taunt = this.hitVampireKillerAsAnyTaunts[Std.random(rtMotionLast591 + 1)];
             } else {
-                taunt = this.hitVampireKillerAsBourvilTaunts[Std.random(this.hitVampireKillerAsBourvilTaunts.length - 1 + 1)];
+                var rtMotionLast723 = this.hitVampireKillerAsBourvilTaunts.length - 1;
+                taunt = this.hitVampireKillerAsBourvilTaunts[Std.random(rtMotionLast723 + 1)];
             }
             if (!this.cd._hasSetF(1677721600, 31.0 * this.cd.baseFps, false)) {
                 this.sayTaunt(taunt, 5, 10);
@@ -811,7 +816,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var113 = false;
             }
             if (var113) {
-                taunt = this.hitByCatTaunts[Std.random(this.hitByCatTaunts.length - 1 + 1)];
+                var rtMotionLast3825 = this.hitByCatTaunts.length - 1;
+                taunt = this.hitByCatTaunts[Std.random(rtMotionLast3825 + 1)];
                 if (!this.cd._hasSetF(1679818752, 31.0 * this.cd.baseFps, false)) {
                     this.sayTaunt(taunt, 5, 10);
                 }
@@ -824,7 +830,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         if (item == "BatVolley") {
-            var taunt: String = this.playerUseBatVolleyTaunts[Std.random(this.playerUseBatVolleyTaunts.length - 1 + 1)];
+            var rtMotionLast154 = this.playerUseBatVolleyTaunts.length - 1;
+            var taunt: String = this.playerUseBatVolleyTaunts[Std.random(rtMotionLast154 + 1)];
             if (!this.cd._hasSetF(1681915904, 31.0 * this.cd.baseFps, false)) {
                 this.sayTaunt(taunt, 5, 10);
             }

@@ -35,7 +35,7 @@ class TPSword extends tool.Cooldown.Weapon {
                 itemGen = new ItemGen(game.curLevel.map.seed, game.isScoring());
                 var newItem: tool.InventItem;
                 newItem = tool.InventItem.fromItem("AlucardShield", this.item.getRawItemLevel());
-                itemGen.generateStats(newItem, game.user, this.item.getUpgradeLevel(), true, false, false, 0, null);
+                itemGen.generateStats(newItem, game.user, this.item.getUpgradeLevel(), true, (null : Array<String>));
                 itemGen.finalizeLegendary(newItem);
                 var var97: Null<Float>;
                 var97 = 0.3;
@@ -890,7 +890,7 @@ class TPSword extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        super.playReleaseSfx(null, null, false, null, null);
+        super.playReleaseSfx(null, null);
         var anyHit: Bool = false;
         this.owner.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir, 0.0, null);
         var owner2: en.Hero = this.owner;
@@ -912,8 +912,7 @@ class TPSword extends tool.Cooldown.Weapon {
         this.owner.tryToPlayAtkSound();
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var var46: Float = (this.item.hasTag("LongerComboWindow") ? 1.5 : cast 1);
-        cd2._setF(1325400064, var46 * cd3.baseFps, false);
+        cd2._setF(1325400064, ((this.item.hasTag("LongerComboWindow") ? 1.5 : cast 1)) * cd3.baseFps, false);
         return anyHit;
     }
 

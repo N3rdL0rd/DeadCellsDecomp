@@ -313,17 +313,24 @@ class PolloPower extends Entity {
     public function dropBomb(): Void {
         var g: en.gr.ChickenGrenade = new en.gr.ChickenGrenade(this, this.pHero, this.item);
         g.init();
-        var var5: LevelMap = (this._level == null ? null : this._level.map);
+        var var5: level.LevelMap;
+        if (this._level == null) {
+            var5 = null;
+        } else {
+            var5 = this._level.map;
+        }
         var var45: Int = g.cx - this.dir * (Std.int(cast(this.baseInf.props.offsetX, Float)) : Int);
         var var51: Int = g.cy - (Std.int(cast(this.baseInf.props.offsetY, Float)) : Int);
         var var119: Bool;
         if (var45 >= 0 && var45 < var5.wid && var51 >= 0 && var51 < var5.hei) {
-            if (var5.hasCollEq(var45, var51, 225, 1)) {
+            if ((var45 >= 0 && var45 < var5.wid && var51 >= 0 && var51 < var5.hei ? var5.collisions[var45 + var51 * var5.wid] & 225 == 1 : true)) {
                 var var22: Bool;
                 if (var45 >= 0 && var45 < var5.wid && var51 >= 0 && var51 < var5.hei) {
                     if (var5.collisions[var45 + var51 * var5.wid] & 8 != 0) {
-                        if (var5.hasColl(var45, var51 + 1)) {
-                            var22 = var45 >= 0 && var45 < var5.wid && var51 - 1 >= 0 && var51 - 1 < var5.hei && var5.collisions[var45 + (var51 - 1) * var5.wid] & 512 != 0;
+                        var var85: Int = var51 + 1;
+                        if ((var45 >= 0 && var45 < var5.wid && var85 >= 0 && var85 < var5.hei ? var5.collisions[var45 + var85 * var5.wid] & 1 != 0 : true)) {
+                            var var103: Int = var51 - 1;
+                            var22 = var45 >= 0 && var45 < var5.wid && var103 >= 0 && var103 < var5.hei && var5.collisions[var45 + var103 * var5.wid] & 512 != 0;
                         } else {
                             var22 = true;
                         }
@@ -345,22 +352,33 @@ class PolloPower extends Entity {
         } else {
             g.setPosPixel((g.cx + g.xr - this.dir * cast(this.baseInf.props.offsetX, Float)) * 24.0, (g.cy + g.yr - cast(this.baseInf.props.offsetY, Float)) * 24.0);
         }
-        g.bump(-this.dir * 0.65, -0.25, null);
+        g.bump(-this.dir * 0.65, -0.25);
         var gCd: tool.Cooldown = g.cd;
-        gCd._setF(369098752, cast(this.baseInf.props.duration2, Float) * g.cd.baseFps, false);
+        var var177: Float = Math.ffloor(cast(this.baseInf.props.duration2, Float) * g.cd.baseFps * 1000.0) / 1000.0;
+        var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
+        if (get2 == null || !(var177 < get2.frames) || !false) {
+            if (var177 <= 0.0 && get2 != null) {
+                if (get2 != null) {
+                    gCd.cdList.remove(get2);
+                    get2.frames = 0.0;
+                    gCd.fastCheck.remove(get2.k);
+                }
+            } else {
+                if (get2 != null) {
+                    get2.frames = var177;
+                } else {
+                    var cdInst: tool.Cooldown.CdInst;
+                    cdInst = new tool.Cooldown.CdInst(369098752, var177);
+                    gCd.fastCheck.set(369098752, cdInst);
+                    gCd.cdList.push(cdInst);
+                }
+            }
+        }
         g.onTrigger = () -> {
-        var var9: Float;
-        var var31: String;
-        var var19: Array<Float>;
-        var var48: Float;
-        var var23: Float;
-        var var58: Float;
-        var var70: Float;
-        var var83: Float;
-        var var101: Float;
-        var var117: Float;
-        var var125: Float;
         var propsPower: Dynamic = this.baseInf.props.power;
+        var var6: libs.Rand = null;
+        var var7: Bool = false;
+        var var9: Float;
         if (propsPower == null) {
             var9 = 0.0;
         } else {
@@ -370,62 +388,48 @@ class PolloPower extends Entity {
                     var9 = cast(propsPower, Float);
                 case TBool:
                     var9 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(var16):
-                    if (var16 != hl.types.ArrayBase) {
-                        if (var16 != String) {
-                            var9 = 0.0;
+                case TClass(Array):
+                    var var19: Array<Float>;
+                    var19 = propsPower;
+                    if (var19.length == 1) {
+                        if (var7 || Cdb.NO_RANDOM) {
+                            var9 = var19[0];
                         } else {
-                            if (propsPower == null) {
-                                var31 = null;
+                            var var48: Float = var19[0];
+                            var var23: Float;
+                            if (var6 == null) {
+                                var23 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var31 = Std.string(propsPower);
+                                var var58: Float = (var6.seed * 16807.0) % 2147483647.0;
+                                var6.seed = var58;
+                                var23 = 0.9 + ((Std.int(var58) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var9 = cast(Std.parseInt("0x" + var31.substr(1, 999)), Int);
+                            var var70: Float = var48 * var23;
+                            var9 = (Type.typeof(var19[0]) == Type.ValueType.TInt ? Std.int((var70 > 0.0 ? var70 + 0.5 : (var70 < 0.0 ? var70 - 0.5 : 0.0))) : var70);
                         }
                     } else {
-                        var19 = propsPower;
-                        if (var19.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var48 = var19[0];
-                                if (null == null) {
-                                    var23 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var58 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var58;
-                                    var23 = 0.9 + ((Std.int(var58) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var70 = var48 * var23;
-                                if (Type.typeof(var19[0]) == Type.ValueType.TInt) {
-                                    var83 = Std.int((var70 > 0.0 ? var70 + 0.5 : (var70 < 0.0 ? var70 - 0.5 : 0.0)));
-                                } else {
-                                    var83 = var70;
-                                }
-                                var9 = var83;
-                            } else {
-                                var9 = var19[0];
-                            }
+                        if (var7) {
+                            var9 = (var19[0] + var19[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var9 = (var19[0] + var19[1]) * 0.5;
+                            if (var6 == null) {
+                                var var101: Float = var19[0];
+                                var var107: Float = var19[1];
+                                var9 = var101 + Math.random() * (var107 - var101);
                             } else {
-                                if (null == null) {
-                                    var101 = var19[0];
-                                    var9 = var101 + Math.random() * (var19[1] - var101);
-                                } else {
-                                    var117 = var19[0];
-                                    var125 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var125;
-                                    var9 = var117 + ((Std.int(var125) & 1073741823) : Int) % 10007 / 10007.0 * (var19[1] - var117);
-                                }
+                                var var117: Float = var19[0];
+                                var var125: Float = (var6.seed * 16807.0) % 2147483647.0;
+                                var6.seed = var125;
+                                var9 = var117 + ((Std.int(var125) & 1073741823) : Int) % 10007 / 10007.0 * (var19[1] - var117);
                             }
                         }
                     }
+                case TClass(String):
+                    var9 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                 default:
                     var9 = 0.0;
             }
         }
         g.explosion(g, var9, cast(this.baseInf.props.range, Float), cast(this.baseInf.props.bonus, Float), cast(this.baseInf.props.duration, Float) + cast(this.baseInf.props.duration2, Float) + 1.0);
-        return;
     };
         this._level.lAudio.playEventAt(this.newBombSound, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
     }
@@ -867,25 +871,29 @@ class PolloPower extends Entity {
         var pHeroController: tool.Controller.ControllerAccess = this.pHero.controller;
         var var7: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks: Array<Int> = pHeroController.getMovementSticks(null);
+        var rtAxis11_290 = 11;
+        var rtAxis13_290 = 13;
         var leftDeadZone2: Null<Float> = pHeroController.leftDeadZone;
         var var74: Float;
-        if (!pHeroController.manualLock && !pHeroController.parent.isLocked && (pHeroController.parent.exclusiveId == null || pHeroController.parent.exclusiveId == pHeroController.id) && !(Sys.time() < pHeroController.parent.suspendTimer)) {
+        if (pHeroController.manualLock || pHeroController.parent.isLocked || (pHeroController.parent.exclusiveId != null && pHeroController.parent.exclusiveId != pHeroController.id) || Sys.time() < pHeroController.parent.suspendTimer) {
+            var74 = 0.0;
+        } else {
             var parent3: tool.Controller = pHeroController.parent;
-            var var25: Int = parent3.get_bindings().primary[11];
+            var var25: Int = parent3.get_bindings().primary[rtAxis11_290];
             var var82: Bool;
-            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var25 >= 0) {
-                var82 = hxd.Key.isDown(var25);
-            } else {
+            if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var25 < 0) {
                 var82 = false;
+            } else {
+                var82 = hxd.Key.isDown(var25);
             }
             var var30: Bool;
             if (!var82) {
                 var var86: Int;
-                var86 = parent3.get_bindings().secondary[11];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var86 >= 0) {
-                    var30 = hxd.Key.isDown(var86);
-                } else {
+                var86 = parent3.get_bindings().secondary[rtAxis11_290];
+                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var86 < 0) {
                     var30 = false;
+                } else {
+                    var30 = hxd.Key.isDown(var86);
                 }
             } else {
                 var30 = true;
@@ -893,36 +901,36 @@ class PolloPower extends Entity {
             var var32: Bool;
             if (!var30) {
                 var var98: Int;
-                var98 = parent3.get_bindings().third[11];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var98 >= 0) {
-                    var32 = hxd.Key.isDown(var98);
-                } else {
+                var98 = parent3.get_bindings().third[rtAxis11_290];
+                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var98 < 0) {
                     var32 = false;
+                } else {
+                    var32 = hxd.Key.isDown(var98);
                 }
             } else {
                 var32 = true;
             }
-            if (!(!var32 && !parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11])) || parent3.padIsDown(parent3.get_bindings().padC[11])) {
+            if (!(!var32 && !parent3.padIsDown(parent3.get_bindings().padA[rtAxis11_290]) && !parent3.padIsDown(parent3.get_bindings().padB[rtAxis11_290])) || parent3.padIsDown(parent3.get_bindings().padC[rtAxis11_290])) {
                 var74 = -1.0 * var7;
             } else {
                 var parent2: tool.Controller;
                 parent2 = pHeroController.parent;
                 var var137: Int;
-                var137 = parent2.get_bindings().primary[13];
+                var137 = parent2.get_bindings().primary[rtAxis13_290];
                 var var147: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var137 >= 0) {
-                    var147 = hxd.Key.isDown(var137);
-                } else {
+                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var137 < 0) {
                     var147 = false;
+                } else {
+                    var147 = hxd.Key.isDown(var137);
                 }
                 var var35: Bool;
                 if (!var147) {
                     var var151: Int;
-                    var151 = parent2.get_bindings().secondary[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var151 >= 0) {
-                        var35 = hxd.Key.isDown(var151);
-                    } else {
+                    var151 = parent2.get_bindings().secondary[rtAxis13_290];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var151 < 0) {
                         var35 = false;
+                    } else {
+                        var35 = hxd.Key.isDown(var151);
                     }
                 } else {
                     var35 = true;
@@ -930,16 +938,16 @@ class PolloPower extends Entity {
                 var var37: Bool;
                 if (!var35) {
                     var var163: Int;
-                    var163 = parent2.get_bindings().third[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var163 >= 0) {
-                        var37 = hxd.Key.isDown(var163);
-                    } else {
+                    var163 = parent2.get_bindings().third[rtAxis13_290];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var163 < 0) {
                         var37 = false;
+                    } else {
+                        var37 = hxd.Key.isDown(var163);
                     }
                 } else {
                     var37 = true;
                 }
-                if (!(!var37 && !parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13])) || parent2.padIsDown(parent2.get_bindings().padC[13])) {
+                if (!(!var37 && !parent2.padIsDown(parent2.get_bindings().padA[rtAxis13_290]) && !parent2.padIsDown(parent2.get_bindings().padB[rtAxis13_290])) || parent2.padIsDown(parent2.get_bindings().padC[rtAxis13_290])) {
                     var74 = 1.0 * var7;
                 } else {
                     if (pHeroController.parent.gc == null) {
@@ -962,18 +970,8 @@ class PolloPower extends Entity {
                             if (parentGc.device != null) {
                                 var var215: Int;
                                 var215 = GamePad.MAPPING[var205];
-                                var var224: Float;
-                                if (var215 > -1 && var215 < parentGc.device.values.length) {
-                                    var224 = parentGc.device.values[var215];
-                                } else {
-                                    var224 = 0.0;
-                                }
-                                var var229: Float;
-                                if (var211 < 0.0) {
-                                    var229 = parentGc.deadZone;
-                                } else {
-                                    var229 = var211;
-                                }
+                                var var224: Float = (var215 > -1 && var215 < parentGc.device.values.length ? parentGc.device.values[var215] : 0.0);
+                                var var229: Float = (var211 < 0.0 ? parentGc.deadZone : var211);
                                 var230 = (-var229 < var224 && var224 < var229 ? 0.0 : var224);
                             } else {
                                 var230 = 0.0;
@@ -984,37 +982,40 @@ class PolloPower extends Entity {
                     }
                 }
             }
-        } else {
-            var74 = 0.0;
         }
         if (var74 < 0.0) {
-            if (this.onDirChange != null && this.dir != -1) {
-                this.onDirChange(-1);
+            var rtBatchDir = -1;
+            if (this.onDirChange != null && this.dir != rtBatchDir) {
+                this.onDirChange(rtBatchDir);
             }
-            this.dir = -1;
+            this.dir = rtBatchDir;
         }
         var pHeroController2: tool.Controller.ControllerAccess = this.pHero.controller;
         var var244: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks2: Array<Int> = pHeroController2.getMovementSticks(null);
+        var rtAxis11_5813 = 11;
+        var rtAxis13_5813 = 13;
         var leftDeadZone3: Null<Float> = pHeroController2.leftDeadZone;
         var var261: Float;
-        if (!pHeroController2.manualLock && !pHeroController2.parent.isLocked && (pHeroController2.parent.exclusiveId == null || pHeroController2.parent.exclusiveId == pHeroController2.id) && !(Sys.time() < pHeroController2.parent.suspendTimer)) {
+        if (pHeroController2.manualLock || pHeroController2.parent.isLocked || (pHeroController2.parent.exclusiveId != null && pHeroController2.parent.exclusiveId != pHeroController2.id) || Sys.time() < pHeroController2.parent.suspendTimer) {
+            var261 = 0.0;
+        } else {
             var parent4: tool.Controller = pHeroController2.parent;
-            var var265: Int = parent4.get_bindings().primary[11];
+            var var265: Int = parent4.get_bindings().primary[rtAxis11_5813];
             var var275: Bool;
-            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var265 >= 0) {
-                var275 = hxd.Key.isDown(var265);
-            } else {
+            if (parent4.mode & tool.Controller.ENABLE_KEY == 0 || var265 < 0) {
                 var275 = false;
+            } else {
+                var275 = hxd.Key.isDown(var265);
             }
             var var289: Bool;
             if (!var275) {
                 var var279: Int;
-                var279 = parent4.get_bindings().secondary[11];
-                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var279 >= 0) {
-                    var289 = hxd.Key.isDown(var279);
-                } else {
+                var279 = parent4.get_bindings().secondary[rtAxis11_5813];
+                if (parent4.mode & tool.Controller.ENABLE_KEY == 0 || var279 < 0) {
                     var289 = false;
+                } else {
+                    var289 = hxd.Key.isDown(var279);
                 }
             } else {
                 var289 = true;
@@ -1022,36 +1023,36 @@ class PolloPower extends Entity {
             var var303: Bool;
             if (!var289) {
                 var var293: Int;
-                var293 = parent4.get_bindings().third[11];
-                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var293 >= 0) {
-                    var303 = hxd.Key.isDown(var293);
-                } else {
+                var293 = parent4.get_bindings().third[rtAxis11_5813];
+                if (parent4.mode & tool.Controller.ENABLE_KEY == 0 || var293 < 0) {
                     var303 = false;
+                } else {
+                    var303 = hxd.Key.isDown(var293);
                 }
             } else {
                 var303 = true;
             }
-            if (!(!var303 && !parent4.padIsDown(parent4.get_bindings().padA[11]) && !parent4.padIsDown(parent4.get_bindings().padB[11])) || parent4.padIsDown(parent4.get_bindings().padC[11])) {
+            if (!(!var303 && !parent4.padIsDown(parent4.get_bindings().padA[rtAxis11_5813]) && !parent4.padIsDown(parent4.get_bindings().padB[rtAxis11_5813])) || parent4.padIsDown(parent4.get_bindings().padC[rtAxis11_5813])) {
                 var261 = -1.0 * var244;
             } else {
                 var parent5: tool.Controller;
                 parent5 = pHeroController2.parent;
                 var var335: Int;
-                var335 = parent5.get_bindings().primary[13];
+                var335 = parent5.get_bindings().primary[rtAxis13_5813];
                 var var345: Bool;
-                if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var335 >= 0) {
-                    var345 = hxd.Key.isDown(var335);
-                } else {
+                if (parent5.mode & tool.Controller.ENABLE_KEY == 0 || var335 < 0) {
                     var345 = false;
+                } else {
+                    var345 = hxd.Key.isDown(var335);
                 }
                 var var358: Bool;
                 if (!var345) {
                     var var349: Int;
-                    var349 = parent5.get_bindings().secondary[13];
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var349 >= 0) {
-                        var358 = hxd.Key.isDown(var349);
-                    } else {
+                    var349 = parent5.get_bindings().secondary[rtAxis13_5813];
+                    if (parent5.mode & tool.Controller.ENABLE_KEY == 0 || var349 < 0) {
                         var358 = false;
+                    } else {
+                        var358 = hxd.Key.isDown(var349);
                     }
                 } else {
                     var358 = true;
@@ -1059,16 +1060,16 @@ class PolloPower extends Entity {
                 var var372: Bool;
                 if (!var358) {
                     var var362: Int;
-                    var362 = parent5.get_bindings().third[13];
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var362 >= 0) {
-                        var372 = hxd.Key.isDown(var362);
-                    } else {
+                    var362 = parent5.get_bindings().third[rtAxis13_5813];
+                    if (parent5.mode & tool.Controller.ENABLE_KEY == 0 || var362 < 0) {
                         var372 = false;
+                    } else {
+                        var372 = hxd.Key.isDown(var362);
                     }
                 } else {
                     var372 = true;
                 }
-                if (!(!var372 && !parent5.padIsDown(parent5.get_bindings().padA[13]) && !parent5.padIsDown(parent5.get_bindings().padB[13])) || parent5.padIsDown(parent5.get_bindings().padC[13])) {
+                if (!(!var372 && !parent5.padIsDown(parent5.get_bindings().padA[rtAxis13_5813]) && !parent5.padIsDown(parent5.get_bindings().padB[rtAxis13_5813])) || parent5.padIsDown(parent5.get_bindings().padC[rtAxis13_5813])) {
                     var261 = 1.0 * var244;
                 } else {
                     if (pHeroController2.parent.gc == null) {
@@ -1091,18 +1092,8 @@ class PolloPower extends Entity {
                             if (parentGc2.device != null) {
                                 var var422: Int;
                                 var422 = GamePad.MAPPING[var407];
-                                var var432: Float;
-                                if (var422 > -1 && var422 < parentGc2.device.values.length) {
-                                    var432 = parentGc2.device.values[var422];
-                                } else {
-                                    var432 = 0.0;
-                                }
-                                var var437: Float;
-                                if (var414 < 0.0) {
-                                    var437 = parentGc2.deadZone;
-                                } else {
-                                    var437 = var414;
-                                }
+                                var var432: Float = (var422 > -1 && var422 < parentGc2.device.values.length ? parentGc2.device.values[var422] : 0.0);
+                                var var437: Float = (var414 < 0.0 ? parentGc2.deadZone : var414);
                                 var439 = (-var437 < var432 && var432 < var437 ? 0.0 : var432);
                             } else {
                                 var439 = 0.0;
@@ -1113,38 +1104,41 @@ class PolloPower extends Entity {
                     }
                 }
             }
-        } else {
-            var261 = 0.0;
         }
         if (var261 > 0.0) {
-            if (this.onDirChange != null && this.dir != 1) {
-                this.onDirChange(1);
+            var rtDirection = 1;
+            if (this.onDirChange != null && this.dir != rtDirection) {
+                this.onDirChange(rtDirection);
             }
-            this.dir = 1;
+            this.dir = rtDirection;
         }
         var propsSpeed: Null<Float> = this.baseInf.props.speed;
         var pHeroController3: tool.Controller.ControllerAccess = this.pHero.controller;
         var var454: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks3: Array<Int> = pHeroController3.getMovementSticks(null);
+        var rtAxis11_11467 = 11;
+        var rtAxis13_11467 = 13;
         var leftDeadZone4: Null<Float> = pHeroController3.leftDeadZone;
         var var471: Float;
-        if (!pHeroController3.manualLock && !pHeroController3.parent.isLocked && (pHeroController3.parent.exclusiveId == null || pHeroController3.parent.exclusiveId == pHeroController3.id) && !(Sys.time() < pHeroController3.parent.suspendTimer)) {
+        if (pHeroController3.manualLock || pHeroController3.parent.isLocked || (pHeroController3.parent.exclusiveId != null && pHeroController3.parent.exclusiveId != pHeroController3.id) || Sys.time() < pHeroController3.parent.suspendTimer) {
+            var471 = 0.0;
+        } else {
             var parent6: tool.Controller = pHeroController3.parent;
-            var var475: Int = parent6.get_bindings().primary[11];
+            var var475: Int = parent6.get_bindings().primary[rtAxis11_11467];
             var var485: Bool;
-            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var475 >= 0) {
-                var485 = hxd.Key.isDown(var475);
-            } else {
+            if (parent6.mode & tool.Controller.ENABLE_KEY == 0 || var475 < 0) {
                 var485 = false;
+            } else {
+                var485 = hxd.Key.isDown(var475);
             }
             var var499: Bool;
             if (!var485) {
                 var var489: Int;
-                var489 = parent6.get_bindings().secondary[11];
-                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var489 >= 0) {
-                    var499 = hxd.Key.isDown(var489);
-                } else {
+                var489 = parent6.get_bindings().secondary[rtAxis11_11467];
+                if (parent6.mode & tool.Controller.ENABLE_KEY == 0 || var489 < 0) {
                     var499 = false;
+                } else {
+                    var499 = hxd.Key.isDown(var489);
                 }
             } else {
                 var499 = true;
@@ -1152,36 +1146,36 @@ class PolloPower extends Entity {
             var var513: Bool;
             if (!var499) {
                 var var503: Int;
-                var503 = parent6.get_bindings().third[11];
-                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var503 >= 0) {
-                    var513 = hxd.Key.isDown(var503);
-                } else {
+                var503 = parent6.get_bindings().third[rtAxis11_11467];
+                if (parent6.mode & tool.Controller.ENABLE_KEY == 0 || var503 < 0) {
                     var513 = false;
+                } else {
+                    var513 = hxd.Key.isDown(var503);
                 }
             } else {
                 var513 = true;
             }
-            if (!(!var513 && !parent6.padIsDown(parent6.get_bindings().padA[11]) && !parent6.padIsDown(parent6.get_bindings().padB[11])) || parent6.padIsDown(parent6.get_bindings().padC[11])) {
+            if (!(!var513 && !parent6.padIsDown(parent6.get_bindings().padA[rtAxis11_11467]) && !parent6.padIsDown(parent6.get_bindings().padB[rtAxis11_11467])) || parent6.padIsDown(parent6.get_bindings().padC[rtAxis11_11467])) {
                 var471 = -1.0 * var454;
             } else {
                 var parent7: tool.Controller;
                 parent7 = pHeroController3.parent;
                 var var545: Int;
-                var545 = parent7.get_bindings().primary[13];
+                var545 = parent7.get_bindings().primary[rtAxis13_11467];
                 var var555: Bool;
-                if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var545 >= 0) {
-                    var555 = hxd.Key.isDown(var545);
-                } else {
+                if (parent7.mode & tool.Controller.ENABLE_KEY == 0 || var545 < 0) {
                     var555 = false;
+                } else {
+                    var555 = hxd.Key.isDown(var545);
                 }
                 var var568: Bool;
                 if (!var555) {
                     var var559: Int;
-                    var559 = parent7.get_bindings().secondary[13];
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var559 >= 0) {
-                        var568 = hxd.Key.isDown(var559);
-                    } else {
+                    var559 = parent7.get_bindings().secondary[rtAxis13_11467];
+                    if (parent7.mode & tool.Controller.ENABLE_KEY == 0 || var559 < 0) {
                         var568 = false;
+                    } else {
+                        var568 = hxd.Key.isDown(var559);
                     }
                 } else {
                     var568 = true;
@@ -1189,16 +1183,16 @@ class PolloPower extends Entity {
                 var var582: Bool;
                 if (!var568) {
                     var var572: Int;
-                    var572 = parent7.get_bindings().third[13];
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var572 >= 0) {
-                        var582 = hxd.Key.isDown(var572);
-                    } else {
+                    var572 = parent7.get_bindings().third[rtAxis13_11467];
+                    if (parent7.mode & tool.Controller.ENABLE_KEY == 0 || var572 < 0) {
                         var582 = false;
+                    } else {
+                        var582 = hxd.Key.isDown(var572);
                     }
                 } else {
                     var582 = true;
                 }
-                if (!(!var582 && !parent7.padIsDown(parent7.get_bindings().padA[13]) && !parent7.padIsDown(parent7.get_bindings().padB[13])) || parent7.padIsDown(parent7.get_bindings().padC[13])) {
+                if (!(!var582 && !parent7.padIsDown(parent7.get_bindings().padA[rtAxis13_11467]) && !parent7.padIsDown(parent7.get_bindings().padB[rtAxis13_11467])) || parent7.padIsDown(parent7.get_bindings().padC[rtAxis13_11467])) {
                     var471 = 1.0 * var454;
                 } else {
                     if (pHeroController3.parent.gc == null) {
@@ -1221,18 +1215,8 @@ class PolloPower extends Entity {
                             if (parentGc3.device != null) {
                                 var var632: Int;
                                 var632 = GamePad.MAPPING[var617];
-                                var var642: Float;
-                                if (var632 > -1 && var632 < parentGc3.device.values.length) {
-                                    var642 = parentGc3.device.values[var632];
-                                } else {
-                                    var642 = 0.0;
-                                }
-                                var var647: Float;
-                                if (var624 < 0.0) {
-                                    var647 = parentGc3.deadZone;
-                                } else {
-                                    var647 = var624;
-                                }
+                                var var642: Float = (var632 > -1 && var632 < parentGc3.device.values.length ? parentGc3.device.values[var632] : 0.0);
+                                var var647: Float = (var624 < 0.0 ? parentGc3.deadZone : var624);
                                 var649 = (-var647 < var642 && var642 < var647 ? 0.0 : var642);
                             } else {
                                 var649 = 0.0;
@@ -1243,8 +1227,6 @@ class PolloPower extends Entity {
                     }
                 }
             }
-        } else {
-            var471 = 0.0;
         }
         this.dx = cast(propsSpeed, Float) * var471;
     }

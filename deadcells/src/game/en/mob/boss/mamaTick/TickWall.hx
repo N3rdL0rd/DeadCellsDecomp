@@ -124,7 +124,7 @@ class TickWall extends en.inter.ForceField {
             var data2: spine.AnimationStateData;
             data2 = animState.data;
             var findAnimation2: spine.Animation;
-            findAnimation2 = animState.data.skeletonData.findAnimation(var15);
+            findAnimation2 = data2.skeletonData.findAnimation(var15);
             if (findAnimation2 == null) {
                 throw new spine.support.error.IllegalArgumentException("Animation not found: " + var15);
             }
@@ -134,28 +134,27 @@ class TickWall extends en.inter.ForceField {
             var var66: Bool;
             var66 = true;
             var var24: spine.AnimationState.TrackEntry;
-            if (animState.tracks.length > 0) {
-                var24 = animState.tracks[0];
+            var rtIndexvar24 = 0;
+            var rtEntry = if (animState.tracks.length > rtIndexvar24) {
+                animState.tracks[0];
             } else {
-                var tracks2: Array<spine.AnimationState.TrackEntry>;
-                tracks2 = cast animState.tracks;
-                var length2: Int;
-                length2 = tracks2.length;
-                if (length2 > 1) {
-                    tracks2.splice(1, 1 - length2);
+                var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
+                var rtSizevar24 = 1;
+                var length2: Int = tracks2.length;
+                if (length2 > rtSizevar24) {
+                    tracks2.splice(rtSizevar24, rtSizevar24 - length2);
                 } else {
-                    if (length2 < 1) {
-                        tracks2[1 - 1] = null;
+                    if (length2 < rtSizevar24) {
+                        tracks2[rtSizevar24 - 1] = null;
                     }
                 }
-                var24 = null;
-            }
+                null;
+            };
+            var24 = rtEntry;
             if (var24 != null) {
                 if (var24.nextTrackLast == -1.0) {
                     var tracks3: Array<spine.AnimationState.TrackEntry>;
                     tracks3 = cast animState.tracks;
-                    var mixingFrom2: spine.AnimationState.TrackEntry;
-                    mixingFrom2 = var24.mixingFrom;
                     tracks3[0] = var24.mixingFrom;
                     var queue2: spine.AnimationState.EventQueue;
                     queue2 = animState.queue;
@@ -178,7 +177,7 @@ class TickWall extends en.inter.ForceField {
                     var24.next = null;
                     var mixingFrom3: spine.AnimationState.TrackEntry;
                     mixingFrom3 = var24.mixingFrom;
-                    var24 = var24.mixingFrom;
+                    var24 = mixingFrom3;
                     var66 = false;
                 } else {
                     var var110: spine.AnimationState.TrackEntry;
@@ -196,7 +195,7 @@ class TickWall extends en.inter.ForceField {
             var trackEntryPool2: spine.support.utils.Pool;
             trackEntryPool2 = animState.trackEntryPool;
             var obtain2: spine.AnimationState.TrackEntry;
-            obtain2 = animState.trackEntryPool.obtain();
+            obtain2 = trackEntryPool2.obtain();
             obtain2.trackIndex = 0;
             obtain2.animation = findAnimation2;
             obtain2.loop = false;
@@ -241,9 +240,7 @@ class TickWall extends en.inter.ForceField {
                 var var40: Float;
                 var40 = defaultMix2;
                 if (get2 != null) {
-                    var length3: Int;
-                    length3 = get2.length;
-                    for (var155 in 0...length3) {
+                    for (var155 in 0...get2.length) {
                         var var41: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                         var41 = get2[var155];
                         if ((var41.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
@@ -255,26 +252,27 @@ class TickWall extends en.inter.ForceField {
                 var141 = var40;
             }
             obtain2.mixDuration = var141;
-            var var43: spine.AnimationState.TrackEntry;
-            if (animState.tracks.length > 0) {
-                var43 = animState.tracks[0];
+            var rtIndexvar43 = 0;
+            var var43:spine.AnimationState.TrackEntry;
+            var rtNext = if (animState.tracks.length > rtIndexvar43) {
+                animState.tracks[0];
             } else {
-                var tracks4: Array<spine.AnimationState.TrackEntry>;
-                tracks4 = cast animState.tracks;
-                var length4: Int;
-                length4 = tracks4.length;
-                if (length4 > 1) {
-                    tracks4.splice(1, 1 - length4);
+                var tracks4: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
+                var rtSizevar43 = 1;
+                var length4: Int = tracks4.length;
+                if (length4 > rtSizevar43) {
+                    tracks4.splice(rtSizevar43, rtSizevar43 - length4);
                 } else {
-                    if (length4 < 1) {
-                        tracks4[1 - 1] = null;
+                    if (length4 < rtSizevar43) {
+                        tracks4[rtSizevar43 - 1] = null;
                     }
                 }
-                var43 = null;
-            }
+                null;
+            };
+            var43 = rtNext;
             var tracks5: Array<spine.AnimationState.TrackEntry>;
             tracks5 = cast animState.tracks;
-            animState.tracks[0] = obtain2;
+            tracks5[0] = obtain2;
             if (var43 != null) {
                 if (var66) {
                     var queue6: spine.AnimationState.EventQueue;
@@ -285,7 +283,8 @@ class TickWall extends en.inter.ForceField {
                 obtain2.mixingFrom = var43;
                 obtain2.mixTime = 0.0;
                 if (var43.mixingFrom != null && var43.mixDuration > 0.0) {
-                    obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var43.mixTime / var43.mixDuration)));
+                    var rtRatio = var43.mixTime / var43.mixDuration;
+                    obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(rtRatio)));
                 }
                 var timelinesRotation2: Array<Float>;
                 timelinesRotation2 = var43.timelinesRotation;
@@ -295,13 +294,13 @@ class TickWall extends en.inter.ForceField {
             queue7 = animState.queue;
             var objects3: Array<Dynamic>;
             objects3 = queue7.objects;
-            queue7.objects.push(0);
+            objects3.push(0);
             var objects4: Array<Dynamic>;
             objects4 = queue7.objects;
-            queue7.objects.push(obtain2);
+            objects4.push(obtain2);
             var var214: spine.AnimationState;
             var214 = queue7.AnimationState_this;
-            queue7.AnimationState_this.animationsChanged = true;
+            var214.animationsChanged = true;
             var queue8: spine.AnimationState.EventQueue;
             queue8 = animState.queue;
             if (!queue8.drainDisabled) {
@@ -321,87 +320,89 @@ class TickWall extends en.inter.ForceField {
                     dyn2 = objects5[var222 + 1];
                     var var229: spine.AnimationState.TrackEntry;
                     var229 = dyn2;
-                    if (true) {
+                    while (true) {
                         var var233: Int;
-                        var var241: Int;
-                        var var250: Int;
-                        var var258: Int;
-                        var var268: Int;
-                        var var279: Int;
                         var var286: Int;
                         var dyn3: Dynamic;
                         var var52: spine.Event;
-                        var var292: Int;
-                        switch (var225) {
-                            case 0:
+                        if (var225 == 0) {
                                 if (var229.listener != null) {
                                     var229.listener.start(var229);
                                 }
-                                var233 = 0;
+                                var var233 = 0;
                                 while (var233 < listeners2.length) {
                                     listeners2[var233].start(var229);
                                     var233++;
                                 }
-                            case 1:
+                            break;
+                        }
+                        if (var225 == 1) {
                                 if (var229.listener != null) {
                                     var229.listener.interrupt(var229);
                                 }
-                                var241 = 0;
-                                while (var241 < listeners2.length) {
-                                    listeners2[var241].interrupt(var229);
-                                    var241++;
+                                var var233 = 0;
+                                while (var233 < listeners2.length) {
+                                    listeners2[var233].interrupt(var229);
+                                    var233++;
                                 }
-                            case 2:
+                            break;
+                        }
+                        if (var225 == 2) {
                                 if (var229.listener != null) {
                                     var229.listener.end(var229);
                                 }
-                                var250 = 0;
-                                while (var250 < listeners2.length) {
-                                    listeners2[var250].end(var229);
-                                    var250++;
+                                var var233 = 0;
+                                while (var233 < listeners2.length) {
+                                    listeners2[var233].end(var229);
+                                    var233++;
                                 }
                                 if (var229.listener != null) {
                                     var229.listener.dispose(var229);
                                 }
-                                var258 = 0;
-                                while (var258 < listeners2.length) {
-                                    listeners2[var258].dispose(var229);
-                                    var258++;
+                                var var233 = 0;
+                                while (var233 < listeners2.length) {
+                                    listeners2[var233].dispose(var229);
+                                    var233++;
                                 }
                                 queue8.AnimationState_this.trackEntryPool.free(var229);
-                            case 3:
+                            break;
+                        }
+                        if (var225 == 3) {
                                 if (var229.listener != null) {
                                     var229.listener.dispose(var229);
                                 }
-                                var268 = 0;
-                                while (var268 < listeners2.length) {
-                                    listeners2[var268].dispose(var229);
-                                    var268++;
+                                var var233 = 0;
+                                while (var233 < listeners2.length) {
+                                    listeners2[var233].dispose(var229);
+                                    var233++;
                                 }
                                 queue8.AnimationState_this.trackEntryPool.free(var229);
-                            case 4:
+                            break;
+                        }
+                        if (var225 == 4) {
                                 if (var229.listener != null) {
                                     var229.listener.complete(var229);
                                 }
-                                var279 = 0;
-                                while (var279 < listeners2.length) {
-                                    listeners2[var279].complete(var229);
-                                    var279++;
+                                var var233 = 0;
+                                while (var233 < listeners2.length) {
+                                    listeners2[var233].complete(var229);
+                                    var233++;
                                 }
-                            case 5:
-                                var286 = var222;
-                                var222++;
-                                dyn3 = objects5[var286 + 2];
+                            break;
+                        }
+                        if (var225 == 5) {
+                                dyn3 = objects5[var222++ + 2];
                                 var52 = dyn3;
                                 if (var229.listener != null) {
                                     var229.listener.event(var229, var52);
                                 }
-                                var292 = 0;
-                                while (var292 < listeners2.length) {
-                                    listeners2[var292].event(var229, var52);
-                                    var292++;
+                                var var233 = 0;
+                                while (var233 < listeners2.length) {
+                                    listeners2[var233].event(var229, var52);
+                                    var233++;
                                 }
                         }
+                        break;
                     }
                     var222 += 2;
                 }
@@ -427,7 +428,7 @@ class TickWall extends en.inter.ForceField {
             var data2: spine.AnimationStateData;
             data2 = animState.data;
             var findAnimation2: spine.Animation;
-            findAnimation2 = animState.data.skeletonData.findAnimation(var13);
+            findAnimation2 = data2.skeletonData.findAnimation(var13);
             if (findAnimation2 == null) {
                 throw new spine.support.error.IllegalArgumentException("Animation not found: " + var13);
             }
@@ -437,28 +438,27 @@ class TickWall extends en.inter.ForceField {
             var var66: Bool;
             var66 = true;
             var var22: spine.AnimationState.TrackEntry;
-            if (animState.tracks.length > 0) {
-                var22 = animState.tracks[0];
+            var rtIndexvar22 = 0;
+            var rtEntry = if (animState.tracks.length > rtIndexvar22) {
+                animState.tracks[0];
             } else {
-                var tracks2: Array<spine.AnimationState.TrackEntry>;
-                tracks2 = cast animState.tracks;
-                var length2: Int;
-                length2 = tracks2.length;
-                if (length2 > 1) {
-                    tracks2.splice(1, 1 - length2);
+                var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
+                var rtSizevar22 = 1;
+                var length2: Int = tracks2.length;
+                if (length2 > rtSizevar22) {
+                    tracks2.splice(rtSizevar22, rtSizevar22 - length2);
                 } else {
-                    if (length2 < 1) {
-                        tracks2[1 - 1] = null;
+                    if (length2 < rtSizevar22) {
+                        tracks2[rtSizevar22 - 1] = null;
                     }
                 }
-                var22 = null;
-            }
+                null;
+            };
+            var22 = rtEntry;
             if (var22 != null) {
                 if (var22.nextTrackLast == -1.0) {
                     var tracks3: Array<spine.AnimationState.TrackEntry>;
                     tracks3 = cast animState.tracks;
-                    var mixingFrom2: spine.AnimationState.TrackEntry;
-                    mixingFrom2 = var22.mixingFrom;
                     tracks3[0] = var22.mixingFrom;
                     var queue2: spine.AnimationState.EventQueue;
                     queue2 = animState.queue;
@@ -481,7 +481,7 @@ class TickWall extends en.inter.ForceField {
                     var22.next = null;
                     var mixingFrom3: spine.AnimationState.TrackEntry;
                     mixingFrom3 = var22.mixingFrom;
-                    var22 = var22.mixingFrom;
+                    var22 = mixingFrom3;
                     var66 = false;
                 } else {
                     var var108: spine.AnimationState.TrackEntry;
@@ -499,7 +499,7 @@ class TickWall extends en.inter.ForceField {
             var trackEntryPool2: spine.support.utils.Pool;
             trackEntryPool2 = animState.trackEntryPool;
             var obtain2: spine.AnimationState.TrackEntry;
-            obtain2 = animState.trackEntryPool.obtain();
+            obtain2 = trackEntryPool2.obtain();
             obtain2.trackIndex = 0;
             obtain2.animation = findAnimation2;
             obtain2.loop = false;
@@ -544,9 +544,7 @@ class TickWall extends en.inter.ForceField {
                 var var40: Float;
                 var40 = defaultMix2;
                 if (get2 != null) {
-                    var length3: Int;
-                    length3 = get2.length;
-                    for (var153 in 0...length3) {
+                    for (var153 in 0...get2.length) {
                         var var41: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                         var41 = get2[var153];
                         if ((var41.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
@@ -558,26 +556,27 @@ class TickWall extends en.inter.ForceField {
                 var139 = var40;
             }
             obtain2.mixDuration = var139;
-            var var43: spine.AnimationState.TrackEntry;
-            if (animState.tracks.length > 0) {
-                var43 = animState.tracks[0];
+            var rtIndexvar43 = 0;
+            var var43:spine.AnimationState.TrackEntry;
+            var rtNext = if (animState.tracks.length > rtIndexvar43) {
+                animState.tracks[0];
             } else {
-                var tracks4: Array<spine.AnimationState.TrackEntry>;
-                tracks4 = cast animState.tracks;
-                var length4: Int;
-                length4 = tracks4.length;
-                if (length4 > 1) {
-                    tracks4.splice(1, 1 - length4);
+                var tracks4: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
+                var rtSizevar43 = 1;
+                var length4: Int = tracks4.length;
+                if (length4 > rtSizevar43) {
+                    tracks4.splice(rtSizevar43, rtSizevar43 - length4);
                 } else {
-                    if (length4 < 1) {
-                        tracks4[1 - 1] = null;
+                    if (length4 < rtSizevar43) {
+                        tracks4[rtSizevar43 - 1] = null;
                     }
                 }
-                var43 = null;
-            }
+                null;
+            };
+            var43 = rtNext;
             var tracks5: Array<spine.AnimationState.TrackEntry>;
             tracks5 = cast animState.tracks;
-            animState.tracks[0] = obtain2;
+            tracks5[0] = obtain2;
             if (var43 != null) {
                 if (var66) {
                     var queue6: spine.AnimationState.EventQueue;
@@ -588,7 +587,8 @@ class TickWall extends en.inter.ForceField {
                 obtain2.mixingFrom = var43;
                 obtain2.mixTime = 0.0;
                 if (var43.mixingFrom != null && var43.mixDuration > 0.0) {
-                    obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var43.mixTime / var43.mixDuration)));
+                    var rtRatio = var43.mixTime / var43.mixDuration;
+                    obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(rtRatio)));
                 }
                 var timelinesRotation2: Array<Float>;
                 timelinesRotation2 = var43.timelinesRotation;
@@ -598,13 +598,13 @@ class TickWall extends en.inter.ForceField {
             queue7 = animState.queue;
             var objects3: Array<Dynamic>;
             objects3 = queue7.objects;
-            queue7.objects.push(0);
+            objects3.push(0);
             var objects4: Array<Dynamic>;
             objects4 = queue7.objects;
-            queue7.objects.push(obtain2);
+            objects4.push(obtain2);
             var var212: spine.AnimationState;
             var212 = queue7.AnimationState_this;
-            queue7.AnimationState_this.animationsChanged = true;
+            var212.animationsChanged = true;
             var queue8: spine.AnimationState.EventQueue;
             queue8 = animState.queue;
             if (!queue8.drainDisabled) {
@@ -624,87 +624,89 @@ class TickWall extends en.inter.ForceField {
                     dyn2 = objects5[var220 + 1];
                     var var227: spine.AnimationState.TrackEntry;
                     var227 = dyn2;
-                    if (true) {
+                    while (true) {
                         var var231: Int;
-                        var var239: Int;
-                        var var248: Int;
-                        var var256: Int;
-                        var var266: Int;
-                        var var277: Int;
                         var var284: Int;
                         var dyn3: Dynamic;
                         var var52: spine.Event;
-                        var var290: Int;
-                        switch (var223) {
-                            case 0:
+                        if (var223 == 0) {
                                 if (var227.listener != null) {
                                     var227.listener.start(var227);
                                 }
-                                var231 = 0;
+                                var var231 = 0;
                                 while (var231 < listeners2.length) {
                                     listeners2[var231].start(var227);
                                     var231++;
                                 }
-                            case 1:
+                            break;
+                        }
+                        if (var223 == 1) {
                                 if (var227.listener != null) {
                                     var227.listener.interrupt(var227);
                                 }
-                                var239 = 0;
-                                while (var239 < listeners2.length) {
-                                    listeners2[var239].interrupt(var227);
-                                    var239++;
+                                var var231 = 0;
+                                while (var231 < listeners2.length) {
+                                    listeners2[var231].interrupt(var227);
+                                    var231++;
                                 }
-                            case 2:
+                            break;
+                        }
+                        if (var223 == 2) {
                                 if (var227.listener != null) {
                                     var227.listener.end(var227);
                                 }
-                                var248 = 0;
-                                while (var248 < listeners2.length) {
-                                    listeners2[var248].end(var227);
-                                    var248++;
+                                var var231 = 0;
+                                while (var231 < listeners2.length) {
+                                    listeners2[var231].end(var227);
+                                    var231++;
                                 }
                                 if (var227.listener != null) {
                                     var227.listener.dispose(var227);
                                 }
-                                var256 = 0;
-                                while (var256 < listeners2.length) {
-                                    listeners2[var256].dispose(var227);
-                                    var256++;
+                                var var231 = 0;
+                                while (var231 < listeners2.length) {
+                                    listeners2[var231].dispose(var227);
+                                    var231++;
                                 }
                                 queue8.AnimationState_this.trackEntryPool.free(var227);
-                            case 3:
+                            break;
+                        }
+                        if (var223 == 3) {
                                 if (var227.listener != null) {
                                     var227.listener.dispose(var227);
                                 }
-                                var266 = 0;
-                                while (var266 < listeners2.length) {
-                                    listeners2[var266].dispose(var227);
-                                    var266++;
+                                var var231 = 0;
+                                while (var231 < listeners2.length) {
+                                    listeners2[var231].dispose(var227);
+                                    var231++;
                                 }
                                 queue8.AnimationState_this.trackEntryPool.free(var227);
-                            case 4:
+                            break;
+                        }
+                        if (var223 == 4) {
                                 if (var227.listener != null) {
                                     var227.listener.complete(var227);
                                 }
-                                var277 = 0;
-                                while (var277 < listeners2.length) {
-                                    listeners2[var277].complete(var227);
-                                    var277++;
+                                var var231 = 0;
+                                while (var231 < listeners2.length) {
+                                    listeners2[var231].complete(var227);
+                                    var231++;
                                 }
-                            case 5:
-                                var284 = var220;
-                                var220++;
-                                dyn3 = objects5[var284 + 2];
+                            break;
+                        }
+                        if (var223 == 5) {
+                                dyn3 = objects5[var220++ + 2];
                                 var52 = dyn3;
                                 if (var227.listener != null) {
                                     var227.listener.event(var227, var52);
                                 }
-                                var290 = 0;
-                                while (var290 < listeners2.length) {
-                                    listeners2[var290].event(var227, var52);
-                                    var290++;
+                                var var231 = 0;
+                                while (var231 < listeners2.length) {
+                                    listeners2[var231].event(var227, var52);
+                                    var231++;
                                 }
                         }
+                        break;
                     }
                     var220 += 2;
                 }

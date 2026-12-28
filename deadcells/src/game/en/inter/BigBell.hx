@@ -147,11 +147,14 @@ class BigBell extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.ball, "MainBackProps");
         super.initSprite(this._level.slib, "bigBell", 0.5, cast 0, Const.DP_ROOM_BACK, true, 0.76, this._level.norm);
         var spr2: HSprite = this.spr;
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var groupName2: String = spr2.groupName;
-            var var32: ((Int) -> Int) = (null == null ? Std.random : null);
+        var chooseFrame:Int->Int = null;
+            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+            var overrideLib:SpriteLib = null;
+                var groupName2: String = spr2.groupName;
+            var var32: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
             var lib2: SpriteLib = spr2.lib;
-            if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
+            var firstFrame:Int = 0;
+                if (groupName2 == null || firstFrame < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= firstFrame) {
                 throw "Unknown group " + groupName2;
             }
             var var92: LibGroup;
@@ -161,7 +164,7 @@ class BigBell extends en.Interactive {
                 var92 = lib2.groups.get(groupName2);
             }
             var var97: Int = (var32 == null ? Std.random : var32)(var92.frames.length);
-                        spr2.set(null, groupName2, var97);
+                        spr2.set(overrideLib, groupName2, var97);
         }
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackProps");

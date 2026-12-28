@@ -4229,65 +4229,55 @@ class NewItemDesc extends h2d.Layers {
         var var121: Float;
         var v: Float = 0.0;
         if (this.ii.hasTag("NoTierScaling")) {
+            var var7: libs.Rand = null;
+            var var30: Bool = false;
             if (_value == null) {
                 v = 0.0;
             } else {
+                var typeof2: Type.ValueType;
                 typeof2 = Type.typeof(_value);
                 switch (typeof2) {
                     case TInt, TFloat:
                         v = cast(_value, Float);
                     case TBool:
                         v = (cast(_value, Bool) == true ? 1.0 : 0.0);
-                    case TClass(kind2):
-                        if (kind2 != hl.types.ArrayBase) {
-                            if (kind2 != String) {
-                                v = 0.0;
+                    case TClass(Array):
+                        var var18: Array<Float>;
+                        var18 = _value;
+                        if (var18.length == 1) {
+                            if (var30 || Cdb.NO_RANDOM) {
+                                v = var18[0];
                             } else {
-                                if (_value == null) {
-                                    var29 = null;
+                                var var44: Float = var18[0];
+                                var var22: Float;
+                                if (var7 == null) {
+                                    var22 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var29 = Std.string(_value);
+                                    var var54: Float = (var7.seed * 16807.0) % 2147483647.0;
+                                    var7.seed = var54;
+                                    var22 = 0.9 + ((Std.int(var54) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                v = cast(Std.parseInt("0x" + var29.substr(1, 999)), Int);
+                                var var66: Float = var44 * var22;
+                                v = (Type.typeof(var18[0]) == Type.ValueType.TInt ? Std.int((var66 > 0.0 ? var66 + 0.5 : (var66 < 0.0 ? var66 - 0.5 : 0.0))) : var66);
                             }
                         } else {
-                            var18 = _value;
-                            if (var18.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var44 = var18[0];
-                                    if (null == null) {
-                                        var22 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var54 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var54;
-                                        var22 = 0.9 + ((Std.int(var54) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var66 = var44 * var22;
-                                    if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                        var79 = Std.int((var66 > 0.0 ? var66 + 0.5 : (var66 < 0.0 ? var66 - 0.5 : 0.0)));
-                                    } else {
-                                        var79 = var66;
-                                    }
-                                    v = var79;
-                                } else {
-                                    v = var18[0];
-                                }
+                            if (var30) {
+                                v = (var18[0] + var18[1]) * 0.5;
                             } else {
-                                if (false) {
-                                    v = (var18[0] + var18[1]) * 0.5;
+                                if (var7 == null) {
+                                    var var97: Float = var18[0];
+                                    var var103: Float = var18[1];
+                                    v = var97 + Math.random() * (var103 - var97);
                                 } else {
-                                    if (null == null) {
-                                        var97 = var18[0];
-                                        v = var97 + Math.random() * (var18[1] - var97);
-                                    } else {
-                                        var113 = var18[0];
-                                        var121 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var121;
-                                        v = var113 + ((Std.int(var121) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var113);
-                                    }
+                                    var var113: Float = var18[0];
+                                    var var121: Float = (var7.seed * 16807.0) % 2147483647.0;
+                                    var7.seed = var121;
+                                    v = var113 + ((Std.int(var121) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var113);
                                 }
                             }
                         }
+                    case TClass(String):
+                        v = cast(Std.parseInt("0x" + (_value == null ? null : Std.string(_value)).substr(1, 999)), Int);
                     default:
                         v = 0.0;
                 }

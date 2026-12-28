@@ -280,55 +280,32 @@ class FlyZombie extends en.Mob {
             var brutalityTier2: Int = this.brutalityTier;
             var var41: en.mob.FlyZombie = this;
             var survivalTier2: Int = var41.survivalTier;
-            var var42: Int = brutalityTier2 + var41.survivalTier;
+            var var42: Int = brutalityTier2 + survivalTier2;
             var var43: en.mob.FlyZombie = this;
             var tacticTier2: Int = var43.tacticTier;
-            var var46: Float = (var42 + var43.tacticTier) / 3.0;
+            var var46: Float = (var42 + tacticTier2) / 3.0;
             var var47: Int = Std.int(var46);
             var brutalityTier3: Int = this.brutalityTier;
             var var50: en.mob.FlyZombie = this;
             var survivalTier3: Int = var50.survivalTier;
-            var var51: Int = brutalityTier3 + var50.survivalTier;
+            var var51: Int = brutalityTier3 + survivalTier3;
             var var52: en.mob.FlyZombie = this;
             var tacticTier3: Int = var52.tacticTier;
-            var var21: Int = Std.int((var51 + var52.tacticTier) / 3.0);
-            var e: en.mob.S_ZombieFly = new en.mob.S_ZombieFly(var12, cx2, cy2, var47, var21);
+            var var21 = (var51 + tacticTier3) / 3.0;
+            var e: en.mob.S_ZombieFly = new en.mob.S_ZombieFly(var12, cx2, cy2, var47, Std.int(var21));
             e.init();
             e.parent = this;
             e.angle = 0.0;
             var var59: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = inf1;
             var radius2: Float = var59.radius;
-            e.distance = var59.radius * 24.0;
+            e.distance = radius2 * 24.0;
             var var62: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = inf1;
             var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; } = var62.props;
-            e.angSpeedFctr = cast(var62.props.speed, Float);
+            e.angSpeedFctr = cast(props2.speed, Float);
             e.setAffectS(5, 0.4);
             var eCd: tool.Cooldown = e.cd;
-            var eCd2: tool.Cooldown = e.cd;
-            var var71: Float = Math.ffloor(0.4 * e.cd.baseFps * 1000.0);
-            var var73: Float = var71 / 1000.0;
-            var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst> = eCd.fastCheck;
-            var get2: Dynamic = eCd.fastCheck.get(377487360);
-            var var31: tool.Cooldown.CdInst = get2;
-            if (var31 == null || !(var73 < var31.frames) || !false) {
-                if (var73 <= 0.0 && var31 != null) {
-                    if (var31 != null) {
-                        eCd.cdList.remove(var31);
-                        var31.frames = 0.0;
-                        eCd.fastCheck.remove(var31.k);
-                    }
-                } else {
-                    if (var31 != null) {
-                        var31.frames = var73;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(377487360, var73);
-                        eCd.fastCheck.set(377487360, cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            eCd._setF(377487360, 0.4 * e.cd.baseFps, false);
             var var88: en.mob.FlyZombie = this;
-            var children2: Array<Dynamic> = var88.children;
             var88.children.push(e);
             if (this.aTarget != null) {
                 e.setNemesisTarget(this.aTarget);
@@ -345,26 +322,22 @@ class FlyZombie extends en.Mob {
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("rush");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.range, Int), 2.0, inf2.props.distance, null, null);
-        var toX: Array<Int> = [0];
+        var toX: Int = 0;
         atk2.canUse = () -> this.children.length > 0;
         atk2.dynOnChargeStart = () -> {
         var distMax: Int = Std.int(cast(inf2.props.distance, Float)) + cast(inf2.props.range, Int);
         var var28: Int = this.cx - this.aTarget.cx;
         var distToTarget: Int = (var28 < 0 ? -var28 : var28);
-        var var14: Array<Int> = toX;
-        var var15: Int = (distMax < distToTarget ? distMax : distToTarget);
-        var14[0] = var15;
-        this._level.fx.linePreviewFaded((this.cx + this.xr) * 24.0 + this.dir * 0.3 * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, this.dir * toX[0] * 24, 0.3, 14540253, null);
+        toX = (distMax < distToTarget ? distMax : distToTarget);
+        this._level.fx.linePreviewFaded((this.cx + this.xr) * 24.0 + this.dir * 0.3 * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, this.dir * toX * 24, 0.3, 14540253, null);
         return;
     };
         atk2.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.CdInst;
-        this.cd._setS(1700790272, 99999.0, false);
+        this.cd._setF(1700790272, 99999.0 * this.cd.baseFps, false);
         this.spr.get_anim().setStateAnimSpeed("walk", cast(inf2.props.speed, Float));
         var move2: tool.AutoMove = this.move;
-        var var56: Int = this.cx + toX[0] * this.dir;
-        var var57: en.mob.FlyZombie = this;
-        move2.goto(var56, var57.cy);
+        move2.goto(this.cx + toX * this.dir, this.cy);
         return;
     };
     }

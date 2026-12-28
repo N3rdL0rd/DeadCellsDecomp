@@ -23,7 +23,7 @@ class CombinedTickScythe extends tool.Cooldown.Weapon {
         this.lastWeap = var1;
         var var19: Int = (this.combo : Int) % 3;
         this.lastWeap.set_cycle((var19 < 0 ? 0 : (var19 > 1 ? 1 : var19)));
-        if (this.owner.weaponsManager.canUseWeapon(this.lastWeap, this.owner, this.item.posID, true, null) && this.lastWeap.tryToUse()) {
+        if (this.owner.weaponsManager.canUseWeapon(this.lastWeap, this.owner, this.item.posID, (null : Null<Int>)) && this.lastWeap.tryToUse()) {
             var speed: Float = this.owner.weaponsManager.getWeaponAttackSpeed(this.lastWeap);
             this.owner.weaponsManager.onWeaponUse(this.lastWeap, this.item.posID);
             this.lastWeap.prepare(speed);

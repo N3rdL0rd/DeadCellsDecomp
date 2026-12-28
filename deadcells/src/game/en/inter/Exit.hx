@@ -287,28 +287,8 @@ class Exit extends en.Interactive {
                     var var56: LevelMap;
                     var var58: Int;
                     var var59: Int;
-                    if (var30.hasColl(byCx, var32)) {
-                        var byYr: Float;
-                        byYr = by.yr;
-                        var var10: LevelMap = (by._level == null ? null : by._level.map);
-                        var groundYr: Float;
-                        groundYr = var10.getGroundYr(by.cx, by.cy, by.xr, by.yr);
-                        if (byYr >= groundYr && by.dy == 0.0) {
-                            var20 = true;
-                        } else {
-                            if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                                if (by._level == null) {
-                                    var56 = null;
-                                } else {
-                                    var56 = by._level.map;
-                                }
-                                var58 = by.cx;
-                                var59 = by.cy;
-                                var20 = var58 >= 0 && var58 < var56.wid && var59 >= 0 && var59 < var56.hei && var56.collisions[var58 + var59 * var56.wid] & 512 != 0;
-                            } else {
-                                var20 = false;
-                            }
-                        }
+                    if ((var30.hasColl(byCx, var32)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                        var20 = true;
                     } else {
                         if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
                             if (by._level == null) {

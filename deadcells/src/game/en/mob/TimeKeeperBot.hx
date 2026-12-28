@@ -847,105 +847,42 @@ class TimeKeeperBot extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var var12: Bool;
-        var var20: Bool;
         var var17: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
         var detected: Bool;
-        var var108: Int;
-        var var120: Int;
-        var var129: Int;
-        var var140: Int;
-        var var141: Int;
-        var var33: Int;
-        var var34: Int;
-        var var35: Int;
         var var143: LevelMap;
         var var23: LevelMap;
-        var var41: Bool;
         var var229: LevelMap;
-        var var231: Int;
-        var var234: Int;
-        var var44: Bool;
         var var45: SpotFlags;
         var var239: Int;
         var var245: LevelMap;
         var var39: LevelMap;
-        var var48: Bool;
         var var336: LevelMap;
-        var var338: Int;
-        var var341: Int;
-        var var49: Bool;
         var var346: SpotFlags;
         var var350: Int;
-        var var355: Bool;
-        var var358: Int;
-        var var359: Int;
-        var var361: Int;
-        var var363: Int;
-        var var364: Bool;
-        var var365: Int;
-        var var366: Int;
-        var var367: Int;
         var var368: Int;
-        var var370: Int;
-        var var374: Int;
-        var var53: Int;
-        var var54: Int;
-        var var375: Bool;
         var var56: Int;
         var var378: LevelMap;
         var wid2: Int;
         var var397: Bool;
         var wid3: Int;
         var var411: LevelMap;
-        var var62: Bool;
         var var465: LevelMap;
-        var var467: Int;
         var wid4: Int;
-        var var470: Int;
-        var var64: Bool;
         var var475: SpotFlags;
         var var479: Int;
-        var var485: Int;
         var var491: Int;
         var var494: LevelMap;
         var wid5: Int;
         var var516: Bool;
         var wid6: Int;
         var var530: LevelMap;
-        var var585: Bool;
         var var587: LevelMap;
-        var var589: Int;
         var wid7: Int;
-        var var592: Int;
-        var var595: Bool;
         var var598: SpotFlags;
         var var602: Int;
-        var var608: Int;
-        var var612: Int;
-        var var613: Int;
-        var var614: Int;
-        var var615: Int;
-        var var65: ((Int, Int) -> Bool);
-        var var619: Int;
-        var var620: Int;
-        var var622: Int;
-        var var624: Int;
-        var var625: Bool;
-        var var626: Int;
-        var var627: Int;
-        var var628: Int;
         var var629: Int;
-        var var633: Int;
-        var var637: Int;
-        var var638: Int;
-        var var639: Int;
-        var var640: Bool;
         var var643: Int;
-        var var647: Int;
         var var653: Int;
-        var var657: Int;
         var d: Float = (super.isFacing(e) ? this.dashInf.radius : 0.0);
         if (e.get_pf() == super.get_pf()) {
             var var70: Float = e.cx + e.xr - (this.cx + this.xr);
@@ -954,73 +891,52 @@ class TimeKeeperBot extends en.Mob {
             var12 = false;
         }
         if (var12) {
-            if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                var20 = false;
-            } else {
+            var rtFlag0:Bool = false;
+            var rtLimit0:Null<Int> = null;
+            var rtOwner0:Entity = this;
+            var var20: Bool;
+            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 if (this._level == null) {
                     var17 = null;
                 } else {
                     var17 = this._level.map;
                 }
-                eCx = e.cx;
-                eCy = e.cy;
+                var eCx: Int = e.cx;
+                var eCy: Int = e.cy;
                 var20 = var17.hasColl(eCx, eCy);
+            } else {
+                var20 = false;
             }
             if (var20) {
-                detected = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
+                detected = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
-                var108 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var120 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var129 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var140 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
-                if (null != null) {
-                    var141 = var108;
-                    var33 = var120;
-                    var34 = var129;
-                    var35 = var140;
-                    if (this._level == null) {
+                var var108: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var120: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var129: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var var140: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                if (rtLimit0 != null) {
+                    var var141: Int = var108;
+                    var var33: Int = var120;
+                    var var34: Int = var129;
+                    var var35: Int = var140;
+                    if ((this : Entity)._level == null) {
                         var143 = null;
                     } else {
-                        var143 = this._level.map;
+                        var143 = (this : Entity)._level.map;
                     }
-                    if (var108 >= 0 && var108 < var143.wid && var120 >= 0 && var120 < var143.hei) {
-                        if (var143.hasColl(var108, var120) && var143.collisions[var108 + var120 * var143.wid] & 4 == 0) {
-                            if (false) {
-                                if (this._level == null) {
-                                    var23 = null;
-                                } else {
-                                    var23 = this._level.map;
-                                }
-                                if (var108 >= 0 && var108 < var23.wid && var120 >= 0 && var120 < var23.hei) {
-                                    if (var23.collisions[var108 + var120 * var23.wid] & 8 != 0) {
-                                        if (var23.hasColl(var108, var120 + 1)) {
-                                            var41 = var108 >= 0 && var108 < var23.wid && var120 - 1 >= 0 && var120 - 1 < var23.hei && var23.collisions[var108 + (var120 - 1) * var23.wid] & 512 != 0;
-                                        } else {
-                                            var41 = true;
-                                        }
-                                    } else {
-                                        var41 = false;
-                                    }
-                                } else {
-                                    var41 = false;
-                                }
-                            } else {
-                                var41 = false;
-                            }
-                        } else {
-                            var41 = true;
-                        }
-                    } else {
-                        if (false) {
-                            if (this._level == null) {
+                    var var41: Bool;
+                    if (!(var108 >= 0 && var108 < var143.wid && var120 >= 0 && var120 < var143.hei) || var143.hasColl(var108, var120) && var143.collisions[var108 + var120 * var143.wid] & 4 == 0) {
+                        if (rtFlag0) {
+                            if ((this : Entity)._level == null) {
                                 var23 = null;
                             } else {
-                                var23 = this._level.map;
+                                var23 = (this : Entity)._level.map;
                             }
                             if (var108 >= 0 && var108 < var23.wid && var120 >= 0 && var120 < var23.hei) {
                                 if (var23.collisions[var108 + var120 * var23.wid] & 8 != 0) {
                                     if (var23.hasColl(var108, var120 + 1)) {
-                                        var41 = var108 >= 0 && var108 < var23.wid && var120 - 1 >= 0 && var120 - 1 < var23.hei && var23.collisions[var108 + (var120 - 1) * var23.wid] & 512 != 0;
+                                        var rtIndex = var120 - 1;
+                                        var41 = var108 >= 0 && var108 < var23.wid && rtIndex >= 0 && rtIndex < var23.hei && var23.collisions[var108 + (rtIndex) * var23.wid] & 512 != 0;
                                     } else {
                                         var41 = true;
                                     }
@@ -1033,15 +949,18 @@ class TimeKeeperBot extends en.Mob {
                         } else {
                             var41 = false;
                         }
+                    } else {
+                        var41 = true;
                     }
+                    var var44: Bool;
                     if (!var41) {
-                        if (this._level == null) {
+                        if ((this : Entity)._level == null) {
                             var229 = null;
                         } else {
-                            var229 = this._level.map;
+                            var229 = (this : Entity)._level.map;
                         }
-                        var231 = cast(null, Int);
-                        var234 = var108 + var120 * var229.wid;
+                        var var231: Int = cast(rtLimit0, Int);
+                        var var234: Int = var108 + var120 * var229.wid;
                         if (var234 >= var229.fastSpots.length) {
                             var44 = false;
                         } else {
@@ -1051,50 +970,26 @@ class TimeKeeperBot extends en.Mob {
                     } else {
                         var44 = true;
                     }
+                    var var355: Bool;
                     if (var44) {
-                        if (this._level == null) {
+                        if ((this : Entity)._level == null) {
                             var245 = null;
                         } else {
-                            var245 = this._level.map;
+                            var245 = (this : Entity)._level.map;
                         }
-                        if (var129 >= 0 && var129 < var245.wid && var140 >= 0 && var140 < var245.hei) {
-                            if (var245.hasColl(var129, var140) && var245.collisions[var129 + var140 * var245.wid] & 4 == 0) {
-                                if (false) {
-                                    if (this._level == null) {
-                                        var39 = null;
-                                    } else {
-                                        var39 = this._level.map;
-                                    }
-                                    if (var129 >= 0 && var129 < var39.wid && var140 >= 0 && var140 < var39.hei) {
-                                        if (var39.collisions[var129 + var140 * var39.wid] & 8 != 0) {
-                                            if (var39.hasColl(var129, var140 + 1)) {
-                                                var48 = var129 >= 0 && var129 < var39.wid && var140 - 1 >= 0 && var140 - 1 < var39.hei && var39.collisions[var129 + (var140 - 1) * var39.wid] & 512 != 0;
-                                            } else {
-                                                var48 = true;
-                                            }
-                                        } else {
-                                            var48 = false;
-                                        }
-                                    } else {
-                                        var48 = false;
-                                    }
-                                } else {
-                                    var48 = false;
-                                }
-                            } else {
-                                var48 = true;
-                            }
-                        } else {
-                            if (false) {
-                                if (this._level == null) {
+                        var var48: Bool;
+                        if (!(var129 >= 0 && var129 < var245.wid && var140 >= 0 && var140 < var245.hei) || var245.hasColl(var129, var140) && var245.collisions[var129 + var140 * var245.wid] & 4 == 0) {
+                            if (rtFlag0) {
+                                if ((this : Entity)._level == null) {
                                     var39 = null;
                                 } else {
-                                    var39 = this._level.map;
+                                    var39 = (this : Entity)._level.map;
                                 }
                                 if (var129 >= 0 && var129 < var39.wid && var140 >= 0 && var140 < var39.hei) {
                                     if (var39.collisions[var129 + var140 * var39.wid] & 8 != 0) {
                                         if (var39.hasColl(var129, var140 + 1)) {
-                                            var48 = var129 >= 0 && var129 < var39.wid && var140 - 1 >= 0 && var140 - 1 < var39.hei && var39.collisions[var129 + (var140 - 1) * var39.wid] & 512 != 0;
+                                            var rtIndex = var140 - 1;
+                                            var48 = var129 >= 0 && var129 < var39.wid && rtIndex >= 0 && rtIndex < var39.hei && var39.collisions[var129 + (rtIndex) * var39.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
                                         }
@@ -1107,15 +1002,18 @@ class TimeKeeperBot extends en.Mob {
                             } else {
                                 var48 = false;
                             }
+                        } else {
+                            var48 = true;
                         }
+                        var var49: Bool;
                         if (!var48) {
-                            if (this._level == null) {
+                            if ((this : Entity)._level == null) {
                                 var336 = null;
                             } else {
-                                var336 = this._level.map;
+                                var336 = (this : Entity)._level.map;
                             }
-                            var338 = cast(null, Int);
-                            var341 = var129 + var140 * var336.wid;
+                            var var338: Int = cast(rtLimit0, Int);
+                            var var341: Int = var129 + var140 * var336.wid;
                             if (var341 >= var336.fastSpots.length) {
                                 var49 = false;
                             } else {
@@ -1132,90 +1030,53 @@ class TimeKeeperBot extends en.Mob {
                     if (var355) {
                         detected = false;
                     } else {
-                        var358 = var140 - var120;
-                        var359 = var129 - var108;
-                        var361 = (var358 < 0 ? -var358 : var358);
-                        var363 = (var359 < 0 ? -var359 : var359);
-                        var364 = var361 > var363;
-                        if (var361 > var363) {
+                        var var358: Int = var140 - var120;
+                        var var359: Int = var129 - var108;
+                        var var361: Int = (var358 < 0 ? -var358 : var358);
+                        var var363: Int = (var359 < 0 ? -var359 : var359);
+                        var var364: Bool = var361 > var363;
+                        if (var364) {
                             var141 = var120;
                             var33 = var108;
                             var34 = var140;
                             var35 = var129;
                         }
                         if (var34 < var141) {
-                            var365 = var141;
+                            var var365: Int = var141;
                             var141 = var34;
                             var34 = var365;
-                            var366 = var33;
+                            var var366: Int = var33;
                             var33 = var35;
                             var35 = var366;
                         }
-                        var367 = var34 - var141;
-                        var368 = var35 - var33;
+                        var var367: Int = var34 - var141;
+                        var var368: Int = var35 - var33;
                         var var370T: Int = (var368 < 0 ? -var368 : var368);
-                        var370 = Math.floor(var370T);
-                        var374 = Math.floor(var367 / 2.0);
-                        var53 = var33;
-                        var54 = (var33 < var35 ? 1 : -1);
-                        var375 = true;
+                        var var370: Int = Math.floor(var370T);
+                        var var374: Int = Math.floor(var367 / 2.0);
+                        var var53: Int = var33;
+                        var var54: Int = (var33 < var35 ? 1 : -1);
+                        var var375: Bool = true;
                         if (var364) {
-                            var56 = var34 + 1;
-                            for (var376 in var141...var56) {
-                                if (this._level == null) {
+                            for (var376 in var141...(var34 + 1)) {
+                                if (rtOwner0._level == null) {
                                     var378 = null;
                                 } else {
-                                    var378 = this._level.map;
+                                    var378 = rtOwner0._level.map;
                                 }
-                                if (var53 >= 0 && var53 < var378.wid && var376 >= 0 && var376 < var378.hei) {
-                                    if (var53 >= 0 && var53 < var378.wid && var376 >= 0 && var376 < var378.hei) {
-                                        wid2 = var378.wid;
-                                        var397 = var378.collisions[var53 + var376 * var378.wid] & 1 != 0;
-                                    } else {
-                                        var397 = true;
-                                    }
-                                    if (var397) {
-                                        wid3 = var378.wid;
-                                        if (var378.collisions[var53 + var376 * var378.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var411 = null;
-                                                } else {
-                                                    var411 = this._level.map;
-                                                }
-                                                if (var53 >= 0 && var53 < var411.wid && var376 >= 0 && var376 < var411.hei) {
-                                                    if (var411.collisions[var53 + var376 * var411.wid] & 8 != 0) {
-                                                        if (var411.hasColl(var53, var376 + 1)) {
-                                                            var62 = var53 >= 0 && var53 < var411.wid && var376 - 1 >= 0 && var376 - 1 < var411.hei && var411.collisions[var53 + (var376 - 1) * var411.wid] & 512 != 0;
-                                                        } else {
-                                                            var62 = true;
-                                                        }
-                                                    } else {
-                                                        var62 = false;
-                                                    }
-                                                } else {
-                                                    var62 = false;
-                                                }
-                                            } else {
-                                                var62 = false;
-                                            }
-                                        } else {
-                                            var62 = true;
-                                        }
-                                    } else {
-                                        var62 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                var var62: Bool;
+                                if (!(var53 >= 0 && var53 < var378.wid && var376 >= 0 && var376 < var378.hei) || (var53 >= 0 && var53 < var378.wid && var376 >= 0 && var376 < var378.hei ? var378.collisions[var53 + var376 * var378.wid] & 1 != 0 : true) && var378.collisions[var53 + var376 * var378.wid] & 4 == 0) {
+                                    if (rtFlag0) {
+                                        if (rtOwner0._level == null) {
                                             var411 = null;
                                         } else {
-                                            var411 = this._level.map;
+                                            var411 = rtOwner0._level.map;
                                         }
                                         if (var53 >= 0 && var53 < var411.wid && var376 >= 0 && var376 < var411.hei) {
                                             if (var411.collisions[var53 + var376 * var411.wid] & 8 != 0) {
                                                 if (var411.hasColl(var53, var376 + 1)) {
-                                                    var62 = var53 >= 0 && var53 < var411.wid && var376 - 1 >= 0 && var376 - 1 < var411.hei && var411.collisions[var53 + (var376 - 1) * var411.wid] & 512 != 0;
+                                                    var rtIndex = var376 - 1;
+                                                    var62 = var53 >= 0 && var53 < var411.wid && rtIndex >= 0 && rtIndex < var411.hei && var411.collisions[var53 + (rtIndex) * var411.wid] & 512 != 0;
                                                 } else {
                                                     var62 = true;
                                                 }
@@ -1228,16 +1089,18 @@ class TimeKeeperBot extends en.Mob {
                                     } else {
                                         var62 = false;
                                     }
+                                } else {
+                                    var62 = true;
                                 }
+                                var var64: Bool;
                                 if (!var62) {
-                                    if (this._level == null) {
+                                    if (rtOwner0._level == null) {
                                         var465 = null;
                                     } else {
-                                        var465 = this._level.map;
+                                        var465 = rtOwner0._level.map;
                                     }
-                                    var467 = cast(null, Int);
-                                    wid4 = var465.wid;
-                                    var470 = var53 + var376 * var465.wid;
+                                    var var467: Int = cast(rtLimit0, Int);
+                                    var var470: Int = var53 + var376 * var465.wid;
                                     if (var470 >= var465.fastSpots.length) {
                                         var64 = false;
                                     } else {
@@ -1251,7 +1114,7 @@ class TimeKeeperBot extends en.Mob {
                                     var375 = false;
                                     break;
                                 }
-                                var485 = var374 - var370;
+                                var var485: Int = var374 - var370;
                                 var374 = var485;
                                 if (var485 < 0) {
                                     var53 += var54;
@@ -1259,62 +1122,25 @@ class TimeKeeperBot extends en.Mob {
                                 }
                             }
                         } else {
-                            var491 = var34 + 1;
-                            for (var492 in var141...var491) {
-                                if (this._level == null) {
+                            for (var492 in var141...(var34 + 1)) {
+                                if (rtOwner0._level == null) {
                                     var494 = null;
                                 } else {
-                                    var494 = this._level.map;
+                                    var494 = rtOwner0._level.map;
                                 }
-                                if (var492 >= 0 && var492 < var494.wid && var53 >= 0 && var53 < var494.hei) {
-                                    if (var492 >= 0 && var492 < var494.wid && var53 >= 0 && var53 < var494.hei) {
-                                        wid5 = var494.wid;
-                                        var516 = var494.collisions[var492 + var53 * var494.wid] & 1 != 0;
-                                    } else {
-                                        var516 = true;
-                                    }
-                                    if (var516) {
-                                        wid6 = var494.wid;
-                                        if (var494.collisions[var492 + var53 * var494.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var530 = null;
-                                                } else {
-                                                    var530 = this._level.map;
-                                                }
-                                                if (var492 >= 0 && var492 < var530.wid && var53 >= 0 && var53 < var530.hei) {
-                                                    if (var530.collisions[var492 + var53 * var530.wid] & 8 != 0) {
-                                                        if (var530.hasColl(var492, var53 + 1)) {
-                                                            var585 = var492 >= 0 && var492 < var530.wid && var53 - 1 >= 0 && var53 - 1 < var530.hei && var530.collisions[var492 + (var53 - 1) * var530.wid] & 512 != 0;
-                                                        } else {
-                                                            var585 = true;
-                                                        }
-                                                    } else {
-                                                        var585 = false;
-                                                    }
-                                                } else {
-                                                    var585 = false;
-                                                }
-                                            } else {
-                                                var585 = false;
-                                            }
-                                        } else {
-                                            var585 = true;
-                                        }
-                                    } else {
-                                        var585 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                var var585: Bool;
+                                if (!(var492 >= 0 && var492 < var494.wid && var53 >= 0 && var53 < var494.hei) || (var492 >= 0 && var492 < var494.wid && var53 >= 0 && var53 < var494.hei ? var494.collisions[var492 + var53 * var494.wid] & 1 != 0 : true) && var494.collisions[var492 + var53 * var494.wid] & 4 == 0) {
+                                    if (rtFlag0) {
+                                        if (rtOwner0._level == null) {
                                             var530 = null;
                                         } else {
-                                            var530 = this._level.map;
+                                            var530 = rtOwner0._level.map;
                                         }
                                         if (var492 >= 0 && var492 < var530.wid && var53 >= 0 && var53 < var530.hei) {
                                             if (var530.collisions[var492 + var53 * var530.wid] & 8 != 0) {
                                                 if (var530.hasColl(var492, var53 + 1)) {
-                                                    var585 = var492 >= 0 && var492 < var530.wid && var53 - 1 >= 0 && var53 - 1 < var530.hei && var530.collisions[var492 + (var53 - 1) * var530.wid] & 512 != 0;
+                                                    var rtIndex = var53 - 1;
+                                                    var585 = var492 >= 0 && var492 < var530.wid && rtIndex >= 0 && rtIndex < var530.hei && var530.collisions[var492 + (rtIndex) * var530.wid] & 512 != 0;
                                                 } else {
                                                     var585 = true;
                                                 }
@@ -1327,16 +1153,18 @@ class TimeKeeperBot extends en.Mob {
                                     } else {
                                         var585 = false;
                                     }
+                                } else {
+                                    var585 = true;
                                 }
+                                var var595: Bool;
                                 if (!var585) {
-                                    if (this._level == null) {
+                                    if (rtOwner0._level == null) {
                                         var587 = null;
                                     } else {
-                                        var587 = this._level.map;
+                                        var587 = rtOwner0._level.map;
                                     }
-                                    var589 = cast(null, Int);
-                                    wid7 = var587.wid;
-                                    var592 = var492 + var53 * var587.wid;
+                                    var var589: Int = cast(rtLimit0, Int);
+                                    var var592: Int = var492 + var53 * var587.wid;
                                     if (var592 >= var587.fastSpots.length) {
                                         var595 = false;
                                     } else {
@@ -1350,7 +1178,7 @@ class TimeKeeperBot extends en.Mob {
                                     var375 = false;
                                     break;
                                 }
-                                var608 = var374 - var370;
+                                var var608: Int = var374 - var370;
                                 var374 = var608;
                                 if (var608 < 0) {
                                     var53 += var54;
@@ -1361,51 +1189,48 @@ class TimeKeeperBot extends en.Mob {
                         detected = var375;
                     }
                 } else {
-                    var612 = var108;
-                    var613 = var120;
-                    var614 = var129;
-                    var615 = var140;
-                    if (false) {
-                        var65 = this.isPositionEmptyWithoutOneWay;
+                    var var612: Int = var108;
+                    var var613: Int = var120;
+                    var var614: Int = var129;
+                    var var615: Int = var140;
+                    var var65: ((Int, Int) -> Bool) = (rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                    if (!(var65(var108, var120) && var65(var129, var140))) {
+                        detected = false;
                     } else {
-                        var65 = this.isPositionEmpty;
-                    }
-                    if (var65(var108, var120) && var65(var129, var140)) {
-                        var619 = var140 - var120;
-                        var620 = var129 - var108;
-                        var622 = (var619 < 0 ? -var619 : var619);
-                        var624 = (var620 < 0 ? -var620 : var620);
-                        var625 = var622 > var624;
-                        if (var622 > var624) {
+                        var var619: Int = var140 - var120;
+                        var var620: Int = var129 - var108;
+                        var var622: Int = (var619 < 0 ? -var619 : var619);
+                        var var624: Int = (var620 < 0 ? -var620 : var620);
+                        var var625: Bool = var622 > var624;
+                        if (var625) {
                             var612 = var120;
                             var613 = var108;
                             var614 = var140;
                             var615 = var129;
                         }
                         if (var614 < var612) {
-                            var626 = var612;
+                            var var626: Int = var612;
                             var612 = var614;
                             var614 = var626;
-                            var627 = var613;
+                            var var627: Int = var613;
                             var613 = var615;
                             var615 = var627;
                         }
-                        var628 = var614 - var612;
-                        var629 = var615 - var613;
+                        var var628: Int = var614 - var612;
+                        var var629: Int = var615 - var613;
                         var var633T: Int = (var629 < 0 ? -var629 : var629);
-                        var633 = Math.floor(var633T);
-                        var637 = Math.floor(var628 / 2.0);
-                        var638 = var613;
-                        var639 = (var613 < var615 ? 1 : -1);
-                        var640 = true;
+                        var var633: Int = Math.floor(var633T);
+                        var var637: Int = Math.floor(var628 / 2.0);
+                        var var638: Int = var613;
+                        var var639: Int = (var613 < var615 ? 1 : -1);
+                        var var640: Bool = true;
                         if (var625) {
-                            var643 = var614 + 1;
-                            for (var644 in var612...var643) {
+                            for (var644 in var612...(var614 + 1)) {
                                 if (!var65(var638, var644)) {
                                     var640 = false;
                                     break;
                                 }
-                                var647 = var637 - var633;
+                                var var647: Int = var637 - var633;
                                 var637 = var647;
                                 if (var647 < 0) {
                                     var638 += var639;
@@ -1413,13 +1238,12 @@ class TimeKeeperBot extends en.Mob {
                                 }
                             }
                         } else {
-                            var653 = var614 + 1;
-                            for (var654 in var612...var653) {
+                            for (var654 in var612...(var614 + 1)) {
                                 if (!var65(var654, var638)) {
                                     var640 = false;
                                     break;
                                 }
-                                var657 = var637 - var633;
+                                var var657: Int = var637 - var633;
                                 var637 = var657;
                                 if (var657 < 0) {
                                     var638 += var639;
@@ -1428,8 +1252,6 @@ class TimeKeeperBot extends en.Mob {
                             }
                         }
                         detected = var640;
-                    } else {
-                        detected = false;
                     }
                 }
             }

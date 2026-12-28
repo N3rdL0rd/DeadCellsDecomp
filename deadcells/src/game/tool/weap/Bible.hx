@@ -26,7 +26,7 @@ class Bible extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        super.playReleaseSfx(null, null, false, null, null);
+        super.playReleaseSfx(null, null);
         var bumpForce: Null<Float> = super.get_curSkillInf().props.bump;
         if (bumpForce != null) {
             var owner2: en.Hero = this.owner;

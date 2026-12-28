@@ -13,6 +13,7 @@ import en.Active;
 class BubbleShieldPower extends Power {
     public static function createCounterBullet(owner: en.Hero, item: tool.InventItem, sourceAtk: tool.atk.AttackData, cBullet: en.Bullet): en.Bullet {
         var var4: Array<Float> = [80.0];
+        var rtRand:libs.Rand = null;
         var var39: Float;
         if (var4.length == 1) {
             if (Cdb.NO_RANDOM) {
@@ -21,12 +22,12 @@ class BubbleShieldPower extends Power {
                 var var42: Float;
                 var42 = var4[0];
                 var var14: Float;
-                if (null == null) {
+                if (rtRand == null) {
                     var14 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
                     var var52: Float;
-                    var52 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var52;
+                    var52 = (rtRand.seed * 16807.0) % 2147483647.0;
+                    rtRand.seed = var52;
                     var14 = 0.9 + ((Std.int(var52) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
                 var var64: Float;
@@ -40,16 +41,17 @@ class BubbleShieldPower extends Power {
                 var39 = var77;
             }
         } else {
-            if (null == null) {
+            if (rtRand == null) {
                 var var80: Float;
                 var80 = var4[0];
-                var39 = var80 + Math.random() * (var4[1] - var80);
+                var rtUpper = var4[1];
+                var39 = var80 + Math.random() * (rtUpper - var80);
             } else {
                 var var96: Float;
                 var96 = var4[0];
                 var var104: Float;
-                var104 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var104;
+                var104 = (rtRand.seed * 16807.0) % 2147483647.0;
+                rtRand.seed = var104;
                 var39 = var96 + ((Std.int(var104) & 1073741823) : Int) % 10007 / 10007.0 * (var4[1] - var96);
             }
         }
@@ -64,7 +66,7 @@ class BubbleShieldPower extends Power {
         if (cBullet.isHeavy) {
             var dir: Int;
             if (source != null) {
-                dir = ((source.cx + source.xr) * 24.0 < (cBullet.cx + cBullet.xr) * 24.0 ? 1 : -1);
+                dir = ((cBullet.cx + cBullet.xr) * 24.0 > (source.cx + source.xr) * 24.0 ? 1 : -1);
             } else {
                 dir = (cBullet.dx > 0.0 ? 1 : -1);
             }
@@ -3582,15 +3584,7 @@ class BubbleShieldPower extends Power {
         var owner2: Entity = this.owner;
         var aSource: Entity = a.source;
         var fx2: Fx = this.owner._level.fx;
-        var var143: Float = owner4.cx + owner4.xr;
-        var var155: Float = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5;
-        var var156: Int;
-        if (aSource == null) {
-            var156 = owner2.dir;
-        } else {
-            var156 = ((aSource.cx + aSource.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-        }
-        fx2.hitLines(var143 * 24.0, var155, var156, 16777215, null);
+        fx2.hitLines((owner4.cx + owner4.xr) * 24.0, ((owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5), (aSource == null ? owner2.dir : ((aSource.cx + aSource.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1)), 16777215, null);
         this.owner.recoil(a.dirSourceToTarget() * 7);
         if (a.carrier != null) {
             var var177: Entity;

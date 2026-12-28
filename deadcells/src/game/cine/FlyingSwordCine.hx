@@ -27,7 +27,7 @@ class FlyingSwordCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1000, null);
         this.cm.__add(function(): Void {
         door.shake(1.0, 0.8);
@@ -42,7 +42,7 @@ class FlyingSwordCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
         this.cm.__add(function(): Void {
         door.shake(1.0, 0.8);
@@ -57,22 +57,22 @@ class FlyingSwordCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("what", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 2000, null);
         this.cm.__add(() -> {
         var h2: en.Hero = this.hero;
-        this.heroWalkUntil(this.hero, doorPosX, (doorPosX - (h2.cx + h2.xr) * 24.0 > 0.0 ? 1 : -1), 2.0, null);
+        this.heroWalkUntil(this.hero, doorPosX, (doorPosX - (h2.cx + h2.xr) * 24.0 > 0.0 ? 1 : -1), (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "walk");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
@@ -82,7 +82,7 @@ class FlyingSwordCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 800, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();
@@ -95,7 +95,7 @@ class FlyingSwordCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 3000, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(4.0, 4.0, 0.5);
@@ -110,7 +110,7 @@ class FlyingSwordCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 800, null);
         this.cm.__add(function(): Void {
         sword.setIdleState();
@@ -120,35 +120,35 @@ class FlyingSwordCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("what", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
         this.cm.__add(function(): Void {
         sword.say(Lang.t.get("You smell like rotting flesh... and bloodlust and a lack of respect for life...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("fuckOff", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1500, null);
         this.cm.__add(function(): Void {
         sword.say(Lang.t.get("But don’t think I’m just going to follow you around from now on! We could have a lot of fun together... if you remember to treat me well!!", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         sword.forceEquipItem();
@@ -164,7 +164,7 @@ class FlyingSwordCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.closeAllSays();

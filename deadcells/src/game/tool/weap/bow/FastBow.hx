@@ -25,7 +25,7 @@ class FastBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        super.playReleaseSfx(null, null, false, null, null);
+        super.playReleaseSfx(null, null);
         super.consumeAmmo();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast(this.itemInf.props.range, Float), null, null) + Math.random() * 0.08 * (Std.random(2) * 2 - 1);
@@ -40,14 +40,16 @@ class FastBow extends tool.weap.BaseBow {
         b.maxDist = cast(this.itemInf.props.range, Float) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var bSpr: HSprite = b.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var rtVisualLibrary16:SpriteLib = null;
+        var rtVisualFrame16:Int = 0;
+        if (rtVisualLibrary16 != null) {
+            if (rtVisualLibrary16.pages == null || rtVisualLibrary16.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (bSpr.allocated && bSpr.lib != null) {
                 bSpr.lib.removeChild(bSpr);
             }
-            bSpr.lib = null;
+            bSpr.lib = rtVisualLibrary16;
             if (bSpr.allocated) {
                 bSpr.lib.addChild(bSpr);
             }
@@ -60,7 +62,7 @@ class FastBow extends tool.weap.BaseBow {
                 pivot2.isUndefined = false;
             }
         }
-        if (bSpr.groupName != "tinyArrow") {
+        if ("tinyArrow" != bSpr.groupName) {
             bSpr.groupName = "tinyArrow";
         }
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
@@ -71,10 +73,10 @@ class FastBow extends tool.weap.BaseBow {
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
             var var110: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var40: FrameData = (var110 == null ? null : var110.frames[0]);
+            var var40: FrameData = (var110 == null ? null : var110.frames[rtVisualFrame16]);
             bSpr.frameData = var40;
             if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${0})';
+                throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame16})';
             }
             if (bSpr.rawTile == null) {
                 bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
@@ -85,7 +87,7 @@ class FastBow extends tool.weap.BaseBow {
                 bSpr.onPageChange();
             }
             bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(0);
+            bSpr.setFrame(rtVisualFrame16);
         } else {
             bSpr.setEmptyTexture();
         }

@@ -181,7 +181,9 @@ class HomonFountain extends en.Interactive {
         if (!this.cd._hasSetF(1157627904, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.throneFountainDrips((this.cx + this.xr) * 24.0 - 55.199999999999996, (this.cy + this.yr) * 24.0 - 60.0, 1 + Std.random(3), 7979208);
         }
-        if (!this.cd._hasSetF(1159725056, (0.7 + Math.random() * 1.8) * this.cd.baseFps, false)) {
+        var rtClock = this.cd;
+        var rtRate = this.cd;
+        if (!rtClock._hasSetF(1159725056, (0.7 + Math.random() * 1.8) * rtRate.baseFps, false)) {
             this._level.fx.throneFountainDrips((this.cx + this.xr) * 24.0 + 54.0, (this.cy + this.yr) * 24.0 - 60.0, 1, 7979208);
         }
         if (!this.cd._hasSetF(1161822208, 0.03 * this.cd.baseFps, false)) {

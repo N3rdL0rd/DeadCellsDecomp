@@ -3600,15 +3600,12 @@ private class Anchor {
 
     public function update(): Void {
         var var2: Int = Type.enumIndex(this.pos);
-        var var21: Bool;
-        var var24: Bool;
-        var var255: Bool;
-        var var324: Bool;
         switch (var2) {
             case 0:
                 this.dx = (this.b.spr.x - this.spr.x) * 0.15;
             case 2:
                 this.dy = (this.b.spr.y + this.b.y_offsetChainLR - this.spr.y) * 0.15;
+                var var21: Bool;
                 if (this.dy > 0.0) {
                     var map2: LevelMap;
                     map2 = this.b._level.map;
@@ -3633,6 +3630,7 @@ private class Anchor {
                 if (var21) {
                     this.dy = 0.0;
                 }
+                var var24: Bool;
                 if (this.dy < 0.0) {
                     var map4: LevelMap;
                     map4 = this.b._level.map;
@@ -3659,6 +3657,7 @@ private class Anchor {
                 }
             case 3:
                 this.dy = (this.b.spr.y + this.b.y_offsetChainLR - this.spr.y) * 0.15;
+                var var255: Bool;
                 if (this.dy > 0.0) {
                     var map6: LevelMap;
                     map6 = this.b._level.map;
@@ -3683,6 +3682,7 @@ private class Anchor {
                 if (var255) {
                     this.dy = 0.0;
                 }
+                var var324: Bool;
                 if (this.dy < 0.0) {
                     var map8: LevelMap;
                     map8 = this.b._level.map;
@@ -3737,14 +3737,14 @@ private class Anchor {
         }
         anim.genSpeed = var361 * 0.25;
         var dx4: Float = this.dx;
-        var var375: Bool;
-        if (!(2.0 < (dx4 < 0.0 ? -dx4 : dx4))) {
+            var var375: Bool;
+        if (!((dx4 < 0.0 ? -dx4 : dx4) > 2.0)) {
             var dy4: Float = this.dy;
             var375 = (dy4 < 0.0 ? -dy4 : dy4) > 2.0;
         } else {
             var375 = true;
         }
-        var var405: Bool;
+            var var405: Bool;
         if (var375) {
             var bCd: tool.Cooldown = this.b.cd;
             var var382: Int = -1658847232 | (Type.enumIndex(this.pos) & 2097151);

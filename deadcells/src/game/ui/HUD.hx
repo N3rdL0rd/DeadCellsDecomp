@@ -2023,18 +2023,11 @@ class HUD extends Process {
     }
 
     public override function update(): Void {
-        var count: { var i: Int; @:optional var max: Null<Int>; } = null;
-        var var16: Bool;
+        var count: { var i: Int; @:optional var max: Null<Int>; };
         super.update();
         this.ppool.update(this.tmod, null);
         for (skill in this.skills) {
-            if (skill.getItem() != null) {
-                count = skill.getItem().getCountdown();
-                var16 = count != null;
-            } else {
-                var16 = false;
-            }
-            if (var16) {
+            if (skill.getItem() != null && (count = skill.getItem().getCountdown()) != null) {
                 skill.setCount(count.i, count.max);
             } else {
                 skill.disableCount();

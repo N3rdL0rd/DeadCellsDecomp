@@ -185,28 +185,8 @@ class MiniGrenade extends en.Bullet {
                     var var51: LevelMap;
                     var var53: Int;
                     var var54: Int;
-                    if (cx2 < 0 || cx2 >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[cx2 + var27 * var25.wid] & 1 != 0) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var11: LevelMap = (this._level == null ? null : this._level.map);
-                        var groundYr: Float;
-                        groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var19 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var51 = null;
-                                } else {
-                                    var51 = this._level.map;
-                                }
-                                var53 = this.cx;
-                                var54 = this.cy;
-                                var19 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                            } else {
-                                var19 = false;
-                            }
-                        }
+                    if ((cx2 >= 0 && cx2 < var25.wid && var27 >= 0 && var27 < var25.hei ? var25.collisions[cx2 + var27 * var25.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var19 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                             if (this._level == null) {

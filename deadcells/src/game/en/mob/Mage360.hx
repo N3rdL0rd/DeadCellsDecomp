@@ -72,30 +72,8 @@ class Mage360 extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -149,30 +127,8 @@ class Mage360 extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -225,30 +181,8 @@ class Mage360 extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var27 = this.cy + 1;
-                if (var25.hasColl(arg0Cx, var27)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                leftHandOrb2 = null;
-                            } else {
-                                leftHandOrb2 = this._level.map;
-                            }
-                            var52 = this.cx;
-                            var53 = this.cy;
-                            var18 = var52 >= 0 && var52 < leftHandOrb2.wid && var53 >= 0 && var53 < leftHandOrb2.hei && leftHandOrb2.collisions[var52 + var53 * leftHandOrb2.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((var25.hasColl(arg0Cx, var27)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -334,24 +268,26 @@ class Mage360 extends en.Mob {
         hSpriteBE2._animManager.play("fxMagicOrb", 99999, null);
         this.rightHandOrb = hSpriteBE2;
         var leftHandOrb2: HSpriteBE = this.leftHandOrb;
-        var var51: Float = 16777215 >>> 16;
-        var var52: Float = var51 + ((7819992 >>> 16) - var51) * 1.0;
+        var rtRgbMix229: Float = 1.0;
+        var var51: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var var52: Float = var51 + ((((7819992 : UInt) >>> 16) : UInt) - var51) * rtRgbMix229;
         leftHandOrb2.r = Std.int((var52 > 0.0 ? var52 + 0.5 : (var52 < 0.0 ? var52 - 0.5 : 0.0))) / 255.0;
-        var var218: Float = 16777215 >>> 8 & 255;
-        var var226: Float = var218 + ((7819992 >>> 8 & 255) - var218) * 1.0;
+        var var218: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var var226: Float = var218 + ((((7819992 : UInt) >>> 8 & 255) : UInt) - var218) * rtRgbMix229;
         leftHandOrb2.g = Std.int((var226 > 0.0 ? var226 + 0.5 : (var226 < 0.0 ? var226 - 0.5 : 0.0))) / 255.0;
-        var var238: Float = 16777215 & 255;
-        var var244: Float = var238 + ((7819992 & 255) - var238) * 1.0;
+        var var238: Float = (((16777215 : UInt) & 255) : UInt);
+        var var244: Float = var238 + ((((7819992 : UInt) & 255) : UInt) - var238) * rtRgbMix229;
         leftHandOrb2.b = Std.int((var244 > 0.0 ? var244 + 0.5 : (var244 < 0.0 ? var244 - 0.5 : 0.0))) / 255.0;
         var rightHandOrb2: HSpriteBE = this.rightHandOrb;
-        var var258: Float = 16777215 >>> 16;
-        var var265: Float = var258 + ((7819992 >>> 16) - var258) * 1.0;
+        var rtRgbMix239: Float = 1.0;
+        var var258: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var var265: Float = var258 + ((((7819992 : UInt) >>> 16) : UInt) - var258) * rtRgbMix239;
         rightHandOrb2.r = Std.int((var265 > 0.0 ? var265 + 0.5 : (var265 < 0.0 ? var265 - 0.5 : 0.0))) / 255.0;
-        var var280: Float = 16777215 >>> 8 & 255;
-        var var289: Float = var280 + ((7819992 >>> 8 & 255) - var280) * 1.0;
+        var var280: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var var289: Float = var280 + ((((7819992 : UInt) >>> 8 & 255) : UInt) - var280) * rtRgbMix239;
         rightHandOrb2.g = Std.int((var289 > 0.0 ? var289 + 0.5 : (var289 < 0.0 ? var289 - 0.5 : 0.0))) / 255.0;
-        var var302: Float = 16777215 & 255;
-        var var309: Float = var302 + ((7819992 & 255) - var302) * 1.0;
+        var var302: Float = (((16777215 : UInt) & 255) : UInt);
+        var var309: Float = var302 + ((((7819992 : UInt) & 255) : UInt) - var302) * rtRgbMix239;
         rightHandOrb2.b = Std.int((var309 > 0.0 ? var309 + 0.5 : (var309 < 0.0 ? var309 - 0.5 : 0.0))) / 255.0;
         var leftHandOrb3: HSpriteBE = this.leftHandOrb;
         var pivot4: SpritePivot = leftHandOrb3.pivot;
@@ -613,25 +549,7 @@ class Mage360 extends en.Mob {
                     var var67: Int = (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei ? var55.cellToRoom[eCx + eCy * var55.wid] : -1);
                     var53 = var67;
                 }
-                if (var38 != var53) {
-                    var var72: Room;
-                    if (this._level == null) {
-                        var72 = null;
-                    } else {
-                        var var74: LevelMap = (this._level == null ? null : this._level.map);
-                        var72 = var74.getRoomAt(this.cx, this.cy);
-                    }
-                    var var15: Room;
-                    if (e._level == null) {
-                        var15 = null;
-                    } else {
-                        var var80: LevelMap = (e._level == null ? null : e._level.map);
-                        var15 = var80.getRoomAt(e.cx, e.cy);
-                    }
-                    var84 = var72.isConnected(var15);
-                } else {
-                    var84 = true;
-                }
+                var84 = var38 == var53 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
             } else {
                 var84 = false;
             }
@@ -647,17 +565,16 @@ class Mage360 extends en.Mob {
                 if (e == null) {
                     var85 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var92: Float;
                     var92 = this.cx + this.xr - (e.cx + e.xr);
                     var var105: Float;
-                    var105 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var105 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     var85 = var92 * var92 + var105 * var105;
                 }
                 var16 = Math.sqrt(var85);
             }
-        } else {
-            return false;
-        }
+
         var var123: Float;
         if (this.affects[33].length > 0) {
             var var118: Float = this.cy - e.cy;
@@ -666,6 +583,9 @@ class Mage360 extends en.Mob {
             var123 = 1.0;
         }
         return var16 <= (cast 15) * var123;
+        } else {
+            return false;
+        }
     }
 
     public override function postUpdate(): Void {

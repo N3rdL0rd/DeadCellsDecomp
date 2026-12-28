@@ -29,28 +29,8 @@ class Rod extends Entity {
                 var var65: LevelMap;
                 var var67: Int;
                 var var68: Int;
-                if (var38.hasColl(cx2, var40)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var15: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var15.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var24 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var65 = null;
-                            } else {
-                                var65 = this._level.map;
-                            }
-                            var67 = this.cx;
-                            var68 = this.cy;
-                            var24 = var67 >= 0 && var67 < var65.wid && var68 >= 0 && var68 < var65.hei && var65.collisions[var67 + var68 * var65.wid] & 512 != 0;
-                        } else {
-                            var24 = false;
-                        }
-                    }
+                if ((var38.hasColl(cx2, var40)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var24 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {

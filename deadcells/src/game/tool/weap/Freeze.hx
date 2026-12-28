@@ -27,7 +27,7 @@ class Freeze extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        super.playReleaseSfx(null, null, false, null, null);
+        super.playReleaseSfx(null, null);
         var d: Int = 0;
         var lMap: LevelMap = this.owner._level.map;
         while (true) {
@@ -38,7 +38,7 @@ class Freeze extends tool.Cooldown.Weapon {
             if (var13 < curSkillInf.area.width - 1.0) {
                 var var60: Int = this.owner.cx + this.owner.dir * (d + 1);
                 var ownerCy: Int = this.owner.cy;
-                if (var60 < 0 || var60 >= lMap.wid || ownerCy < 0 || ownerCy >= lMap.hei || lMap.collisions[var60 + ownerCy * lMap.wid] & 1 != 0) {
+                if (var60 >= 0 && var60 < lMap.wid && ownerCy >= 0 && ownerCy < lMap.hei ? lMap.collisions[var60 + ownerCy * lMap.wid] & 1 != 0 : true) {
                     var var83: Int;
                     var83 = this.owner.cx + this.owner.dir * (d + 1);
                     var var87: Int;
@@ -101,7 +101,7 @@ class Freeze extends tool.Cooldown.Weapon {
             this.owner._level.addTickAreaAffectS(this.owner.cx + this.owner.dir * dx, this.owner.cy + 1, 92, 4.0, 0.0);
         }
         if (anyHit) {
-            super.playHitSfx(null, null, false, null, null);
+            super.playHitSfx(null, null);
         }
         return anyHit;
     }

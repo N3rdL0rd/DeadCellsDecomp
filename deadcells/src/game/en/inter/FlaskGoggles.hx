@@ -1185,7 +1185,7 @@ class FlaskGoggles extends en.Interactive {
             audio.playUIEvent((cast loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound) : hxd.res.Sound), null);
             var gc: GameCinematic = new GameCinematic();
             gc.cm.__beginNewQueue();
-            gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, 2.0, null), 0, null);
+            gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, (null : (Void -> Void))), 0, null);
             gc.cm.__add(function() {}, 0, "walk");
             gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(function() { this._level.game.hero.spr.get_anim().play("idleThink", null, null); }, 0, null);

@@ -658,7 +658,7 @@ class FakeHeroDeath extends GameCinematic {
         var signMod: ((Float, Float) -> Float) = MLib.hMod;
         var sign: ((Float) -> Int) = MLib.sign;
         var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
@@ -670,7 +670,7 @@ class FakeHeroDeath extends GameCinematic {
         var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
         var isNaN: ((Float) -> Bool) = Math.isNaN;
         var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
         var int: ((Int) -> Int) = (v) -> v;
         var imin: ((Int, Int) -> Int) = MLib.min;
         var floor: ((Float) -> Int) = MLib.floor;
@@ -700,29 +700,26 @@ class FakeHeroDeath extends GameCinematic {
         GRID = 24;
         PI = 3.1416;
         var n: Int = 2;
-        var i: Int = 0;
-        while (i < n) {
-            i++;
+        for (i in 0...n) {
             var lifeS: Float = 0.15;
             var p: HParticle = fx.allocBgNormal(fx.getTile("fxBlurrySmoke"), (tracked.cx + tracked.xr) * 24.0 + rnd(0.0, 5.0, true) * sizeScale, (tracked.cy + tracked.yr) * 24.0 - tracked.hei * 0.5 + rnd(0.0, 5.0, true) * sizeScale, (null : { var __alloc: Int; }));
             var pT: h2d.Tile = p.t;
-            var width2: Int = pT.width;
             pT.dx = -Std.int(0.5 * pT.width);
-            var height2: Int = pT.height;
             pT.dy = -Std.int(0.5 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.5;
-            var var124: Float = 16777215 >>> 16;
-            var var130: Float = ((0 >>> 16) - var124) * 1.0;
+            var rtRgbMix61: Float = 1.0;
+            var var124: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var var130: Float = ((((0 : UInt) >>> 16) : UInt) - var124) * rtRgbMix61;
             var var131: Float = var124 + var130;
-            p.r = Std.int((var124 + var130 > 0.0 ? var131 + 0.5 : (var131 < 0.0 ? var131 - 0.5 : 0.0))) / 255.0;
-            var var145: Float = 16777215 >>> 8 & 255;
-            var var153: Float = var145 + ((0 >>> 8 & 255) - var145) * 1.0;
+            p.r = Std.int((var131 > 0.0 ? var131 + 0.5 : (var131 < 0.0 ? var131 - 0.5 : 0.0))) / 255.0;
+            var var145: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var var153: Float = var145 + ((((0 : UInt) >>> 8 & 255) : UInt) - var145) * rtRgbMix61;
             p.g = Std.int((var153 > 0.0 ? var153 + 0.5 : (var153 < 0.0 ? var153 - 0.5 : 0.0))) / 255.0;
-            var var165: Float = 16777215 & 255;
-            var var170: Float = ((0 & 255) - var165) * 1.0;
+            var var165: Float = (((16777215 : UInt) & 255) : UInt);
+            var var170: Float = ((((0 : UInt) & 255) : UInt) - var165) * rtRgbMix61;
             var var171: Float = var165 + var170;
-            p.b = Std.int((var165 + var170 > 0.0 ? var171 + 0.5 : (var171 < 0.0 ? var171 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var171 > 0.0 ? var171 + 0.5 : (var171 < 0.0 ? var171 - 0.5 : 0.0))) / 255.0;
             p.rotation = rnd(0.0, PI, true);
             p.setFadeS(1.0, 0.0, lifeS);
             p.scaleX = rnd(0.25, 0.4) * sizeScale;

@@ -503,8 +503,7 @@ class Distillery extends BiomeDisp {
                 continue;
             }
             var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(group1) : LibGroup).frames;
-            var framesLength2: Int = frames.length;
-            for (i in 0...framesLength2) {
+            for (i in 0...frames.length) {
                 if (frames[i] != null) {
                     tile = this.level.slib.getTile(group1, i, 0.5, cast 1, null);
                     tiles.push(tile);

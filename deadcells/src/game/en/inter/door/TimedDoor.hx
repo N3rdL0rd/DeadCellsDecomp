@@ -249,12 +249,12 @@ class TimedDoor extends en.inter.Door {
                 if (!this.cd._hasSetF(796917760, 99999.0 * this.cd.baseFps, false)) {
                     var tw2: Tweenie;
                     tw2 = this.tw;
-                    
 
-                    
-                    
 
-                    
+
+
+
+
 
                     var _tween: Tween;
                     _tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, 0.1, 0.0, TType.TLinear, cast 200);
@@ -295,7 +295,7 @@ class TimedDoor extends en.inter.Door {
                     }
                     var173 = Math.sqrt(var175);
                 }
-                if (var173 <= 3.0 && (e.sightCheckCase(this.cx - 1, this.cy, false, null) || e.sightCheckCase(this.cx + 1, this.cy, false, null))) {
+                if (var173 <= 3.0 && (e.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || e.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>)))) {
                     this._level.fx.timedDoorReached(this);
                     var audioRecv = this._level.lAudio;
                     var loader: hxd.res.Loader = hxd.Res.get_loader();

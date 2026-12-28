@@ -536,25 +536,7 @@ class BoilerRoom extends en.Mob {
                         var var73: Int = (eCx >= 0 && eCx < var61.wid && eCy >= 0 && eCy < var61.hei ? var61.cellToRoom[eCx + eCy * var61.wid] : -1);
                         var59 = var73;
                     }
-                    if (var44 != var59) {
-                        var var78: Room;
-                        if (this._level == null) {
-                            var78 = null;
-                        } else {
-                            var var80: LevelMap = (this._level == null ? null : this._level.map);
-                            var78 = var80.getRoomAt(this.cx, this.cy);
-                        }
-                        var var16: Room;
-                        if (e._level == null) {
-                            var16 = null;
-                        } else {
-                            var var86: LevelMap = (e._level == null ? null : e._level.map);
-                            var16 = var86.getRoomAt(e.cx, e.cy);
-                        }
-                        var90 = var78.isConnected(var16);
-                    } else {
-                        var90 = true;
-                    }
+                    var90 = var44 == var59 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
                 } else {
                     var90 = false;
                 }
@@ -573,21 +555,23 @@ class BoilerRoom extends en.Mob {
                 if (e == null) {
                     var91 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var98: Float;
                     var98 = this.cx + this.xr - (e.cx + e.xr);
                     var var111: Float;
-                    var111 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var111 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     var91 = var98 * var98 + var111 * var111;
                 }
                 var17 = Math.sqrt(var91);
             }
-        } else {
-            return false;
-        }
+
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
         return var17 <= (cast 15) * cast(this._infos.props.range, Float);
+        } else {
+            return false;
+        }
     }
 
     public override function behaviourAi(): Void {

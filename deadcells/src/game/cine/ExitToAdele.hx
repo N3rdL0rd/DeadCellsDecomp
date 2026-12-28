@@ -198,10 +198,8 @@ class ExitToAdele extends GameCinematic {
     }
 
     public function setGradient(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         var var2: Null<Int> = 0;
-        var var5: Null<Float> = cast 1;
+        var var5: Null<Float> = (1 : Float);
         var var6: Null<Float> = 0.5;
         if (var6 == null) {
             var6 = 0.0;
@@ -212,17 +210,17 @@ class ExitToAdele extends GameCinematic {
         if (var2 == null) {
             var2 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "whiteGradient", var2);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
+        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.gameElements, "whiteGradient", var2, null);
+        if (null != null) {
+            null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
+        var pivot2: libs.heaps.slib.SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var5, Float);
         pivot2.centerFactorY = cast(var6, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
+        if (null != null) {
+            hSprite.smooth = null;
         }
         this.gradient = hSprite;
         pr.Game.ME.curLevel.scroller.addChildAt(this.gradient, Const.DP_FOREGROUND);
@@ -236,12 +234,17 @@ class ExitToAdele extends GameCinematic {
         gradientColor.y = (var65 >> 8 & 255) / 255.0;
         gradientColor.z = (var65 & 255) / 255.0;
         gradientColor.w = (var65 >>> 24) / 255.0;
-        var gradient3: HSprite = this.gradient;
-        var var93: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var gradient2: HSprite = this.gradient;
+        var gradient3: libs.heaps.slib.HSprite = this.gradient;
+        var var93: Int;
+        if (libs.Process.CUSTOM_STAGE_WIDTH > 0) {
+            var93 = libs.Process.CUSTOM_STAGE_WIDTH;
+        } else {
+            var93 = hxd.Window.getInstance().get_width();
+        }
+        var gradient2: libs.heaps.slib.HSprite = this.gradient;
         var var39: h2d.col.IPoint;
         if (!gradient2.destroyed && gradient2.lib != null && gradient2.groupName != null && gradient2.frameData != null) {
-            var frameData2: FrameData = gradient2.frameData;
+            var frameData2: libs.heaps.slib.FrameData = gradient2.frameData;
             gradient2.rawTile.setPosition(frameData2.x, frameData2.y);
             gradient2.rawTile.setSize(frameData2.wid, frameData2.hei);
             var realX2: Float = frameData2.realX;
@@ -249,11 +252,14 @@ class ExitToAdele extends GameCinematic {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var39 = new h2d.col.IPoint();
-            if (!gradient2.pivot.isUndefined && !gradient2.pivot.usingFactor) {
+            var pivot3: libs.heaps.slib.SpritePivot = gradient2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var39.x = -Std.int(gradient2.pivot.coordX + realX2);
                 var39.y = -Std.int(gradient2.pivot.coordY + realY2);
             } else {
-                if (!gradient2.pivot.isUndefined && gradient2.pivot.usingFactor) {
+                var pivot4: libs.heaps.slib.SpritePivot;
+                pivot4 = gradient2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var39.x = -Std.int(realWid2 * gradient2.pivot.centerFactorX + realX2);
                     var39.y = -Std.int(realHei2 * gradient2.pivot.centerFactorY + realY2);
                 }
@@ -262,11 +268,14 @@ class ExitToAdele extends GameCinematic {
             var rawTileWidth: Float = gradient2.rawTile.width;
             var rawTileHeight: Float = gradient2.rawTile.height;
             var39 = new h2d.col.IPoint();
-            if (!gradient2.pivot.isUndefined && !gradient2.pivot.usingFactor) {
+            var pivot5: libs.heaps.slib.SpritePivot = gradient2.pivot;
+            if (!pivot5.isUndefined && !pivot5.usingFactor) {
                 var39.x = -Std.int(gradient2.pivot.coordX);
                 var39.y = -Std.int(gradient2.pivot.coordY);
             } else {
-                if (!gradient2.pivot.isUndefined && gradient2.pivot.usingFactor) {
+                var pivot6: libs.heaps.slib.SpritePivot;
+                pivot6 = gradient2.pivot;
+                if (!pivot6.isUndefined && pivot6.usingFactor) {
                     var39.x = -Std.int(rawTileWidth * gradient2.pivot.centerFactorX);
                     var39.y = -Std.int(rawTileHeight * gradient2.pivot.centerFactorY);
                 }
@@ -276,11 +285,11 @@ class ExitToAdele extends GameCinematic {
         gradient2.rawTile.dy = var39.y;
         gradient3.posChanged = true;
         gradient3.scaleY = var93 / gradient2.rawTile.height;
-        var gradient4: HSprite = this.gradient;
-        var gradient5: HSprite = this.gradient;
+        var gradient4: libs.heaps.slib.HSprite = this.gradient;
+        var gradient5: libs.heaps.slib.HSprite = this.gradient;
         var var196: h2d.col.IPoint;
         if (!gradient5.destroyed && gradient5.lib != null && gradient5.groupName != null && gradient5.frameData != null) {
-            var frameData3: FrameData = gradient5.frameData;
+            var frameData3: libs.heaps.slib.FrameData = gradient5.frameData;
             gradient5.rawTile.setPosition(frameData3.x, frameData3.y);
             gradient5.rawTile.setSize(frameData3.wid, frameData3.hei);
             var realX3: Float = frameData3.realX;
@@ -288,11 +297,14 @@ class ExitToAdele extends GameCinematic {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var196 = new h2d.col.IPoint();
-            if (!gradient5.pivot.isUndefined && !gradient5.pivot.usingFactor) {
+            var pivot7: libs.heaps.slib.SpritePivot = gradient5.pivot;
+            if (!pivot7.isUndefined && !pivot7.usingFactor) {
                 var196.x = -Std.int(gradient5.pivot.coordX + realX3);
                 var196.y = -Std.int(gradient5.pivot.coordY + realY3);
             } else {
-                if (!gradient5.pivot.isUndefined && gradient5.pivot.usingFactor) {
+                var pivot8: libs.heaps.slib.SpritePivot;
+                pivot8 = gradient5.pivot;
+                if (!pivot8.isUndefined && pivot8.usingFactor) {
                     var196.x = -Std.int(realWid3 * gradient5.pivot.centerFactorX + realX3);
                     var196.y = -Std.int(realHei3 * gradient5.pivot.centerFactorY + realY3);
                 }
@@ -301,11 +313,14 @@ class ExitToAdele extends GameCinematic {
             var rawTileWidth2: Float = gradient5.rawTile.width;
             var rawTileHeight2: Float = gradient5.rawTile.height;
             var196 = new h2d.col.IPoint();
-            if (!gradient5.pivot.isUndefined && !gradient5.pivot.usingFactor) {
+            var pivot9: libs.heaps.slib.SpritePivot = gradient5.pivot;
+            if (!pivot9.isUndefined && !pivot9.usingFactor) {
                 var196.x = -Std.int(gradient5.pivot.coordX);
                 var196.y = -Std.int(gradient5.pivot.coordY);
             } else {
-                if (!gradient5.pivot.isUndefined && gradient5.pivot.usingFactor) {
+                var pivot10: libs.heaps.slib.SpritePivot;
+                pivot10 = gradient5.pivot;
+                if (!pivot10.isUndefined && pivot10.usingFactor) {
                     var196.x = -Std.int(rawTileWidth2 * gradient5.pivot.centerFactorX);
                     var196.y = -Std.int(rawTileHeight2 * gradient5.pivot.centerFactorY);
                 }
@@ -315,10 +330,10 @@ class ExitToAdele extends GameCinematic {
         gradient5.rawTile.dy = var196.y;
         gradient4.posChanged = true;
         gradient4.scaleX = 2400.0 / gradient5.rawTile.width;
-        var gradient6: HSprite = this.gradient;
+        var gradient6: libs.heaps.slib.HSprite = this.gradient;
         gradient6.posChanged = true;
         gradient6.rotation += -Math.PI / 2.0;
-        var gradient7: HSprite = this.gradient;
+        var gradient7: libs.heaps.slib.HSprite = this.gradient;
         var exit2: Entity = this.exit;
         var exit3: Entity = this.exit;
         gradient7.posChanged = true;
@@ -329,7 +344,11 @@ class ExitToAdele extends GameCinematic {
     }
 
     public function getDiveAttackData(): { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; } {
-        for (skill in (cast (cast Data.hero.byId.get("Beheaded") : { var id: String; var name: String; var props: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; }; var skills: Array<DynElem>; var sounds: { var death: String; var dmg: String; var duck: String; var fall: String; var stun: String; }; }).skills : Array<{ var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; }>)) {
+        var rtBatchRecord: { var id: String; var name: String; var props: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; }; var skills: Array<DynElem>; var sounds: { var death: String; var dmg: String; var duck: String; var fall: String; var stun: String; }; } = cast Data.hero.byId.get("Beheaded");
+        var rtBatchList = (cast rtBatchRecord.skills : Array<{ var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; }>);
+        var rtBatchPos = 0;
+        while (rtBatchPos < rtBatchList.length) {
+            var skill = rtBatchList[rtBatchPos++];
             if (skill.skill == "DiveAttack") {
                 return skill;
             }

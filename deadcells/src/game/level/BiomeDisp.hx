@@ -1037,12 +1037,17 @@ class BiomeDisp extends LevelDisp {
 
     public function createDirtTileFromBoundaries(): Void {
         for (tileBoundary in this.dirtTileBoundaries) {
-            var dirtTile = this.groupFrontWalls.getTile("dirt", 0, 0.0, 0.0, null);
-            var tilePosX = tileBoundary.left * 24;
-            var tilePosY = tileBoundary.top * 24;
-            var width = (tileBoundary.right - tileBoundary.left) * 24;
-            var height = (tileBoundary.bottom - tileBoundary.top) * 24;
-            dirtTile.scaleToSize(width, height);
+            var dirtTile: h2d.Tile;
+            dirtTile = this.groupFrontWalls.getTile("dirt", 0, (0 : Float));
+            var tilePosX: Int;
+            tilePosX = (tileBoundary.left : Int) * 24;
+            var tilePosY: Int;
+            tilePosY = (tileBoundary.top : Int) * 24;
+            var tileWidth: Int;
+            tileWidth = ((tileBoundary.right : Int) - (tileBoundary.left : Int)) * 24;
+            var tileHeight: Int;
+            tileHeight = ((tileBoundary.bottom : Int) - (tileBoundary.top : Int)) * 24;
+            dirtTile.scaleToSize(tileWidth, tileHeight);
             this.groupFrontWalls.add(tilePosX, tilePosY, dirtTile);
         }
     }

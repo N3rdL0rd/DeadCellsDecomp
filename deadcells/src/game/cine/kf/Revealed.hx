@@ -17,10 +17,11 @@ class Revealed extends GameCinematic {
         pr.Game.ME.hero.applySkin("KingDefault");
         this.hero.setPosCase(throne.cx, throne.cy - 5, null, null);
         var hero2: en.Hero = this.hero;
-        if (hero2.onDirChange != null && hero2.dir != 1) {
-            hero2.onDirChange(1);
+        var rtBatchDir = 1;
+        if (hero2.onDirChange != null && hero2.dir != rtBatchDir) {
+            hero2.onDirChange(rtBatchDir);
         }
-        hero2.dir = 1;
+        hero2.dir = rtBatchDir;
         var tw2: Tweenie = this.tw;
         tw2.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
         this.bars = 1.0;
@@ -31,7 +32,7 @@ class Revealed extends GameCinematic {
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
 
-    
+
         }, 2000, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("lookAtHimself", null, null);
@@ -41,11 +42,11 @@ class Revealed extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 2500, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "next");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -55,14 +56,14 @@ class Revealed extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1750, null);
         this.cm.__add(function(): Void {
         this.hero.say(Lang.t.get("Woooooo ! Et cette armure ! Ca va être tellement plus stylé de casser du monstre maintenant, c'est moi qui t'le dit !", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -79,12 +80,12 @@ class Revealed extends GameCinematic {
         var var40: CdInst;
         var arg0Cd: Cooldown = (this).cd;
         arg0Cd._setCd(591396864, 99999.0 * (this).cd.baseFps, false, null);
-    
+
         }, 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "startFall");
         this.cm.__add(function() {
         var var40: CdInst;
@@ -96,18 +97,18 @@ class Revealed extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "touchGround");
         this.cm.__add(function(): Void {
 
-    
+
         }, 300, null);
         this.cm.__add(function(): Void {
         this.hero.say(Lang.t.get("WOOOOOOOOOOOOOO !", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
@@ -117,7 +118,7 @@ class Revealed extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("yes", null, null);
@@ -127,7 +128,7 @@ class Revealed extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -136,21 +137,21 @@ class Revealed extends GameCinematic {
         this.hero.spr.get_anim().play("snif", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 300, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 600, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 600, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 2000, null);
         this.cm.__add(function(): Void {
         this.hero.say(Lang.t.get("Oumpf ! Par contre, je sens que mon corps commence déja à se dégrader à cause de la corruption du Mal-Être environnant...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("determined", null, null);
@@ -160,7 +161,7 @@ class Revealed extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("yes", null, null);
@@ -170,7 +171,7 @@ class Revealed extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -183,15 +184,15 @@ class Revealed extends GameCinematic {
     }, 0, null);
         this.onDisposeCb = function(): Void {
 
-        
+
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        
-        
-        
+
+
+
 
         tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-    
+
         };
     }
 

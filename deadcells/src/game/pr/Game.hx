@@ -3907,29 +3907,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function isGameTimeRunning(): Bool {
-        var hero2: en.Hero;
-        var var15: Room;
-        var var54: LevelMap;
-        var var58: Bool;
-        var hero3: en.Hero;
-        var var61: Room;
-        var var63: LevelMap;
-        var var17: Bool;
-        var hero4: en.Hero;
-        var var69: Room;
-        var var71: LevelMap;
-        var var20: Bool;
-        var hero5: en.Hero;
-        var var78: Room;
-        var var80: LevelMap;
-        var var87: Bool;
-        var hero6: en.Hero;
-        var var104: Room;
-        var var106: LevelMap;
-        var var111: Bool;
-        var hero7: en.Hero;
-        var var114: Room;
-        var var116: LevelMap;
         if (this.hasCinematic() || this.curLevel == null) {
             return false;
         }
@@ -3945,11 +3922,15 @@ class Game extends Process implements hxbit.Serializable {
                 if (this.isTraining()) {
                     return false;
                 }
+                var var58: Bool;
                 if (this.hero != null) {
+                    var hero2: en.Hero;
                     hero2 = this.hero;
+                    var var15: level.Room;
                     if (hero2._level == null) {
                         var15 = null;
                     } else {
+                        var var54: level.LevelMap;
                         if (hero2._level == null) {
                             var54 = null;
                         } else {
@@ -3961,11 +3942,15 @@ class Game extends Process implements hxbit.Serializable {
                 } else {
                     var58 = false;
                 }
+                var var17: Bool;
                 if (var58) {
+                    var hero3: en.Hero;
                     hero3 = this.hero;
+                    var var61: level.Room;
                     if (hero3._level == null) {
                         var61 = null;
                     } else {
+                        var var63: level.LevelMap;
                         if (hero3._level == null) {
                             var63 = null;
                         } else {
@@ -3977,11 +3962,15 @@ class Game extends Process implements hxbit.Serializable {
                 } else {
                     var17 = false;
                 }
+                var var20: Bool;
                 if (var17) {
+                    var hero4: en.Hero;
                     hero4 = this.hero;
+                    var var69: level.Room;
                     if (hero4._level == null) {
                         var69 = null;
                     } else {
+                        var var71: level.LevelMap;
                         if (hero4._level == null) {
                             var71 = null;
                         } else {
@@ -3993,11 +3982,15 @@ class Game extends Process implements hxbit.Serializable {
                 } else {
                     var20 = false;
                 }
+                var var87: Bool;
                 if (var20) {
+                    var hero5: en.Hero;
                     hero5 = this.hero;
+                    var var78: level.Room;
                     if (hero5._level == null) {
                         var78 = null;
                     } else {
+                        var var80: level.LevelMap;
                         if (hero5._level == null) {
                             var80 = null;
                         } else {
@@ -4016,11 +4009,15 @@ class Game extends Process implements hxbit.Serializable {
                     return false;
                 }
             }
+            var var111: Bool;
             if (this.hero != null) {
+                var hero6: en.Hero;
                 hero6 = this.hero;
+                var var104: level.Room;
                 if (hero6._level == null) {
                     var104 = null;
                 } else {
+                    var var106: level.LevelMap;
                     if (hero6._level == null) {
                         var106 = null;
                     } else {
@@ -4032,11 +4029,14 @@ class Game extends Process implements hxbit.Serializable {
             } else {
                 var111 = false;
             }
+            var var114: level.Room;
             if (var111) {
+                var hero7: en.Hero;
                 hero7 = this.hero;
                 if (hero7._level == null) {
                     var114 = null;
                 } else {
+                    var var116: level.LevelMap;
                     if (hero7._level == null) {
                         var116 = null;
                     } else {

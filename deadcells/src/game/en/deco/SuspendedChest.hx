@@ -29,25 +29,29 @@ class SuspendedChest extends en.deco.Pendulum {
         super.initGfx();
         var slib2: SpriteLib = this._level.slib;
         var bottomName2: String = this.bottomName;
-        if (bottomName2 == null || 0 < 0 || !slib2.groups.exists(bottomName2) || (slib2.groups.get(bottomName2) : LibGroup).frames.length <= 0) {
+        var rtChooser:Int->Int = null;
+        var rtParent:Null<h2d.Object<Dynamic>> = null;
+        var rtFirst = 0;
+        if (bottomName2 == null || rtFirst < 0 || !slib2.groups.exists(bottomName2) || (slib2.groups.get(bottomName2) : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + bottomName2;
         }
         var var39: LibGroup = (bottomName2 == null ? slib2.currentGroup : slib2.groups.get(bottomName2));
-        var var18: Null<Int> = (null == null ? Std.random : null)(var39.frames.length);
+        var var18: Null<Int> = (rtChooser == null ? Std.random : rtChooser)(var39.frames.length);
+        var rtSmooth:Null<Bool> = null;
         if (var18 == null) {
             var18 = 0;
         }
         var hSprite: HSprite = new HSprite(slib2, bottomName2, var18);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (rtParent != null) {
+            rtParent.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSmooth != null) {
+            hSprite.smooth = rtSmooth;
         }
         this.dc = hSprite;
         var dcPivot: SpritePivot = this.dc.pivot;

@@ -84,14 +84,14 @@ class Taunt extends tool.Cooldown.TwitchVote {
                 (@:privateAccess out2.__expand(0));
             }
             var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
+            var pos2: Int = (@:privateAccess out2.pos++);
             b2[pos2] = 0;
         } else {
             var var9: Array<String> = ([] : Array<String>);
             var keys2: { function hasNext(): Bool; function next(): String; } = words2.keys();
             while (keys2.hasNext()) {
-                var9.push(keys2.next());
+                var rtBatchKey = keys2.next();
+                var9.push(rtBatchKey);
             }
             var var30: Int = var9.length + 1;
             if (var30 >= 0 && var30 < 128) {
@@ -102,9 +102,7 @@ class Taunt extends tool.Cooldown.TwitchVote {
                 }
                 var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
+                var pos3: Int = (@:privateAccess out3.pos++);
                 b3[pos3] = var30;
             } else {
                 var out4: haxe.io.BytesBuffer;
@@ -114,13 +112,11 @@ class Taunt extends tool.Cooldown.TwitchVote {
                 }
                 var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
+                var pos4: Int = (@:privateAccess out4.pos++);
                 b4[pos4] = 128;
                 var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
+                if ((@:privateAccess out5.pos) + 4 > (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
                 (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var30);
@@ -135,9 +131,7 @@ class Taunt extends tool.Cooldown.TwitchVote {
                     }
                     var b5: hl.Bytes;
                     b5 = (@:privateAccess out6.b);
-                    var pos5: Int;
-                    pos5 = (@:privateAccess out6.pos);
-                    @:privateAccess out6.pos = pos5 + 1;
+                    var pos5: Int = (@:privateAccess out6.pos++);
                     b5[pos5] = 0;
                 } else {
                     var ofString2: haxe.io.Bytes;
@@ -152,9 +146,7 @@ class Taunt extends tool.Cooldown.TwitchVote {
                         }
                         var b6: hl.Bytes;
                         b6 = (@:privateAccess out7.b);
-                        var pos6: Int;
-                        pos6 = (@:privateAccess out7.pos);
-                        @:privateAccess out7.pos = pos6 + 1;
+                        var pos6: Int = (@:privateAccess out7.pos++);
                         b6[pos6] = var76;
                     } else {
                         var out8: haxe.io.BytesBuffer;
@@ -164,13 +156,11 @@ class Taunt extends tool.Cooldown.TwitchVote {
                         }
                         var b7: hl.Bytes;
                         b7 = (@:privateAccess out8.b);
-                        var pos7: Int;
-                        pos7 = (@:privateAccess out8.pos);
-                        @:privateAccess out8.pos = pos7 + 1;
+                        var pos7: Int = (@:privateAccess out8.pos++);
                         b7[pos7] = 128;
                         var out9: haxe.io.BytesBuffer;
                         out9 = __ctx.out;
-                        if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
+                        if ((@:privateAccess out9.pos) + 4 > (@:privateAccess out9.size)) {
                             (@:privateAccess out9.__expand(0));
                         }
                         (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var76);
@@ -188,9 +178,7 @@ class Taunt extends tool.Cooldown.TwitchVote {
                     }
                     var b8: hl.Bytes;
                     b8 = (@:privateAccess out10.b);
-                    var pos8: Int;
-                    pos8 = (@:privateAccess out10.pos);
-                    @:privateAccess out10.pos = pos8 + 1;
+                    var pos8: Int = (@:privateAccess out10.pos++);
                     b8[pos8] = 0;
                 } else {
                     var ofString3: haxe.io.Bytes;
@@ -205,9 +193,7 @@ class Taunt extends tool.Cooldown.TwitchVote {
                         }
                         var b9: hl.Bytes;
                         b9 = (@:privateAccess out11.b);
-                        var pos9: Int;
-                        pos9 = (@:privateAccess out11.pos);
-                        @:privateAccess out11.pos = pos9 + 1;
+                        var pos9: Int = (@:privateAccess out11.pos++);
                         b9[pos9] = var124;
                     } else {
                         var out12: haxe.io.BytesBuffer;
@@ -217,13 +203,11 @@ class Taunt extends tool.Cooldown.TwitchVote {
                         }
                         var b10: hl.Bytes;
                         b10 = (@:privateAccess out12.b);
-                        var pos10: Int;
-                        pos10 = (@:privateAccess out12.pos);
-                        @:privateAccess out12.pos = pos10 + 1;
+                        var pos10: Int = (@:privateAccess out12.pos++);
                         b10[pos10] = 128;
                         var out13: haxe.io.BytesBuffer;
                         out13 = __ctx.out;
-                        if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
+                        if ((@:privateAccess out13.pos) + 4 > (@:privateAccess out13.size)) {
                             (@:privateAccess out13.__expand(0));
                         }
                         (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), var124);
@@ -240,8 +224,7 @@ class Taunt extends tool.Cooldown.TwitchVote {
                 (@:privateAccess out14.__expand(0));
             }
             var b11: hl.Bytes = (@:privateAccess out14.b);
-            var pos11: Int = (@:privateAccess out14.pos);
-            @:privateAccess out14.pos = pos11 + 1;
+            var pos11: Int = (@:privateAccess out14.pos++);
             b11[pos11] = 0;
         } else {
             var ofString4: haxe.io.Bytes = haxe.io.Bytes.ofString(reason2, null);
@@ -254,9 +237,7 @@ class Taunt extends tool.Cooldown.TwitchVote {
                 }
                 var b12: hl.Bytes;
                 b12 = (@:privateAccess out15.b);
-                var pos12: Int;
-                pos12 = (@:privateAccess out15.pos);
-                @:privateAccess out15.pos = pos12 + 1;
+                var pos12: Int = (@:privateAccess out15.pos++);
                 b12[pos12] = var173;
             } else {
                 var out16: haxe.io.BytesBuffer;
@@ -266,13 +247,11 @@ class Taunt extends tool.Cooldown.TwitchVote {
                 }
                 var b13: hl.Bytes;
                 b13 = (@:privateAccess out16.b);
-                var pos13: Int;
-                pos13 = (@:privateAccess out16.pos);
-                @:privateAccess out16.pos = pos13 + 1;
+                var pos13: Int = (@:privateAccess out16.pos++);
                 b13[pos13] = 128;
                 var out17: haxe.io.BytesBuffer;
                 out17 = __ctx.out;
-                if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
+                if ((@:privateAccess out17.pos) + 4 > (@:privateAccess out17.size)) {
                     (@:privateAccess out17.__expand(0));
                 }
                 (@:privateAccess out17.b).setI32((@:privateAccess out17.pos), var173);

@@ -169,29 +169,33 @@ class ChallengeGuy extends en.inter.Npc {
             if (h == null) {
                 var72 = 99999.0;
             } else {
+                var roundtripScale:Float = 0.020833333333333332;
                 var var77: Float;
                 var77 = this.cx + this.xr - (h.cx + h.xr);
                 var var90: Float;
-                var90 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
+                var90 = this.cy + this.yr - roundtripScale * this.hei - (h.cy + h.yr - roundtripScale * h.hei);
                 var72 = var77 * var77 + var90 * var90;
             }
             var5 = Math.sqrt(var72);
         }
         var var121: Bool;
         if (var5 <= 2.0) {
+            var var14:Bool = false;
+            var var15:Null<Int> = null;
+            var roundtripReceiver:Entity = this;
             var var22: Bool;
-            if (!Std.is(h, en.inter.Door) && !Std.is(h, en.active.EtheralDoorSocle)) {
-                var22 = false;
-            } else {
+            if (Std.is(h, en.inter.Door) || Std.is(h, en.active.EtheralDoorSocle)) {
                 var var20: LevelMap = (this._level == null ? null : this._level.map);
                 var hCx: Int;
                 hCx = h.cx;
                 var hCy: Int;
                 hCy = h.cy;
                 var22 = var20.hasColl(hCx, hCy);
+            } else {
+                var22 = false;
             }
             if (var22) {
-                var121 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
+                var121 = super.sightCheckCase(h.cx - 1, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
             } else {
                 var var127: Int;
                 var127 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -201,7 +205,7 @@ class ChallengeGuy extends en.inter.Npc {
                 var144 = Std.int((h.cx + h.xr) * 24.0 / 24.0);
                 var var157: Int;
                 var157 = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
-                if (null != null) {
+                if (var15 != null) {
                     var var158: Int;
                     var158 = var127;
                     var var32: Int;
@@ -210,47 +214,21 @@ class ChallengeGuy extends en.inter.Npc {
                     var33 = var144;
                     var var34: Int;
                     var34 = var157;
-                    var var160: LevelMap = (this._level == null ? null : this._level.map);
+                    var var160: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var var25: LevelMap;
                     var var40: Bool;
-                    if (var127 >= 0 && var127 < var160.wid && var135 >= 0 && var135 < var160.hei) {
-                        if (var160.hasColl(var127, var135) && var160.collisions[var127 + var135 * var160.wid] & 4 == 0) {
-                            if (false) {
-                                if (this._level == null) {
-                                    var25 = null;
-                                } else {
-                                    var25 = this._level.map;
-                                }
-                                if (var127 >= 0 && var127 < var25.wid && var135 >= 0 && var135 < var25.hei) {
-                                    if (var25.collisions[var127 + var135 * var25.wid] & 8 != 0) {
-                                        if (var25.hasColl(var127, var135 + 1)) {
-                                            var40 = var127 >= 0 && var127 < var25.wid && var135 - 1 >= 0 && var135 - 1 < var25.hei && var25.collisions[var127 + (var135 - 1) * var25.wid] & 512 != 0;
-                                        } else {
-                                            var40 = true;
-                                        }
-                                    } else {
-                                        var40 = false;
-                                    }
-                                } else {
-                                    var40 = false;
-                                }
-                            } else {
-                                var40 = false;
-                            }
-                        } else {
-                            var40 = true;
-                        }
-                    } else {
-                        if (false) {
-                            if (this._level == null) {
+                    if (!(var127 >= 0 && var127 < var160.wid && var135 >= 0 && var135 < var160.hei) || var160.hasColl(var127, var135) && var160.collisions[var127 + var135 * var160.wid] & 4 == 0) {
+                        if (var14) {
+                            if ((this : Entity)._level == null) {
                                 var25 = null;
                             } else {
-                                var25 = this._level.map;
+                                var25 = (this : Entity)._level.map;
                             }
                             if (var127 >= 0 && var127 < var25.wid && var135 >= 0 && var135 < var25.hei) {
                                 if (var25.collisions[var127 + var135 * var25.wid] & 8 != 0) {
                                     if (var25.hasColl(var127, var135 + 1)) {
-                                        var40 = var127 >= 0 && var127 < var25.wid && var135 - 1 >= 0 && var135 - 1 < var25.hei && var25.collisions[var127 + (var135 - 1) * var25.wid] & 512 != 0;
+                                        var roundtripIndex = var135 - 1;
+                                        var40 = var127 >= 0 && var127 < var25.wid && roundtripIndex >= 0 && roundtripIndex < var25.hei && var25.collisions[var127 + (roundtripIndex) * var25.wid] & 512 != 0;
                                     } else {
                                         var40 = true;
                                     }
@@ -263,12 +241,14 @@ class ChallengeGuy extends en.inter.Npc {
                         } else {
                             var40 = false;
                         }
+                    } else {
+                        var40 = true;
                     }
                     var var43: Bool;
                     if (!var40) {
-                        var var246: LevelMap = (this._level == null ? null : this._level.map);
+                        var var246: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var248: Int;
-                        var248 = cast(null, Int);
+                        var248 = cast(var15, Int);
                         var var251: Int;
                         var251 = var127 + var135 * var246.wid;
                         if (var251 >= var246.fastSpots.length) {
@@ -283,47 +263,21 @@ class ChallengeGuy extends en.inter.Npc {
                     }
                     var var372: Bool;
                     if (var43) {
-                        var var262: LevelMap = (this._level == null ? null : this._level.map);
+                        var var262: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var38: LevelMap;
                         var var47: Bool;
-                        if (var144 >= 0 && var144 < var262.wid && var157 >= 0 && var157 < var262.hei) {
-                            if (var262.hasColl(var144, var157) && var262.collisions[var144 + var157 * var262.wid] & 4 == 0) {
-                                if (false) {
-                                    if (this._level == null) {
-                                        var38 = null;
-                                    } else {
-                                        var38 = this._level.map;
-                                    }
-                                    if (var144 >= 0 && var144 < var38.wid && var157 >= 0 && var157 < var38.hei) {
-                                        if (var38.collisions[var144 + var157 * var38.wid] & 8 != 0) {
-                                            if (var38.hasColl(var144, var157 + 1)) {
-                                                var47 = var144 >= 0 && var144 < var38.wid && var157 - 1 >= 0 && var157 - 1 < var38.hei && var38.collisions[var144 + (var157 - 1) * var38.wid] & 512 != 0;
-                                            } else {
-                                                var47 = true;
-                                            }
-                                        } else {
-                                            var47 = false;
-                                        }
-                                    } else {
-                                        var47 = false;
-                                    }
-                                } else {
-                                    var47 = false;
-                                }
-                            } else {
-                                var47 = true;
-                            }
-                        } else {
-                            if (false) {
-                                if (this._level == null) {
+                        if (!(var144 >= 0 && var144 < var262.wid && var157 >= 0 && var157 < var262.hei) || var262.hasColl(var144, var157) && var262.collisions[var144 + var157 * var262.wid] & 4 == 0) {
+                            if (var14) {
+                                if ((this : Entity)._level == null) {
                                     var38 = null;
                                 } else {
-                                    var38 = this._level.map;
+                                    var38 = (this : Entity)._level.map;
                                 }
                                 if (var144 >= 0 && var144 < var38.wid && var157 >= 0 && var157 < var38.hei) {
                                     if (var38.collisions[var144 + var157 * var38.wid] & 8 != 0) {
                                         if (var38.hasColl(var144, var157 + 1)) {
-                                            var47 = var144 >= 0 && var144 < var38.wid && var157 - 1 >= 0 && var157 - 1 < var38.hei && var38.collisions[var144 + (var157 - 1) * var38.wid] & 512 != 0;
+                                            var roundtripIndex = var157 - 1;
+                                            var47 = var144 >= 0 && var144 < var38.wid && roundtripIndex >= 0 && roundtripIndex < var38.hei && var38.collisions[var144 + (roundtripIndex) * var38.wid] & 512 != 0;
                                         } else {
                                             var47 = true;
                                         }
@@ -336,12 +290,14 @@ class ChallengeGuy extends en.inter.Npc {
                             } else {
                                 var47 = false;
                             }
+                        } else {
+                            var47 = true;
                         }
                         var var48: Bool;
                         if (!var47) {
-                            var var353: LevelMap = (this._level == null ? null : this._level.map);
+                            var var353: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var var355: Int;
-                            var355 = cast(null, Int);
+                            var355 = cast(var15, Int);
                             var var358: Int;
                             var358 = var144 + var157 * var353.wid;
                             if (var358 >= var353.fastSpots.length) {
@@ -371,7 +327,7 @@ class ChallengeGuy extends en.inter.Npc {
                         var380 = (var376 < 0 ? -var376 : var376);
                         var var381: Bool;
                         var381 = var378 > var380;
-                        if (var378 > var380) {
+                        if (var381) {
                             var158 = var135;
                             var32 = var127;
                             var33 = var157;
@@ -403,64 +359,22 @@ class ChallengeGuy extends en.inter.Npc {
                         var var392: Bool;
                         var392 = true;
                         if (var381) {
-                            var var55: Int;
-                            var55 = var33 + 1;
-                            for (var393 in var158...var55) {
-                                var var395: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var393 in var158...(var33 + 1)) {
+                                var var395: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var428: LevelMap;
                                 var var61: Bool;
-                                if (var52 >= 0 && var52 < var395.wid && var393 >= 0 && var393 < var395.hei) {
-                                    var var414: Bool;
-                                    if (var52 >= 0 && var52 < var395.wid && var393 >= 0 && var393 < var395.hei) {
-                                        var wid2: Int;
-                                        wid2 = var395.wid;
-                                        var414 = var395.collisions[var52 + var393 * var395.wid] & 1 != 0;
-                                    } else {
-                                        var414 = true;
-                                    }
-                                    if (var414) {
-                                        var wid3: Int;
-                                        wid3 = var395.wid;
-                                        if (var395.collisions[var52 + var393 * var395.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var428 = null;
-                                                } else {
-                                                    var428 = this._level.map;
-                                                }
-                                                if (var52 >= 0 && var52 < var428.wid && var393 >= 0 && var393 < var428.hei) {
-                                                    if (var428.collisions[var52 + var393 * var428.wid] & 8 != 0) {
-                                                        if (var428.hasColl(var52, var393 + 1)) {
-                                                            var61 = var52 >= 0 && var52 < var428.wid && var393 - 1 >= 0 && var393 - 1 < var428.hei && var428.collisions[var52 + (var393 - 1) * var428.wid] & 512 != 0;
-                                                        } else {
-                                                            var61 = true;
-                                                        }
-                                                    } else {
-                                                        var61 = false;
-                                                    }
-                                                } else {
-                                                    var61 = false;
-                                                }
-                                            } else {
-                                                var61 = false;
-                                            }
-                                        } else {
-                                            var61 = true;
-                                        }
-                                    } else {
-                                        var61 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var52 >= 0 && var52 < var395.wid && var393 >= 0 && var393 < var395.hei) || (var52 >= 0 && var52 < var395.wid && var393 >= 0 && var393 < var395.hei ? var395.collisions[var52 + var393 * var395.wid] & 1 != 0 : true) && var395.collisions[var52 + var393 * var395.wid] & 4 == 0) {
+                                    if (var14) {
+                                        if (roundtripReceiver._level == null) {
                                             var428 = null;
                                         } else {
-                                            var428 = this._level.map;
+                                            var428 = roundtripReceiver._level.map;
                                         }
                                         if (var52 >= 0 && var52 < var428.wid && var393 >= 0 && var393 < var428.hei) {
                                             if (var428.collisions[var52 + var393 * var428.wid] & 8 != 0) {
                                                 if (var428.hasColl(var52, var393 + 1)) {
-                                                    var61 = var52 >= 0 && var52 < var428.wid && var393 - 1 >= 0 && var393 - 1 < var428.hei && var428.collisions[var52 + (var393 - 1) * var428.wid] & 512 != 0;
+                                                    var roundtripIndex = var393 - 1;
+                                                    var61 = var52 >= 0 && var52 < var428.wid && roundtripIndex >= 0 && roundtripIndex < var428.hei && var428.collisions[var52 + (roundtripIndex) * var428.wid] & 512 != 0;
                                                 } else {
                                                     var61 = true;
                                                 }
@@ -473,14 +387,14 @@ class ChallengeGuy extends en.inter.Npc {
                                     } else {
                                         var61 = false;
                                     }
+                                } else {
+                                    var61 = true;
                                 }
                                 var var63: Bool;
                                 if (!var61) {
-                                    var var482: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var482: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var484: Int;
-                                    var484 = cast(null, Int);
-                                    var wid4: Int;
-                                    wid4 = var482.wid;
+                                    var484 = cast(var15, Int);
                                     var var487: Int;
                                     var487 = var52 + var393 * var482.wid;
                                     if (var487 >= var482.fastSpots.length) {
@@ -506,64 +420,22 @@ class ChallengeGuy extends en.inter.Npc {
                                 }
                             }
                         } else {
-                            var var508: Int;
-                            var508 = var33 + 1;
-                            for (var509 in var158...var508) {
-                                var var511: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var509 in var158...(var33 + 1)) {
+                                var var511: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var547: LevelMap;
                                 var var602: Bool;
-                                if (var509 >= 0 && var509 < var511.wid && var52 >= 0 && var52 < var511.hei) {
-                                    var var533: Bool;
-                                    if (var509 >= 0 && var509 < var511.wid && var52 >= 0 && var52 < var511.hei) {
-                                        var wid5: Int;
-                                        wid5 = var511.wid;
-                                        var533 = var511.collisions[var509 + var52 * var511.wid] & 1 != 0;
-                                    } else {
-                                        var533 = true;
-                                    }
-                                    if (var533) {
-                                        var wid6: Int;
-                                        wid6 = var511.wid;
-                                        if (var511.collisions[var509 + var52 * var511.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var547 = null;
-                                                } else {
-                                                    var547 = this._level.map;
-                                                }
-                                                if (var509 >= 0 && var509 < var547.wid && var52 >= 0 && var52 < var547.hei) {
-                                                    if (var547.collisions[var509 + var52 * var547.wid] & 8 != 0) {
-                                                        if (var547.hasColl(var509, var52 + 1)) {
-                                                            var602 = var509 >= 0 && var509 < var547.wid && var52 - 1 >= 0 && var52 - 1 < var547.hei && var547.collisions[var509 + (var52 - 1) * var547.wid] & 512 != 0;
-                                                        } else {
-                                                            var602 = true;
-                                                        }
-                                                    } else {
-                                                        var602 = false;
-                                                    }
-                                                } else {
-                                                    var602 = false;
-                                                }
-                                            } else {
-                                                var602 = false;
-                                            }
-                                        } else {
-                                            var602 = true;
-                                        }
-                                    } else {
-                                        var602 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var509 >= 0 && var509 < var511.wid && var52 >= 0 && var52 < var511.hei) || (var509 >= 0 && var509 < var511.wid && var52 >= 0 && var52 < var511.hei ? var511.collisions[var509 + var52 * var511.wid] & 1 != 0 : true) && var511.collisions[var509 + var52 * var511.wid] & 4 == 0) {
+                                    if (var14) {
+                                        if (roundtripReceiver._level == null) {
                                             var547 = null;
                                         } else {
-                                            var547 = this._level.map;
+                                            var547 = roundtripReceiver._level.map;
                                         }
                                         if (var509 >= 0 && var509 < var547.wid && var52 >= 0 && var52 < var547.hei) {
                                             if (var547.collisions[var509 + var52 * var547.wid] & 8 != 0) {
                                                 if (var547.hasColl(var509, var52 + 1)) {
-                                                    var602 = var509 >= 0 && var509 < var547.wid && var52 - 1 >= 0 && var52 - 1 < var547.hei && var547.collisions[var509 + (var52 - 1) * var547.wid] & 512 != 0;
+                                                    var roundtripIndex = var52 - 1;
+                                                    var602 = var509 >= 0 && var509 < var547.wid && roundtripIndex >= 0 && roundtripIndex < var547.hei && var547.collisions[var509 + (roundtripIndex) * var547.wid] & 512 != 0;
                                                 } else {
                                                     var602 = true;
                                                 }
@@ -576,14 +448,14 @@ class ChallengeGuy extends en.inter.Npc {
                                     } else {
                                         var602 = false;
                                     }
+                                } else {
+                                    var602 = true;
                                 }
                                 var var612: Bool;
                                 if (!var602) {
-                                    var var604: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var604: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var606: Int;
-                                    var606 = cast(null, Int);
-                                    var wid7: Int;
-                                    wid7 = var604.wid;
+                                    var606 = cast(var15, Int);
                                     var var609: Int;
                                     var609 = var509 + var52 * var604.wid;
                                     if (var609 >= var604.fastSpots.length) {
@@ -620,8 +492,10 @@ class ChallengeGuy extends en.inter.Npc {
                     var631 = var144;
                     var var632: Int;
                     var632 = var157;
-                    var var64: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (var64(var127, var135) && var64(var144, var157)) {
+                    var var64: ((Int, Int) -> Bool) = (var14 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                    if (!(var64(var127, var135) && var64(var144, var157))) {
+                        var121 = false;
+                    } else {
                         var var636: Int;
                         var636 = var157 - var135;
                         var var637: Int;
@@ -632,7 +506,7 @@ class ChallengeGuy extends en.inter.Npc {
                         var641 = (var637 < 0 ? -var637 : var637);
                         var var642: Bool;
                         var642 = var639 > var641;
-                        if (var639 > var641) {
+                        if (var642) {
                             var629 = var135;
                             var630 = var127;
                             var631 = var157;
@@ -664,9 +538,7 @@ class ChallengeGuy extends en.inter.Npc {
                         var var657: Bool;
                         var657 = true;
                         if (var642) {
-                            var var660: Int;
-                            var660 = var631 + 1;
-                            for (var661 in var629...var660) {
+                            for (var661 in var629...(var631 + 1)) {
                                 if (!var64(var655, var661)) {
                                     var657 = false;
                                     break;
@@ -680,9 +552,7 @@ class ChallengeGuy extends en.inter.Npc {
                                 }
                             }
                         } else {
-                            var var670: Int;
-                            var670 = var631 + 1;
-                            for (var671 in var629...var670) {
+                            for (var671 in var629...(var631 + 1)) {
                                 if (!var64(var671, var655)) {
                                     var657 = false;
                                     break;
@@ -697,8 +567,6 @@ class ChallengeGuy extends en.inter.Npc {
                             }
                         }
                         var121 = var657;
-                    } else {
-                        var121 = false;
                     }
                 }
             }
@@ -718,28 +586,8 @@ class ChallengeGuy extends en.inter.Npc {
                     var var721: LevelMap;
                     var var723: Int;
                     var var724: Int;
-                    if (var684.hasColl(hCx2, var689)) {
-                        var hYr: Float;
-                        hYr = h.yr;
-                        var var709: LevelMap = (h._level == null ? null : h._level.map);
-                        var groundYr: Float;
-                        groundYr = var709.getGroundYr(h.cx, h.cy, h.xr, h.yr);
-                        if (hYr >= groundYr && h.dy == 0.0) {
-                            var741 = true;
-                        } else {
-                            if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
-                                if (h._level == null) {
-                                    var721 = null;
-                                } else {
-                                    var721 = h._level.map;
-                                }
-                                var723 = h.cx;
-                                var724 = h.cy;
-                                var741 = var723 >= 0 && var723 < var721.wid && var724 >= 0 && var724 < var721.hei && var721.collisions[var723 + var724 * var721.wid] & 512 != 0;
-                            } else {
-                                var741 = false;
-                            }
-                        }
+                    if ((var684.hasColl(hCx2, var689)) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
+                        var741 = true;
                     } else {
                         if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
                             if (h._level == null) {

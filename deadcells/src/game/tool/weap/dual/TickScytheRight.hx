@@ -39,29 +39,8 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
                     var var106: LevelMap;
                     var var108: Int;
                     var var109: Int;
-                    if (var78.hasColl(cx2, var80)) {
-                        var yr2: Float;
-                        yr2 = owner2.yr;
-                        var var21: LevelMap = (owner2._level == null ? null : owner2._level.map);
-                        var var10: Float;
-                        var10 = owner2.xr;
-                        var10 = var21.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
-                        if (yr2 >= var10 && owner2.dy == 0.0) {
-                            var28 = true;
-                        } else {
-                            if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
-                                if (owner2._level == null) {
-                                    var106 = null;
-                                } else {
-                                    var106 = owner2._level.map;
-                                }
-                                var108 = owner2.cx;
-                                var109 = owner2.cy;
-                                var28 = var108 >= 0 && var108 < var106.wid && var109 >= 0 && var109 < var106.hei && var106.collisions[var108 + var109 * var106.wid] & 512 != 0;
-                            } else {
-                                var28 = false;
-                            }
-                        }
+                    if ((var78.hasColl(cx2, var80)) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
+                        var28 = true;
                     } else {
                         if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
                             if (owner2._level == null) {
@@ -82,7 +61,7 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
             } else {
                 var28 = false;
             }
-            if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, false, null)) {
+            if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, (null : Null<Int>))) {
                 var owner3: en.Hero;
                 owner3 = this.owner;
                 var owner4: en.Hero;

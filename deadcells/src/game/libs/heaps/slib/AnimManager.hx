@@ -751,14 +751,20 @@ class AnimInstance {
         this.frames = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
         this.spr = s;
         this.group = g;
-        var sprLib: SpriteLib = this.spr.lib;
-        var zero: Int = 0;
-        if (this.group == null || zero < 0 || !sprLib.groups.exists(this.group) || !(zero < (sprLib.groups.get(this.group) : LibGroup).frames.length)) {
+        var sprLib: libs.heaps.slib.SpriteLib = this.spr.lib;
+        var group2: String = this.group;
+        var var37: Int = 0;
+        if (group2 == null || var37 < 0 || !sprLib.groups.exists(group2) || var37 >= (sprLib.groups.get(group2) : libs.heaps.slib.LibGroup).frames.length) {
             throw "unknown group " + this.group;
         }
-        var sprLib2: SpriteLib = this.spr.lib;
-        var group2: String = this.group;
-        var var43: LibGroup = (group2 == null ? sprLib2.currentGroup : sprLib2.groups.get(group2));
+        var sprLib2: libs.heaps.slib.SpriteLib = this.spr.lib;
+        var group3: String = this.group;
+        var var43: libs.heaps.slib.LibGroup;
+        if (group3 == null) {
+            var43 = sprLib2.currentGroup;
+        } else {
+            var43 = sprLib2.groups.get(group3);
+        }
         this.frames = var43.anim;
     }
 

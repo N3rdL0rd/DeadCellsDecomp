@@ -25,23 +25,14 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
     }, 0, null);
         this.cm.__add(() -> {
-        var var25: Int;
         var hero2: en.Hero = this.hero;
         var var17: AlucardAfterClockTowerWithoutDoor = this;
-        var hero3: en.Hero = this.hero;
-        var var10: Float = (npc.cx - 3 * -npc.dir) * 24;
-        if (npc == null) {
-            var25 = hero2.dir;
-        } else {
-            var var27: Float = hero2.cx + hero2.xr;
-            var25 = ((npc.cx + npc.xr) * 24.0 < var27 * 24.0 ? -1 : 1);
-        }
-        var17.heroWalkUntil(hero3, var10, var25, 2.0, null);
+        var17.heroWalkUntil(this.hero, ((npc.cx - 3 * -npc.dir) * 24), ((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.lookAt(npc);
@@ -51,28 +42,28 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 100, null);
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
 
@@ -81,11 +72,11 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
             play2.stack[play2.stack.length - 1].speed = 0.4;
         }
         play2.onEnd(() -> this.cm.signal("next"));
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "next");
         this.cm.__add(function() {
         var loop2: AnimManager = npc.spr.get_anim().play("alucardBatFly", null, null).loop(null);
@@ -101,38 +92,38 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 100, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        
+
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        
-        
-        
+
+
+
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return (npc.cx + npc.xr) * 24.0; }, function(basePosX_cap: Dynamic) {
         var curLevelTw: Float = cast(basePosX_cap, Float);
         npc.setPosPixel(curLevelTw, (npc.cy + npc.yr) * 24.0);
     }, basePosX, (npc.cx + npc.xr) * 24.0 + 700.0, TType.TBurnIn, 6500.0);
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        
+
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        
-        
-        
+
+
+
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return (npc.cy + npc.yr) * 24.0; }, function(basePosY_cap: Dynamic) {
         var curLevelTw: Float = cast(basePosY_cap, Float);
         npc.setPosPixel((npc.cx + npc.xr) * 24.0, curLevelTw);
     }, basePosY, (npc.cy + npc.yr) * 24.0 - 500.0, TType.TBurnIn, 6500.0);
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
         npc.setDepth(Const.DP_FOREGROUND);
@@ -142,14 +133,14 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("what", null, null).onEnd(() -> this.cm.signal("next1"));
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "next1");
         this.cm.__add(function(): Void {
         story.counters.set("alucardInClockTowerWithoutDoor", 1);

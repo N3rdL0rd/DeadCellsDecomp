@@ -27,8 +27,6 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
     public var beatFxAlpha: Float;
 
     public function new(o: en.Hero, i: tool.InventItem) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         this.beatFxAlpha = 1.0;
         this.beatFxY = 0.0;
         this.beatFxActivated = false;
@@ -42,23 +40,23 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         if (var8 == null) {
             var8 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxOudeNoteWhite");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
+        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.fx, "fxOudeNoteWhite", 0, null);
+        if (null != null) {
+            null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
+        var pivot2: libs.heaps.slib.SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var8, Float);
         pivot2.centerFactorY = cast(var9, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
+        if (null != null) {
+            hSprite.smooth = null;
         }
         this.beatFx = hSprite;
         this.currentFxScroller = this.owner._level.scroller;
         this.currentFxScroller.addChildAt(this.beatFx, Const.DP_FOREGROUND_FX);
         this.beatFx.set_visible(false);
-        this.tw = new Tweenie(60.0);
+        this.tw = new libs.misc.Tweenie(60.0);
     }
 
     public override function dispose(): Void {
@@ -77,7 +75,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
             this.owner._level.scroller.addChildAt(this.beatFx, Const.DP_FOREGROUND_FX);
         }
         if (!this.disableSounds && !this.customSoundManagement) {
-            super.playReleaseSfx(null, null, false, null, null);
+            super.playReleaseSfx(null, null);
         }
         if (cinf.fxId != null) {
             if (this.shouldCrit) {

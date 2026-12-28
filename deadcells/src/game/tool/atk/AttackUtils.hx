@@ -31,6 +31,8 @@ class AttackUtils {
     }
 
     public static function createFromCollector(source: en.mob.boss.Collector, baseDmg: Dynamic, tier: Null<Int>): tool.atk.AttackData {
+        var var3: libs.Rand = null;
+        var var4: Bool = false;
         var var6: Float;
         if (baseDmg == null) {
             var6 = 0.0;
@@ -41,56 +43,43 @@ class AttackUtils {
                     var6 = cast(baseDmg, Float);
                 case TBool:
                     var6 = (cast(baseDmg, Bool) == true ? 1.0 : 0.0);
-                case TClass(var13):
-                    if (var13 != hl.types.ArrayBase) {
-                        if (var13 != String) {
-                            var6 = 0.0;
+                case TClass(Array):
+                    var var16: Array<Float>;
+                    var16 = baseDmg;
+                    if (var16.length == 1) {
+                        if (var4 || Cdb.NO_RANDOM) {
+                            var6 = var16[0];
                         } else {
-                            var var28: String = (baseDmg == null ? null : Std.string(baseDmg));
-                            var6 = cast(Std.parseInt("0x" + var28.substr(1, 999)), Int);
+                            var var45: Float = var16[0];
+                            var var20: Float;
+                            if (var3 == null) {
+                                var20 = 0.9 + Math.random() * 0.20000000000000007;
+                            } else {
+                                var var55: Float = (var3.seed * 16807.0) % 2147483647.0;
+                                var3.seed = var55;
+                                var20 = 0.9 + ((Std.int(var55) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                            }
+                            var var67: Float = var45 * var20;
+                            var6 = (Type.typeof(var16[0]) == Type.ValueType.TInt ? Std.int((var67 > 0.0 ? var67 + 0.5 : (var67 < 0.0 ? var67 - 0.5 : 0.0))) : var67);
                         }
                     } else {
-                        var var16: Array<Float>;
-                        var16 = baseDmg;
-                        if (var16.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var var45: Float;
-                                var45 = var16[0];
-                                var var20: Float;
-                                if (null == null) {
-                                    var20 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var var55: Float;
-                                    var55 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var55;
-                                    var20 = 0.9 + ((Std.int(var55) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var var67: Float;
-                                var67 = var45 * var20;
-                                var var80: Float = (Type.typeof(var16[0]) == Type.ValueType.TInt ? Std.int((var67 > 0.0 ? var67 + 0.5 : (var67 < 0.0 ? var67 - 0.5 : 0.0))) : var67);
-                                var6 = var80;
-                            } else {
-                                var6 = var16[0];
-                            }
+                        if (var4) {
+                            var6 = (var16[0] + var16[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var6 = (var16[0] + var16[1]) * 0.5;
+                            if (var3 == null) {
+                                var var98: Float = var16[0];
+                                var var104: Float = var16[1];
+                                var6 = var98 + Math.random() * (var104 - var98);
                             } else {
-                                if (null == null) {
-                                    var var98: Float;
-                                    var98 = var16[0];
-                                    var6 = var98 + Math.random() * (var16[1] - var98);
-                                } else {
-                                    var var114: Float;
-                                    var114 = var16[0];
-                                    var var122: Float;
-                                    var122 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var122;
-                                    var6 = var114 + ((Std.int(var122) & 1073741823) : Int) % 10007 / 10007.0 * (var16[1] - var114);
-                                }
+                                var var114: Float = var16[0];
+                                var var122: Float = (var3.seed * 16807.0) % 2147483647.0;
+                                var3.seed = var122;
+                                var6 = var114 + ((Std.int(var122) & 1073741823) : Int) % 10007 / 10007.0 * (var16[1] - var114);
                             }
                         }
                     }
+                case TClass(String):
+                    var6 = cast(Std.parseInt("0x" + (baseDmg == null ? null : Std.string(baseDmg)).substr(1, 999)), Int);
                 default:
                     var6 = 0.0;
             }
@@ -242,8 +231,15 @@ class AttackUtils {
 
     public static function updateDamages(atk: tool.atk.AttackData, target: Entity): Void {
         var atkTarget: tool.atk.AttackTarget = target.attackTarget;
-        var atkSource: tool.atk.AttackSource = (atk.source != null ? atk.source.attackSource : null);
+        var atkSource: tool.atk.AttackSource;
+        if (atk.source != null) {
+            atkSource = atk.source.attackSource;
+        } else {
+            atkSource = null;
+        }
         var atkBaseDmg: Dynamic = atk.baseDmg;
+        var var7: libs.Rand = null;
+        var var8: Bool = false;
         var dmg: Float;
         if (atkBaseDmg == null) {
             dmg = 0.0;
@@ -254,56 +250,43 @@ class AttackUtils {
                     dmg = cast(atkBaseDmg, Float);
                 case TBool:
                     dmg = (cast(atkBaseDmg, Bool) == true ? 1.0 : 0.0);
-                case TClass(var17):
-                    if (var17 != hl.types.ArrayBase) {
-                        if (var17 != String) {
-                            dmg = 0.0;
+                case TClass(Array):
+                    var var20: Array<Float>;
+                    var20 = atkBaseDmg;
+                    if (var20.length == 1) {
+                        if (var8 || Cdb.NO_RANDOM) {
+                            dmg = var20[0];
                         } else {
-                            var var32: String = (atkBaseDmg == null ? null : Std.string(atkBaseDmg));
-                            dmg = cast(Std.parseInt("0x" + var32.substr(1, 999)), Int);
+                            var var50: Float = var20[0];
+                            var var24: Float;
+                            if (var7 == null) {
+                                var24 = 0.9 + Math.random() * 0.20000000000000007;
+                            } else {
+                                var var60: Float = (var7.seed * 16807.0) % 2147483647.0;
+                                var7.seed = var60;
+                                var24 = 0.9 + ((Std.int(var60) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                            }
+                            var var72: Float = var50 * var24;
+                            dmg = (Type.typeof(var20[0]) == Type.ValueType.TInt ? Std.int((var72 > 0.0 ? var72 + 0.5 : (var72 < 0.0 ? var72 - 0.5 : 0.0))) : var72);
                         }
                     } else {
-                        var var20: Array<Float>;
-                        var20 = atkBaseDmg;
-                        if (var20.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var var50: Float;
-                                var50 = var20[0];
-                                var var24: Float;
-                                if (null == null) {
-                                    var24 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var var60: Float;
-                                    var60 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var60;
-                                    var24 = 0.9 + ((Std.int(var60) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var var72: Float;
-                                var72 = var50 * var24;
-                                var var85: Float = (Type.typeof(var20[0]) == Type.ValueType.TInt ? Std.int((var72 > 0.0 ? var72 + 0.5 : (var72 < 0.0 ? var72 - 0.5 : 0.0))) : var72);
-                                dmg = var85;
-                            } else {
-                                dmg = var20[0];
-                            }
+                        if (var8) {
+                            dmg = (var20[0] + var20[1]) * 0.5;
                         } else {
-                            if (false) {
-                                dmg = (var20[0] + var20[1]) * 0.5;
+                            if (var7 == null) {
+                                var var103: Float = var20[0];
+                                var var109: Float = var20[1];
+                                dmg = var103 + Math.random() * (var109 - var103);
                             } else {
-                                if (null == null) {
-                                    var var103: Float;
-                                    var103 = var20[0];
-                                    dmg = var103 + Math.random() * (var20[1] - var103);
-                                } else {
-                                    var var119: Float;
-                                    var119 = var20[0];
-                                    var var127: Float;
-                                    var127 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var127;
-                                    dmg = var119 + ((Std.int(var127) & 1073741823) : Int) % 10007 / 10007.0 * (var20[1] - var119);
-                                }
+                                var var119: Float = var20[0];
+                                var var127: Float = (var7.seed * 16807.0) % 2147483647.0;
+                                var7.seed = var127;
+                                dmg = var119 + ((Std.int(var127) & 1073741823) : Int) % 10007 / 10007.0 * (var20[1] - var119);
                             }
                         }
                     }
+                case TClass(String):
+                    dmg = cast(Std.parseInt("0x" + (atkBaseDmg == null ? null : Std.string(atkBaseDmg)).substr(1, 999)), Int);
                 default:
                     dmg = 0.0;
             }
@@ -325,7 +308,12 @@ class AttackUtils {
         var finalDmgCap: Float = atkTarget.computeDamageCap(atk);
         dmg *= dmgReduceMul * dmgBonusMul;
         dmgScaledAdd *= dmgBonusMul;
-        var var168: Float = (atk.hitResult == HitResult.Critical ? atk.critMul : 1.0);
+        var var168: Float;
+        if (atk.hitResult == HitResult.Critical) {
+            var168 = atk.critMul;
+        } else {
+            var168 = 1.0;
+        }
         var var169: Float = dmg * var168;
         dmg = var169;
         if (atk.hitResult == HitResult.Miss || atk.hitResult == HitResult.Block) {

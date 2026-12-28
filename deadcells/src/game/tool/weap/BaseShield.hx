@@ -30,6 +30,7 @@ class BaseShield extends tool.Cooldown.Weapon {
 
     public static function createCounterBullet(owner: en.Hero, item: tool.InventItem, sourceAtk: tool.atk.AttackData, cBullet: en.Bullet): en.Bullet {
         var var4: Array<Float> = [80.0];
+        var rtRand:libs.Rand = null;
         var var39: Float;
         if (var4.length == 1) {
             if (Cdb.NO_RANDOM) {
@@ -38,12 +39,12 @@ class BaseShield extends tool.Cooldown.Weapon {
                 var var42: Float;
                 var42 = var4[0];
                 var var14: Float;
-                if (null == null) {
+                if (rtRand == null) {
                     var14 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
                     var var52: Float;
-                    var52 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var52;
+                    var52 = (rtRand.seed * 16807.0) % 2147483647.0;
+                    rtRand.seed = var52;
                     var14 = 0.9 + ((Std.int(var52) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
                 var var64: Float;
@@ -57,16 +58,17 @@ class BaseShield extends tool.Cooldown.Weapon {
                 var39 = var77;
             }
         } else {
-            if (null == null) {
+            if (rtRand == null) {
                 var var80: Float;
                 var80 = var4[0];
-                var39 = var80 + Math.random() * (var4[1] - var80);
+                var rtUpper = var4[1];
+                var39 = var80 + Math.random() * (rtUpper - var80);
             } else {
                 var var96: Float;
                 var96 = var4[0];
                 var var104: Float;
-                var104 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var104;
+                var104 = (rtRand.seed * 16807.0) % 2147483647.0;
+                rtRand.seed = var104;
                 var39 = var96 + ((Std.int(var104) & 1073741823) : Int) % 10007 / 10007.0 * (var4[1] - var96);
             }
         }
@@ -82,7 +84,7 @@ class BaseShield extends tool.Cooldown.Weapon {
         if (cBullet.isHeavy) {
             var dir: Int;
             if (source != null) {
-                dir = ((source.cx + source.xr) * 24.0 < (cBullet.cx + cBullet.xr) * 24.0 ? 1 : -1);
+                dir = ((cBullet.cx + cBullet.xr) * 24.0 > (source.cx + source.xr) * 24.0 ? 1 : -1);
             } else {
                 dir = (cBullet.dx > 0.0 ? 1 : -1);
             }
@@ -109,23 +111,17 @@ class BaseShield extends tool.Cooldown.Weapon {
         var partialPct: Float = this.item.getShieldAbsorb();
         this.totalParryDurationS = chargeS;
         var preShortPressParryDurationS: Float = 0.2;
-        var assistModeMultiplier: Array<Int> = [1];
-        var playedNonHeldParryAnim: Array<Dynamic> = [false];
+        var assistModeMultiplier: Int = 1;
+        var playedNonHeldParryAnim: Bool = false;
         s.dynOnChargeStart = () -> {
         var var50: Float;
-        var var1: Array<Int> = assistModeMultiplier;
-        var1[0] = (Main.ME.options.assistMode.easyParry ? 2 : 1);
-        var var12: Array<Dynamic> = playedNonHeldParryAnim;
-        var12[0] = false;
+    
+        assistModeMultiplier = (Main.ME.options.assistMode.easyParry ? 2 : 1);
+        playedNonHeldParryAnim = false;
         this.startTimeF = pr.Game.ME.ftime;
         this.parriedSomething = false;
         var owner2: en.Hero = this.owner;
-        if (this.canBeHeld) {
-            var50 = preShortPressParryDurationS;
-        } else {
-            var50 = this.totalParryDurationS;
-        }
-        owner2.setAffectS(96, var50 * assistModeMultiplier[0], this.owner.getRelevantTierFor(this.item), null);
+        owner2.setAffectS(96, (this.canBeHeld ? preShortPressParryDurationS : this.totalParryDurationS) * assistModeMultiplier, this.owner.getRelevantTierFor(this.item), null);
         this.owner.lastParryShield = this;
         if (this.canBeHeld) {
             this.owner.setAffectS(98, chargeS + 0.1, partialPct, null);
@@ -139,7 +135,43 @@ class BaseShield extends tool.Cooldown.Weapon {
         this.onShieldChargeStart();
         return;
     };
-        s.dynOnCharging = function(__lam0: Float): Void { __anon_36148(__ClosureCtx_22661.Ctx(partialPct, playedNonHeldParryAnim, this), __lam0); };
+        s.dynOnCharging = function(rtElapsed:Float): Void {
+            if (this.canBeHeld) {
+                this.onShieldHolding(rtElapsed);
+            }
+            if (this.canBeHeld && rtElapsed >= 1.0) {
+                this.executeAffixes();
+                this.owner.spr.get_anim().play(this.holdAnimId, null, null).stopOnLastFrame();
+                this.owner.setAffectS(98, 0.3, partialPct, null);
+                if (this.item.hasAffix("ShieldBulletAbsorb")) {
+                    this.owner.setAffectS(99, 0.3, (cast Data.affix.byId.get("ShieldBulletAbsorb") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct, null);
+                }
+            }
+            if (!this.canBeHeld && rtElapsed >= 0.5) {
+                this.executeAffixes();
+            }
+            if (!this.canBeHeld && rtElapsed >= 0.5) {
+                var var71: Bool = playedNonHeldParryAnim;
+                if (!var71) {
+                    playedNonHeldParryAnim = true;
+                    var elapsedS: Float;
+                    elapsedS = (pr.Game.ME.ftime - this.startTimeF) / 60.0;
+                    var parryDurationS: Float;
+                    parryDurationS = this.totalParryDurationS * (Main.ME.options.assistMode.easyParry ? 2 : 1) - elapsedS;
+                    this.owner.spr.get_anim().stopWithStateAnims();
+                    var play2: AnimManager;
+                    play2 = this.owner.spr.get_anim().play(this.parryAnimId, null, null);
+                    var sprLib: SpriteLib;
+                    sprLib = this.owner.spr.lib;
+                    var parryAnimId2: String;
+                    parryAnimId2 = this.parryAnimId;
+                    var var37: LibGroup = (parryAnimId2 == null ? sprLib.currentGroup : sprLib.groups.get(parryAnimId2));
+                    if (!play2.destroyed && play2.stack.length > 0) {
+                        play2.stack[play2.stack.length - 1].speed = var37.anim.length / (parryDurationS * 30.0);
+                    }
+                }
+            }
+        };
         var onShortPress: ((Float) -> Void) = function(ratio: Float) {
         if (pr.Game.ME == null) {
             return;
@@ -150,12 +182,13 @@ class BaseShield extends tool.Cooldown.Weapon {
             this.owner.removeAllAffects(96);
             return;
         }
-        if (this.canBeHeld && !(ratio < 1.0)) {
+        if (!this.canBeHeld || ratio < 1.0) {
+            this.startParry();
+        } else {
             this.owner.removeAllAffects(98);
             this.owner.removeAllAffects(99);
             this.owner.spr.get_anim().stopWithStateAnims();
-        } else {
-            this.startParry();
+
         }
     };
         s.dynOnChargeComplete = () -> {
@@ -164,7 +197,12 @@ class BaseShield extends tool.Cooldown.Weapon {
         }
         return;
     };
-        s.dynOnInterrupt = function(__lam0: Float): Void { __anon_36151(__ClosureCtx_22664.Ctx(this, onShortPress), __lam0); };
+        s.dynOnInterrupt = function(rtElapsed:Float): Void {
+            onShortPress(rtElapsed);
+            var permanentId: Int = this.item.permanentId;
+            var ownerCd: tool.Cooldown = this.owner.cd;
+            ownerCd._unsetK(1344274432);
+        };
     }
 
     public override function dispose(): Void {

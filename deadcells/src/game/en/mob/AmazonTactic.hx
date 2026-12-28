@@ -1888,6 +1888,10 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (cast(inf.props.width, Float) * 24.0 + targetHero.radius >= var99) {
                     var infPower: Dynamic;
                     infPower = inf.power;
+                    var var27: libs.Rand;
+                    var27 = null;
+                    var var108: Bool;
+                    var108 = false;
                     var var110: Float;
                     if (infPower == null) {
                         var110 = 0.0;
@@ -1899,66 +1903,43 @@ class AmazonTactic extends en.mob.AmazonBase {
                                 var110 = cast(infPower, Float);
                             case TBool:
                                 var110 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                            case TClass(var33):
-                                if (var33 != hl.types.ArrayBase) {
-                                    if (var33 != String) {
-                                        var110 = 0.0;
+                            case TClass(Array):
+                                var var36: Array<Float>;
+                                var36 = infPower;
+                                if (var36.length == 1) {
+                                    if (var108 || Cdb.NO_RANDOM) {
+                                        var110 = var36[0];
                                     } else {
-                                        var var44: String;
-                                        if (infPower == null) {
-                                            var44 = null;
+                                        var var126: Float = var36[0];
+                                        var var132: Float;
+                                        if (var27 == null) {
+                                            var132 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var44 = Std.string(infPower);
+                                            var var137: Float = (var27.seed * 16807.0) % 2147483647.0;
+                                            var27.seed = var137;
+                                            var132 = 0.9 + ((Std.int(var137) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
-                                        var110 = cast(Std.parseInt("0x" + var44.substr(1, 999)), Int);
+                                        var var149: Float = var126 * var132;
+                                        var110 = (Type.typeof(var36[0]) == Type.ValueType.TInt ? Std.int((var149 > 0.0 ? var149 + 0.5 : (var149 < 0.0 ? var149 - 0.5 : 0.0))) : var149);
                                     }
                                 } else {
-                                    var var36: Array<Float>;
-                                    var36 = infPower;
-                                    if (var36.length == 1) {
-                                        if (!false && !Cdb.NO_RANDOM) {
-                                            var var126: Float;
-                                            var126 = var36[0];
-                                            var var132: Float;
-                                            if (null == null) {
-                                                var132 = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                var var137: Float;
-                                                var137 = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = var137;
-                                                var132 = 0.9 + ((Std.int(var137) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var var149: Float;
-                                            var149 = var126 * var132;
-                                            var var162: Float;
-                                            if (Type.typeof(var36[0]) == Type.ValueType.TInt) {
-                                                var162 = Std.int((var149 > 0.0 ? var149 + 0.5 : (var149 < 0.0 ? var149 - 0.5 : 0.0)));
-                                            } else {
-                                                var162 = var149;
-                                            }
-                                            var110 = var162;
-                                        } else {
-                                            var110 = var36[0];
-                                        }
+                                    if (var108) {
+                                        var110 = (var36[0] + var36[1]) * 0.5;
                                     } else {
-                                        if (false) {
-                                            var110 = (var36[0] + var36[1]) * 0.5;
+                                        if (var27 == null) {
+                                            var var180: Float = var36[0];
+                                            var var186: Float = var36[1];
+                                            var110 = var180 + Math.random() * (var186 - var180);
                                         } else {
-                                            if (null == null) {
-                                                var var180: Float;
-                                                var180 = var36[0];
-                                                var110 = var180 + Math.random() * (var36[1] - var180);
-                                            } else {
-                                                var var196: Float;
-                                                var196 = var36[0];
-                                                var var204: Float;
-                                                var204 = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = var204;
-                                                var110 = var196 + ((Std.int(var204) & 1073741823) : Int) % 10007 / 10007.0 * (var36[1] - var196);
-                                            }
+                                            var var196: Float = var36[0];
+                                            var var204: Float = (var27.seed * 16807.0) % 2147483647.0;
+                                            var27.seed = var204;
+                                            var110 = var196 + ((Std.int(var204) & 1073741823) : Int) % 10007 / 10007.0 * (var36[1] - var196);
                                         }
                                     }
                                 }
+                            case TClass(String):
+                                var110 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
                             default:
                                 var110 = 0.0;
                         }
@@ -1970,7 +1951,28 @@ class AmazonTactic extends en.mob.AmazonBase {
                     if (atkData.hitResult != HitResult.Miss) {
                         var targetHeroCd: tool.Cooldown;
                         targetHeroCd = targetHero.cd;
-                        targetHeroCd._setF(-1736441856, cast(inf.props.triggerDelay, Float) * targetHero.cd.baseFps, false);
+                        var var243: Float;
+                        var243 = Math.ffloor(cast(inf.props.triggerDelay, Float) * targetHero.cd.baseFps * 1000.0) / 1000.0;
+                        var get2: tool.Cooldown.CdInst;
+                        get2 = targetHeroCd.fastCheck.get(-1736441856);
+                        if (get2 == null || !(var243 < get2.frames) || !false) {
+                            if (var243 <= 0.0 && get2 != null) {
+                                if (get2 != null) {
+                                    targetHeroCd.cdList.remove(get2);
+                                    get2.frames = 0.0;
+                                    targetHeroCd.fastCheck.remove(get2.k);
+                                }
+                            } else {
+                                if (get2 != null) {
+                                    get2.frames = var243;
+                                } else {
+                                    var cdInst: tool.Cooldown.CdInst;
+                                    cdInst = new tool.Cooldown.CdInst(-1736441856, var243);
+                                    targetHeroCd.fastCheck.set(-1736441856, cdInst);
+                                    targetHeroCd.cdList.push(cdInst);
+                                }
+                            }
+                        }
                     }
                 }
                 return;
@@ -2256,10 +2258,11 @@ class AmazonTactic extends en.mob.AmazonBase {
             if (e == null) {
                 var62 = 99999.0;
             } else {
+                var roundtripScale:Float = 0.020833333333333332;
                 var var68: Float;
                 var68 = this.cx + this.xr - (e.cx + e.xr);
                 var var81: Float;
-                var81 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                var81 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                 var62 = var68 * var68 + var81 * var81;
             }
             var3 = Math.sqrt(var62);
@@ -2278,17 +2281,12 @@ class AmazonTactic extends en.mob.AmazonBase {
         } else {
             var108 = false;
         }
-        var var109: Bool;
-        var var25: Null<Int>;
-        var var2: Entity;
         var var29: Bool;
         if (var108) {
-            var109 = false;
-            var25 = null;
-            var2 = this;
-            if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                var29 = false;
-            } else {
+            var var109: Bool = false;
+            var var25: Null<Int> = null;
+            var var2: Entity = this;
+            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var var112: LevelMap;
                 if (this._level == null) {
                     var112 = null;
@@ -2300,13 +2298,12 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var eCy2: Int;
                 eCy2 = e.cy;
                 var29 = var112.hasColl(eCx2, eCy2);
+            } else {
+                var29 = false;
             }
-        } else {
-            return false;
-        }
         if (var29) {
-            if (!super.sightCheckCase(e.cx - 1, e.cy, false, null)) {
-                return super.sightCheckCase(e.cx + 1, e.cy, false, null);
+            if (!super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
+                return super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             }
             return true;
         }
@@ -2320,51 +2317,25 @@ class AmazonTactic extends en.mob.AmazonBase {
             var var33: Int = var175;
             var var34: Int = var188;
             var var191: LevelMap;
-            if (this._level == null) {
+            if ((this : Entity)._level == null) {
                 var191 = null;
             } else {
-                var191 = this._level.map;
+                var191 = (this : Entity)._level.map;
             }
             var var21: LevelMap;
             var var40: Bool;
-            if (var153 >= 0 && var153 < var191.wid && var166 >= 0 && var166 < var191.hei) {
-                if (var191.hasColl(var153, var166) && var191.collisions[var153 + var166 * var191.wid] & 4 == 0) {
-                    if (var109) {
-                        if (this._level == null) {
-                            var21 = null;
-                        } else {
-                            var21 = this._level.map;
-                        }
-                        if (var153 >= 0 && var153 < var21.wid && var166 >= 0 && var166 < var21.hei) {
-                            if (var21.collisions[var153 + var166 * var21.wid] & 8 != 0) {
-                                if (var21.hasColl(var153, var166 + 1)) {
-                                    var40 = var153 >= 0 && var153 < var21.wid && var166 - 1 >= 0 && var166 - 1 < var21.hei && var21.collisions[var153 + (var166 - 1) * var21.wid] & 512 != 0;
-                                } else {
-                                    var40 = true;
-                                }
-                            } else {
-                                var40 = false;
-                            }
-                        } else {
-                            var40 = false;
-                        }
-                    } else {
-                        var40 = false;
-                    }
-                } else {
-                    var40 = true;
-                }
-            } else {
+            if (!(var153 >= 0 && var153 < var191.wid && var166 >= 0 && var166 < var191.hei) || var191.hasColl(var153, var166) && var191.collisions[var153 + var166 * var191.wid] & 4 == 0) {
                 if (var109) {
-                    if (this._level == null) {
+                    if ((this : Entity)._level == null) {
                         var21 = null;
                     } else {
-                        var21 = this._level.map;
+                        var21 = (this : Entity)._level.map;
                     }
                     if (var153 >= 0 && var153 < var21.wid && var166 >= 0 && var166 < var21.hei) {
                         if (var21.collisions[var153 + var166 * var21.wid] & 8 != 0) {
                             if (var21.hasColl(var153, var166 + 1)) {
-                                var40 = var153 >= 0 && var153 < var21.wid && var166 - 1 >= 0 && var166 - 1 < var21.hei && var21.collisions[var153 + (var166 - 1) * var21.wid] & 512 != 0;
+                                var rtIndex = var166 - 1;
+                                var40 = var153 >= 0 && var153 < var21.wid && rtIndex >= 0 && rtIndex < var21.hei && var21.collisions[var153 + (rtIndex) * var21.wid] & 512 != 0;
                             } else {
                                 var40 = true;
                             }
@@ -2377,14 +2348,16 @@ class AmazonTactic extends en.mob.AmazonBase {
                 } else {
                     var40 = false;
                 }
+            } else {
+                var40 = true;
             }
             var var42: Bool;
             if (!var40) {
                 var var277: LevelMap;
-                if (this._level == null) {
+                if ((this : Entity)._level == null) {
                     var277 = null;
                 } else {
-                    var277 = this._level.map;
+                    var277 = (this : Entity)._level.map;
                 }
                 var var279: Int;
                 var279 = cast(var25, Int);
@@ -2403,51 +2376,25 @@ class AmazonTactic extends en.mob.AmazonBase {
             var var406: Bool;
             if (var42) {
                 var var296: LevelMap;
-                if (this._level == null) {
+                if ((this : Entity)._level == null) {
                     var296 = null;
                 } else {
-                    var296 = this._level.map;
+                    var296 = (this : Entity)._level.map;
                 }
                 var var38: LevelMap;
                 var var44: Bool;
-                if (var175 >= 0 && var175 < var296.wid && var188 >= 0 && var188 < var296.hei) {
-                    if (var296.hasColl(var175, var188) && var296.collisions[var175 + var188 * var296.wid] & 4 == 0) {
-                        if (var109) {
-                            if (this._level == null) {
-                                var38 = null;
-                            } else {
-                                var38 = this._level.map;
-                            }
-                            if (var175 >= 0 && var175 < var38.wid && var188 >= 0 && var188 < var38.hei) {
-                                if (var38.collisions[var175 + var188 * var38.wid] & 8 != 0) {
-                                    if (var38.hasColl(var175, var188 + 1)) {
-                                        var44 = var175 >= 0 && var175 < var38.wid && var188 - 1 >= 0 && var188 - 1 < var38.hei && var38.collisions[var175 + (var188 - 1) * var38.wid] & 512 != 0;
-                                    } else {
-                                        var44 = true;
-                                    }
-                                } else {
-                                    var44 = false;
-                                }
-                            } else {
-                                var44 = false;
-                            }
-                        } else {
-                            var44 = false;
-                        }
-                    } else {
-                        var44 = true;
-                    }
-                } else {
+                if (!(var175 >= 0 && var175 < var296.wid && var188 >= 0 && var188 < var296.hei) || var296.hasColl(var175, var188) && var296.collisions[var175 + var188 * var296.wid] & 4 == 0) {
                     if (var109) {
-                        if (this._level == null) {
+                        if ((this : Entity)._level == null) {
                             var38 = null;
                         } else {
-                            var38 = this._level.map;
+                            var38 = (this : Entity)._level.map;
                         }
                         if (var175 >= 0 && var175 < var38.wid && var188 >= 0 && var188 < var38.hei) {
                             if (var38.collisions[var175 + var188 * var38.wid] & 8 != 0) {
                                 if (var38.hasColl(var175, var188 + 1)) {
-                                    var44 = var175 >= 0 && var175 < var38.wid && var188 - 1 >= 0 && var188 - 1 < var38.hei && var38.collisions[var175 + (var188 - 1) * var38.wid] & 512 != 0;
+                                    var rtIndex = var188 - 1;
+                                    var44 = var175 >= 0 && var175 < var38.wid && rtIndex >= 0 && rtIndex < var38.hei && var38.collisions[var175 + (rtIndex) * var38.wid] & 512 != 0;
                                 } else {
                                     var44 = true;
                                 }
@@ -2460,14 +2407,16 @@ class AmazonTactic extends en.mob.AmazonBase {
                     } else {
                         var44 = false;
                     }
+                } else {
+                    var44 = true;
                 }
                 var var45: Bool;
                 if (!var44) {
                     var var387: LevelMap;
-                    if (this._level == null) {
+                    if ((this : Entity)._level == null) {
                         var387 = null;
                     } else {
-                        var387 = this._level.map;
+                        var387 = (this : Entity)._level.map;
                     }
                     var var389: Int;
                     var389 = cast(var25, Int);
@@ -2495,7 +2444,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var var412: Int = (var409 < 0 ? -var409 : var409);
             var var414: Int = (var410 < 0 ? -var410 : var410);
             var var415: Bool = var412 > var414;
-            if (var412 > var414) {
+            if (var415) {
                 var189 = var166;
                 var32 = var153;
                 var33 = var188;
@@ -2521,8 +2470,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var var426: Bool = true;
             if (var415) {
                 var var52: Int;
-                var52 = var33 + 1;
-                for (var427 in var189...var52) {
+                for (var427 in var189...(var33 + 1)) {
                     var var429: LevelMap;
                     if (var2._level == null) {
                         var429 = null;
@@ -2531,48 +2479,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     }
                     var var462: LevelMap;
                     var var58: Bool;
-                    if (var49 >= 0 && var49 < var429.wid && var427 >= 0 && var427 < var429.hei) {
-                        var var448: Bool;
-                        if (var49 >= 0 && var49 < var429.wid && var427 >= 0 && var427 < var429.hei) {
-                            var wid2: Int;
-                            wid2 = var429.wid;
-                            var448 = var429.collisions[var49 + var427 * var429.wid] & 1 != 0;
-                        } else {
-                            var448 = true;
-                        }
-                        if (var448) {
-                            var wid3: Int;
-                            wid3 = var429.wid;
-                            if (var429.collisions[var49 + var427 * var429.wid] & 4 == 0) {
-                                if (var109) {
-                                    if (var2._level == null) {
-                                        var462 = null;
-                                    } else {
-                                        var462 = var2._level.map;
-                                    }
-                                    if (var49 >= 0 && var49 < var462.wid && var427 >= 0 && var427 < var462.hei) {
-                                        if (var462.collisions[var49 + var427 * var462.wid] & 8 != 0) {
-                                            if (var462.hasColl(var49, var427 + 1)) {
-                                                var58 = var49 >= 0 && var49 < var462.wid && var427 - 1 >= 0 && var427 - 1 < var462.hei && var462.collisions[var49 + (var427 - 1) * var462.wid] & 512 != 0;
-                                            } else {
-                                                var58 = true;
-                                            }
-                                        } else {
-                                            var58 = false;
-                                        }
-                                    } else {
-                                        var58 = false;
-                                    }
-                                } else {
-                                    var58 = false;
-                                }
-                            } else {
-                                var58 = true;
-                            }
-                        } else {
-                            var58 = true;
-                        }
-                    } else {
+                    if (!(var49 >= 0 && var49 < var429.wid && var427 >= 0 && var427 < var429.hei) || (var49 >= 0 && var49 < var429.wid && var427 >= 0 && var427 < var429.hei ? var429.collisions[var49 + var427 * var429.wid] & 1 != 0 : true) && var429.collisions[var49 + var427 * var429.wid] & 4 == 0) {
                         if (var109) {
                             if (var2._level == null) {
                                 var462 = null;
@@ -2582,7 +2489,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                             if (var49 >= 0 && var49 < var462.wid && var427 >= 0 && var427 < var462.hei) {
                                 if (var462.collisions[var49 + var427 * var462.wid] & 8 != 0) {
                                     if (var462.hasColl(var49, var427 + 1)) {
-                                        var58 = var49 >= 0 && var49 < var462.wid && var427 - 1 >= 0 && var427 - 1 < var462.hei && var462.collisions[var49 + (var427 - 1) * var462.wid] & 512 != 0;
+                                        var rtIndex = var427 - 1;
+                                        var58 = var49 >= 0 && var49 < var462.wid && rtIndex >= 0 && rtIndex < var462.hei && var462.collisions[var49 + (rtIndex) * var462.wid] & 512 != 0;
                                     } else {
                                         var58 = true;
                                     }
@@ -2595,6 +2503,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                         } else {
                             var58 = false;
                         }
+                    } else {
+                        var58 = true;
                     }
                     var var60: Bool;
                     if (!var58) {
@@ -2607,7 +2517,6 @@ class AmazonTactic extends en.mob.AmazonBase {
                         var var518: Int;
                         var518 = cast(var25, Int);
                         var wid4: Int;
-                        wid4 = var516.wid;
                         var var521: Int;
                         var521 = var49 + var427 * var516.wid;
                         if (var521 >= var516.fastSpots.length) {
@@ -2634,8 +2543,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
             } else {
                 var var542: Int;
-                var542 = var33 + 1;
-                for (var543 in var189...var542) {
+                for (var543 in var189...(var33 + 1)) {
                     var var545: LevelMap;
                     if (var2._level == null) {
                         var545 = null;
@@ -2644,48 +2552,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     }
                     var var581: LevelMap;
                     var var636: Bool;
-                    if (var543 >= 0 && var543 < var545.wid && var49 >= 0 && var49 < var545.hei) {
-                        var var567: Bool;
-                        if (var543 >= 0 && var543 < var545.wid && var49 >= 0 && var49 < var545.hei) {
-                            var wid5: Int;
-                            wid5 = var545.wid;
-                            var567 = var545.collisions[var543 + var49 * var545.wid] & 1 != 0;
-                        } else {
-                            var567 = true;
-                        }
-                        if (var567) {
-                            var wid6: Int;
-                            wid6 = var545.wid;
-                            if (var545.collisions[var543 + var49 * var545.wid] & 4 == 0) {
-                                if (var109) {
-                                    if (var2._level == null) {
-                                        var581 = null;
-                                    } else {
-                                        var581 = var2._level.map;
-                                    }
-                                    if (var543 >= 0 && var543 < var581.wid && var49 >= 0 && var49 < var581.hei) {
-                                        if (var581.collisions[var543 + var49 * var581.wid] & 8 != 0) {
-                                            if (var581.hasColl(var543, var49 + 1)) {
-                                                var636 = var543 >= 0 && var543 < var581.wid && var49 - 1 >= 0 && var49 - 1 < var581.hei && var581.collisions[var543 + (var49 - 1) * var581.wid] & 512 != 0;
-                                            } else {
-                                                var636 = true;
-                                            }
-                                        } else {
-                                            var636 = false;
-                                        }
-                                    } else {
-                                        var636 = false;
-                                    }
-                                } else {
-                                    var636 = false;
-                                }
-                            } else {
-                                var636 = true;
-                            }
-                        } else {
-                            var636 = true;
-                        }
-                    } else {
+                    if (!(var543 >= 0 && var543 < var545.wid && var49 >= 0 && var49 < var545.hei) || (var543 >= 0 && var543 < var545.wid && var49 >= 0 && var49 < var545.hei ? var545.collisions[var543 + var49 * var545.wid] & 1 != 0 : true) && var545.collisions[var543 + var49 * var545.wid] & 4 == 0) {
                         if (var109) {
                             if (var2._level == null) {
                                 var581 = null;
@@ -2695,7 +2562,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                             if (var543 >= 0 && var543 < var581.wid && var49 >= 0 && var49 < var581.hei) {
                                 if (var581.collisions[var543 + var49 * var581.wid] & 8 != 0) {
                                     if (var581.hasColl(var543, var49 + 1)) {
-                                        var636 = var543 >= 0 && var543 < var581.wid && var49 - 1 >= 0 && var49 - 1 < var581.hei && var581.collisions[var543 + (var49 - 1) * var581.wid] & 512 != 0;
+                                        var rtIndex = var49 - 1;
+                                        var636 = var543 >= 0 && var543 < var581.wid && rtIndex >= 0 && rtIndex < var581.hei && var581.collisions[var543 + (rtIndex) * var581.wid] & 512 != 0;
                                     } else {
                                         var636 = true;
                                     }
@@ -2708,6 +2576,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                         } else {
                             var636 = false;
                         }
+                    } else {
+                        var636 = true;
                     }
                     var var646: Bool;
                     if (!var636) {
@@ -2720,7 +2590,6 @@ class AmazonTactic extends en.mob.AmazonBase {
                         var var640: Int;
                         var640 = cast(var25, Int);
                         var wid7: Int;
-                        wid7 = var638.wid;
                         var var643: Int;
                         var643 = var543 + var49 * var638.wid;
                         if (var643 >= var638.fastSpots.length) {
@@ -2760,16 +2629,16 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var var671: Int;
         var var673: Int;
-        if (var61(var153, var166) && var61(var175, var188)) {
+        if (!(var61(var153, var166) && var61(var175, var188))) {
+            return false;
+        } else {
             var var670: Int = var188 - var166;
             var671 = var175 - var153;
             var673 = (var670 < 0 ? -var670 : var670);
-        } else {
-            return false;
         }
         var var675: Int = (var671 < 0 ? -var671 : var671);
         var var676: Bool = var673 > var675;
-        if (var673 > var675) {
+        if (var676) {
             var663 = var166;
             var664 = var153;
             var665 = var188;
@@ -2792,8 +2661,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var var690: Int = (var664 < var666 ? 1 : -1);
         var var691: Bool = true;
         if (var676) {
-            var var694: Int = var665 + 1;
-            for (var695 in var663...var694) {
+            for (var695 in var663...(var665 + 1)) {
                 if (!var61(var689, var695)) {
                     var691 = false;
                     break;
@@ -2807,8 +2675,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
             }
         } else {
-            var var704: Int = var665 + 1;
-            for (var705 in var663...var704) {
+            for (var705 in var663...(var665 + 1)) {
                 if (!var61(var705, var689)) {
                     var691 = false;
                     break;
@@ -2823,6 +2690,8 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
         }
         return var691;
+        }
+        return false;
     }
 
     public function scream(): Void {
@@ -3931,33 +3800,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                     var var76: LevelMap;
                     var var78: Int;
                     var var79: Int;
-                    if (var48.hasColl(cx2, var52)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var10: LevelMap;
-                        if (this._level == null) {
-                            var10 = null;
-                        } else {
-                            var10 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var10.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var20 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var76 = null;
-                                } else {
-                                    var76 = this._level.map;
-                                }
-                                var78 = this.cx;
-                                var79 = this.cy;
-                                var20 = var78 >= 0 && var78 < var76.wid && var79 >= 0 && var79 < var76.hei && var76.collisions[var78 + var79 * var76.wid] & 512 != 0;
-                            } else {
-                                var20 = false;
-                            }
-                        }
+                    if ((var48.hasColl(cx2, var52)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var20 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                             if (this._level == null) {

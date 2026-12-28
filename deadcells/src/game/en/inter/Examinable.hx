@@ -129,28 +129,8 @@ class Examinable extends en.Interactive {
                     var var97: LevelMap;
                     var var99: Int;
                     var var100: Int;
-                    if (var71.hasColl(byCx, var73)) {
-                        var byYr: Float;
-                        byYr = by.yr;
-                        var var9: LevelMap = (by._level == null ? null : by._level.map);
-                        var groundYr: Float;
-                        groundYr = var9.getGroundYr(by.cx, by.cy, by.xr, by.yr);
-                        if (byYr >= groundYr && by.dy == 0.0) {
-                            var19 = true;
-                        } else {
-                            if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                                if (by._level == null) {
-                                    var97 = null;
-                                } else {
-                                    var97 = by._level.map;
-                                }
-                                var99 = by.cx;
-                                var100 = by.cy;
-                                var19 = var99 >= 0 && var99 < var97.wid && var100 >= 0 && var100 < var97.hei && var97.collisions[var99 + var100 * var97.wid] & 512 != 0;
-                            } else {
-                                var19 = false;
-                            }
-                        }
+                    if ((var71.hasColl(byCx, var73)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                        var19 = true;
                     } else {
                         if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
                             if (by._level == null) {
@@ -174,30 +154,24 @@ class Examinable extends en.Interactive {
         } else {
             var19 = false;
         }
-        var var117: Bool;
-        var var25: Null<Int>;
-        var var26: Entity;
         var var30: Bool;
         if (var19 && !this.cd.fastCheck.exists(811597824)) {
-            var117 = false;
-            var25 = null;
-            var26 = by;
-            if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
-                var30 = false;
-            } else {
+            var var117: Bool = false;
+            var var25: Null<Int> = null;
+            var var26: Entity = by;
+            if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
                 var var120: LevelMap = (by._level == null ? null : by._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
                 var30 = var120.hasColl(cx2, cy2);
+            } else {
+                var30 = false;
             }
-        } else {
-            return false;
-        }
         if (var30) {
-            if (!by.sightCheckCase(this.cx - 1, this.cy, false, null)) {
-                return by.sightCheckCase(this.cx + 1, this.cy, false, null);
+            if (!by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>))) {
+                return by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
             }
             return true;
         }
@@ -213,34 +187,7 @@ class Examinable extends en.Interactive {
             var var197: LevelMap = (by._level == null ? null : by._level.map);
             var var230: LevelMap;
             var var43: Bool;
-            if (var161 >= 0 && var161 < var197.wid && var172 >= 0 && var172 < var197.hei) {
-                if (var197.hasColl(var161, var172) && var197.collisions[var161 + var172 * var197.wid] & 4 == 0) {
-                    if (var117) {
-                        if (by._level == null) {
-                            var230 = null;
-                        } else {
-                            var230 = by._level.map;
-                        }
-                        if (var161 >= 0 && var161 < var230.wid && var172 >= 0 && var172 < var230.hei) {
-                            if (var230.collisions[var161 + var172 * var230.wid] & 8 != 0) {
-                                if (var230.hasColl(var161, var172 + 1)) {
-                                    var43 = var161 >= 0 && var161 < var230.wid && var172 - 1 >= 0 && var172 - 1 < var230.hei && var230.collisions[var161 + (var172 - 1) * var230.wid] & 512 != 0;
-                                } else {
-                                    var43 = true;
-                                }
-                            } else {
-                                var43 = false;
-                            }
-                        } else {
-                            var43 = false;
-                        }
-                    } else {
-                        var43 = false;
-                    }
-                } else {
-                    var43 = true;
-                }
-            } else {
+            if (!(var161 >= 0 && var161 < var197.wid && var172 >= 0 && var172 < var197.hei) || var197.hasColl(var161, var172) && var197.collisions[var161 + var172 * var197.wid] & 4 == 0) {
                 if (var117) {
                     if (by._level == null) {
                         var230 = null;
@@ -250,7 +197,8 @@ class Examinable extends en.Interactive {
                     if (var161 >= 0 && var161 < var230.wid && var172 >= 0 && var172 < var230.hei) {
                         if (var230.collisions[var161 + var172 * var230.wid] & 8 != 0) {
                             if (var230.hasColl(var161, var172 + 1)) {
-                                var43 = var161 >= 0 && var161 < var230.wid && var172 - 1 >= 0 && var172 - 1 < var230.hei && var230.collisions[var161 + (var172 - 1) * var230.wid] & 512 != 0;
+                                var rtIndex = var172 - 1;
+                                var43 = var161 >= 0 && var161 < var230.wid && rtIndex >= 0 && rtIndex < var230.hei && var230.collisions[var161 + (rtIndex) * var230.wid] & 512 != 0;
                             } else {
                                 var43 = true;
                             }
@@ -263,6 +211,8 @@ class Examinable extends en.Interactive {
                 } else {
                     var43 = false;
                 }
+            } else {
+                var43 = true;
             }
             var var46: Bool;
             if (!var43) {
@@ -286,34 +236,7 @@ class Examinable extends en.Interactive {
                 var var300: LevelMap = (by._level == null ? null : by._level.map);
                 var var21: LevelMap;
                 var var49: Bool;
-                if (var181 >= 0 && var181 < var300.wid && var192 >= 0 && var192 < var300.hei) {
-                    if (var300.hasColl(var181, var192) && var300.collisions[var181 + var192 * var300.wid] & 4 == 0) {
-                        if (var117) {
-                            if (by._level == null) {
-                                var21 = null;
-                            } else {
-                                var21 = by._level.map;
-                            }
-                            if (var181 >= 0 && var181 < var21.wid && var192 >= 0 && var192 < var21.hei) {
-                                if (var21.collisions[var181 + var192 * var21.wid] & 8 != 0) {
-                                    if (var21.hasColl(var181, var192 + 1)) {
-                                        var49 = var181 >= 0 && var181 < var21.wid && var192 - 1 >= 0 && var192 - 1 < var21.hei && var21.collisions[var181 + (var192 - 1) * var21.wid] & 512 != 0;
-                                    } else {
-                                        var49 = true;
-                                    }
-                                } else {
-                                    var49 = false;
-                                }
-                            } else {
-                                var49 = false;
-                            }
-                        } else {
-                            var49 = false;
-                        }
-                    } else {
-                        var49 = true;
-                    }
-                } else {
+                if (!(var181 >= 0 && var181 < var300.wid && var192 >= 0 && var192 < var300.hei) || var300.hasColl(var181, var192) && var300.collisions[var181 + var192 * var300.wid] & 4 == 0) {
                     if (var117) {
                         if (by._level == null) {
                             var21 = null;
@@ -323,7 +246,8 @@ class Examinable extends en.Interactive {
                         if (var181 >= 0 && var181 < var21.wid && var192 >= 0 && var192 < var21.hei) {
                             if (var21.collisions[var181 + var192 * var21.wid] & 8 != 0) {
                                 if (var21.hasColl(var181, var192 + 1)) {
-                                    var49 = var181 >= 0 && var181 < var21.wid && var192 - 1 >= 0 && var192 - 1 < var21.hei && var21.collisions[var181 + (var192 - 1) * var21.wid] & 512 != 0;
+                                    var rtIndex = var192 - 1;
+                                    var49 = var181 >= 0 && var181 < var21.wid && rtIndex >= 0 && rtIndex < var21.hei && var21.collisions[var181 + (rtIndex) * var21.wid] & 512 != 0;
                                 } else {
                                     var49 = true;
                                 }
@@ -336,6 +260,8 @@ class Examinable extends en.Interactive {
                     } else {
                         var49 = false;
                     }
+                } else {
+                    var49 = true;
                 }
                 var var50: Bool;
                 if (!var49) {
@@ -366,7 +292,7 @@ class Examinable extends en.Interactive {
             var var416: Int = (var413 < 0 ? -var413 : var413);
             var var418: Int = (var414 < 0 ? -var414 : var414);
             var var419: Bool = var416 > var418;
-            if (var416 > var418) {
+            if (var419) {
                 var193 = var172;
                 var194 = var161;
                 var195 = var192;
@@ -392,53 +318,11 @@ class Examinable extends en.Interactive {
             var var430: Bool = true;
             if (var419) {
                 var var57: Int;
-                var57 = var195 + 1;
-                for (var431 in var193...var57) {
+                for (var431 in var193...(var195 + 1)) {
                     var var433: LevelMap = (var26._level == null ? null : var26._level.map);
                     var var466: LevelMap;
                     var var63: Bool;
-                    if (var54 >= 0 && var54 < var433.wid && var431 >= 0 && var431 < var433.hei) {
-                        var var452: Bool;
-                        if (var54 >= 0 && var54 < var433.wid && var431 >= 0 && var431 < var433.hei) {
-                            var wid2: Int;
-                            wid2 = var433.wid;
-                            var452 = var433.collisions[var54 + var431 * var433.wid] & 1 != 0;
-                        } else {
-                            var452 = true;
-                        }
-                        if (var452) {
-                            var wid3: Int;
-                            wid3 = var433.wid;
-                            if (var433.collisions[var54 + var431 * var433.wid] & 4 == 0) {
-                                if (var117) {
-                                    if (var26._level == null) {
-                                        var466 = null;
-                                    } else {
-                                        var466 = var26._level.map;
-                                    }
-                                    if (var54 >= 0 && var54 < var466.wid && var431 >= 0 && var431 < var466.hei) {
-                                        if (var466.collisions[var54 + var431 * var466.wid] & 8 != 0) {
-                                            if (var466.hasColl(var54, var431 + 1)) {
-                                                var63 = var54 >= 0 && var54 < var466.wid && var431 - 1 >= 0 && var431 - 1 < var466.hei && var466.collisions[var54 + (var431 - 1) * var466.wid] & 512 != 0;
-                                            } else {
-                                                var63 = true;
-                                            }
-                                        } else {
-                                            var63 = false;
-                                        }
-                                    } else {
-                                        var63 = false;
-                                    }
-                                } else {
-                                    var63 = false;
-                                }
-                            } else {
-                                var63 = true;
-                            }
-                        } else {
-                            var63 = true;
-                        }
-                    } else {
+                    if (!(var54 >= 0 && var54 < var433.wid && var431 >= 0 && var431 < var433.hei) || (var54 >= 0 && var54 < var433.wid && var431 >= 0 && var431 < var433.hei ? var433.collisions[var54 + var431 * var433.wid] & 1 != 0 : true) && var433.collisions[var54 + var431 * var433.wid] & 4 == 0) {
                         if (var117) {
                             if (var26._level == null) {
                                 var466 = null;
@@ -448,7 +332,8 @@ class Examinable extends en.Interactive {
                             if (var54 >= 0 && var54 < var466.wid && var431 >= 0 && var431 < var466.hei) {
                                 if (var466.collisions[var54 + var431 * var466.wid] & 8 != 0) {
                                     if (var466.hasColl(var54, var431 + 1)) {
-                                        var63 = var54 >= 0 && var54 < var466.wid && var431 - 1 >= 0 && var431 - 1 < var466.hei && var466.collisions[var54 + (var431 - 1) * var466.wid] & 512 != 0;
+                                        var rtIndex = var431 - 1;
+                                        var63 = var54 >= 0 && var54 < var466.wid && rtIndex >= 0 && rtIndex < var466.hei && var466.collisions[var54 + (rtIndex) * var466.wid] & 512 != 0;
                                     } else {
                                         var63 = true;
                                     }
@@ -461,6 +346,8 @@ class Examinable extends en.Interactive {
                         } else {
                             var63 = false;
                         }
+                    } else {
+                        var63 = true;
                     }
                     var var65: Bool;
                     if (!var63) {
@@ -468,7 +355,6 @@ class Examinable extends en.Interactive {
                         var var522: Int;
                         var522 = cast(var25, Int);
                         var wid4: Int;
-                        wid4 = var520.wid;
                         var var525: Int;
                         var525 = var54 + var431 * var520.wid;
                         if (var525 >= var520.fastSpots.length) {
@@ -495,53 +381,11 @@ class Examinable extends en.Interactive {
                 }
             } else {
                 var var546: Int;
-                var546 = var195 + 1;
-                for (var547 in var193...var546) {
+                for (var547 in var193...(var195 + 1)) {
                     var var549: LevelMap = (var26._level == null ? null : var26._level.map);
                     var var585: LevelMap;
                     var var640: Bool;
-                    if (var547 >= 0 && var547 < var549.wid && var54 >= 0 && var54 < var549.hei) {
-                        var var571: Bool;
-                        if (var547 >= 0 && var547 < var549.wid && var54 >= 0 && var54 < var549.hei) {
-                            var wid5: Int;
-                            wid5 = var549.wid;
-                            var571 = var549.collisions[var547 + var54 * var549.wid] & 1 != 0;
-                        } else {
-                            var571 = true;
-                        }
-                        if (var571) {
-                            var wid6: Int;
-                            wid6 = var549.wid;
-                            if (var549.collisions[var547 + var54 * var549.wid] & 4 == 0) {
-                                if (var117) {
-                                    if (var26._level == null) {
-                                        var585 = null;
-                                    } else {
-                                        var585 = var26._level.map;
-                                    }
-                                    if (var547 >= 0 && var547 < var585.wid && var54 >= 0 && var54 < var585.hei) {
-                                        if (var585.collisions[var547 + var54 * var585.wid] & 8 != 0) {
-                                            if (var585.hasColl(var547, var54 + 1)) {
-                                                var640 = var547 >= 0 && var547 < var585.wid && var54 - 1 >= 0 && var54 - 1 < var585.hei && var585.collisions[var547 + (var54 - 1) * var585.wid] & 512 != 0;
-                                            } else {
-                                                var640 = true;
-                                            }
-                                        } else {
-                                            var640 = false;
-                                        }
-                                    } else {
-                                        var640 = false;
-                                    }
-                                } else {
-                                    var640 = false;
-                                }
-                            } else {
-                                var640 = true;
-                            }
-                        } else {
-                            var640 = true;
-                        }
-                    } else {
+                    if (!(var547 >= 0 && var547 < var549.wid && var54 >= 0 && var54 < var549.hei) || (var547 >= 0 && var547 < var549.wid && var54 >= 0 && var54 < var549.hei ? var549.collisions[var547 + var54 * var549.wid] & 1 != 0 : true) && var549.collisions[var547 + var54 * var549.wid] & 4 == 0) {
                         if (var117) {
                             if (var26._level == null) {
                                 var585 = null;
@@ -551,7 +395,8 @@ class Examinable extends en.Interactive {
                             if (var547 >= 0 && var547 < var585.wid && var54 >= 0 && var54 < var585.hei) {
                                 if (var585.collisions[var547 + var54 * var585.wid] & 8 != 0) {
                                     if (var585.hasColl(var547, var54 + 1)) {
-                                        var640 = var547 >= 0 && var547 < var585.wid && var54 - 1 >= 0 && var54 - 1 < var585.hei && var585.collisions[var547 + (var54 - 1) * var585.wid] & 512 != 0;
+                                        var rtIndex = var54 - 1;
+                                        var640 = var547 >= 0 && var547 < var585.wid && rtIndex >= 0 && rtIndex < var585.hei && var585.collisions[var547 + (rtIndex) * var585.wid] & 512 != 0;
                                     } else {
                                         var640 = true;
                                     }
@@ -564,6 +409,8 @@ class Examinable extends en.Interactive {
                         } else {
                             var640 = false;
                         }
+                    } else {
+                        var640 = true;
                     }
                     var var650: Bool;
                     if (!var640) {
@@ -571,7 +418,6 @@ class Examinable extends en.Interactive {
                         var var644: Int;
                         var644 = cast(var25, Int);
                         var wid7: Int;
-                        wid7 = var642.wid;
                         var var647: Int;
                         var647 = var547 + var54 * var642.wid;
                         if (var647 >= var642.fastSpots.length) {
@@ -606,16 +452,16 @@ class Examinable extends en.Interactive {
         var var66: ((Int, Int) -> Bool) = (var117 ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
         var var675: Int;
         var var677: Int;
-        if (var66(var161, var172) && var66(var181, var192)) {
+        if (!(var66(var161, var172) && var66(var181, var192))) {
+            return false;
+        } else {
             var var674: Int = var192 - var172;
             var675 = var181 - var161;
             var677 = (var674 < 0 ? -var674 : var674);
-        } else {
-            return false;
         }
         var var679: Int = (var675 < 0 ? -var675 : var675);
         var var680: Bool = var677 > var679;
-        if (var677 > var679) {
+        if (var680) {
             var667 = var172;
             var668 = var161;
             var669 = var192;
@@ -638,8 +484,7 @@ class Examinable extends en.Interactive {
         var var694: Int = (var668 < var670 ? 1 : -1);
         var var695: Bool = true;
         if (var680) {
-            var var698: Int = var669 + 1;
-            for (var699 in var667...var698) {
+            for (var699 in var667...(var669 + 1)) {
                 if (!var66(var693, var699)) {
                     var695 = false;
                     break;
@@ -653,8 +498,7 @@ class Examinable extends en.Interactive {
                 }
             }
         } else {
-            var var708: Int = var669 + 1;
-            for (var709 in var667...var708) {
+            for (var709 in var667...(var669 + 1)) {
                 if (!var66(var709, var693)) {
                     var695 = false;
                     break;
@@ -669,6 +513,8 @@ class Examinable extends en.Interactive {
             }
         }
         return var695;
+        }
+        return false;
     }
 
     public function closeAllTexts(): Void {

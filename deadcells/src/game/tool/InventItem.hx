@@ -3625,9 +3625,10 @@ Main.ME.user.itemMeta.getRecycleCount();
                 var langT: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
+                    var dataItem = Data.item;
                     var kind3: tool.InventItemKind;
-                    kind3 = this.kind;
+                    var kind3 = this.kind;
+                    var var12:String;
                     switch (kind3) {
                         case Weapon(enumParam366):
                             var12 = enumParam366;
@@ -3658,15 +3659,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem.byId.get(var12);
                 }
-                var12 = langT.get(this._itemData.gameplayDesc, null);
-                var11 = var12;
+                var11 = langT.get(this._itemData.gameplayDesc, null);
             case Active(_):
                 var langT2: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem2 = Data.item;
+                    var dataItem2 = Data.item;
                     var kind4: tool.InventItemKind;
-                    kind4 = this.kind;
+                    var kind4 = this.kind;
+                    var var13:String;
                     switch (kind4) {
                         case Weapon(enumParam378):
                             var13 = enumParam378;
@@ -3697,15 +3698,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem2.byId.get(var13);
                 }
-                var12 = langT2.get(this._itemData.gameplayDesc, null);
-                var11 = var12;
+                var11 = langT2.get(this._itemData.gameplayDesc, null);
             case Talisman(_):
                 var langT3: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem3 = Data.item;
+                    var dataItem3 = Data.item;
                     var kind5: tool.InventItemKind;
-                    kind5 = this.kind;
+                    var kind5 = this.kind;
+                    var var13:String;
                     switch (kind5) {
                         case Weapon(enumParam390):
                             var13 = enumParam390;
@@ -3736,15 +3737,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem3.byId.get(var13);
                 }
-                var12 = langT3.get(this._itemData.gameplayDesc, null);
-                var11 = var12;
+                var11 = langT3.get(this._itemData.gameplayDesc, null);
             case BagItem(_):
                 var langT4: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem4 = Data.item;
+                    var dataItem4 = Data.item;
                     var kind6: tool.InventItemKind;
-                    kind6 = this.kind;
+                    var kind6 = this.kind;
+                    var var13:String;
                     switch (kind6) {
                         case Weapon(enumParam402):
                             var13 = enumParam402;
@@ -3775,17 +3776,17 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem4.byId.get(var13);
                 }
-                var12 = langT4.get(this._itemData.gameplayDesc, null);
-                var11 = var12;
+                var11 = langT4.get(this._itemData.gameplayDesc, null);
             case __D_Passive:
                 var11 = null;
             case Consumable(_):
                 var langT5: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem5 = Data.item;
+                    var dataItem5 = Data.item;
                     var kind7: tool.InventItemKind;
-                    kind7 = this.kind;
+                    var kind7 = this.kind;
+                    var var13:String;
                     switch (kind7) {
                         case Weapon(enumParam414):
                             var13 = enumParam414;
@@ -3816,15 +3817,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem5.byId.get(var13);
                 }
-                var12 = langT5.get(this._itemData.gameplayDesc, null);
-                var11 = var12;
+                var11 = langT5.get(this._itemData.gameplayDesc, null);
             case PreciousLoot(_):
                 var langT6: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem6 = Data.item;
+                    var dataItem6 = Data.item;
                     var kind8: tool.InventItemKind;
-                    kind8 = this.kind;
+                    var kind8 = this.kind;
+                    var var13:String;
                     switch (kind8) {
                         case Weapon(enumParam426):
                             var13 = enumParam426;
@@ -3855,15 +3856,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem6.byId.get(var13);
                 }
-                var12 = langT6.get(this._itemData.gameplayDesc, null);
-                var11 = var12;
+                var11 = langT6.get(this._itemData.gameplayDesc, null);
             case Meta(_):
                 var langT7: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem7 = Data.item;
+                    var dataItem7 = Data.item;
                     var kind9: tool.InventItemKind;
-                    kind9 = this.kind;
+                    var kind9 = this.kind;
+                    var var13:String;
                     switch (kind9) {
                         case Weapon(enumParam438):
                             var13 = enumParam438;
@@ -3894,15 +3895,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem7.byId.get(var13);
                 }
-                var12 = langT7.get(this._itemData.gameplayDesc, null);
-                var11 = var12;
+                var11 = langT7.get(this._itemData.gameplayDesc, null);
             case Perk(_):
                 var langT8: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem8 = Data.item;
+                    var dataItem8 = Data.item;
                     var kind10: tool.InventItemKind;
-                    kind10 = this.kind;
+                    var kind10 = this.kind;
+                    var var13:String;
                     switch (kind10) {
                         case Weapon(enumParam450):
                             var13 = enumParam450;
@@ -3933,15 +3934,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem8.byId.get(var13);
                 }
-                var12 = langT8.get(this._itemData.gameplayDesc, null);
-                var11 = var12;
+                var11 = langT8.get(this._itemData.gameplayDesc, null);
             case Skin(_):
                 var langT9: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem9 = Data.item;
+                    var dataItem9 = Data.item;
                     var kind11: tool.InventItemKind;
-                    kind11 = this.kind;
+                    var kind11 = this.kind;
+                    var var13:String;
                     switch (kind11) {
                         case Weapon(enumParam462):
                             var13 = enumParam462;
@@ -3972,15 +3973,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem9.byId.get(var13);
                 }
-                var12 = langT9.get(this._itemData.gameplayDesc, null);
-                var11 = var12;
+                var11 = langT9.get(this._itemData.gameplayDesc, null);
             case Head(_):
                 var langT10: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem10 = Data.item;
+                    var dataItem10 = Data.item;
                     var kind12: tool.InventItemKind;
-                    kind12 = this.kind;
+                    var kind12 = this.kind;
+                    var var13:String;
                     switch (kind12) {
                         case Weapon(enumParam474):
                             var13 = enumParam474;
@@ -4011,15 +4012,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem10.byId.get(var13);
                 }
-                var12 = langT10.get(this._itemData.gameplayDesc, null);
-                var11 = var12;
+                var11 = langT10.get(this._itemData.gameplayDesc, null);
             case Aspect(_):
                 var langT11: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem11 = Data.item;
+                    var dataItem11 = Data.item;
                     var kind13: tool.InventItemKind;
-                    kind13 = this.kind;
+                    var kind13 = this.kind;
+                    var var13:String;
                     switch (kind13) {
                         case Weapon(enumParam486):
                             var13 = enumParam486;
@@ -4050,14 +4051,14 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem11.byId.get(var13);
                 }
-                var12 = langT11.get(this._itemData.gameplayDesc, null);
-                var11 = var12;
+                var11 = langT11.get(this._itemData.gameplayDesc, null);
             case BossRushStatueUnlock(_):
                 var11 = null;
         }
         if (this._itemData == null) {
             var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind14: tool.InventItemKind = this.kind;
+            var var12:String;
             switch (kind14) {
                 case Weapon(enumParam498):
                     var12 = enumParam498;
@@ -4092,6 +4093,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         if (this._itemData == null) {
             var dataItem13: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind15: tool.InventItemKind = this.kind;
+            var var12:String;
             switch (kind15) {
                 case Weapon(enumParam510):
                     var12 = enumParam510;
@@ -4136,9 +4138,10 @@ Main.ME.user.itemMeta.getRecycleCount();
                 var langT: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
+                    var dataItem = Data.item;
                     var kind3: tool.InventItemKind;
-                    kind3 = this.kind;
+                    var kind3 = this.kind;
+                    var var11:String;
                     switch (kind3) {
                         case Weapon(enumParam389):
                             var11 = enumParam389;
@@ -4169,15 +4172,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem.byId.get(var11);
                 }
-                var11 = langT.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT.get(this._itemData.ambiantDesc, null);
             case Active(_):
                 var langT2: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem2 = Data.item;
+                    var dataItem2 = Data.item;
                     var kind4: tool.InventItemKind;
-                    kind4 = this.kind;
+                    var kind4 = this.kind;
+                    var var12:String;
                     switch (kind4) {
                         case Weapon(enumParam401):
                             var12 = enumParam401;
@@ -4208,15 +4211,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem2.byId.get(var12);
                 }
-                var11 = langT2.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT2.get(this._itemData.ambiantDesc, null);
             case Talisman(_):
                 var langT3: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem3 = Data.item;
+                    var dataItem3 = Data.item;
                     var kind5: tool.InventItemKind;
-                    kind5 = this.kind;
+                    var kind5 = this.kind;
+                    var var12:String;
                     switch (kind5) {
                         case Weapon(enumParam413):
                             var12 = enumParam413;
@@ -4247,15 +4250,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem3.byId.get(var12);
                 }
-                var11 = langT3.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT3.get(this._itemData.ambiantDesc, null);
             case BagItem(_):
                 var langT4: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem4 = Data.item;
+                    var dataItem4 = Data.item;
                     var kind6: tool.InventItemKind;
-                    kind6 = this.kind;
+                    var kind6 = this.kind;
+                    var var12:String;
                     switch (kind6) {
                         case Weapon(enumParam425):
                             var12 = enumParam425;
@@ -4286,17 +4289,17 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem4.byId.get(var12);
                 }
-                var11 = langT4.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT4.get(this._itemData.ambiantDesc, null);
             case __D_Passive:
                 var10 = null;
             case Consumable(_):
                 var langT5: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem5 = Data.item;
+                    var dataItem5 = Data.item;
                     var kind7: tool.InventItemKind;
-                    kind7 = this.kind;
+                    var kind7 = this.kind;
+                    var var12:String;
                     switch (kind7) {
                         case Weapon(enumParam437):
                             var12 = enumParam437;
@@ -4327,15 +4330,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem5.byId.get(var12);
                 }
-                var11 = langT5.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT5.get(this._itemData.ambiantDesc, null);
             case PreciousLoot(_):
                 var langT6: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem6 = Data.item;
+                    var dataItem6 = Data.item;
                     var kind8: tool.InventItemKind;
-                    kind8 = this.kind;
+                    var kind8 = this.kind;
+                    var var12:String;
                     switch (kind8) {
                         case Weapon(enumParam449):
                             var12 = enumParam449;
@@ -4366,15 +4369,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem6.byId.get(var12);
                 }
-                var11 = langT6.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT6.get(this._itemData.ambiantDesc, null);
             case Meta(_):
                 var langT7: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem7 = Data.item;
+                    var dataItem7 = Data.item;
                     var kind9: tool.InventItemKind;
-                    kind9 = this.kind;
+                    var kind9 = this.kind;
+                    var var12:String;
                     switch (kind9) {
                         case Weapon(enumParam461):
                             var12 = enumParam461;
@@ -4405,15 +4408,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem7.byId.get(var12);
                 }
-                var11 = langT7.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT7.get(this._itemData.ambiantDesc, null);
             case Perk(_):
                 var langT8: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem8 = Data.item;
+                    var dataItem8 = Data.item;
                     var kind10: tool.InventItemKind;
-                    kind10 = this.kind;
+                    var kind10 = this.kind;
+                    var var12:String;
                     switch (kind10) {
                         case Weapon(enumParam473):
                             var12 = enumParam473;
@@ -4444,15 +4447,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem8.byId.get(var12);
                 }
-                var11 = langT8.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT8.get(this._itemData.ambiantDesc, null);
             case Skin(_):
                 var langT9: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem9 = Data.item;
+                    var dataItem9 = Data.item;
                     var kind11: tool.InventItemKind;
-                    kind11 = this.kind;
+                    var kind11 = this.kind;
+                    var var12:String;
                     switch (kind11) {
                         case Weapon(enumParam485):
                             var12 = enumParam485;
@@ -4483,15 +4486,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem9.byId.get(var12);
                 }
-                var11 = langT9.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT9.get(this._itemData.ambiantDesc, null);
             case Head(_):
                 var langT10: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem10 = Data.item;
+                    var dataItem10 = Data.item;
                     var kind12: tool.InventItemKind;
-                    kind12 = this.kind;
+                    var kind12 = this.kind;
+                    var var12:String;
                     switch (kind12) {
                         case Weapon(enumParam497):
                             var12 = enumParam497;
@@ -4522,15 +4525,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem10.byId.get(var12);
                 }
-                var11 = langT10.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT10.get(this._itemData.ambiantDesc, null);
             case Aspect(_):
                 var langT11: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem11 = Data.item;
+                    var dataItem11 = Data.item;
                     var kind13: tool.InventItemKind;
-                    kind13 = this.kind;
+                    var kind13 = this.kind;
+                    var var12:String;
                     switch (kind13) {
                         case Weapon(enumParam509):
                             var12 = enumParam509;
@@ -4561,15 +4564,15 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem11.byId.get(var12);
                 }
-                var11 = langT11.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT11.get(this._itemData.ambiantDesc, null);
             case BossRushStatueUnlock(_):
                 var langT12: GetText = Lang.t;
                 if (this._itemData == null) {
                     var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem12 = Data.item;
+                    var dataItem12 = Data.item;
                     var kind14: tool.InventItemKind;
-                    kind14 = this.kind;
+                    var kind14 = this.kind;
+                    var var12:String;
                     switch (kind14) {
                         case Weapon(enumParam521):
                             var12 = enumParam521;
@@ -4600,12 +4603,12 @@ Main.ME.user.itemMeta.getRecycleCount();
                     }
                     this._itemData = dataItem12.byId.get(var12);
                 }
-                var11 = langT12.get(this._itemData.ambiantDesc, null);
-                var10 = var11;
+                var10 = langT12.get(this._itemData.ambiantDesc, null);
         }
         if (this._itemData == null) {
             var dataItem13: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind15: tool.InventItemKind = this.kind;
+            var var11:String;
             switch (kind15) {
                 case Weapon(enumParam533):
                     var11 = enumParam533;
@@ -4640,6 +4643,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         if (this._itemData == null) {
             var dataItem14: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind16: tool.InventItemKind = this.kind;
+            var var11:String;
             switch (kind16) {
                 case Weapon(enumParam545):
                     var11 = enumParam545;

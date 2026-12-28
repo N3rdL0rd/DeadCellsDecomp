@@ -586,25 +586,21 @@ class Hammer extends en.Mob {
             if (e == null) {
                 var62 = 99999.0;
             } else {
+                var roundtripScale:Float = 0.020833333333333332;
                 var var68: Float;
                 var68 = this.cx + this.xr - (e.cx + e.xr);
                 var var81: Float;
-                var81 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                var81 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                 var62 = var68 * var68 + var81 * var81;
             }
             var3 = Math.sqrt(var62);
         }
-        var var12: Bool;
-        var var13: Null<Int>;
-        var var2: Entity;
         var var20: Bool;
         if ((cast 15) >= var3) {
-            var12 = false;
-            var13 = null;
-            var2 = this;
-            if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                var20 = false;
-            } else {
+            var var12: Bool = false;
+            var var13: Null<Int> = null;
+            var var2: Entity = this;
+            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var var17: LevelMap;
                 if (this._level == null) {
                     var17 = null;
@@ -616,13 +612,12 @@ class Hammer extends en.Mob {
                 var eCy: Int;
                 eCy = e.cy;
                 var20 = var17.hasColl(eCx, eCy);
+            } else {
+                var20 = false;
             }
-        } else {
-            return false;
-        }
         if (var20) {
-            if (!super.sightCheckCase(e.cx - 1, e.cy, false, null)) {
-                return super.sightCheckCase(e.cx + 1, e.cy, false, null);
+            if (!super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
+                return super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             }
             return true;
         }
@@ -636,51 +631,25 @@ class Hammer extends en.Mob {
             var var31: Int = var145;
             var var32: Int = var158;
             var var161: LevelMap;
-            if (this._level == null) {
+            if ((this : Entity)._level == null) {
                 var161 = null;
             } else {
-                var161 = this._level.map;
+                var161 = (this : Entity)._level.map;
             }
             var var23: LevelMap;
             var var38: Bool;
-            if (var123 >= 0 && var123 < var161.wid && var136 >= 0 && var136 < var161.hei) {
-                if (var161.hasColl(var123, var136) && var161.collisions[var123 + var136 * var161.wid] & 4 == 0) {
-                    if (var12) {
-                        if (this._level == null) {
-                            var23 = null;
-                        } else {
-                            var23 = this._level.map;
-                        }
-                        if (var123 >= 0 && var123 < var23.wid && var136 >= 0 && var136 < var23.hei) {
-                            if (var23.collisions[var123 + var136 * var23.wid] & 8 != 0) {
-                                if (var23.hasColl(var123, var136 + 1)) {
-                                    var38 = var123 >= 0 && var123 < var23.wid && var136 - 1 >= 0 && var136 - 1 < var23.hei && var23.collisions[var123 + (var136 - 1) * var23.wid] & 512 != 0;
-                                } else {
-                                    var38 = true;
-                                }
-                            } else {
-                                var38 = false;
-                            }
-                        } else {
-                            var38 = false;
-                        }
-                    } else {
-                        var38 = false;
-                    }
-                } else {
-                    var38 = true;
-                }
-            } else {
+            if (!(var123 >= 0 && var123 < var161.wid && var136 >= 0 && var136 < var161.hei) || var161.hasColl(var123, var136) && var161.collisions[var123 + var136 * var161.wid] & 4 == 0) {
                 if (var12) {
-                    if (this._level == null) {
+                    if ((this : Entity)._level == null) {
                         var23 = null;
                     } else {
-                        var23 = this._level.map;
+                        var23 = (this : Entity)._level.map;
                     }
                     if (var123 >= 0 && var123 < var23.wid && var136 >= 0 && var136 < var23.hei) {
                         if (var23.collisions[var123 + var136 * var23.wid] & 8 != 0) {
                             if (var23.hasColl(var123, var136 + 1)) {
-                                var38 = var123 >= 0 && var123 < var23.wid && var136 - 1 >= 0 && var136 - 1 < var23.hei && var23.collisions[var123 + (var136 - 1) * var23.wid] & 512 != 0;
+                                var rtIndex = var136 - 1;
+                                var38 = var123 >= 0 && var123 < var23.wid && rtIndex >= 0 && rtIndex < var23.hei && var23.collisions[var123 + (rtIndex) * var23.wid] & 512 != 0;
                             } else {
                                 var38 = true;
                             }
@@ -693,14 +662,16 @@ class Hammer extends en.Mob {
                 } else {
                     var38 = false;
                 }
+            } else {
+                var38 = true;
             }
             var var41: Bool;
             if (!var38) {
                 var var247: LevelMap;
-                if (this._level == null) {
+                if ((this : Entity)._level == null) {
                     var247 = null;
                 } else {
-                    var247 = this._level.map;
+                    var247 = (this : Entity)._level.map;
                 }
                 var var249: Int;
                 var249 = cast(var13, Int);
@@ -719,51 +690,25 @@ class Hammer extends en.Mob {
             var var373: Bool;
             if (var41) {
                 var var263: LevelMap;
-                if (this._level == null) {
+                if ((this : Entity)._level == null) {
                     var263 = null;
                 } else {
-                    var263 = this._level.map;
+                    var263 = (this : Entity)._level.map;
                 }
                 var var36: LevelMap;
                 var var44: Bool;
-                if (var145 >= 0 && var145 < var263.wid && var158 >= 0 && var158 < var263.hei) {
-                    if (var263.hasColl(var145, var158) && var263.collisions[var145 + var158 * var263.wid] & 4 == 0) {
-                        if (var12) {
-                            if (this._level == null) {
-                                var36 = null;
-                            } else {
-                                var36 = this._level.map;
-                            }
-                            if (var145 >= 0 && var145 < var36.wid && var158 >= 0 && var158 < var36.hei) {
-                                if (var36.collisions[var145 + var158 * var36.wid] & 8 != 0) {
-                                    if (var36.hasColl(var145, var158 + 1)) {
-                                        var44 = var145 >= 0 && var145 < var36.wid && var158 - 1 >= 0 && var158 - 1 < var36.hei && var36.collisions[var145 + (var158 - 1) * var36.wid] & 512 != 0;
-                                    } else {
-                                        var44 = true;
-                                    }
-                                } else {
-                                    var44 = false;
-                                }
-                            } else {
-                                var44 = false;
-                            }
-                        } else {
-                            var44 = false;
-                        }
-                    } else {
-                        var44 = true;
-                    }
-                } else {
+                if (!(var145 >= 0 && var145 < var263.wid && var158 >= 0 && var158 < var263.hei) || var263.hasColl(var145, var158) && var263.collisions[var145 + var158 * var263.wid] & 4 == 0) {
                     if (var12) {
-                        if (this._level == null) {
+                        if ((this : Entity)._level == null) {
                             var36 = null;
                         } else {
-                            var36 = this._level.map;
+                            var36 = (this : Entity)._level.map;
                         }
                         if (var145 >= 0 && var145 < var36.wid && var158 >= 0 && var158 < var36.hei) {
                             if (var36.collisions[var145 + var158 * var36.wid] & 8 != 0) {
                                 if (var36.hasColl(var145, var158 + 1)) {
-                                    var44 = var145 >= 0 && var145 < var36.wid && var158 - 1 >= 0 && var158 - 1 < var36.hei && var36.collisions[var145 + (var158 - 1) * var36.wid] & 512 != 0;
+                                    var rtIndex = var158 - 1;
+                                    var44 = var145 >= 0 && var145 < var36.wid && rtIndex >= 0 && rtIndex < var36.hei && var36.collisions[var145 + (rtIndex) * var36.wid] & 512 != 0;
                                 } else {
                                     var44 = true;
                                 }
@@ -776,14 +721,16 @@ class Hammer extends en.Mob {
                     } else {
                         var44 = false;
                     }
+                } else {
+                    var44 = true;
                 }
                 var var45: Bool;
                 if (!var44) {
                     var var354: LevelMap;
-                    if (this._level == null) {
+                    if ((this : Entity)._level == null) {
                         var354 = null;
                     } else {
-                        var354 = this._level.map;
+                        var354 = (this : Entity)._level.map;
                     }
                     var var356: Int;
                     var356 = cast(var13, Int);
@@ -811,7 +758,7 @@ class Hammer extends en.Mob {
             var var379: Int = (var376 < 0 ? -var376 : var376);
             var var381: Int = (var377 < 0 ? -var377 : var377);
             var var382: Bool = var379 > var381;
-            if (var379 > var381) {
+            if (var382) {
                 var159 = var136;
                 var30 = var123;
                 var31 = var158;
@@ -837,8 +784,7 @@ class Hammer extends en.Mob {
             var var393: Bool = true;
             if (var382) {
                 var var52: Int;
-                var52 = var31 + 1;
-                for (var394 in var159...var52) {
+                for (var394 in var159...(var31 + 1)) {
                     var var396: LevelMap;
                     if (var2._level == null) {
                         var396 = null;
@@ -847,48 +793,7 @@ class Hammer extends en.Mob {
                     }
                     var var429: LevelMap;
                     var var58: Bool;
-                    if (var49 >= 0 && var49 < var396.wid && var394 >= 0 && var394 < var396.hei) {
-                        var var415: Bool;
-                        if (var49 >= 0 && var49 < var396.wid && var394 >= 0 && var394 < var396.hei) {
-                            var wid2: Int;
-                            wid2 = var396.wid;
-                            var415 = var396.collisions[var49 + var394 * var396.wid] & 1 != 0;
-                        } else {
-                            var415 = true;
-                        }
-                        if (var415) {
-                            var wid3: Int;
-                            wid3 = var396.wid;
-                            if (var396.collisions[var49 + var394 * var396.wid] & 4 == 0) {
-                                if (var12) {
-                                    if (var2._level == null) {
-                                        var429 = null;
-                                    } else {
-                                        var429 = var2._level.map;
-                                    }
-                                    if (var49 >= 0 && var49 < var429.wid && var394 >= 0 && var394 < var429.hei) {
-                                        if (var429.collisions[var49 + var394 * var429.wid] & 8 != 0) {
-                                            if (var429.hasColl(var49, var394 + 1)) {
-                                                var58 = var49 >= 0 && var49 < var429.wid && var394 - 1 >= 0 && var394 - 1 < var429.hei && var429.collisions[var49 + (var394 - 1) * var429.wid] & 512 != 0;
-                                            } else {
-                                                var58 = true;
-                                            }
-                                        } else {
-                                            var58 = false;
-                                        }
-                                    } else {
-                                        var58 = false;
-                                    }
-                                } else {
-                                    var58 = false;
-                                }
-                            } else {
-                                var58 = true;
-                            }
-                        } else {
-                            var58 = true;
-                        }
-                    } else {
+                    if (!(var49 >= 0 && var49 < var396.wid && var394 >= 0 && var394 < var396.hei) || (var49 >= 0 && var49 < var396.wid && var394 >= 0 && var394 < var396.hei ? var396.collisions[var49 + var394 * var396.wid] & 1 != 0 : true) && var396.collisions[var49 + var394 * var396.wid] & 4 == 0) {
                         if (var12) {
                             if (var2._level == null) {
                                 var429 = null;
@@ -898,7 +803,8 @@ class Hammer extends en.Mob {
                             if (var49 >= 0 && var49 < var429.wid && var394 >= 0 && var394 < var429.hei) {
                                 if (var429.collisions[var49 + var394 * var429.wid] & 8 != 0) {
                                     if (var429.hasColl(var49, var394 + 1)) {
-                                        var58 = var49 >= 0 && var49 < var429.wid && var394 - 1 >= 0 && var394 - 1 < var429.hei && var429.collisions[var49 + (var394 - 1) * var429.wid] & 512 != 0;
+                                        var rtIndex = var394 - 1;
+                                        var58 = var49 >= 0 && var49 < var429.wid && rtIndex >= 0 && rtIndex < var429.hei && var429.collisions[var49 + (rtIndex) * var429.wid] & 512 != 0;
                                     } else {
                                         var58 = true;
                                     }
@@ -911,6 +817,8 @@ class Hammer extends en.Mob {
                         } else {
                             var58 = false;
                         }
+                    } else {
+                        var58 = true;
                     }
                     var var60: Bool;
                     if (!var58) {
@@ -923,7 +831,6 @@ class Hammer extends en.Mob {
                         var var485: Int;
                         var485 = cast(var13, Int);
                         var wid4: Int;
-                        wid4 = var483.wid;
                         var var488: Int;
                         var488 = var49 + var394 * var483.wid;
                         if (var488 >= var483.fastSpots.length) {
@@ -950,8 +857,7 @@ class Hammer extends en.Mob {
                 }
             } else {
                 var var509: Int;
-                var509 = var31 + 1;
-                for (var510 in var159...var509) {
+                for (var510 in var159...(var31 + 1)) {
                     var var512: LevelMap;
                     if (var2._level == null) {
                         var512 = null;
@@ -960,48 +866,7 @@ class Hammer extends en.Mob {
                     }
                     var var548: LevelMap;
                     var var603: Bool;
-                    if (var510 >= 0 && var510 < var512.wid && var49 >= 0 && var49 < var512.hei) {
-                        var var534: Bool;
-                        if (var510 >= 0 && var510 < var512.wid && var49 >= 0 && var49 < var512.hei) {
-                            var wid5: Int;
-                            wid5 = var512.wid;
-                            var534 = var512.collisions[var510 + var49 * var512.wid] & 1 != 0;
-                        } else {
-                            var534 = true;
-                        }
-                        if (var534) {
-                            var wid6: Int;
-                            wid6 = var512.wid;
-                            if (var512.collisions[var510 + var49 * var512.wid] & 4 == 0) {
-                                if (var12) {
-                                    if (var2._level == null) {
-                                        var548 = null;
-                                    } else {
-                                        var548 = var2._level.map;
-                                    }
-                                    if (var510 >= 0 && var510 < var548.wid && var49 >= 0 && var49 < var548.hei) {
-                                        if (var548.collisions[var510 + var49 * var548.wid] & 8 != 0) {
-                                            if (var548.hasColl(var510, var49 + 1)) {
-                                                var603 = var510 >= 0 && var510 < var548.wid && var49 - 1 >= 0 && var49 - 1 < var548.hei && var548.collisions[var510 + (var49 - 1) * var548.wid] & 512 != 0;
-                                            } else {
-                                                var603 = true;
-                                            }
-                                        } else {
-                                            var603 = false;
-                                        }
-                                    } else {
-                                        var603 = false;
-                                    }
-                                } else {
-                                    var603 = false;
-                                }
-                            } else {
-                                var603 = true;
-                            }
-                        } else {
-                            var603 = true;
-                        }
-                    } else {
+                    if (!(var510 >= 0 && var510 < var512.wid && var49 >= 0 && var49 < var512.hei) || (var510 >= 0 && var510 < var512.wid && var49 >= 0 && var49 < var512.hei ? var512.collisions[var510 + var49 * var512.wid] & 1 != 0 : true) && var512.collisions[var510 + var49 * var512.wid] & 4 == 0) {
                         if (var12) {
                             if (var2._level == null) {
                                 var548 = null;
@@ -1011,7 +876,8 @@ class Hammer extends en.Mob {
                             if (var510 >= 0 && var510 < var548.wid && var49 >= 0 && var49 < var548.hei) {
                                 if (var548.collisions[var510 + var49 * var548.wid] & 8 != 0) {
                                     if (var548.hasColl(var510, var49 + 1)) {
-                                        var603 = var510 >= 0 && var510 < var548.wid && var49 - 1 >= 0 && var49 - 1 < var548.hei && var548.collisions[var510 + (var49 - 1) * var548.wid] & 512 != 0;
+                                        var rtIndex = var49 - 1;
+                                        var603 = var510 >= 0 && var510 < var548.wid && rtIndex >= 0 && rtIndex < var548.hei && var548.collisions[var510 + (rtIndex) * var548.wid] & 512 != 0;
                                     } else {
                                         var603 = true;
                                     }
@@ -1024,6 +890,8 @@ class Hammer extends en.Mob {
                         } else {
                             var603 = false;
                         }
+                    } else {
+                        var603 = true;
                     }
                     var var613: Bool;
                     if (!var603) {
@@ -1036,7 +904,6 @@ class Hammer extends en.Mob {
                         var var607: Int;
                         var607 = cast(var13, Int);
                         var wid7: Int;
-                        wid7 = var605.wid;
                         var var610: Int;
                         var610 = var510 + var49 * var605.wid;
                         if (var610 >= var605.fastSpots.length) {
@@ -1076,16 +943,16 @@ class Hammer extends en.Mob {
         }
         var var638: Int;
         var var640: Int;
-        if (var61(var123, var136) && var61(var145, var158)) {
+        if (!(var61(var123, var136) && var61(var145, var158))) {
+            return false;
+        } else {
             var var637: Int = var158 - var136;
             var638 = var145 - var123;
             var640 = (var637 < 0 ? -var637 : var637);
-        } else {
-            return false;
         }
         var var642: Int = (var638 < 0 ? -var638 : var638);
         var var643: Bool = var640 > var642;
-        if (var640 > var642) {
+        if (var643) {
             var630 = var136;
             var631 = var123;
             var632 = var158;
@@ -1108,8 +975,7 @@ class Hammer extends en.Mob {
         var var657: Int = (var631 < var633 ? 1 : -1);
         var var658: Bool = true;
         if (var643) {
-            var var661: Int = var632 + 1;
-            for (var662 in var630...var661) {
+            for (var662 in var630...(var632 + 1)) {
                 if (!var61(var656, var662)) {
                     var658 = false;
                     break;
@@ -1123,8 +989,7 @@ class Hammer extends en.Mob {
                 }
             }
         } else {
-            var var671: Int = var632 + 1;
-            for (var672 in var630...var671) {
+            for (var672 in var630...(var632 + 1)) {
                 if (!var61(var672, var656)) {
                     var658 = false;
                     break;
@@ -1139,6 +1004,8 @@ class Hammer extends en.Mob {
             }
         }
         return var658;
+        }
+        return false;
     }
 
     public override function behaviourAi(): Void {

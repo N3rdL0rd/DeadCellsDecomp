@@ -11,6 +11,7 @@ class ParryShield extends tool.weap.BaseShield {
         super.counterBullet(a, cBullet, fullParry);
         var dirAng: Int = (this.owner.dir == 1 ? -1 : 1);
         var var11: Array<Float> = [80.0];
+        var var15: libs.Rand = null;
         var var60: Float;
         if (var11.length == 1) {
             if (Cdb.NO_RANDOM) {
@@ -19,39 +20,37 @@ class ParryShield extends tool.weap.BaseShield {
                 var var63: Float;
                 var63 = var11[0];
                 var var20: Float;
-                if (null == null) {
+                if (var15 == null) {
                     var20 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
                     var var73: Float;
-                    var73 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var73;
+                    var73 = (var15.seed * 16807.0) % 2147483647.0;
+                    var15.seed = var73;
                     var20 = 0.9 + ((Std.int(var73) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
                 var var85: Float;
                 var85 = var63 * var20;
-                var var98: Float;
-                if (Type.typeof(var11[0]) == Type.ValueType.TInt) {
-                    var98 = Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0)));
-                } else {
-                    var98 = var85;
-                }
-                var60 = var98;
+                var60 = (Type.typeof(var11[0]) == Type.ValueType.TInt ? Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0))) : var85);
             }
         } else {
-            if (null == null) {
+            if (var15 == null) {
                 var var101: Float;
                 var101 = var11[0];
-                var60 = var101 + Math.random() * (var11[1] - var101);
+                var var107: Float;
+                var107 = var11[1];
+                var60 = var101 + Math.random() * (var107 - var101);
             } else {
                 var var117: Float;
                 var117 = var11[0];
                 var var125: Float;
-                var125 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var125;
+                var125 = (var15.seed * 16807.0) % 2147483647.0;
+                var15.seed = var125;
                 var60 = var117 + ((Std.int(var125) & 1073741823) : Int) % 10007 / 10007.0 * (var11[1] - var117);
             }
         }
         var var143: Dynamic = var60;
+        var var19: libs.Rand = null;
+        var var144: Bool = false;
         var var146: Float;
         if (var143 == null) {
             var146 = 0.0;
@@ -62,66 +61,43 @@ class ParryShield extends tool.weap.BaseShield {
                     var146 = cast(var143, Float);
                 case TBool:
                     var146 = (cast(var143, Bool) == true ? 1.0 : 0.0);
-                case TClass(var31):
-                    if (var31 != hl.types.ArrayBase) {
-                        if (var31 != String) {
-                            var146 = 0.0;
+                case TClass(Array):
+                    var var16: Array<Float>;
+                    var16 = var143;
+                    if (var16.length == 1) {
+                        if (var144 || Cdb.NO_RANDOM) {
+                            var146 = var16[0];
                         } else {
-                            var var38: String;
-                            if (var143 == null) {
-                                var38 = null;
+                            var var165: Float = var16[0];
+                            var var174: Float;
+                            if (var19 == null) {
+                                var174 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var38 = Std.string(var143);
+                                var var179: Float = (var19.seed * 16807.0) % 2147483647.0;
+                                var19.seed = var179;
+                                var174 = 0.9 + ((Std.int(var179) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var146 = cast(Std.parseInt("0x" + var38.substr(1, 999)), Int);
+                            var var191: Float = var165 * var174;
+                            var146 = (Type.typeof(var16[0]) == Type.ValueType.TInt ? Std.int((var191 > 0.0 ? var191 + 0.5 : (var191 < 0.0 ? var191 - 0.5 : 0.0))) : var191);
                         }
                     } else {
-                        var var16: Array<Float>;
-                        var16 = var143;
-                        if (var16.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var var165: Float;
-                                var165 = var16[0];
-                                var var174: Float;
-                                if (null == null) {
-                                    var174 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var var179: Float;
-                                    var179 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var179;
-                                    var174 = 0.9 + ((Std.int(var179) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var var191: Float;
-                                var191 = var165 * var174;
-                                var var205: Float;
-                                if (Type.typeof(var16[0]) == Type.ValueType.TInt) {
-                                    var205 = Std.int((var191 > 0.0 ? var191 + 0.5 : (var191 < 0.0 ? var191 - 0.5 : 0.0)));
-                                } else {
-                                    var205 = var191;
-                                }
-                                var146 = var205;
-                            } else {
-                                var146 = var16[0];
-                            }
+                        if (var144) {
+                            var146 = (var16[0] + var16[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var146 = (var16[0] + var16[1]) * 0.5;
+                            if (var19 == null) {
+                                var var223: Float = var16[0];
+                                var var229: Float = var16[1];
+                                var146 = var223 + Math.random() * (var229 - var223);
                             } else {
-                                if (null == null) {
-                                    var var223: Float;
-                                    var223 = var16[0];
-                                    var146 = var223 + Math.random() * (var16[1] - var223);
-                                } else {
-                                    var var239: Float;
-                                    var239 = var16[0];
-                                    var var247: Float;
-                                    var247 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var247;
-                                    var146 = var239 + ((Std.int(var247) & 1073741823) : Int) % 10007 / 10007.0 * (var16[1] - var239);
-                                }
+                                var var239: Float = var16[0];
+                                var var247: Float = (var19.seed * 16807.0) % 2147483647.0;
+                                var19.seed = var247;
+                                var146 = var239 + ((Std.int(var247) & 1073741823) : Int) % 10007 / 10007.0 * (var16[1] - var239);
                             }
                         }
                     }
+                case TClass(String):
+                    var146 = cast(Std.parseInt("0x" + (var143 == null ? null : Std.string(var143)).substr(1, 999)), Int);
                 default:
                     var146 = 0.0;
             }

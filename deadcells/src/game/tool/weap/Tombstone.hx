@@ -359,7 +359,7 @@ class Tombstone extends tool.Cooldown.Weapon {
 
     public override function set_cycle(v: Int): Int {
         if (v == 0) {
-            var var2: Int = (this.modelNumRandDeck != null ? cast(this.modelNumRandDeck.pop(), Int) : 1);
+            var var2: Int = (this.modelNumRandDeck != null ? cast((this.modelNumRandDeck.pop() : Null<Int>), Int) : 1);
             this.modelNum = var2;
         }
         return super.set_cycle(v);

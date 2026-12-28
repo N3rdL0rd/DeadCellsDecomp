@@ -389,39 +389,35 @@ class RewardPopup extends Process {
         super.update();
         this.fxPool.update(this.tmod * 0.5, null);
         var controller2: tool.Controller.ControllerAccess = this.controller;
-        var var88: Bool;
+        var rtAction:Int = 14;
+            var var88: Bool;
         if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
             var parent2: tool.Controller = controller2.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
+            if (!parent2.padIsPressed(parent2.get_bindings().padA[rtAction]) && !parent2.padIsPressed(parent2.get_bindings().padB[rtAction]) && !parent2.padIsPressed(parent2.get_bindings().padC[rtAction])) {
                 var var54: Int;
-                var54 = parent2.get_bindings().primary[14];
+                var54 = parent2.get_bindings().primary[rtAction];
                 var var62: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var54 >= 0) {
-                    var62 = hxd.Key.isPressed(var54);
-                } else {
+                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var54 < 0) {
                     var62 = false;
+                } else {
+                    var62 = hxd.Key.isPressed(var54);
                 }
                 var var19: Bool;
                 if (!var62) {
                     var var66: Int;
-                    var66 = parent2.get_bindings().secondary[14];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var66 >= 0) {
-                        var19 = hxd.Key.isPressed(var66);
-                    } else {
+                    var66 = parent2.get_bindings().secondary[rtAction];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var66 < 0) {
                         var19 = false;
+                    } else {
+                        var19 = hxd.Key.isPressed(var66);
                     }
                 } else {
                     var19 = true;
                 }
                 if (!var19) {
                     var var78: Int;
-                    var78 = parent2.get_bindings().third[14];
-                    var var21: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var78 >= 0) {
-                        var21 = hxd.Key.isPressed(var78);
-                    } else {
-                        var21 = false;
-                    }
+                    var78 = parent2.get_bindings().third[rtAction];
+                    var var21: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0 || var78 < 0 ? false : hxd.Key.isPressed(var78);
                     var88 = var21;
                 } else {
                     var88 = true;

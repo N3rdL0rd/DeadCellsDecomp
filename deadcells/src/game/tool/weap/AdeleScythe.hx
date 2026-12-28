@@ -120,7 +120,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
     var chk: (Entity, Int) -> Void;
     var anyHit: Bool = false;
     super.onExecute();
-    super.playReleaseSfx(null, null, false, null, null);
+    super.playReleaseSfx(null, null);
     switch (super.get_cycle()) {
         case 0:
             this.owner._level.viewport.bumpDir(this.owner.dir, 1.3);
@@ -252,16 +252,18 @@ class AdeleScythe extends tool.Cooldown.Weapon {
         if (ui.Console.ME.flags.exists("area")) {
             this.owner._level.fx.debugArea(a, null);
         }
-        var var113: Bool;
+            var var113: Bool;
         if (!this.destroyed && e.life > 0 && !e.destroyed) {
             var owner2: en.Hero = this.owner;
             var113 = owner2.life > 0 && !owner2.destroyed;
         } else {
             var113 = false;
         }
-        var var117: Bool;
+            var var117: Bool;
         if (var113) {
-            if (e.life > 0 && !e.destroyed) {
+            if (e.life <= 0 || e.destroyed) {
+                var117 = false;
+            } else {
                 if (e.useRectHitbox) {
                     if (a.isCircle) {
                         var var120: Float;
@@ -481,13 +483,11 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                         }
                     }
                 }
-            } else {
-                var117 = false;
             }
         } else {
             var117 = false;
         }
-        var var795: Bool;
+            var var795: Bool;
         if (var117 && e.canBeHit()) {
             var map2: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
@@ -496,18 +496,21 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                 var owner3: en.Hero;
                 owner3 = this.owner;
                 var var782: Bool;
-                if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                    var782 = false;
-                } else {
+                var rtFlag0:Bool = false;
+                var rtLimit0:Null<Int> = null;
+                var rtOwner0:Entity = owner3;
+                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     var var42: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var eCx2: Int;
                     eCx2 = e.cx;
                     var eCy2: Int;
                     eCy2 = e.cy;
                     var782 = var42.hasColl(eCx2, eCy2);
+                } else {
+                    var782 = false;
                 }
                 if (var782) {
-                    var795 = owner3.sightCheckCase(e.cx - 1, e.cy, false, null) || owner3.sightCheckCase(e.cx + 1, e.cy, false, null);
+                    var795 = owner3.sightCheckCase(e.cx - 1, e.cy, (null:Null<Int>)) || owner3.sightCheckCase(e.cx + 1, e.cy, (null:Null<Int>));
                 } else {
                     var var804: Int;
                     var804 = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
@@ -517,7 +520,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                     var826 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
                     var var839: Int;
                     var839 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (rtLimit0 != null) {
                         var var840: Int;
                         var840 = var804;
                         var var54: Int;
@@ -529,35 +532,8 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                         var var842: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var var49: LevelMap;
                         var var62: Bool;
-                        if (var804 >= 0 && var804 < var842.wid && var817 >= 0 && var817 < var842.hei) {
-                            if (var842.hasColl(var804, var817) && var842.collisions[var804 + var817 * var842.wid] & 4 == 0) {
-                                if (false) {
-                                    if (owner3._level == null) {
-                                        var49 = null;
-                                    } else {
-                                        var49 = owner3._level.map;
-                                    }
-                                    if (var804 >= 0 && var804 < var49.wid && var817 >= 0 && var817 < var49.hei) {
-                                        if (var49.collisions[var804 + var817 * var49.wid] & 8 != 0) {
-                                            if (var49.hasColl(var804, var817 + 1)) {
-                                                var62 = var804 >= 0 && var804 < var49.wid && var817 - 1 >= 0 && var817 - 1 < var49.hei && var49.collisions[var804 + (var817 - 1) * var49.wid] & 512 != 0;
-                                            } else {
-                                                var62 = true;
-                                            }
-                                        } else {
-                                            var62 = false;
-                                        }
-                                    } else {
-                                        var62 = false;
-                                    }
-                                } else {
-                                    var62 = false;
-                                }
-                            } else {
-                                var62 = true;
-                            }
-                        } else {
-                            if (false) {
+                        if (!(var804 >= 0 && var804 < var842.wid && var817 >= 0 && var817 < var842.hei) || var842.hasColl(var804, var817) && var842.collisions[var804 + var817 * var842.wid] & 4 == 0) {
+                            if (rtFlag0) {
                                 if (owner3._level == null) {
                                     var49 = null;
                                 } else {
@@ -566,7 +542,8 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                 if (var804 >= 0 && var804 < var49.wid && var817 >= 0 && var817 < var49.hei) {
                                     if (var49.collisions[var804 + var817 * var49.wid] & 8 != 0) {
                                         if (var49.hasColl(var804, var817 + 1)) {
-                                            var62 = var804 >= 0 && var804 < var49.wid && var817 - 1 >= 0 && var817 - 1 < var49.hei && var49.collisions[var804 + (var817 - 1) * var49.wid] & 512 != 0;
+                                            var rtIndex = var817 - 1;
+                                            var62 = var804 >= 0 && var804 < var49.wid && rtIndex >= 0 && rtIndex < var49.hei && var49.collisions[var804 + (rtIndex) * var49.wid] & 512 != 0;
                                         } else {
                                             var62 = true;
                                         }
@@ -579,12 +556,14 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                             } else {
                                 var62 = false;
                             }
+                        } else {
+                            var62 = true;
                         }
                         var var64: Bool;
                         if (!var62) {
                             var var928: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var930: Int;
-                            var930 = cast(null, Int);
+                            var930 = cast(rtLimit0, Int);
                             var var933: Int;
                             var933 = var804 + var817 * var928.wid;
                             if (var933 >= var928.fastSpots.length) {
@@ -602,35 +581,8 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                             var var947: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var60: LevelMap;
                             var var66: Bool;
-                            if (var826 >= 0 && var826 < var947.wid && var839 >= 0 && var839 < var947.hei) {
-                                if (var947.hasColl(var826, var839) && var947.collisions[var826 + var839 * var947.wid] & 4 == 0) {
-                                    if (false) {
-                                        if (owner3._level == null) {
-                                            var60 = null;
-                                        } else {
-                                            var60 = owner3._level.map;
-                                        }
-                                        if (var826 >= 0 && var826 < var60.wid && var839 >= 0 && var839 < var60.hei) {
-                                            if (var60.collisions[var826 + var839 * var60.wid] & 8 != 0) {
-                                                if (var60.hasColl(var826, var839 + 1)) {
-                                                    var66 = var826 >= 0 && var826 < var60.wid && var839 - 1 >= 0 && var839 - 1 < var60.hei && var60.collisions[var826 + (var839 - 1) * var60.wid] & 512 != 0;
-                                                } else {
-                                                    var66 = true;
-                                                }
-                                            } else {
-                                                var66 = false;
-                                            }
-                                        } else {
-                                            var66 = false;
-                                        }
-                                    } else {
-                                        var66 = false;
-                                    }
-                                } else {
-                                    var66 = true;
-                                }
-                            } else {
-                                if (false) {
+                            if (!(var826 >= 0 && var826 < var947.wid && var839 >= 0 && var839 < var947.hei) || var947.hasColl(var826, var839) && var947.collisions[var826 + var839 * var947.wid] & 4 == 0) {
+                                if (rtFlag0) {
                                     if (owner3._level == null) {
                                         var60 = null;
                                     } else {
@@ -639,7 +591,8 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                     if (var826 >= 0 && var826 < var60.wid && var839 >= 0 && var839 < var60.hei) {
                                         if (var60.collisions[var826 + var839 * var60.wid] & 8 != 0) {
                                             if (var60.hasColl(var826, var839 + 1)) {
-                                                var66 = var826 >= 0 && var826 < var60.wid && var839 - 1 >= 0 && var839 - 1 < var60.hei && var60.collisions[var826 + (var839 - 1) * var60.wid] & 512 != 0;
+                                                var rtIndex = var839 - 1;
+                                                var66 = var826 >= 0 && var826 < var60.wid && rtIndex >= 0 && rtIndex < var60.hei && var60.collisions[var826 + (rtIndex) * var60.wid] & 512 != 0;
                                             } else {
                                                 var66 = true;
                                             }
@@ -652,12 +605,14 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                 } else {
                                     var66 = false;
                                 }
+                            } else {
+                                var66 = true;
                             }
                             var var67: Bool;
                             if (!var66) {
                                 var var1038: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                 var var1040: Int;
-                                var1040 = cast(null, Int);
+                                var1040 = cast(rtLimit0, Int);
                                 var var1043: Int;
                                 var1043 = var826 + var839 * var1038.wid;
                                 if (var1043 >= var1038.fastSpots.length) {
@@ -687,7 +642,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                             var1065 = (var1061 < 0 ? -var1061 : var1061);
                             var var1066: Bool;
                             var1066 = var1063 > var1065;
-                            if (var1063 > var1065) {
+                            if (var1066) {
                                 var840 = var817;
                                 var54 = var804;
                                 var55 = var839;
@@ -720,75 +675,27 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                             var1077 = true;
                             if (var1066) {
                                 var var74: Int;
-                                var74 = var55 + 1;
-                                for (var1078 in var840...var74) {
-                                    var var1080: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                for (var1078 in var840...(var55 + 1)) {
+                                    var var1080: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                     var var1113: LevelMap;
                                     var var1119: Array<Int>;
                                     var var1120: Int;
                                     var var1122: Int;
                                     var var1124: Int;
                                     var var80: Bool;
-                                    if (var71 >= 0 && var71 < var1080.wid && var1078 >= 0 && var1078 < var1080.hei) {
-                                        var var1099: Bool;
-                                        if (var71 >= 0 && var71 < var1080.wid && var1078 >= 0 && var1078 < var1080.hei) {
-                                            var wid2: Int;
-                                            wid2 = var1080.wid;
-                                            var1099 = var1080.collisions[var71 + var1078 * var1080.wid] & 1 != 0;
-                                        } else {
-                                            var1099 = true;
-                                        }
-                                        if (var1099) {
-                                            var wid3: Int;
-                                            wid3 = var1080.wid;
-                                            if (var1080.collisions[var71 + var1078 * var1080.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (owner3._level == null) {
-                                                        var1113 = null;
-                                                    } else {
-                                                        var1113 = owner3._level.map;
-                                                    }
-                                                    if (var71 >= 0 && var71 < var1113.wid && var1078 >= 0 && var1078 < var1113.hei) {
-                                                        var1119 = var1113.collisions;
-                                                        var1120 = var1113.wid;
-                                                        var1122 = var71 + var1078 * var1120;
-                                                        var1124 = var1119[var1122];
-                                                        if (var1124 & 8 != 0) {
-                                                            if (var1113.hasColl(var71, var1078 + 1)) {
-                                                                var80 = var71 >= 0 && var71 < var1113.wid && var1078 - 1 >= 0 && var1078 - 1 < var1113.hei && var1113.collisions[var71 + (var1078 - 1) * var1113.wid] & 512 != 0;
-                                                            } else {
-                                                                var80 = true;
-                                                            }
-                                                        } else {
-                                                            var80 = false;
-                                                        }
-                                                    } else {
-                                                        var80 = false;
-                                                    }
-                                                } else {
-                                                    var80 = false;
-                                                }
-                                            } else {
-                                                var80 = true;
-                                            }
-                                        } else {
-                                            var80 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (owner3._level == null) {
+                                    if (!(var71 >= 0 && var71 < var1080.wid && var1078 >= 0 && var1078 < var1080.hei) || (var71 >= 0 && var71 < var1080.wid && var1078 >= 0 && var1078 < var1080.hei ? var1080.collisions[var71 + var1078 * var1080.wid] & 1 != 0 : true) && var1080.collisions[var71 + var1078 * var1080.wid] & 4 == 0) {
+                                        if (rtFlag0) {
+                                            if (rtOwner0._level == null) {
                                                 var1113 = null;
                                             } else {
-                                                var1113 = owner3._level.map;
+                                                var1113 = rtOwner0._level.map;
                                             }
                                             if (var71 >= 0 && var71 < var1113.wid && var1078 >= 0 && var1078 < var1113.hei) {
-                                                var1119 = var1113.collisions;
-                                                var1120 = var1113.wid;
-                                                var1122 = var71 + var1078 * var1120;
-                                                var1124 = var1119[var1122];
+                                                var1124 = var1113.collisions[var71 + var1078 * var1113.wid];
                                                 if (var1124 & 8 != 0) {
                                                     if (var1113.hasColl(var71, var1078 + 1)) {
-                                                        var80 = var71 >= 0 && var71 < var1113.wid && var1078 - 1 >= 0 && var1078 - 1 < var1113.hei && var1113.collisions[var71 + (var1078 - 1) * var1113.wid] & 512 != 0;
+                                                        var rtIndex = var1078 - 1;
+                                                        var80 = var71 >= 0 && var71 < var1113.wid && rtIndex >= 0 && rtIndex < var1113.hei && var1113.collisions[var71 + (rtIndex) * var1113.wid] & 512 != 0;
                                                     } else {
                                                         var80 = true;
                                                     }
@@ -801,21 +708,21 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                         } else {
                                             var80 = false;
                                         }
+                                    } else {
+                                        var80 = true;
                                     }
                                     var var82: Bool;
                                     if (!var80) {
-                                        var var1167: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                        var var1167: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                         var var1169: Int;
-                                        var1169 = cast(null, Int);
+                                        var1169 = cast(rtLimit0, Int);
                                         var wid4: Int;
-                                        wid4 = var1167.wid;
                                         var var1172: Int;
                                         var1172 = var71 + var1078 * var1167.wid;
                                         if (var1172 >= var1167.fastSpots.length) {
                                             var82 = false;
                                         } else {
                                             var fastSpots2: Array<SpotFlags>;
-                                            fastSpots2 = cast var1167.fastSpots;
                                             var var1177: SpotFlags;
                                             var1177 = var1167.fastSpots[var1172];
                                             if (var1177 != null && (var1169 > 31 ? var1177.high : var1177.low) & 1 << var1169 != 0) { var82 = true; } else { var82 = false; }
@@ -837,75 +744,27 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                 }
                             } else {
                                 var var1193: Int;
-                                var1193 = var55 + 1;
-                                for (var1194 in var840...var1193) {
-                                    var var1196: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                for (var1194 in var840...(var55 + 1)) {
+                                    var var1196: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                     var var1232: LevelMap;
                                     var var1238: Array<Int>;
                                     var var1239: Int;
                                     var var1241: Int;
                                     var var1243: Int;
                                     var var1287: Bool;
-                                    if (var1194 >= 0 && var1194 < var1196.wid && var71 >= 0 && var71 < var1196.hei) {
-                                        var var1218: Bool;
-                                        if (var1194 >= 0 && var1194 < var1196.wid && var71 >= 0 && var71 < var1196.hei) {
-                                            var wid5: Int;
-                                            wid5 = var1196.wid;
-                                            var1218 = var1196.collisions[var1194 + var71 * var1196.wid] & 1 != 0;
-                                        } else {
-                                            var1218 = true;
-                                        }
-                                        if (var1218) {
-                                            var wid6: Int;
-                                            wid6 = var1196.wid;
-                                            if (var1196.collisions[var1194 + var71 * var1196.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (owner3._level == null) {
-                                                        var1232 = null;
-                                                    } else {
-                                                        var1232 = owner3._level.map;
-                                                    }
-                                                    if (var1194 >= 0 && var1194 < var1232.wid && var71 >= 0 && var71 < var1232.hei) {
-                                                        var1238 = var1232.collisions;
-                                                        var1239 = var1232.wid;
-                                                        var1241 = var1194 + var71 * var1239;
-                                                        var1243 = var1238[var1241];
-                                                        if (var1243 & 8 != 0) {
-                                                            if (var1232.hasColl(var1194, var71 + 1)) {
-                                                                var1287 = var1194 >= 0 && var1194 < var1232.wid && var71 - 1 >= 0 && var71 - 1 < var1232.hei && var1232.collisions[var1194 + (var71 - 1) * var1232.wid] & 512 != 0;
-                                                            } else {
-                                                                var1287 = true;
-                                                            }
-                                                        } else {
-                                                            var1287 = false;
-                                                        }
-                                                    } else {
-                                                        var1287 = false;
-                                                    }
-                                                } else {
-                                                    var1287 = false;
-                                                }
-                                            } else {
-                                                var1287 = true;
-                                            }
-                                        } else {
-                                            var1287 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (owner3._level == null) {
+                                    if (!(var1194 >= 0 && var1194 < var1196.wid && var71 >= 0 && var71 < var1196.hei) || (var1194 >= 0 && var1194 < var1196.wid && var71 >= 0 && var71 < var1196.hei ? var1196.collisions[var1194 + var71 * var1196.wid] & 1 != 0 : true) && var1196.collisions[var1194 + var71 * var1196.wid] & 4 == 0) {
+                                        if (rtFlag0) {
+                                            if (rtOwner0._level == null) {
                                                 var1232 = null;
                                             } else {
-                                                var1232 = owner3._level.map;
+                                                var1232 = rtOwner0._level.map;
                                             }
                                             if (var1194 >= 0 && var1194 < var1232.wid && var71 >= 0 && var71 < var1232.hei) {
-                                                var1238 = var1232.collisions;
-                                                var1239 = var1232.wid;
-                                                var1241 = var1194 + var71 * var1239;
-                                                var1243 = var1238[var1241];
+                                                var1243 = var1232.collisions[var1194 + var71 * var1232.wid];
                                                 if (var1243 & 8 != 0) {
                                                     if (var1232.hasColl(var1194, var71 + 1)) {
-                                                        var1287 = var1194 >= 0 && var1194 < var1232.wid && var71 - 1 >= 0 && var71 - 1 < var1232.hei && var1232.collisions[var1194 + (var71 - 1) * var1232.wid] & 512 != 0;
+                                                        var rtIndex = var71 - 1;
+                                                        var1287 = var1194 >= 0 && var1194 < var1232.wid && rtIndex >= 0 && rtIndex < var1232.hei && var1232.collisions[var1194 + (rtIndex) * var1232.wid] & 512 != 0;
                                                     } else {
                                                         var1287 = true;
                                                     }
@@ -918,21 +777,21 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                         } else {
                                             var1287 = false;
                                         }
+                                    } else {
+                                        var1287 = true;
                                     }
                                     var var1297: Bool;
                                     if (!var1287) {
-                                        var var1289: LevelMap = (owner3._level == null ? null : owner3._level.map);
+                                        var var1289: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                         var var1291: Int;
-                                        var1291 = cast(null, Int);
+                                        var1291 = cast(rtLimit0, Int);
                                         var wid7: Int;
-                                        wid7 = var1289.wid;
                                         var var1294: Int;
                                         var1294 = var1194 + var71 * var1289.wid;
                                         if (var1294 >= var1289.fastSpots.length) {
                                             var1297 = false;
                                         } else {
                                             var fastSpots3: Array<SpotFlags>;
-                                            fastSpots3 = cast var1289.fastSpots;
                                             var var1300: SpotFlags;
                                             var1300 = var1289.fastSpots[var1294];
                                             if (var1300 != null && (var1291 > 31 ? var1300.high : var1300.low) & 1 << var1291 != 0) { var1297 = true; } else { var1297 = false; }
@@ -964,8 +823,10 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                         var1316 = var826;
                         var var1317: Int;
                         var1317 = var839;
-                        var var83: ((Int, Int) -> Bool) = (false ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
-                        if (var83(var804, var817) && var83(var826, var839)) {
+                        var var83: ((Int, Int) -> Bool) = (rtFlag0 ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
+                        if (!(var83(var804, var817) && var83(var826, var839))) {
+                            var795 = false;
+                        } else {
                             var var1321: Int;
                             var1321 = var839 - var817;
                             var var1322: Int;
@@ -976,7 +837,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                             var1326 = (var1322 < 0 ? -var1322 : var1322);
                             var var1327: Bool;
                             var1327 = var1324 > var1326;
-                            if (var1324 > var1326) {
+                            if (var1327) {
                                 var1314 = var817;
                                 var1315 = var804;
                                 var1316 = var839;
@@ -1009,8 +870,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                             var1342 = true;
                             if (var1327) {
                                 var var1345: Int;
-                                var1345 = var1316 + 1;
-                                for (var1346 in var1314...var1345) {
+                                for (var1346 in var1314...(var1316 + 1)) {
                                     var var1347: Bool;
                                     var1347 = var83(var1340, var1346);
                                     if (!var1347) {
@@ -1027,8 +887,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                 }
                             } else {
                                 var var1355: Int;
-                                var1355 = var1316 + 1;
-                                for (var1356 in var1314...var1355) {
+                                for (var1356 in var1314...(var1316 + 1)) {
                                     var var1357: Bool;
                                     var1357 = var83(var1356, var1340);
                                     if (!var1357) {
@@ -1045,8 +904,6 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                 }
                             }
                             var795 = var1342;
-                        } else {
-                            var795 = false;
                         }
                     }
                 }

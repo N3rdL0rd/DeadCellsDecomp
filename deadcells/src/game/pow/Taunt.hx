@@ -506,7 +506,7 @@ class Taunt extends Power {
         }
         var var110: Float = Math.ffloor(cast(var22.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2017460224);
-        if (get2 == null || var110 >= get2.frames) {
+        if (get2 == null || !(var110 < get2.frames)) {
             if (var110 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -528,10 +528,7 @@ class Taunt extends Power {
             (cast this.owner : en.Hero).createGrenadeFromAffix(this.item);
         }
         var anims: Array<String> = ["fuckOffFast", "grimace", "spanking", "mockery"];
-        var anim: AnimManager = (cast this.owner : en.Hero).spr.get_anim();
-        var random: Dynamic = ArrayStd.getRandom((cast anims : Array<Dynamic>), null);
-        var var141: String = (random == null ? null : Std.string(random));
-        anim.play(var141, null, null);
+        (cast this.owner : en.Hero).spr.get_anim().play(ArrayStd.getRandom((cast anims : Array<Dynamic>), null), null, null);
     }
 
     public function playEffect(): Void {

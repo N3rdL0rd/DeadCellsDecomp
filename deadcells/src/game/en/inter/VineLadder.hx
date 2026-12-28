@@ -114,30 +114,24 @@ class VineLadder extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var61: Bool;
-        var var3: Null<Int>;
-        var var4: Entity;
         var var12: Bool;
         if (!this.used && super.canBeActivated(by)) {
-            var61 = false;
-            var3 = null;
-            var4 = this;
-            if (!Std.is(by, en.inter.Door) && !Std.is(by, en.active.EtheralDoorSocle)) {
-                var12 = false;
-            } else {
+            var var61: Bool = false;
+            var var3: Null<Int> = null;
+            var var4: Entity = this;
+            if (Std.is(by, en.inter.Door) || Std.is(by, en.active.EtheralDoorSocle)) {
                 var var8: LevelMap = (this._level == null ? null : this._level.map);
                 var byCx: Int;
                 byCx = by.cx;
                 var byCy: Int;
                 byCy = by.cy;
                 var12 = var8.hasColl(byCx, byCy);
+            } else {
+                var12 = false;
             }
-        } else {
-            return false;
-        }
         if (var12) {
-            if (!super.sightCheckCase(by.cx - 1, by.cy, false, null)) {
-                return super.sightCheckCase(by.cx + 1, by.cy, false, null);
+            if (!super.sightCheckCase(by.cx - 1, by.cy, (null : Null<Int>))) {
+                return super.sightCheckCase(by.cx + 1, by.cy, (null : Null<Int>));
             }
             return true;
         }
@@ -150,47 +144,21 @@ class VineLadder extends en.Interactive {
             var var28: Int = var105;
             var var29: Int = var114;
             var var30: Int = var125;
-            var var128: LevelMap = (this._level == null ? null : this._level.map);
+            var var128: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
             var var15: LevelMap;
             var var36: Bool;
-            if (var94 >= 0 && var94 < var128.wid && var105 >= 0 && var105 < var128.hei) {
-                if (var128.hasColl(var94, var105) && var128.collisions[var94 + var105 * var128.wid] & 4 == 0) {
-                    if (var61) {
-                        if (this._level == null) {
-                            var15 = null;
-                        } else {
-                            var15 = this._level.map;
-                        }
-                        if (var94 >= 0 && var94 < var15.wid && var105 >= 0 && var105 < var15.hei) {
-                            if (var15.collisions[var94 + var105 * var15.wid] & 8 != 0) {
-                                if (var15.hasColl(var94, var105 + 1)) {
-                                    var36 = var94 >= 0 && var94 < var15.wid && var105 - 1 >= 0 && var105 - 1 < var15.hei && var15.collisions[var94 + (var105 - 1) * var15.wid] & 512 != 0;
-                                } else {
-                                    var36 = true;
-                                }
-                            } else {
-                                var36 = false;
-                            }
-                        } else {
-                            var36 = false;
-                        }
-                    } else {
-                        var36 = false;
-                    }
-                } else {
-                    var36 = true;
-                }
-            } else {
+            if (!(var94 >= 0 && var94 < var128.wid && var105 >= 0 && var105 < var128.hei) || var128.hasColl(var94, var105) && var128.collisions[var94 + var105 * var128.wid] & 4 == 0) {
                 if (var61) {
-                    if (this._level == null) {
+                    if ((this : Entity)._level == null) {
                         var15 = null;
                     } else {
-                        var15 = this._level.map;
+                        var15 = (this : Entity)._level.map;
                     }
                     if (var94 >= 0 && var94 < var15.wid && var105 >= 0 && var105 < var15.hei) {
                         if (var15.collisions[var94 + var105 * var15.wid] & 8 != 0) {
                             if (var15.hasColl(var94, var105 + 1)) {
-                                var36 = var94 >= 0 && var94 < var15.wid && var105 - 1 >= 0 && var105 - 1 < var15.hei && var15.collisions[var94 + (var105 - 1) * var15.wid] & 512 != 0;
+                                var rtIndex = var105 - 1;
+                                var36 = var94 >= 0 && var94 < var15.wid && rtIndex >= 0 && rtIndex < var15.hei && var15.collisions[var94 + (rtIndex) * var15.wid] & 512 != 0;
                             } else {
                                 var36 = true;
                             }
@@ -203,10 +171,12 @@ class VineLadder extends en.Interactive {
                 } else {
                     var36 = false;
                 }
+            } else {
+                var36 = true;
             }
             var var39: Bool;
             if (!var36) {
-                var var214: LevelMap = (this._level == null ? null : this._level.map);
+                var var214: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                 var var216: Int;
                 var216 = cast(var3, Int);
                 var var219: Int;
@@ -223,47 +193,21 @@ class VineLadder extends en.Interactive {
             }
             var var340: Bool;
             if (var39) {
-                var var230: LevelMap = (this._level == null ? null : this._level.map);
+                var var230: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                 var var34: LevelMap;
                 var var42: Bool;
-                if (var114 >= 0 && var114 < var230.wid && var125 >= 0 && var125 < var230.hei) {
-                    if (var230.hasColl(var114, var125) && var230.collisions[var114 + var125 * var230.wid] & 4 == 0) {
-                        if (var61) {
-                            if (this._level == null) {
-                                var34 = null;
-                            } else {
-                                var34 = this._level.map;
-                            }
-                            if (var114 >= 0 && var114 < var34.wid && var125 >= 0 && var125 < var34.hei) {
-                                if (var34.collisions[var114 + var125 * var34.wid] & 8 != 0) {
-                                    if (var34.hasColl(var114, var125 + 1)) {
-                                        var42 = var114 >= 0 && var114 < var34.wid && var125 - 1 >= 0 && var125 - 1 < var34.hei && var34.collisions[var114 + (var125 - 1) * var34.wid] & 512 != 0;
-                                    } else {
-                                        var42 = true;
-                                    }
-                                } else {
-                                    var42 = false;
-                                }
-                            } else {
-                                var42 = false;
-                            }
-                        } else {
-                            var42 = false;
-                        }
-                    } else {
-                        var42 = true;
-                    }
-                } else {
+                if (!(var114 >= 0 && var114 < var230.wid && var125 >= 0 && var125 < var230.hei) || var230.hasColl(var114, var125) && var230.collisions[var114 + var125 * var230.wid] & 4 == 0) {
                     if (var61) {
-                        if (this._level == null) {
+                        if ((this : Entity)._level == null) {
                             var34 = null;
                         } else {
-                            var34 = this._level.map;
+                            var34 = (this : Entity)._level.map;
                         }
                         if (var114 >= 0 && var114 < var34.wid && var125 >= 0 && var125 < var34.hei) {
                             if (var34.collisions[var114 + var125 * var34.wid] & 8 != 0) {
                                 if (var34.hasColl(var114, var125 + 1)) {
-                                    var42 = var114 >= 0 && var114 < var34.wid && var125 - 1 >= 0 && var125 - 1 < var34.hei && var34.collisions[var114 + (var125 - 1) * var34.wid] & 512 != 0;
+                                    var rtIndex = var125 - 1;
+                                    var42 = var114 >= 0 && var114 < var34.wid && rtIndex >= 0 && rtIndex < var34.hei && var34.collisions[var114 + (rtIndex) * var34.wid] & 512 != 0;
                                 } else {
                                     var42 = true;
                                 }
@@ -276,10 +220,12 @@ class VineLadder extends en.Interactive {
                     } else {
                         var42 = false;
                     }
+                } else {
+                    var42 = true;
                 }
                 var var43: Bool;
                 if (!var42) {
-                    var var321: LevelMap = (this._level == null ? null : this._level.map);
+                    var var321: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var var323: Int;
                     var323 = cast(var3, Int);
                     var var326: Int;
@@ -306,7 +252,7 @@ class VineLadder extends en.Interactive {
             var var346: Int = (var343 < 0 ? -var343 : var343);
             var var348: Int = (var344 < 0 ? -var344 : var344);
             var var349: Bool = var346 > var348;
-            if (var346 > var348) {
+            if (var349) {
                 var126 = var105;
                 var28 = var94;
                 var29 = var125;
@@ -332,53 +278,11 @@ class VineLadder extends en.Interactive {
             var var360: Bool = true;
             if (var349) {
                 var var50: Int;
-                var50 = var29 + 1;
-                for (var361 in var126...var50) {
+                for (var361 in var126...(var29 + 1)) {
                     var var363: LevelMap = (var4._level == null ? null : var4._level.map);
                     var var396: LevelMap;
                     var var56: Bool;
-                    if (var47 >= 0 && var47 < var363.wid && var361 >= 0 && var361 < var363.hei) {
-                        var var382: Bool;
-                        if (var47 >= 0 && var47 < var363.wid && var361 >= 0 && var361 < var363.hei) {
-                            var wid2: Int;
-                            wid2 = var363.wid;
-                            var382 = var363.collisions[var47 + var361 * var363.wid] & 1 != 0;
-                        } else {
-                            var382 = true;
-                        }
-                        if (var382) {
-                            var wid3: Int;
-                            wid3 = var363.wid;
-                            if (var363.collisions[var47 + var361 * var363.wid] & 4 == 0) {
-                                if (var61) {
-                                    if (var4._level == null) {
-                                        var396 = null;
-                                    } else {
-                                        var396 = var4._level.map;
-                                    }
-                                    if (var47 >= 0 && var47 < var396.wid && var361 >= 0 && var361 < var396.hei) {
-                                        if (var396.collisions[var47 + var361 * var396.wid] & 8 != 0) {
-                                            if (var396.hasColl(var47, var361 + 1)) {
-                                                var56 = var47 >= 0 && var47 < var396.wid && var361 - 1 >= 0 && var361 - 1 < var396.hei && var396.collisions[var47 + (var361 - 1) * var396.wid] & 512 != 0;
-                                            } else {
-                                                var56 = true;
-                                            }
-                                        } else {
-                                            var56 = false;
-                                        }
-                                    } else {
-                                        var56 = false;
-                                    }
-                                } else {
-                                    var56 = false;
-                                }
-                            } else {
-                                var56 = true;
-                            }
-                        } else {
-                            var56 = true;
-                        }
-                    } else {
+                    if (!(var47 >= 0 && var47 < var363.wid && var361 >= 0 && var361 < var363.hei) || (var47 >= 0 && var47 < var363.wid && var361 >= 0 && var361 < var363.hei ? var363.collisions[var47 + var361 * var363.wid] & 1 != 0 : true) && var363.collisions[var47 + var361 * var363.wid] & 4 == 0) {
                         if (var61) {
                             if (var4._level == null) {
                                 var396 = null;
@@ -388,7 +292,8 @@ class VineLadder extends en.Interactive {
                             if (var47 >= 0 && var47 < var396.wid && var361 >= 0 && var361 < var396.hei) {
                                 if (var396.collisions[var47 + var361 * var396.wid] & 8 != 0) {
                                     if (var396.hasColl(var47, var361 + 1)) {
-                                        var56 = var47 >= 0 && var47 < var396.wid && var361 - 1 >= 0 && var361 - 1 < var396.hei && var396.collisions[var47 + (var361 - 1) * var396.wid] & 512 != 0;
+                                        var rtIndex = var361 - 1;
+                                        var56 = var47 >= 0 && var47 < var396.wid && rtIndex >= 0 && rtIndex < var396.hei && var396.collisions[var47 + (rtIndex) * var396.wid] & 512 != 0;
                                     } else {
                                         var56 = true;
                                     }
@@ -401,6 +306,8 @@ class VineLadder extends en.Interactive {
                         } else {
                             var56 = false;
                         }
+                    } else {
+                        var56 = true;
                     }
                     var var58: Bool;
                     if (!var56) {
@@ -408,7 +315,6 @@ class VineLadder extends en.Interactive {
                         var var452: Int;
                         var452 = cast(var3, Int);
                         var wid4: Int;
-                        wid4 = var450.wid;
                         var var455: Int;
                         var455 = var47 + var361 * var450.wid;
                         if (var455 >= var450.fastSpots.length) {
@@ -435,53 +341,11 @@ class VineLadder extends en.Interactive {
                 }
             } else {
                 var var476: Int;
-                var476 = var29 + 1;
-                for (var477 in var126...var476) {
+                for (var477 in var126...(var29 + 1)) {
                     var var479: LevelMap = (var4._level == null ? null : var4._level.map);
                     var var515: LevelMap;
                     var var570: Bool;
-                    if (var477 >= 0 && var477 < var479.wid && var47 >= 0 && var47 < var479.hei) {
-                        var var501: Bool;
-                        if (var477 >= 0 && var477 < var479.wid && var47 >= 0 && var47 < var479.hei) {
-                            var wid5: Int;
-                            wid5 = var479.wid;
-                            var501 = var479.collisions[var477 + var47 * var479.wid] & 1 != 0;
-                        } else {
-                            var501 = true;
-                        }
-                        if (var501) {
-                            var wid6: Int;
-                            wid6 = var479.wid;
-                            if (var479.collisions[var477 + var47 * var479.wid] & 4 == 0) {
-                                if (var61) {
-                                    if (var4._level == null) {
-                                        var515 = null;
-                                    } else {
-                                        var515 = var4._level.map;
-                                    }
-                                    if (var477 >= 0 && var477 < var515.wid && var47 >= 0 && var47 < var515.hei) {
-                                        if (var515.collisions[var477 + var47 * var515.wid] & 8 != 0) {
-                                            if (var515.hasColl(var477, var47 + 1)) {
-                                                var570 = var477 >= 0 && var477 < var515.wid && var47 - 1 >= 0 && var47 - 1 < var515.hei && var515.collisions[var477 + (var47 - 1) * var515.wid] & 512 != 0;
-                                            } else {
-                                                var570 = true;
-                                            }
-                                        } else {
-                                            var570 = false;
-                                        }
-                                    } else {
-                                        var570 = false;
-                                    }
-                                } else {
-                                    var570 = false;
-                                }
-                            } else {
-                                var570 = true;
-                            }
-                        } else {
-                            var570 = true;
-                        }
-                    } else {
+                    if (!(var477 >= 0 && var477 < var479.wid && var47 >= 0 && var47 < var479.hei) || (var477 >= 0 && var477 < var479.wid && var47 >= 0 && var47 < var479.hei ? var479.collisions[var477 + var47 * var479.wid] & 1 != 0 : true) && var479.collisions[var477 + var47 * var479.wid] & 4 == 0) {
                         if (var61) {
                             if (var4._level == null) {
                                 var515 = null;
@@ -491,7 +355,8 @@ class VineLadder extends en.Interactive {
                             if (var477 >= 0 && var477 < var515.wid && var47 >= 0 && var47 < var515.hei) {
                                 if (var515.collisions[var477 + var47 * var515.wid] & 8 != 0) {
                                     if (var515.hasColl(var477, var47 + 1)) {
-                                        var570 = var477 >= 0 && var477 < var515.wid && var47 - 1 >= 0 && var47 - 1 < var515.hei && var515.collisions[var477 + (var47 - 1) * var515.wid] & 512 != 0;
+                                        var rtIndex = var47 - 1;
+                                        var570 = var477 >= 0 && var477 < var515.wid && rtIndex >= 0 && rtIndex < var515.hei && var515.collisions[var477 + (rtIndex) * var515.wid] & 512 != 0;
                                     } else {
                                         var570 = true;
                                     }
@@ -504,6 +369,8 @@ class VineLadder extends en.Interactive {
                         } else {
                             var570 = false;
                         }
+                    } else {
+                        var570 = true;
                     }
                     var var580: Bool;
                     if (!var570) {
@@ -511,7 +378,6 @@ class VineLadder extends en.Interactive {
                         var var574: Int;
                         var574 = cast(var3, Int);
                         var wid7: Int;
-                        wid7 = var572.wid;
                         var var577: Int;
                         var577 = var477 + var47 * var572.wid;
                         if (var577 >= var572.fastSpots.length) {
@@ -546,16 +412,16 @@ class VineLadder extends en.Interactive {
         var var59: ((Int, Int) -> Bool) = (var61 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
         var var605: Int;
         var var607: Int;
-        if (var59(var94, var105) && var59(var114, var125)) {
+        if (!(var59(var94, var105) && var59(var114, var125))) {
+            return false;
+        } else {
             var var604: Int = var125 - var105;
             var605 = var114 - var94;
             var607 = (var604 < 0 ? -var604 : var604);
-        } else {
-            return false;
         }
         var var609: Int = (var605 < 0 ? -var605 : var605);
         var var610: Bool = var607 > var609;
-        if (var607 > var609) {
+        if (var610) {
             var597 = var105;
             var598 = var94;
             var599 = var125;
@@ -578,8 +444,7 @@ class VineLadder extends en.Interactive {
         var var624: Int = (var598 < var600 ? 1 : -1);
         var var625: Bool = true;
         if (var610) {
-            var var628: Int = var599 + 1;
-            for (var629 in var597...var628) {
+            for (var629 in var597...(var599 + 1)) {
                 if (!var59(var623, var629)) {
                     var625 = false;
                     break;
@@ -593,8 +458,7 @@ class VineLadder extends en.Interactive {
                 }
             }
         } else {
-            var var638: Int = var599 + 1;
-            for (var639 in var597...var638) {
+            for (var639 in var597...(var599 + 1)) {
                 if (!var59(var639, var623)) {
                     var625 = false;
                     break;
@@ -609,6 +473,8 @@ class VineLadder extends en.Interactive {
             }
         }
         return var625;
+        }
+        return false;
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

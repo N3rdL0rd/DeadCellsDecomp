@@ -28,23 +28,14 @@ class AlucardDeath extends GameCinematic {
         this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
     }, 0, null);
         this.cm.__add(() -> {
-        var var24: Int;
         var hero2: en.Hero = this.hero;
         var var17: AlucardDeath = this;
-        var hero3: en.Hero = this.hero;
-        var var10: Float = (npc.cx + 3 * npc.dir) * 24;
-        if (npc == null) {
-            var24 = hero2.dir;
-        } else {
-            var var26: Float = hero2.cx + hero2.xr;
-            var24 = ((npc.cx + npc.xr) * 24.0 < var26 * 24.0 ? -1 : 1);
-        }
-        var17.heroWalkUntil(hero3, var10, var24, 2.0, null);
+        var17.heroWalkUntil(this.hero, ((npc.cx + 3 * npc.dir) * 24), ((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.lookAt(npc);
@@ -73,37 +64,37 @@ class AlucardDeath extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        
+
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        
-        
-        
+
+
+
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.spr.x; }, function(basePosX_cap: Dynamic) {
         var spr2: HSprite = npc.spr;
         spr2.posChanged = true;
         spr2.x = cast(basePosX_cap, Float);
     }, basePosX, (npc.cx + npc.xr) * 24.0, TType.TBurnIn, cast 2000);
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        
+
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        
-        
-        
+
+
+
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.spr.y; }, function(basePosY_cap: Dynamic) {
         var spr2: HSprite = npc.spr;
         spr2.posChanged = true;
         spr2.y = cast(basePosY_cap, Float);
     }, basePosY, (npc.cy + npc.yr) * 24.0, TType.TBurnIn, cast 2000);
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 2000, null);
         this.cm.__add(function(): Void {
 
@@ -112,11 +103,11 @@ class AlucardDeath extends GameCinematic {
             reverse2.stack[reverse2.stack.length - 1].speed = 0.4;
         }
         reverse2.onEnd(() -> this.cm.signal("next"));
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "next");
         this.cm.__add(function(): Void {
 
@@ -125,11 +116,11 @@ class AlucardDeath extends GameCinematic {
             play2.stack[play2.stack.length - 1].speed = 0.4;
         }
         play2.onEnd(() -> this.cm.signal("next1"));
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "next1");
         this.cm.__add(function(): Void {
 
@@ -138,7 +129,7 @@ class AlucardDeath extends GameCinematic {
             play2.stack[play2.stack.length - 1].speed = 0.4;
         }
         play2.onEnd(() -> this.cm.signal("next2"));
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.1);
@@ -148,7 +139,7 @@ class AlucardDeath extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "next2");
         this.cm.__add(function(): Void {
         npc.spr.get_anim().stopWithStateAnims();
@@ -161,35 +152,35 @@ class AlucardDeath extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DEATH_CINE_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DEATH_CINE_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DEATH_CINE_4", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DEATH_CINE_5", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);

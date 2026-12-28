@@ -1363,33 +1363,8 @@ class CarnivorousPlant extends en.LevelTrap {
                     var var84: LevelMap;
                     var var86: Int;
                     var var87: Int;
-                    if (var57.hasColl(eCx, var60)) {
-                        var eYr: Float;
-                        eYr = e.yr;
-                        var var17: LevelMap;
-                        if (e._level == null) {
-                            var17 = null;
-                        } else {
-                            var17 = e._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var17.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                        if (eYr >= groundYr && e.dy == 0.0) {
-                            var27 = true;
-                        } else {
-                            if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                if (e._level == null) {
-                                    var84 = null;
-                                } else {
-                                    var84 = e._level.map;
-                                }
-                                var86 = e.cx;
-                                var87 = e.cy;
-                                var27 = var86 >= 0 && var86 < var84.wid && var87 >= 0 && var87 < var84.hei && var84.collisions[var86 + var87 * var84.wid] & 512 != 0;
-                            } else {
-                                var27 = false;
-                            }
-                        }
+                    if ((var57.hasColl(eCx, var60)) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                        var27 = true;
                     } else {
                         if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
                             if (e._level == null) {

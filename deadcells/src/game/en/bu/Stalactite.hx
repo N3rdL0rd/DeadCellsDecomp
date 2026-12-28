@@ -31,12 +31,15 @@ class Stalactite extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         var spr2: HSprite = this.spr;
+        var rtLib:SpriteLib = null;
+        var rtRandom = Std.random;
         var lib2: SpriteLib = spr2.lib;
-        if (0 < 0 || !lib2.groups.exists("stalactite") || (lib2.groups.get("stalactite") : LibGroup).frames.length <= 0) {
+        var rtFrame = 0;
+        if (rtFrame < 0 || !lib2.groups.exists("stalactite") || (lib2.groups.get("stalactite") : LibGroup).frames.length <= rtFrame) {
             throw "Unknown group " + "stalactite";
         }
-        var var60: Int = (Std.random == null ? Std.random : Std.random)((lib2.groups.get("stalactite") : LibGroup).frames.length);
-                spr2.set(null, "stalactite", var60);
+        var var60: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("stalactite") : LibGroup).frames.length);
+                spr2.set(rtLib, "stalactite", var60);
         var var34: Null<Float> = 0.5;
         if (var34 == null) {
             var34 = 1.0;
@@ -44,11 +47,11 @@ class Stalactite extends en.Bullet {
         super.removeAllLights(true);
         super.createLight(9237234, 1.2 * cast(var34, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-        
+
+
+
+
+
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
     }

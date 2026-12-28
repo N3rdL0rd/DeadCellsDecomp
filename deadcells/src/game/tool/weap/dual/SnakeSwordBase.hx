@@ -109,7 +109,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        super.playReleaseSfx(null, null, false, null, null);
+        super.playReleaseSfx(null, null);
         var otherWeapon: tool.Cooldown.Weapon = this.getOtherWeapon();
         if (otherWeapon != null && otherWeapon.anticipateNext) {
             super.get_curSkill().lockControlsAfterUseS = 0.0;

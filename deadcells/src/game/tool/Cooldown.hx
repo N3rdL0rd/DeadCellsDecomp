@@ -6373,7 +6373,7 @@ class Weapon {
         }
         this.owner.onInvisibilityBreakingAction();
         if (anyHit && !this.disableSounds && !this.customSoundManagement) {
-            this.playHitSfx(null, null, false, null, null);
+            this.playHitSfx(null, null);
         }
         if (this.canComboNextSkillEarly()) {
             var ownerCd: tool.Cooldown = this.owner.cd;
@@ -6381,8 +6381,7 @@ class Weapon {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             ownerCd._setF(var40, cast(this.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
             var ownerCd3: tool.Cooldown = this.owner.cd;
-            var var68: Int = 390070272 | (this.item.permanentId & 2097151);
-            ownerCd3._setF(var68, this.owner.cd.baseFps, false);
+            ownerCd3._setF((390070272 | (this.item.permanentId & 2097151)), this.owner.cd.baseFps, false);
         }
         this.setCycleLossCD();
         this.incrementCycle();
@@ -8880,7 +8879,7 @@ class Weapon {
         this.airControlOwner();
         this.setWeaponGlow();
         if (!this.disableSounds && !this.customSoundManagement) {
-            this.playChargeSfx(null, null, false, null, null);
+            this.playChargeSfx(null, null);
         }
         if (this.item.hasTag("Shield")) {
             this.owner.onInvisibilityBreakingAction();

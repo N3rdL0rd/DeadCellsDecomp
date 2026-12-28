@@ -647,29 +647,33 @@ class BossRushNPC extends en.inter.Npc {
             if (gameHero2 == null) {
                 var99 = 99999.0;
             } else {
+                var roundtripScale:Float = 0.020833333333333332;
                 var var105: Float;
                 var105 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
                 var var118: Float;
-                var118 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                var118 = this.cy + this.yr - roundtripScale * this.hei - (gameHero2.cy + gameHero2.yr - roundtripScale * gameHero2.hei);
                 var99 = var105 * var105 + var118 * var118;
             }
             var98 = Math.sqrt(var99);
         }
         var var152: Bool;
         if (var98 <= 10.0) {
+            var var122:Bool = false;
+            var var21:Null<Int> = null;
+            var roundtripReceiver:Entity = this;
             var var25: Bool;
-            if (!Std.is(h, en.inter.Door) && !Std.is(h, en.active.EtheralDoorSocle)) {
-                var25 = false;
-            } else {
+            if (Std.is(h, en.inter.Door) || Std.is(h, en.active.EtheralDoorSocle)) {
                 var var24: LevelMap = (this._level == null ? null : this._level.map);
                 var hCx: Int;
                 hCx = h.cx;
                 var hCy: Int;
                 hCy = h.cy;
                 var25 = var24.hasColl(hCx, hCy);
+            } else {
+                var25 = false;
             }
             if (var25) {
-                var152 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
+                var152 = super.sightCheckCase(h.cx - 1, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
             } else {
                 var var158: Int;
                 var158 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -679,7 +683,7 @@ class BossRushNPC extends en.inter.Npc {
                 var175 = Std.int((h.cx + h.xr) * 24.0 / 24.0);
                 var var188: Int;
                 var188 = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
-                if (null != null) {
+                if (var21 != null) {
                     var var189: Int;
                     var189 = var158;
                     var var35: Int;
@@ -688,47 +692,21 @@ class BossRushNPC extends en.inter.Npc {
                     var36 = var175;
                     var var37: Int;
                     var37 = var188;
-                    var var191: LevelMap = (this._level == null ? null : this._level.map);
+                    var var191: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var var28: LevelMap;
                     var var43: Bool;
-                    if (var158 >= 0 && var158 < var191.wid && var166 >= 0 && var166 < var191.hei) {
-                        if (var191.hasColl(var158, var166) && var191.collisions[var158 + var166 * var191.wid] & 4 == 0) {
-                            if (false) {
-                                if (this._level == null) {
-                                    var28 = null;
-                                } else {
-                                    var28 = this._level.map;
-                                }
-                                if (var158 >= 0 && var158 < var28.wid && var166 >= 0 && var166 < var28.hei) {
-                                    if (var28.collisions[var158 + var166 * var28.wid] & 8 != 0) {
-                                        if (var28.hasColl(var158, var166 + 1)) {
-                                            var43 = var158 >= 0 && var158 < var28.wid && var166 - 1 >= 0 && var166 - 1 < var28.hei && var28.collisions[var158 + (var166 - 1) * var28.wid] & 512 != 0;
-                                        } else {
-                                            var43 = true;
-                                        }
-                                    } else {
-                                        var43 = false;
-                                    }
-                                } else {
-                                    var43 = false;
-                                }
-                            } else {
-                                var43 = false;
-                            }
-                        } else {
-                            var43 = true;
-                        }
-                    } else {
-                        if (false) {
-                            if (this._level == null) {
+                    if (!(var158 >= 0 && var158 < var191.wid && var166 >= 0 && var166 < var191.hei) || var191.hasColl(var158, var166) && var191.collisions[var158 + var166 * var191.wid] & 4 == 0) {
+                        if (var122) {
+                            if ((this : Entity)._level == null) {
                                 var28 = null;
                             } else {
-                                var28 = this._level.map;
+                                var28 = (this : Entity)._level.map;
                             }
                             if (var158 >= 0 && var158 < var28.wid && var166 >= 0 && var166 < var28.hei) {
                                 if (var28.collisions[var158 + var166 * var28.wid] & 8 != 0) {
                                     if (var28.hasColl(var158, var166 + 1)) {
-                                        var43 = var158 >= 0 && var158 < var28.wid && var166 - 1 >= 0 && var166 - 1 < var28.hei && var28.collisions[var158 + (var166 - 1) * var28.wid] & 512 != 0;
+                                        var roundtripIndex = var166 - 1;
+                                        var43 = var158 >= 0 && var158 < var28.wid && roundtripIndex >= 0 && roundtripIndex < var28.hei && var28.collisions[var158 + (roundtripIndex) * var28.wid] & 512 != 0;
                                     } else {
                                         var43 = true;
                                     }
@@ -741,12 +719,14 @@ class BossRushNPC extends en.inter.Npc {
                         } else {
                             var43 = false;
                         }
+                    } else {
+                        var43 = true;
                     }
                     var var46: Bool;
                     if (!var43) {
-                        var var277: LevelMap = (this._level == null ? null : this._level.map);
+                        var var277: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var279: Int;
-                        var279 = cast(null, Int);
+                        var279 = cast(var21, Int);
                         var var282: Int;
                         var282 = var158 + var166 * var277.wid;
                         if (var282 >= var277.fastSpots.length) {
@@ -761,47 +741,21 @@ class BossRushNPC extends en.inter.Npc {
                     }
                     var var403: Bool;
                     if (var46) {
-                        var var293: LevelMap = (this._level == null ? null : this._level.map);
+                        var var293: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var41: LevelMap;
                         var var50: Bool;
-                        if (var175 >= 0 && var175 < var293.wid && var188 >= 0 && var188 < var293.hei) {
-                            if (var293.hasColl(var175, var188) && var293.collisions[var175 + var188 * var293.wid] & 4 == 0) {
-                                if (false) {
-                                    if (this._level == null) {
-                                        var41 = null;
-                                    } else {
-                                        var41 = this._level.map;
-                                    }
-                                    if (var175 >= 0 && var175 < var41.wid && var188 >= 0 && var188 < var41.hei) {
-                                        if (var41.collisions[var175 + var188 * var41.wid] & 8 != 0) {
-                                            if (var41.hasColl(var175, var188 + 1)) {
-                                                var50 = var175 >= 0 && var175 < var41.wid && var188 - 1 >= 0 && var188 - 1 < var41.hei && var41.collisions[var175 + (var188 - 1) * var41.wid] & 512 != 0;
-                                            } else {
-                                                var50 = true;
-                                            }
-                                        } else {
-                                            var50 = false;
-                                        }
-                                    } else {
-                                        var50 = false;
-                                    }
-                                } else {
-                                    var50 = false;
-                                }
-                            } else {
-                                var50 = true;
-                            }
-                        } else {
-                            if (false) {
-                                if (this._level == null) {
+                        if (!(var175 >= 0 && var175 < var293.wid && var188 >= 0 && var188 < var293.hei) || var293.hasColl(var175, var188) && var293.collisions[var175 + var188 * var293.wid] & 4 == 0) {
+                            if (var122) {
+                                if ((this : Entity)._level == null) {
                                     var41 = null;
                                 } else {
-                                    var41 = this._level.map;
+                                    var41 = (this : Entity)._level.map;
                                 }
                                 if (var175 >= 0 && var175 < var41.wid && var188 >= 0 && var188 < var41.hei) {
                                     if (var41.collisions[var175 + var188 * var41.wid] & 8 != 0) {
                                         if (var41.hasColl(var175, var188 + 1)) {
-                                            var50 = var175 >= 0 && var175 < var41.wid && var188 - 1 >= 0 && var188 - 1 < var41.hei && var41.collisions[var175 + (var188 - 1) * var41.wid] & 512 != 0;
+                                            var roundtripIndex = var188 - 1;
+                                            var50 = var175 >= 0 && var175 < var41.wid && roundtripIndex >= 0 && roundtripIndex < var41.hei && var41.collisions[var175 + (roundtripIndex) * var41.wid] & 512 != 0;
                                         } else {
                                             var50 = true;
                                         }
@@ -814,12 +768,14 @@ class BossRushNPC extends en.inter.Npc {
                             } else {
                                 var50 = false;
                             }
+                        } else {
+                            var50 = true;
                         }
                         var var51: Bool;
                         if (!var50) {
-                            var var384: LevelMap = (this._level == null ? null : this._level.map);
+                            var var384: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var var386: Int;
-                            var386 = cast(null, Int);
+                            var386 = cast(var21, Int);
                             var var389: Int;
                             var389 = var175 + var188 * var384.wid;
                             if (var389 >= var384.fastSpots.length) {
@@ -849,7 +805,7 @@ class BossRushNPC extends en.inter.Npc {
                         var411 = (var407 < 0 ? -var407 : var407);
                         var var412: Bool;
                         var412 = var409 > var411;
-                        if (var409 > var411) {
+                        if (var412) {
                             var189 = var166;
                             var35 = var158;
                             var36 = var188;
@@ -881,64 +837,22 @@ class BossRushNPC extends en.inter.Npc {
                         var var423: Bool;
                         var423 = true;
                         if (var412) {
-                            var var58: Int;
-                            var58 = var36 + 1;
-                            for (var424 in var189...var58) {
-                                var var426: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var424 in var189...(var36 + 1)) {
+                                var var426: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var459: LevelMap;
                                 var var64: Bool;
-                                if (var55 >= 0 && var55 < var426.wid && var424 >= 0 && var424 < var426.hei) {
-                                    var var445: Bool;
-                                    if (var55 >= 0 && var55 < var426.wid && var424 >= 0 && var424 < var426.hei) {
-                                        var wid2: Int;
-                                        wid2 = var426.wid;
-                                        var445 = var426.collisions[var55 + var424 * var426.wid] & 1 != 0;
-                                    } else {
-                                        var445 = true;
-                                    }
-                                    if (var445) {
-                                        var wid3: Int;
-                                        wid3 = var426.wid;
-                                        if (var426.collisions[var55 + var424 * var426.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var459 = null;
-                                                } else {
-                                                    var459 = this._level.map;
-                                                }
-                                                if (var55 >= 0 && var55 < var459.wid && var424 >= 0 && var424 < var459.hei) {
-                                                    if (var459.collisions[var55 + var424 * var459.wid] & 8 != 0) {
-                                                        if (var459.hasColl(var55, var424 + 1)) {
-                                                            var64 = var55 >= 0 && var55 < var459.wid && var424 - 1 >= 0 && var424 - 1 < var459.hei && var459.collisions[var55 + (var424 - 1) * var459.wid] & 512 != 0;
-                                                        } else {
-                                                            var64 = true;
-                                                        }
-                                                    } else {
-                                                        var64 = false;
-                                                    }
-                                                } else {
-                                                    var64 = false;
-                                                }
-                                            } else {
-                                                var64 = false;
-                                            }
-                                        } else {
-                                            var64 = true;
-                                        }
-                                    } else {
-                                        var64 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var55 >= 0 && var55 < var426.wid && var424 >= 0 && var424 < var426.hei) || (var55 >= 0 && var55 < var426.wid && var424 >= 0 && var424 < var426.hei ? var426.collisions[var55 + var424 * var426.wid] & 1 != 0 : true) && var426.collisions[var55 + var424 * var426.wid] & 4 == 0) {
+                                    if (var122) {
+                                        if (roundtripReceiver._level == null) {
                                             var459 = null;
                                         } else {
-                                            var459 = this._level.map;
+                                            var459 = roundtripReceiver._level.map;
                                         }
                                         if (var55 >= 0 && var55 < var459.wid && var424 >= 0 && var424 < var459.hei) {
                                             if (var459.collisions[var55 + var424 * var459.wid] & 8 != 0) {
                                                 if (var459.hasColl(var55, var424 + 1)) {
-                                                    var64 = var55 >= 0 && var55 < var459.wid && var424 - 1 >= 0 && var424 - 1 < var459.hei && var459.collisions[var55 + (var424 - 1) * var459.wid] & 512 != 0;
+                                                    var roundtripIndex = var424 - 1;
+                                                    var64 = var55 >= 0 && var55 < var459.wid && roundtripIndex >= 0 && roundtripIndex < var459.hei && var459.collisions[var55 + (roundtripIndex) * var459.wid] & 512 != 0;
                                                 } else {
                                                     var64 = true;
                                                 }
@@ -951,14 +865,14 @@ class BossRushNPC extends en.inter.Npc {
                                     } else {
                                         var64 = false;
                                     }
+                                } else {
+                                    var64 = true;
                                 }
                                 var var66: Bool;
                                 if (!var64) {
-                                    var var513: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var513: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var515: Int;
-                                    var515 = cast(null, Int);
-                                    var wid4: Int;
-                                    wid4 = var513.wid;
+                                    var515 = cast(var21, Int);
                                     var var518: Int;
                                     var518 = var55 + var424 * var513.wid;
                                     if (var518 >= var513.fastSpots.length) {
@@ -984,64 +898,22 @@ class BossRushNPC extends en.inter.Npc {
                                 }
                             }
                         } else {
-                            var var539: Int;
-                            var539 = var36 + 1;
-                            for (var540 in var189...var539) {
-                                var var542: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var540 in var189...(var36 + 1)) {
+                                var var542: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var578: LevelMap;
                                 var var633: Bool;
-                                if (var540 >= 0 && var540 < var542.wid && var55 >= 0 && var55 < var542.hei) {
-                                    var var564: Bool;
-                                    if (var540 >= 0 && var540 < var542.wid && var55 >= 0 && var55 < var542.hei) {
-                                        var wid5: Int;
-                                        wid5 = var542.wid;
-                                        var564 = var542.collisions[var540 + var55 * var542.wid] & 1 != 0;
-                                    } else {
-                                        var564 = true;
-                                    }
-                                    if (var564) {
-                                        var wid6: Int;
-                                        wid6 = var542.wid;
-                                        if (var542.collisions[var540 + var55 * var542.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var578 = null;
-                                                } else {
-                                                    var578 = this._level.map;
-                                                }
-                                                if (var540 >= 0 && var540 < var578.wid && var55 >= 0 && var55 < var578.hei) {
-                                                    if (var578.collisions[var540 + var55 * var578.wid] & 8 != 0) {
-                                                        if (var578.hasColl(var540, var55 + 1)) {
-                                                            var633 = var540 >= 0 && var540 < var578.wid && var55 - 1 >= 0 && var55 - 1 < var578.hei && var578.collisions[var540 + (var55 - 1) * var578.wid] & 512 != 0;
-                                                        } else {
-                                                            var633 = true;
-                                                        }
-                                                    } else {
-                                                        var633 = false;
-                                                    }
-                                                } else {
-                                                    var633 = false;
-                                                }
-                                            } else {
-                                                var633 = false;
-                                            }
-                                        } else {
-                                            var633 = true;
-                                        }
-                                    } else {
-                                        var633 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var540 >= 0 && var540 < var542.wid && var55 >= 0 && var55 < var542.hei) || (var540 >= 0 && var540 < var542.wid && var55 >= 0 && var55 < var542.hei ? var542.collisions[var540 + var55 * var542.wid] & 1 != 0 : true) && var542.collisions[var540 + var55 * var542.wid] & 4 == 0) {
+                                    if (var122) {
+                                        if (roundtripReceiver._level == null) {
                                             var578 = null;
                                         } else {
-                                            var578 = this._level.map;
+                                            var578 = roundtripReceiver._level.map;
                                         }
                                         if (var540 >= 0 && var540 < var578.wid && var55 >= 0 && var55 < var578.hei) {
                                             if (var578.collisions[var540 + var55 * var578.wid] & 8 != 0) {
                                                 if (var578.hasColl(var540, var55 + 1)) {
-                                                    var633 = var540 >= 0 && var540 < var578.wid && var55 - 1 >= 0 && var55 - 1 < var578.hei && var578.collisions[var540 + (var55 - 1) * var578.wid] & 512 != 0;
+                                                    var roundtripIndex = var55 - 1;
+                                                    var633 = var540 >= 0 && var540 < var578.wid && roundtripIndex >= 0 && roundtripIndex < var578.hei && var578.collisions[var540 + (roundtripIndex) * var578.wid] & 512 != 0;
                                                 } else {
                                                     var633 = true;
                                                 }
@@ -1054,14 +926,14 @@ class BossRushNPC extends en.inter.Npc {
                                     } else {
                                         var633 = false;
                                     }
+                                } else {
+                                    var633 = true;
                                 }
                                 var var643: Bool;
                                 if (!var633) {
-                                    var var635: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var635: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var637: Int;
-                                    var637 = cast(null, Int);
-                                    var wid7: Int;
-                                    wid7 = var635.wid;
+                                    var637 = cast(var21, Int);
                                     var var640: Int;
                                     var640 = var540 + var55 * var635.wid;
                                     if (var640 >= var635.fastSpots.length) {
@@ -1098,8 +970,10 @@ class BossRushNPC extends en.inter.Npc {
                     var662 = var175;
                     var var663: Int;
                     var663 = var188;
-                    var var67: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (var67(var158, var166) && var67(var175, var188)) {
+                    var var67: ((Int, Int) -> Bool) = (var122 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                    if (!(var67(var158, var166) && var67(var175, var188))) {
+                        var152 = false;
+                    } else {
                         var var667: Int;
                         var667 = var188 - var166;
                         var var668: Int;
@@ -1110,7 +984,7 @@ class BossRushNPC extends en.inter.Npc {
                         var672 = (var668 < 0 ? -var668 : var668);
                         var var673: Bool;
                         var673 = var670 > var672;
-                        if (var670 > var672) {
+                        if (var673) {
                             var660 = var166;
                             var661 = var158;
                             var662 = var188;
@@ -1142,9 +1016,7 @@ class BossRushNPC extends en.inter.Npc {
                         var var688: Bool;
                         var688 = true;
                         if (var673) {
-                            var var691: Int;
-                            var691 = var662 + 1;
-                            for (var692 in var660...var691) {
+                            for (var692 in var660...(var662 + 1)) {
                                 if (!var67(var686, var692)) {
                                     var688 = false;
                                     break;
@@ -1158,9 +1030,7 @@ class BossRushNPC extends en.inter.Npc {
                                 }
                             }
                         } else {
-                            var var701: Int;
-                            var701 = var662 + 1;
-                            for (var702 in var660...var701) {
+                            for (var702 in var660...(var662 + 1)) {
                                 if (!var67(var702, var686)) {
                                     var688 = false;
                                     break;
@@ -1175,8 +1045,6 @@ class BossRushNPC extends en.inter.Npc {
                             }
                         }
                         var152 = var688;
-                    } else {
-                        var152 = false;
                     }
                 }
             }
@@ -1196,28 +1064,8 @@ class BossRushNPC extends en.inter.Npc {
                     var var752: LevelMap;
                     var var754: Int;
                     var var755: Int;
-                    if (var715.hasColl(hCx2, var720)) {
-                        var hYr: Float;
-                        hYr = h.yr;
-                        var var740: LevelMap = (h._level == null ? null : h._level.map);
-                        var groundYr: Float;
-                        groundYr = var740.getGroundYr(h.cx, h.cy, h.xr, h.yr);
-                        if (hYr >= groundYr && h.dy == 0.0) {
-                            var772 = true;
-                        } else {
-                            if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
-                                if (h._level == null) {
-                                    var752 = null;
-                                } else {
-                                    var752 = h._level.map;
-                                }
-                                var754 = h.cx;
-                                var755 = h.cy;
-                                var772 = var754 >= 0 && var754 < var752.wid && var755 >= 0 && var755 < var752.hei && var752.collisions[var754 + var755 * var752.wid] & 512 != 0;
-                            } else {
-                                var772 = false;
-                            }
-                        }
+                    if ((var715.hasColl(hCx2, var720)) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
+                        var772 = true;
                     } else {
                         if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
                             if (h._level == null) {

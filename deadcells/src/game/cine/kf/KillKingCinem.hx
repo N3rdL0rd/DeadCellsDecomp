@@ -434,16 +434,11 @@ class KillKingCinem extends KeyframesCinematic {
 
     public function risingRocksFar(): Void {
         var n: Int = 150;
-        var i: Int = 0;
-        while (i < n) {
-            i++;
+        for (i in 0...n) {
             var padding: Int = 100;
             var z: Float = Math.random();
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var var9: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._rockPart;
-            var var11: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._rockPart;
-            var random2: Int = Std.random(assetsFxTile._rockPart.length);
-            var var13: tool.FxTileCache.FxTile = var9[random2];
+            var var13: tool.FxTileCache.FxTile = assetsFxTile._rockPart[Std.random(assetsFxTile._rockPart.length)];
             var var51: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var52: Float = var51 / this.fxSbAdd.scaleX;
             var var57: Int;
@@ -491,18 +486,19 @@ class KillKingCinem extends KeyframesCinematic {
                 }
             }
             var var135: Float = 0.5 + Math.random() * 0.6000000000000001;
-            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, var13, var105, var122 * var135, false, null, null);
-            var var143: Float = 16777215 >>> 16;
-            var var148: Float = ((3159397 >>> 16) - var143) * 1.0;
+            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, var13, var105, var122 * var135, (null : { var __alloc: Int; }), null);
+            var rtRgbMix60: Float = 1.0;
+            var var143: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var var148: Float = ((((3159397 : UInt) >>> 16) : UInt) - var143) * rtRgbMix60;
             var var32: Float = var143 + var148;
-            p.r = Std.int((var143 + var148 > 0.0 ? var32 + 0.5 : (var32 < 0.0 ? var32 - 0.5 : 0.0))) / 255.0;
-            var var162: Float = 16777215 >>> 8 & 255;
-            var var170: Float = var162 + ((3159397 >>> 8 & 255) - var162) * 1.0;
+            p.r = Std.int((var32 > 0.0 ? var32 + 0.5 : (var32 < 0.0 ? var32 - 0.5 : 0.0))) / 255.0;
+            var var162: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var var170: Float = var162 + ((((3159397 : UInt) >>> 8 & 255) : UInt) - var162) * rtRgbMix60;
             p.g = Std.int((var170 > 0.0 ? var170 + 0.5 : (var170 < 0.0 ? var170 - 0.5 : 0.0))) / 255.0;
-            var var182: Float = 16777215 & 255;
-            var var187: Float = ((3159397 & 255) - var182) * 1.0;
+            var var182: Float = (((16777215 : UInt) & 255) : UInt);
+            var var187: Float = ((((3159397 : UInt) & 255) : UInt) - var182) * rtRgbMix60;
             var var188: Float = var182 + var187;
-            p.b = Std.int((var182 + var187 > 0.0 ? var188 + 0.5 : (var188 < 0.0 ? var188 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var188 > 0.0 ? var188 + 0.5 : (var188 < 0.0 ? var188 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.6 + Math.random() * 0.4, 0.0, 1.0 + Math.random());
             var var212: Float = z * (0.15 + Math.random() * 0.35);
             p.scaleX = p.scaleY = 0.1 + var212;
@@ -540,10 +536,8 @@ class KillKingCinem extends KeyframesCinematic {
             var var271: Float = Math.random() * 0.1;
             var var277: Float = (0.3 + Math.random() * 0.8999999999999999) * z;
             var var279: Float = var260 * var271;
-            var pY: Float = p.y;
             var var281: Float = var279 - p.y;
             var var284: Float = var235 * 0.5;
-            var pX: Float = p.x;
             var var287: Float = Math.atan2(var281, var284 - p.x);
             var var288: Float = Math.cos(var287);
             p.dx = var288 * var277;

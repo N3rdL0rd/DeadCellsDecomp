@@ -89,11 +89,8 @@ class Prison extends BiomeDisp {
         var scale: Float = 0.8;
         var threshold: Float = 0.66;
         var flags: Int = 16777216;
-        var var56: Int = this.lmap.hei >> 1;
-        for (y in 0...var56) {
-            var var58: Int;
-            var58 = this.lmap.wid >> 1;
-            for (x in 0...var58) {
+        for (y in 0...(this.lmap.hei >> 1)) {
+            for (x in 0...(this.lmap.wid >> 1)) {
                 var cx: Int;
                 cx = x << 1;
                 var cy: Int;
@@ -106,7 +103,8 @@ class Prison extends BiomeDisp {
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
                 var var100: Bool;
-                if (cx < 0 || cx >= lmap3.wid || cy < 0 || cy >= lmap3.hei || lmap3.collisions[cx + cy * lmap3.wid] & 225 == 1) {
+                var rtSolid = cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.collisions[cx + cy * lmap3.wid] & 225 == 1 : true;
+                if (rtSolid) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
                     var100 = !(cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei && lmap2.collisions[cx + cy * lmap2.wid] & 64 != 0);
@@ -117,7 +115,8 @@ class Prison extends BiomeDisp {
                 if (var100) {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
-                    var27 = cx + 1 < 0 || cx + 1 >= lmap4.wid || cy < 0 || cy >= lmap4.hei || lmap4.collisions[cx + 1 + cy * lmap4.wid] & 225 == 1;
+                    var rtcx = cx + 1;
+                    var27 = rtcx >= 0 && rtcx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.collisions[rtcx + cy * lmap4.wid] & 225 == 1 : true;
                 } else {
                     var27 = false;
                 }
@@ -125,7 +124,8 @@ class Prison extends BiomeDisp {
                 if (var27) {
                     var lmap5: LevelMap;
                     lmap5 = this.lmap;
-                    var138 = !(cx + 1 >= 0 && cx + 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei && lmap5.collisions[cx + 1 + cy * lmap5.wid] & 64 != 0);
+                    var rtcx = cx + 1;
+                    var138 = !(rtcx >= 0 && rtcx < lmap5.wid && cy >= 0 && cy < lmap5.hei && lmap5.collisions[rtcx + cy * lmap5.wid] & 64 != 0);
                 } else {
                     var138 = false;
                 }
@@ -133,7 +133,8 @@ class Prison extends BiomeDisp {
                 if (var138) {
                     var lmap6: LevelMap;
                     lmap6 = this.lmap;
-                    var30 = cx < 0 || cx >= lmap6.wid || cy + 1 < 0 || cy + 1 >= lmap6.hei || lmap6.collisions[cx + (cy + 1) * lmap6.wid] & 225 == 1;
+                    var rtcy = cy + 1;
+                    var30 = cx >= 0 && cx < lmap6.wid && rtcy >= 0 && rtcy < lmap6.hei ? lmap6.collisions[cx + rtcy * lmap6.wid] & 225 == 1 : true;
                 } else {
                     var30 = false;
                 }
@@ -141,7 +142,8 @@ class Prison extends BiomeDisp {
                 if (var30) {
                     var lmap7: LevelMap;
                     lmap7 = this.lmap;
-                    var177 = !(cx >= 0 && cx < lmap7.wid && cy + 1 >= 0 && cy + 1 < lmap7.hei && lmap7.collisions[cx + (cy + 1) * lmap7.wid] & 64 != 0);
+                    var rtcy = cy + 1;
+                    var177 = !(cx >= 0 && cx < lmap7.wid && rtcy >= 0 && rtcy < lmap7.hei && lmap7.collisions[cx + rtcy * lmap7.wid] & 64 != 0);
                 } else {
                     var177 = false;
                 }
@@ -151,7 +153,8 @@ class Prison extends BiomeDisp {
                     lmap8 = this.lmap;
                     var var180: Int;
                     var180 = cx + 1;
-                    var32 = var180 < 0 || var180 >= lmap8.wid || cy + 1 < 0 || cy + 1 >= lmap8.hei || lmap8.collisions[var180 + (cy + 1) * lmap8.wid] & 225 == 1;
+                    var rtcy = cy + 1;
+                    var32 = var180 >= 0 && var180 < lmap8.wid && rtcy >= 0 && rtcy < lmap8.hei ? lmap8.collisions[var180 + rtcy * lmap8.wid] & 225 == 1 : true;
                 } else {
                     var32 = false;
                 }
@@ -161,24 +164,28 @@ class Prison extends BiomeDisp {
                     lmap9 = this.lmap;
                     var var200: Int;
                     var200 = cx + 1;
-                    var219 = !(var200 >= 0 && var200 < lmap9.wid && cy + 1 >= 0 && cy + 1 < lmap9.hei && lmap9.collisions[var200 + (cy + 1) * lmap9.wid] & 64 != 0);
+                    var rtcy = cy + 1;
+                    var219 = !(var200 >= 0 && var200 < lmap9.wid && rtcy >= 0 && rtcy < lmap9.hei && lmap9.collisions[var200 + rtcy * lmap9.wid] & 64 != 0);
                 } else {
                     var219 = false;
                 }
-                if (var219 && threshold < (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5) {
-                    var t: h2d.Tile;
-                    t = this.level.slib.getTileRandom("stoneStamp", cast 0, cast 0, this.rng.random, null);
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var235: Float;
-                    var235 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var235;
-                    if (((Std.int(var235) & 1073741823) : Int) % 2 == 0) {
-                        t.flipX();
-                        t.dx = -Std.int(0.0 * t.width);
-                        t.dy = -Std.int(0.0 * t.height);
+                if (var219) {
+                    var rtNoise = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5;
+                    if (threshold < rtNoise) {
+                        var t: h2d.Tile;
+                        t = this.level.slib.getTileRandom("stoneStamp", cast 0, cast 0, this.rng.random, null);
+                        var rng2: Rand;
+                        rng2 = this.rng;
+                        var var235: Float;
+                        var235 = (rng2.seed * 16807.0) % 2147483647.0;
+                        rng2.seed = var235;
+                        if (((Std.int(var235) & 1073741823) : Int) % 2 == 0) {
+                            t.flipX();
+                            t.dx = -Std.int(0.0 * t.width);
+                            t.dy = -Std.int(0.0 * t.height);
+                        }
+                        super.addPixelTile(this.groupFrontWallProps, t, cx * 24, cy * 24, flags, flags, null, null, null, null);
                     }
-                    super.addPixelTile(this.groupFrontWallProps, t, cx * 24, cy * 24, flags, flags, null, null, null, null);
                 }
             }
         }

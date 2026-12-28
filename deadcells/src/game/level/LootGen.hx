@@ -7664,7 +7664,7 @@ class LootGen {
                     if (item == null) {
                         continue;
                     }
-                    this.finalizeLegendaryItem(item, Std.int(cast 2), false, null, null);
+                    this.finalizeLegendaryItem(item, Std.int(cast 2), (null : level.Room), null);
                     var77 = Std.int(rect.cx + rect.wid * 0.5);
                     var83 = items.length - 1;
                     this.addFreeItemAt(room, Std.int(var77 - wid * 0.5 + wid * j / (var83 < 1.0 ? 1.0 : var83)), rect.cy + rect.hei - 1, item, true);
@@ -8356,7 +8356,7 @@ class LootGen {
                 item.setPairedItem(dualWeaponBase);
             }
         }
-        this.itemGen.generateStats(item, this.user, upLevel, false, false, false, 0, null);
+        this.itemGen.generateStats(item, this.user, upLevel, (null : Array<String>));
         item.addAffix("StartItem");
         return item;
     }

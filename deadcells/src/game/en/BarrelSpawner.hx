@@ -98,18 +98,21 @@ class BarrelSpawner extends Entity {
                         var hero2: en.Hero;
                         hero2 = pr.Game.ME.hero;
                         var var34: Bool;
-                        if (!Std.is(hero2, en.inter.Door) && !Std.is(hero2, en.active.EtheralDoorSocle)) {
-                            var34 = false;
-                        } else {
+                        var rtFlag0:Bool = false;
+                        var rtLimit0:Null<Int> = null;
+                        var rtOwner0:Entity = this;
+                        if (Std.is(hero2, en.inter.Door) || Std.is(hero2, en.active.EtheralDoorSocle)) {
                             var var33: LevelMap = (this._level == null ? null : this._level.map);
                             var cx2: Int;
                             cx2 = hero2.cx;
                             var cy2: Int;
                             cy2 = hero2.cy;
                             var34 = var33.hasColl(cx2, cy2);
+                        } else {
+                            var34 = false;
                         }
                         if (var34) {
-                            var214 = super.sightCheckCase(hero2.cx - 1, hero2.cy, false, null) || super.sightCheckCase(hero2.cx + 1, hero2.cy, false, null);
+                            var214 = super.sightCheckCase(hero2.cx - 1, hero2.cy, (null : Null<Int>)) || super.sightCheckCase(hero2.cx + 1, hero2.cy, (null : Null<Int>));
                         } else {
                             var var223: Int;
                             var223 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -119,7 +122,7 @@ class BarrelSpawner extends Entity {
                             var245 = Std.int((hero2.cx + hero2.xr) * 24.0 / 24.0);
                             var var256: Int;
                             var256 = Std.int(((hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5) / 24.0);
-                            if (null != null) {
+                            if (rtLimit0 != null) {
                                 var var257: Int;
                                 var257 = var223;
                                 var var44: Int;
@@ -128,47 +131,21 @@ class BarrelSpawner extends Entity {
                                 var45 = var245;
                                 var var46: Int;
                                 var46 = var256;
-                                var var259: LevelMap = (this._level == null ? null : this._level.map);
+                                var var259: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                 var var36: LevelMap;
                                 var var52: Bool;
-                                if (var223 >= 0 && var223 < var259.wid && var236 >= 0 && var236 < var259.hei) {
-                                    if (var259.hasColl(var223, var236) && var259.collisions[var223 + var236 * var259.wid] & 4 == 0) {
-                                        if (false) {
-                                            if (this._level == null) {
-                                                var36 = null;
-                                            } else {
-                                                var36 = this._level.map;
-                                            }
-                                            if (var223 >= 0 && var223 < var36.wid && var236 >= 0 && var236 < var36.hei) {
-                                                if (var36.collisions[var223 + var236 * var36.wid] & 8 != 0) {
-                                                    if (var36.hasColl(var223, var236 + 1)) {
-                                                        var52 = var223 >= 0 && var223 < var36.wid && var236 - 1 >= 0 && var236 - 1 < var36.hei && var36.collisions[var223 + (var236 - 1) * var36.wid] & 512 != 0;
-                                                    } else {
-                                                        var52 = true;
-                                                    }
-                                                } else {
-                                                    var52 = false;
-                                                }
-                                            } else {
-                                                var52 = false;
-                                            }
-                                        } else {
-                                            var52 = false;
-                                        }
-                                    } else {
-                                        var52 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var223 >= 0 && var223 < var259.wid && var236 >= 0 && var236 < var259.hei) || var259.hasColl(var223, var236) && var259.collisions[var223 + var236 * var259.wid] & 4 == 0) {
+                                    if (rtFlag0) {
+                                        if ((this : Entity)._level == null) {
                                             var36 = null;
                                         } else {
-                                            var36 = this._level.map;
+                                            var36 = (this : Entity)._level.map;
                                         }
                                         if (var223 >= 0 && var223 < var36.wid && var236 >= 0 && var236 < var36.hei) {
                                             if (var36.collisions[var223 + var236 * var36.wid] & 8 != 0) {
                                                 if (var36.hasColl(var223, var236 + 1)) {
-                                                    var52 = var223 >= 0 && var223 < var36.wid && var236 - 1 >= 0 && var236 - 1 < var36.hei && var36.collisions[var223 + (var236 - 1) * var36.wid] & 512 != 0;
+                                                    var rtIndex = var236 - 1;
+                                                    var52 = var223 >= 0 && var223 < var36.wid && rtIndex >= 0 && rtIndex < var36.hei && var36.collisions[var223 + (rtIndex) * var36.wid] & 512 != 0;
                                                 } else {
                                                     var52 = true;
                                                 }
@@ -181,12 +158,14 @@ class BarrelSpawner extends Entity {
                                     } else {
                                         var52 = false;
                                     }
+                                } else {
+                                    var52 = true;
                                 }
                                 var var55: Bool;
                                 if (!var52) {
-                                    var var345: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var345: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                     var var347: Int;
-                                    var347 = cast(null, Int);
+                                    var347 = cast(rtLimit0, Int);
                                     var var350: Int;
                                     var350 = var223 + var236 * var345.wid;
                                     if (var350 >= var345.fastSpots.length) {
@@ -201,47 +180,21 @@ class BarrelSpawner extends Entity {
                                 }
                                 var var471: Bool;
                                 if (var55) {
-                                    var var361: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var361: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                     var var50: LevelMap;
                                     var var59: Bool;
-                                    if (var245 >= 0 && var245 < var361.wid && var256 >= 0 && var256 < var361.hei) {
-                                        if (var361.hasColl(var245, var256) && var361.collisions[var245 + var256 * var361.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var50 = null;
-                                                } else {
-                                                    var50 = this._level.map;
-                                                }
-                                                if (var245 >= 0 && var245 < var50.wid && var256 >= 0 && var256 < var50.hei) {
-                                                    if (var50.collisions[var245 + var256 * var50.wid] & 8 != 0) {
-                                                        if (var50.hasColl(var245, var256 + 1)) {
-                                                            var59 = var245 >= 0 && var245 < var50.wid && var256 - 1 >= 0 && var256 - 1 < var50.hei && var50.collisions[var245 + (var256 - 1) * var50.wid] & 512 != 0;
-                                                        } else {
-                                                            var59 = true;
-                                                        }
-                                                    } else {
-                                                        var59 = false;
-                                                    }
-                                                } else {
-                                                    var59 = false;
-                                                }
-                                            } else {
-                                                var59 = false;
-                                            }
-                                        } else {
-                                            var59 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (this._level == null) {
+                                    if (!(var245 >= 0 && var245 < var361.wid && var256 >= 0 && var256 < var361.hei) || var361.hasColl(var245, var256) && var361.collisions[var245 + var256 * var361.wid] & 4 == 0) {
+                                        if (rtFlag0) {
+                                            if ((this : Entity)._level == null) {
                                                 var50 = null;
                                             } else {
-                                                var50 = this._level.map;
+                                                var50 = (this : Entity)._level.map;
                                             }
                                             if (var245 >= 0 && var245 < var50.wid && var256 >= 0 && var256 < var50.hei) {
                                                 if (var50.collisions[var245 + var256 * var50.wid] & 8 != 0) {
                                                     if (var50.hasColl(var245, var256 + 1)) {
-                                                        var59 = var245 >= 0 && var245 < var50.wid && var256 - 1 >= 0 && var256 - 1 < var50.hei && var50.collisions[var245 + (var256 - 1) * var50.wid] & 512 != 0;
+                                                        var rtIndex = var256 - 1;
+                                                        var59 = var245 >= 0 && var245 < var50.wid && rtIndex >= 0 && rtIndex < var50.hei && var50.collisions[var245 + (rtIndex) * var50.wid] & 512 != 0;
                                                     } else {
                                                         var59 = true;
                                                     }
@@ -254,12 +207,14 @@ class BarrelSpawner extends Entity {
                                         } else {
                                             var59 = false;
                                         }
+                                    } else {
+                                        var59 = true;
                                     }
                                     var var60: Bool;
                                     if (!var59) {
-                                        var var452: LevelMap = (this._level == null ? null : this._level.map);
+                                        var var452: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                         var var454: Int;
-                                        var454 = cast(null, Int);
+                                        var454 = cast(rtLimit0, Int);
                                         var var457: Int;
                                         var457 = var245 + var256 * var452.wid;
                                         if (var457 >= var452.fastSpots.length) {
@@ -289,7 +244,7 @@ class BarrelSpawner extends Entity {
                                     var479 = (var475 < 0 ? -var475 : var475);
                                     var var480: Bool;
                                     var480 = var477 > var479;
-                                    if (var477 > var479) {
+                                    if (var480) {
                                         var257 = var236;
                                         var44 = var223;
                                         var45 = var256;
@@ -322,63 +277,22 @@ class BarrelSpawner extends Entity {
                                     var491 = true;
                                     if (var480) {
                                         var var67: Int;
-                                        var67 = var45 + 1;
-                                        for (var492 in var257...var67) {
-                                            var var494: LevelMap = (this._level == null ? null : this._level.map);
+                                        for (var492 in var257...(var45 + 1)) {
+                                            var var494: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                             var var527: LevelMap;
                                             var var73: Bool;
-                                            if (var64 >= 0 && var64 < var494.wid && var492 >= 0 && var492 < var494.hei) {
-                                                var var513: Bool;
-                                                if (var64 >= 0 && var64 < var494.wid && var492 >= 0 && var492 < var494.hei) {
-                                                    var wid2: Int;
-                                                    wid2 = var494.wid;
-                                                    var513 = var494.collisions[var64 + var492 * var494.wid] & 1 != 0;
-                                                } else {
-                                                    var513 = true;
-                                                }
-                                                if (var513) {
-                                                    var wid3: Int;
-                                                    wid3 = var494.wid;
-                                                    if (var494.collisions[var64 + var492 * var494.wid] & 4 == 0) {
-                                                        if (false) {
-                                                            if (this._level == null) {
-                                                                var527 = null;
-                                                            } else {
-                                                                var527 = this._level.map;
-                                                            }
-                                                            if (var64 >= 0 && var64 < var527.wid && var492 >= 0 && var492 < var527.hei) {
-                                                                if (var527.collisions[var64 + var492 * var527.wid] & 8 != 0) {
-                                                                    if (var527.hasColl(var64, var492 + 1)) {
-                                                                        var73 = var64 >= 0 && var64 < var527.wid && var492 - 1 >= 0 && var492 - 1 < var527.hei && var527.collisions[var64 + (var492 - 1) * var527.wid] & 512 != 0;
-                                                                    } else {
-                                                                        var73 = true;
-                                                                    }
-                                                                } else {
-                                                                    var73 = false;
-                                                                }
-                                                            } else {
-                                                                var73 = false;
-                                                            }
-                                                        } else {
-                                                            var73 = false;
-                                                        }
-                                                    } else {
-                                                        var73 = true;
-                                                    }
-                                                } else {
-                                                    var73 = true;
-                                                }
-                                            } else {
-                                                if (false) {
-                                                    if (this._level == null) {
+                                            if (!(var64 >= 0 && var64 < var494.wid && var492 >= 0 && var492 < var494.hei) || (var64 >= 0 && var64 < var494.wid && var492 >= 0 && var492 < var494.hei ? var494.collisions[var64 + var492 * var494.wid] & 1 != 0 : true) && var494.collisions[var64 + var492 * var494.wid] & 4 == 0) {
+                                                if (rtFlag0) {
+                                                    if (rtOwner0._level == null) {
                                                         var527 = null;
                                                     } else {
-                                                        var527 = this._level.map;
+                                                        var527 = rtOwner0._level.map;
                                                     }
                                                     if (var64 >= 0 && var64 < var527.wid && var492 >= 0 && var492 < var527.hei) {
                                                         if (var527.collisions[var64 + var492 * var527.wid] & 8 != 0) {
                                                             if (var527.hasColl(var64, var492 + 1)) {
-                                                                var73 = var64 >= 0 && var64 < var527.wid && var492 - 1 >= 0 && var492 - 1 < var527.hei && var527.collisions[var64 + (var492 - 1) * var527.wid] & 512 != 0;
+                                                                var rtIndex = var492 - 1;
+                                                                var73 = var64 >= 0 && var64 < var527.wid && rtIndex >= 0 && rtIndex < var527.hei && var527.collisions[var64 + (rtIndex) * var527.wid] & 512 != 0;
                                                             } else {
                                                                 var73 = true;
                                                             }
@@ -391,14 +305,15 @@ class BarrelSpawner extends Entity {
                                                 } else {
                                                     var73 = false;
                                                 }
+                                            } else {
+                                                var73 = true;
                                             }
                                             var var75: Bool;
                                             if (!var73) {
-                                                var var581: LevelMap = (this._level == null ? null : this._level.map);
+                                                var var581: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                                 var var583: Int;
-                                                var583 = cast(null, Int);
+                                                var583 = cast(rtLimit0, Int);
                                                 var wid4: Int;
-                                                wid4 = var581.wid;
                                                 var var586: Int;
                                                 var586 = var64 + var492 * var581.wid;
                                                 if (var586 >= var581.fastSpots.length) {
@@ -425,63 +340,22 @@ class BarrelSpawner extends Entity {
                                         }
                                     } else {
                                         var var607: Int;
-                                        var607 = var45 + 1;
-                                        for (var608 in var257...var607) {
-                                            var var610: LevelMap = (this._level == null ? null : this._level.map);
+                                        for (var608 in var257...(var45 + 1)) {
+                                            var var610: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                             var var646: LevelMap;
                                             var var701: Bool;
-                                            if (var608 >= 0 && var608 < var610.wid && var64 >= 0 && var64 < var610.hei) {
-                                                var var632: Bool;
-                                                if (var608 >= 0 && var608 < var610.wid && var64 >= 0 && var64 < var610.hei) {
-                                                    var wid5: Int;
-                                                    wid5 = var610.wid;
-                                                    var632 = var610.collisions[var608 + var64 * var610.wid] & 1 != 0;
-                                                } else {
-                                                    var632 = true;
-                                                }
-                                                if (var632) {
-                                                    var wid6: Int;
-                                                    wid6 = var610.wid;
-                                                    if (var610.collisions[var608 + var64 * var610.wid] & 4 == 0) {
-                                                        if (false) {
-                                                            if (this._level == null) {
-                                                                var646 = null;
-                                                            } else {
-                                                                var646 = this._level.map;
-                                                            }
-                                                            if (var608 >= 0 && var608 < var646.wid && var64 >= 0 && var64 < var646.hei) {
-                                                                if (var646.collisions[var608 + var64 * var646.wid] & 8 != 0) {
-                                                                    if (var646.hasColl(var608, var64 + 1)) {
-                                                                        var701 = var608 >= 0 && var608 < var646.wid && var64 - 1 >= 0 && var64 - 1 < var646.hei && var646.collisions[var608 + (var64 - 1) * var646.wid] & 512 != 0;
-                                                                    } else {
-                                                                        var701 = true;
-                                                                    }
-                                                                } else {
-                                                                    var701 = false;
-                                                                }
-                                                            } else {
-                                                                var701 = false;
-                                                            }
-                                                        } else {
-                                                            var701 = false;
-                                                        }
-                                                    } else {
-                                                        var701 = true;
-                                                    }
-                                                } else {
-                                                    var701 = true;
-                                                }
-                                            } else {
-                                                if (false) {
-                                                    if (this._level == null) {
+                                            if (!(var608 >= 0 && var608 < var610.wid && var64 >= 0 && var64 < var610.hei) || (var608 >= 0 && var608 < var610.wid && var64 >= 0 && var64 < var610.hei ? var610.collisions[var608 + var64 * var610.wid] & 1 != 0 : true) && var610.collisions[var608 + var64 * var610.wid] & 4 == 0) {
+                                                if (rtFlag0) {
+                                                    if (rtOwner0._level == null) {
                                                         var646 = null;
                                                     } else {
-                                                        var646 = this._level.map;
+                                                        var646 = rtOwner0._level.map;
                                                     }
                                                     if (var608 >= 0 && var608 < var646.wid && var64 >= 0 && var64 < var646.hei) {
                                                         if (var646.collisions[var608 + var64 * var646.wid] & 8 != 0) {
                                                             if (var646.hasColl(var608, var64 + 1)) {
-                                                                var701 = var608 >= 0 && var608 < var646.wid && var64 - 1 >= 0 && var64 - 1 < var646.hei && var646.collisions[var608 + (var64 - 1) * var646.wid] & 512 != 0;
+                                                                var rtIndex = var64 - 1;
+                                                                var701 = var608 >= 0 && var608 < var646.wid && rtIndex >= 0 && rtIndex < var646.hei && var646.collisions[var608 + (rtIndex) * var646.wid] & 512 != 0;
                                                             } else {
                                                                 var701 = true;
                                                             }
@@ -494,14 +368,15 @@ class BarrelSpawner extends Entity {
                                                 } else {
                                                     var701 = false;
                                                 }
+                                            } else {
+                                                var701 = true;
                                             }
                                             var var711: Bool;
                                             if (!var701) {
-                                                var var703: LevelMap = (this._level == null ? null : this._level.map);
+                                                var var703: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                                 var var705: Int;
-                                                var705 = cast(null, Int);
+                                                var705 = cast(rtLimit0, Int);
                                                 var wid7: Int;
-                                                wid7 = var703.wid;
                                                 var var708: Int;
                                                 var708 = var608 + var64 * var703.wid;
                                                 if (var708 >= var703.fastSpots.length) {
@@ -538,8 +413,10 @@ class BarrelSpawner extends Entity {
                                 var730 = var245;
                                 var var731: Int;
                                 var731 = var256;
-                                var var76: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                if (var76(var223, var236) && var76(var245, var256)) {
+                                var var76: ((Int, Int) -> Bool) = (rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                                if (!(var76(var223, var236) && var76(var245, var256))) {
+                                    var214 = false;
+                                } else {
                                     var var735: Int;
                                     var735 = var256 - var236;
                                     var var736: Int;
@@ -550,7 +427,7 @@ class BarrelSpawner extends Entity {
                                     var740 = (var736 < 0 ? -var736 : var736);
                                     var var741: Bool;
                                     var741 = var738 > var740;
-                                    if (var738 > var740) {
+                                    if (var741) {
                                         var728 = var236;
                                         var729 = var223;
                                         var730 = var256;
@@ -583,8 +460,7 @@ class BarrelSpawner extends Entity {
                                     var756 = true;
                                     if (var741) {
                                         var var759: Int;
-                                        var759 = var730 + 1;
-                                        for (var760 in var728...var759) {
+                                        for (var760 in var728...(var730 + 1)) {
                                             if (!var76(var754, var760)) {
                                                 var756 = false;
                                                 break;
@@ -599,8 +475,7 @@ class BarrelSpawner extends Entity {
                                         }
                                     } else {
                                         var var769: Int;
-                                        var769 = var730 + 1;
-                                        for (var770 in var728...var769) {
+                                        for (var770 in var728...(var730 + 1)) {
                                             if (!var76(var770, var754)) {
                                                 var756 = false;
                                                 break;
@@ -615,8 +490,6 @@ class BarrelSpawner extends Entity {
                                         }
                                     }
                                     var214 = var756;
-                                } else {
-                                    var214 = false;
                                 }
                             }
                         }

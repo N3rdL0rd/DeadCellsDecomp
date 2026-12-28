@@ -334,25 +334,7 @@ class DoomBringer extends en.Mob {
                     var var67: Int = (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei ? var55.cellToRoom[eCx + eCy * var55.wid] : -1);
                     var53 = var67;
                 }
-                if (var38 != var53) {
-                    var var72: Room;
-                    if (this._level == null) {
-                        var72 = null;
-                    } else {
-                        var var74: LevelMap = (this._level == null ? null : this._level.map);
-                        var72 = var74.getRoomAt(this.cx, this.cy);
-                    }
-                    var var15: Room;
-                    if (e._level == null) {
-                        var15 = null;
-                    } else {
-                        var var80: LevelMap = (e._level == null ? null : e._level.map);
-                        var15 = var80.getRoomAt(e.cx, e.cy);
-                    }
-                    var84 = var72.isConnected(var15);
-                } else {
-                    var84 = true;
-                }
+                var84 = var38 == var53 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
             } else {
                 var84 = false;
             }
@@ -368,17 +350,16 @@ class DoomBringer extends en.Mob {
                 if (e == null) {
                     var85 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var92: Float;
                     var92 = this.cx + this.xr - (e.cx + e.xr);
                     var var105: Float;
-                    var105 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var105 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     var85 = var92 * var92 + var105 * var105;
                 }
                 var16 = Math.sqrt(var85);
             }
-        } else {
-            return false;
-        }
+
         var var123: Float;
         if (this.affects[33].length > 0) {
             var var118: Float = this.cy - e.cy;
@@ -387,6 +368,9 @@ class DoomBringer extends en.Mob {
             var123 = 1.0;
         }
         return var16 <= (cast 15) * var123;
+        } else {
+            return false;
+        }
     }
 
     public override function fixedUpdate(): Void {

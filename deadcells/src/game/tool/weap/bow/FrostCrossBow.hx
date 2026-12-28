@@ -41,12 +41,15 @@ class FrostCrossBow extends tool.weap.BaseBow {
         b.maxDist = super.get_curSkillInf().area.width * 24.0;
         b.tail = en.BulletTail.Line(767893, 0.1 + Math.random() * 0.30000000000000004, null);
         var bSpr: HSprite = b.spr;
+        var rtLib:SpriteLib = null;
+        var rtRandom = Std.random;
         var lib2: SpriteLib = bSpr.lib;
-        if (0 < 0 || !lib2.groups.exists("iceArrow") || (lib2.groups.get("iceArrow") : LibGroup).frames.length <= 0) {
+        var rtFrame = 0;
+        if (rtFrame < 0 || !lib2.groups.exists("iceArrow") || (lib2.groups.get("iceArrow") : LibGroup).frames.length <= rtFrame) {
             throw "Unknown group " + "iceArrow";
         }
-        var var88: Int = (Std.random == null ? Std.random : Std.random)((lib2.groups.get("iceArrow") : LibGroup).frames.length);
-                bSpr.set(null, "iceArrow", var88);
+        var var88: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("iceArrow") : LibGroup).frames.length);
+                bSpr.set(rtLib, "iceArrow", var88);
         var var157: Null<Float> = cast 2;
         if (var157 == null) {
             var157 = 1.0;
@@ -65,7 +68,7 @@ class FrostCrossBow extends tool.weap.BaseBow {
         }
     };
         if (!this.disableSounds) {
-            super.playReleaseSfx(null, null, false, null, null);
+            super.playReleaseSfx(null, null, (null : Null<Float>), null);
         }
         this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), (this.owner.dir == 1 ? 0.0 : 3.14), 767893);
         super.executeAffixes();

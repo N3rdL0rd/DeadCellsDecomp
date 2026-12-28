@@ -149,8 +149,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         if (pr.Game.ME.hasCinematic()) {
             return false;
         }
-        var mainWeaponsLength: Int = this.mainWeapons.length;
-        for (i in 0...mainWeaponsLength) {
+        for (i in 0...this.mainWeapons.length) {
             if (this.mainWeapons[i] == weap) {
                 var heroController: tool.Controller.ControllerAccess;
                 heroController = this.hero.controller;
@@ -161,23 +160,20 @@ class HeroWeaponsManager extends tool.HeroManager {
                 if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                     parent2 = heroController.parent;
                     var42 = parent2.get_bindings().padA[var10];
-                } else {
-                    return false;
-                }
                 var padIsDown2: Bool;
                 padIsDown2 = parent2.padIsDown(var42);
                 if (!padIsDown2 && !parent2.padIsDown(parent2.get_bindings().padB[var10]) && !parent2.padIsDown(parent2.get_bindings().padC[var10])) {
                     var var66: Int;
                     var66 = parent2.get_bindings().primary[var10];
-                    var var74: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var66 >= 0 ? hxd.Key.isDown(var66) : false);
+                    var var74: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var66 < 0 ? false : hxd.Key.isDown(var66));
                     var var27: Bool;
                     if (!var74) {
                         var var78: Int;
                         var78 = parent2.get_bindings().secondary[var10];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var78 >= 0) {
-                            var27 = hxd.Key.isDown(var78);
-                        } else {
+                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var78 < 0) {
                             var27 = false;
+                        } else {
+                            var27 = hxd.Key.isDown(var78);
                         }
                     } else {
                         var27 = true;
@@ -185,15 +181,16 @@ class HeroWeaponsManager extends tool.HeroManager {
                     var var90: Int;
                     if (!var27) {
                         var90 = parent2.get_bindings().third[var10];
-                    } else {
-                        return true;
-                    }
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var90 >= 0) {
+                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var90 < 0) {
+                            return false;
+                        }
                         return hxd.Key.isDown(var90);
                     }
-                    return false;
+                    return true;
                 }
                 return true;
+                }
+                return false;
             }
         }
         return false;
@@ -203,8 +200,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         if (pr.Game.ME.hasCinematic()) {
             return false;
         }
-        var mainWeaponsLength: Int = this.mainWeapons.length;
-        for (i in 0...mainWeaponsLength) {
+        for (i in 0...this.mainWeapons.length) {
             if (this.mainWeapons[i] == weap) {
                 var heroController: tool.Controller.ControllerAccess;
                 heroController = this.hero.controller;
@@ -215,23 +211,20 @@ class HeroWeaponsManager extends tool.HeroManager {
                 if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                     parent2 = heroController.parent;
                     var42 = parent2.get_bindings().padA[var10];
-                } else {
-                    return false;
-                }
                 var padIsPressed2: Bool;
                 padIsPressed2 = parent2.padIsPressed(var42);
                 if (!padIsPressed2 && !parent2.padIsPressed(parent2.get_bindings().padB[var10]) && !parent2.padIsPressed(parent2.get_bindings().padC[var10])) {
                     var var66: Int;
                     var66 = parent2.get_bindings().primary[var10];
-                    var var74: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var66 >= 0 ? hxd.Key.isPressed(var66) : false);
+                    var var74: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var66 < 0 ? false : hxd.Key.isPressed(var66));
                     var var27: Bool;
                     if (!var74) {
                         var var78: Int;
                         var78 = parent2.get_bindings().secondary[var10];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var78 >= 0) {
-                            var27 = hxd.Key.isPressed(var78);
-                        } else {
+                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var78 < 0) {
                             var27 = false;
+                        } else {
+                            var27 = hxd.Key.isPressed(var78);
                         }
                     } else {
                         var27 = true;
@@ -239,15 +232,16 @@ class HeroWeaponsManager extends tool.HeroManager {
                     var var90: Int;
                     if (!var27) {
                         var90 = parent2.get_bindings().third[var10];
-                    } else {
-                        return true;
-                    }
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var90 >= 0) {
+                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var90 < 0) {
+                            return false;
+                        }
                         return hxd.Key.isPressed(var90);
                     }
-                    return false;
+                    return true;
                 }
                 return true;
+                }
+                return false;
             }
         }
         return false;

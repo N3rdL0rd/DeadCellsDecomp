@@ -388,33 +388,8 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         var var68: LevelMap;
                         var var70: Int;
                         var var71: Int;
-                        if (cx2 < 0 || cx2 >= var42.wid || var44 < 0 || var44 >= var42.hei || var42.collisions[cx2 + var44 * var42.wid] & 1 != 0) {
-                            var yr2: Float;
-                            yr2 = hero2.yr;
-                            var var13: LevelMap;
-                            if (hero2._level == null) {
-                                var13 = null;
-                            } else {
-                                var13 = hero2._level.map;
-                            }
-                            var groundYr: Float;
-                            groundYr = var13.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                            if (yr2 >= groundYr && hero2.dy == 0.0) {
-                                var23 = true;
-                            } else {
-                                if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                    if (hero2._level == null) {
-                                        var68 = null;
-                                    } else {
-                                        var68 = hero2._level.map;
-                                    }
-                                    var70 = hero2.cx;
-                                    var71 = hero2.cy;
-                                    var23 = var70 >= 0 && var70 < var68.wid && var71 >= 0 && var71 < var68.hei && var68.collisions[var70 + var71 * var68.wid] & 512 != 0;
-                                } else {
-                                    var23 = false;
-                                }
-                            }
+                        if ((cx2 >= 0 && cx2 < var42.wid && var44 >= 0 && var44 < var42.hei ? var42.collisions[cx2 + var44 * var42.wid] & 1 != 0 : true) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                            var23 = true;
                         } else {
                             if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
                                 if (hero2._level == null) {

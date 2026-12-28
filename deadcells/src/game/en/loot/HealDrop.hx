@@ -50,16 +50,19 @@ class HealDrop extends en.Loot {
         super.initSprite(Assets.gameElements, "redPotionSmall", 0.5, 0.5, null, null, null, null);
         super.setDepth(Const.DP_FOREGROUND);
         var spr2: HSprite = this.spr;
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var groupName2: String = spr2.groupName;
-            var var17: ((Int) -> Int) = (null == null ? Std.random : null);
+        var chooseFrame:Int->Int = null;
+            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+            var overrideLib:SpriteLib = null;
+                var groupName2: String = spr2.groupName;
+            var var17: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
             var lib2: SpriteLib = spr2.lib;
-            if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
+            var firstFrame:Int = 0;
+                if (groupName2 == null || firstFrame < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= firstFrame) {
                 throw "Unknown group " + groupName2;
             }
             var var55: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var60: Int = (var17 == null ? Std.random : var17)(var55.frames.length);
-                        spr2.set(null, groupName2, var60);
+                        spr2.set(overrideLib, groupName2, var60);
         }
         var spr3: HSprite = this.spr;
         var var137: Float = Math.random() * 0.4 * (Std.random(2) * 2 - 1);

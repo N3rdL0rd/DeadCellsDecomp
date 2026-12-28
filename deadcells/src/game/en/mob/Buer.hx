@@ -172,28 +172,8 @@ class Buer extends en.Mob {
                 var var69: LevelMap;
                 var var71: Int;
                 var var72: Int;
-                if (cx2 < 0 || cx2 >= var43.wid || var46 < 0 || var46 >= var43.hei || var43.collisions[cx2 + var46 * var43.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var12: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var22 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var69 = null;
-                            } else {
-                                var69 = this._level.map;
-                            }
-                            var71 = this.cx;
-                            var72 = this.cy;
-                            var22 = var71 >= 0 && var71 < var69.wid && var72 >= 0 && var72 < var69.hei && var69.collisions[var71 + var72 * var69.wid] & 512 != 0;
-                        } else {
-                            var22 = false;
-                        }
-                    }
+                if ((cx2 >= 0 && cx2 < var43.wid && var46 >= 0 && var46 < var43.hei ? var43.collisions[cx2 + var46 * var43.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var22 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -284,33 +264,8 @@ class Buer extends en.Mob {
                     var var64: LevelMap;
                     var var66: Int;
                     var var67: Int;
-                    if (var36.hasColl(cx2, var39)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var14: LevelMap;
-                        if (this._level == null) {
-                            var14 = null;
-                        } else {
-                            var14 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var14.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var23 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var64 = null;
-                                } else {
-                                    var64 = this._level.map;
-                                }
-                                var66 = this.cx;
-                                var67 = this.cy;
-                                var23 = var66 >= 0 && var66 < var64.wid && var67 >= 0 && var67 < var64.hei && var64.collisions[var66 + var67 * var64.wid] & 512 != 0;
-                            } else {
-                                var23 = false;
-                            }
-                        }
+                    if ((var36.hasColl(cx2, var39)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var23 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                             if (this._level == null) {
@@ -411,28 +366,8 @@ class Buer extends en.Mob {
                 var var116: LevelMap;
                 var var118: Int;
                 var var119: Int;
-                if (var86.hasColl(cx2, var90)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var22: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var22.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var29 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var116 = null;
-                            } else {
-                                var116 = this._level.map;
-                            }
-                            var118 = this.cx;
-                            var119 = this.cy;
-                            var29 = var118 >= 0 && var118 < var116.wid && var119 >= 0 && var119 < var116.hei && var116.collisions[var118 + var119 * var116.wid] & 512 != 0;
-                        } else {
-                            var29 = false;
-                        }
-                    }
+                if ((var86.hasColl(cx2, var90)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var29 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {

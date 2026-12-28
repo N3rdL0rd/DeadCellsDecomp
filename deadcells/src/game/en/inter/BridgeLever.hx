@@ -216,7 +216,7 @@ class BridgeLever extends en.Interactive {
         var gc: GameCinematic = new GameCinematic();
         (this._level == null ? null : this._level.game.user).story.counters.set("activatedGardenBridge", 1);
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - 30.0, this.dir, 2.0, null), 0, null);
+        gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - 30.0, this.dir, (null : (Void -> Void))), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.lookAt(this), 0, null);
         gc.cm.__add(function() { by.spr.get_anim().play("activationLevier", null, null); }, 0, null);

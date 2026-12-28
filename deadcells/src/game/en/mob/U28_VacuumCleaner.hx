@@ -89,21 +89,15 @@ class U28_VacuumCleaner extends en.Mob {
         var var53: Int = Type.enumIndex(this.state);
         switch (var53) {
             case 0:
-                var get2: SpriteLib = Assets.lib.get("atlas/GoldGorgerSmall.atlas");
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/GoldGorgerSmall0_n.png", hxd.res.Image) : hxd.res.Image)));
+                super.initSprite((Assets.lib.get("atlas/GoldGorgerSmall.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast (hxd.Res.get_loader()).loadCache("atlas/GoldGorgerSmall0_n.png", hxd.res.Image) : hxd.res.Image)));
             case 1:
-                var get3: SpriteLib = Assets.lib.get("atlas/GoldGorgerMiddle.atlas");
-                var loader2: hxd.res.Loader = hxd.Res.get_loader();
-                super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader2.loadCache("atlas/GoldGorgerMiddle0_n.png", hxd.res.Image) : hxd.res.Image)));
+                super.initSprite((Assets.lib.get("atlas/GoldGorgerMiddle.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast (hxd.Res.get_loader()).loadCache("atlas/GoldGorgerMiddle0_n.png", hxd.res.Image) : hxd.res.Image)));
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
                 super.setGlowColor(cast(this._infos.glowInnerColor, Int), 16768303, null, this.spr);
             case 2:
-                var get4: SpriteLib = Assets.lib.get("atlas/GoldGorgerbig.atlas");
-                var loader3: hxd.res.Loader = hxd.Res.get_loader();
-                super.initSprite(get4, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader3.loadCache("atlas/GoldGorgerbig0_n.png", hxd.res.Image) : hxd.res.Image)));
+                super.initSprite((Assets.lib.get("atlas/GoldGorgerbig.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast (hxd.Res.get_loader()).loadCache("atlas/GoldGorgerbig0_n.png", hxd.res.Image) : hxd.res.Image)));
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -143,30 +137,8 @@ class U28_VacuumCleaner extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -220,30 +192,8 @@ class U28_VacuumCleaner extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -271,8 +221,7 @@ class U28_VacuumCleaner extends en.Mob {
     });
         var var152: Bool = this.state == en.mob.VacuumState.Medium || this.state == en.mob.VacuumState.OofSize;
         var anim: AnimManager = this.spr.get_anim();
-        var var159: Null<Float> = (var152 ? cast 1 : 1.5);
-        anim.registerStateAnim("Walk", 1, var159, this.isWalking);
+        anim.registerStateAnim("Walk", 1, ((var152 ? cast 1 : 1.5) : Null<Float>), this.isWalking);
         this.spr.get_anim().registerStateAnim("Idle", 0, null, null);
         if (this.state == en.mob.VacuumState.Medium || this.state == en.mob.VacuumState.OofSize) {
             this.spr.get_anim().registerTransition("Idle", "LoadAtkA", "IdleLoadAtkA", cast 1, null, null);

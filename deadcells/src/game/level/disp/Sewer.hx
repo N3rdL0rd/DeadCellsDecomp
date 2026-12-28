@@ -319,9 +319,9 @@ class Sewer extends BiomeDisp {
             ar = cast hl.types.ArrayObj.alloc(var121);
         }
         var bg: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = this.rng.arrayPick((cast ar : Array<Dynamic>));
-        super.addBgScroller(xmin, xmax, ymin, ymax + 1, bg.bg, 0.9, cast 1, true, null, null);
-        super.addBgScroller(xmin, xmax, ymin, ymax + 1, bg.fg, 0.95, cast 1, true, null, null);
-        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewers/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.98, cast 1, true, null, null);
+        super.addBgScroller(xmin, xmax, ymin, ymax + 1, bg.bg, 0.9, cast 1, (null : Null<Float>), null);
+        super.addBgScroller(xmin, xmax, ymin, ymax + 1, bg.fg, 0.95, cast 1, (null : Null<Float>), null);
+        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewers/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.98, cast 1, (null : Null<Float>), null);
         fo0.blendMode = h2d.BlendMode.Add;
         fo0.alpha = 0.25;
         if (!this.old) {

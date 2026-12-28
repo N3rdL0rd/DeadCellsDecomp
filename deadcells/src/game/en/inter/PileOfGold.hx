@@ -38,16 +38,19 @@ class PileOfGold extends en.Interactive {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(assetsGameElements, "guillainThiefPileofGold", 0.5, cast 1, var4, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         var spr2: HSprite = this.spr;
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var groupName2: String = spr2.groupName;
-            var var24: ((Int) -> Int) = (null == null ? Std.random : null);
+        var chooseFrame:Int->Int = null;
+            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+            var overrideLib:SpriteLib = null;
+                var groupName2: String = spr2.groupName;
+            var var24: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
             var lib2: SpriteLib = spr2.lib;
-            if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
+            var firstFrame:Int = 0;
+                if (groupName2 == null || firstFrame < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= firstFrame) {
                 throw "Unknown group " + groupName2;
             }
             var var60: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var65: Int = (var24 == null ? Std.random : var24)(var60.frames.length);
-                        spr2.set(null, groupName2, var65);
+                        spr2.set(overrideLib, groupName2, var65);
         }
     }
 

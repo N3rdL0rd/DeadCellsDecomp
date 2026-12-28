@@ -2656,7 +2656,8 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public function addWater(): Void {
-        var w: Water = new Water(null);
+        var _capturedThis: level.disp.Cliff = this;
+        var w: light.Water = new light.Water(null);
         var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
         t.set_wrap(h3d.mat.Wrap.Repeat);
         w.shader.normal__ = t;
@@ -2692,28 +2693,29 @@ class Cliff extends DynamicBiomeDisp {
         g.x = 0.0;
         g.set_tileWrap(true);
         g.blendMode = h2d.BlendMode.None;
-        (cast g.addShader(w.shader) : SSReflection);
+        (cast ((g : h2d.Drawable).addShader(w.shader)) : shader.SSReflection);
         this.level.scroller.hasReflectBg = true;
         this.level.scroller.reflectFarY = this.horizonY;
         this.level.scroller.reflectNearY = this.frontY;
         this.level.scroller.reflectedDefaultY = this.mainY;
         this.level.scroller.addChildAt(w, Const.DP_FOREGROUND);
         var levelFx: Fx = this.level.fx;
-        var e: Emitter = new Emitter("waterWave", 60);
-        if (null != null) {
-            e.x = cast(null, Float);
+        var var33: Null<Float> = null;
+        var var34: Null<Float> = null;
+        var var35: Null<Float> = null;
+        var e: libs.heaps.Emitter = new libs.heaps.Emitter("waterWave", 60);
+        if (var33 != null) {
+            e.x = cast(var33, Float);
         }
-        if (null != null) {
-            e.y = cast(null, Float);
+        if (var34 != null) {
+            e.y = cast(var34, Float);
         }
-        if (null != null) {
-            e.tickS = cast(null, Float);
+        if (var35 != null) {
+            e.tickS = cast(var35, Float);
         }
         e.padding = 100;
         levelFx.emitters.push(e);
         e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
@@ -2721,11 +2723,13 @@ class Cliff extends DynamicBiomeDisp {
         if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
             var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
             var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
+            if (!(x2 + wid2 < var25)) {
                 if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
+                    var var44: Float;
                     var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
+                    var hei2: Float;
                     hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
+                    if (!(y2 + hei2 < var44)) {
                         return true;
                     }
                 }
@@ -2753,12 +2757,12 @@ class Cliff extends DynamicBiomeDisp {
         var i: Int = 0;
         while (i < 8) {
             i++;
-            var var6: Cliff = this;
+            var var6: level.disp.Cliff = this;
             var level2: pr.Level = var6.level;
             var levelViewport: Viewport = var6.level.viewport;
             var wid2: Int = levelViewport.wid;
             var var23: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
-            var var24: Cliff = this;
+            var var24: level.disp.Cliff = this;
             var level3: pr.Level = var24.level;
             var levelViewport2: Viewport = var24.level.viewport;
             var realX2: Float = levelViewport2.realX;
@@ -2768,39 +2772,39 @@ class Cliff extends DynamicBiomeDisp {
             var x: Float = var23 + var34;
             var y2: Float = e.y;
             var y3: Float = e.y;
-            var var38: Emitter = e;
+            var var38: libs.heaps.Emitter = e;
             var hei2: Float = var38.hei;
             var levelFx2: Float = y3 + var38.hei;
             var var42: Float = Math.random() * (levelFx2 - 1.0 - y2);
             var y: Float = y2 + var42;
-            var var43: Emitter = e;
+            var var43: libs.heaps.Emitter = e;
             var y4: Float = var43.y;
             var var45: Float = y - var43.y;
-            var var46: Emitter = e;
+            var var46: libs.heaps.Emitter = e;
             var hei3: Float = var46.hei;
             var z: Float = var45 / var46.hei;
-            var var48: Cliff = this;
+            var var48: level.disp.Cliff = this;
             var level4: pr.Level = var48.level;
             var48.level.fx.waterWave(this.sbWaterFx, x, y, z);
         }
-        return;
     };
         var levelFx2: Fx = this.level.fx;
-        var e1: Emitter = new Emitter("waterHalo", 60);
-        if (null != null) {
-            e1.x = cast(null, Float);
+        var var149: Null<Float> = null;
+        var var150: Null<Float> = null;
+        var var44: Null<Float> = null;
+        var e1: libs.heaps.Emitter = new libs.heaps.Emitter("waterHalo", 60);
+        if (var149 != null) {
+            e1.x = cast(var149, Float);
         }
-        if (null != null) {
-            e1.y = cast(null, Float);
+        if (var150 != null) {
+            e1.y = cast(var150, Float);
         }
-        if (null != null) {
-            e1.tickS = cast(null, Float);
+        if (var44 != null) {
+            e1.tickS = cast(var44, Float);
         }
         e1.padding = 100;
         levelFx2.emitters.push(e1);
         e1.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx2.viewport;
         var x2: Float = e1.x;
         var y2: Float = e1.y;
@@ -2808,11 +2812,13 @@ class Cliff extends DynamicBiomeDisp {
         if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
             var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
             var wid2: Float = e1.wid;
-            if (x2 + wid2 >= var25) {
+            if (!(x2 + wid2 < var25)) {
                 if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
+                    var var44: Float;
                     var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
+                    var hei2: Float;
                     hei2 = e1.hei;
-                    if (y2 + hei2 >= var44) {
+                    if (!(y2 + hei2 < var44)) {
                         return true;
                     }
                 }
@@ -2837,75 +2843,51 @@ class Cliff extends DynamicBiomeDisp {
         }
         e1.tickS = 0.25;
         e1.onUpdate = () -> {
-        var levelViewport: Viewport = this.level.viewport;
+        var levelViewport: Viewport = _capturedThis.level.viewport;
         var var22: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
-        var levelViewport2: Viewport = this.level.viewport;
+        var levelViewport2: Viewport = _capturedThis.level.viewport;
         var var31: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
         var x: Float = var22 + Math.random() * (var31 - var22);
         var y2: Float = e1.y;
         var var38: Float = e1.y + e1.hei;
         var y: Float = y2 + Math.random() * (var38 - 1.0 - y2);
         var z: Float = (y - e1.y) / e1.hei;
-        this.level.fx.waterHalo(this.sbWaterFx, x, y, z, null);
-        return;
+        _capturedThis.level.fx.waterHalo(_capturedThis.sbWaterFx, x, y, z, null);
     };
     }
 
     public function renderFrontRocks(): Void {
         var levelSlib: SpriteLib = this.level.slib;
-        if (0 < 0 || !levelSlib.groups.exists("rockGard") || (levelSlib.groups.get("rockGard") : LibGroup).frames.length <= 0) {
+        var rtStartFrame:Int = 0;
+        if (rtStartFrame < 0 || !levelSlib.groups.exists("rockGard") || (levelSlib.groups.get("rockGard") : LibGroup).frames.length <= rtStartFrame) {
             throw "Unknown group " + "rockGard";
         }
         var frames: Int = (levelSlib.groups.get("rockGard") : LibGroup).frames.length;
         var n: Int = 55;
         var pos: Array<Array<Float>> = ([] : Array<Array<Float>>);
-        var var26: Float;
-        var var32: Float;
         for (i in 0...n) {
             var lmapBounds: h2d.col.Bounds;
             lmapBounds = this.lmap.bounds;
-            var var23: Float;
-            var23 = lmapBounds.xMax;
-            var var25: Float;
-            var25 = lmapBounds.xMin;
-            var23 -= var25;
-            var25 = i;
-            var25 /= n;
-            var23 *= var25;
+            var var23 = (lmapBounds.xMax - lmapBounds.xMin) * (i / n);
             var rng2: Rand;
             rng2 = this.rng;
             var lmapBounds2: h2d.col.Bounds;
             lmapBounds2 = this.lmap.bounds;
-            var25 = lmapBounds2.xMax;
-            var26 = lmapBounds2.xMin;
-            var25 -= var26;
-            var25 *= 0.6;
-            var25 /= n;
+            var var25 = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.6 / n;
             var var29: Null<Bool>;
             var29 = true;
             if (var29 == null) {
                 var29 = false;
             }
-            var26 = rng2.seed;
-            var26 = rng2.seed * 16807.0;
-            var26 %= 2147483647.0;
+            var var26 = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var26;
-            var32 = ((Std.int(var26) & 1073741823) : Int) % 10007;
-            var32 /= 10007.0;
-            var32 *= var25;
-            var var34: Float;
-            var var33: Int;
+            var rtMod = ((Std.int(var26) & 1073741823) : Int) % 10007;
+            var var32:Float = rtMod / 10007.0 * var25;
             var var83: Int;
             if (cast(var29, Bool)) {
-                var34 = rng2.seed;
-                var34 = rng2.seed * 16807.0;
-                var34 %= 2147483647.0;
+                var var34 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var34;
-                var33 = Std.int(var34);
-                var33 = var33 & 1073741823;
-                var33 = var33 % 2;
-                var33 *= 2;
-                var33 -= 1;
+                var var33 = ((Std.int(var34) & 1073741823) % 2) * 2 - 1;
                 var83 = var33;
             } else {
                 var83 = 1;
@@ -2914,32 +2896,18 @@ class Cliff extends DynamicBiomeDisp {
             rng3 = this.rng;
             var water2: h2d.col.Bounds;
             water2 = this.water;
-            var34 = water2.yMax;
-            var yMin2: Float;
-            yMin2 = water2.yMin;
-            var34 -= water2.yMin;
-            var34 += 2.0;
-            var33 = Std.int(var34);
-            var seed2: Float;
-            seed2 = rng3.seed;
-            var var89: Float;
-            var89 = (rng3.seed * 16807.0) % 2147483647.0;
+            var var33 = Std.int(water2.yMax - water2.yMin + 2.0);
+            var var89 = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = var89;
-            var var39: hl.Bytes;
-            var39 = new hl.Bytes(16);
-            var39.setF64(0 << 3, var23 + var32 * var83);
-            var39.setF64(0 + 1 << 3, 2 + ((Std.int(var89) & 1073741823) : Int) % ((var33 - 2 + 1) : Int));
-            pos.push(cast hl.types.ArrayBase.allocF64(var39, 2));
+            pos.push(([var23 + var32 * var83, 2 + ((Std.int(var89) & 1073741823) : Int) % ((var33 - 2 + 1) : Int)] : Array<Float>));
         }
-        var var47: ((Dynamic, Dynamic) -> Int);
-        if (__anon_32824 == null) {
-            var47 = null;
-        } else {
-            var47 = __anon_32824;
-        }
-        pos.sort(var47);
-        var posLength: Int = pos.length;
-        for (i in 0...posLength) {
+        pos.sort(function(a:Array<Float>,b:Array<Float>):Int {
+            if (a[1] < b[1]) {
+                return -1;
+            }
+            return (a[1] > b[1] ? 1 : 0);
+        });
+        for (i in 0...pos.length) {
             var frame: Int;
             frame = i % frames;
             if (frame == 1) {
@@ -2949,19 +2917,15 @@ class Cliff extends DynamicBiomeDisp {
             t = this.level.slib.getTile("rockGard", frame, 0.5, 1.0, null);
             var var113: Int;
             var113 = Const.DP_FOREGROUND_FX;
-            var32 = pos[i][1];
-            var32 *= 0.08;
             var p: Parallax;
-            p = super.createParallax(var113, 1.0 + var32, cast 1);
-            var26 = this.horizonY;
-            var32 = pos[i][1];
-            var32 *= 24.0;
-            var26 += var32;
-            var26 += 3.0;
-            p.posChanged = true;
-            p.x = pos[i][0];
-            p.posChanged = true;
-            p.y = var26;
+            p = super.createParallax(var113, 1.0 + pos[i][1] * 0.08, cast 1);
+            {
+                var var26 = this.horizonY + pos[i][1] * 24.0 + 3.0;
+                p.posChanged = true;
+                p.x = pos[i][0];
+                p.posChanged = true;
+                p.y = var26;
+            }
             var bmp: h2d.Bitmap;
             bmp = new h2d.Bitmap(t, p);
             bmp.color = new h3d.Vector(0.5, 0.5, 0.8, 1.0);

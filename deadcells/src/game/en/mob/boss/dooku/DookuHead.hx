@@ -213,7 +213,7 @@ class DookuHead extends Entity {
                 this.lastHeadFx = null;
             }
             if (this.getFxSpr() != "") {
-                this.lastHeadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, this.getFxSpr(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, false, 6, 1.2, null);
+                this.lastHeadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, this.getFxSpr(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 6, 1.2, null);
                 this.lastHeadFx.onKill = function(): Void { this.lastHeadFx = null; };
             }
         }

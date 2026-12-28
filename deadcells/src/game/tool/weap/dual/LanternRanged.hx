@@ -25,11 +25,11 @@ class LanternRanged extends tool.weap.BaseBow {
         for (s in this.skills) {
             s.dynOnChargeStart = function() {
         if (!this.disableSounds) {
-            this.playChargeSfx(null, null, false, null, null);
+            this.playChargeSfx(null, null, (null : Null<Float>), null);
         }
         this.bowChargeF = 0.0;
         this.fullChargeAnnounce = 0;
-        var loop2: AnimManager = this.owner.spr.get_anim().play(this.getAnimId(), null, null).loop(null);
+        var loop2: libs.heaps.slib.AnimManager = this.owner.spr.get_anim().play(this.getAnimId()).loop(null);
         var animSpeed: Float = cast(this.getAnimSpeed(), Float);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = animSpeed;
@@ -41,14 +41,14 @@ class LanternRanged extends tool.weap.BaseBow {
         this.onBowCharging(sr);
         var ar: Float = this.owner.spr.get_anim().getPlayRatio();
         if (this.owner.spr.groupName != this.getAnimId()) {
-            this.owner.spr.get_anim().play(this.getAnimId(), null, null).loop(null);
+            this.owner.spr.get_anim().play(this.getAnimId()).loop(null);
             this.owner.spr.get_anim().setPlayRatio(ar);
         }
         var animSpeed: Float = cast(this.getAnimSpeed(), Float);
         var nbSoulCast: Int = this.getNbSoulCast();
         var propsPct: Float = cast(this.get_curSkillInf().props.pct, Float);
         var speed: Float = animSpeed * (1.0 + nbSoulCast * propsPct);
-        var anim: AnimManager = this.owner.spr.get_anim();
+        var anim: libs.heaps.slib.AnimManager = this.owner.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
         }

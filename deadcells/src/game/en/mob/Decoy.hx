@@ -2247,28 +2247,8 @@ class Decoy extends en.Mob {
                 var var72: LevelMap;
                 var var74: Int;
                 var var75: Int;
-                if (cx2 < 0 || cx2 >= var47.wid || var49 < 0 || var49 >= var47.hei || var47.collisions[cx2 + var49 * var47.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var9: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var19 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var72 = null;
-                            } else {
-                                var72 = this._level.map;
-                            }
-                            var74 = this.cx;
-                            var75 = this.cy;
-                            var19 = var74 >= 0 && var74 < var72.wid && var75 >= 0 && var75 < var72.hei && var72.collisions[var74 + var75 * var72.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
-                    }
+                if ((cx2 >= 0 && cx2 < var47.wid && var49 >= 0 && var49 < var47.hei ? var47.collisions[cx2 + var49 * var47.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var19 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {

@@ -2542,7 +2542,7 @@ class PureNail extends tool.Cooldown.Weapon {
 
     public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
         if (!this.disableSounds && !this.customSoundManagement) {
-            super.playReleaseSfx(null, null, false, null, null);
+            super.playReleaseSfx(null, null);
         }
         if (cinf.fxId != null) {
             var fxId: String = null;
@@ -2665,25 +2665,29 @@ class PureNail extends tool.Cooldown.Weapon {
         var ownerController: tool.Controller.ControllerAccess = this.owner.controller;
         var var3: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks: Array<Int> = ownerController.getMovementSticks(null);
+        var rtAxis11_204 = 11;
+        var rtAxis13_204 = 13;
         var leftDeadZone2: Null<Float> = ownerController.leftDeadZone;
         var var52: Float;
-        if (!ownerController.manualLock && !ownerController.parent.isLocked && (ownerController.parent.exclusiveId == null || ownerController.parent.exclusiveId == ownerController.id) && !(Sys.time() < ownerController.parent.suspendTimer)) {
+        if (ownerController.manualLock || ownerController.parent.isLocked || (ownerController.parent.exclusiveId != null && ownerController.parent.exclusiveId != ownerController.id) || Sys.time() < ownerController.parent.suspendTimer) {
+            var52 = 0.0;
+        } else {
             var parent3: tool.Controller = ownerController.parent;
-            var var21: Int = parent3.get_bindings().primary[11];
+            var var21: Int = parent3.get_bindings().primary[rtAxis11_204];
             var var60: Bool;
-            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var21 >= 0) {
-                var60 = hxd.Key.isDown(var21);
-            } else {
+            if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var21 < 0) {
                 var60 = false;
+            } else {
+                var60 = hxd.Key.isDown(var21);
             }
             var var26: Bool;
             if (!var60) {
                 var var64: Int;
-                var64 = parent3.get_bindings().secondary[11];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var64 >= 0) {
-                    var26 = hxd.Key.isDown(var64);
-                } else {
+                var64 = parent3.get_bindings().secondary[rtAxis11_204];
+                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var64 < 0) {
                     var26 = false;
+                } else {
+                    var26 = hxd.Key.isDown(var64);
                 }
             } else {
                 var26 = true;
@@ -2691,36 +2695,36 @@ class PureNail extends tool.Cooldown.Weapon {
             var var28: Bool;
             if (!var26) {
                 var var76: Int;
-                var76 = parent3.get_bindings().third[11];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var76 >= 0) {
-                    var28 = hxd.Key.isDown(var76);
-                } else {
+                var76 = parent3.get_bindings().third[rtAxis11_204];
+                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var76 < 0) {
                     var28 = false;
+                } else {
+                    var28 = hxd.Key.isDown(var76);
                 }
             } else {
                 var28 = true;
             }
-            if (!(!var28 && !parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11])) || parent3.padIsDown(parent3.get_bindings().padC[11])) {
+            if (!(!var28 && !parent3.padIsDown(parent3.get_bindings().padA[rtAxis11_204]) && !parent3.padIsDown(parent3.get_bindings().padB[rtAxis11_204])) || parent3.padIsDown(parent3.get_bindings().padC[rtAxis11_204])) {
                 var52 = -1.0 * var3;
             } else {
                 var parent2: tool.Controller;
                 parent2 = ownerController.parent;
                 var var115: Int;
-                var115 = parent2.get_bindings().primary[13];
+                var115 = parent2.get_bindings().primary[rtAxis13_204];
                 var var125: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var115 >= 0) {
-                    var125 = hxd.Key.isDown(var115);
-                } else {
+                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var115 < 0) {
                     var125 = false;
+                } else {
+                    var125 = hxd.Key.isDown(var115);
                 }
                 var var31: Bool;
                 if (!var125) {
                     var var129: Int;
-                    var129 = parent2.get_bindings().secondary[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var129 >= 0) {
-                        var31 = hxd.Key.isDown(var129);
-                    } else {
+                    var129 = parent2.get_bindings().secondary[rtAxis13_204];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var129 < 0) {
                         var31 = false;
+                    } else {
+                        var31 = hxd.Key.isDown(var129);
                     }
                 } else {
                     var31 = true;
@@ -2728,16 +2732,16 @@ class PureNail extends tool.Cooldown.Weapon {
                 var var33: Bool;
                 if (!var31) {
                     var var141: Int;
-                    var141 = parent2.get_bindings().third[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var141 >= 0) {
-                        var33 = hxd.Key.isDown(var141);
-                    } else {
+                    var141 = parent2.get_bindings().third[rtAxis13_204];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var141 < 0) {
                         var33 = false;
+                    } else {
+                        var33 = hxd.Key.isDown(var141);
                     }
                 } else {
                     var33 = true;
                 }
-                if (!(!var33 && !parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13])) || parent2.padIsDown(parent2.get_bindings().padC[13])) {
+                if (!(!var33 && !parent2.padIsDown(parent2.get_bindings().padA[rtAxis13_204]) && !parent2.padIsDown(parent2.get_bindings().padB[rtAxis13_204])) || parent2.padIsDown(parent2.get_bindings().padC[rtAxis13_204])) {
                     var52 = 1.0 * var3;
                 } else {
                     if (ownerController.parent.gc == null) {
@@ -2760,18 +2764,8 @@ class PureNail extends tool.Cooldown.Weapon {
                             if (parentGc.device != null) {
                                 var var193: Int;
                                 var193 = GamePad.MAPPING[var183];
-                                var var202: Float;
-                                if (var193 > -1 && var193 < parentGc.device.values.length) {
-                                    var202 = parentGc.device.values[var193];
-                                } else {
-                                    var202 = 0.0;
-                                }
-                                var var207: Float;
-                                if (var189 < 0.0) {
-                                    var207 = parentGc.deadZone;
-                                } else {
-                                    var207 = var189;
-                                }
+                                var var202: Float = (var193 > -1 && var193 < parentGc.device.values.length ? parentGc.device.values[var193] : 0.0);
+                                var var207: Float = (var189 < 0.0 ? parentGc.deadZone : var189);
                                 var208 = (-var207 < var202 && var202 < var207 ? 0.0 : var202);
                             } else {
                                 var208 = 0.0;
@@ -2782,8 +2776,6 @@ class PureNail extends tool.Cooldown.Weapon {
                     }
                 }
             }
-        } else {
-            var52 = 0.0;
         }
         return var52;
     }
@@ -2792,25 +2784,29 @@ class PureNail extends tool.Cooldown.Weapon {
         var ownerController: tool.Controller.ControllerAccess = this.owner.controller;
         var var3: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks: Array<Int> = ownerController.getMovementSticks(true);
+        var rtAxis12_202 = 12;
+        var rtAxis10_202 = 10;
         var leftDeadZone2: Null<Float> = ownerController.leftDeadZone;
         var var53: Float;
-        if (!ownerController.manualLock && !ownerController.parent.isLocked && (ownerController.parent.exclusiveId == null || ownerController.parent.exclusiveId == ownerController.id) && !(Sys.time() < ownerController.parent.suspendTimer)) {
+        if (ownerController.manualLock || ownerController.parent.isLocked || (ownerController.parent.exclusiveId != null && ownerController.parent.exclusiveId != ownerController.id) || Sys.time() < ownerController.parent.suspendTimer) {
+            var53 = 0.0;
+        } else {
             var parent3: tool.Controller = ownerController.parent;
-            var var21: Int = parent3.get_bindings().primary[12];
+            var var21: Int = parent3.get_bindings().primary[rtAxis12_202];
             var var61: Bool;
-            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var21 >= 0) {
-                var61 = hxd.Key.isDown(var21);
-            } else {
+            if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var21 < 0) {
                 var61 = false;
+            } else {
+                var61 = hxd.Key.isDown(var21);
             }
             var var26: Bool;
             if (!var61) {
                 var var65: Int;
-                var65 = parent3.get_bindings().secondary[12];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var65 >= 0) {
-                    var26 = hxd.Key.isDown(var65);
-                } else {
+                var65 = parent3.get_bindings().secondary[rtAxis12_202];
+                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var65 < 0) {
                     var26 = false;
+                } else {
+                    var26 = hxd.Key.isDown(var65);
                 }
             } else {
                 var26 = true;
@@ -2818,36 +2814,36 @@ class PureNail extends tool.Cooldown.Weapon {
             var var28: Bool;
             if (!var26) {
                 var var77: Int;
-                var77 = parent3.get_bindings().third[12];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var77 >= 0) {
-                    var28 = hxd.Key.isDown(var77);
-                } else {
+                var77 = parent3.get_bindings().third[rtAxis12_202];
+                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var77 < 0) {
                     var28 = false;
+                } else {
+                    var28 = hxd.Key.isDown(var77);
                 }
             } else {
                 var28 = true;
             }
-            if (!(!var28 && !parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12])) || parent3.padIsDown(parent3.get_bindings().padC[12])) {
+            if (!(!var28 && !parent3.padIsDown(parent3.get_bindings().padA[rtAxis12_202]) && !parent3.padIsDown(parent3.get_bindings().padB[rtAxis12_202])) || parent3.padIsDown(parent3.get_bindings().padC[rtAxis12_202])) {
                 var53 = -1.0 * var3;
             } else {
                 var parent2: tool.Controller;
                 parent2 = ownerController.parent;
                 var var116: Int;
-                var116 = parent2.get_bindings().primary[10];
+                var116 = parent2.get_bindings().primary[rtAxis10_202];
                 var var126: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var116 >= 0) {
-                    var126 = hxd.Key.isDown(var116);
-                } else {
+                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var116 < 0) {
                     var126 = false;
+                } else {
+                    var126 = hxd.Key.isDown(var116);
                 }
                 var var31: Bool;
                 if (!var126) {
                     var var130: Int;
-                    var130 = parent2.get_bindings().secondary[10];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var130 >= 0) {
-                        var31 = hxd.Key.isDown(var130);
-                    } else {
+                    var130 = parent2.get_bindings().secondary[rtAxis10_202];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var130 < 0) {
                         var31 = false;
+                    } else {
+                        var31 = hxd.Key.isDown(var130);
                     }
                 } else {
                     var31 = true;
@@ -2855,16 +2851,16 @@ class PureNail extends tool.Cooldown.Weapon {
                 var var33: Bool;
                 if (!var31) {
                     var var142: Int;
-                    var142 = parent2.get_bindings().third[10];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var142 >= 0) {
-                        var33 = hxd.Key.isDown(var142);
-                    } else {
+                    var142 = parent2.get_bindings().third[rtAxis10_202];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var142 < 0) {
                         var33 = false;
+                    } else {
+                        var33 = hxd.Key.isDown(var142);
                     }
                 } else {
                     var33 = true;
                 }
-                if (!(!var33 && !parent2.padIsDown(parent2.get_bindings().padA[10]) && !parent2.padIsDown(parent2.get_bindings().padB[10])) || parent2.padIsDown(parent2.get_bindings().padC[10])) {
+                if (!(!var33 && !parent2.padIsDown(parent2.get_bindings().padA[rtAxis10_202]) && !parent2.padIsDown(parent2.get_bindings().padB[rtAxis10_202])) || parent2.padIsDown(parent2.get_bindings().padC[rtAxis10_202])) {
                     var53 = 1.0 * var3;
                 } else {
                     if (ownerController.parent.gc == null) {
@@ -2887,18 +2883,8 @@ class PureNail extends tool.Cooldown.Weapon {
                             if (parentGc.device != null) {
                                 var var194: Int;
                                 var194 = GamePad.MAPPING[var184];
-                                var var203: Float;
-                                if (var194 > -1 && var194 < parentGc.device.values.length) {
-                                    var203 = parentGc.device.values[var194];
-                                } else {
-                                    var203 = 0.0;
-                                }
-                                var var208: Float;
-                                if (var190 < 0.0) {
-                                    var208 = parentGc.deadZone;
-                                } else {
-                                    var208 = var190;
-                                }
+                                var var203: Float = (var194 > -1 && var194 < parentGc.device.values.length ? parentGc.device.values[var194] : 0.0);
+                                var var208: Float = (var190 < 0.0 ? parentGc.deadZone : var190);
                                 var209 = (-var208 < var203 && var203 < var208 ? 0.0 : var203);
                             } else {
                                 var209 = 0.0;
@@ -2909,8 +2895,6 @@ class PureNail extends tool.Cooldown.Weapon {
                     }
                 }
             }
-        } else {
-            var53 = 0.0;
         }
         return var53;
     }

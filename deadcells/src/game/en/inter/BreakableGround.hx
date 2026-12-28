@@ -406,7 +406,7 @@ class BreakableGround extends en.Interactive {
             var4 = this._level.game.user;
         }
         var hasRune: Bool = var4.itemMeta.hasPermanentItem("BreakableGroundKey");
-        var e: en.Hero = null;
+        var e: en.Hero;
         for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
             e = e_it;
             var var30: Bool;
@@ -431,34 +431,8 @@ class BreakableGround extends en.Interactive {
                     var var90: LevelMap;
                     var var92: Int;
                     var var93: Int;
-                    if (eCx < 0 || eCx >= var63.wid || var67 < 0 || var67 >= var63.hei || var63.collisions[eCx + var67 * var63.wid] & 1 != 0) {
-                        var eYr: Float;
-                        eYr = e.yr;
-                        var var20: LevelMap;
-                        if (e._level == null) {
-                            var20 = null;
-                        } else {
-                            var20 = e._level.map;
-                        }
-                        var var25: Float;
-                        var25 = e.xr;
-                        var25 = var20.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                        if (eYr >= var25 && e.dy == 0.0) {
-                            var30 = true;
-                        } else {
-                            if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                if (e._level == null) {
-                                    var90 = null;
-                                } else {
-                                    var90 = e._level.map;
-                                }
-                                var92 = e.cx;
-                                var93 = e.cy;
-                                var30 = var92 >= 0 && var92 < var90.wid && var93 >= 0 && var93 < var90.hei && var90.collisions[var92 + var93 * var90.wid] & 512 != 0;
-                            } else {
-                                var30 = false;
-                            }
-                        }
+                    if ((eCx >= 0 && eCx < var63.wid && var67 >= 0 && var67 < var63.hei ? var63.collisions[eCx + var67 * var63.wid] & 1 != 0 : true) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                        var30 = true;
                     } else {
                         if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
                             if (e._level == null) {
@@ -529,10 +503,11 @@ class BreakableGround extends en.Interactive {
                 if (e == null) {
                     var281 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var290: Float;
                     var290 = this.cx + this.xr - (e.cx + e.xr);
                     var var303: Float;
-                    var303 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var303 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     var281 = var290 * var290 + var303 * var303;
                 }
                 if (max * max >= var281) {
@@ -546,10 +521,11 @@ class BreakableGround extends en.Interactive {
                         if (e == null) {
                             var313 = 99999.0;
                         } else {
+                            var roundtripScale:Float = 0.020833333333333332;
                             var var322: Float;
                             var322 = this.cx + this.xr - (e.cx + e.xr);
                             var var335: Float;
-                            var335 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            var335 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                             var313 = var322 * var322 + var335 * var335;
                         }
                         var311 = Math.sqrt(var313);
@@ -599,10 +575,11 @@ class BreakableGround extends en.Interactive {
                 if (gameHero == null) {
                     var474 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var484: Float;
                     var484 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
                     var var499: Float;
-                    var499 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    var499 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
                     var474 = var484 * var484 + var499 * var499;
                 }
                 var472 = Math.sqrt(var474);

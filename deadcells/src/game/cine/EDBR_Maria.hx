@@ -43,12 +43,12 @@ class EDBR_Maria extends EnterDookuBRCineBase {
             }
             var1 = var4.getRoomAt(boss.cx, boss.cy);
         }
-        this.heroWalkUntil(h, (var1.x + middleM.cx + 5) * 24, -1, 2.0, null);
+        this.heroWalkUntil(h, (var1.x + middleM.cx + 5) * 24, -1, (null : (Void -> Void)));
         return;
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 1000, null);
             this.cm.__add(function(): Void {
 
@@ -56,23 +56,23 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var cd2: Cooldown = curLevelViewport.cd;
         cd2._setCd(226492416, 3.0 * curLevelViewport.cd.baseFps, false, null);
-    
+
         }, 0, null);
             this.cm.__add(function(): Void {
 
         h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
-    
+
         }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "start");
             this.cm.__add(function(): Void {
         h.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_MARIA_INTRO_1 || DIE MONSTER", null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
             this.cm.__add(function(): Void {
         h.closeSay();
@@ -84,7 +84,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
             play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
         }
         play2.onEnd(() -> this.cm.signal("next"));
-    
+
         }, 0, null);
             this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -93,7 +93,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 2700, null);
             this.cm.__add(function(): Void {
         var audioTmp2 = pr.Game.ME.curLevel.lAudio;
@@ -102,7 +102,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "next");
             this.cm.__add(function() {
         var loop2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroMadLoop", null, null).loop(null);
@@ -117,7 +117,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
             play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
         }
         play2.onEnd(() -> this.cm.signal("next1"));
-    
+
         }, 0, null);
             this.cm.__add(function(): Void {
         var audioTmp3 = pr.Game.ME.curLevel.lAudio;
@@ -126,7 +126,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "next1");
             this.cm.__add(function() {
         var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroStandingLoop", null, null);
@@ -154,7 +154,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 2500, null);
             if (boss._infos == null) {
                 boss._infos = Data.mob.byId.get(boss.type);
@@ -183,7 +183,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 700, null);
             this.cm.__add(function(): Void {
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
@@ -199,7 +199,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 1500, null);
             this.cm.__add(function() {
         var var10: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_MARIA_INTRO_2 || After tp text ", null);
@@ -207,7 +207,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
             this.cm.__add(function(): Void {
         parent.killCine(this);

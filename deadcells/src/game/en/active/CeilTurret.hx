@@ -193,27 +193,29 @@ class CeilTurret extends en.active.Turret {
         this.links = ([] : Array<HSprite>);
         this.balloons = ([] : Array<HSprite>);
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements.groups.exists("ceilTurretBalloon") || (assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length <= 0) {
+        var rtChooser:Int->Int = null;
+        var rtParent:Null<h2d.Object<Dynamic>> = null;
+        var rtFirst = 0;
+        if (rtFirst < 0 || !assetsGameElements.groups.exists("ceilTurretBalloon") || (assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + "ceilTurretBalloon";
         }
-        var var26: ((Int) -> Int) = (null == null ? Std.random : null);
-        var var19: Int = (assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length;
-        var19 = var26(var19);
-        var var55: Null<Int> = var19;
+        var var26: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
+        var var55: Null<Int> = var26((assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length);
+        var rtSmooth:Null<Bool> = null;
         if (var55 == null) {
             var55 = 0;
         }
         var e: HSprite = new HSprite(assetsGameElements, "ceilTurretBalloon", var55);
-        if (null != null) {
-            null.addChild(e);
+        if (rtParent != null) {
+            rtParent.addChild(e);
         }
         var ePivot: SpritePivot = e.pivot;
         ePivot.centerFactorX = 0.0;
         ePivot.centerFactorY = 0.0;
         ePivot.usingFactor = true;
         ePivot.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
+        if (rtSmooth != null) {
+            e.smooth = rtSmooth;
         }
         this._level.scroller.addChildAt(e, Const.DP_ROOM_FRONT_HERO);
         this.balloons.push(e);

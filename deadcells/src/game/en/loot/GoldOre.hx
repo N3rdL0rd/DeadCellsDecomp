@@ -42,16 +42,19 @@ class GoldOre extends en.Loot {
         super.initSprite(Assets.common, "goldNugget", null, null, null, null, null, null);
         super.setDepth(Const.DP_ROOM_BACK);
         var spr2: HSprite = this.spr;
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var groupName2: String = spr2.groupName;
-            var var16: ((Int) -> Int) = (null == null ? Std.random : null);
+        var chooseFrame:Int->Int = null;
+            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+            var overrideLib:SpriteLib = null;
+                var groupName2: String = spr2.groupName;
+            var var16: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
             var lib2: SpriteLib = spr2.lib;
-            if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
+            var firstFrame:Int = 0;
+                if (groupName2 == null || firstFrame < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= firstFrame) {
                 throw "Unknown group " + groupName2;
             }
             var var52: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var57: Int = (var16 == null ? Std.random : var16)(var52.frames.length);
-                        spr2.set(null, groupName2, var57);
+                        spr2.set(overrideLib, groupName2, var57);
         }
     }
 

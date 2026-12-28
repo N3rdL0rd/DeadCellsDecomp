@@ -44,33 +44,8 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                     var var63: LevelMap;
                     var var65: Int;
                     var var66: Int;
-                    if (var36.hasColl(cx2, var39)) {
-                        var yr2: Float;
-                        yr2 = hero2.yr;
-                        var var13: LevelMap;
-                        if (hero2._level == null) {
-                            var13 = null;
-                        } else {
-                            var13 = hero2._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var13.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                        if (yr2 >= groundYr && hero2.dy == 0.0) {
-                            var23 = true;
-                        } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    var63 = null;
-                                } else {
-                                    var63 = hero2._level.map;
-                                }
-                                var65 = hero2.cx;
-                                var66 = hero2.cy;
-                                var23 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
-                            } else {
-                                var23 = false;
-                            }
-                        }
+                    if ((var36.hasColl(cx2, var39)) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                        var23 = true;
                     } else {
                         if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
                             if (hero2._level == null) {
@@ -307,28 +282,8 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                     var var102: LevelMap;
                     var var104: Int;
                     var var105: Int;
-                    if (var74.hasColl(cx2, var77)) {
-                        var yr2: Float;
-                        yr2 = hero2.yr;
-                        var var20: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                        var groundYr: Float;
-                        groundYr = var20.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                        if (yr2 >= groundYr && hero2.dy == 0.0) {
-                            var29 = true;
-                        } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    var102 = null;
-                                } else {
-                                    var102 = hero2._level.map;
-                                }
-                                var104 = hero2.cx;
-                                var105 = hero2.cy;
-                                var29 = var104 >= 0 && var104 < var102.wid && var105 >= 0 && var105 < var102.hei && var102.collisions[var104 + var105 * var102.wid] & 512 != 0;
-                            } else {
-                                var29 = false;
-                            }
-                        }
+                    if ((var74.hasColl(cx2, var77)) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                        var29 = true;
                     } else {
                         if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
                             if (hero2._level == null) {

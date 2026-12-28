@@ -4862,8 +4862,6 @@ private class RadiusSword {
     public var speedAng: Float;
 
     public function new(be: en.mob.boss.TimeKeeper, idx: Int, max: Int) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         this.speedAng = 0.0;
         this.defaultSpeedAng = 0.03;
         this.max = max;
@@ -4878,27 +4876,27 @@ private class RadiusSword {
         if (var7 == null) {
             var7 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "shuriken");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
+        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.gameElements, "shuriken", 0, null);
+        if (null != null) {
+            null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
+        var pivot2: libs.heaps.slib.SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var7, Float);
         pivot2.centerFactorY = cast(var9, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
+        if (null != null) {
+            hSprite.smooth = null;
         }
         this.spr = hSprite;
         this.level.scroller.addChildAt(this.spr, Const.DP_ROOM_FRONT);
         this.spr.alpha = 0.0;
         this.isHidden = true;
-        var spr2: HSprite = this.spr;
+        var spr2: libs.heaps.slib.HSprite = this.spr;
         var var52: Float = Math.random() * 3.1415 * (Std.random(2) * 2 - 1);
         spr2.posChanged = true;
         spr2.rotation = var52;
-        this.ots = ([] : Array<HSprite>);
+        this.ots = ([] : Array<libs.heaps.slib.HSprite>);
     }
 
     public function show(baseRadius: Float): Void {

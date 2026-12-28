@@ -115,30 +115,8 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -473,25 +451,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cdInst: tool.Cooldown.CdInst;
         atk1.playChargeSfx(null, null);
         var cd2: tool.Cooldown = this.cd;
-        var var32: Float = Math.ffloor((cast(inf1.props.duration, Float) + inf1.charge) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1832910848);
-        if (get2 == null || !(var32 < get2.frames) || !false) {
-            if (var32 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var32;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1832910848, var32);
-                    cd2.fastCheck.set(1832910848, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1832910848, (cast(inf1.props.duration, Float) + inf1.charge) * this.cd.baseFps, false);
         return;
     };
             atk1.dynOnAttackAnim = function(): Void {
@@ -501,7 +461,18 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.chargeCaster(this, r, 16711680);
         this._level.fx.chargeExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r, 16711680);
     };
-            atk1.dynOnExecute = function(__lam0: Float): Void { __anon_28975(__ClosureCtx_14435.Ctx(this, inf1, atk1), __lam0); };
+            atk1.dynOnExecute = function(rtElapsed:Float): Void {
+            atk1.playReleaseSfx(null, null);
+            this._level.fx.radiusCase((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf1.props.distance, Float) * 24.0, 16711680, null);
+            var cd2: tool.Cooldown = this.cd;
+            cd2._setF(1828716544, cast(inf1.props.duration, Float) * this.cd.baseFps, false);
+            this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_behemoth_auraloop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, 0.5, null, null).holdWhile(function(): Bool {
+            if (!this.destroyed) {
+                return this.cd.fastCheck.exists(1828716544);
+            }
+            return false;
+        }, true, (null:hxd.snd.Channel->Void));
+            };
             atk1.getSameSkillLockDuration = (chargeF, cooldownF) -> chargeF + cooldownF + 60.0 * cast(inf1.props.duration2, Float);
         }
         if (this.bossLevel < 3) {
@@ -520,7 +491,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk4.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("behemothAtkB", null, null);
         };
-        var shockDir: Array<Int> = [0];
+        var shockDir: Int = 0;
         var shockWaveHit: ((Float, Float) -> Void) = (inf, x) -> {
         var e: tool.Team.TeamIterator;
         var var41: Float;
@@ -548,25 +519,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (e1Cd.fastCheck.exists(var60)) {
                     var25 = true;
                 } else {
-                    var68 = Math.ffloor(var63 * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(var60);
-                    if (get2 == null || !(var68 < get2.frames) || !false) {
-                        if (var68 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var68;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var60, var68);
-                                e1Cd.fastCheck.set(var60, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd._setF(var60, var63, false);
                     var25 = false;
                 }
                 var81 = !var25;
@@ -617,41 +570,19 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var303: en.mob.boss.Behemoth;
         var cy7: Int;
         var cd2: tool.Cooldown = this.cd;
-        var var47: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1459617792);
-        if (get2 == null || !(var47 < get2.frames) || !false) {
-            if (var47 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var47;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1459617792, var47);
-                    cd2.fastCheck.set(1459617792, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1459617792, this.cd.baseFps, false);
         atk4.playReleaseSfx(null, null);
-        var var21: Array<Int> = shockDir;
-        var var61: en.mob.boss.Behemoth = this;
-        var21[0] = var61.dir;
-        this._level.fx.playEnmAnim("exportFxBehe/fxBeheAtkB", (this.cx + this.xr) * 24.0 + shockDir[0] * 45, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 7.0, shockDir[0], 1.5, atk4.getCastSpeed(), null);
-        this._level.fx.dispLine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (shockDir[0] == 1 ? 0.85 : 2.29), 96.0);
-        var var151: Int = Std.int(cast(dist, Float) + minDist);
-        for (d in 0...var151) {
-            cx = this.cx + d * shockDir[0];
+        shockDir = this.dir;
+        this._level.fx.playEnmAnim("exportFxBehe/fxBeheAtkB", (this.cx + this.xr) * 24.0 + shockDir * 45, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 7.0, shockDir, 1.5, atk4.getCastSpeed(), null);
+        this._level.fx.dispLine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (shockDir == 1 ? 0.85 : 2.29), 96.0);
+        for (d in 0...Std.int(cast(dist, Float) + minDist)) {
+            cx = this.cx + d * shockDir;
             if (this._level == null) {
                 var35 = null;
             } else {
                 var35 = this._level.map;
             }
             var162 = this;
-            cy2 = var162.cy;
             var165 = var162.cy + 1;
             if (var35.hasColl(cx, var165)) {
                 if (this._level == null) {
@@ -670,23 +601,19 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             delayer2 = atk4.delayer;
             var41 = shockWaveHit;
             var204 = cx;
-            var209 = this;
-            var210 = var209._level;
-            map2 = var209._level.map;
-            var212 = this;
-            cy4 = var212.cy;
-            delayer2.addS(null, () -> __anon_28982(__ClosureCtx_12071.Ctx(var41, (var204 + 0.5) * 24.0, (map2.getGroundY(cx, var212.cy) + 1) * 24)), d * 0.05);
+            var rtHit = var41;
+            var rtHitX:Float = (var204 + 0.5) * 24.0;
+            var rtHitY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
+            delayer2.addS(null, function():Void { rtHit(rtHitX,rtHitY); }, d * 0.05);
         }
-        var var230: Int = Std.int(cast(dist, Float) + minDist);
-        for (d in 0...var230) {
-            cx = this.cx + -d * shockDir[0];
+        for (d in 0...Std.int(cast(dist, Float) + minDist)) {
+            cx = this.cx + -d * shockDir;
             if (this._level == null) {
                 var244 = null;
             } else {
                 var244 = this._level.map;
             }
             var247 = this;
-            cy5 = var247.cy;
             var250 = var247.cy + 1;
             if (var244.hasColl(cx, var250)) {
                 if (this._level == null) {
@@ -705,12 +632,10 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             delayer3 = atk4.delayer;
             var294 = shockWaveHit;
             var295 = cx;
-            var300 = this;
-            var301 = var300._level;
-            map3 = var300._level.map;
-            var303 = this;
-            cy7 = var303.cy;
-            delayer3.addS(null, () -> __anon_28983(__ClosureCtx_12071.Ctx(var294, (var295 + 0.5) * 24.0, (map3.getGroundY(cx, var303.cy) + 1) * 24)), d * 0.05);
+            var rtHit = var294;
+            var rtHitX:Float = (var295 + 0.5) * 24.0;
+            var rtHitY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
+            delayer3.addS(null, function():Void { rtHit(rtHitX,rtHitY); }, d * 0.05);
         }
         return;
     };
@@ -750,7 +675,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         fx.animXr = 0.5;
         fx.animYr = 0.7;
         this.get_mvWalk().hJump(this.dir * (cast(inf7.props.distance, Float) + 3.0), 1.2, 2.5, false);
-        this.cd._setS(1226833920, 0.2, false);
+        this.cd._setF(1226833920, 0.2 * this.cd.baseFps, false);
         this.isJumping = true;
         return;
     };

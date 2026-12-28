@@ -40,8 +40,6 @@ class GreenhouseFountainBig extends en.Deco {
     }
 
     public function initWaterfall(xmin: Float, xmax: Float, ymin: Float, ymax: Float, widmin: Float, widmax: Float): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         var tileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         var wid: Float = widmin + Math.random() * (widmax - widmin);
         var cont: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
@@ -56,24 +54,29 @@ class GreenhouseFountainBig extends en.Deco {
         if (var24 == null) {
             var24 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "flatWaterSpec", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
+        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.fx, "flatWaterSpec", 0, null);
+        if (null != null) {
+            null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
+        var pivot2: libs.heaps.slib.SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var24, Float);
         pivot2.centerFactorY = cast(var25, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
+        if (null != null) {
+            hSprite.smooth = null;
         }
-        var w: { var cont: h2d.Object<Dynamic>; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = { wid: wid, hei: ymax - ymin, x: var83, y: ymin, speed: var87, cont: cont, water: bitmap, spec: hSprite };
-        var var99: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        var spr2: HSprite = this.spr;
+        var w: { var cont: h2d.Object<Dynamic>; var hei: Float; var spec: libs.heaps.slib.HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = { wid: wid, hei: ymax - ymin, x: var83, y: ymin, speed: var87, cont: cont, water: bitmap, spec: hSprite };
+        var var99: Float;
+        if (this.spr != null) {
+            var99 = this.spr.x;
+        } else {
+            var99 = (this.cx + this.xr) * 24.0;
+        }
+        var spr2: libs.heaps.slib.HSprite = this.spr;
         var var48: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
-            var frameData2: FrameData = spr2.frameData;
+            var frameData2: libs.heaps.slib.FrameData = spr2.frameData;
             spr2.rawTile.setPosition(frameData2.x, frameData2.y);
             spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
             var realX2: Float = frameData2.realX;
@@ -81,12 +84,14 @@ class GreenhouseFountainBig extends en.Deco {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var48 = new h2d.col.IPoint();
-            var pivot3: SpritePivot = spr2.pivot;
+            var pivot3: libs.heaps.slib.SpritePivot = spr2.pivot;
             if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var48.x = -Std.int(spr2.pivot.coordX + realX2);
                 var48.y = -Std.int(spr2.pivot.coordY + realY2);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot4: libs.heaps.slib.SpritePivot;
+                pivot4 = spr2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var48.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                     var48.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                 }
@@ -95,12 +100,14 @@ class GreenhouseFountainBig extends en.Deco {
             var rawTileWidth: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
             var48 = new h2d.col.IPoint();
-            var pivot4: SpritePivot = spr2.pivot;
-            if (!pivot4.isUndefined && !pivot4.usingFactor) {
+            var pivot5: libs.heaps.slib.SpritePivot = spr2.pivot;
+            if (!pivot5.isUndefined && !pivot5.usingFactor) {
                 var48.x = -Std.int(spr2.pivot.coordX);
                 var48.y = -Std.int(spr2.pivot.coordY);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot6: libs.heaps.slib.SpritePivot;
+                pivot6 = spr2.pivot;
+                if (!pivot6.isUndefined && pivot6.usingFactor) {
                     var48.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                     var48.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                 }
@@ -109,12 +116,17 @@ class GreenhouseFountainBig extends en.Deco {
         spr2.rawTile.dx = var48.x;
         spr2.rawTile.dy = var48.y;
         var baseX: Float = var99 - 0.5 * spr2.rawTile.width;
-        var var175: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var var175: Float;
+        if (this.spr != null) {
+            var175 = this.spr.y;
+        } else {
+            var175 = (this.cy + this.yr) * 24.0;
+        }
         var pivotCenterFactorY: Float = this.spr.pivot.centerFactorY;
-        var spr3: HSprite = this.spr;
+        var spr3: libs.heaps.slib.HSprite = this.spr;
         var var203: h2d.col.IPoint;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
-            var frameData3: FrameData = spr3.frameData;
+            var frameData3: libs.heaps.slib.FrameData = spr3.frameData;
             spr3.rawTile.setPosition(frameData3.x, frameData3.y);
             spr3.rawTile.setSize(frameData3.wid, frameData3.hei);
             var realX3: Float = frameData3.realX;
@@ -122,12 +134,14 @@ class GreenhouseFountainBig extends en.Deco {
             var realWid4: Float = frameData3.realWid;
             var realHei4: Float = frameData3.realHei;
             var203 = new h2d.col.IPoint();
-            var pivot5: SpritePivot = spr3.pivot;
-            if (!pivot5.isUndefined && !pivot5.usingFactor) {
+            var pivot7: libs.heaps.slib.SpritePivot = spr3.pivot;
+            if (!pivot7.isUndefined && !pivot7.usingFactor) {
                 var203.x = -Std.int(spr3.pivot.coordX + realX3);
                 var203.y = -Std.int(spr3.pivot.coordY + realY3);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                var pivot8: libs.heaps.slib.SpritePivot;
+                pivot8 = spr3.pivot;
+                if (!pivot8.isUndefined && pivot8.usingFactor) {
                     var203.x = -Std.int(realWid4 * spr3.pivot.centerFactorX + realX3);
                     var203.y = -Std.int(realHei4 * spr3.pivot.centerFactorY + realY3);
                 }
@@ -136,12 +150,14 @@ class GreenhouseFountainBig extends en.Deco {
             var rawTileWidth2: Float = spr3.rawTile.width;
             var rawTileHeight2: Float = spr3.rawTile.height;
             var203 = new h2d.col.IPoint();
-            var pivot6: SpritePivot = spr3.pivot;
-            if (!pivot6.isUndefined && !pivot6.usingFactor) {
+            var pivot9: libs.heaps.slib.SpritePivot = spr3.pivot;
+            if (!pivot9.isUndefined && !pivot9.usingFactor) {
                 var203.x = -Std.int(spr3.pivot.coordX);
                 var203.y = -Std.int(spr3.pivot.coordY);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                var pivot10: libs.heaps.slib.SpritePivot;
+                pivot10 = spr3.pivot;
+                if (!pivot10.isUndefined && pivot10.usingFactor) {
                     var203.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
                     var203.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
                 }
@@ -150,7 +166,12 @@ class GreenhouseFountainBig extends en.Deco {
         spr3.rawTile.dx = var203.x;
         spr3.rawTile.dy = var203.y;
         var baseY: Float = var175 - pivotCenterFactorY * spr3.rawTile.height;
-        var var59: LevelMap = (this._level == null ? null : this._level.map);
+        var var59: level.LevelMap;
+        if (this._level == null) {
+            var59 = null;
+        } else {
+            var59 = this._level.map;
+        }
         var color: Int = var59.biome.water;
         var posX: Float = baseX + w.x;
         var posY: Float = baseY + w.y;
@@ -175,19 +196,19 @@ class GreenhouseFountainBig extends en.Deco {
         waterColor.z = (var289 & 255) / 255.0;
         waterColor.w = (var289 >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(w.water, "MainBackProps", true);
-        w.spec.get_anim().play("flatWaterSpec", null, null).loop(null);
+        w.spec.get_anim().play("flatWaterSpec").loop(null);
         w.spec.get_anim().genSpeed = 0.2;
-        var wSpec2: HSprite = w.spec;
+        var wSpec2: libs.heaps.slib.HSprite = w.spec;
         wSpec2.posChanged = true;
         wSpec2.x = w.cont.x + w.wid / 2.0;
         wSpec2.posChanged = true;
         wSpec2.y = w.cont.y;
-        var wSpec3: HSprite = w.spec;
+        var wSpec3: libs.heaps.slib.HSprite = w.spec;
         var var336: Float = w.wid * 1.1;
-        var wSpec: HSprite = w.spec;
+        var wSpec: libs.heaps.slib.HSprite = w.spec;
         var var354: h2d.col.IPoint;
         if (!wSpec.destroyed && wSpec.lib != null && wSpec.groupName != null && wSpec.frameData != null) {
-            var frameData4: FrameData = wSpec.frameData;
+            var frameData4: libs.heaps.slib.FrameData = wSpec.frameData;
             wSpec.rawTile.setPosition(frameData4.x, frameData4.y);
             wSpec.rawTile.setSize(frameData4.wid, frameData4.hei);
             var realX4: Float = frameData4.realX;
@@ -195,11 +216,14 @@ class GreenhouseFountainBig extends en.Deco {
             var realWid3: Float = frameData4.realWid;
             var realHei3: Float = frameData4.realHei;
             var354 = new h2d.col.IPoint();
-            if (!wSpec.pivot.isUndefined && !wSpec.pivot.usingFactor) {
+            var pivot11: libs.heaps.slib.SpritePivot = wSpec.pivot;
+            if (!pivot11.isUndefined && !pivot11.usingFactor) {
                 var354.x = -Std.int(wSpec.pivot.coordX + realX4);
                 var354.y = -Std.int(wSpec.pivot.coordY + realY4);
             } else {
-                if (!wSpec.pivot.isUndefined && wSpec.pivot.usingFactor) {
+                var pivot12: libs.heaps.slib.SpritePivot;
+                pivot12 = wSpec.pivot;
+                if (!pivot12.isUndefined && pivot12.usingFactor) {
                     var354.x = -Std.int(realWid3 * wSpec.pivot.centerFactorX + realX4);
                     var354.y = -Std.int(realHei3 * wSpec.pivot.centerFactorY + realY4);
                 }
@@ -208,11 +232,14 @@ class GreenhouseFountainBig extends en.Deco {
             var rawTileWidth3: Float = wSpec.rawTile.width;
             var rawTileHeight3: Float = wSpec.rawTile.height;
             var354 = new h2d.col.IPoint();
-            if (!wSpec.pivot.isUndefined && !wSpec.pivot.usingFactor) {
+            var pivot13: libs.heaps.slib.SpritePivot = wSpec.pivot;
+            if (!pivot13.isUndefined && !pivot13.usingFactor) {
                 var354.x = -Std.int(wSpec.pivot.coordX);
                 var354.y = -Std.int(wSpec.pivot.coordY);
             } else {
-                if (!wSpec.pivot.isUndefined && wSpec.pivot.usingFactor) {
+                var pivot14: libs.heaps.slib.SpritePivot;
+                pivot14 = wSpec.pivot;
+                if (!pivot14.isUndefined && pivot14.usingFactor) {
                     var354.x = -Std.int(rawTileWidth3 * wSpec.pivot.centerFactorX);
                     var354.y = -Std.int(rawTileHeight3 * wSpec.pivot.centerFactorY);
                 }

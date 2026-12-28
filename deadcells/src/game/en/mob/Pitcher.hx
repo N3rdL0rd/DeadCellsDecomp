@@ -1241,33 +1241,8 @@ class Pitcher extends en.Mob {
                     var var66: LevelMap;
                     var var68: Int;
                     var var69: Int;
-                    if (var39.hasColl(cx2, var43)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var11: LevelMap;
-                        if (this._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var21 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var66 = null;
-                                } else {
-                                    var66 = this._level.map;
-                                }
-                                var68 = this.cx;
-                                var69 = this.cy;
-                                var21 = var68 >= 0 && var68 < var66.wid && var69 >= 0 && var69 < var66.hei && var66.collisions[var68 + var69 * var66.wid] & 512 != 0;
-                            } else {
-                                var21 = false;
-                            }
-                        }
+                    if ((var39.hasColl(cx2, var43)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var21 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                             if (this._level == null) {
@@ -1315,33 +1290,8 @@ class Pitcher extends en.Mob {
                         var var129: LevelMap;
                         var var131: Int;
                         var var132: Int;
-                        if (var92.hasColl(cx3, var97)) {
-                            var yr3: Float;
-                            yr3 = aTarget2.yr;
-                            var var117: LevelMap;
-                            if (aTarget2._level == null) {
-                                var117 = null;
-                            } else {
-                                var117 = aTarget2._level.map;
-                            }
-                            var groundYr2: Float;
-                            groundYr2 = var117.getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr);
-                            if (yr3 >= groundYr2 && aTarget2.dy == 0.0) {
-                                var28 = true;
-                            } else {
-                                if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
-                                    if (aTarget2._level == null) {
-                                        var129 = null;
-                                    } else {
-                                        var129 = aTarget2._level.map;
-                                    }
-                                    var131 = aTarget2.cx;
-                                    var132 = aTarget2.cy;
-                                    var28 = var131 >= 0 && var131 < var129.wid && var132 >= 0 && var132 < var129.hei && var129.collisions[var131 + var132 * var129.wid] & 512 != 0;
-                                } else {
-                                    var28 = false;
-                                }
-                            }
+                        if ((var92.hasColl(cx3, var97)) && aTarget2.yr >= (aTarget2._level == null ? null : aTarget2._level.map).getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0) {
+                            var28 = true;
                         } else {
                             if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
                                 if (aTarget2._level == null) {

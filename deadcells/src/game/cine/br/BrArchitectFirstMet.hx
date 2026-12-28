@@ -22,11 +22,11 @@ class BrArchitectFirstMet extends GameCinematic {
         hero.lookAt(npc);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (npc.cx + npc.xr) * 24.0 + npc.dir * 2 * 24, npc.dir, 2.0, null);
+        this.heroWalkUntil(hero, (npc.cx + npc.xr) * 24.0 + npc.dir * 2 * 24, npc.dir, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         hero.lookAt(npc);
@@ -39,35 +39,35 @@ class BrArchitectFirstMet extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_2 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_3 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_4 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_5 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(() -> {
         var var7: Int = (npc.dir >= 0 ? 1 : -1);

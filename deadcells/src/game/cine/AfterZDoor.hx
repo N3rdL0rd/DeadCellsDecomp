@@ -46,25 +46,25 @@ class AfterZDoor extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 200, null);
         this.cm.__add(function(): Void {
 
-        
+
         var tw2: Tweenie = this.tw;
-        
-        
-        
+
+
+
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, cast 0, 1.0, null, cast 150);
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 24, hero.dir, 2.0, null);
+        this.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 24, hero.dir, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 150, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;

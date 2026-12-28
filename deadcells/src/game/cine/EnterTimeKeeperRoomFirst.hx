@@ -25,15 +25,16 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         }
         var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(this.hero._level.entitiesByClass, 30847);
         var topClockDisp: TopClockTower = (cast this.boss._level.lDisp : TopClockTower);
-        var timeToFly: Array<Float> = [0.0];
+        var timeToFly: Float = 0.0;
         var portal: Array<en.inter.Portal> = ([] : Array<en.inter.Portal>);
         this.cm.__beginNewQueue();
         this.cm.__add(function() {
         var arg0Boss: en.mob.boss.TimeKeeper = this.boss;
-        if (arg0Boss.onDirChange != null && arg0Boss.dir != -1) {
-            arg0Boss.onDirChange(-1);
+        var rtBatchDir = -1;
+        if (arg0Boss.onDirChange != null && arg0Boss.dir != rtBatchDir) {
+            arg0Boss.onDirChange(rtBatchDir);
         }
-        arg0Boss.dir = -1;
+        arg0Boss.dir = rtBatchDir;
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.cancelVelocities();
@@ -55,7 +56,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
         }
     });
-    
+
         }, 0, null);
             }
         }
@@ -66,7 +67,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.stopTracking();
@@ -77,7 +78,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "VOUS!!!", null), null, null, null);
@@ -92,21 +93,21 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Vous avez finalement réussi à détruire toutes les possibilités pour nous sauver du mal-être...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Tous ces efforts permanents que je fais pour contenir ce fléau sont vains...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("show", null, null);
@@ -124,7 +125,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -134,14 +135,14 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Je n'ai plus le choix, je vais devoir faire quelques changements...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 3000, null);
         this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -162,7 +163,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             var1 = 0.35;
         }
         pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp3 = pr.Game.ME.curLevel.lAudio;
@@ -179,7 +180,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 600, null);
         this.cm.__add(() -> {
         var portal2: en.inter.Portal = new en.inter.Portal(this.hero._level, this.hero.cx - 2, this.hero.cy, null, false);
@@ -201,21 +202,21 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1100, null);
         this.cm.__add(function(): Void {
         portal[0].show();
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 800, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("castIdle", null, null).onEnd(() -> this.cm.signal("anim"));
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "anim");
         this.cm.__add(function() {
         var var38: CdInst;
@@ -227,7 +228,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("spartanKick", null, null);
@@ -239,7 +240,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 200, null);
         this.cm.__add(function() {
         var play2: AnimManager = this.hero.spr.get_anim().play("lethalHit", null, null);
@@ -254,14 +255,13 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         var heroCx: Int = this.hero.cx;
         var heroXr: Float = this.hero.xr;
         var var37: Float = Math.abs((var26 - (heroCx + heroXr - 0.5)) / 18.0);
-        var var13: Array<Float> = timeToFly;
-        var13[0] = var37;
+        timeToFly = var37;
         return;
     }, 0, null);
         this.cm.__add(() -> {
         var var47: CdInst;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(520093696, timeToFly[0] * this.cd.baseFps, false, null);
+        cd2._setCd(520093696, timeToFly * this.cd.baseFps, false, null);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -271,7 +271,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 100, null);
         this.cm.__add(function(): Void {
         this.hero.hasGravity = false;
@@ -283,7 +283,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1200, null);
         this.cm.__add(function(): Void {
         portal[0].close();
@@ -293,14 +293,14 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 800, null);
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Non mais ho !", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 2000, null);
         this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -316,7 +316,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         Main.ME.writeSave();
         Main.ME.launchGame(LaunchMode.NewGame(game.data.cgData != null, game.data._twitchMode), true, 1.5);
     });
-    
+
         };
     }
 

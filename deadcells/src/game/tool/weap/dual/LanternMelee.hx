@@ -15,32 +15,33 @@ class LanternMelee extends tool.Cooldown.Weapon {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         this.owner._level.viewport.shakeS(0.3, 0.7, 0.3);
-        var owner2: en.Hero = this.owner;
-        var var50: Float = 0.1 * this.owner.dir;
-        var var9: Float;
-        if (owner2.life > 0 && !owner2.destroyed) {
-            var var54: Int = (var50 > 0.0 ? 1 : -1);
-            var9 = 0.5 + (owner2.dx + owner2.bdx + (var50 < 0.0 ? -var50 : var50)) * 5.0;
-            var var62: Float;
-            if (owner2.get_pf() == null) {
-                var62 = 0.0;
-            } else {
-                var var66: Float;
-                var66 = owner2.cx + owner2.xr;
-                var var68: Int;
-                if (var54 == -1) {
-                    var68 = owner2.get_pf().left;
+        {
+            var owner2: en.Hero = this.owner;
+            var var50: Float = 0.1 * this.owner.dir;
+            if (owner2.life > 0 && !owner2.destroyed) {
+                var var54: Int = (var50 > 0.0 ? 1 : -1);
+                var var9: Float = 0.5 + (owner2.dx + owner2.bdx + (var50 < 0.0 ? -var50 : var50)) * 5.0;
+                var var62: Float;
+                if (owner2.get_pf() == null) {
+                    var62 = 0.0;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
-                    var68 = pf.left + pf.wid - 1 + 1;
+                    var var66: Float;
+                    var66 = owner2.cx + owner2.xr;
+                    var var68: Int;
+                    if (var54 == -1) {
+                        var68 = owner2.get_pf().left;
+                    } else {
+                        var pf: Platform;
+                        pf = owner2.get_pf();
+                        var68 = pf.left + pf.wid - 1 + 1;
+                    }
+                    var var75: Float;
+                    var75 = var66 - var68;
+                    var62 = (var75 < 0.0 ? -var75 : var75);
                 }
-                var var75: Float;
-                var75 = var66 - var68;
-                var62 = (var75 < 0.0 ? -var75 : var75);
-            }
-            if (var9 < var62) {
-                (cast owner2 : Entity).bump(var50, 0.0, true);
+                if (var9 < var62) {
+                    (cast owner2 : Entity).bump(var50, 0.0, true);
+                }
             }
         }
         if (super.get_cycle() == 2) {
@@ -57,27 +58,8 @@ class LanternMelee extends tool.Cooldown.Weapon {
                     var var119: LevelMap;
                     var var121: Int;
                     var var122: Int;
-                    if (var86.hasColl(cx2, var91)) {
-                        var yr2: Float;
-                        yr2 = owner3.yr;
-                        var var22: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                        var9 = var22.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
-                        if (yr2 >= var9 && owner3.dy == 0.0) {
-                            var28 = true;
-                        } else {
-                            if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                                if (owner3._level == null) {
-                                    var119 = null;
-                                } else {
-                                    var119 = owner3._level.map;
-                                }
-                                var121 = owner3.cx;
-                                var122 = owner3.cy;
-                                var28 = var121 >= 0 && var121 < var119.wid && var122 >= 0 && var122 < var119.hei && var119.collisions[var121 + var122 * var119.wid] & 512 != 0;
-                            } else {
-                                var28 = false;
-                            }
-                        }
+                    if ((var86.hasColl(cx2, var91)) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
+                        var28 = true;
                     } else {
                         if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
                             if (owner3._level == null) {
@@ -98,7 +80,7 @@ class LanternMelee extends tool.Cooldown.Weapon {
             } else {
                 var28 = false;
             }
-            if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, false, null)) {
+            if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
                 var owner4: en.Hero;
                 owner4 = this.owner;
                 var owner5: en.Hero;

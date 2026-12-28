@@ -686,11 +686,12 @@ class Mob extends Entity {
     }
 
     public function initCDBData(): Void {
-        this.thawMaxStacks = Std.int(cast 5);
-        this.thawMinDiminushingFactor = Std.int(cast 15);
-        this.thawMaxDiminushingFactor = Std.int(cast 25);
+        this.thawMaxStacks = Std.int((5 : Float));
+        this.thawMinDiminushingFactor = Std.int((15 : Float));
+        this.thawMaxDiminushingFactor = Std.int((25 : Float));
         this.moveWalkSpeed = 0.07;
         var var3: Array<Float> = [0.3];
+        var var7: libs.Rand = null;
         var var69: Float;
         if (var3.length == 1) {
             if (Cdb.NO_RANDOM) {
@@ -699,41 +700,48 @@ class Mob extends Entity {
                 var var72: Float;
                 var72 = var3[0];
                 var var13: Float;
-                if (null == null) {
+                if (var7 == null) {
                     var13 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
                     var var82: Float;
-                    var82 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var82;
+                    var82 = (var7.seed * 16807.0) % 2147483647.0;
+                    var7.seed = var82;
                     var13 = 0.9 + ((Std.int(var82) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
                 var var94: Float;
                 var94 = var72 * var13;
-                var var107: Float = (Type.typeof(var3[0]) == Type.ValueType.TInt ? Std.int((var94 > 0.0 ? var94 + 0.5 : (var94 < 0.0 ? var94 - 0.5 : 0.0))) : var94);
-                var69 = var107;
+                var69 = (Type.typeof(var3[0]) == Type.ValueType.TInt ? Std.int((var94 > 0.0 ? var94 + 0.5 : (var94 < 0.0 ? var94 - 0.5 : 0.0))) : var94);
             }
         } else {
-            if (null == null) {
+            if (var7 == null) {
                 var var110: Float;
                 var110 = var3[0];
-                var69 = var110 + Math.random() * (var3[1] - var110);
+                var var116: Float;
+                var116 = var3[1];
+                var69 = var110 + Math.random() * (var116 - var110);
             } else {
                 var var126: Float;
                 var126 = var3[0];
                 var var134: Float;
-                var134 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var134;
+                var134 = (var7.seed * 16807.0) % 2147483647.0;
+                var7.seed = var134;
                 var69 = var126 + ((Std.int(var134) & 1073741823) : Int) % 10007 / 10007.0 * (var3[1] - var126);
             }
         }
         this.moveWalkPause = var69;
-        this.threatDistanceAttack = cast 15;
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("ChangeTargetThreshold"));
+        this.threatDistanceAttack = (15 : Float);
+        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        if (Data.truelle == null) {
+            c = null;
+        } else {
+            c = Data.truelle.byId.get("ChangeTargetThreshold");
+        }
         var var158: Float;
         if (c == null) {
             var158 = 0.0;
         } else {
             var cValue1: Dynamic = c.value1;
+            var var12: libs.Rand = null;
             if (cValue1 == null) {
                 var158 = 0.0;
             } else {
@@ -744,81 +752,69 @@ class Mob extends Entity {
                         var158 = cast(cValue1, Float);
                     case TBool:
                         var158 = (cast(cValue1, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var29):
-                        if (var29 != hl.types.ArrayBase) {
-                            if (var29 != String) {
-                                var158 = 0.0;
+                    case TClass(Array):
+                        var var8: Array<Float>;
+                        var8 = cValue1;
+                        if (var8.length == 1) {
+                            if (Cdb.NO_RANDOM) {
+                                var158 = var8[0];
                             } else {
-                                var var37: String = (cValue1 == null ? null : Std.string(cValue1));
-                                var158 = cast(Std.parseInt("0x" + var37.substr(1, 999)), Int);
+                                var var180: Float = var8[0];
+                                var var189: Float;
+                                if (var12 == null) {
+                                    var189 = 0.9 + Math.random() * 0.20000000000000007;
+                                } else {
+                                    var var194: Float = (var12.seed * 16807.0) % 2147483647.0;
+                                    var12.seed = var194;
+                                    var189 = 0.9 + ((Std.int(var194) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                }
+                                var var206: Float = var180 * var189;
+                                var158 = (Type.typeof(var8[0]) == Type.ValueType.TInt ? Std.int((var206 > 0.0 ? var206 + 0.5 : (var206 < 0.0 ? var206 - 0.5 : 0.0))) : var206);
                             }
                         } else {
-                            var var8: Array<Float>;
-                            var8 = cValue1;
-                            if (var8.length == 1) {
-                                if (Cdb.NO_RANDOM) {
-                                    var158 = var8[0];
-                                } else {
-                                    var var180: Float;
-                                    var180 = var8[0];
-                                    var var189: Float;
-                                    if (null == null) {
-                                        var189 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var var194: Float;
-                                        var194 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var194;
-                                        var189 = 0.9 + ((Std.int(var194) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var var206: Float;
-                                    var206 = var180 * var189;
-                                    var var220: Float = (Type.typeof(var8[0]) == Type.ValueType.TInt ? Std.int((var206 > 0.0 ? var206 + 0.5 : (var206 < 0.0 ? var206 - 0.5 : 0.0))) : var206);
-                                    var158 = var220;
-                                }
+                            if (var12 == null) {
+                                var var223: Float = var8[0];
+                                var var229: Float = var8[1];
+                                var158 = var223 + Math.random() * (var229 - var223);
                             } else {
-                                if (null == null) {
-                                    var var223: Float;
-                                    var223 = var8[0];
-                                    var158 = var223 + Math.random() * (var8[1] - var223);
-                                } else {
-                                    var var239: Float;
-                                    var239 = var8[0];
-                                    var var247: Float;
-                                    var247 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var247;
-                                    var158 = var239 + ((Std.int(var247) & 1073741823) : Int) % 10007 / 10007.0 * (var8[1] - var239);
-                                }
+                                var var239: Float = var8[0];
+                                var var247: Float = (var12.seed * 16807.0) % 2147483647.0;
+                                var12.seed = var247;
+                                var158 = var239 + ((Std.int(var247) & 1073741823) : Int) % 10007 / 10007.0 * (var8[1] - var239);
                             }
                         }
+                    case TClass(String):
+                        var158 = cast(Std.parseInt("0x" + (cValue1 == null ? null : Std.string(cValue1)).substr(1, 999)), Int);
                     default:
                         var158 = 0.0;
                 }
             }
         }
         this.threatChangeTargetThreshold = var158;
-        this.threatDecrease = cast 16;
+        this.threatDecrease = (16 : Float);
         this.threatDecreaseDelayLastIncrement = 1.7;
-        this.threatIncrementStep = cast 3;
-        this.threatMaxScore = cast 25;
-        this.threatTouchIncrementStep = cast 15;
-        this.threatTouchMaxScore = cast 50;
-        this.detectRangeFacing = cast 15;
-        this.detectRangeBehind = cast 7;
-        this.poisonPropagationRange = Std.int(cast 5);
+        this.threatIncrementStep = (3 : Float);
+        this.threatMaxScore = (25 : Float);
+        this.threatTouchIncrementStep = (15 : Float);
+        this.threatTouchMaxScore = (50 : Float);
+        this.detectRangeFacing = (15 : Float);
+        this.detectRangeBehind = (7 : Float);
+        this.poisonPropagationRange = Std.int((5 : Float));
         this.poisonMinDuration = 0.4;
         this.poisonDamageRatio = 0.75;
-        this.poisonCountLimit = Std.int(cast 5);
-        this.poisonAOEDuration = cast 2;
-        this.poisonAOEDotDuration = cast 5;
+        this.poisonCountLimit = Std.int((5 : Float));
+        this.poisonAOEDuration = (2 : Float);
+        this.poisonAOEDotDuration = (5 : Float);
         this.infectionReductionOnMobKill = 1.8;
-        this.infectionReductionOnEliteKill = cast 25;
-        this.infectionReductionOnBossKill = cast 250;
-        this.breachDamageThreshold = cast 100;
+        this.infectionReductionOnEliteKill = (25 : Float);
+        this.infectionReductionOnBossKill = (250 : Float);
+        this.breachDamageThreshold = (100 : Float);
         this.breachStunDuration = 1.4;
-        this.breachDamageReduction = cast 20;
+        this.breachDamageReduction = (20 : Float);
         this.fallSplashDamageFactor = 0.5;
-        this.fallSplashDamageRange = cast 2;
+        this.fallSplashDamageRange = (2 : Float);
         var var321: Array<Float> = [100.0];
+        var var322: libs.Rand = null;
         var var333: Float;
         if (var321.length == 1) {
             if (Cdb.NO_RANDOM) {
@@ -827,35 +823,37 @@ class Mob extends Entity {
                 var var336: Float;
                 var336 = var321[0];
                 var var345: Float;
-                if (null == null) {
+                if (var322 == null) {
                     var345 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
                     var var350: Float;
-                    var350 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var350;
+                    var350 = (var322.seed * 16807.0) % 2147483647.0;
+                    var322.seed = var350;
                     var345 = 0.9 + ((Std.int(var350) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
                 var var362: Float;
                 var362 = var336 * var345;
-                var var378: Float = (Type.typeof(var321[0]) == Type.ValueType.TInt ? Std.int((var362 > 0.0 ? var362 + 0.5 : (var362 < 0.0 ? var362 - 0.5 : 0.0))) : var362);
-                var333 = var378;
+                var333 = (Type.typeof(var321[0]) == Type.ValueType.TInt ? Std.int((var362 > 0.0 ? var362 + 0.5 : (var362 < 0.0 ? var362 - 0.5 : 0.0))) : var362);
             }
         } else {
-            if (null == null) {
+            if (var322 == null) {
                 var var381: Float;
                 var381 = var321[0];
-                var333 = var381 + Math.random() * (var321[1] - var381);
+                var var387: Float;
+                var387 = var321[1];
+                var333 = var381 + Math.random() * (var387 - var381);
             } else {
                 var var397: Float;
                 var397 = var321[0];
                 var var405: Float;
-                var405 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var405;
+                var405 = (var322.seed * 16807.0) % 2147483647.0;
+                var322.seed = var405;
                 var333 = var397 + ((Std.int(var405) & 1073741823) : Int) % 10007 / 10007.0 * (var321[1] - var397);
             }
         }
         this.fallMobLowDamage = var333;
         var var32: Array<Float> = [250.0];
+        var var17: libs.Rand = null;
         var var441: Float;
         if (var32.length == 1) {
             if (Cdb.NO_RANDOM) {
@@ -864,35 +862,37 @@ class Mob extends Entity {
                 var var444: Float;
                 var444 = var32[0];
                 var var453: Float;
-                if (null == null) {
+                if (var17 == null) {
                     var453 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
                     var var458: Float;
-                    var458 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var458;
+                    var458 = (var17.seed * 16807.0) % 2147483647.0;
+                    var17.seed = var458;
                     var453 = 0.9 + ((Std.int(var458) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
                 var var470: Float;
                 var470 = var444 * var453;
-                var var486: Float = (Type.typeof(var32[0]) == Type.ValueType.TInt ? Std.int((var470 > 0.0 ? var470 + 0.5 : (var470 < 0.0 ? var470 - 0.5 : 0.0))) : var470);
-                var441 = var486;
+                var441 = (Type.typeof(var32[0]) == Type.ValueType.TInt ? Std.int((var470 > 0.0 ? var470 + 0.5 : (var470 < 0.0 ? var470 - 0.5 : 0.0))) : var470);
             }
         } else {
-            if (null == null) {
+            if (var17 == null) {
                 var var489: Float;
                 var489 = var32[0];
-                var441 = var489 + Math.random() * (var32[1] - var489);
+                var var495: Float;
+                var495 = var32[1];
+                var441 = var489 + Math.random() * (var495 - var489);
             } else {
                 var var505: Float;
                 var505 = var32[0];
                 var var513: Float;
-                var513 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var513;
+                var513 = (var17.seed * 16807.0) % 2147483647.0;
+                var17.seed = var513;
                 var441 = var505 + ((Std.int(var513) & 1073741823) : Int) % 10007 / 10007.0 * (var32[1] - var505);
             }
         }
         this.fallMobHighDamage = var441;
         var var39: Array<Float> = [45.0];
+        var var33: libs.Rand = null;
         var var549: Float;
         if (var39.length == 1) {
             if (Cdb.NO_RANDOM) {
@@ -901,35 +901,37 @@ class Mob extends Entity {
                 var var552: Float;
                 var552 = var39[0];
                 var var561: Float;
-                if (null == null) {
+                if (var33 == null) {
                     var561 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
                     var var566: Float;
-                    var566 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var566;
+                    var566 = (var33.seed * 16807.0) % 2147483647.0;
+                    var33.seed = var566;
                     var561 = 0.9 + ((Std.int(var566) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
                 var var578: Float;
                 var578 = var552 * var561;
-                var var594: Float = (Type.typeof(var39[0]) == Type.ValueType.TInt ? Std.int((var578 > 0.0 ? var578 + 0.5 : (var578 < 0.0 ? var578 - 0.5 : 0.0))) : var578);
-                var549 = var594;
+                var549 = (Type.typeof(var39[0]) == Type.ValueType.TInt ? Std.int((var578 > 0.0 ? var578 + 0.5 : (var578 < 0.0 ? var578 - 0.5 : 0.0))) : var578);
             }
         } else {
-            if (null == null) {
+            if (var33 == null) {
                 var var597: Float;
                 var597 = var39[0];
-                var549 = var597 + Math.random() * (var39[1] - var597);
+                var var603: Float;
+                var603 = var39[1];
+                var549 = var597 + Math.random() * (var603 - var597);
             } else {
                 var var613: Float;
                 var613 = var39[0];
                 var var621: Float;
-                var621 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var621;
+                var621 = (var33.seed * 16807.0) % 2147483647.0;
+                var33.seed = var621;
                 var549 = var613 + ((Std.int(var621) & 1073741823) : Int) % 10007 / 10007.0 * (var39[1] - var613);
             }
         }
         this.fallMobForceDamage = var549;
         var var42: Array<Float> = [45.0];
+        var var40: libs.Rand = null;
         var var657: Float;
         if (var42.length == 1) {
             if (Cdb.NO_RANDOM) {
@@ -938,39 +940,41 @@ class Mob extends Entity {
                 var var660: Float;
                 var660 = var42[0];
                 var var669: Float;
-                if (null == null) {
+                if (var40 == null) {
                     var669 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
                     var var674: Float;
-                    var674 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var674;
+                    var674 = (var40.seed * 16807.0) % 2147483647.0;
+                    var40.seed = var674;
                     var669 = 0.9 + ((Std.int(var674) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
                 var var686: Float;
                 var686 = var660 * var669;
-                var var702: Float = (Type.typeof(var42[0]) == Type.ValueType.TInt ? Std.int((var686 > 0.0 ? var686 + 0.5 : (var686 < 0.0 ? var686 - 0.5 : 0.0))) : var686);
-                var657 = var702;
+                var657 = (Type.typeof(var42[0]) == Type.ValueType.TInt ? Std.int((var686 > 0.0 ? var686 + 0.5 : (var686 < 0.0 ? var686 - 0.5 : 0.0))) : var686);
             }
         } else {
-            if (null == null) {
+            if (var40 == null) {
                 var var705: Float;
                 var705 = var42[0];
-                var657 = var705 + Math.random() * (var42[1] - var705);
+                var var711: Float;
+                var711 = var42[1];
+                var657 = var705 + Math.random() * (var711 - var705);
             } else {
                 var var721: Float;
                 var721 = var42[0];
                 var var729: Float;
-                var729 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var729;
+                var729 = (var40.seed * 16807.0) % 2147483647.0;
+                var40.seed = var729;
                 var657 = var721 + ((Std.int(var729) & 1073741823) : Int) % 10007 / 10007.0 * (var42[1] - var721);
             }
         }
         this.fallMobForceSplashDamage = var657;
         this.modBloodthirstHealPercentage = 0.05;
-        this.modBloodthirstHealSuspend = cast 4;
-        this.modDeathGrenadeTimer = cast 1;
+        this.modBloodthirstHealSuspend = (4 : Float);
+        this.modDeathGrenadeTimer = (1 : Float);
         this.modDeathGrenadeRadius = 2.5;
         var var45: Array<Float> = [5.0];
+        var var43: libs.Rand = null;
         var var771: Float;
         if (var45.length == 1) {
             if (Cdb.NO_RANDOM) {
@@ -979,43 +983,44 @@ class Mob extends Entity {
                 var var774: Float;
                 var774 = var45[0];
                 var var783: Float;
-                if (null == null) {
+                if (var43 == null) {
                     var783 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
                     var var788: Float;
-                    var788 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var788;
+                    var788 = (var43.seed * 16807.0) % 2147483647.0;
+                    var43.seed = var788;
                     var783 = 0.9 + ((Std.int(var788) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
                 var var800: Float;
                 var800 = var774 * var783;
-                var var816: Float = (Type.typeof(var45[0]) == Type.ValueType.TInt ? Std.int((var800 > 0.0 ? var800 + 0.5 : (var800 < 0.0 ? var800 - 0.5 : 0.0))) : var800);
-                var771 = var816;
+                var771 = (Type.typeof(var45[0]) == Type.ValueType.TInt ? Std.int((var800 > 0.0 ? var800 + 0.5 : (var800 < 0.0 ? var800 - 0.5 : 0.0))) : var800);
             }
         } else {
-            if (null == null) {
+            if (var43 == null) {
                 var var819: Float;
                 var819 = var45[0];
-                var771 = var819 + Math.random() * (var45[1] - var819);
+                var var825: Float;
+                var825 = var45[1];
+                var771 = var819 + Math.random() * (var825 - var819);
             } else {
                 var var835: Float;
                 var835 = var45[0];
                 var var843: Float;
-                var843 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var843;
+                var843 = (var43.seed * 16807.0) % 2147483647.0;
+                var43.seed = var843;
                 var771 = var835 + ((Std.int(var843) & 1073741823) : Int) % 10007 / 10007.0 * (var45[1] - var835);
             }
         }
         this.modDeathGrenadeDamage = var771;
-        this.bleedMaxStack = Std.int(cast 5);
-        this.scoreModeEliteValue = Std.int(cast 5);
-        this.diminishingReturnFallOff = cast 5;
+        this.bleedMaxStack = Std.int((5 : Float));
+        this.scoreModeEliteValue = Std.int((5 : Float));
+        this.diminishingReturnFallOff = (5 : Float);
         this.timeDistorsionFactor = 0.05;
         this.petrificationFallDamageFactor = 1.5;
         this.lockAttackAngleDelay = 0.35;
         this.darknessReductionOnKill = 0.11;
-        this.wetStatusDuration = cast 10;
-        this.isHitAddInfection = (cast 0) >= 1.0;
+        this.wetStatusDuration = (10 : Float);
+        this.isHitAddInfection = (0 : Float) >= 1.0;
     }
 
     public function onMobAlphaChanged(oldVal: Float, newVal: Float): Void {
@@ -1043,6 +1048,8 @@ class Mob extends Entity {
             this._infos = Data.mob.byId.get(this.type);
         }
         var life2: Dynamic = this._infos.life;
+        var var8: libs.Rand = null;
+        var var9: Bool = false;
         var var11: Float;
         if (life2 == null) {
             var11 = 0.0;
@@ -1053,56 +1060,43 @@ class Mob extends Entity {
                     var11 = cast(life2, Float);
                 case TBool:
                     var11 = (cast(life2, Bool) == true ? 1.0 : 0.0);
-                case TClass(var18):
-                    if (var18 != hl.types.ArrayBase) {
-                        if (var18 != String) {
-                            var11 = 0.0;
+                case TClass(Array):
+                    var var21: Array<Float>;
+                    var21 = life2;
+                    if (var21.length == 1) {
+                        if (var9 || Cdb.NO_RANDOM) {
+                            var11 = var21[0];
                         } else {
-                            var var32: String = (life2 == null ? null : Std.string(life2));
-                            var11 = cast(Std.parseInt("0x" + var32.substr(1, 999)), Int);
+                            var var55: Float = var21[0];
+                            var var25: Float;
+                            if (var8 == null) {
+                                var25 = 0.9 + Math.random() * 0.20000000000000007;
+                            } else {
+                                var var65: Float = (var8.seed * 16807.0) % 2147483647.0;
+                                var8.seed = var65;
+                                var25 = 0.9 + ((Std.int(var65) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                            }
+                            var var77: Float = var55 * var25;
+                            var11 = (Type.typeof(var21[0]) == Type.ValueType.TInt ? Std.int((var77 > 0.0 ? var77 + 0.5 : (var77 < 0.0 ? var77 - 0.5 : 0.0))) : var77);
                         }
                     } else {
-                        var var21: Array<Float>;
-                        var21 = life2;
-                        if (var21.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var var55: Float;
-                                var55 = var21[0];
-                                var var25: Float;
-                                if (null == null) {
-                                    var25 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var var65: Float;
-                                    var65 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var65;
-                                    var25 = 0.9 + ((Std.int(var65) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var var77: Float;
-                                var77 = var55 * var25;
-                                var var90: Float = (Type.typeof(var21[0]) == Type.ValueType.TInt ? Std.int((var77 > 0.0 ? var77 + 0.5 : (var77 < 0.0 ? var77 - 0.5 : 0.0))) : var77);
-                                var11 = var90;
-                            } else {
-                                var11 = var21[0];
-                            }
+                        if (var9) {
+                            var11 = (var21[0] + var21[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var11 = (var21[0] + var21[1]) * 0.5;
+                            if (var8 == null) {
+                                var var108: Float = var21[0];
+                                var var114: Float = var21[1];
+                                var11 = var108 + Math.random() * (var114 - var108);
                             } else {
-                                if (null == null) {
-                                    var var108: Float;
-                                    var108 = var21[0];
-                                    var11 = var108 + Math.random() * (var21[1] - var108);
-                                } else {
-                                    var var124: Float;
-                                    var124 = var21[0];
-                                    var var132: Float;
-                                    var132 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var132;
-                                    var11 = var124 + ((Std.int(var132) & 1073741823) : Int) % 10007 / 10007.0 * (var21[1] - var124);
-                                }
+                                var var124: Float = var21[0];
+                                var var132: Float = (var8.seed * 16807.0) % 2147483647.0;
+                                var8.seed = var132;
+                                var11 = var124 + ((Std.int(var132) & 1073741823) : Int) % 10007 / 10007.0 * (var21[1] - var124);
                             }
                         }
                     }
+                case TClass(String):
+                    var11 = cast(Std.parseInt("0x" + (life2 == null ? null : Std.string(life2)).substr(1, 999)), Int);
                 default:
                     var11 = 0.0;
             }
@@ -1317,28 +1311,8 @@ class Mob extends Entity {
                 var var50: LevelMap;
                 var var52: Int;
                 var var53: Int;
-                if (cx2 < 0 || cx2 >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[cx2 + var27 * var25.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var8: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var50 = null;
-                            } else {
-                                var50 = this._level.map;
-                            }
-                            var52 = this.cx;
-                            var53 = this.cy;
-                            var18 = var52 >= 0 && var52 < var50.wid && var53 >= 0 && var53 < var50.hei && var50.collisions[var52 + var53 * var50.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((cx2 >= 0 && cx2 < var25.wid && var27 >= 0 && var27 < var25.hei ? var25.collisions[cx2 + var27 * var25.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -11337,33 +11311,8 @@ class Mob extends Entity {
                     var var62: LevelMap;
                     var var64: Int;
                     var var65: Int;
-                    if (var35.hasColl(cx2, var39)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var11: LevelMap;
-                        if (this._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var21 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var62 = null;
-                                } else {
-                                    var62 = this._level.map;
-                                }
-                                var64 = this.cx;
-                                var65 = this.cy;
-                                var21 = var64 >= 0 && var64 < var62.wid && var65 >= 0 && var65 < var62.hei && var62.collisions[var64 + var65 * var62.wid] & 512 != 0;
-                            } else {
-                                var21 = false;
-                            }
-                        }
+                    if ((var35.hasColl(cx2, var39)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var21 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                             if (this._level == null) {
@@ -11409,33 +11358,8 @@ class Mob extends Entity {
                         var var123: LevelMap;
                         var var125: Int;
                         var var126: Int;
-                        if (var86.hasColl(cx3, var91)) {
-                            var yr3: Float;
-                            yr3 = aTarget2.yr;
-                            var var111: LevelMap;
-                            if (aTarget2._level == null) {
-                                var111 = null;
-                            } else {
-                                var111 = aTarget2._level.map;
-                            }
-                            var groundYr2: Float;
-                            groundYr2 = var111.getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr);
-                            if (yr3 >= groundYr2 && aTarget2.dy == 0.0) {
-                                var26 = true;
-                            } else {
-                                if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
-                                    if (aTarget2._level == null) {
-                                        var123 = null;
-                                    } else {
-                                        var123 = aTarget2._level.map;
-                                    }
-                                    var125 = aTarget2.cx;
-                                    var126 = aTarget2.cy;
-                                    var26 = var125 >= 0 && var125 < var123.wid && var126 >= 0 && var126 < var123.hei && var123.collisions[var125 + var126 * var123.wid] & 512 != 0;
-                                } else {
-                                    var26 = false;
-                                }
-                            }
+                        if ((var86.hasColl(cx3, var91)) && aTarget2.yr >= (aTarget2._level == null ? null : aTarget2._level.map).getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0) {
+                            var26 = true;
                         } else {
                             if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
                                 if (aTarget2._level == null) {
@@ -11634,28 +11558,8 @@ class Mob extends Entity {
                                 var var341: LevelMap;
                                 var var343: Int;
                                 var var344: Int;
-                                if (var308.hasColl(cx6, var313)) {
-                                    var yr2: Float;
-                                    yr2 = this.yr;
-                                    var var27: LevelMap = (this._level == null ? null : this._level.map);
-                                    var groundYr: Float;
-                                    groundYr = var27.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                    if (yr2 >= groundYr && this.dy == 0.0) {
-                                        var359 = true;
-                                    } else {
-                                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                            if (this._level == null) {
-                                                var341 = null;
-                                            } else {
-                                                var341 = this._level.map;
-                                            }
-                                            var343 = this.cx;
-                                            var344 = this.cy;
-                                            var359 = var343 >= 0 && var343 < var341.wid && var344 >= 0 && var344 < var341.hei && var341.collisions[var343 + var344 * var341.wid] & 512 != 0;
-                                        } else {
-                                            var359 = false;
-                                        }
-                                    }
+                                if ((var308.hasColl(cx6, var313)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                                    var359 = true;
                                 } else {
                                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                                         if (this._level == null) {
@@ -11733,28 +11637,8 @@ class Mob extends Entity {
                             var var499: LevelMap;
                             var var501: Int;
                             var var502: Int;
-                            if (var461.hasColl(cx8, var466)) {
-                                var yr3: Float;
-                                yr3 = this.yr;
-                                var var34: LevelMap = (this._level == null ? null : this._level.map);
-                                var groundYr2: Float;
-                                groundYr2 = var34.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                if (yr3 >= groundYr2 && this.dy == 0.0) {
-                                    var50 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var499 = null;
-                                        } else {
-                                            var499 = this._level.map;
-                                        }
-                                        var501 = this.cx;
-                                        var502 = this.cy;
-                                        var50 = var501 >= 0 && var501 < var499.wid && var502 >= 0 && var502 < var499.hei && var499.collisions[var501 + var502 * var499.wid] & 512 != 0;
-                                    } else {
-                                        var50 = false;
-                                    }
-                                }
+                            if ((var461.hasColl(cx8, var466)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                                var50 = true;
                             } else {
                                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                                     if (this._level == null) {

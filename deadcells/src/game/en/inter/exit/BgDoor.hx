@@ -66,14 +66,14 @@ class BgDoor extends en.inter.Exit {
         this.fxLockFactor = this.lockFactor;
         var tname: String = this.getDoorName();
         if (tname == "exitDoorCollector") {
-            super.initSprite(Assets.common, tname, 0.5, cast 1, layer, true, 0.85, this.norm);
+            super.initSprite(Assets.common, tname, 0.5, (1 : Float), layer, true, 0.85, this.norm);
         } else {
-            super.initSprite(this.slib, tname, 0.5, cast 1, layer, true, 0.85, this.norm);
+            super.initSprite(this.slib, tname, 0.5, (1 : Float), layer, true, 0.85, this.norm);
         }
-        var spr2: HSprite = this.spr;
+        var spr2: libs.heaps.slib.HSprite = this.spr;
         var var29: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
-            var frameData2: FrameData = spr2.frameData;
+            var frameData2: libs.heaps.slib.FrameData = spr2.frameData;
             spr2.rawTile.setPosition(frameData2.x, frameData2.y);
             spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
             var realX2: Float = frameData2.realX;
@@ -81,11 +81,14 @@ class BgDoor extends en.inter.Exit {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var29 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot2: libs.heaps.slib.SpritePivot = spr2.pivot;
+            if (!pivot2.isUndefined && !pivot2.usingFactor) {
                 var29.x = -Std.int(spr2.pivot.coordX + realX2);
                 var29.y = -Std.int(spr2.pivot.coordY + realY2);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot3: libs.heaps.slib.SpritePivot;
+                pivot3 = spr2.pivot;
+                if (!pivot3.isUndefined && pivot3.usingFactor) {
                     var29.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                     var29.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                 }
@@ -94,11 +97,14 @@ class BgDoor extends en.inter.Exit {
             var rawTileWidth: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
             var29 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot4: libs.heaps.slib.SpritePivot = spr2.pivot;
+            if (!pivot4.isUndefined && !pivot4.usingFactor) {
                 var29.x = -Std.int(spr2.pivot.coordX);
                 var29.y = -Std.int(spr2.pivot.coordY);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot5: libs.heaps.slib.SpritePivot;
+                pivot5 = spr2.pivot;
+                if (!pivot5.isUndefined && pivot5.usingFactor) {
                     var29.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                     var29.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                 }
@@ -107,10 +113,10 @@ class BgDoor extends en.inter.Exit {
         spr2.rawTile.dx = var29.x;
         spr2.rawTile.dy = var29.y;
         if (this.onScreenPadding < spr2.rawTile.width) {
-            var spr3: HSprite = this.spr;
+            var spr3: libs.heaps.slib.HSprite = this.spr;
             var var187: h2d.col.IPoint;
             if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
-                var frameData3: FrameData;
+                var frameData3: libs.heaps.slib.FrameData;
                 frameData3 = spr3.frameData;
                 spr3.rawTile.setPosition(frameData3.x, frameData3.y);
                 spr3.rawTile.setSize(frameData3.wid, frameData3.hei);
@@ -123,11 +129,15 @@ class BgDoor extends en.inter.Exit {
                 var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var187 = new h2d.col.IPoint();
-                if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+                var pivot6: libs.heaps.slib.SpritePivot;
+                pivot6 = spr3.pivot;
+                if (!pivot6.isUndefined && !pivot6.usingFactor) {
                     var187.x = -Std.int(spr3.pivot.coordX + realX3);
                     var187.y = -Std.int(spr3.pivot.coordY + realY3);
                 } else {
-                    if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                    var pivot7: libs.heaps.slib.SpritePivot;
+                    pivot7 = spr3.pivot;
+                    if (!pivot7.isUndefined && pivot7.usingFactor) {
                         var187.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
                         var187.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
                     }
@@ -138,11 +148,15 @@ class BgDoor extends en.inter.Exit {
                 var rawTileHeight2: Float;
                 rawTileHeight2 = spr3.rawTile.height;
                 var187 = new h2d.col.IPoint();
-                if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+                var pivot8: libs.heaps.slib.SpritePivot;
+                pivot8 = spr3.pivot;
+                if (!pivot8.isUndefined && !pivot8.usingFactor) {
                     var187.x = -Std.int(spr3.pivot.coordX);
                     var187.y = -Std.int(spr3.pivot.coordY);
                 } else {
-                    if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                    var pivot9: libs.heaps.slib.SpritePivot;
+                    pivot9 = spr3.pivot;
+                    if (!pivot9.isUndefined && pivot9.usingFactor) {
                         var187.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
                         var187.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
                     }
@@ -155,29 +169,30 @@ class BgDoor extends en.inter.Exit {
         this.spr.blendMode = h2d.BlendMode.None;
         this.applyGlowLight();
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var slib2: SpriteLib = this.slib;
+        var slib2: libs.heaps.slib.SpriteLib = this.slib;
         var var261: String = tname + "Background";
-        if (var261 != null && 0 >= 0 && slib2.groups.exists(var261) && (slib2.groups.get(var261) : LibGroup).frames.length > 0) {
+        var var262: Int = 0;
+        if (var261 != null && var262 >= 0 && slib2.groups.exists(var261) && var262 < (slib2.groups.get(var261) : libs.heaps.slib.LibGroup).frames.length) {
             this.initBackgroundGfx(tname);
         }
         var gridOffsetX: Float = (this._level.map.id == "Tumulus" ? 0.55 : 0.5);
         var var267: Null<Float> = gridOffsetX;
-        var var269: Null<Float> = cast 1;
+        var var269: Null<Float> = (1 : Float);
         if (var269 == null) {
             var269 = 0.0;
         }
         if (var267 == null) {
             var267 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "exitGrid");
+        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(Assets.common, "exitGrid", 0, null);
         if (null != null) {
             null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var267, Float);
-        pivot2.centerFactorY = cast(var269, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
+        var pivot10: libs.heaps.slib.SpritePivot = hSprite.pivot;
+        pivot10.centerFactorX = cast(var267, Float);
+        pivot10.centerFactorY = cast(var269, Float);
+        pivot10.usingFactor = true;
+        pivot10.isUndefined = false;
         if (null != null) {
             hSprite.smooth = null;
         }
@@ -185,22 +200,24 @@ class BgDoor extends en.inter.Exit {
         this._level.scroller.addChildAt(this.grid, layer);
         this.grid.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.grid, "MainBackWalls");
-        (cast this.grid.addShader(new NormalMap(this.norm)) : NormalMap);
-        var slib3: SpriteLib = this.slib;
+        (cast this.grid.addShader(new shader.NormalMap(this.norm)) : shader.NormalMap);
+        var slib3: libs.heaps.slib.SpriteLib = this.slib;
         var var298: String = tname + "Background";
-        if (var298 != null && 0 >= 0 && slib3.groups.exists(var298) && (slib3.groups.get(var298) : LibGroup).frames.length > 0) {
+        var var299: Int = 0;
+        if (var298 != null && var299 >= 0 && slib3.groups.exists(var298) && var299 < (slib3.groups.get(var298) : libs.heaps.slib.LibGroup).frames.length) {
             this.initBackgroundGfx(tname);
         }
         if (this.shouldServeAsTp) {
-            this.runes = ([] : Array<HSpriteBE>);
+            this.runes = ([] : Array<libs.heaps.slib.HSpriteBE>);
             var p: Array<Int> = [6, -60];
             var n: Int = 1;
-            for (i in 0...n) {
+            var var320: Int = n;
+            for (i in 0...var320) {
                 var t: String;
                 t = "teleportRune" + String.fromCharCode(65 + i);
-                var assetsFx: SpriteLib;
+                var assetsFx: libs.heaps.slib.SpriteLib;
                 assetsFx = Assets.fx;
-                var lDispSbAddProps: HSpriteBatch;
+                var lDispSbAddProps: libs.heaps.slib.HSpriteBatch;
                 lDispSbAddProps = this._level.lDisp.sbAddProps;
                 var var325: Null<Int>;
                 var325 = 0;
@@ -222,9 +239,9 @@ class BgDoor extends en.inter.Exit {
                 if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
                     lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
                 }
-                var r: HSpriteBE;
-                r = new HSpriteBE(lDispSbAddProps, assetsFx, t, var325);
-                var rPivot: SpritePivot;
+                var r: libs.heaps.slib.HSpriteBE;
+                r = new libs.heaps.slib.HSpriteBE(lDispSbAddProps, assetsFx, t, var325);
+                var rPivot: libs.heaps.slib.SpritePivot;
                 rPivot = r.pivot;
                 rPivot.centerFactorX = cast(var327, Float);
                 rPivot.centerFactorY = cast(var70, Float);

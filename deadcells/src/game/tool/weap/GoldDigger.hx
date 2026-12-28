@@ -31,7 +31,7 @@ class GoldDigger extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        super.playReleaseSfx(null, null, false, null, null);
+        super.playReleaseSfx(null, null, (null : Null<Float>), null);
         if (super.isLastCycle()) {
             this.owner._level.viewport.shakeS(1.5, 2.0, 0.4);
             this.owner._level.viewport.bumpDir(this.owner.dir, 1.5);
@@ -39,37 +39,38 @@ class GoldDigger extends tool.Cooldown.Weapon {
             this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
             this.owner._level.viewport.shakeS(0.45, 0.7, 0.3);
         }
-        var owner2: en.Hero = this.owner;
-        var var87: Float = 0.2 * this.owner.dir;
-        if (owner2.life > 0 && !owner2.destroyed) {
-            var var91: Int = (var87 > 0.0 ? 1 : -1);
-            var var99: Float = 0.5 + (owner2.dx + owner2.bdx + (var87 < 0.0 ? -var87 : var87)) * 5.0;
-            var var101: Float;
-            if (owner2.get_pf() == null) {
-                var101 = 0.0;
-            } else {
-                var var104: Float;
-                var104 = owner2.cx + owner2.xr;
-                var var106: Int;
-                if (var91 == -1) {
-                    var106 = owner2.get_pf().left;
+        {
+            var owner2: en.Hero = this.owner;
+            var var87: Float = 0.2 * this.owner.dir;
+            if (owner2.life > 0 && !owner2.destroyed) {
+                var var91: Int = (var87 > 0.0 ? 1 : -1);
+                var var99: Float = 0.5 + (owner2.dx + owner2.bdx + (var87 < 0.0 ? -var87 : var87)) * 5.0;
+                var var101: Float;
+                if (owner2.get_pf() == null) {
+                    var101 = 0.0;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
-                    var106 = pf.left + pf.wid - 1 + 1;
+                    var var104: Float;
+                    var104 = owner2.cx + owner2.xr;
+                    var var106: Int;
+                    if (var91 == -1) {
+                        var106 = owner2.get_pf().left;
+                    } else {
+                        var pf: Platform;
+                        pf = owner2.get_pf();
+                        var106 = pf.left + pf.wid - 1 + 1;
+                    }
+                    var var113: Float;
+                    var113 = var104 - var106;
+                    var101 = (var113 < 0.0 ? -var113 : var113);
                 }
-                var var113: Float;
-                var113 = var104 - var106;
-                var101 = (var113 < 0.0 ? -var113 : var113);
-            }
-            if (var99 < var101) {
-                (cast owner2 : Entity).bump(var87, 0.0, true);
+                if (var99 < var101) {
+                    (cast owner2 : Entity).bump(var87, 0.0, true);
+                }
             }
         }
         this.owner.breakBreakableGround(this.owner.cx + this.owner.dir * 3, this.owner.cy);
         if (super.checkGroundHit(3)) {
-            var cycle2: Int = super.get_cycle();
-            switch (cycle2) {
+            switch (super.get_cycle()) {
                 case 0:
                     this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_golddigger_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
                 case 1:

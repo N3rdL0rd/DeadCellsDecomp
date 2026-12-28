@@ -336,7 +336,7 @@ class Tailor extends en.inter.Npc {
             }
             var20.itemMeta.revealItem(var24, true);
             var lootGen: level.LootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
-            lootGen.finalizeItem(i, null, false, null, null);
+            lootGen.finalizeItem(i, null, (null : level.Room), null);
             var game2: pr.Game = this._level.game;
             var iKind2: tool.InventItemKind = i.kind;
             switch (iKind2) {
@@ -400,29 +400,33 @@ class Tailor extends en.inter.Npc {
             if (h == null) {
                 var73 = 99999.0;
             } else {
+                var roundtripScale:Float = 0.020833333333333332;
                 var var78: Float;
                 var78 = this.cx + this.xr - (h.cx + h.xr);
                 var var91: Float;
-                var91 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
+                var91 = this.cy + this.yr - roundtripScale * this.hei - (h.cy + h.yr - roundtripScale * h.hei);
                 var73 = var78 * var78 + var91 * var91;
             }
             var6 = Math.sqrt(var73);
         }
         var var122: Bool;
         if (var6 <= 10.0) {
+            var var15:Bool = false;
+            var var16:Null<Int> = null;
+            var roundtripReceiver:Entity = this;
             var var23: Bool;
-            if (!Std.is(h, en.inter.Door) && !Std.is(h, en.active.EtheralDoorSocle)) {
-                var23 = false;
-            } else {
+            if (Std.is(h, en.inter.Door) || Std.is(h, en.active.EtheralDoorSocle)) {
                 var var21: LevelMap = (this._level == null ? null : this._level.map);
                 var hCx: Int;
                 hCx = h.cx;
                 var hCy: Int;
                 hCy = h.cy;
                 var23 = var21.hasColl(hCx, hCy);
+            } else {
+                var23 = false;
             }
             if (var23) {
-                var122 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
+                var122 = super.sightCheckCase(h.cx - 1, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
             } else {
                 var var128: Int;
                 var128 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -432,7 +436,7 @@ class Tailor extends en.inter.Npc {
                 var145 = Std.int((h.cx + h.xr) * 24.0 / 24.0);
                 var var158: Int;
                 var158 = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
-                if (null != null) {
+                if (var16 != null) {
                     var var159: Int;
                     var159 = var128;
                     var var33: Int;
@@ -441,47 +445,21 @@ class Tailor extends en.inter.Npc {
                     var34 = var145;
                     var var35: Int;
                     var35 = var158;
-                    var var161: LevelMap = (this._level == null ? null : this._level.map);
+                    var var161: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var var26: LevelMap;
                     var var41: Bool;
-                    if (var128 >= 0 && var128 < var161.wid && var136 >= 0 && var136 < var161.hei) {
-                        if (var161.hasColl(var128, var136) && var161.collisions[var128 + var136 * var161.wid] & 4 == 0) {
-                            if (false) {
-                                if (this._level == null) {
-                                    var26 = null;
-                                } else {
-                                    var26 = this._level.map;
-                                }
-                                if (var128 >= 0 && var128 < var26.wid && var136 >= 0 && var136 < var26.hei) {
-                                    if (var26.collisions[var128 + var136 * var26.wid] & 8 != 0) {
-                                        if (var26.hasColl(var128, var136 + 1)) {
-                                            var41 = var128 >= 0 && var128 < var26.wid && var136 - 1 >= 0 && var136 - 1 < var26.hei && var26.collisions[var128 + (var136 - 1) * var26.wid] & 512 != 0;
-                                        } else {
-                                            var41 = true;
-                                        }
-                                    } else {
-                                        var41 = false;
-                                    }
-                                } else {
-                                    var41 = false;
-                                }
-                            } else {
-                                var41 = false;
-                            }
-                        } else {
-                            var41 = true;
-                        }
-                    } else {
-                        if (false) {
-                            if (this._level == null) {
+                    if (!(var128 >= 0 && var128 < var161.wid && var136 >= 0 && var136 < var161.hei) || var161.hasColl(var128, var136) && var161.collisions[var128 + var136 * var161.wid] & 4 == 0) {
+                        if (var15) {
+                            if ((this : Entity)._level == null) {
                                 var26 = null;
                             } else {
-                                var26 = this._level.map;
+                                var26 = (this : Entity)._level.map;
                             }
                             if (var128 >= 0 && var128 < var26.wid && var136 >= 0 && var136 < var26.hei) {
                                 if (var26.collisions[var128 + var136 * var26.wid] & 8 != 0) {
                                     if (var26.hasColl(var128, var136 + 1)) {
-                                        var41 = var128 >= 0 && var128 < var26.wid && var136 - 1 >= 0 && var136 - 1 < var26.hei && var26.collisions[var128 + (var136 - 1) * var26.wid] & 512 != 0;
+                                        var roundtripIndex = var136 - 1;
+                                        var41 = var128 >= 0 && var128 < var26.wid && roundtripIndex >= 0 && roundtripIndex < var26.hei && var26.collisions[var128 + (roundtripIndex) * var26.wid] & 512 != 0;
                                     } else {
                                         var41 = true;
                                     }
@@ -494,12 +472,14 @@ class Tailor extends en.inter.Npc {
                         } else {
                             var41 = false;
                         }
+                    } else {
+                        var41 = true;
                     }
                     var var44: Bool;
                     if (!var41) {
-                        var var247: LevelMap = (this._level == null ? null : this._level.map);
+                        var var247: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var249: Int;
-                        var249 = cast(null, Int);
+                        var249 = cast(var16, Int);
                         var var252: Int;
                         var252 = var128 + var136 * var247.wid;
                         if (var252 >= var247.fastSpots.length) {
@@ -514,47 +494,21 @@ class Tailor extends en.inter.Npc {
                     }
                     var var373: Bool;
                     if (var44) {
-                        var var263: LevelMap = (this._level == null ? null : this._level.map);
+                        var var263: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var39: LevelMap;
                         var var48: Bool;
-                        if (var145 >= 0 && var145 < var263.wid && var158 >= 0 && var158 < var263.hei) {
-                            if (var263.hasColl(var145, var158) && var263.collisions[var145 + var158 * var263.wid] & 4 == 0) {
-                                if (false) {
-                                    if (this._level == null) {
-                                        var39 = null;
-                                    } else {
-                                        var39 = this._level.map;
-                                    }
-                                    if (var145 >= 0 && var145 < var39.wid && var158 >= 0 && var158 < var39.hei) {
-                                        if (var39.collisions[var145 + var158 * var39.wid] & 8 != 0) {
-                                            if (var39.hasColl(var145, var158 + 1)) {
-                                                var48 = var145 >= 0 && var145 < var39.wid && var158 - 1 >= 0 && var158 - 1 < var39.hei && var39.collisions[var145 + (var158 - 1) * var39.wid] & 512 != 0;
-                                            } else {
-                                                var48 = true;
-                                            }
-                                        } else {
-                                            var48 = false;
-                                        }
-                                    } else {
-                                        var48 = false;
-                                    }
-                                } else {
-                                    var48 = false;
-                                }
-                            } else {
-                                var48 = true;
-                            }
-                        } else {
-                            if (false) {
-                                if (this._level == null) {
+                        if (!(var145 >= 0 && var145 < var263.wid && var158 >= 0 && var158 < var263.hei) || var263.hasColl(var145, var158) && var263.collisions[var145 + var158 * var263.wid] & 4 == 0) {
+                            if (var15) {
+                                if ((this : Entity)._level == null) {
                                     var39 = null;
                                 } else {
-                                    var39 = this._level.map;
+                                    var39 = (this : Entity)._level.map;
                                 }
                                 if (var145 >= 0 && var145 < var39.wid && var158 >= 0 && var158 < var39.hei) {
                                     if (var39.collisions[var145 + var158 * var39.wid] & 8 != 0) {
                                         if (var39.hasColl(var145, var158 + 1)) {
-                                            var48 = var145 >= 0 && var145 < var39.wid && var158 - 1 >= 0 && var158 - 1 < var39.hei && var39.collisions[var145 + (var158 - 1) * var39.wid] & 512 != 0;
+                                            var roundtripIndex = var158 - 1;
+                                            var48 = var145 >= 0 && var145 < var39.wid && roundtripIndex >= 0 && roundtripIndex < var39.hei && var39.collisions[var145 + (roundtripIndex) * var39.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
                                         }
@@ -567,12 +521,14 @@ class Tailor extends en.inter.Npc {
                             } else {
                                 var48 = false;
                             }
+                        } else {
+                            var48 = true;
                         }
                         var var49: Bool;
                         if (!var48) {
-                            var var354: LevelMap = (this._level == null ? null : this._level.map);
+                            var var354: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var var356: Int;
-                            var356 = cast(null, Int);
+                            var356 = cast(var16, Int);
                             var var359: Int;
                             var359 = var145 + var158 * var354.wid;
                             if (var359 >= var354.fastSpots.length) {
@@ -602,7 +558,7 @@ class Tailor extends en.inter.Npc {
                         var381 = (var377 < 0 ? -var377 : var377);
                         var var382: Bool;
                         var382 = var379 > var381;
-                        if (var379 > var381) {
+                        if (var382) {
                             var159 = var136;
                             var33 = var128;
                             var34 = var158;
@@ -634,64 +590,22 @@ class Tailor extends en.inter.Npc {
                         var var393: Bool;
                         var393 = true;
                         if (var382) {
-                            var var56: Int;
-                            var56 = var34 + 1;
-                            for (var394 in var159...var56) {
-                                var var396: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var394 in var159...(var34 + 1)) {
+                                var var396: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var429: LevelMap;
                                 var var62: Bool;
-                                if (var53 >= 0 && var53 < var396.wid && var394 >= 0 && var394 < var396.hei) {
-                                    var var415: Bool;
-                                    if (var53 >= 0 && var53 < var396.wid && var394 >= 0 && var394 < var396.hei) {
-                                        var wid2: Int;
-                                        wid2 = var396.wid;
-                                        var415 = var396.collisions[var53 + var394 * var396.wid] & 1 != 0;
-                                    } else {
-                                        var415 = true;
-                                    }
-                                    if (var415) {
-                                        var wid3: Int;
-                                        wid3 = var396.wid;
-                                        if (var396.collisions[var53 + var394 * var396.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var429 = null;
-                                                } else {
-                                                    var429 = this._level.map;
-                                                }
-                                                if (var53 >= 0 && var53 < var429.wid && var394 >= 0 && var394 < var429.hei) {
-                                                    if (var429.collisions[var53 + var394 * var429.wid] & 8 != 0) {
-                                                        if (var429.hasColl(var53, var394 + 1)) {
-                                                            var62 = var53 >= 0 && var53 < var429.wid && var394 - 1 >= 0 && var394 - 1 < var429.hei && var429.collisions[var53 + (var394 - 1) * var429.wid] & 512 != 0;
-                                                        } else {
-                                                            var62 = true;
-                                                        }
-                                                    } else {
-                                                        var62 = false;
-                                                    }
-                                                } else {
-                                                    var62 = false;
-                                                }
-                                            } else {
-                                                var62 = false;
-                                            }
-                                        } else {
-                                            var62 = true;
-                                        }
-                                    } else {
-                                        var62 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var53 >= 0 && var53 < var396.wid && var394 >= 0 && var394 < var396.hei) || (var53 >= 0 && var53 < var396.wid && var394 >= 0 && var394 < var396.hei ? var396.collisions[var53 + var394 * var396.wid] & 1 != 0 : true) && var396.collisions[var53 + var394 * var396.wid] & 4 == 0) {
+                                    if (var15) {
+                                        if (roundtripReceiver._level == null) {
                                             var429 = null;
                                         } else {
-                                            var429 = this._level.map;
+                                            var429 = roundtripReceiver._level.map;
                                         }
                                         if (var53 >= 0 && var53 < var429.wid && var394 >= 0 && var394 < var429.hei) {
                                             if (var429.collisions[var53 + var394 * var429.wid] & 8 != 0) {
                                                 if (var429.hasColl(var53, var394 + 1)) {
-                                                    var62 = var53 >= 0 && var53 < var429.wid && var394 - 1 >= 0 && var394 - 1 < var429.hei && var429.collisions[var53 + (var394 - 1) * var429.wid] & 512 != 0;
+                                                    var roundtripIndex = var394 - 1;
+                                                    var62 = var53 >= 0 && var53 < var429.wid && roundtripIndex >= 0 && roundtripIndex < var429.hei && var429.collisions[var53 + (roundtripIndex) * var429.wid] & 512 != 0;
                                                 } else {
                                                     var62 = true;
                                                 }
@@ -704,14 +618,14 @@ class Tailor extends en.inter.Npc {
                                     } else {
                                         var62 = false;
                                     }
+                                } else {
+                                    var62 = true;
                                 }
                                 var var64: Bool;
                                 if (!var62) {
-                                    var var483: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var483: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var485: Int;
-                                    var485 = cast(null, Int);
-                                    var wid4: Int;
-                                    wid4 = var483.wid;
+                                    var485 = cast(var16, Int);
                                     var var488: Int;
                                     var488 = var53 + var394 * var483.wid;
                                     if (var488 >= var483.fastSpots.length) {
@@ -737,64 +651,22 @@ class Tailor extends en.inter.Npc {
                                 }
                             }
                         } else {
-                            var var509: Int;
-                            var509 = var34 + 1;
-                            for (var510 in var159...var509) {
-                                var var512: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var510 in var159...(var34 + 1)) {
+                                var var512: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var548: LevelMap;
                                 var var603: Bool;
-                                if (var510 >= 0 && var510 < var512.wid && var53 >= 0 && var53 < var512.hei) {
-                                    var var534: Bool;
-                                    if (var510 >= 0 && var510 < var512.wid && var53 >= 0 && var53 < var512.hei) {
-                                        var wid5: Int;
-                                        wid5 = var512.wid;
-                                        var534 = var512.collisions[var510 + var53 * var512.wid] & 1 != 0;
-                                    } else {
-                                        var534 = true;
-                                    }
-                                    if (var534) {
-                                        var wid6: Int;
-                                        wid6 = var512.wid;
-                                        if (var512.collisions[var510 + var53 * var512.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var548 = null;
-                                                } else {
-                                                    var548 = this._level.map;
-                                                }
-                                                if (var510 >= 0 && var510 < var548.wid && var53 >= 0 && var53 < var548.hei) {
-                                                    if (var548.collisions[var510 + var53 * var548.wid] & 8 != 0) {
-                                                        if (var548.hasColl(var510, var53 + 1)) {
-                                                            var603 = var510 >= 0 && var510 < var548.wid && var53 - 1 >= 0 && var53 - 1 < var548.hei && var548.collisions[var510 + (var53 - 1) * var548.wid] & 512 != 0;
-                                                        } else {
-                                                            var603 = true;
-                                                        }
-                                                    } else {
-                                                        var603 = false;
-                                                    }
-                                                } else {
-                                                    var603 = false;
-                                                }
-                                            } else {
-                                                var603 = false;
-                                            }
-                                        } else {
-                                            var603 = true;
-                                        }
-                                    } else {
-                                        var603 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var510 >= 0 && var510 < var512.wid && var53 >= 0 && var53 < var512.hei) || (var510 >= 0 && var510 < var512.wid && var53 >= 0 && var53 < var512.hei ? var512.collisions[var510 + var53 * var512.wid] & 1 != 0 : true) && var512.collisions[var510 + var53 * var512.wid] & 4 == 0) {
+                                    if (var15) {
+                                        if (roundtripReceiver._level == null) {
                                             var548 = null;
                                         } else {
-                                            var548 = this._level.map;
+                                            var548 = roundtripReceiver._level.map;
                                         }
                                         if (var510 >= 0 && var510 < var548.wid && var53 >= 0 && var53 < var548.hei) {
                                             if (var548.collisions[var510 + var53 * var548.wid] & 8 != 0) {
                                                 if (var548.hasColl(var510, var53 + 1)) {
-                                                    var603 = var510 >= 0 && var510 < var548.wid && var53 - 1 >= 0 && var53 - 1 < var548.hei && var548.collisions[var510 + (var53 - 1) * var548.wid] & 512 != 0;
+                                                    var roundtripIndex = var53 - 1;
+                                                    var603 = var510 >= 0 && var510 < var548.wid && roundtripIndex >= 0 && roundtripIndex < var548.hei && var548.collisions[var510 + (roundtripIndex) * var548.wid] & 512 != 0;
                                                 } else {
                                                     var603 = true;
                                                 }
@@ -807,14 +679,14 @@ class Tailor extends en.inter.Npc {
                                     } else {
                                         var603 = false;
                                     }
+                                } else {
+                                    var603 = true;
                                 }
                                 var var613: Bool;
                                 if (!var603) {
-                                    var var605: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var605: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var607: Int;
-                                    var607 = cast(null, Int);
-                                    var wid7: Int;
-                                    wid7 = var605.wid;
+                                    var607 = cast(var16, Int);
                                     var var610: Int;
                                     var610 = var510 + var53 * var605.wid;
                                     if (var610 >= var605.fastSpots.length) {
@@ -851,8 +723,10 @@ class Tailor extends en.inter.Npc {
                     var632 = var145;
                     var var633: Int;
                     var633 = var158;
-                    var var65: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (var65(var128, var136) && var65(var145, var158)) {
+                    var var65: ((Int, Int) -> Bool) = (var15 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                    if (!(var65(var128, var136) && var65(var145, var158))) {
+                        var122 = false;
+                    } else {
                         var var637: Int;
                         var637 = var158 - var136;
                         var var638: Int;
@@ -863,7 +737,7 @@ class Tailor extends en.inter.Npc {
                         var642 = (var638 < 0 ? -var638 : var638);
                         var var643: Bool;
                         var643 = var640 > var642;
-                        if (var640 > var642) {
+                        if (var643) {
                             var630 = var136;
                             var631 = var128;
                             var632 = var158;
@@ -895,9 +769,7 @@ class Tailor extends en.inter.Npc {
                         var var658: Bool;
                         var658 = true;
                         if (var643) {
-                            var var661: Int;
-                            var661 = var632 + 1;
-                            for (var662 in var630...var661) {
+                            for (var662 in var630...(var632 + 1)) {
                                 if (!var65(var656, var662)) {
                                     var658 = false;
                                     break;
@@ -911,9 +783,7 @@ class Tailor extends en.inter.Npc {
                                 }
                             }
                         } else {
-                            var var671: Int;
-                            var671 = var632 + 1;
-                            for (var672 in var630...var671) {
+                            for (var672 in var630...(var632 + 1)) {
                                 if (!var65(var672, var656)) {
                                     var658 = false;
                                     break;
@@ -928,8 +798,6 @@ class Tailor extends en.inter.Npc {
                             }
                         }
                         var122 = var658;
-                    } else {
-                        var122 = false;
                     }
                 }
             }
@@ -949,28 +817,8 @@ class Tailor extends en.inter.Npc {
                     var var724: LevelMap;
                     var var726: Int;
                     var var727: Int;
-                    if (var687.hasColl(hCx2, var692)) {
-                        var hYr: Float;
-                        hYr = h.yr;
-                        var var712: LevelMap = (h._level == null ? null : h._level.map);
-                        var groundYr: Float;
-                        groundYr = var712.getGroundYr(h.cx, h.cy, h.xr, h.yr);
-                        if (hYr >= groundYr && h.dy == 0.0) {
-                            var744 = true;
-                        } else {
-                            if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
-                                if (h._level == null) {
-                                    var724 = null;
-                                } else {
-                                    var724 = h._level.map;
-                                }
-                                var726 = h.cx;
-                                var727 = h.cy;
-                                var744 = var726 >= 0 && var726 < var724.wid && var727 >= 0 && var727 < var724.hei && var724.collisions[var726 + var727 * var724.wid] & 512 != 0;
-                            } else {
-                                var744 = false;
-                            }
-                        }
+                    if ((var687.hasColl(hCx2, var692)) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
+                        var744 = true;
                     } else {
                         if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
                             if (h._level == null) {

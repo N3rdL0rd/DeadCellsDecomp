@@ -1565,25 +1565,29 @@ class DookuCastle extends BiomeDisp {
 
     public function addCustomParallaxElement(name: String, posX: Int, posY: Int, speedX: Float, speedY: Float): { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; } {
         var levelSlib: SpriteLib = this.level.slib;
-        if (name == null || 0 < 0 || !levelSlib.groups.exists(name) || (levelSlib.groups.get(name) : LibGroup).frames.length <= 0) {
+        var rtChooser:Int->Int = null;
+        var rtParent:Null<h2d.Object<Dynamic>> = null;
+        var rtFirst = 0;
+        if (name == null || rtFirst < 0 || !levelSlib.groups.exists(name) || (levelSlib.groups.get(name) : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + name;
         }
         var var34: LibGroup = (name == null ? levelSlib.currentGroup : levelSlib.groups.get(name));
-        var var21: Null<Int> = (null == null ? Std.random : null)(var34.frames.length);
+        var var21: Null<Int> = (rtChooser == null ? Std.random : rtChooser)(var34.frames.length);
+        var rtSmooth:Null<Bool> = null;
         if (var21 == null) {
             var21 = 0;
         }
         var sprite: HSprite = new HSprite(levelSlib, name, var21);
-        if (null != null) {
-            null.addChild(sprite);
+        if (rtParent != null) {
+            rtParent.addChild(sprite);
         }
         var spritePivot: SpritePivot = sprite.pivot;
         spritePivot.centerFactorX = 0.0;
         spritePivot.centerFactorY = 0.0;
         spritePivot.usingFactor = true;
         spritePivot.isUndefined = false;
-        if (null != null) {
-            sprite.smooth = null;
+        if (rtSmooth != null) {
+            sprite.smooth = rtSmooth;
         }
         sprite.posChanged = true;
         sprite.x = posX;

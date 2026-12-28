@@ -6581,10 +6581,11 @@ class Homunculus extends Entity {
                 if (e == null) {
                     var74 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var80: Float;
                     var80 = this.cx + this.xr - (e.cx + e.xr);
                     var var93: Float;
-                    var93 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var93 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     var74 = var80 * var80 + var93 * var93;
                 }
                 var5 = Math.sqrt(var74);
@@ -6607,10 +6608,11 @@ class Homunculus extends Entity {
                 if (e == null) {
                     var106 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var116: Float;
                     var116 = this.cx + this.xr - (e.cx + e.xr);
                     var var131: Float;
-                    var131 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var131 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                     var106 = var116 * var116 + var131 * var131;
                 }
                 var104 = Math.sqrt(var106);
@@ -6619,20 +6621,23 @@ class Homunculus extends Entity {
         }
         var var732: Bool;
         if (!var19) {
+            var var137:Bool = false;
+            var var20:Null<Int> = null;
+            var roundtripReceiver:Entity = this;
             var var26: Bool;
-            if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                var26 = false;
-            } else {
+            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var var24: LevelMap = (this._level == null ? null : this._level.map);
                 var eCx: Int;
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
                 var26 = var24.hasColl(eCx, eCy);
+            } else {
+                var26 = false;
             }
             var var166: Bool;
             if (var26) {
-                var166 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
+                var166 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
                 var var175: Int;
                 var175 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -6642,7 +6647,7 @@ class Homunculus extends Entity {
                 var197 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
                 var var210: Int;
                 var210 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
-                if (null != null) {
+                if (var20 != null) {
                     var var211: Int;
                     var211 = var175;
                     var var36: Int;
@@ -6651,47 +6656,21 @@ class Homunculus extends Entity {
                     var37 = var197;
                     var var38: Int;
                     var38 = var210;
-                    var var213: LevelMap = (this._level == null ? null : this._level.map);
+                    var var213: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var var29: LevelMap;
                     var var44: Bool;
-                    if (var175 >= 0 && var175 < var213.wid && var188 >= 0 && var188 < var213.hei) {
-                        if (var213.hasColl(var175, var188) && var213.collisions[var175 + var188 * var213.wid] & 4 == 0) {
-                            if (false) {
-                                if (this._level == null) {
-                                    var29 = null;
-                                } else {
-                                    var29 = this._level.map;
-                                }
-                                if (var175 >= 0 && var175 < var29.wid && var188 >= 0 && var188 < var29.hei) {
-                                    if (var29.collisions[var175 + var188 * var29.wid] & 8 != 0) {
-                                        if (var29.hasColl(var175, var188 + 1)) {
-                                            var44 = var175 >= 0 && var175 < var29.wid && var188 - 1 >= 0 && var188 - 1 < var29.hei && var29.collisions[var175 + (var188 - 1) * var29.wid] & 512 != 0;
-                                        } else {
-                                            var44 = true;
-                                        }
-                                    } else {
-                                        var44 = false;
-                                    }
-                                } else {
-                                    var44 = false;
-                                }
-                            } else {
-                                var44 = false;
-                            }
-                        } else {
-                            var44 = true;
-                        }
-                    } else {
-                        if (false) {
-                            if (this._level == null) {
+                    if (!(var175 >= 0 && var175 < var213.wid && var188 >= 0 && var188 < var213.hei) || var213.hasColl(var175, var188) && var213.collisions[var175 + var188 * var213.wid] & 4 == 0) {
+                        if (var137) {
+                            if ((this : Entity)._level == null) {
                                 var29 = null;
                             } else {
-                                var29 = this._level.map;
+                                var29 = (this : Entity)._level.map;
                             }
                             if (var175 >= 0 && var175 < var29.wid && var188 >= 0 && var188 < var29.hei) {
                                 if (var29.collisions[var175 + var188 * var29.wid] & 8 != 0) {
                                     if (var29.hasColl(var175, var188 + 1)) {
-                                        var44 = var175 >= 0 && var175 < var29.wid && var188 - 1 >= 0 && var188 - 1 < var29.hei && var29.collisions[var175 + (var188 - 1) * var29.wid] & 512 != 0;
+                                        var roundtripIndex = var188 - 1;
+                                        var44 = var175 >= 0 && var175 < var29.wid && roundtripIndex >= 0 && roundtripIndex < var29.hei && var29.collisions[var175 + (roundtripIndex) * var29.wid] & 512 != 0;
                                     } else {
                                         var44 = true;
                                     }
@@ -6704,12 +6683,14 @@ class Homunculus extends Entity {
                         } else {
                             var44 = false;
                         }
+                    } else {
+                        var44 = true;
                     }
                     var var47: Bool;
                     if (!var44) {
-                        var var299: LevelMap = (this._level == null ? null : this._level.map);
+                        var var299: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var301: Int;
-                        var301 = cast(null, Int);
+                        var301 = cast(var20, Int);
                         var var304: Int;
                         var304 = var175 + var188 * var299.wid;
                         if (var304 >= var299.fastSpots.length) {
@@ -6724,47 +6705,21 @@ class Homunculus extends Entity {
                     }
                     var var425: Bool;
                     if (var47) {
-                        var var315: LevelMap = (this._level == null ? null : this._level.map);
+                        var var315: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var42: LevelMap;
                         var var50: Bool;
-                        if (var197 >= 0 && var197 < var315.wid && var210 >= 0 && var210 < var315.hei) {
-                            if (var315.hasColl(var197, var210) && var315.collisions[var197 + var210 * var315.wid] & 4 == 0) {
-                                if (false) {
-                                    if (this._level == null) {
-                                        var42 = null;
-                                    } else {
-                                        var42 = this._level.map;
-                                    }
-                                    if (var197 >= 0 && var197 < var42.wid && var210 >= 0 && var210 < var42.hei) {
-                                        if (var42.collisions[var197 + var210 * var42.wid] & 8 != 0) {
-                                            if (var42.hasColl(var197, var210 + 1)) {
-                                                var50 = var197 >= 0 && var197 < var42.wid && var210 - 1 >= 0 && var210 - 1 < var42.hei && var42.collisions[var197 + (var210 - 1) * var42.wid] & 512 != 0;
-                                            } else {
-                                                var50 = true;
-                                            }
-                                        } else {
-                                            var50 = false;
-                                        }
-                                    } else {
-                                        var50 = false;
-                                    }
-                                } else {
-                                    var50 = false;
-                                }
-                            } else {
-                                var50 = true;
-                            }
-                        } else {
-                            if (false) {
-                                if (this._level == null) {
+                        if (!(var197 >= 0 && var197 < var315.wid && var210 >= 0 && var210 < var315.hei) || var315.hasColl(var197, var210) && var315.collisions[var197 + var210 * var315.wid] & 4 == 0) {
+                            if (var137) {
+                                if ((this : Entity)._level == null) {
                                     var42 = null;
                                 } else {
-                                    var42 = this._level.map;
+                                    var42 = (this : Entity)._level.map;
                                 }
                                 if (var197 >= 0 && var197 < var42.wid && var210 >= 0 && var210 < var42.hei) {
                                     if (var42.collisions[var197 + var210 * var42.wid] & 8 != 0) {
                                         if (var42.hasColl(var197, var210 + 1)) {
-                                            var50 = var197 >= 0 && var197 < var42.wid && var210 - 1 >= 0 && var210 - 1 < var42.hei && var42.collisions[var197 + (var210 - 1) * var42.wid] & 512 != 0;
+                                            var roundtripIndex = var210 - 1;
+                                            var50 = var197 >= 0 && var197 < var42.wid && roundtripIndex >= 0 && roundtripIndex < var42.hei && var42.collisions[var197 + (roundtripIndex) * var42.wid] & 512 != 0;
                                         } else {
                                             var50 = true;
                                         }
@@ -6777,12 +6732,14 @@ class Homunculus extends Entity {
                             } else {
                                 var50 = false;
                             }
+                        } else {
+                            var50 = true;
                         }
                         var var51: Bool;
                         if (!var50) {
-                            var var406: LevelMap = (this._level == null ? null : this._level.map);
+                            var var406: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var var408: Int;
-                            var408 = cast(null, Int);
+                            var408 = cast(var20, Int);
                             var var411: Int;
                             var411 = var197 + var210 * var406.wid;
                             if (var411 >= var406.fastSpots.length) {
@@ -6812,7 +6769,7 @@ class Homunculus extends Entity {
                         var433 = (var429 < 0 ? -var429 : var429);
                         var var434: Bool;
                         var434 = var431 > var433;
-                        if (var431 > var433) {
+                        if (var434) {
                             var211 = var188;
                             var36 = var175;
                             var37 = var210;
@@ -6844,64 +6801,22 @@ class Homunculus extends Entity {
                         var var445: Bool;
                         var445 = true;
                         if (var434) {
-                            var var58: Int;
-                            var58 = var37 + 1;
-                            for (var446 in var211...var58) {
-                                var var448: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var446 in var211...(var37 + 1)) {
+                                var var448: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var481: LevelMap;
                                 var var64: Bool;
-                                if (var55 >= 0 && var55 < var448.wid && var446 >= 0 && var446 < var448.hei) {
-                                    var var467: Bool;
-                                    if (var55 >= 0 && var55 < var448.wid && var446 >= 0 && var446 < var448.hei) {
-                                        var wid2: Int;
-                                        wid2 = var448.wid;
-                                        var467 = var448.collisions[var55 + var446 * var448.wid] & 1 != 0;
-                                    } else {
-                                        var467 = true;
-                                    }
-                                    if (var467) {
-                                        var wid3: Int;
-                                        wid3 = var448.wid;
-                                        if (var448.collisions[var55 + var446 * var448.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var481 = null;
-                                                } else {
-                                                    var481 = this._level.map;
-                                                }
-                                                if (var55 >= 0 && var55 < var481.wid && var446 >= 0 && var446 < var481.hei) {
-                                                    if (var481.collisions[var55 + var446 * var481.wid] & 8 != 0) {
-                                                        if (var481.hasColl(var55, var446 + 1)) {
-                                                            var64 = var55 >= 0 && var55 < var481.wid && var446 - 1 >= 0 && var446 - 1 < var481.hei && var481.collisions[var55 + (var446 - 1) * var481.wid] & 512 != 0;
-                                                        } else {
-                                                            var64 = true;
-                                                        }
-                                                    } else {
-                                                        var64 = false;
-                                                    }
-                                                } else {
-                                                    var64 = false;
-                                                }
-                                            } else {
-                                                var64 = false;
-                                            }
-                                        } else {
-                                            var64 = true;
-                                        }
-                                    } else {
-                                        var64 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var55 >= 0 && var55 < var448.wid && var446 >= 0 && var446 < var448.hei) || (var55 >= 0 && var55 < var448.wid && var446 >= 0 && var446 < var448.hei ? var448.collisions[var55 + var446 * var448.wid] & 1 != 0 : true) && var448.collisions[var55 + var446 * var448.wid] & 4 == 0) {
+                                    if (var137) {
+                                        if (roundtripReceiver._level == null) {
                                             var481 = null;
                                         } else {
-                                            var481 = this._level.map;
+                                            var481 = roundtripReceiver._level.map;
                                         }
                                         if (var55 >= 0 && var55 < var481.wid && var446 >= 0 && var446 < var481.hei) {
                                             if (var481.collisions[var55 + var446 * var481.wid] & 8 != 0) {
                                                 if (var481.hasColl(var55, var446 + 1)) {
-                                                    var64 = var55 >= 0 && var55 < var481.wid && var446 - 1 >= 0 && var446 - 1 < var481.hei && var481.collisions[var55 + (var446 - 1) * var481.wid] & 512 != 0;
+                                                    var roundtripIndex = var446 - 1;
+                                                    var64 = var55 >= 0 && var55 < var481.wid && roundtripIndex >= 0 && roundtripIndex < var481.hei && var481.collisions[var55 + (roundtripIndex) * var481.wid] & 512 != 0;
                                                 } else {
                                                     var64 = true;
                                                 }
@@ -6914,14 +6829,14 @@ class Homunculus extends Entity {
                                     } else {
                                         var64 = false;
                                     }
+                                } else {
+                                    var64 = true;
                                 }
                                 var var66: Bool;
                                 if (!var64) {
-                                    var var535: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var535: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var537: Int;
-                                    var537 = cast(null, Int);
-                                    var wid4: Int;
-                                    wid4 = var535.wid;
+                                    var537 = cast(var20, Int);
                                     var var540: Int;
                                     var540 = var55 + var446 * var535.wid;
                                     if (var540 >= var535.fastSpots.length) {
@@ -6947,64 +6862,22 @@ class Homunculus extends Entity {
                                 }
                             }
                         } else {
-                            var var561: Int;
-                            var561 = var37 + 1;
-                            for (var562 in var211...var561) {
-                                var var564: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var562 in var211...(var37 + 1)) {
+                                var var564: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var600: LevelMap;
                                 var var655: Bool;
-                                if (var562 >= 0 && var562 < var564.wid && var55 >= 0 && var55 < var564.hei) {
-                                    var var586: Bool;
-                                    if (var562 >= 0 && var562 < var564.wid && var55 >= 0 && var55 < var564.hei) {
-                                        var wid5: Int;
-                                        wid5 = var564.wid;
-                                        var586 = var564.collisions[var562 + var55 * var564.wid] & 1 != 0;
-                                    } else {
-                                        var586 = true;
-                                    }
-                                    if (var586) {
-                                        var wid6: Int;
-                                        wid6 = var564.wid;
-                                        if (var564.collisions[var562 + var55 * var564.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var600 = null;
-                                                } else {
-                                                    var600 = this._level.map;
-                                                }
-                                                if (var562 >= 0 && var562 < var600.wid && var55 >= 0 && var55 < var600.hei) {
-                                                    if (var600.collisions[var562 + var55 * var600.wid] & 8 != 0) {
-                                                        if (var600.hasColl(var562, var55 + 1)) {
-                                                            var655 = var562 >= 0 && var562 < var600.wid && var55 - 1 >= 0 && var55 - 1 < var600.hei && var600.collisions[var562 + (var55 - 1) * var600.wid] & 512 != 0;
-                                                        } else {
-                                                            var655 = true;
-                                                        }
-                                                    } else {
-                                                        var655 = false;
-                                                    }
-                                                } else {
-                                                    var655 = false;
-                                                }
-                                            } else {
-                                                var655 = false;
-                                            }
-                                        } else {
-                                            var655 = true;
-                                        }
-                                    } else {
-                                        var655 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var562 >= 0 && var562 < var564.wid && var55 >= 0 && var55 < var564.hei) || (var562 >= 0 && var562 < var564.wid && var55 >= 0 && var55 < var564.hei ? var564.collisions[var562 + var55 * var564.wid] & 1 != 0 : true) && var564.collisions[var562 + var55 * var564.wid] & 4 == 0) {
+                                    if (var137) {
+                                        if (roundtripReceiver._level == null) {
                                             var600 = null;
                                         } else {
-                                            var600 = this._level.map;
+                                            var600 = roundtripReceiver._level.map;
                                         }
                                         if (var562 >= 0 && var562 < var600.wid && var55 >= 0 && var55 < var600.hei) {
                                             if (var600.collisions[var562 + var55 * var600.wid] & 8 != 0) {
                                                 if (var600.hasColl(var562, var55 + 1)) {
-                                                    var655 = var562 >= 0 && var562 < var600.wid && var55 - 1 >= 0 && var55 - 1 < var600.hei && var600.collisions[var562 + (var55 - 1) * var600.wid] & 512 != 0;
+                                                    var roundtripIndex = var55 - 1;
+                                                    var655 = var562 >= 0 && var562 < var600.wid && roundtripIndex >= 0 && roundtripIndex < var600.hei && var600.collisions[var562 + (roundtripIndex) * var600.wid] & 512 != 0;
                                                 } else {
                                                     var655 = true;
                                                 }
@@ -7017,14 +6890,14 @@ class Homunculus extends Entity {
                                     } else {
                                         var655 = false;
                                     }
+                                } else {
+                                    var655 = true;
                                 }
                                 var var665: Bool;
                                 if (!var655) {
-                                    var var657: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var657: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var659: Int;
-                                    var659 = cast(null, Int);
-                                    var wid7: Int;
-                                    wid7 = var657.wid;
+                                    var659 = cast(var20, Int);
                                     var var662: Int;
                                     var662 = var562 + var55 * var657.wid;
                                     if (var662 >= var657.fastSpots.length) {
@@ -7061,8 +6934,10 @@ class Homunculus extends Entity {
                     var684 = var197;
                     var var685: Int;
                     var685 = var210;
-                    var var67: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (var67(var175, var188) && var67(var197, var210)) {
+                    var var67: ((Int, Int) -> Bool) = (var137 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                    if (!(var67(var175, var188) && var67(var197, var210))) {
+                        var166 = false;
+                    } else {
                         var var689: Int;
                         var689 = var210 - var188;
                         var var690: Int;
@@ -7073,7 +6948,7 @@ class Homunculus extends Entity {
                         var694 = (var690 < 0 ? -var690 : var690);
                         var var695: Bool;
                         var695 = var692 > var694;
-                        if (var692 > var694) {
+                        if (var695) {
                             var682 = var188;
                             var683 = var175;
                             var684 = var210;
@@ -7105,9 +6980,7 @@ class Homunculus extends Entity {
                         var var710: Bool;
                         var710 = true;
                         if (var695) {
-                            var var713: Int;
-                            var713 = var684 + 1;
-                            for (var714 in var682...var713) {
+                            for (var714 in var682...(var684 + 1)) {
                                 if (!var67(var708, var714)) {
                                     var710 = false;
                                     break;
@@ -7121,9 +6994,7 @@ class Homunculus extends Entity {
                                 }
                             }
                         } else {
-                            var var723: Int;
-                            var723 = var684 + 1;
-                            for (var724 in var682...var723) {
+                            for (var724 in var682...(var684 + 1)) {
                                 if (!var67(var724, var708)) {
                                     var710 = false;
                                     break;
@@ -7138,8 +7009,6 @@ class Homunculus extends Entity {
                             }
                         }
                         var166 = var710;
-                    } else {
-                        var166 = false;
                     }
                 }
             }

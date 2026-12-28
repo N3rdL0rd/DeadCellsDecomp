@@ -59,16 +59,19 @@ class GroundPart extends Entity {
         super.set_easeSpritePos(true);
         super.initSprite(Assets.gameElements, (this.isWood ? "woodPart" : "groundPart"), 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         var spr2: HSprite = this.spr;
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var groupName2: String = spr2.groupName;
-            var var17: ((Int) -> Int) = (null == null ? Std.random : null);
+        var chooseFrame:Int->Int = null;
+            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+            var overrideLib:SpriteLib = null;
+                var groupName2: String = spr2.groupName;
+            var var17: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
             var lib2: SpriteLib = spr2.lib;
-            if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
+            var firstFrame:Int = 0;
+                if (groupName2 == null || firstFrame < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= firstFrame) {
                 throw "Unknown group " + groupName2;
             }
             var var57: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var62: Int = (var17 == null ? Std.random : var17)(var57.frames.length);
-                        spr2.set(null, groupName2, var62);
+                        spr2.set(overrideLib, groupName2, var62);
         }
     }
 
@@ -216,33 +219,8 @@ class GroundPart extends Entity {
                 var var69: LevelMap;
                 var var71: Int;
                 var var72: Int;
-                if (var41.hasColl(cx2, var44)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var13: LevelMap;
-                    if (this._level == null) {
-                        var13 = null;
-                    } else {
-                        var13 = this._level.map;
-                    }
-                    var groundYr: Float;
-                    groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var21 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var69 = null;
-                            } else {
-                                var69 = this._level.map;
-                            }
-                            var71 = this.cx;
-                            var72 = this.cy;
-                            var21 = var71 >= 0 && var71 < var69.wid && var72 >= 0 && var72 < var69.hei && var69.collisions[var71 + var72 * var69.wid] & 512 != 0;
-                        } else {
-                            var21 = false;
-                        }
-                    }
+                if ((var41.hasColl(cx2, var44)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var21 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -264,8 +242,8 @@ class GroundPart extends Entity {
             var21 = false;
         }
         if (var21 && !this.cd.fastCheck.exists(132120576) && !this.cd._hasSetF(406847488, 0.3 * this.cd.baseFps, false)) {
-            var var122: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
-            this.sprScaleX = this.sprScaleY = var122 * 0.97;
+            var rtMotionSelf = this;
+            rtMotionSelf.sprScaleX = rtMotionSelf.sprScaleY = (rtMotionSelf.sprScaleX + rtMotionSelf.sprScaleY) * 0.5 * 0.97;
             if ((this.sprScaleX + this.sprScaleY) * 0.5 <= 0.1) {
                 this.destroy();
             }

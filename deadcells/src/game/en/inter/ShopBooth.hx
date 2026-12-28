@@ -85,30 +85,24 @@ class ShopBooth extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var61: Bool;
-        var var4: Null<Int>;
-        var var5: Entity;
         var var13: Bool;
         if (super.canBeActivated(by) && this.item != null) {
-            var61 = false;
-            var4 = null;
-            var5 = by;
-            if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
-                var13 = false;
-            } else {
+            var var61: Bool = false;
+            var var4: Null<Int> = null;
+            var var5: Entity = by;
+            if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
                 var var9: LevelMap = (by._level == null ? null : by._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
                 var13 = var9.hasColl(cx2, cy2);
+            } else {
+                var13 = false;
             }
-        } else {
-            return false;
-        }
         if (var13) {
-            if (!by.sightCheckCase(this.cx - 1, this.cy, false, null)) {
-                return by.sightCheckCase(this.cx + 1, this.cy, false, null);
+            if (!by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>))) {
+                return by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
             }
             return true;
         }
@@ -124,34 +118,7 @@ class ShopBooth extends en.Interactive {
             var var128: LevelMap = (by._level == null ? null : by._level.map);
             var var16: LevelMap;
             var var37: Bool;
-            if (var94 >= 0 && var94 < var128.wid && var105 >= 0 && var105 < var128.hei) {
-                if (var128.hasColl(var94, var105) && var128.collisions[var94 + var105 * var128.wid] & 4 == 0) {
-                    if (var61) {
-                        if (by._level == null) {
-                            var16 = null;
-                        } else {
-                            var16 = by._level.map;
-                        }
-                        if (var94 >= 0 && var94 < var16.wid && var105 >= 0 && var105 < var16.hei) {
-                            if (var16.collisions[var94 + var105 * var16.wid] & 8 != 0) {
-                                if (var16.hasColl(var94, var105 + 1)) {
-                                    var37 = var94 >= 0 && var94 < var16.wid && var105 - 1 >= 0 && var105 - 1 < var16.hei && var16.collisions[var94 + (var105 - 1) * var16.wid] & 512 != 0;
-                                } else {
-                                    var37 = true;
-                                }
-                            } else {
-                                var37 = false;
-                            }
-                        } else {
-                            var37 = false;
-                        }
-                    } else {
-                        var37 = false;
-                    }
-                } else {
-                    var37 = true;
-                }
-            } else {
+            if (!(var94 >= 0 && var94 < var128.wid && var105 >= 0 && var105 < var128.hei) || var128.hasColl(var94, var105) && var128.collisions[var94 + var105 * var128.wid] & 4 == 0) {
                 if (var61) {
                     if (by._level == null) {
                         var16 = null;
@@ -161,7 +128,8 @@ class ShopBooth extends en.Interactive {
                     if (var94 >= 0 && var94 < var16.wid && var105 >= 0 && var105 < var16.hei) {
                         if (var16.collisions[var94 + var105 * var16.wid] & 8 != 0) {
                             if (var16.hasColl(var94, var105 + 1)) {
-                                var37 = var94 >= 0 && var94 < var16.wid && var105 - 1 >= 0 && var105 - 1 < var16.hei && var16.collisions[var94 + (var105 - 1) * var16.wid] & 512 != 0;
+                                var rtIndex = var105 - 1;
+                                var37 = var94 >= 0 && var94 < var16.wid && rtIndex >= 0 && rtIndex < var16.hei && var16.collisions[var94 + (rtIndex) * var16.wid] & 512 != 0;
                             } else {
                                 var37 = true;
                             }
@@ -174,6 +142,8 @@ class ShopBooth extends en.Interactive {
                 } else {
                     var37 = false;
                 }
+            } else {
+                var37 = true;
             }
             var var40: Bool;
             if (!var37) {
@@ -197,34 +167,7 @@ class ShopBooth extends en.Interactive {
                 var var230: LevelMap = (by._level == null ? null : by._level.map);
                 var var35: LevelMap;
                 var var43: Bool;
-                if (var114 >= 0 && var114 < var230.wid && var125 >= 0 && var125 < var230.hei) {
-                    if (var230.hasColl(var114, var125) && var230.collisions[var114 + var125 * var230.wid] & 4 == 0) {
-                        if (var61) {
-                            if (by._level == null) {
-                                var35 = null;
-                            } else {
-                                var35 = by._level.map;
-                            }
-                            if (var114 >= 0 && var114 < var35.wid && var125 >= 0 && var125 < var35.hei) {
-                                if (var35.collisions[var114 + var125 * var35.wid] & 8 != 0) {
-                                    if (var35.hasColl(var114, var125 + 1)) {
-                                        var43 = var114 >= 0 && var114 < var35.wid && var125 - 1 >= 0 && var125 - 1 < var35.hei && var35.collisions[var114 + (var125 - 1) * var35.wid] & 512 != 0;
-                                    } else {
-                                        var43 = true;
-                                    }
-                                } else {
-                                    var43 = false;
-                                }
-                            } else {
-                                var43 = false;
-                            }
-                        } else {
-                            var43 = false;
-                        }
-                    } else {
-                        var43 = true;
-                    }
-                } else {
+                if (!(var114 >= 0 && var114 < var230.wid && var125 >= 0 && var125 < var230.hei) || var230.hasColl(var114, var125) && var230.collisions[var114 + var125 * var230.wid] & 4 == 0) {
                     if (var61) {
                         if (by._level == null) {
                             var35 = null;
@@ -234,7 +177,8 @@ class ShopBooth extends en.Interactive {
                         if (var114 >= 0 && var114 < var35.wid && var125 >= 0 && var125 < var35.hei) {
                             if (var35.collisions[var114 + var125 * var35.wid] & 8 != 0) {
                                 if (var35.hasColl(var114, var125 + 1)) {
-                                    var43 = var114 >= 0 && var114 < var35.wid && var125 - 1 >= 0 && var125 - 1 < var35.hei && var35.collisions[var114 + (var125 - 1) * var35.wid] & 512 != 0;
+                                    var rtIndex = var125 - 1;
+                                    var43 = var114 >= 0 && var114 < var35.wid && rtIndex >= 0 && rtIndex < var35.hei && var35.collisions[var114 + (rtIndex) * var35.wid] & 512 != 0;
                                 } else {
                                     var43 = true;
                                 }
@@ -247,6 +191,8 @@ class ShopBooth extends en.Interactive {
                     } else {
                         var43 = false;
                     }
+                } else {
+                    var43 = true;
                 }
                 var var44: Bool;
                 if (!var43) {
@@ -277,7 +223,7 @@ class ShopBooth extends en.Interactive {
             var var346: Int = (var343 < 0 ? -var343 : var343);
             var var348: Int = (var344 < 0 ? -var344 : var344);
             var var349: Bool = var346 > var348;
-            if (var346 > var348) {
+            if (var349) {
                 var126 = var105;
                 var29 = var94;
                 var30 = var125;
@@ -303,53 +249,11 @@ class ShopBooth extends en.Interactive {
             var var360: Bool = true;
             if (var349) {
                 var var51: Int;
-                var51 = var30 + 1;
-                for (var361 in var126...var51) {
+                for (var361 in var126...(var30 + 1)) {
                     var var363: LevelMap = (var5._level == null ? null : var5._level.map);
                     var var396: LevelMap;
                     var var57: Bool;
-                    if (var48 >= 0 && var48 < var363.wid && var361 >= 0 && var361 < var363.hei) {
-                        var var382: Bool;
-                        if (var48 >= 0 && var48 < var363.wid && var361 >= 0 && var361 < var363.hei) {
-                            var wid2: Int;
-                            wid2 = var363.wid;
-                            var382 = var363.collisions[var48 + var361 * var363.wid] & 1 != 0;
-                        } else {
-                            var382 = true;
-                        }
-                        if (var382) {
-                            var wid3: Int;
-                            wid3 = var363.wid;
-                            if (var363.collisions[var48 + var361 * var363.wid] & 4 == 0) {
-                                if (var61) {
-                                    if (var5._level == null) {
-                                        var396 = null;
-                                    } else {
-                                        var396 = var5._level.map;
-                                    }
-                                    if (var48 >= 0 && var48 < var396.wid && var361 >= 0 && var361 < var396.hei) {
-                                        if (var396.collisions[var48 + var361 * var396.wid] & 8 != 0) {
-                                            if (var396.hasColl(var48, var361 + 1)) {
-                                                var57 = var48 >= 0 && var48 < var396.wid && var361 - 1 >= 0 && var361 - 1 < var396.hei && var396.collisions[var48 + (var361 - 1) * var396.wid] & 512 != 0;
-                                            } else {
-                                                var57 = true;
-                                            }
-                                        } else {
-                                            var57 = false;
-                                        }
-                                    } else {
-                                        var57 = false;
-                                    }
-                                } else {
-                                    var57 = false;
-                                }
-                            } else {
-                                var57 = true;
-                            }
-                        } else {
-                            var57 = true;
-                        }
-                    } else {
+                    if (!(var48 >= 0 && var48 < var363.wid && var361 >= 0 && var361 < var363.hei) || (var48 >= 0 && var48 < var363.wid && var361 >= 0 && var361 < var363.hei ? var363.collisions[var48 + var361 * var363.wid] & 1 != 0 : true) && var363.collisions[var48 + var361 * var363.wid] & 4 == 0) {
                         if (var61) {
                             if (var5._level == null) {
                                 var396 = null;
@@ -359,7 +263,8 @@ class ShopBooth extends en.Interactive {
                             if (var48 >= 0 && var48 < var396.wid && var361 >= 0 && var361 < var396.hei) {
                                 if (var396.collisions[var48 + var361 * var396.wid] & 8 != 0) {
                                     if (var396.hasColl(var48, var361 + 1)) {
-                                        var57 = var48 >= 0 && var48 < var396.wid && var361 - 1 >= 0 && var361 - 1 < var396.hei && var396.collisions[var48 + (var361 - 1) * var396.wid] & 512 != 0;
+                                        var rtIndex = var361 - 1;
+                                        var57 = var48 >= 0 && var48 < var396.wid && rtIndex >= 0 && rtIndex < var396.hei && var396.collisions[var48 + (rtIndex) * var396.wid] & 512 != 0;
                                     } else {
                                         var57 = true;
                                     }
@@ -372,6 +277,8 @@ class ShopBooth extends en.Interactive {
                         } else {
                             var57 = false;
                         }
+                    } else {
+                        var57 = true;
                     }
                     var var59: Bool;
                     if (!var57) {
@@ -379,7 +286,6 @@ class ShopBooth extends en.Interactive {
                         var var452: Int;
                         var452 = cast(var4, Int);
                         var wid4: Int;
-                        wid4 = var450.wid;
                         var var455: Int;
                         var455 = var48 + var361 * var450.wid;
                         if (var455 >= var450.fastSpots.length) {
@@ -406,53 +312,11 @@ class ShopBooth extends en.Interactive {
                 }
             } else {
                 var var476: Int;
-                var476 = var30 + 1;
-                for (var477 in var126...var476) {
+                for (var477 in var126...(var30 + 1)) {
                     var var479: LevelMap = (var5._level == null ? null : var5._level.map);
                     var var515: LevelMap;
                     var var570: Bool;
-                    if (var477 >= 0 && var477 < var479.wid && var48 >= 0 && var48 < var479.hei) {
-                        var var501: Bool;
-                        if (var477 >= 0 && var477 < var479.wid && var48 >= 0 && var48 < var479.hei) {
-                            var wid5: Int;
-                            wid5 = var479.wid;
-                            var501 = var479.collisions[var477 + var48 * var479.wid] & 1 != 0;
-                        } else {
-                            var501 = true;
-                        }
-                        if (var501) {
-                            var wid6: Int;
-                            wid6 = var479.wid;
-                            if (var479.collisions[var477 + var48 * var479.wid] & 4 == 0) {
-                                if (var61) {
-                                    if (var5._level == null) {
-                                        var515 = null;
-                                    } else {
-                                        var515 = var5._level.map;
-                                    }
-                                    if (var477 >= 0 && var477 < var515.wid && var48 >= 0 && var48 < var515.hei) {
-                                        if (var515.collisions[var477 + var48 * var515.wid] & 8 != 0) {
-                                            if (var515.hasColl(var477, var48 + 1)) {
-                                                var570 = var477 >= 0 && var477 < var515.wid && var48 - 1 >= 0 && var48 - 1 < var515.hei && var515.collisions[var477 + (var48 - 1) * var515.wid] & 512 != 0;
-                                            } else {
-                                                var570 = true;
-                                            }
-                                        } else {
-                                            var570 = false;
-                                        }
-                                    } else {
-                                        var570 = false;
-                                    }
-                                } else {
-                                    var570 = false;
-                                }
-                            } else {
-                                var570 = true;
-                            }
-                        } else {
-                            var570 = true;
-                        }
-                    } else {
+                    if (!(var477 >= 0 && var477 < var479.wid && var48 >= 0 && var48 < var479.hei) || (var477 >= 0 && var477 < var479.wid && var48 >= 0 && var48 < var479.hei ? var479.collisions[var477 + var48 * var479.wid] & 1 != 0 : true) && var479.collisions[var477 + var48 * var479.wid] & 4 == 0) {
                         if (var61) {
                             if (var5._level == null) {
                                 var515 = null;
@@ -462,7 +326,8 @@ class ShopBooth extends en.Interactive {
                             if (var477 >= 0 && var477 < var515.wid && var48 >= 0 && var48 < var515.hei) {
                                 if (var515.collisions[var477 + var48 * var515.wid] & 8 != 0) {
                                     if (var515.hasColl(var477, var48 + 1)) {
-                                        var570 = var477 >= 0 && var477 < var515.wid && var48 - 1 >= 0 && var48 - 1 < var515.hei && var515.collisions[var477 + (var48 - 1) * var515.wid] & 512 != 0;
+                                        var rtIndex = var48 - 1;
+                                        var570 = var477 >= 0 && var477 < var515.wid && rtIndex >= 0 && rtIndex < var515.hei && var515.collisions[var477 + (rtIndex) * var515.wid] & 512 != 0;
                                     } else {
                                         var570 = true;
                                     }
@@ -475,6 +340,8 @@ class ShopBooth extends en.Interactive {
                         } else {
                             var570 = false;
                         }
+                    } else {
+                        var570 = true;
                     }
                     var var580: Bool;
                     if (!var570) {
@@ -482,7 +349,6 @@ class ShopBooth extends en.Interactive {
                         var var574: Int;
                         var574 = cast(var4, Int);
                         var wid7: Int;
-                        wid7 = var572.wid;
                         var var577: Int;
                         var577 = var477 + var48 * var572.wid;
                         if (var577 >= var572.fastSpots.length) {
@@ -517,16 +383,16 @@ class ShopBooth extends en.Interactive {
         var var60: ((Int, Int) -> Bool) = (var61 ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
         var var605: Int;
         var var607: Int;
-        if (var60(var94, var105) && var60(var114, var125)) {
+        if (!(var60(var94, var105) && var60(var114, var125))) {
+            return false;
+        } else {
             var var604: Int = var125 - var105;
             var605 = var114 - var94;
             var607 = (var604 < 0 ? -var604 : var604);
-        } else {
-            return false;
         }
         var var609: Int = (var605 < 0 ? -var605 : var605);
         var var610: Bool = var607 > var609;
-        if (var607 > var609) {
+        if (var610) {
             var597 = var105;
             var598 = var94;
             var599 = var125;
@@ -549,8 +415,7 @@ class ShopBooth extends en.Interactive {
         var var624: Int = (var598 < var600 ? 1 : -1);
         var var625: Bool = true;
         if (var610) {
-            var var628: Int = var599 + 1;
-            for (var629 in var597...var628) {
+            for (var629 in var597...(var599 + 1)) {
                 if (!var60(var623, var629)) {
                     var625 = false;
                     break;
@@ -564,8 +429,7 @@ class ShopBooth extends en.Interactive {
                 }
             }
         } else {
-            var var638: Int = var599 + 1;
-            for (var639 in var597...var638) {
+            for (var639 in var597...(var599 + 1)) {
                 if (!var60(var639, var623)) {
                     var625 = false;
                     break;
@@ -580,6 +444,8 @@ class ShopBooth extends en.Interactive {
             }
         }
         return var625;
+        }
+        return false;
     }
 
     public override function onFocus(): Void {

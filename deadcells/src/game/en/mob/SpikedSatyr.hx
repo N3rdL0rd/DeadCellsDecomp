@@ -795,28 +795,8 @@ class SpikedSatyr extends en.Mob {
                     var var96: LevelMap;
                     var var98: Int;
                     var var99: Int;
-                    if (var69.hasColl(cx2, var72)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var12: LevelMap = (this._level == null ? null : this._level.map);
-                        var groundYr: Float;
-                        groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var22 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var96 = null;
-                                } else {
-                                    var96 = this._level.map;
-                                }
-                                var98 = this.cx;
-                                var99 = this.cy;
-                                var22 = var98 >= 0 && var98 < var96.wid && var99 >= 0 && var99 < var96.hei && var96.collisions[var98 + var99 * var96.wid] & 512 != 0;
-                            } else {
-                                var22 = false;
-                            }
-                        }
+                    if ((var69.hasColl(cx2, var72)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var22 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                             if (this._level == null) {

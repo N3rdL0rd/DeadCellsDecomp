@@ -18,26 +18,26 @@ class NunchuckPanIntro extends GameCinematic {
         this.cm.__beginNewQueue();
         this.cm.__add(() -> {
         var smallShroom2: en.mob.ThrowableMushroom.NunchuckThrowableMushroom = this.smallShroom;
-        this.heroWalkUntil(hero, (smallShroom2.cx + smallShroom2.xr) * 24.0 - hero.dir * 6 * 24, -1, 2.0, null);
+        this.heroWalkUntil(hero, (smallShroom2.cx + smallShroom2.xr) * 24.0 - hero.dir * 6 * 24, -1, (null : (Void -> Void)));
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "walk");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(hero);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 800, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("headPopStart", null, null).play("headPopLoop", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1000, null);
         this.cm.__add(() -> {
         var var5: Int;
@@ -61,14 +61,14 @@ class NunchuckPanIntro extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
         this.cm.__add(function(): Void {
         this.bigShroom.forceReveal();
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 1000, null);
         this.cm.__add(function() {
         var arg0BigShroom: en.mob.NunchuckPitcher = this.bigShroom;
@@ -76,18 +76,18 @@ class NunchuckPanIntro extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 0, "walk");
         this.cm.__add(function(): Void {
 
-    
+
         }, 300, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("headPopEnd", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 800, null);
         this.cm.__add(function(): Void {
         this.bigShroom.unlockAi();

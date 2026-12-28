@@ -53,7 +53,7 @@ class GiantStaff extends tool.Cooldown.Weapon {
             var owner3: en.Hero = this.owner;
             var owner2: en.Hero = this.owner;
             this.owner._level.fx.hitLines((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.owner.dir, 16777215, null);
-            super.playHitSfx(null, null, false, null, null);
+            super.playHitSfx(null, null);
             this.owner.recoil(a.dirSourceToTarget() * 7);
             this.shouldCrit = true;
             super.setCritFeedback((cast 1 : Float) * this.skills.length - 1.0);
@@ -88,32 +88,33 @@ class GiantStaff extends tool.Cooldown.Weapon {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.2 * super.get_cycle());
         this.owner._level.viewport.shakeS(0.15 * super.get_cycle(), 0.25 * super.get_cycle(), 0.15 * super.get_cycle());
-        var owner2: en.Hero = this.owner;
-        var var58: Float = (super.isLastCycle() ? 0.25 : 0.1) * this.owner.dir;
-        var var9: Float;
-        if (owner2.life > 0 && !owner2.destroyed) {
-            var var63: Int = (var58 > 0.0 ? 1 : -1);
-            var9 = 0.5 + (owner2.dx + owner2.bdx + (var58 < 0.0 ? -var58 : var58)) * 5.0;
-            var var72: Float;
-            if (owner2.get_pf() == null) {
-                var72 = 0.0;
-            } else {
-                var var76: Float;
-                var76 = owner2.cx + owner2.xr;
-                var var78: Int;
-                if (var63 == -1) {
-                    var78 = owner2.get_pf().left;
+        {
+            var owner2: en.Hero = this.owner;
+            var var58: Float = (super.isLastCycle() ? 0.25 : 0.1) * this.owner.dir;
+            if (owner2.life > 0 && !owner2.destroyed) {
+                var var63: Int = (var58 > 0.0 ? 1 : -1);
+                var var9: Float = 0.5 + (owner2.dx + owner2.bdx + (var58 < 0.0 ? -var58 : var58)) * 5.0;
+                var var72: Float;
+                if (owner2.get_pf() == null) {
+                    var72 = 0.0;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
-                    var78 = pf.left + pf.wid - 1 + 1;
+                    var var76: Float;
+                    var76 = owner2.cx + owner2.xr;
+                    var var78: Int;
+                    if (var63 == -1) {
+                        var78 = owner2.get_pf().left;
+                    } else {
+                        var pf: Platform;
+                        pf = owner2.get_pf();
+                        var78 = pf.left + pf.wid - 1 + 1;
+                    }
+                    var var85: Float;
+                    var85 = var76 - var78;
+                    var72 = (var85 < 0.0 ? -var85 : var85);
                 }
-                var var85: Float;
-                var85 = var76 - var78;
-                var72 = (var85 < 0.0 ? -var85 : var85);
-            }
-            if (var9 < var72) {
-                (cast owner2 : Entity).bump(var58, 0.0, true);
+                if (var9 < var72) {
+                    (cast owner2 : Entity).bump(var58, 0.0, true);
+                }
             }
         }
         if (super.get_cycle() == 2) {
@@ -130,27 +131,8 @@ class GiantStaff extends tool.Cooldown.Weapon {
                     var var129: LevelMap;
                     var var131: Int;
                     var var132: Int;
-                    if (var96.hasColl(cx2, var101)) {
-                        var yr2: Float;
-                        yr2 = owner3.yr;
-                        var var22: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                        var9 = var22.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
-                        if (yr2 >= var9 && owner3.dy == 0.0) {
-                            var28 = true;
-                        } else {
-                            if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                                if (owner3._level == null) {
-                                    var129 = null;
-                                } else {
-                                    var129 = owner3._level.map;
-                                }
-                                var131 = owner3.cx;
-                                var132 = owner3.cy;
-                                var28 = var131 >= 0 && var131 < var129.wid && var132 >= 0 && var132 < var129.hei && var129.collisions[var131 + var132 * var129.wid] & 512 != 0;
-                            } else {
-                                var28 = false;
-                            }
-                        }
+                    if ((var96.hasColl(cx2, var101)) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
+                        var28 = true;
                     } else {
                         if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
                             if (owner3._level == null) {
@@ -171,7 +153,7 @@ class GiantStaff extends tool.Cooldown.Weapon {
             } else {
                 var28 = false;
             }
-            if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, false, null)) {
+            if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, (null : Null<Int>))) {
                 var owner4: en.Hero;
                 owner4 = this.owner;
                 var owner5: en.Hero;

@@ -224,6 +224,8 @@ class BouncingStoneBullet extends en.Bullet {
         var parent2: Entity = this.parent;
         var baseInventItem2: tool.InventItem = this.baseInventItem;
         var propsPower: Dynamic = this.itemInf.props.power;
+        var var8: libs.Rand = null;
+        var var9: Bool = false;
         var var11: Float;
         if (propsPower == null) {
             var11 = 0.0;
@@ -234,66 +236,43 @@ class BouncingStoneBullet extends en.Bullet {
                     var11 = cast(propsPower, Float);
                 case TBool:
                     var11 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(var18):
-                    if (var18 != hl.types.ArrayBase) {
-                        if (var18 != String) {
-                            var11 = 0.0;
+                case TClass(Array):
+                    var var21: Array<Float>;
+                    var21 = propsPower;
+                    if (var21.length == 1) {
+                        if (var9 || Cdb.NO_RANDOM) {
+                            var11 = var21[0];
                         } else {
-                            var var33: String;
-                            if (propsPower == null) {
-                                var33 = null;
+                            var var60: Float = var21[0];
+                            var var25: Float;
+                            if (var8 == null) {
+                                var25 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var33 = Std.string(propsPower);
+                                var var70: Float = (var8.seed * 16807.0) % 2147483647.0;
+                                var8.seed = var70;
+                                var25 = 0.9 + ((Std.int(var70) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var11 = cast(Std.parseInt("0x" + var33.substr(1, 999)), Int);
+                            var var82: Float = var60 * var25;
+                            var11 = (Type.typeof(var21[0]) == Type.ValueType.TInt ? Std.int((var82 > 0.0 ? var82 + 0.5 : (var82 < 0.0 ? var82 - 0.5 : 0.0))) : var82);
                         }
                     } else {
-                        var var21: Array<Float>;
-                        var21 = propsPower;
-                        if (var21.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var var60: Float;
-                                var60 = var21[0];
-                                var var25: Float;
-                                if (null == null) {
-                                    var25 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var var70: Float;
-                                    var70 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var70;
-                                    var25 = 0.9 + ((Std.int(var70) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var var82: Float;
-                                var82 = var60 * var25;
-                                var var95: Float;
-                                if (Type.typeof(var21[0]) == Type.ValueType.TInt) {
-                                    var95 = Std.int((var82 > 0.0 ? var82 + 0.5 : (var82 < 0.0 ? var82 - 0.5 : 0.0)));
-                                } else {
-                                    var95 = var82;
-                                }
-                                var11 = var95;
-                            } else {
-                                var11 = var21[0];
-                            }
+                        if (var9) {
+                            var11 = (var21[0] + var21[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var11 = (var21[0] + var21[1]) * 0.5;
+                            if (var8 == null) {
+                                var var113: Float = var21[0];
+                                var var119: Float = var21[1];
+                                var11 = var113 + Math.random() * (var119 - var113);
                             } else {
-                                if (null == null) {
-                                    var var113: Float;
-                                    var113 = var21[0];
-                                    var11 = var113 + Math.random() * (var21[1] - var113);
-                                } else {
-                                    var var129: Float;
-                                    var129 = var21[0];
-                                    var var137: Float;
-                                    var137 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var137;
-                                    var11 = var129 + ((Std.int(var137) & 1073741823) : Int) % 10007 / 10007.0 * (var21[1] - var129);
-                                }
+                                var var129: Float = var21[0];
+                                var var137: Float = (var8.seed * 16807.0) % 2147483647.0;
+                                var8.seed = var137;
+                                var11 = var129 + ((Std.int(var137) & 1073741823) : Int) % 10007 / 10007.0 * (var21[1] - var129);
                             }
                         }
                     }
+                case TClass(String):
+                    var11 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                 default:
                     var11 = 0.0;
             }
@@ -301,7 +280,7 @@ class BouncingStoneBullet extends en.Bullet {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parent2, baseInventItem2, Std.int(var11 * (1.0 / (this.splitCount + 2))));
         atk.addTag(14);
         atk.addTag(7);
-        var ang: Float;
+        var ang: Float = 0.0;
         if (this.dir == 1) {
             if (isTop) {
                 ang = Math.PI * 1.8;
@@ -322,9 +301,47 @@ class BouncingStoneBullet extends en.Bullet {
         b.maxDist = 2399976.0;
         b.splitCount = this.splitCount + 1;
         var bCd: tool.Cooldown = b.cd;
-        bCd._setF(-1996488704, 0.5 * b.cd.baseFps, false);
+        var var205: Float = Math.ffloor(0.5 * b.cd.baseFps * 1000.0) / 1000.0;
+        var get2: tool.Cooldown.CdInst = bCd.fastCheck.get(-1996488704);
+        if (get2 == null || !(var205 < get2.frames) || !false) {
+            if (var205 <= 0.0 && get2 != null) {
+                if (get2 != null) {
+                    bCd.cdList.remove(get2);
+                    get2.frames = 0.0;
+                    bCd.fastCheck.remove(get2.k);
+                }
+            } else {
+                if (get2 != null) {
+                    get2.frames = var205;
+                } else {
+                    var cdInst: tool.Cooldown.CdInst;
+                    cdInst = new tool.Cooldown.CdInst(-1996488704, var205);
+                    bCd.fastCheck.set(-1996488704, cdInst);
+                    bCd.cdList.push(cdInst);
+                }
+            }
+        }
         var bCd2: tool.Cooldown = b.cd;
-        bCd2._setF(-1998585856, b.cd.baseFps, false);
+        var var228: Float = Math.ffloor(b.cd.baseFps * 1000.0) / 1000.0;
+        var get3: tool.Cooldown.CdInst = bCd2.fastCheck.get(-1998585856);
+        if (get3 == null || !(var228 < get3.frames) || !false) {
+            if (var228 <= 0.0 && get3 != null) {
+                if (get3 != null) {
+                    bCd2.cdList.remove(get3);
+                    get3.frames = 0.0;
+                    bCd2.fastCheck.remove(get3.k);
+                }
+            } else {
+                if (get3 != null) {
+                    get3.frames = var228;
+                } else {
+                    var cdInst2: tool.Cooldown.CdInst;
+                    cdInst2 = new tool.Cooldown.CdInst(-1998585856, var228);
+                    bCd2.fastCheck.set(-1998585856, cdInst2);
+                    bCd2.cdList.push(cdInst2);
+                }
+            }
+        }
         var var249: Float;
         if (this.spr != null) {
             var249 = this.spr.x;
@@ -338,7 +355,7 @@ class BouncingStoneBullet extends en.Bullet {
             var257 = (this.cy + this.yr) * 24.0;
         }
         b.initOrigin(var249, var257);
-        var bSpr: HSprite = b.spr;
+        var bSpr: libs.heaps.slib.HSprite = b.spr;
         var var267: Float = 1.0 / b.splitCount;
         bSpr.posChanged = true;
         bSpr.scaleX = var267;

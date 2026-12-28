@@ -1250,25 +1250,29 @@ class WiggleWhip extends tool.Cooldown.Weapon {
         var ownerController: tool.Controller.ControllerAccess = this.owner.controller;
         var var8: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks: Array<Int> = ownerController.getMovementSticks(null);
+        var rtAxis11_464 = 11;
+        var rtAxis13_464 = 13;
         var leftDeadZone2: Null<Float> = ownerController.leftDeadZone;
         var var75: Float;
-        if (!ownerController.manualLock && !ownerController.parent.isLocked && (ownerController.parent.exclusiveId == null || ownerController.parent.exclusiveId == ownerController.id) && !(Sys.time() < ownerController.parent.suspendTimer)) {
+        if (ownerController.manualLock || ownerController.parent.isLocked || (ownerController.parent.exclusiveId != null && ownerController.parent.exclusiveId != ownerController.id) || Sys.time() < ownerController.parent.suspendTimer) {
+            var75 = 0.0;
+        } else {
             var parent3: tool.Controller = ownerController.parent;
-            var var26: Int = parent3.get_bindings().primary[11];
+            var var26: Int = parent3.get_bindings().primary[rtAxis11_464];
             var var83: Bool;
-            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var26 >= 0) {
-                var83 = hxd.Key.isDown(var26);
-            } else {
+            if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var26 < 0) {
                 var83 = false;
+            } else {
+                var83 = hxd.Key.isDown(var26);
             }
             var var31: Bool;
             if (!var83) {
                 var var87: Int;
-                var87 = parent3.get_bindings().secondary[11];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var87 >= 0) {
-                    var31 = hxd.Key.isDown(var87);
-                } else {
+                var87 = parent3.get_bindings().secondary[rtAxis11_464];
+                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var87 < 0) {
                     var31 = false;
+                } else {
+                    var31 = hxd.Key.isDown(var87);
                 }
             } else {
                 var31 = true;
@@ -1276,36 +1280,36 @@ class WiggleWhip extends tool.Cooldown.Weapon {
             var var33: Bool;
             if (!var31) {
                 var var99: Int;
-                var99 = parent3.get_bindings().third[11];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var99 >= 0) {
-                    var33 = hxd.Key.isDown(var99);
-                } else {
+                var99 = parent3.get_bindings().third[rtAxis11_464];
+                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var99 < 0) {
                     var33 = false;
+                } else {
+                    var33 = hxd.Key.isDown(var99);
                 }
             } else {
                 var33 = true;
             }
-            if (!(!var33 && !parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11])) || parent3.padIsDown(parent3.get_bindings().padC[11])) {
+            if (!(!var33 && !parent3.padIsDown(parent3.get_bindings().padA[rtAxis11_464]) && !parent3.padIsDown(parent3.get_bindings().padB[rtAxis11_464])) || parent3.padIsDown(parent3.get_bindings().padC[rtAxis11_464])) {
                 var75 = -1.0 * var8;
             } else {
                 var parent2: tool.Controller;
                 parent2 = ownerController.parent;
                 var var138: Int;
-                var138 = parent2.get_bindings().primary[13];
+                var138 = parent2.get_bindings().primary[rtAxis13_464];
                 var var148: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var138 >= 0) {
-                    var148 = hxd.Key.isDown(var138);
-                } else {
+                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var138 < 0) {
                     var148 = false;
+                } else {
+                    var148 = hxd.Key.isDown(var138);
                 }
                 var var36: Bool;
                 if (!var148) {
                     var var152: Int;
-                    var152 = parent2.get_bindings().secondary[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var152 >= 0) {
-                        var36 = hxd.Key.isDown(var152);
-                    } else {
+                    var152 = parent2.get_bindings().secondary[rtAxis13_464];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var152 < 0) {
                         var36 = false;
+                    } else {
+                        var36 = hxd.Key.isDown(var152);
                     }
                 } else {
                     var36 = true;
@@ -1313,16 +1317,16 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 var var38: Bool;
                 if (!var36) {
                     var var164: Int;
-                    var164 = parent2.get_bindings().third[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var164 >= 0) {
-                        var38 = hxd.Key.isDown(var164);
-                    } else {
+                    var164 = parent2.get_bindings().third[rtAxis13_464];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var164 < 0) {
                         var38 = false;
+                    } else {
+                        var38 = hxd.Key.isDown(var164);
                     }
                 } else {
                     var38 = true;
                 }
-                if (!(!var38 && !parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13])) || parent2.padIsDown(parent2.get_bindings().padC[13])) {
+                if (!(!var38 && !parent2.padIsDown(parent2.get_bindings().padA[rtAxis13_464]) && !parent2.padIsDown(parent2.get_bindings().padB[rtAxis13_464])) || parent2.padIsDown(parent2.get_bindings().padC[rtAxis13_464])) {
                     var75 = 1.0 * var8;
                 } else {
                     if (ownerController.parent.gc == null) {
@@ -1345,18 +1349,8 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                             if (parentGc.device != null) {
                                 var var216: Int;
                                 var216 = GamePad.MAPPING[var206];
-                                var var225: Float;
-                                if (var216 > -1 && var216 < parentGc.device.values.length) {
-                                    var225 = parentGc.device.values[var216];
-                                } else {
-                                    var225 = 0.0;
-                                }
-                                var var230: Float;
-                                if (var212 < 0.0) {
-                                    var230 = parentGc.deadZone;
-                                } else {
-                                    var230 = var212;
-                                }
+                                var var225: Float = (var216 > -1 && var216 < parentGc.device.values.length ? parentGc.device.values[var216] : 0.0);
+                                var var230: Float = (var212 < 0.0 ? parentGc.deadZone : var212);
                                 var231 = (-var230 < var225 && var225 < var230 ? 0.0 : var225);
                             } else {
                                 var231 = 0.0;
@@ -1367,40 +1361,43 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     }
                 }
             }
-        } else {
-            var75 = 0.0;
         }
         if (var75 < 0.0) {
             var owner2: en.Hero = this.owner;
-            if (owner2.onDirChange != null && owner2.dir != -1) {
-                owner2.onDirChange(-1);
+            var rtBatchDir = -1;
+            if (owner2.onDirChange != null && owner2.dir != rtBatchDir) {
+                owner2.onDirChange(rtBatchDir);
             }
-            owner2.dir = -1;
+            owner2.dir = rtBatchDir;
         } else {
             var ownerController2: tool.Controller.ControllerAccess = this.owner.controller;
             var var246: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = ownerController2.getMovementSticks(null);
+            var rtAxis11_6052 = 11;
+            var rtAxis13_6052 = 13;
             var leftDeadZone3: Null<Float> = ownerController2.leftDeadZone;
             var var263: Float;
-            if (!ownerController2.manualLock && !ownerController2.parent.isLocked && (ownerController2.parent.exclusiveId == null || ownerController2.parent.exclusiveId == ownerController2.id) && !(Sys.time() < ownerController2.parent.suspendTimer)) {
+            if (ownerController2.manualLock || ownerController2.parent.isLocked || (ownerController2.parent.exclusiveId != null && ownerController2.parent.exclusiveId != ownerController2.id) || Sys.time() < ownerController2.parent.suspendTimer) {
+                var263 = 0.0;
+            } else {
                 var parent4: tool.Controller;
                 parent4 = ownerController2.parent;
                 var var267: Int;
-                var267 = parent4.get_bindings().primary[11];
+                var267 = parent4.get_bindings().primary[rtAxis11_6052];
                 var var277: Bool;
-                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var267 >= 0) {
-                    var277 = hxd.Key.isDown(var267);
-                } else {
+                if (parent4.mode & tool.Controller.ENABLE_KEY == 0 || var267 < 0) {
                     var277 = false;
+                } else {
+                    var277 = hxd.Key.isDown(var267);
                 }
                 var var291: Bool;
                 if (!var277) {
                     var var281: Int;
-                    var281 = parent4.get_bindings().secondary[11];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var281 >= 0) {
-                        var291 = hxd.Key.isDown(var281);
-                    } else {
+                    var281 = parent4.get_bindings().secondary[rtAxis11_6052];
+                    if (parent4.mode & tool.Controller.ENABLE_KEY == 0 || var281 < 0) {
                         var291 = false;
+                    } else {
+                        var291 = hxd.Key.isDown(var281);
                     }
                 } else {
                     var291 = true;
@@ -1408,36 +1405,36 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 var var305: Bool;
                 if (!var291) {
                     var var295: Int;
-                    var295 = parent4.get_bindings().third[11];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var295 >= 0) {
-                        var305 = hxd.Key.isDown(var295);
-                    } else {
+                    var295 = parent4.get_bindings().third[rtAxis11_6052];
+                    if (parent4.mode & tool.Controller.ENABLE_KEY == 0 || var295 < 0) {
                         var305 = false;
+                    } else {
+                        var305 = hxd.Key.isDown(var295);
                     }
                 } else {
                     var305 = true;
                 }
-                if (!(!var305 && !parent4.padIsDown(parent4.get_bindings().padA[11]) && !parent4.padIsDown(parent4.get_bindings().padB[11])) || parent4.padIsDown(parent4.get_bindings().padC[11])) {
+                if (!(!var305 && !parent4.padIsDown(parent4.get_bindings().padA[rtAxis11_6052]) && !parent4.padIsDown(parent4.get_bindings().padB[rtAxis11_6052])) || parent4.padIsDown(parent4.get_bindings().padC[rtAxis11_6052])) {
                     var263 = -1.0 * var246;
                 } else {
                     var parent5: tool.Controller;
                     parent5 = ownerController2.parent;
                     var var337: Int;
-                    var337 = parent5.get_bindings().primary[13];
+                    var337 = parent5.get_bindings().primary[rtAxis13_6052];
                     var var347: Bool;
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var337 >= 0) {
-                        var347 = hxd.Key.isDown(var337);
-                    } else {
+                    if (parent5.mode & tool.Controller.ENABLE_KEY == 0 || var337 < 0) {
                         var347 = false;
+                    } else {
+                        var347 = hxd.Key.isDown(var337);
                     }
                     var var360: Bool;
                     if (!var347) {
                         var var351: Int;
-                        var351 = parent5.get_bindings().secondary[13];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var351 >= 0) {
-                            var360 = hxd.Key.isDown(var351);
-                        } else {
+                        var351 = parent5.get_bindings().secondary[rtAxis13_6052];
+                        if (parent5.mode & tool.Controller.ENABLE_KEY == 0 || var351 < 0) {
                             var360 = false;
+                        } else {
+                            var360 = hxd.Key.isDown(var351);
                         }
                     } else {
                         var360 = true;
@@ -1445,16 +1442,16 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     var var374: Bool;
                     if (!var360) {
                         var var364: Int;
-                        var364 = parent5.get_bindings().third[13];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var364 >= 0) {
-                            var374 = hxd.Key.isDown(var364);
-                        } else {
+                        var364 = parent5.get_bindings().third[rtAxis13_6052];
+                        if (parent5.mode & tool.Controller.ENABLE_KEY == 0 || var364 < 0) {
                             var374 = false;
+                        } else {
+                            var374 = hxd.Key.isDown(var364);
                         }
                     } else {
                         var374 = true;
                     }
-                    if (!(!var374 && !parent5.padIsDown(parent5.get_bindings().padA[13]) && !parent5.padIsDown(parent5.get_bindings().padB[13])) || parent5.padIsDown(parent5.get_bindings().padC[13])) {
+                    if (!(!var374 && !parent5.padIsDown(parent5.get_bindings().padA[rtAxis13_6052]) && !parent5.padIsDown(parent5.get_bindings().padB[rtAxis13_6052])) || parent5.padIsDown(parent5.get_bindings().padC[rtAxis13_6052])) {
                         var263 = 1.0 * var246;
                     } else {
                         if (ownerController2.parent.gc == null) {
@@ -1477,18 +1474,8 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                 if (parentGc2.device != null) {
                                     var var424: Int;
                                     var424 = GamePad.MAPPING[var409];
-                                    var var434: Float;
-                                    if (var424 > -1 && var424 < parentGc2.device.values.length) {
-                                        var434 = parentGc2.device.values[var424];
-                                    } else {
-                                        var434 = 0.0;
-                                    }
-                                    var var439: Float;
-                                    if (var416 < 0.0) {
-                                        var439 = parentGc2.deadZone;
-                                    } else {
-                                        var439 = var416;
-                                    }
+                                    var var434: Float = (var424 > -1 && var424 < parentGc2.device.values.length ? parentGc2.device.values[var424] : 0.0);
+                                    var var439: Float = (var416 < 0.0 ? parentGc2.deadZone : var416);
                                     var441 = (-var439 < var434 && var434 < var439 ? 0.0 : var434);
                                 } else {
                                     var441 = 0.0;
@@ -1499,16 +1486,15 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                         }
                     }
                 }
-            } else {
-                var263 = 0.0;
             }
             if (var263 > 0.0) {
                 var owner3: en.Hero;
                 owner3 = this.owner;
-                if (owner3.onDirChange != null && owner3.dir != 1) {
-                    owner3.onDirChange(1);
+                var rtBatchDir = 1;
+                if (owner3.onDirChange != null && owner3.dir != rtBatchDir) {
+                    owner3.onDirChange(rtBatchDir);
                 }
-                owner3.dir = 1;
+                owner3.dir = rtBatchDir;
             }
         }
     }

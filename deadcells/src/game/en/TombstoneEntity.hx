@@ -98,33 +98,8 @@ class TombstoneEntity extends Entity {
                     var var64: LevelMap;
                     var var66: Int;
                     var var67: Int;
-                    if (var37.hasColl(cx2, var40)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var13: LevelMap;
-                        if (this._level == null) {
-                            var13 = null;
-                        } else {
-                            var13 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var23 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var64 = null;
-                                } else {
-                                    var64 = this._level.map;
-                                }
-                                var66 = this.cx;
-                                var67 = this.cy;
-                                var23 = var66 >= 0 && var66 < var64.wid && var67 >= 0 && var67 < var64.hei && var64.collisions[var66 + var67 * var64.wid] & 512 != 0;
-                            } else {
-                                var23 = false;
-                            }
-                        }
+                    if ((var37.hasColl(cx2, var40)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var23 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                             if (this._level == null) {
@@ -513,6 +488,8 @@ class TombstoneEntity extends Entity {
         var parent2: en.Hero = (cast this.parent : en.Hero);
         var weaponItem2: tool.InventItem = this.weaponItem;
         var propsPower: Dynamic = this.get_itemInf().props.power;
+        var var12: libs.Rand = null;
+        var var48: Bool = false;
         var var14: Float;
         if (propsPower == null) {
             var14 = 0.0;
@@ -523,66 +500,43 @@ class TombstoneEntity extends Entity {
                     var14 = cast(propsPower, Float);
                 case TBool:
                     var14 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(var20):
-                    if (var20 != hl.types.ArrayBase) {
-                        if (var20 != String) {
-                            var14 = 0.0;
+                case TClass(Array):
+                    var var23: Array<Float>;
+                    var23 = propsPower;
+                    if (var23.length == 1) {
+                        if (var48 || Cdb.NO_RANDOM) {
+                            var14 = var23[0];
                         } else {
-                            var var34: String;
-                            if (propsPower == null) {
-                                var34 = null;
+                            var var64: Float = var23[0];
+                            var var26: Float;
+                            if (var12 == null) {
+                                var26 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var34 = Std.string(propsPower);
+                                var var74: Float = (var12.seed * 16807.0) % 2147483647.0;
+                                var12.seed = var74;
+                                var26 = 0.9 + ((Std.int(var74) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var14 = cast(Std.parseInt("0x" + var34.substr(1, 999)), Int);
+                            var var86: Float = var64 * var26;
+                            var14 = (Type.typeof(var23[0]) == Type.ValueType.TInt ? Std.int((var86 > 0.0 ? var86 + 0.5 : (var86 < 0.0 ? var86 - 0.5 : 0.0))) : var86);
                         }
                     } else {
-                        var var23: Array<Float>;
-                        var23 = propsPower;
-                        if (var23.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var var64: Float;
-                                var64 = var23[0];
-                                var var26: Float;
-                                if (null == null) {
-                                    var26 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var var74: Float;
-                                    var74 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var74;
-                                    var26 = 0.9 + ((Std.int(var74) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var var86: Float;
-                                var86 = var64 * var26;
-                                var var99: Float;
-                                if (Type.typeof(var23[0]) == Type.ValueType.TInt) {
-                                    var99 = Std.int((var86 > 0.0 ? var86 + 0.5 : (var86 < 0.0 ? var86 - 0.5 : 0.0)));
-                                } else {
-                                    var99 = var86;
-                                }
-                                var14 = var99;
-                            } else {
-                                var14 = var23[0];
-                            }
+                        if (var48) {
+                            var14 = (var23[0] + var23[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var14 = (var23[0] + var23[1]) * 0.5;
+                            if (var12 == null) {
+                                var var117: Float = var23[0];
+                                var var123: Float = var23[1];
+                                var14 = var117 + Math.random() * (var123 - var117);
                             } else {
-                                if (null == null) {
-                                    var var117: Float;
-                                    var117 = var23[0];
-                                    var14 = var117 + Math.random() * (var23[1] - var117);
-                                } else {
-                                    var var133: Float;
-                                    var133 = var23[0];
-                                    var var141: Float;
-                                    var141 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var141;
-                                    var14 = var133 + ((Std.int(var141) & 1073741823) : Int) % 10007 / 10007.0 * (var23[1] - var133);
-                                }
+                                var var133: Float = var23[0];
+                                var var141: Float = (var12.seed * 16807.0) % 2147483647.0;
+                                var12.seed = var141;
+                                var14 = var133 + ((Std.int(var141) & 1073741823) : Int) % 10007 / 10007.0 * (var23[1] - var133);
                             }
                         }
                     }
+                case TClass(String):
+                    var14 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                 default:
                     var14 = 0.0;
             }
@@ -596,13 +550,39 @@ class TombstoneEntity extends Entity {
         if (this.doomedMob.life <= 0) {
             this.killOnLand = false;
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1035993088);
+            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1035993088);
+            if (get2 != null) {
+                cd2.cdList.remove(get2);
+                get2.frames = 0.0;
+                cd2.fastCheck.remove(get2.k);
+            }
             this.doWeaponGlas();
         } else {
             if (this.parent != null && !this.parent.destroyed) {
                 var parentCd: tool.Cooldown;
                 parentCd = this.parent.cd;
-                parentCd._setF(1432354816, 0.3 * this.parent.cd.baseFps, false);
+                var var202: Float;
+                var202 = Math.ffloor(0.3 * this.parent.cd.baseFps * 1000.0) / 1000.0;
+                var get3: tool.Cooldown.CdInst;
+                get3 = parentCd.fastCheck.get(1432354816);
+                if (get3 == null || !(var202 < get3.frames) || !false) {
+                    if (var202 <= 0.0 && get3 != null) {
+                        if (get3 != null) {
+                            parentCd.cdList.remove(get3);
+                            get3.frames = 0.0;
+                            parentCd.fastCheck.remove(get3.k);
+                        }
+                    } else {
+                        if (get3 != null) {
+                            get3.frames = var202;
+                        } else {
+                            var cdInst: tool.Cooldown.CdInst;
+                            cdInst = new tool.Cooldown.CdInst(1432354816, var202);
+                            parentCd.fastCheck.set(1432354816, cdInst);
+                            parentCd.cdList.push(cdInst);
+                        }
+                    }
+                }
             }
         }
     }

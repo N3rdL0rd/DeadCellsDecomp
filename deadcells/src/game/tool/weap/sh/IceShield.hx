@@ -90,18 +90,19 @@ class IceShield extends tool.weap.BaseShield {
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         var range: Null<Float> = this.itemInf.props.range;
         th.filterUntargetables();
-        th.filterBySight(null, null, null);
-        th.filterByGrenadeDistance(cast(range, Float), null);
-        Bresenham.iterateDisc(this.owner.cx, this.owner.cy, Std.int(cast(range, Float)), function(x: Int, y: Int) {
+        th.filterBySight(null, (null : Null<Int>));
+        th.filterByGrenadeDistance(cast(range, Float));
+        libs.misc.Bresenham.iterateDisc(this.owner.cx, this.owner.cy, Std.int(cast(range, Float)), function(x: Int, y: Int) {
+        var map2: level.LevelMap = this.owner._level.map;
+        var var7: Int = y + 1;
         var var53: Bool;
-        var map2: LevelMap = this.owner._level.map;
-        if (map2.hasColl(x, y + 1)) {
-            var map3: LevelMap = this.owner._level.map;
-            var53 = !(map3.hasColl(x, y));
+        if ((x >= 0 && x < map2.wid && var7 >= 0 && var7 < map2.hei ? map2.collisions[x + var7 * map2.wid] & 1 != 0 : true)) {
+            var map3: level.LevelMap = this.owner._level.map;
+            var53 = !(x < 0 || x >= map3.wid || y < 0 || y >= map3.hei || map3.collisions[x + y * map3.wid] & 1 != 0);
         } else {
             var53 = false;
         }
-        if (var53 && this.owner.sightCheckCase(x, y, false, null)) {
+        if (var53 && this.owner.sightCheckCase(x, y, (null : Null<Int>))) {
             this.owner._level.addTickAreaAffectS(x, y, 92, cast(this.itemInf.props.duration, Float), 0.0);
         }
     });
@@ -111,7 +112,7 @@ class IceShield extends tool.weap.BaseShield {
                 var20.push(var24.e);
             }
         }
-        var targets: Array<Entity> = var20;
+        var targets: Array<Entity> = cast var20;
         if (sourceAtk != null && sourceAtk.source != null && Std.is(sourceAtk.source, en.Mob) && targets.indexOf(sourceAtk.source, null) == -1) {
             var20.push(sourceAtk.source);
         }
@@ -124,6 +125,10 @@ class IceShield extends tool.weap.BaseShield {
             item2 = this.item;
             var propsPower: Dynamic;
             propsPower = this.itemInf.props.power;
+            var var30: libs.Rand;
+            var30 = null;
+            var var95: Bool;
+            var95 = false;
             var var32: Float;
             if (propsPower == null) {
                 var32 = 0.0;
@@ -135,56 +140,50 @@ class IceShield extends tool.weap.BaseShield {
                         var32 = cast(propsPower, Float);
                     case TBool:
                         var32 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var38):
-                        if (var38 != hl.types.ArrayBase) {
-                            if (var38 != String) {
-                                var32 = 0.0;
+                    case TClass(Array):
+                        var var41: Array<Float>;
+                        var41 = propsPower;
+                        if (var41.length == 1) {
+                            if (var95 || Cdb.NO_RANDOM) {
+                                var32 = var41[0];
                             } else {
-                                var var51: String = (propsPower == null ? null : Std.string(propsPower));
-                                var32 = cast(Std.parseInt("0x" + var51.substr(1, 999)), Int);
+                                var var111: Float;
+                                var111 = var41[0];
+                                var var44: Float;
+                                if (var30 == null) {
+                                    var44 = 0.9 + Math.random() * 0.20000000000000007;
+                                } else {
+                                    var var121: Float;
+                                    var121 = (var30.seed * 16807.0) % 2147483647.0;
+                                    var30.seed = var121;
+                                    var44 = 0.9 + ((Std.int(var121) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                }
+                                var var133: Float;
+                                var133 = var111 * var44;
+                                var32 = (Type.typeof(var41[0]) == Type.ValueType.TInt ? Std.int((var133 > 0.0 ? var133 + 0.5 : (var133 < 0.0 ? var133 - 0.5 : 0.0))) : var133);
                             }
                         } else {
-                            var var41: Array<Float>;
-                            var41 = propsPower;
-                            if (var41.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var var111: Float;
-                                    var111 = var41[0];
-                                    var var44: Float;
-                                    if (null == null) {
-                                        var44 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var var121: Float;
-                                        var121 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var121;
-                                        var44 = 0.9 + ((Std.int(var121) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var var133: Float;
-                                    var133 = var111 * var44;
-                                    var var146: Float = (Type.typeof(var41[0]) == Type.ValueType.TInt ? Std.int((var133 > 0.0 ? var133 + 0.5 : (var133 < 0.0 ? var133 - 0.5 : 0.0))) : var133);
-                                    var32 = var146;
-                                } else {
-                                    var32 = var41[0];
-                                }
+                            if (var95) {
+                                var32 = (var41[0] + var41[1]) * 0.5;
                             } else {
-                                if (false) {
-                                    var32 = (var41[0] + var41[1]) * 0.5;
+                                if (var30 == null) {
+                                    var var164: Float;
+                                    var164 = var41[0];
+                                    var var170: Float;
+                                    var170 = var41[1];
+                                    var32 = var164 + Math.random() * (var170 - var164);
                                 } else {
-                                    if (null == null) {
-                                        var var164: Float;
-                                        var164 = var41[0];
-                                        var32 = var164 + Math.random() * (var41[1] - var164);
-                                    } else {
-                                        var var180: Float;
-                                        var180 = var41[0];
-                                        var var188: Float;
-                                        var188 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var188;
-                                        var32 = var180 + ((Std.int(var188) & 1073741823) : Int) % 10007 / 10007.0 * (var41[1] - var180);
-                                    }
+                                    var var180: Float;
+                                    var180 = var41[0];
+                                    var var188: Float;
+                                    var188 = (var30.seed * 16807.0) % 2147483647.0;
+                                    var30.seed = var188;
+                                    var32 = var180 + ((Std.int(var188) & 1073741823) : Int) % 10007 / 10007.0 * (var41[1] - var180);
                                 }
                             }
                         }
+                    case TClass(String):
+                        var32 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                     default:
                         var32 = 0.0;
                 }
@@ -199,8 +198,13 @@ class IceShield extends tool.weap.BaseShield {
                 if (e.hasGravity) {
                     var owner3: en.Hero;
                     owner3 = this.owner;
-                    var var230: Int = (e == null ? owner3.dir : ((e.cx + e.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
-                    e.bump(0.5 * var230 * ratio, ratio * -0.5, null);
+                    var var230: Int;
+                    if (e == null) {
+                        var230 = owner3.dir;
+                    } else {
+                        var230 = ((owner3.cx + owner3.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
+                    }
+                    e.bump(0.5 * var230 * ratio, ratio * -0.5);
                 }
             }
         }
@@ -209,7 +213,7 @@ class IceShield extends tool.weap.BaseShield {
         FlashLight.create(this.owner._level, (owner7.cx + owner7.xr) * 24.0, (owner8.cy + owner8.yr) * 24.0 - owner8.hei * 0.5, 7625956, cast(range, Float) * 24.0 * 1.3, 2.5, 1.5, null);
         var owner9: en.Hero = this.owner;
         var owner4: en.Hero = this.owner;
-        this.owner._level.fx.frostNova((owner9.cx + owner9.xr) * 24.0, (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5, cast(range, Float) * 24.0, null);
+        this.owner._level.fx.frostNova((owner9.cx + owner9.xr) * 24.0, (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5, cast(range, Float) * 24.0);
         var owner10: en.Hero = this.owner;
         var owner5: en.Hero = this.owner;
         this.owner._level.fx.deflagration((owner10.cx + owner10.xr) * 24.0, (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5, cast(range, Float) * 24.0, 300543, 4871097);

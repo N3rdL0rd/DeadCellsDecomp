@@ -58,6 +58,10 @@ class Shark extends en.Bullet {
                 _atk = this.atk;
                 var baseDmg2: Dynamic;
                 baseDmg2 = _atk.baseDmg;
+                var var17: libs.Rand;
+                var17 = null;
+                var var47: Bool;
+                var47 = false;
                 var baseDamage: Float;
                 if (baseDmg2 == null) {
                     baseDamage = 0.0;
@@ -69,56 +73,43 @@ class Shark extends en.Bullet {
                             baseDamage = cast(baseDmg2, Float);
                         case TBool:
                             baseDamage = (cast(baseDmg2, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var25):
-                            if (var25 != hl.types.ArrayBase) {
-                                if (var25 != String) {
-                                    baseDamage = 0.0;
+                        case TClass(Array):
+                            var var28: Array<Float>;
+                            var28 = baseDmg2;
+                            if (var28.length == 1) {
+                                if (var47 || Cdb.NO_RANDOM) {
+                                    baseDamage = var28[0];
                                 } else {
-                                    var var38: String = (baseDmg2 == null ? null : Std.string(baseDmg2));
-                                    baseDamage = cast(Std.parseInt("0x" + var38.substr(1, 999)), Int);
+                                    var var63: Float = var28[0];
+                                    var var31: Float;
+                                    if (var17 == null) {
+                                        var31 = 0.9 + Math.random() * 0.20000000000000007;
+                                    } else {
+                                        var var73: Float = (var17.seed * 16807.0) % 2147483647.0;
+                                        var17.seed = var73;
+                                        var31 = 0.9 + ((Std.int(var73) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    }
+                                    var var85: Float = var63 * var31;
+                                    baseDamage = (Type.typeof(var28[0]) == Type.ValueType.TInt ? Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0))) : var85);
                                 }
                             } else {
-                                var var28: Array<Float>;
-                                var28 = baseDmg2;
-                                if (var28.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var63: Float;
-                                        var63 = var28[0];
-                                        var var31: Float;
-                                        if (null == null) {
-                                            var31 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var var73: Float;
-                                            var73 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var73;
-                                            var31 = 0.9 + ((Std.int(var73) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var var85: Float;
-                                        var85 = var63 * var31;
-                                        var var98: Float = (Type.typeof(var28[0]) == Type.ValueType.TInt ? Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0))) : var85);
-                                        baseDamage = var98;
-                                    } else {
-                                        baseDamage = var28[0];
-                                    }
+                                if (var47) {
+                                    baseDamage = (var28[0] + var28[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        baseDamage = (var28[0] + var28[1]) * 0.5;
+                                    if (var17 == null) {
+                                        var var116: Float = var28[0];
+                                        var var122: Float = var28[1];
+                                        baseDamage = var116 + Math.random() * (var122 - var116);
                                     } else {
-                                        if (null == null) {
-                                            var var116: Float;
-                                            var116 = var28[0];
-                                            baseDamage = var116 + Math.random() * (var28[1] - var116);
-                                        } else {
-                                            var var132: Float;
-                                            var132 = var28[0];
-                                            var var140: Float;
-                                            var140 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var140;
-                                            baseDamage = var132 + ((Std.int(var140) & 1073741823) : Int) % 10007 / 10007.0 * (var28[1] - var132);
-                                        }
+                                        var var132: Float = var28[0];
+                                        var var140: Float = (var17.seed * 16807.0) % 2147483647.0;
+                                        var17.seed = var140;
+                                        baseDamage = var132 + ((Std.int(var140) & 1073741823) : Int) % 10007 / 10007.0 * (var28[1] - var132);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            baseDamage = cast(Std.parseInt("0x" + (baseDmg2 == null ? null : Std.string(baseDmg2)).substr(1, 999)), Int);
                         default:
                             baseDamage = 0.0;
                     }

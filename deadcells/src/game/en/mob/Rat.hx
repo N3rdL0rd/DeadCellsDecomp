@@ -278,28 +278,8 @@ class Rat extends en.Mob {
                 var var71: LevelMap;
                 var var73: Int;
                 var var74: Int;
-                if (cx2 < 0 || cx2 >= var46.wid || var48 < 0 || var48 >= var46.hei || var46.collisions[cx2 + var48 * var46.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var9: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var19 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var71 = null;
-                            } else {
-                                var71 = this._level.map;
-                            }
-                            var73 = this.cx;
-                            var74 = this.cy;
-                            var19 = var73 >= 0 && var73 < var71.wid && var74 >= 0 && var74 < var71.hei && var71.collisions[var73 + var74 * var71.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
-                    }
+                if ((cx2 >= 0 && cx2 < var46.wid && var48 >= 0 && var48 < var46.hei ? var46.collisions[cx2 + var48 * var46.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var19 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {

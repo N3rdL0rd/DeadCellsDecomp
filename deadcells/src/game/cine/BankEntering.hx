@@ -12,41 +12,41 @@ class BankEntering extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        
+
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        
-        
-        
+
+
+
 
         tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.5, null, 500.0).update(curLevelViewport.updateSizes);
-    
+
         }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 100, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(chest, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-    
+
         }, 100, null);
         if (!isOpen) {
             this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (chest.cx + chest.xr) * 24.0 - 38.0, 1, 2.0, null);
+        this.heroWalkUntil(hero, (chest.cx + chest.xr) * 24.0 - 38.0, 1, (null : (Void -> Void)));
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "walk");
             this.cm.__add(function(): Void {
         hero.spr.get_anim().play("kickChest", null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 600, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.footKick(hero);
@@ -64,34 +64,34 @@ class BankEntering extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
             this.cm.__add(function(): Void {
 
-        
+
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        
-        
-        
+
+
+
 
         tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-    
+
         }, 0, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
     }, 0, null);
         } else {
             this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (chest.cx + chest.xr) * 24.0 - 20.0, 1, 2.0, null);
+        this.heroWalkUntil(hero, (chest.cx + chest.xr) * 24.0 - 20.0, 1, (null : (Void -> Void)));
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
             this.cm.__add(function(): Void {
 
-    
+
         }, 250, null);
             this.cm.__add(function(): Void {
         var audioTmp2 = pr.Game.ME.curLevel.lAudio;
@@ -103,7 +103,7 @@ class BankEntering extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
             this.cm.__add(function(): Void {
         chest.setDepth(Const.DP_ROOM_FRONT_HERO);
@@ -113,7 +113,7 @@ class BankEntering extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 450, null);
             this.cm.__add(function(): Void {
         hero.spr.get_anim().play("crouch", null, null).loop(null);

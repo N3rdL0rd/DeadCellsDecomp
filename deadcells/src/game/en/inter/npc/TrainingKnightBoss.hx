@@ -24,7 +24,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
         gc.cm.__add(() -> this.h.lookAt(this), 0, null);
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
         gc.cm.__add(function() {}, 400, null);
-        gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, 2.0, null), 0, null);
+        gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void))), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(function() {}, 100, null);
         gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Are you still eager to practice? You're in the right place! || TutoKnight boss room tuto", null), null, null, null), 0, null);

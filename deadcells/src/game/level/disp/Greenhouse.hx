@@ -53,9 +53,7 @@ class Greenhouse extends DynamicBiomeDisp {
         this.fxTorch = "fxTorchGreen";
         this.fxCauldron = "fxTorchBlue";
         this.fxBrasero = "fxTorchYellow";
-        var var48: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var48[0] = cast { inner: 4438814, outer: 2509740 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var48);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 4438814, outer: 2509740 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         this.glowShader = new GlowKey(colorsData);
         this.groupFrontWalls.addShader(this.glowShader);
         this.computeHorizonY();
@@ -1493,26 +1491,42 @@ class Greenhouse extends DynamicBiomeDisp {
         var var48: String = "flask/" + groupName;
         groupName = var48;
         if (i == null) {
-            var rng2: Rand = this.rng;
-            var levelSlib: SpriteLib = this.level.slib;
+            var rng2: libs.Rand = this.rng;
+            var levelSlib: libs.heaps.slib.SpriteLib = this.level.slib;
             var var49: String = var48 + "_alpha";
-            if (var49 == null || 0 < 0 || !levelSlib.groups.exists(var49) || (levelSlib.groups.get(var49) : LibGroup).frames.length <= 0) {
+            var var16: Int = 0;
+            if (var49 == null || var16 < 0 || !levelSlib.groups.exists(var49) || var16 >= (levelSlib.groups.get(var49) : libs.heaps.slib.LibGroup).frames.length) {
                 throw "Unknown group " + var49;
             }
-            var var53: LibGroup = (var49 == null ? levelSlib.currentGroup : levelSlib.groups.get(var49));
+            var var53: libs.heaps.slib.LibGroup;
+            if (var49 == null) {
+                var53 = levelSlib.currentGroup;
+            } else {
+                var53 = levelSlib.groups.get(var49);
+            }
             var framesLength: Int = var53.frames.length;
             var var26: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var26;
             i = ((Std.int(var26) & 1073741823) : Int) % framesLength;
         }
-        var levelSlib5: SpriteLib = this.level.slib;
+        var levelSlib5: libs.heaps.slib.SpriteLib = this.level.slib;
         var var60: String = groupName + "_BG";
-        var var61: LibGroup = (var60 == null ? levelSlib5.currentGroup : levelSlib5.groups.get(var60));
+        var var61: libs.heaps.slib.LibGroup;
+        if (var60 == null) {
+            var61 = levelSlib5.currentGroup;
+        } else {
+            var61 = levelSlib5.groups.get(var60);
+        }
         var var29: Bool;
         if (var61 != null) {
-            var levelSlib2: SpriteLib = this.level.slib;
+            var levelSlib2: libs.heaps.slib.SpriteLib = this.level.slib;
             var var65: String = groupName + "_BG";
-            var var66: LibGroup = (var65 == null ? levelSlib2.currentGroup : levelSlib2.groups.get(var65));
+            var var66: libs.heaps.slib.LibGroup;
+            if (var65 == null) {
+                var66 = levelSlib2.currentGroup;
+            } else {
+                var66 = levelSlib2.groups.get(var65);
+            }
             var29 = var66.frames.length > cast(i, Int);
         } else {
             var29 = false;
@@ -1520,38 +1534,58 @@ class Greenhouse extends DynamicBiomeDisp {
         var tile: h2d.Tile;
         var t: h2d.Tile;
         if (var29) {
-            tile = this.level.slib.getTile(groupName + "_BG", i, rx, ry, null);
-            t = super.addPixelTile(this.groupBackProps, tile, px, py, 524288, 524290, null, null, null, null);
+            tile = this.level.slib.getTile(groupName + "_BG", i, rx, ry);
+            t = super.addPixelTile(this.groupBackProps, tile, px, py, 524288, 524290, null, null);
         }
-        var levelSlib6: SpriteLib = this.level.slib;
+        var levelSlib6: libs.heaps.slib.SpriteLib = this.level.slib;
         var var79: String = groupName + "_alpha";
-        var var80: LibGroup = (var79 == null ? levelSlib6.currentGroup : levelSlib6.groups.get(var79));
+        var var80: libs.heaps.slib.LibGroup;
+        if (var79 == null) {
+            var80 = levelSlib6.currentGroup;
+        } else {
+            var80 = levelSlib6.groups.get(var79);
+        }
         var var43: Bool;
         if (var80 != null) {
-            var levelSlib3: SpriteLib = this.level.slib;
+            var levelSlib3: libs.heaps.slib.SpriteLib = this.level.slib;
             var var84: String = groupName + "_alpha";
-            var var85: LibGroup = (var84 == null ? levelSlib3.currentGroup : levelSlib3.groups.get(var84));
+            var var85: libs.heaps.slib.LibGroup;
+            if (var84 == null) {
+                var85 = levelSlib3.currentGroup;
+            } else {
+                var85 = levelSlib3.groups.get(var84);
+            }
             var43 = var85.frames.length > cast(i, Int);
         } else {
             var43 = false;
         }
         if (var43) {
-            tile = this.level.slib.getTile(groupName + "_alpha", i, rx, ry, null);
-            t = super.addPixelTile(this.groupAlpha, tile, px, py, null, null, null, null, null, null);
+            tile = this.level.slib.getTile(groupName + "_alpha", i, rx, ry);
+            t = super.addPixelTile(this.groupAlpha, tile, px, py, null, null, null, null);
         }
-        var levelSlib7: SpriteLib = this.level.slib;
-        var var104: LibGroup = (groupName == null ? levelSlib7.currentGroup : levelSlib7.groups.get(groupName));
+        var levelSlib7: libs.heaps.slib.SpriteLib = this.level.slib;
+        var var104: libs.heaps.slib.LibGroup;
+        if (groupName == null) {
+            var104 = levelSlib7.currentGroup;
+        } else {
+            var104 = levelSlib7.groups.get(groupName);
+        }
         var var47: Bool;
         if (var104 != null) {
-            var levelSlib4: SpriteLib = this.level.slib;
-            var var108: LibGroup = (groupName == null ? levelSlib4.currentGroup : levelSlib4.groups.get(groupName));
+            var levelSlib4: libs.heaps.slib.SpriteLib = this.level.slib;
+            var var108: libs.heaps.slib.LibGroup;
+            if (groupName == null) {
+                var108 = levelSlib4.currentGroup;
+            } else {
+                var108 = levelSlib4.groups.get(groupName);
+            }
             var47 = var108.frames.length > cast(i, Int);
         } else {
             var47 = false;
         }
         if (var47) {
-            tile = this.level.slib.getTile(groupName, i, rx, ry, null);
-            t = super.addPixelTile(this.groupMainProps, tile, px, py, null, null, null, null, null, null);
+            tile = this.level.slib.getTile(groupName, i, rx, ry);
+            t = super.addPixelTile(this.groupMainProps, tile, px, py, null, null, null, null);
         }
     }
 

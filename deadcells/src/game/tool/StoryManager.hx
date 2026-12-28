@@ -427,7 +427,7 @@ class StoryManager implements hxbit.Serializable {
                 }
             }
         }
-        var loreRoomRunIds2 = this.loreRoomRunIds;
+        var loreRoomRunIds2: haxe.Constraints.IMap<Dynamic,Int> = cast this.loreRoomRunIds;
         if (loreRoomRunIds2 == null) {
             var out20 = __ctx.out;
             if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
@@ -505,7 +505,7 @@ class StoryManager implements hxbit.Serializable {
                     }
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString3.b), 0, ofString3.length));
                 }
-                var get4 = cast((loreRoomRunIds2.get(var292) : Int), Int);
+                var get4 = cast(loreRoomRunIds2.get(var292), Int);
                 if (get4 >= 0 && get4 < 128) {
                     var out28 = __ctx.out;
                     if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {

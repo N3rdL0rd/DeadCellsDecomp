@@ -228,9 +228,7 @@ class Lighthouse extends DynamicBiomeDisp {
         }
         this.sbWaterFx = new HSpriteBatch(assetsFx2.pages[0], s);
         this.sbWaterFx.hasRotationScale = true;
-        var var278: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var278[0] = cast { inner: 3400932, outer: 2599080 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var278);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 3400932, outer: 2599080 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         this.glowShader = new GlowKey(colorsData);
         this.groupBackWallProps.addShader(this.glowShader);
         if (this.level.listCurrentQuadElements != null) {
@@ -2429,29 +2427,8 @@ class Lighthouse extends DynamicBiomeDisp {
                         var var100: LevelMap;
                         var var102: Int;
                         var var103: Int;
-                        if (heroCx < 0 || heroCx >= var72.wid || var76 < 0 || var76 >= var72.hei || var72.collisions[heroCx + var76 * var72.wid] & 1 != 0) {
-                            var heroYr: Float;
-                            heroYr = hero.yr;
-                            var var25: LevelMap = (hero._level == null ? null : hero._level.map);
-                            var var18: Float;
-                            var18 = hero.xr;
-                            var18 = var25.getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr);
-                            if (heroYr >= var18 && hero.dy == 0.0) {
-                                var32 = true;
-                            } else {
-                                if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
-                                    if (hero._level == null) {
-                                        var100 = null;
-                                    } else {
-                                        var100 = hero._level.map;
-                                    }
-                                    var102 = hero.cx;
-                                    var103 = hero.cy;
-                                    var32 = var102 >= 0 && var102 < var100.wid && var103 >= 0 && var103 < var100.hei && var100.collisions[var102 + var103 * var100.wid] & 512 != 0;
-                                } else {
-                                    var32 = false;
-                                }
-                            }
+                        if ((heroCx >= 0 && heroCx < var72.wid && var76 >= 0 && var76 < var72.hei ? var72.collisions[heroCx + var76 * var72.wid] & 1 != 0 : true) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                            var32 = true;
                         } else {
                             if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
                                 if (hero._level == null) {
@@ -2483,12 +2460,12 @@ class Lighthouse extends DynamicBiomeDisp {
                 if (e.rotation == 0.0) {
                     var levelTw: Tweenie;
                     levelTw = this.level.tw;
-                    
 
-                    
-                    
 
-                    
+
+
+
+
 
                     var _tween: Tween;
                     _tween = levelTw.create_(function(): Dynamic { return e.rotation; }, function(_setV: Dynamic): Void { e.rotation = cast(_setV, Float); }, null, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
@@ -2581,8 +2558,7 @@ class Lighthouse extends DynamicBiomeDisp {
         }
         var paddingBefore: Float = 0.05;
         var paddingAfter: Float = 0.1;
-        var flameFxArrayLength: Int = this.flameFxArray.length;
-        for (i in 0...flameFxArrayLength) {
+        for (i in 0...this.flameFxArray.length) {
             var ratioFx: Float;
             ratioFx = i / this.flameFxArray.length;
             var ratioFlame: Float;

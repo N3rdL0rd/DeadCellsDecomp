@@ -192,10 +192,11 @@ class TriggerTorch extends en.Deco {
                 if (gameHero == null) {
                     var69 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var75: Float;
                     var75 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
                     var var88: Float;
-                    var88 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    var88 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
                     var69 = var75 * var75 + var88 * var88;
                 }
                 var7 = Math.sqrt(var69);
@@ -207,19 +208,22 @@ class TriggerTorch extends en.Deco {
         var var125: Bool;
         if (var16) {
             var gameHero2: en.Hero = this._level.game.hero;
+            var var97:Bool = false;
+            var var17:Null<Int> = null;
+            var roundtripReceiver:Entity = this;
             var var23: Bool;
-            if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
-                var23 = false;
-            } else {
+            if (Std.is(gameHero2, en.inter.Door) || Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var var21: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = gameHero2.cx;
                 var cy2: Int;
                 cy2 = gameHero2.cy;
                 var23 = var21.hasColl(cx2, cy2);
+            } else {
+                var23 = false;
             }
             if (var23) {
-                var125 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
+                var125 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, (null : Null<Int>));
             } else {
                 var var134: Int;
                 var134 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
@@ -229,7 +233,7 @@ class TriggerTorch extends en.Deco {
                 var156 = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
                 var var169: Int;
                 var169 = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
-                if (null != null) {
+                if (var17 != null) {
                     var var170: Int;
                     var170 = var134;
                     var var33: Int;
@@ -238,47 +242,21 @@ class TriggerTorch extends en.Deco {
                     var34 = var156;
                     var var35: Int;
                     var35 = var169;
-                    var var172: LevelMap = (this._level == null ? null : this._level.map);
+                    var var172: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var var26: LevelMap;
                     var var41: Bool;
-                    if (var134 >= 0 && var134 < var172.wid && var147 >= 0 && var147 < var172.hei) {
-                        if (var172.hasColl(var134, var147) && var172.collisions[var134 + var147 * var172.wid] & 4 == 0) {
-                            if (false) {
-                                if (this._level == null) {
-                                    var26 = null;
-                                } else {
-                                    var26 = this._level.map;
-                                }
-                                if (var134 >= 0 && var134 < var26.wid && var147 >= 0 && var147 < var26.hei) {
-                                    if (var26.collisions[var134 + var147 * var26.wid] & 8 != 0) {
-                                        if (var26.hasColl(var134, var147 + 1)) {
-                                            var41 = var134 >= 0 && var134 < var26.wid && var147 - 1 >= 0 && var147 - 1 < var26.hei && var26.collisions[var134 + (var147 - 1) * var26.wid] & 512 != 0;
-                                        } else {
-                                            var41 = true;
-                                        }
-                                    } else {
-                                        var41 = false;
-                                    }
-                                } else {
-                                    var41 = false;
-                                }
-                            } else {
-                                var41 = false;
-                            }
-                        } else {
-                            var41 = true;
-                        }
-                    } else {
-                        if (false) {
-                            if (this._level == null) {
+                    if (!(var134 >= 0 && var134 < var172.wid && var147 >= 0 && var147 < var172.hei) || var172.hasColl(var134, var147) && var172.collisions[var134 + var147 * var172.wid] & 4 == 0) {
+                        if (var97) {
+                            if ((this : Entity)._level == null) {
                                 var26 = null;
                             } else {
-                                var26 = this._level.map;
+                                var26 = (this : Entity)._level.map;
                             }
                             if (var134 >= 0 && var134 < var26.wid && var147 >= 0 && var147 < var26.hei) {
                                 if (var26.collisions[var134 + var147 * var26.wid] & 8 != 0) {
                                     if (var26.hasColl(var134, var147 + 1)) {
-                                        var41 = var134 >= 0 && var134 < var26.wid && var147 - 1 >= 0 && var147 - 1 < var26.hei && var26.collisions[var134 + (var147 - 1) * var26.wid] & 512 != 0;
+                                        var roundtripIndex = var147 - 1;
+                                        var41 = var134 >= 0 && var134 < var26.wid && roundtripIndex >= 0 && roundtripIndex < var26.hei && var26.collisions[var134 + (roundtripIndex) * var26.wid] & 512 != 0;
                                     } else {
                                         var41 = true;
                                     }
@@ -291,12 +269,14 @@ class TriggerTorch extends en.Deco {
                         } else {
                             var41 = false;
                         }
+                    } else {
+                        var41 = true;
                     }
                     var var44: Bool;
                     if (!var41) {
-                        var var258: LevelMap = (this._level == null ? null : this._level.map);
+                        var var258: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var260: Int;
-                        var260 = cast(null, Int);
+                        var260 = cast(var17, Int);
                         var var263: Int;
                         var263 = var134 + var147 * var258.wid;
                         if (var263 >= var258.fastSpots.length) {
@@ -311,47 +291,21 @@ class TriggerTorch extends en.Deco {
                     }
                     var var384: Bool;
                     if (var44) {
-                        var var274: LevelMap = (this._level == null ? null : this._level.map);
+                        var var274: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var var39: LevelMap;
                         var var48: Bool;
-                        if (var156 >= 0 && var156 < var274.wid && var169 >= 0 && var169 < var274.hei) {
-                            if (var274.hasColl(var156, var169) && var274.collisions[var156 + var169 * var274.wid] & 4 == 0) {
-                                if (false) {
-                                    if (this._level == null) {
-                                        var39 = null;
-                                    } else {
-                                        var39 = this._level.map;
-                                    }
-                                    if (var156 >= 0 && var156 < var39.wid && var169 >= 0 && var169 < var39.hei) {
-                                        if (var39.collisions[var156 + var169 * var39.wid] & 8 != 0) {
-                                            if (var39.hasColl(var156, var169 + 1)) {
-                                                var48 = var156 >= 0 && var156 < var39.wid && var169 - 1 >= 0 && var169 - 1 < var39.hei && var39.collisions[var156 + (var169 - 1) * var39.wid] & 512 != 0;
-                                            } else {
-                                                var48 = true;
-                                            }
-                                        } else {
-                                            var48 = false;
-                                        }
-                                    } else {
-                                        var48 = false;
-                                    }
-                                } else {
-                                    var48 = false;
-                                }
-                            } else {
-                                var48 = true;
-                            }
-                        } else {
-                            if (false) {
-                                if (this._level == null) {
+                        if (!(var156 >= 0 && var156 < var274.wid && var169 >= 0 && var169 < var274.hei) || var274.hasColl(var156, var169) && var274.collisions[var156 + var169 * var274.wid] & 4 == 0) {
+                            if (var97) {
+                                if ((this : Entity)._level == null) {
                                     var39 = null;
                                 } else {
-                                    var39 = this._level.map;
+                                    var39 = (this : Entity)._level.map;
                                 }
                                 if (var156 >= 0 && var156 < var39.wid && var169 >= 0 && var169 < var39.hei) {
                                     if (var39.collisions[var156 + var169 * var39.wid] & 8 != 0) {
                                         if (var39.hasColl(var156, var169 + 1)) {
-                                            var48 = var156 >= 0 && var156 < var39.wid && var169 - 1 >= 0 && var169 - 1 < var39.hei && var39.collisions[var156 + (var169 - 1) * var39.wid] & 512 != 0;
+                                            var roundtripIndex = var169 - 1;
+                                            var48 = var156 >= 0 && var156 < var39.wid && roundtripIndex >= 0 && roundtripIndex < var39.hei && var39.collisions[var156 + (roundtripIndex) * var39.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
                                         }
@@ -364,12 +318,14 @@ class TriggerTorch extends en.Deco {
                             } else {
                                 var48 = false;
                             }
+                        } else {
+                            var48 = true;
                         }
                         var var49: Bool;
                         if (!var48) {
-                            var var365: LevelMap = (this._level == null ? null : this._level.map);
+                            var var365: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var var367: Int;
-                            var367 = cast(null, Int);
+                            var367 = cast(var17, Int);
                             var var370: Int;
                             var370 = var156 + var169 * var365.wid;
                             if (var370 >= var365.fastSpots.length) {
@@ -399,7 +355,7 @@ class TriggerTorch extends en.Deco {
                         var392 = (var388 < 0 ? -var388 : var388);
                         var var393: Bool;
                         var393 = var390 > var392;
-                        if (var390 > var392) {
+                        if (var393) {
                             var170 = var147;
                             var33 = var134;
                             var34 = var169;
@@ -431,64 +387,22 @@ class TriggerTorch extends en.Deco {
                         var var404: Bool;
                         var404 = true;
                         if (var393) {
-                            var var56: Int;
-                            var56 = var34 + 1;
-                            for (var405 in var170...var56) {
-                                var var407: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var405 in var170...(var34 + 1)) {
+                                var var407: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var440: LevelMap;
                                 var var62: Bool;
-                                if (var53 >= 0 && var53 < var407.wid && var405 >= 0 && var405 < var407.hei) {
-                                    var var426: Bool;
-                                    if (var53 >= 0 && var53 < var407.wid && var405 >= 0 && var405 < var407.hei) {
-                                        var wid2: Int;
-                                        wid2 = var407.wid;
-                                        var426 = var407.collisions[var53 + var405 * var407.wid] & 1 != 0;
-                                    } else {
-                                        var426 = true;
-                                    }
-                                    if (var426) {
-                                        var wid3: Int;
-                                        wid3 = var407.wid;
-                                        if (var407.collisions[var53 + var405 * var407.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var440 = null;
-                                                } else {
-                                                    var440 = this._level.map;
-                                                }
-                                                if (var53 >= 0 && var53 < var440.wid && var405 >= 0 && var405 < var440.hei) {
-                                                    if (var440.collisions[var53 + var405 * var440.wid] & 8 != 0) {
-                                                        if (var440.hasColl(var53, var405 + 1)) {
-                                                            var62 = var53 >= 0 && var53 < var440.wid && var405 - 1 >= 0 && var405 - 1 < var440.hei && var440.collisions[var53 + (var405 - 1) * var440.wid] & 512 != 0;
-                                                        } else {
-                                                            var62 = true;
-                                                        }
-                                                    } else {
-                                                        var62 = false;
-                                                    }
-                                                } else {
-                                                    var62 = false;
-                                                }
-                                            } else {
-                                                var62 = false;
-                                            }
-                                        } else {
-                                            var62 = true;
-                                        }
-                                    } else {
-                                        var62 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var53 >= 0 && var53 < var407.wid && var405 >= 0 && var405 < var407.hei) || (var53 >= 0 && var53 < var407.wid && var405 >= 0 && var405 < var407.hei ? var407.collisions[var53 + var405 * var407.wid] & 1 != 0 : true) && var407.collisions[var53 + var405 * var407.wid] & 4 == 0) {
+                                    if (var97) {
+                                        if (roundtripReceiver._level == null) {
                                             var440 = null;
                                         } else {
-                                            var440 = this._level.map;
+                                            var440 = roundtripReceiver._level.map;
                                         }
                                         if (var53 >= 0 && var53 < var440.wid && var405 >= 0 && var405 < var440.hei) {
                                             if (var440.collisions[var53 + var405 * var440.wid] & 8 != 0) {
                                                 if (var440.hasColl(var53, var405 + 1)) {
-                                                    var62 = var53 >= 0 && var53 < var440.wid && var405 - 1 >= 0 && var405 - 1 < var440.hei && var440.collisions[var53 + (var405 - 1) * var440.wid] & 512 != 0;
+                                                    var roundtripIndex = var405 - 1;
+                                                    var62 = var53 >= 0 && var53 < var440.wid && roundtripIndex >= 0 && roundtripIndex < var440.hei && var440.collisions[var53 + (roundtripIndex) * var440.wid] & 512 != 0;
                                                 } else {
                                                     var62 = true;
                                                 }
@@ -501,14 +415,14 @@ class TriggerTorch extends en.Deco {
                                     } else {
                                         var62 = false;
                                     }
+                                } else {
+                                    var62 = true;
                                 }
                                 var var64: Bool;
                                 if (!var62) {
-                                    var var494: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var494: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var496: Int;
-                                    var496 = cast(null, Int);
-                                    var wid4: Int;
-                                    wid4 = var494.wid;
+                                    var496 = cast(var17, Int);
                                     var var499: Int;
                                     var499 = var53 + var405 * var494.wid;
                                     if (var499 >= var494.fastSpots.length) {
@@ -534,64 +448,22 @@ class TriggerTorch extends en.Deco {
                                 }
                             }
                         } else {
-                            var var520: Int;
-                            var520 = var34 + 1;
-                            for (var521 in var170...var520) {
-                                var var523: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var521 in var170...(var34 + 1)) {
+                                var var523: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                 var var559: LevelMap;
                                 var var614: Bool;
-                                if (var521 >= 0 && var521 < var523.wid && var53 >= 0 && var53 < var523.hei) {
-                                    var var545: Bool;
-                                    if (var521 >= 0 && var521 < var523.wid && var53 >= 0 && var53 < var523.hei) {
-                                        var wid5: Int;
-                                        wid5 = var523.wid;
-                                        var545 = var523.collisions[var521 + var53 * var523.wid] & 1 != 0;
-                                    } else {
-                                        var545 = true;
-                                    }
-                                    if (var545) {
-                                        var wid6: Int;
-                                        wid6 = var523.wid;
-                                        if (var523.collisions[var521 + var53 * var523.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var559 = null;
-                                                } else {
-                                                    var559 = this._level.map;
-                                                }
-                                                if (var521 >= 0 && var521 < var559.wid && var53 >= 0 && var53 < var559.hei) {
-                                                    if (var559.collisions[var521 + var53 * var559.wid] & 8 != 0) {
-                                                        if (var559.hasColl(var521, var53 + 1)) {
-                                                            var614 = var521 >= 0 && var521 < var559.wid && var53 - 1 >= 0 && var53 - 1 < var559.hei && var559.collisions[var521 + (var53 - 1) * var559.wid] & 512 != 0;
-                                                        } else {
-                                                            var614 = true;
-                                                        }
-                                                    } else {
-                                                        var614 = false;
-                                                    }
-                                                } else {
-                                                    var614 = false;
-                                                }
-                                            } else {
-                                                var614 = false;
-                                            }
-                                        } else {
-                                            var614 = true;
-                                        }
-                                    } else {
-                                        var614 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
+                                if (!(var521 >= 0 && var521 < var523.wid && var53 >= 0 && var53 < var523.hei) || (var521 >= 0 && var521 < var523.wid && var53 >= 0 && var53 < var523.hei ? var523.collisions[var521 + var53 * var523.wid] & 1 != 0 : true) && var523.collisions[var521 + var53 * var523.wid] & 4 == 0) {
+                                    if (var97) {
+                                        if (roundtripReceiver._level == null) {
                                             var559 = null;
                                         } else {
-                                            var559 = this._level.map;
+                                            var559 = roundtripReceiver._level.map;
                                         }
                                         if (var521 >= 0 && var521 < var559.wid && var53 >= 0 && var53 < var559.hei) {
                                             if (var559.collisions[var521 + var53 * var559.wid] & 8 != 0) {
                                                 if (var559.hasColl(var521, var53 + 1)) {
-                                                    var614 = var521 >= 0 && var521 < var559.wid && var53 - 1 >= 0 && var53 - 1 < var559.hei && var559.collisions[var521 + (var53 - 1) * var559.wid] & 512 != 0;
+                                                    var roundtripIndex = var53 - 1;
+                                                    var614 = var521 >= 0 && var521 < var559.wid && roundtripIndex >= 0 && roundtripIndex < var559.hei && var559.collisions[var521 + (roundtripIndex) * var559.wid] & 512 != 0;
                                                 } else {
                                                     var614 = true;
                                                 }
@@ -604,14 +476,14 @@ class TriggerTorch extends en.Deco {
                                     } else {
                                         var614 = false;
                                     }
+                                } else {
+                                    var614 = true;
                                 }
                                 var var624: Bool;
                                 if (!var614) {
-                                    var var616: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var616: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var var618: Int;
-                                    var618 = cast(null, Int);
-                                    var wid7: Int;
-                                    wid7 = var616.wid;
+                                    var618 = cast(var17, Int);
                                     var var621: Int;
                                     var621 = var521 + var53 * var616.wid;
                                     if (var621 >= var616.fastSpots.length) {
@@ -648,8 +520,10 @@ class TriggerTorch extends en.Deco {
                     var643 = var156;
                     var var644: Int;
                     var644 = var169;
-                    var var65: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (var65(var134, var147) && var65(var156, var169)) {
+                    var var65: ((Int, Int) -> Bool) = (var97 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                    if (!(var65(var134, var147) && var65(var156, var169))) {
+                        var125 = false;
+                    } else {
                         var var648: Int;
                         var648 = var169 - var147;
                         var var649: Int;
@@ -660,7 +534,7 @@ class TriggerTorch extends en.Deco {
                         var653 = (var649 < 0 ? -var649 : var649);
                         var var654: Bool;
                         var654 = var651 > var653;
-                        if (var651 > var653) {
+                        if (var654) {
                             var641 = var147;
                             var642 = var134;
                             var643 = var169;
@@ -692,9 +566,7 @@ class TriggerTorch extends en.Deco {
                         var var669: Bool;
                         var669 = true;
                         if (var654) {
-                            var var672: Int;
-                            var672 = var643 + 1;
-                            for (var673 in var641...var672) {
+                            for (var673 in var641...(var643 + 1)) {
                                 if (!var65(var667, var673)) {
                                     var669 = false;
                                     break;
@@ -708,9 +580,7 @@ class TriggerTorch extends en.Deco {
                                 }
                             }
                         } else {
-                            var var682: Int;
-                            var682 = var643 + 1;
-                            for (var683 in var641...var682) {
+                            for (var683 in var641...(var643 + 1)) {
                                 if (!var65(var683, var667)) {
                                     var669 = false;
                                     break;
@@ -725,8 +595,6 @@ class TriggerTorch extends en.Deco {
                             }
                         }
                         var125 = var669;
-                    } else {
-                        var125 = false;
                     }
                 }
             }

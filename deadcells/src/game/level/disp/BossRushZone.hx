@@ -351,7 +351,6 @@ class BossRushZone extends BiomeDisp {
         var wid2: Int;
         var var32: Int;
         var decoGrid2: Array<Int>;
-        var lightX: Float;
         var cx: Int = Std.int((z.xmax + z.xmin) * 0.5);
         var cy1: Int = Std.int(z.ymax - 1);
         super.addTile(this.groupBackWallProps, "archeSmall", cx, cy1, 0.5, 1.0, 0.5, 1.0, null, null, null, null, null, null);
@@ -363,16 +362,16 @@ class BossRushZone extends BiomeDisp {
             for (cx in xmin...xmax) {
                 lmap2 = this.lmap;
                 wid2 = lmap2.wid;
-                var32 = cx + cy * lmap2.wid;
+                var32 = cx + cy * wid2;
                 decoGrid2 = lmap2.decoGrid;
                 var varrmw0: Int;
                 varrmw0 = decoGrid2[var32];
                 decoGrid2[var32] = varrmw0 | 16;
             }
         }
-        var bg2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/secretRooms/archeSmallBg_0.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.75, cast 1, true, null, null);
-        var bg1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/secretRooms/archeSmallFg_0.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.85, cast 1, true, null, null);
-        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/secretRooms/fog.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.9, cast 1, true, null, null);
+        var bg2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/secretRooms/archeSmallBg_0.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.75, cast 1, (null:Null<Float>), null);
+        var bg1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/secretRooms/archeSmallFg_0.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.85, cast 1, (null:Null<Float>), null);
+        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/secretRooms/fog.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.9, cast 1, (null:Null<Float>), null);
         fo0.blendMode = h2d.BlendMode.Add;
         fo0.alpha = 0.25;
         var tile: h2d.Tile = this.level.slib.getTileRandom("alcove", 0.5, 1.0, this.rng.random, null);
@@ -382,20 +381,18 @@ class BossRushZone extends BiomeDisp {
         var lightY: Int = floorY - 72;
         if (z.xmax - z.xmin == 7) {
             var rng2: Rand = this.rng;
-            var var150: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var150;
-            if (((Std.int(var150) & 1073741823) : Int) % 2 > 0) {
-                lightX = (cx + 1) * 24 + tile.width * 0.5;
+            var lightX = if (((Std.int(rng2.seed = (rng2.seed * 16807.0) % 2147483647.0) & 1073741823) : Int) % 2 > 0) {
+                (cx + 1) * 24 + tile.width * 0.5;
             } else {
-                lightX = cx * 24 - tile.width * 0.5;
-            }
+                cx * 24 - tile.width * 0.5;
+            };
             this.addWallLight(z.rooms[0], lightX, lightY);
         } else {
             if (z.xmax - z.xmin >= 8) {
-                lightX = (cx + 1) * 24 + tile.width * 0.5;
-                this.addWallLight(z.rooms[0], lightX, lightY);
-                lightX = cx * 24 - tile.width * 0.5;
-                this.addWallLight(z.rooms[0], lightX, lightY);
+                var rtEast = (cx + 1) * 24 + tile.width * 0.5;
+                this.addWallLight(z.rooms[0], rtEast, lightY);
+                var rtWest = cx * 24 - tile.width * 0.5;
+                this.addWallLight(z.rooms[0], rtWest, lightY);
             }
         }
     }

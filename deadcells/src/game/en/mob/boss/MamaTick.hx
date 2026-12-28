@@ -708,22 +708,23 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
                 }
                 var var20: Bool = true;
-                if (animState.tracks.length > 0) {
-                    var22 = animState.tracks[0];
+                var rtIndexvar22 = 0;
+                var rtEntry = if (animState.tracks.length > rtIndexvar22) {
+                    animState.tracks[0];
                 } else {
-                    var tracks2: Array<spine.AnimationState.TrackEntry>;
-                    tracks2 = cast animState.tracks;
-                    var length2: Int;
-                    length2 = tracks2.length;
-                    if (length2 > 1) {
-                        tracks2.splice(1, 1 - length2);
+                    var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
+                    var rtSizevar22 = 1;
+                    var length2: Int = tracks2.length;
+                    if (length2 > rtSizevar22) {
+                        tracks2.splice(rtSizevar22, rtSizevar22 - length2);
                     } else {
-                        if (length2 < 1) {
-                            tracks2[1 - 1] = null;
+                        if (length2 < rtSizevar22) {
+                            tracks2[rtSizevar22 - 1] = null;
                         }
                     }
-                    var22 = null;
-                }
+                    null;
+                };
+                var22 = rtEntry;
                 if (var22 != null) {
                     if (var22.nextTrackLast == -1.0) {
                         animState.tracks[0] = var22.mixingFrom;
@@ -805,9 +806,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var41: Float;
                     var41 = defaultMix2;
                     if (get2 != null) {
-                        var length3: Int;
-                        length3 = get2.length;
-                        for (var168 in 0...length3) {
+                        for (var168 in 0...get2.length) {
                             var var42: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                             var42 = get2[var168];
                             if ((var42.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
@@ -819,22 +818,23 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var154 = var41;
                 }
                 obtain2.mixDuration = var154;
-                if (animState.tracks.length > 0) {
-                    var44 = animState.tracks[0];
+                var rtIndexvar44 = 0;
+                var rtNext = if (animState.tracks.length > rtIndexvar44) {
+                    animState.tracks[0];
                 } else {
-                    var tracks3: Array<spine.AnimationState.TrackEntry>;
-                    tracks3 = cast animState.tracks;
-                    var length4: Int;
-                    length4 = tracks3.length;
-                    if (length4 > 1) {
-                        tracks3.splice(1, 1 - length4);
+                    var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
+                    var rtSizevar44 = 1;
+                    var length4: Int = tracks3.length;
+                    if (length4 > rtSizevar44) {
+                        tracks3.splice(rtSizevar44, rtSizevar44 - length4);
                     } else {
-                        if (length4 < 1) {
-                            tracks3[1 - 1] = null;
+                        if (length4 < rtSizevar44) {
+                            tracks3[rtSizevar44 - 1] = null;
                         }
                     }
-                    var44 = null;
-                }
+                    null;
+                };
+                var44 = rtNext;
                 animState.tracks[0] = obtain2;
                 if (var44 != null) {
                     if (var20) {
@@ -846,7 +846,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     obtain2.mixingFrom = var44;
                     obtain2.mixTime = 0.0;
                     if (var44.mixingFrom != null && var44.mixDuration > 0.0) {
-                        obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var44.mixTime / var44.mixDuration)));
+                        var rtRatio = var44.mixTime / var44.mixDuration;
+                        obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(rtRatio)));
                     }
                     var timelinesRotation2: Array<Float>;
                     timelinesRotation2 = var44.timelinesRotation;
@@ -874,7 +875,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         dyn2 = objects3[var235 + 1];
                         var var242: spine.AnimationState.TrackEntry;
                         var242 = dyn2;
-                        if (true) {
+                        while (true) {
                             var var246: Int;
                             var var254: Int;
                             var var263: Int;
@@ -885,8 +886,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var dyn3: Dynamic;
                             var var53: spine.Event;
                             var var305: Int;
-                            switch (var238) {
-                                case 0:
+                            if (var238 == 0) {
                                     if (var242.listener != null) {
                                         var242.listener.start(var242);
                                     }
@@ -898,7 +898,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         listeners2[var246].start(var242);
                                         var246++;
                                     }
-                                case 1:
+                                break;
+                            }
+                            if (var238 == 1) {
                                     if (var242.listener != null) {
                                         var242.listener.interrupt(var242);
                                     }
@@ -910,7 +912,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         listeners2[var254].interrupt(var242);
                                         var254++;
                                     }
-                                case 2:
+                                break;
+                            }
+                            if (var238 == 2) {
                                     if (var242.listener != null) {
                                         var242.listener.end(var242);
                                     }
@@ -934,7 +938,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         var271++;
                                     }
                                     queue8.AnimationState_this.trackEntryPool.free(var242);
-                                case 3:
+                                break;
+                            }
+                            if (var238 == 3) {
                                     if (var242.listener != null) {
                                         var242.listener.dispose(var242);
                                     }
@@ -947,7 +953,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         var281++;
                                     }
                                     queue8.AnimationState_this.trackEntryPool.free(var242);
-                                case 4:
+                                break;
+                            }
+                            if (var238 == 4) {
                                     if (var242.listener != null) {
                                         var242.listener.complete(var242);
                                     }
@@ -959,10 +967,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         listeners2[var292].complete(var242);
                                         var292++;
                                     }
-                                case 5:
-                                    var299 = var235;
-                                    var235++;
-                                    dyn3 = objects3[var299 + 2];
+                                break;
+                            }
+                            if (var238 == 5) {
+                                    dyn3 = objects3[var235++ + 2];
                                     var53 = dyn3;
                                     if (var242.listener != null) {
                                         var242.listener.event(var242, var53);
@@ -976,6 +984,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         var305++;
                                     }
                             }
+                            break;
                         }
                         var235 += 2;
                     }
@@ -993,22 +1002,23 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
                 }
                 var var329: Bool = true;
-                if (animState2.tracks.length > 0) {
-                    var336 = animState2.tracks[0];
+                var rtIndexvar336 = 0;
+                var rtEntry = if (animState2.tracks.length > rtIndexvar336) {
+                    animState2.tracks[0];
                 } else {
-                    var tracks4: Array<spine.AnimationState.TrackEntry>;
-                    tracks4 = cast animState2.tracks;
-                    var length5: Int;
-                    length5 = tracks4.length;
-                    if (length5 > 1) {
-                        tracks4.splice(1, 1 - length5);
+                    var tracks4: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
+                    var rtSizevar336 = 1;
+                    var length5: Int = tracks4.length;
+                    if (length5 > rtSizevar336) {
+                        tracks4.splice(rtSizevar336, rtSizevar336 - length5);
                     } else {
-                        if (length5 < 1) {
-                            tracks4[1 - 1] = null;
+                        if (length5 < rtSizevar336) {
+                            tracks4[rtSizevar336 - 1] = null;
                         }
                     }
-                    var336 = null;
-                }
+                    null;
+                };
+                var336 = rtEntry;
                 if (var336 != null) {
                     if (var336.nextTrackLast == -1.0) {
                         animState2.tracks[0] = var336.mixingFrom;
@@ -1090,9 +1100,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var432: Float;
                     var432 = defaultMix3;
                     if (get3 != null) {
-                        var length6: Int;
-                        length6 = get3.length;
-                        for (var435 in 0...length6) {
+                        for (var435 in 0...get3.length) {
                             var var437: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                             var437 = get3[var435];
                             if ((var437.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey3)) {
@@ -1104,22 +1112,23 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var417 = var432;
                 }
                 obtain3.mixDuration = var417;
-                if (animState2.tracks.length > 0) {
-                    var451 = animState2.tracks[0];
+                var rtIndexvar451 = 0;
+                var rtNext = if (animState2.tracks.length > rtIndexvar451) {
+                    animState2.tracks[0];
                 } else {
-                    var tracks5: Array<spine.AnimationState.TrackEntry>;
-                    tracks5 = cast animState2.tracks;
-                    var length7: Int;
-                    length7 = tracks5.length;
-                    if (length7 > 1) {
-                        tracks5.splice(1, 1 - length7);
+                    var tracks5: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
+                    var rtSizevar451 = 1;
+                    var length7: Int = tracks5.length;
+                    if (length7 > rtSizevar451) {
+                        tracks5.splice(rtSizevar451, rtSizevar451 - length7);
                     } else {
-                        if (length7 < 1) {
-                            tracks5[1 - 1] = null;
+                        if (length7 < rtSizevar451) {
+                            tracks5[rtSizevar451 - 1] = null;
                         }
                     }
-                    var451 = null;
-                }
+                    null;
+                };
+                var451 = rtNext;
                 animState2.tracks[0] = obtain3;
                 if (var451 != null) {
                     if (var329) {
@@ -1131,7 +1140,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     obtain3.mixingFrom = var451;
                     obtain3.mixTime = 0.0;
                     if (var451.mixingFrom != null && var451.mixDuration > 0.0) {
-                        obtain3.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var451.mixTime / var451.mixDuration)));
+                        var rtRatio = var451.mixTime / var451.mixDuration;
+                        obtain3.interruptAlpha *= Std.int(Math.min(1.0, Std.int(rtRatio)));
                     }
                     var timelinesRotation3: Array<Float>;
                     timelinesRotation3 = var451.timelinesRotation;
@@ -1159,7 +1169,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         dyn5 = objects4[var511 + 1];
                         var var518: spine.AnimationState.TrackEntry;
                         var518 = dyn5;
-                        if (true) {
+                        while (true) {
                             var var523: Int;
                             var var532: Int;
                             var var541: Int;
@@ -1170,8 +1180,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var dyn6: Dynamic;
                             var var582: spine.Event;
                             var var585: Int;
-                            switch (var514) {
-                                case 0:
+                            if (var514 == 0) {
                                     if (var518.listener != null) {
                                         var518.listener.start(var518);
                                     }
@@ -1183,7 +1192,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         listeners3[var523].start(var518);
                                         var523++;
                                     }
-                                case 1:
+                                break;
+                            }
+                            if (var514 == 1) {
                                     if (var518.listener != null) {
                                         var518.listener.interrupt(var518);
                                     }
@@ -1195,7 +1206,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         listeners3[var532].interrupt(var518);
                                         var532++;
                                     }
-                                case 2:
+                                break;
+                            }
+                            if (var514 == 2) {
                                     if (var518.listener != null) {
                                         var518.listener.end(var518);
                                     }
@@ -1219,7 +1232,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         var549++;
                                     }
                                     queue15.AnimationState_this.trackEntryPool.free(var518);
-                                case 3:
+                                break;
+                            }
+                            if (var514 == 3) {
                                     if (var518.listener != null) {
                                         var518.listener.dispose(var518);
                                     }
@@ -1232,7 +1247,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         var560++;
                                     }
                                     queue15.AnimationState_this.trackEntryPool.free(var518);
-                                case 4:
+                                break;
+                            }
+                            if (var514 == 4) {
                                     if (var518.listener != null) {
                                         var518.listener.complete(var518);
                                     }
@@ -1244,10 +1261,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         listeners3[var571].complete(var518);
                                         var571++;
                                     }
-                                case 5:
-                                    var578 = var511;
-                                    var511++;
-                                    dyn6 = objects4[var578 + 2];
+                                break;
+                            }
+                            if (var514 == 5) {
+                                    dyn6 = objects4[var511++ + 2];
                                     var582 = dyn6;
                                     if (var518.listener != null) {
                                         var518.listener.event(var518, var582);
@@ -1261,6 +1278,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         var585++;
                                     }
                             }
+                            break;
                         }
                         var511 += 2;
                     }
@@ -4279,20 +4297,23 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var var14: Bool = true;
         var var18: spine.AnimationState.TrackEntry;
-        if (animState.tracks.length > 0) {
-            var18 = animState.tracks[0];
+        var rtIndexvar18 = 0;
+        var rtEntry = if (animState.tracks.length > rtIndexvar18) {
+            animState.tracks[0];
         } else {
             var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
+            var rtSizevar18 = 1;
             var length2: Int = tracks2.length;
-            if (length2 > 1) {
-                tracks2.splice(1, 1 - length2);
+            if (length2 > rtSizevar18) {
+                tracks2.splice(rtSizevar18, rtSizevar18 - length2);
             } else {
-                if (length2 < 1) {
-                    tracks2[1 - 1] = null;
+                if (length2 < rtSizevar18) {
+                    tracks2[rtSizevar18 - 1] = null;
                 }
             }
-            var18 = null;
-        }
+            null;
+        };
+        var18 = rtEntry;
         if (var18 != null) {
             if (var18.nextTrackLast == -1.0) {
                 animState.tracks[0] = var18.mixingFrom;
@@ -4369,9 +4390,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
             var var37: Float = defaultMix2;
             if (get2 != null) {
-                var length3: Int;
-                length3 = get2.length;
-                for (var136 in 0...length3) {
+                for (var136 in 0...get2.length) {
                     var var38: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                     var38 = get2[var136];
                     if ((var38.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
@@ -4384,20 +4403,23 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         obtain2.mixDuration = var122;
         var var40: spine.AnimationState.TrackEntry;
-        if (animState.tracks.length > 0) {
-            var40 = animState.tracks[0];
+        var rtIndexvar40 = 0;
+        var rtNext = if (animState.tracks.length > rtIndexvar40) {
+            animState.tracks[0];
         } else {
             var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
+            var rtSizevar40 = 1;
             var length4: Int = tracks3.length;
-            if (length4 > 1) {
-                tracks3.splice(1, 1 - length4);
+            if (length4 > rtSizevar40) {
+                tracks3.splice(rtSizevar40, rtSizevar40 - length4);
             } else {
-                if (length4 < 1) {
-                    tracks3[1 - 1] = null;
+                if (length4 < rtSizevar40) {
+                    tracks3[rtSizevar40 - 1] = null;
                 }
             }
-            var40 = null;
-        }
+            null;
+        };
+        var40 = rtNext;
         animState.tracks[0] = obtain2;
         if (var40 != null) {
             if (var14) {
@@ -4409,7 +4431,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             obtain2.mixingFrom = var40;
             obtain2.mixTime = 0.0;
             if (var40.mixingFrom != null && var40.mixDuration > 0.0) {
-                obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var40.mixTime / var40.mixDuration)));
+                var rtRatio = var40.mixTime / var40.mixDuration;
+                obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(rtRatio)));
             }
             var timelinesRotation2: Array<Float> = var40.timelinesRotation;
             (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
@@ -4433,87 +4456,89 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 dyn2 = objects3[var203 + 1];
                 var var210: spine.AnimationState.TrackEntry;
                 var210 = dyn2;
-                if (true) {
+                while (true) {
                     var var214: Int;
-                    var var222: Int;
-                    var var231: Int;
-                    var var239: Int;
-                    var var249: Int;
-                    var var260: Int;
                     var var267: Int;
                     var dyn3: Dynamic;
                     var var49: spine.Event;
-                    var var273: Int;
-                    switch (var206) {
-                        case 0:
+                    if (var206 == 0) {
                             if (var210.listener != null) {
                                 var210.listener.start(var210);
                             }
-                            var214 = 0;
+                            var var214 = 0;
                             while (var214 < listeners2.length) {
                                 listeners2[var214].start(var210);
                                 var214++;
                             }
-                        case 1:
+                        break;
+                    }
+                    if (var206 == 1) {
                             if (var210.listener != null) {
                                 var210.listener.interrupt(var210);
                             }
-                            var222 = 0;
-                            while (var222 < listeners2.length) {
-                                listeners2[var222].interrupt(var210);
-                                var222++;
+                            var var214 = 0;
+                            while (var214 < listeners2.length) {
+                                listeners2[var214].interrupt(var210);
+                                var214++;
                             }
-                        case 2:
+                        break;
+                    }
+                    if (var206 == 2) {
                             if (var210.listener != null) {
                                 var210.listener.end(var210);
                             }
-                            var231 = 0;
-                            while (var231 < listeners2.length) {
-                                listeners2[var231].end(var210);
-                                var231++;
+                            var var214 = 0;
+                            while (var214 < listeners2.length) {
+                                listeners2[var214].end(var210);
+                                var214++;
                             }
                             if (var210.listener != null) {
                                 var210.listener.dispose(var210);
                             }
-                            var239 = 0;
-                            while (var239 < listeners2.length) {
-                                listeners2[var239].dispose(var210);
-                                var239++;
+                            var var214 = 0;
+                            while (var214 < listeners2.length) {
+                                listeners2[var214].dispose(var210);
+                                var214++;
                             }
                             queue8.AnimationState_this.trackEntryPool.free(var210);
-                        case 3:
+                        break;
+                    }
+                    if (var206 == 3) {
                             if (var210.listener != null) {
                                 var210.listener.dispose(var210);
                             }
-                            var249 = 0;
-                            while (var249 < listeners2.length) {
-                                listeners2[var249].dispose(var210);
-                                var249++;
+                            var var214 = 0;
+                            while (var214 < listeners2.length) {
+                                listeners2[var214].dispose(var210);
+                                var214++;
                             }
                             queue8.AnimationState_this.trackEntryPool.free(var210);
-                        case 4:
+                        break;
+                    }
+                    if (var206 == 4) {
                             if (var210.listener != null) {
                                 var210.listener.complete(var210);
                             }
-                            var260 = 0;
-                            while (var260 < listeners2.length) {
-                                listeners2[var260].complete(var210);
-                                var260++;
+                            var var214 = 0;
+                            while (var214 < listeners2.length) {
+                                listeners2[var214].complete(var210);
+                                var214++;
                             }
-                        case 5:
-                            var267 = var203;
-                            var203++;
-                            dyn3 = objects3[var267 + 2];
+                        break;
+                    }
+                    if (var206 == 5) {
+                            dyn3 = objects3[var203++ + 2];
                             var49 = dyn3;
                             if (var210.listener != null) {
                                 var210.listener.event(var210, var49);
                             }
-                            var273 = 0;
-                            while (var273 < listeners2.length) {
-                                listeners2[var273].event(var210, var49);
-                                var273++;
+                            var var214 = 0;
+                            while (var214 < listeners2.length) {
+                                listeners2[var214].event(var210, var49);
+                                var214++;
                             }
                     }
+                    break;
                 }
                 var203 += 2;
             }
@@ -4531,20 +4556,23 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var var297: Bool = true;
         var var304: spine.AnimationState.TrackEntry;
-        if (animState2.tracks.length > 0) {
-            var304 = animState2.tracks[0];
+        var rtIndexvar304 = 0;
+        var rtEntry = if (animState2.tracks.length > rtIndexvar304) {
+            animState2.tracks[0];
         } else {
             var tracks4: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
+            var rtSizevar304 = 1;
             var length5: Int = tracks4.length;
-            if (length5 > 1) {
-                tracks4.splice(1, 1 - length5);
+            if (length5 > rtSizevar304) {
+                tracks4.splice(rtSizevar304, rtSizevar304 - length5);
             } else {
-                if (length5 < 1) {
-                    tracks4[1 - 1] = null;
+                if (length5 < rtSizevar304) {
+                    tracks4[rtSizevar304 - 1] = null;
                 }
             }
-            var304 = null;
-        }
+            null;
+        };
+        var304 = rtEntry;
         if (var304 != null) {
             if (var304.nextTrackLast == -1.0) {
                 animState2.tracks[0] = var304.mixingFrom;
@@ -4621,9 +4649,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var get3: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data3.animationToMixTime.get(tempAnimationStateDataKey3.getHashCode());
             var var400: Float = defaultMix3;
             if (get3 != null) {
-                var length6: Int;
-                length6 = get3.length;
-                for (var403 in 0...length6) {
+                for (var403 in 0...get3.length) {
                     var var405: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                     var405 = get3[var403];
                     if ((var405.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey3)) {
@@ -4636,20 +4662,23 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         obtain3.mixDuration = var385;
         var var419: spine.AnimationState.TrackEntry;
-        if (animState2.tracks.length > 0) {
-            var419 = animState2.tracks[0];
+        var rtIndexvar419 = 0;
+        var rtNext = if (animState2.tracks.length > rtIndexvar419) {
+            animState2.tracks[0];
         } else {
             var tracks5: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
+            var rtSizevar419 = 1;
             var length7: Int = tracks5.length;
-            if (length7 > 1) {
-                tracks5.splice(1, 1 - length7);
+            if (length7 > rtSizevar419) {
+                tracks5.splice(rtSizevar419, rtSizevar419 - length7);
             } else {
-                if (length7 < 1) {
-                    tracks5[1 - 1] = null;
+                if (length7 < rtSizevar419) {
+                    tracks5[rtSizevar419 - 1] = null;
                 }
             }
-            var419 = null;
-        }
+            null;
+        };
+        var419 = rtNext;
         animState2.tracks[0] = obtain3;
         if (var419 != null) {
             if (var297) {
@@ -4661,7 +4690,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             obtain3.mixingFrom = var419;
             obtain3.mixTime = 0.0;
             if (var419.mixingFrom != null && var419.mixDuration > 0.0) {
-                obtain3.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var419.mixTime / var419.mixDuration)));
+                var rtRatio = var419.mixTime / var419.mixDuration;
+                obtain3.interruptAlpha *= Std.int(Math.min(1.0, Std.int(rtRatio)));
             }
             var timelinesRotation3: Array<Float> = var419.timelinesRotation;
             (cast timelinesRotation3.splice(0, timelinesRotation3.length) : Array<Float>);
@@ -4685,7 +4715,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 dyn5 = objects4[var479 + 1];
                 var var486: spine.AnimationState.TrackEntry;
                 var486 = dyn5;
-                if (true) {
+                while (true) {
                     var var491: Int;
                     var var500: Int;
                     var var509: Int;
@@ -4696,8 +4726,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var dyn6: Dynamic;
                     var var550: spine.Event;
                     var var553: Int;
-                    switch (var482) {
-                        case 0:
+                    if (var482 == 0) {
                             if (var486.listener != null) {
                                 var486.listener.start(var486);
                             }
@@ -4706,7 +4735,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 listeners3[var491].start(var486);
                                 var491++;
                             }
-                        case 1:
+                        break;
+                    }
+                    if (var482 == 1) {
                             if (var486.listener != null) {
                                 var486.listener.interrupt(var486);
                             }
@@ -4715,7 +4746,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 listeners3[var500].interrupt(var486);
                                 var500++;
                             }
-                        case 2:
+                        break;
+                    }
+                    if (var482 == 2) {
                             if (var486.listener != null) {
                                 var486.listener.end(var486);
                             }
@@ -4733,7 +4766,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 var517++;
                             }
                             queue15.AnimationState_this.trackEntryPool.free(var486);
-                        case 3:
+                        break;
+                    }
+                    if (var482 == 3) {
                             if (var486.listener != null) {
                                 var486.listener.dispose(var486);
                             }
@@ -4743,7 +4778,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 var528++;
                             }
                             queue15.AnimationState_this.trackEntryPool.free(var486);
-                        case 4:
+                        break;
+                    }
+                    if (var482 == 4) {
                             if (var486.listener != null) {
                                 var486.listener.complete(var486);
                             }
@@ -4752,10 +4789,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 listeners3[var539].complete(var486);
                                 var539++;
                             }
-                        case 5:
-                            var546 = var479;
-                            var479++;
-                            dyn6 = objects4[var546 + 2];
+                        break;
+                    }
+                    if (var482 == 5) {
+                            dyn6 = objects4[var479++ + 2];
                             var550 = dyn6;
                             if (var486.listener != null) {
                                 var486.listener.event(var486, var550);
@@ -4766,6 +4803,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 var553++;
                             }
                     }
+                    break;
                 }
                 var479 += 2;
             }

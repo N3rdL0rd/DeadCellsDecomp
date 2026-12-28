@@ -124,25 +124,21 @@ class S_Fly extends en.Mob {
             if (e == null) {
                 var62 = 99999.0;
             } else {
+                var roundtripScale:Float = 0.020833333333333332;
                 var var68: Float;
                 var68 = this.cx + this.xr - (e.cx + e.xr);
                 var var81: Float;
-                var81 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                var81 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
                 var62 = var68 * var68 + var81 * var81;
             }
             var3 = Math.sqrt(var62);
         }
-        var var12: Bool;
-        var var13: Null<Int>;
-        var var2: Entity;
         var var20: Bool;
         if (var3 < (cast 15) * 0.6) {
-            var12 = false;
-            var13 = null;
-            var2 = this;
-            if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                var20 = false;
-            } else {
+            var var12: Bool = false;
+            var var13: Null<Int> = null;
+            var var2: Entity = this;
+            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var var17: LevelMap;
                 if (this._level == null) {
                     var17 = null;
@@ -154,13 +150,12 @@ class S_Fly extends en.Mob {
                 var eCy: Int;
                 eCy = e.cy;
                 var20 = var17.hasColl(eCx, eCy);
+            } else {
+                var20 = false;
             }
-        } else {
-            return false;
-        }
         if (var20) {
-            if (!super.sightCheckCase(e.cx - 1, e.cy, false, null)) {
-                return super.sightCheckCase(e.cx + 1, e.cy, false, null);
+            if (!super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
+                return super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             }
             return true;
         }
@@ -174,51 +169,25 @@ class S_Fly extends en.Mob {
             var var31: Int = var147;
             var var32: Int = var160;
             var var163: LevelMap;
-            if (this._level == null) {
+            if ((this : Entity)._level == null) {
                 var163 = null;
             } else {
-                var163 = this._level.map;
+                var163 = (this : Entity)._level.map;
             }
             var var23: LevelMap;
             var var38: Bool;
-            if (var125 >= 0 && var125 < var163.wid && var138 >= 0 && var138 < var163.hei) {
-                if (var163.hasColl(var125, var138) && var163.collisions[var125 + var138 * var163.wid] & 4 == 0) {
-                    if (var12) {
-                        if (this._level == null) {
-                            var23 = null;
-                        } else {
-                            var23 = this._level.map;
-                        }
-                        if (var125 >= 0 && var125 < var23.wid && var138 >= 0 && var138 < var23.hei) {
-                            if (var23.collisions[var125 + var138 * var23.wid] & 8 != 0) {
-                                if (var23.hasColl(var125, var138 + 1)) {
-                                    var38 = var125 >= 0 && var125 < var23.wid && var138 - 1 >= 0 && var138 - 1 < var23.hei && var23.collisions[var125 + (var138 - 1) * var23.wid] & 512 != 0;
-                                } else {
-                                    var38 = true;
-                                }
-                            } else {
-                                var38 = false;
-                            }
-                        } else {
-                            var38 = false;
-                        }
-                    } else {
-                        var38 = false;
-                    }
-                } else {
-                    var38 = true;
-                }
-            } else {
+            if (!(var125 >= 0 && var125 < var163.wid && var138 >= 0 && var138 < var163.hei) || var163.hasColl(var125, var138) && var163.collisions[var125 + var138 * var163.wid] & 4 == 0) {
                 if (var12) {
-                    if (this._level == null) {
+                    if ((this : Entity)._level == null) {
                         var23 = null;
                     } else {
-                        var23 = this._level.map;
+                        var23 = (this : Entity)._level.map;
                     }
                     if (var125 >= 0 && var125 < var23.wid && var138 >= 0 && var138 < var23.hei) {
                         if (var23.collisions[var125 + var138 * var23.wid] & 8 != 0) {
                             if (var23.hasColl(var125, var138 + 1)) {
-                                var38 = var125 >= 0 && var125 < var23.wid && var138 - 1 >= 0 && var138 - 1 < var23.hei && var23.collisions[var125 + (var138 - 1) * var23.wid] & 512 != 0;
+                                var rtIndex = var138 - 1;
+                                var38 = var125 >= 0 && var125 < var23.wid && rtIndex >= 0 && rtIndex < var23.hei && var23.collisions[var125 + (rtIndex) * var23.wid] & 512 != 0;
                             } else {
                                 var38 = true;
                             }
@@ -231,14 +200,16 @@ class S_Fly extends en.Mob {
                 } else {
                     var38 = false;
                 }
+            } else {
+                var38 = true;
             }
             var var41: Bool;
             if (!var38) {
                 var var249: LevelMap;
-                if (this._level == null) {
+                if ((this : Entity)._level == null) {
                     var249 = null;
                 } else {
-                    var249 = this._level.map;
+                    var249 = (this : Entity)._level.map;
                 }
                 var var251: Int;
                 var251 = cast(var13, Int);
@@ -257,51 +228,25 @@ class S_Fly extends en.Mob {
             var var375: Bool;
             if (var41) {
                 var var265: LevelMap;
-                if (this._level == null) {
+                if ((this : Entity)._level == null) {
                     var265 = null;
                 } else {
-                    var265 = this._level.map;
+                    var265 = (this : Entity)._level.map;
                 }
                 var var36: LevelMap;
                 var var44: Bool;
-                if (var147 >= 0 && var147 < var265.wid && var160 >= 0 && var160 < var265.hei) {
-                    if (var265.hasColl(var147, var160) && var265.collisions[var147 + var160 * var265.wid] & 4 == 0) {
-                        if (var12) {
-                            if (this._level == null) {
-                                var36 = null;
-                            } else {
-                                var36 = this._level.map;
-                            }
-                            if (var147 >= 0 && var147 < var36.wid && var160 >= 0 && var160 < var36.hei) {
-                                if (var36.collisions[var147 + var160 * var36.wid] & 8 != 0) {
-                                    if (var36.hasColl(var147, var160 + 1)) {
-                                        var44 = var147 >= 0 && var147 < var36.wid && var160 - 1 >= 0 && var160 - 1 < var36.hei && var36.collisions[var147 + (var160 - 1) * var36.wid] & 512 != 0;
-                                    } else {
-                                        var44 = true;
-                                    }
-                                } else {
-                                    var44 = false;
-                                }
-                            } else {
-                                var44 = false;
-                            }
-                        } else {
-                            var44 = false;
-                        }
-                    } else {
-                        var44 = true;
-                    }
-                } else {
+                if (!(var147 >= 0 && var147 < var265.wid && var160 >= 0 && var160 < var265.hei) || var265.hasColl(var147, var160) && var265.collisions[var147 + var160 * var265.wid] & 4 == 0) {
                     if (var12) {
-                        if (this._level == null) {
+                        if ((this : Entity)._level == null) {
                             var36 = null;
                         } else {
-                            var36 = this._level.map;
+                            var36 = (this : Entity)._level.map;
                         }
                         if (var147 >= 0 && var147 < var36.wid && var160 >= 0 && var160 < var36.hei) {
                             if (var36.collisions[var147 + var160 * var36.wid] & 8 != 0) {
                                 if (var36.hasColl(var147, var160 + 1)) {
-                                    var44 = var147 >= 0 && var147 < var36.wid && var160 - 1 >= 0 && var160 - 1 < var36.hei && var36.collisions[var147 + (var160 - 1) * var36.wid] & 512 != 0;
+                                    var rtIndex = var160 - 1;
+                                    var44 = var147 >= 0 && var147 < var36.wid && rtIndex >= 0 && rtIndex < var36.hei && var36.collisions[var147 + (rtIndex) * var36.wid] & 512 != 0;
                                 } else {
                                     var44 = true;
                                 }
@@ -314,14 +259,16 @@ class S_Fly extends en.Mob {
                     } else {
                         var44 = false;
                     }
+                } else {
+                    var44 = true;
                 }
                 var var45: Bool;
                 if (!var44) {
                     var var356: LevelMap;
-                    if (this._level == null) {
+                    if ((this : Entity)._level == null) {
                         var356 = null;
                     } else {
-                        var356 = this._level.map;
+                        var356 = (this : Entity)._level.map;
                     }
                     var var358: Int;
                     var358 = cast(var13, Int);
@@ -349,7 +296,7 @@ class S_Fly extends en.Mob {
             var var381: Int = (var378 < 0 ? -var378 : var378);
             var var383: Int = (var379 < 0 ? -var379 : var379);
             var var384: Bool = var381 > var383;
-            if (var381 > var383) {
+            if (var384) {
                 var161 = var138;
                 var30 = var125;
                 var31 = var160;
@@ -375,8 +322,7 @@ class S_Fly extends en.Mob {
             var var395: Bool = true;
             if (var384) {
                 var var52: Int;
-                var52 = var31 + 1;
-                for (var396 in var161...var52) {
+                for (var396 in var161...(var31 + 1)) {
                     var var398: LevelMap;
                     if (var2._level == null) {
                         var398 = null;
@@ -385,48 +331,7 @@ class S_Fly extends en.Mob {
                     }
                     var var431: LevelMap;
                     var var58: Bool;
-                    if (var49 >= 0 && var49 < var398.wid && var396 >= 0 && var396 < var398.hei) {
-                        var var417: Bool;
-                        if (var49 >= 0 && var49 < var398.wid && var396 >= 0 && var396 < var398.hei) {
-                            var wid2: Int;
-                            wid2 = var398.wid;
-                            var417 = var398.collisions[var49 + var396 * var398.wid] & 1 != 0;
-                        } else {
-                            var417 = true;
-                        }
-                        if (var417) {
-                            var wid3: Int;
-                            wid3 = var398.wid;
-                            if (var398.collisions[var49 + var396 * var398.wid] & 4 == 0) {
-                                if (var12) {
-                                    if (var2._level == null) {
-                                        var431 = null;
-                                    } else {
-                                        var431 = var2._level.map;
-                                    }
-                                    if (var49 >= 0 && var49 < var431.wid && var396 >= 0 && var396 < var431.hei) {
-                                        if (var431.collisions[var49 + var396 * var431.wid] & 8 != 0) {
-                                            if (var431.hasColl(var49, var396 + 1)) {
-                                                var58 = var49 >= 0 && var49 < var431.wid && var396 - 1 >= 0 && var396 - 1 < var431.hei && var431.collisions[var49 + (var396 - 1) * var431.wid] & 512 != 0;
-                                            } else {
-                                                var58 = true;
-                                            }
-                                        } else {
-                                            var58 = false;
-                                        }
-                                    } else {
-                                        var58 = false;
-                                    }
-                                } else {
-                                    var58 = false;
-                                }
-                            } else {
-                                var58 = true;
-                            }
-                        } else {
-                            var58 = true;
-                        }
-                    } else {
+                    if (!(var49 >= 0 && var49 < var398.wid && var396 >= 0 && var396 < var398.hei) || (var49 >= 0 && var49 < var398.wid && var396 >= 0 && var396 < var398.hei ? var398.collisions[var49 + var396 * var398.wid] & 1 != 0 : true) && var398.collisions[var49 + var396 * var398.wid] & 4 == 0) {
                         if (var12) {
                             if (var2._level == null) {
                                 var431 = null;
@@ -436,7 +341,8 @@ class S_Fly extends en.Mob {
                             if (var49 >= 0 && var49 < var431.wid && var396 >= 0 && var396 < var431.hei) {
                                 if (var431.collisions[var49 + var396 * var431.wid] & 8 != 0) {
                                     if (var431.hasColl(var49, var396 + 1)) {
-                                        var58 = var49 >= 0 && var49 < var431.wid && var396 - 1 >= 0 && var396 - 1 < var431.hei && var431.collisions[var49 + (var396 - 1) * var431.wid] & 512 != 0;
+                                        var rtIndex = var396 - 1;
+                                        var58 = var49 >= 0 && var49 < var431.wid && rtIndex >= 0 && rtIndex < var431.hei && var431.collisions[var49 + (rtIndex) * var431.wid] & 512 != 0;
                                     } else {
                                         var58 = true;
                                     }
@@ -449,6 +355,8 @@ class S_Fly extends en.Mob {
                         } else {
                             var58 = false;
                         }
+                    } else {
+                        var58 = true;
                     }
                     var var60: Bool;
                     if (!var58) {
@@ -461,7 +369,6 @@ class S_Fly extends en.Mob {
                         var var487: Int;
                         var487 = cast(var13, Int);
                         var wid4: Int;
-                        wid4 = var485.wid;
                         var var490: Int;
                         var490 = var49 + var396 * var485.wid;
                         if (var490 >= var485.fastSpots.length) {
@@ -488,8 +395,7 @@ class S_Fly extends en.Mob {
                 }
             } else {
                 var var511: Int;
-                var511 = var31 + 1;
-                for (var512 in var161...var511) {
+                for (var512 in var161...(var31 + 1)) {
                     var var514: LevelMap;
                     if (var2._level == null) {
                         var514 = null;
@@ -498,48 +404,7 @@ class S_Fly extends en.Mob {
                     }
                     var var550: LevelMap;
                     var var605: Bool;
-                    if (var512 >= 0 && var512 < var514.wid && var49 >= 0 && var49 < var514.hei) {
-                        var var536: Bool;
-                        if (var512 >= 0 && var512 < var514.wid && var49 >= 0 && var49 < var514.hei) {
-                            var wid5: Int;
-                            wid5 = var514.wid;
-                            var536 = var514.collisions[var512 + var49 * var514.wid] & 1 != 0;
-                        } else {
-                            var536 = true;
-                        }
-                        if (var536) {
-                            var wid6: Int;
-                            wid6 = var514.wid;
-                            if (var514.collisions[var512 + var49 * var514.wid] & 4 == 0) {
-                                if (var12) {
-                                    if (var2._level == null) {
-                                        var550 = null;
-                                    } else {
-                                        var550 = var2._level.map;
-                                    }
-                                    if (var512 >= 0 && var512 < var550.wid && var49 >= 0 && var49 < var550.hei) {
-                                        if (var550.collisions[var512 + var49 * var550.wid] & 8 != 0) {
-                                            if (var550.hasColl(var512, var49 + 1)) {
-                                                var605 = var512 >= 0 && var512 < var550.wid && var49 - 1 >= 0 && var49 - 1 < var550.hei && var550.collisions[var512 + (var49 - 1) * var550.wid] & 512 != 0;
-                                            } else {
-                                                var605 = true;
-                                            }
-                                        } else {
-                                            var605 = false;
-                                        }
-                                    } else {
-                                        var605 = false;
-                                    }
-                                } else {
-                                    var605 = false;
-                                }
-                            } else {
-                                var605 = true;
-                            }
-                        } else {
-                            var605 = true;
-                        }
-                    } else {
+                    if (!(var512 >= 0 && var512 < var514.wid && var49 >= 0 && var49 < var514.hei) || (var512 >= 0 && var512 < var514.wid && var49 >= 0 && var49 < var514.hei ? var514.collisions[var512 + var49 * var514.wid] & 1 != 0 : true) && var514.collisions[var512 + var49 * var514.wid] & 4 == 0) {
                         if (var12) {
                             if (var2._level == null) {
                                 var550 = null;
@@ -549,7 +414,8 @@ class S_Fly extends en.Mob {
                             if (var512 >= 0 && var512 < var550.wid && var49 >= 0 && var49 < var550.hei) {
                                 if (var550.collisions[var512 + var49 * var550.wid] & 8 != 0) {
                                     if (var550.hasColl(var512, var49 + 1)) {
-                                        var605 = var512 >= 0 && var512 < var550.wid && var49 - 1 >= 0 && var49 - 1 < var550.hei && var550.collisions[var512 + (var49 - 1) * var550.wid] & 512 != 0;
+                                        var rtIndex = var49 - 1;
+                                        var605 = var512 >= 0 && var512 < var550.wid && rtIndex >= 0 && rtIndex < var550.hei && var550.collisions[var512 + (rtIndex) * var550.wid] & 512 != 0;
                                     } else {
                                         var605 = true;
                                     }
@@ -562,6 +428,8 @@ class S_Fly extends en.Mob {
                         } else {
                             var605 = false;
                         }
+                    } else {
+                        var605 = true;
                     }
                     var var615: Bool;
                     if (!var605) {
@@ -574,7 +442,6 @@ class S_Fly extends en.Mob {
                         var var609: Int;
                         var609 = cast(var13, Int);
                         var wid7: Int;
-                        wid7 = var607.wid;
                         var var612: Int;
                         var612 = var512 + var49 * var607.wid;
                         if (var612 >= var607.fastSpots.length) {
@@ -614,16 +481,16 @@ class S_Fly extends en.Mob {
         }
         var var640: Int;
         var var642: Int;
-        if (var61(var125, var138) && var61(var147, var160)) {
+        if (!(var61(var125, var138) && var61(var147, var160))) {
+            return false;
+        } else {
             var var639: Int = var160 - var138;
             var640 = var147 - var125;
             var642 = (var639 < 0 ? -var639 : var639);
-        } else {
-            return false;
         }
         var var644: Int = (var640 < 0 ? -var640 : var640);
         var var645: Bool = var642 > var644;
-        if (var642 > var644) {
+        if (var645) {
             var632 = var138;
             var633 = var125;
             var634 = var160;
@@ -646,8 +513,7 @@ class S_Fly extends en.Mob {
         var var659: Int = (var633 < var635 ? 1 : -1);
         var var660: Bool = true;
         if (var645) {
-            var var663: Int = var634 + 1;
-            for (var664 in var632...var663) {
+            for (var664 in var632...(var634 + 1)) {
                 if (!var61(var658, var664)) {
                     var660 = false;
                     break;
@@ -661,8 +527,7 @@ class S_Fly extends en.Mob {
                 }
             }
         } else {
-            var var673: Int = var634 + 1;
-            for (var674 in var632...var673) {
+            for (var674 in var632...(var634 + 1)) {
                 if (!var61(var674, var658)) {
                     var660 = false;
                     break;
@@ -677,6 +542,8 @@ class S_Fly extends en.Mob {
             }
         }
         return var660;
+        }
+        return false;
     }
 
     public override function postUpdate(): Void {

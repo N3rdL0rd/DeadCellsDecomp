@@ -46,7 +46,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
         var gc: GameCinematic = new GameCinematic();
         gc.allowAutoSkipOption = false;
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx - 1) * 24, 1, 2.0, null), 0, null);
+        gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx - 1) * 24, 1, (null : (Void -> Void))), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(function() {}, 200, null);
         gc.cm.__add(() -> this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null), 0, null);

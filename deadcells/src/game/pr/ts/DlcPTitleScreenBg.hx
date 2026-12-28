@@ -39,205 +39,203 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     public var grass: Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
 
     public function new(wrapper: h2d.Object<Dynamic>, titleLib: SpriteLib, gameOverVersion: Bool = false) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         this.gameOverVersion = false;
         super(wrapper, titleLib);
         this.gameOverVersion = gameOverVersion;
         this.layer = new h2d.Layers(wrapper);
-        var hSprite: HSprite = new HSprite(titleLib, "tilteFrontPineTree_DLCP");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
+        var hSprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "tilteFrontPineTree_DLCP", 0, null);
+        if (null != null) {
+            null.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
+        var pivot2: libs.heaps.slib.SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
+        if (null != null) {
+            hSprite.smooth = null;
         }
         this.front = hSprite;
-        var hSprite2: HSprite = new HSprite(titleLib, "tilteFrontRock_DLCP");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite2);
+        var hSprite2: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "tilteFrontRock_DLCP", 0, null);
+        if (null != null) {
+            null.addChild(hSprite2);
         }
-        var pivot3: SpritePivot = hSprite2.pivot;
+        var pivot3: libs.heaps.slib.SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = 0.0;
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
+        if (null != null) {
+            hSprite2.smooth = null;
         }
         this.frontRock = hSprite2;
-        var hSprite3: HSprite = new HSprite(titleLib, "PineTree1");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite3);
+        var hSprite3: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "PineTree1", 0, null);
+        if (null != null) {
+            null.addChild(hSprite3);
         }
-        var pivot4: SpritePivot = hSprite3.pivot;
+        var pivot4: libs.heaps.slib.SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = 0.0;
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite3.smooth = __dcNs;
+        if (null != null) {
+            hSprite3.smooth = null;
         }
         this.pineTreeFront1 = hSprite3;
-        var hSprite4: HSprite = new HSprite(titleLib, "PineTree2");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite4);
+        var hSprite4: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "PineTree2", 0, null);
+        if (null != null) {
+            null.addChild(hSprite4);
         }
-        var pivot5: SpritePivot = hSprite4.pivot;
+        var pivot5: libs.heaps.slib.SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = 0.0;
         pivot5.centerFactorY = 0.0;
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite4.smooth = __dcNs;
+        if (null != null) {
+            hSprite4.smooth = null;
         }
         this.pineTreeFront2 = hSprite4;
-        var hSprite5: HSprite = new HSprite(titleLib, "PineTree3");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite5);
+        var hSprite5: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "PineTree3", 0, null);
+        if (null != null) {
+            null.addChild(hSprite5);
         }
-        var pivot6: SpritePivot = hSprite5.pivot;
+        var pivot6: libs.heaps.slib.SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = 0.0;
         pivot6.centerFactorY = 0.0;
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite5.smooth = __dcNs;
+        if (null != null) {
+            hSprite5.smooth = null;
         }
         this.pineTreeFront3 = hSprite5;
-        var hSprite6: HSprite = new HSprite(titleLib, "PineTree4");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite6);
+        var hSprite6: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "PineTree4", 0, null);
+        if (null != null) {
+            null.addChild(hSprite6);
         }
-        var pivot7: SpritePivot = hSprite6.pivot;
+        var pivot7: libs.heaps.slib.SpritePivot = hSprite6.pivot;
         pivot7.centerFactorX = 0.0;
         pivot7.centerFactorY = 0.0;
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite6.smooth = __dcNs;
+        if (null != null) {
+            hSprite6.smooth = null;
         }
         this.pineTreeMid1 = hSprite6;
-        var hSprite7: HSprite = new HSprite(titleLib, "PineTree5");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite7);
+        var hSprite7: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "PineTree5", 0, null);
+        if (null != null) {
+            null.addChild(hSprite7);
         }
-        var pivot8: SpritePivot = hSprite7.pivot;
+        var pivot8: libs.heaps.slib.SpritePivot = hSprite7.pivot;
         pivot8.centerFactorX = 0.0;
         pivot8.centerFactorY = 0.0;
         pivot8.usingFactor = true;
         pivot8.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite7.smooth = __dcNs;
+        if (null != null) {
+            hSprite7.smooth = null;
         }
         this.pineTreeMid2 = hSprite7;
-        var hSprite8: HSprite = new HSprite(titleLib, "tilteBGPineTree3_DLCP");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite8);
+        var hSprite8: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "tilteBGPineTree3_DLCP", 0, null);
+        if (null != null) {
+            null.addChild(hSprite8);
         }
-        var pivot9: SpritePivot = hSprite8.pivot;
+        var pivot9: libs.heaps.slib.SpritePivot = hSprite8.pivot;
         pivot9.centerFactorX = 0.0;
         pivot9.centerFactorY = 0.0;
         pivot9.usingFactor = true;
         pivot9.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite8.smooth = __dcNs;
+        if (null != null) {
+            hSprite8.smooth = null;
         }
         this.pineTreeBack1 = hSprite8;
-        var hSprite9: HSprite = new HSprite(titleLib, "lightPixel");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite9);
+        var hSprite9: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "lightPixel", 0, null);
+        if (null != null) {
+            null.addChild(hSprite9);
         }
-        var pivot10: SpritePivot = hSprite9.pivot;
+        var pivot10: libs.heaps.slib.SpritePivot = hSprite9.pivot;
         pivot10.centerFactorX = 0.0;
         pivot10.centerFactorY = 0.0;
         pivot10.usingFactor = true;
         pivot10.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite9.smooth = __dcNs;
+        if (null != null) {
+            hSprite9.smooth = null;
         }
         this.lightWindow = hSprite9;
-        var hSprite10: HSprite = new HSprite(titleLib, "castle_DLCP");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite10);
+        var hSprite10: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "castle_DLCP", 0, null);
+        if (null != null) {
+            null.addChild(hSprite10);
         }
-        var pivot11: SpritePivot = hSprite10.pivot;
+        var pivot11: libs.heaps.slib.SpritePivot = hSprite10.pivot;
         pivot11.centerFactorX = 0.0;
         pivot11.centerFactorY = 0.0;
         pivot11.usingFactor = true;
         pivot11.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite10.smooth = __dcNs;
+        if (null != null) {
+            hSprite10.smooth = null;
         }
         this.castle = hSprite10;
-        var hSprite11: HSprite = new HSprite(titleLib, "mountainBG_DLCP");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite11);
+        var hSprite11: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "mountainBG_DLCP", 0, null);
+        if (null != null) {
+            null.addChild(hSprite11);
         }
-        var pivot12: SpritePivot = hSprite11.pivot;
+        var pivot12: libs.heaps.slib.SpritePivot = hSprite11.pivot;
         pivot12.centerFactorX = 0.0;
         pivot12.centerFactorY = 0.0;
         pivot12.usingFactor = true;
         pivot12.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite11.smooth = __dcNs;
+        if (null != null) {
+            hSprite11.smooth = null;
         }
         this.mountainBG = hSprite11;
-        var hSprite12: HSprite = new HSprite(titleLib, "clouds002_DLCP");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite12);
+        var hSprite12: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "clouds002_DLCP", 0, null);
+        if (null != null) {
+            null.addChild(hSprite12);
         }
-        var pivot13: SpritePivot = hSprite12.pivot;
+        var pivot13: libs.heaps.slib.SpritePivot = hSprite12.pivot;
         pivot13.centerFactorX = 0.0;
         pivot13.centerFactorY = 0.0;
         pivot13.usingFactor = true;
         pivot13.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite12.smooth = __dcNs;
+        if (null != null) {
+            hSprite12.smooth = null;
         }
         this.lowCloudsFront = hSprite12;
-        var hSprite13: HSprite = new HSprite(titleLib, "clouds001_DLCP");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite13);
+        var hSprite13: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "clouds001_DLCP", 0, null);
+        if (null != null) {
+            null.addChild(hSprite13);
         }
-        var pivot14: SpritePivot = hSprite13.pivot;
+        var pivot14: libs.heaps.slib.SpritePivot = hSprite13.pivot;
         pivot14.centerFactorX = 0.0;
         pivot14.centerFactorY = 0.0;
         pivot14.usingFactor = true;
         pivot14.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite13.smooth = __dcNs;
+        if (null != null) {
+            hSprite13.smooth = null;
         }
         this.lowCloudsBack = hSprite13;
-        var hSprite14: HSprite = new HSprite(titleLib, "clouds003_DLCP");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite14);
+        var hSprite14: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "clouds003_DLCP", 0, null);
+        if (null != null) {
+            null.addChild(hSprite14);
         }
-        var pivot15: SpritePivot = hSprite14.pivot;
+        var pivot15: libs.heaps.slib.SpritePivot = hSprite14.pivot;
         pivot15.centerFactorX = 0.0;
         pivot15.centerFactorY = 0.0;
         pivot15.usingFactor = true;
         pivot15.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite14.smooth = __dcNs;
+        if (null != null) {
+            hSprite14.smooth = null;
         }
         this.topClouds = hSprite14;
-        var hSprite15: HSprite = new HSprite(titleLib, "titleScreen_DLCP");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite15);
+        var hSprite15: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(titleLib, "titleScreen_DLCP", 0, null);
+        if (null != null) {
+            null.addChild(hSprite15);
         }
-        var pivot16: SpritePivot = hSprite15.pivot;
+        var pivot16: libs.heaps.slib.SpritePivot = hSprite15.pivot;
         pivot16.centerFactorX = 0.0;
         pivot16.centerFactorY = 0.0;
         pivot16.usingFactor = true;
         pivot16.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite15.smooth = __dcNs;
+        if (null != null) {
+            hSprite15.smooth = null;
         }
         this.bg = hSprite15;
         this.initTitleScreen();
@@ -2126,11 +2124,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var22 = new h2d.col.IPoint();
-                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                var rtDustPivot = bg2.pivot;
+                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
                     var22.x = -Std.int(bg2.pivot.coordX + realX2);
                     var22.y = -Std.int(bg2.pivot.coordY + realY2);
                 } else {
-                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                    var rtDustPivot = bg2.pivot;
+                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
                         var22.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                         var22.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                     }
@@ -2141,11 +2141,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileHeight: Float;
                 rawTileHeight = bg2.rawTile.height;
                 var22 = new h2d.col.IPoint();
-                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                var rtDustPivot = bg2.pivot;
+                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
                     var22.x = -Std.int(bg2.pivot.coordX);
                     var22.y = -Std.int(bg2.pivot.coordY);
                 } else {
-                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                    var rtDustPivot = bg2.pivot;
+                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
                         var22.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                         var22.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                     }
@@ -2153,7 +2155,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             }
             bg2.rawTile.dx = var22.x;
             bg2.rawTile.dy = var22.y;
-            var var127: Float = bg2.rawTile.width + padding;
+            var var127: Float = (bg2.rawTile.width:Float) + padding;
             var var131: Float = var54 + Math.random() * (var127 - var54);
             var var133: Float = -padding;
             var bg3: HSprite = this.bg;
@@ -2172,11 +2174,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var153 = new h2d.col.IPoint();
-                if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+                var rtDustPivot = bg3.pivot;
+                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
                     var153.x = -Std.int(bg3.pivot.coordX + realX3);
                     var153.y = -Std.int(bg3.pivot.coordY + realY3);
                 } else {
-                    if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                    var rtDustPivot = bg3.pivot;
+                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
                         var153.x = -Std.int(realWid3 * bg3.pivot.centerFactorX + realX3);
                         var153.y = -Std.int(realHei3 * bg3.pivot.centerFactorY + realY3);
                     }
@@ -2187,11 +2191,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileHeight2: Float;
                 rawTileHeight2 = bg3.rawTile.height;
                 var153 = new h2d.col.IPoint();
-                if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+                var rtDustPivot = bg3.pivot;
+                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
                     var153.x = -Std.int(bg3.pivot.coordX);
                     var153.y = -Std.int(bg3.pivot.coordY);
                 } else {
-                    if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                    var rtDustPivot = bg3.pivot;
+                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
                         var153.x = -Std.int(rawTileWidth2 * bg3.pivot.centerFactorX);
                         var153.y = -Std.int(rawTileHeight2 * bg3.pivot.centerFactorY);
                     }
@@ -2199,21 +2205,24 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             }
             bg3.rawTile.dx = var153.x;
             bg3.rawTile.dy = var153.y;
-            var var221: Float = bg3.rawTile.height + padding;
+            var var221: Float = (bg3.rawTile.height:Float) + padding;
             var var225: Float = var133 + Math.random() * (var221 - var133);
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("dustLensFG", 0.0, 0.0, null, null)), var131, var225, false, null, null);
-            var var234: Float = 16777215 >>> 16;
-            var var240: Float = var234 + ((((bigDustColor >>> 16 : UInt))) - var234) * 1.0;
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("dustLensFG", (null:Int->Int), null)), var131, var225, (null:{var __alloc:Int;}), null);
+            var rtMix = 1.0;
+            var rtWhitevar234 = 16777215;
+            var var234: Float = (rtWhitevar234 >>> 16 : UInt);
+            var var240: Float = var234 + ((((bigDustColor >>> 16 : UInt))) - var234) * rtMix;
             p.r = Std.int((var240 > 0.0 ? var240 + 0.5 : (var240 < 0.0 ? var240 - 0.5 : 0.0))) / 255.0;
-            var var255: Float = 16777215 >>> 8 & 255;
-            var var262: Float = var255 + ((((bigDustColor >>> 8 & 255 : UInt))) - var255) * 1.0;
+            var rtWhitevar255 = 16777215;
+            var var255: Float = (rtWhitevar255 >>> 8 & 255 : UInt);
+            var var262: Float = var255 + ((((bigDustColor >>> 8 & 255 : UInt))) - var255) * rtMix;
             p.g = Std.int((var262 > 0.0 ? var262 + 0.5 : (var262 < 0.0 ? var262 - 0.5 : 0.0))) / 255.0;
-            var var274: Float = 16777215 & 255;
-            var var279: Float = var274 + (((bigDustColor & 255 : UInt)) - var274) * 1.0;
+            var rtWhitevar274 = 16777215;
+            var var274: Float = (rtWhitevar274 & 255 : UInt);
+            var var279: Float = var274 + (((bigDustColor & 255 : UInt)) - var274) * rtMix;
             p.b = Std.int((var279 > 0.0 ? var279 + 0.5 : (var279 < 0.0 ? var279 - 0.5 : 0.0))) / 255.0;
             p.setFadeS((0.5 + Math.random() * 0.25) * (0.2 + 0.8 * (1.0 - z)) * bigDustAlpha, 0.9, 1.0);
-            var var309: Float = z * (0.4 + Math.random() * 0.19999999999999996);
-            p.scaleX = p.scaleY = 0.2 + var309;
+            p.scaleX = p.scaleY = 0.2 + z * (0.4 + Math.random() * 0.19999999999999996);
             p.dx = (-0.02 + Math.random() * 0.22) * (0.3 + 0.7 * z);
             p.dy = (0.06 + Math.random() * 0.24) * (0.3 + 0.7 * z);
             p.set_lifeS(1.0 + Math.random() * 2.0);
@@ -2238,11 +2247,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realHei4: Float;
                 realHei4 = frameData4.realHei;
                 var362 = new h2d.col.IPoint();
-                if (!bg4.pivot.isUndefined && !bg4.pivot.usingFactor) {
+                var rtDustPivot = bg4.pivot;
+                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
                     var362.x = -Std.int(bg4.pivot.coordX + realX4);
                     var362.y = -Std.int(bg4.pivot.coordY + realY4);
                 } else {
-                    if (!bg4.pivot.isUndefined && bg4.pivot.usingFactor) {
+                    var rtDustPivot = bg4.pivot;
+                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
                         var362.x = -Std.int(realWid4 * bg4.pivot.centerFactorX + realX4);
                         var362.y = -Std.int(realHei4 * bg4.pivot.centerFactorY + realY4);
                     }
@@ -2253,11 +2264,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileHeight3: Float;
                 rawTileHeight3 = bg4.rawTile.height;
                 var362 = new h2d.col.IPoint();
-                if (!bg4.pivot.isUndefined && !bg4.pivot.usingFactor) {
+                var rtDustPivot = bg4.pivot;
+                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
                     var362.x = -Std.int(bg4.pivot.coordX);
                     var362.y = -Std.int(bg4.pivot.coordY);
                 } else {
-                    if (!bg4.pivot.isUndefined && bg4.pivot.usingFactor) {
+                    var rtDustPivot = bg4.pivot;
+                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
                         var362.x = -Std.int(rawTileWidth3 * bg4.pivot.centerFactorX);
                         var362.y = -Std.int(rawTileHeight3 * bg4.pivot.centerFactorY);
                     }
@@ -2265,7 +2278,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             }
             bg4.rawTile.dx = var362.x;
             bg4.rawTile.dy = var362.y;
-            var var433: Float = bg4.rawTile.width + padding;
+            var var433: Float = (bg4.rawTile.width:Float) + padding;
             var var437: Float = var341 + Math.random() * (var433 - var341);
             var var439: Float = -padding;
             var bg5: HSprite = this.bg;
@@ -2284,11 +2297,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realHei5: Float;
                 realHei5 = frameData5.realHei;
                 var460 = new h2d.col.IPoint();
-                if (!bg5.pivot.isUndefined && !bg5.pivot.usingFactor) {
+                var rtDustPivot = bg5.pivot;
+                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
                     var460.x = -Std.int(bg5.pivot.coordX + realX5);
                     var460.y = -Std.int(bg5.pivot.coordY + realY5);
                 } else {
-                    if (!bg5.pivot.isUndefined && bg5.pivot.usingFactor) {
+                    var rtDustPivot = bg5.pivot;
+                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
                         var460.x = -Std.int(realWid5 * bg5.pivot.centerFactorX + realX5);
                         var460.y = -Std.int(realHei5 * bg5.pivot.centerFactorY + realY5);
                     }
@@ -2299,11 +2314,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileHeight4: Float;
                 rawTileHeight4 = bg5.rawTile.height;
                 var460 = new h2d.col.IPoint();
-                if (!bg5.pivot.isUndefined && !bg5.pivot.usingFactor) {
+                var rtDustPivot = bg5.pivot;
+                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
                     var460.x = -Std.int(bg5.pivot.coordX);
                     var460.y = -Std.int(bg5.pivot.coordY);
                 } else {
-                    if (!bg5.pivot.isUndefined && bg5.pivot.usingFactor) {
+                    var rtDustPivot = bg5.pivot;
+                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
                         var460.x = -Std.int(rawTileWidth4 * bg5.pivot.centerFactorX);
                         var460.y = -Std.int(rawTileHeight4 * bg5.pivot.centerFactorY);
                     }
@@ -2311,21 +2328,24 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             }
             bg5.rawTile.dx = var460.x;
             bg5.rawTile.dy = var460.y;
-            var var531: Float = bg5.rawTile.height + padding;
+            var var531: Float = (bg5.rawTile.height:Float) + padding;
             var var535: Float = var439 + Math.random() * (var531 - var439);
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", 0.0, 0.0, null, null)), var437, var535, false, null, null);
-            var var557: Float = 16777215 >>> 16;
-            var var563: Float = var557 + ((((smallDustColor >>> 16 : UInt))) - var557) * 1.0;
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null:Int->Int), null)), var437, var535, (null:{var __alloc:Int;}), null);
+            var rtMix = 1.0;
+            var rtWhitevar557 = 16777215;
+            var var557: Float = (rtWhitevar557 >>> 16 : UInt);
+            var var563: Float = var557 + ((((smallDustColor >>> 16 : UInt))) - var557) * rtMix;
             p.r = Std.int((var563 > 0.0 ? var563 + 0.5 : (var563 < 0.0 ? var563 - 0.5 : 0.0))) / 255.0;
-            var var578: Float = 16777215 >>> 8 & 255;
-            var var586: Float = var578 + ((((smallDustColor >>> 8 & 255 : UInt))) - var578) * 1.0;
+            var rtWhitevar578 = 16777215;
+            var var578: Float = (rtWhitevar578 >>> 8 & 255 : UInt);
+            var var586: Float = var578 + ((((smallDustColor >>> 8 & 255 : UInt))) - var578) * rtMix;
             p.g = Std.int((var586 > 0.0 ? var586 + 0.5 : (var586 < 0.0 ? var586 - 0.5 : 0.0))) / 255.0;
-            var var599: Float = 16777215 & 255;
-            var var605: Float = var599 + (((smallDustColor & 255 : UInt)) - var599) * 1.0;
+            var rtWhitevar599 = 16777215;
+            var var599: Float = (rtWhitevar599 & 255 : UInt);
+            var var605: Float = var599 + (((smallDustColor & 255 : UInt)) - var599) * rtMix;
             p.b = Std.int((var605 > 0.0 ? var605 + 0.5 : (var605 < 0.0 ? var605 - 0.5 : 0.0))) / 255.0;
             p.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - z)) * smallDustAlpha, 0.9, 1.0);
-            var var636: Float = z * (0.2 + Math.random() * 0.2);
-            p.scaleX = p.scaleY = 0.2 + var636;
+            p.scaleX = p.scaleY = 0.2 + z * (0.2 + Math.random() * 0.2);
             p.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
             p.dx = (-0.04 + Math.random() * 0.44) * (0.3 + 0.7 * z);
             p.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * z);

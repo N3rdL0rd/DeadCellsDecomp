@@ -179,28 +179,8 @@ class Grenade extends Entity {
                 var var63: LevelMap;
                 var var65: Int;
                 var var66: Int;
-                if (cx2 < 0 || cx2 >= var36.wid || var39 < 0 || var39 >= var36.hei || var36.collisions[cx2 + var39 * var36.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = parent2.yr;
-                    var var13: LevelMap = (parent2._level == null ? null : parent2._level.map);
-                    var groundYr: Float;
-                    groundYr = var13.getGroundYr(parent2.cx, parent2.cy, parent2.xr, parent2.yr);
-                    if (yr2 >= groundYr && parent2.dy == 0.0) {
-                        var21 = true;
-                    } else {
-                        if (!parent2.ignoreSlopes && Math.abs(parent2.dy) < 0.1) {
-                            if (parent2._level == null) {
-                                var63 = null;
-                            } else {
-                                var63 = parent2._level.map;
-                            }
-                            var65 = parent2.cx;
-                            var66 = parent2.cy;
-                            var21 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
-                        } else {
-                            var21 = false;
-                        }
-                    }
+                if ((cx2 >= 0 && cx2 < var36.wid && var39 >= 0 && var39 < var36.hei ? var36.collisions[cx2 + var39 * var36.wid] & 1 != 0 : true) && parent2.yr >= (parent2._level == null ? null : parent2._level.map).getGroundYr(parent2.cx, parent2.cy, parent2.xr, parent2.yr) && parent2.dy == 0.0) {
+                    var21 = true;
                 } else {
                     if (!parent2.ignoreSlopes && Math.abs(parent2.dy) < 0.1) {
                         if (parent2._level == null) {

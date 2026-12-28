@@ -1081,11 +1081,11 @@ class UseChallengeZDoor extends GameCinematic {
         if (!willOpen) {
             this.cm.__beginNewQueue();
             this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 30.0, 1, 2.0, null);
+        this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 30.0, 1, (null : (Void -> Void)));
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
             this.cm.__add(function() {
         var play2: AnimManager = hero.spr.get_anim().play("kickChest", null, null);
@@ -1095,7 +1095,7 @@ class UseChallengeZDoor extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 416, null);
             this.cm.__add(function(): Void {
         hero._level.viewport.shakeS(0.75, 0.0, 0.5);
@@ -1121,7 +1121,7 @@ class UseChallengeZDoor extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 50, null);
             this.cm.__add(function(): Void {
         onComplete();
@@ -1133,18 +1133,18 @@ class UseChallengeZDoor extends GameCinematic {
             this.cm.__beginNewQueue();
             if (!door.isOpen) {
                 this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 24.0, 1, 2.0, null);
+        this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 24.0, 1, (null : (Void -> Void)));
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         hero.spr.get_anim().play("kickChest", null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 625, null);
                 this.cm.__add(function(): Void {
         hero._level.viewport.shakeS(0.75, 0.0, 0.5);
@@ -1177,15 +1177,15 @@ class UseChallengeZDoor extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 300, null);
             }
             this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0, hero.dir, 2.0, null);
+        this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0, hero.dir, (null : (Void -> Void)));
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
             this.cm.__add(function(): Void {
         hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
@@ -1198,30 +1198,30 @@ class UseChallengeZDoor extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 100, null);
             this.cm.__add(function(): Void {
 
-        
+
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
+
+
+
+
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, cast 1, 0.0, cast 200);
-    
+
         }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 100, null);
             this.cm.__add(function(): Void {
         hero.heroHead.cineHeadMode = tool.HeadMode.None;
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 100, null);
             this.cm.__add(function(): Void {
         onComplete();

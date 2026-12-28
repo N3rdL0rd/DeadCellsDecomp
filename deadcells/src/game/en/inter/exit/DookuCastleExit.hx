@@ -109,28 +109,8 @@ class DookuCastleExit extends en.inter.Exit {
                 var var50: LevelMap;
                 var var52: Int;
                 var var53: Int;
-                if (byCx < 0 || byCx >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[byCx + var27 * var25.wid] & 1 != 0) {
-                    var byYr: Float;
-                    byYr = by.yr;
-                    var var9: LevelMap = (by._level == null ? null : by._level.map);
-                    var groundYr: Float;
-                    groundYr = var9.getGroundYr(by.cx, by.cy, by.xr, by.yr);
-                    if (byYr >= groundYr && by.dy == 0.0) {
-                        var19 = true;
-                    } else {
-                        if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                            if (by._level == null) {
-                                var50 = null;
-                            } else {
-                                var50 = by._level.map;
-                            }
-                            var52 = by.cx;
-                            var53 = by.cy;
-                            var19 = var52 >= 0 && var52 < var50.wid && var53 >= 0 && var53 < var50.hei && var50.collisions[var52 + var53 * var50.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
-                    }
+                if ((byCx >= 0 && byCx < var25.wid && var27 >= 0 && var27 < var25.hei ? var25.collisions[byCx + var27 * var25.wid] & 1 != 0 : true) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                    var19 = true;
                 } else {
                     if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
                         if (by._level == null) {

@@ -241,30 +241,8 @@ class Collector extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var30 = this.cy + 1;
-                if (var28.hasColl(arg0Cx, var30)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        get2 = null;
-                    } else {
-                        get2 = this._level.map;
-                    }
-                    groundYr = get2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var53 = null;
-                            } else {
-                                var53 = this._level.map;
-                            }
-                            var55 = this.cx;
-                            var56 = this.cy;
-                            var18 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((var28.hasColl(arg0Cx, var30)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -319,30 +297,8 @@ class Collector extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        get2 = null;
-                    } else {
-                        get2 = this._level.map;
-                    }
-                    groundYr = get2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -394,30 +350,8 @@ class Collector extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        get2 = null;
-                    } else {
-                        get2 = this._level.map;
-                    }
-                    groundYr = get2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((var26.hasColl(arg0Cx, var28)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -469,30 +403,8 @@ class Collector extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var27 = this.cy + 1;
-                if (var25.hasColl(arg0Cx, var27)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        get2 = null;
-                    } else {
-                        get2 = this._level.map;
-                    }
-                    groundYr = get2.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var50 = null;
-                            } else {
-                                var50 = this._level.map;
-                            }
-                            var52 = this.cx;
-                            var53 = this.cy;
-                            var18 = var52 >= 0 && var52 < var50.wid && var53 >= 0 && var53 < var50.hei && var50.collisions[var52 + var53 * var50.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
+                if ((var25.hasColl(arg0Cx, var27)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -842,15 +754,14 @@ class Collector extends en.mob.Boss {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bigStomp");
         var bigStompArea: tool.Area = new tool.Area(24.0 * inf.radius, cast 72);
         bigStompArea.setRelativePos(this, 0.0, 0.0);
-        var announced1001: Array<Bool> = [false];
+        var announced1001: Bool = false;
         this.bigStompSkill = super.createOldSkill("bigStomp", null);
         this.bigStompSkill.setTimers(inf.charge, inf.coolDown, null);
         this.bigStompSkill.useSoundsFromMob(inf);
         this.bigStompSkill.hitFrame = inf.hitFrame;
         this.bigStompSkill.dynOnChargeStart = () -> {
         this.bigStompSkill.playChargeSfx(null, null);
-        var var9: Array<Dynamic> = announced1001;
-        var9[0] = false;
+        announced1001 = false;
         this.spr.get_anim().play("stomp", null, null);
         this.setAffectS(5, inf.charge * 0.9);
         return;
@@ -862,7 +773,7 @@ class Collector extends en.mob.Boss {
         var cdInst: tool.Cooldown.CdInst;
         var var28: LevelMap;
         var collY2: Int;
-        var var6: Bool = announced1001[0];
+        var var6: Bool = announced1001;
         if (!var6) {
             var bigStompSkill2: OldSkill = this.bigStompSkill;
             if (bigStompSkill2.chargeF > 0.0) {
@@ -875,8 +786,7 @@ class Collector extends en.mob.Boss {
             var11 = false;
         }
         if (var11) {
-            var var38: Array<Dynamic> = announced1001;
-            var38[0] = true;
+            announced1001 = true;
             this._level.fx.attackAnnounce(this);
         }
         var cd2: tool.Cooldown = this.cd;
@@ -886,7 +796,7 @@ class Collector extends en.mob.Boss {
         } else {
             var var55: Float = Math.ffloor(var50 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1581252608);
-            if (get2 == null || !(var55 < get2.frames) || !false) {
+            if (!(get2 != null && var55 < get2.frames && false)) {
                 if (var55 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -906,9 +816,10 @@ class Collector extends en.mob.Boss {
             var19 = false;
         }
         if (!var19) {
+            var rtLeft = this.get_pf().left;
             var pf: Platform = this.get_pf();
             var var82: Int = pf.left + pf.wid - 1 + 1;
-            for (tcx in this.get_pf().left...var82) {
+            for (tcx in rtLeft...var82) {
                 if (this._level == null) {
                     var28 = null;
                 } else {
@@ -926,71 +837,41 @@ class Collector extends en.mob.Boss {
         var var21: LevelMap;
         var var72: en.mob.boss.Collector;
         var cx2: Int;
-        var var74: Int;
         var var75: en.mob.boss.Collector;
         var cy2: Int;
-        var var76: Int;
         var var26: LevelMap;
-        var var95: Int;
-        var cy3: Int;
-        var var112: Bool;
         var var122: LevelMap;
         var var125: en.mob.boss.Collector;
         var cx3: Int;
-        var var127: Int;
         var var128: en.mob.boss.Collector;
         var cy4: Int;
-        var var131: Int;
         var var151: LevelMap;
-        var var156: Int;
-        var cy5: Int;
-        var var176: Bool;
         var o: tool.Team.TeamIterator;
         var o1: Entity;
         var var192: LevelMap;
         var var195: LevelMap;
-        var o1Cx: Int;
-        var var199: Int;
         var o1Yr: Float;
         var var219: LevelMap;
         var var16: Float;
-        var var250: Bool;
         var var230: LevelMap;
-        var var232: Int;
-        var var233: Int;
         var delayer2: Delayer;
-        var var50: (Void -> en.mob.boss.collector.CollectorBomb);
-        var var52: (Void -> Void);
         var cdInst: tool.Cooldown.CdInst;
         var get3: tool.Cooldown.CdInst;
         var cdInst3: tool.Cooldown.CdInst;
-        var phase3: Int;
-        var cd4: tool.Cooldown;
-        var stepPhase12: Int;
         var var339: Float;
         var get4: tool.Cooldown.CdInst;
         var cdInst4: tool.Cooldown.CdInst;
-        var phase4: Int;
-        var cd5: tool.Cooldown;
-        var stepPhase22: Int;
         var var379: Float;
         var get5: tool.Cooldown.CdInst;
         var cdInst5: tool.Cooldown.CdInst;
-        var phase5: Int;
-        var cd6: tool.Cooldown;
-        var stepPhase32: Int;
         var var419: Float;
         var get6: tool.Cooldown.CdInst;
         var cdInst6: tool.Cooldown.CdInst;
-        var cd7: tool.Cooldown;
-        var cd8: tool.Cooldown;
         var get7: tool.Cooldown.CdInst;
         var var460: Float;
-        var var471: Float;
         var get8: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
         var var499: en.mob.boss.Collector;
-        var currentSay2: Int;
         var randomSay2: Array<Dynamic>;
         var audioTmp1 = this._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
@@ -1003,27 +884,27 @@ class Collector extends en.mob.Boss {
                 var21 = this._level.map;
             }
             var72 = this;
-            cx2 = var72.cx;
-            var74 = var72.cx + i;
+            var var74: Int = var72.cx + i;
             var75 = this;
-            cy2 = var75.cy;
-            var76 = var75.cy + 1;
+            var var76: Int = var75.cy + 1;
+            var var112: Bool;
             if (var21.hasColl(var74, var76)) {
                 if (this._level == null) {
                     var26 = null;
                 } else {
                     var26 = this._level.map;
                 }
-                var95 = this.cx + i;
-                cy3 = this.cy;
+                var var95: Int = this.cx + i;
+                var cy3: Int = this.cy;
                 var112 = !(var26.hasColl(var95, cy3));
             } else {
                 var112 = false;
             }
-            if (!var112) {
+            if (var112) {
+                this.addOrgue(this.cx + i, this.cy);
+            } else {
                 break;
             }
-            this.addOrgue(this.cx + i, this.cy);
         }
         for (i in 0...999) {
             if (this._level == null) {
@@ -1032,27 +913,27 @@ class Collector extends en.mob.Boss {
                 var122 = this._level.map;
             }
             var125 = this;
-            cx3 = var125.cx;
-            var127 = var125.cx - i;
+            var var127: Int = var125.cx - i;
             var128 = this;
-            cy4 = var128.cy;
-            var131 = var128.cy + 1;
+            var var131: Int = var128.cy + 1;
+            var var176: Bool;
             if (var122.hasColl(var127, var131)) {
                 if (this._level == null) {
                     var151 = null;
                 } else {
                     var151 = this._level.map;
                 }
-                var156 = this.cx - i;
-                cy5 = this.cy;
+                var var156: Int = this.cx - i;
+                var cy5: Int = this.cy;
                 var176 = !(var151.hasColl(var156, cy5));
             } else {
                 var176 = false;
             }
-            if (!var176) {
+            if (var176) {
+                this.addOrgue(this.cx - i, this.cy);
+            } else {
                 break;
             }
-            this.addOrgue(this.cx - i, this.cy);
         }
         if (this._team == null) {
             o = null;
@@ -1062,63 +943,32 @@ class Collector extends en.mob.Boss {
         }
         while (o.hasNext()) {
             o1 = o.next();
+            var var250: Bool;
             if (o1.get_pf() == this.get_pf()) {
-                if (o1._level != null) {
-                    if (o1._level == null) {
-                        var192 = null;
-                    } else {
-                        var192 = o1._level.map;
-                    }
-                    if (var192 != null) {
+                if (o1._level != null && (o1._level == null ? null : o1._level.map) != null) {
                         if (o1._level == null) {
                             var195 = null;
                         } else {
                             var195 = o1._level.map;
                         }
-                        o1Cx = o1.cx;
-                        var199 = o1.cy + 1;
-                        if (var195.hasColl(o1Cx, var199)) {
-                            o1Yr = o1.yr;
-                            if (o1._level == null) {
-                                var219 = null;
-                            } else {
-                                var219 = o1._level.map;
-                            }
-                            var16 = o1.xr;
-                            var16 = var219.getGroundYr(o1.cx, o1.cy, o1.xr, o1.yr);
-                            if (o1Yr >= var16 && o1.dy == 0.0) {
-                                var250 = true;
-                            } else {
-                                if (!o1.ignoreSlopes && Math.abs(o1.dy) < 0.1) {
-                                    if (o1._level == null) {
-                                        var230 = null;
-                                    } else {
-                                        var230 = o1._level.map;
-                                    }
-                                    var232 = o1.cx;
-                                    var233 = o1.cy;
-                                    var250 = var232 >= 0 && var232 < var230.wid && var233 >= 0 && var233 < var230.hei && var230.collisions[var232 + var233 * var230.wid] & 512 != 0;
-                                } else {
-                                    var250 = false;
-                                }
-                            }
-                        } else {
+                        var o1Cx: Int = o1.cx;
+                        var var199: Int = o1.cy + 1;
+                        if (!((var195.hasColl(o1Cx, var199)) && o1.yr >= (o1._level == null ? null : o1._level.map).getGroundYr(o1.cx, o1.cy, o1.xr, o1.yr) && o1.dy == 0.0)) {
                             if (!o1.ignoreSlopes && Math.abs(o1.dy) < 0.1) {
                                 if (o1._level == null) {
                                     var230 = null;
                                 } else {
                                     var230 = o1._level.map;
                                 }
-                                var232 = o1.cx;
-                                var233 = o1.cy;
+                                var var232: Int = o1.cx;
+                                var var233: Int = o1.cy;
                                 var250 = var232 >= 0 && var232 < var230.wid && var233 >= 0 && var233 < var230.hei && var230.collisions[var232 + var233 * var230.wid] & 512 != 0;
                             } else {
                                 var250 = false;
                             }
+                        } else {
+                            var250 = true;
                         }
-                    } else {
-                        var250 = false;
-                    }
                 } else {
                     var250 = false;
                 }
@@ -1136,10 +986,11 @@ class Collector extends en.mob.Boss {
                 }
             }
         }
+        var rtBomb = 1;
         var var264: Int = cast(inf.props.count, Int) + 2;
-        for (i in 1...var264) {
-            delayer2 = this.delayer;
-            var50 = () -> {
+        while (rtBomb < var264) {
+            var i = rtBomb++;
+            this.delayer.addS(null, (() -> {
         var var1: Room;
         var var4: LevelMap;
         var var50: LevelMap;
@@ -1164,105 +1015,44 @@ class Collector extends en.mob.Boss {
         var collectorBomb: en.mob.boss.collector.CollectorBomb = new en.mob.boss.collector.CollectorBomb(this, var47, ceilY);
         collectorBomb.init();
         return collectorBomb;
-        };
-            var52 = var50;
-            delayer2.addS(null, var52, Math.random() * 1.5);
+        } : (Void -> en.mob.boss.collector.CollectorBomb)), Math.random() * 1.5);
         }
-        var phase2: Int = this.phase;
-        if (phase2 == 4) {
+        if (this.phase == 4) {
             var cd2: tool.Cooldown = this.cd;
-            var var281: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(528482304);
-            if (get2 == null || !(var281 < get2.frames) || !false) {
-                if (var281 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var281;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(528482304, var281);
-                        cd2.fastCheck.set(528482304, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(528482304, this.cd.baseFps, false);
         } else {
-            var numAtkBeforePause2: Int = this.numAtkBeforePause;
-            if (numAtkBeforePause2 > 0) {
-                this.cd._setS(528482304, 1.5, false);
+            if (this.numAtkBeforePause > 0) {
+                var rtClock = this.cd;
+                rtClock._setF(528482304, 1.5 * this.cd.baseFps, false);
             } else {
-                phase3 = this.phase;
-                if (phase3 == 1) {
-                    cd4 = this.cd;
-                    stepPhase12 = this.stepPhase1;
-                    if (stepPhase12 == 1) {
-                        var339 = 4.0;
-                    } else {
-                        var339 = (this.stepPhase1 == 2 ? 3.0 : 2.0);
-                    }
-                    cd4._setF(528482304, var339 * this.cd.baseFps, false);
+                if (this.phase == 1) {
+                    var cd4: tool.Cooldown = this.cd;
+                    cd4._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                 } else {
-                    phase4 = this.phase;
-                    if (phase4 == 2) {
-                        cd5 = this.cd;
-                        stepPhase22 = this.stepPhase2;
-                        if (stepPhase22 == 1) {
-                            var379 = 4.0;
-                        } else {
-                            var379 = (this.stepPhase2 == 2 ? 3.0 : 2.0);
-                        }
-                        cd5._setF(528482304, var379 * this.cd.baseFps, false);
+                    if (this.phase == 2) {
+                        var cd5: tool.Cooldown = this.cd;
+                        cd5._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                     } else {
-                        phase5 = this.phase;
-                        if (phase5 == 3) {
-                            cd6 = this.cd;
-                            stepPhase32 = this.stepPhase3;
-                            if (stepPhase32 == 1) {
-                                var419 = 4.0;
-                            } else {
-                                var419 = (this.stepPhase3 == 2 ? 3.0 : 2.0);
-                            }
-                            cd6._setF(528482304, var419 * this.cd.baseFps, false);
+                        if (this.phase == 3) {
+                            var cd6: tool.Cooldown = this.cd;
+                            cd6._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         }
                     }
                 }
-                cd7 = this.cd;
-                cd8 = this.cd;
+                var cd7: tool.Cooldown = this.cd;
+                var cd8: tool.Cooldown = this.cd;
                 get7 = this.cd.fastCheck.get(528482304);
                 if (get7 == null) {
                     var460 = 0.0;
                 } else {
                     var460 = get7.frames;
                 }
-                var471 = Math.ffloor(var460 / this.cd.baseFps * cd8.baseFps * 1000.0) / 1000.0;
-                get8 = cd7.fastCheck.get(31457280);
-                if (get8 == null || !(var471 < get8.frames) || !false) {
-                    if (var471 <= 0.0 && get8 != null) {
-                        if (get8 != null) {
-                            cd7.cdList.remove(get8);
-                            get8.frames = 0.0;
-                            cd7.fastCheck.remove(get8.k);
-                        }
-                    } else {
-                        if (get8 != null) {
-                            get8.frames = var471;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(31457280, var471);
-                            cd7.fastCheck.set(31457280, cdInst2);
-                            cd7.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd7._setF(31457280, var460 / this.cd.baseFps * cd8.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 var499 = this;
                 var499.currentSay++;
-                currentSay2 = this.currentSay;
-                randomSay2 = this.randomSay;
-                if (currentSay2 >= randomSay2.length) {
+                var currentSay2: Int = this.currentSay;
+                if (currentSay2 >= this.randomSay.length) {
                     this.currentSay = 0;
                 }
                 this.numAtkBeforePause = (this.phase == 3 ? 2 : 3);
@@ -1273,12 +1063,9 @@ class Collector extends en.mob.Boss {
     };
         this.bigStompSkill.dynOnInterrupt = function(_arg: Float) {
         var cdInst: tool.Cooldown.CdInst;
-        var arg0Cd2: tool.Cooldown;
         var var56: Float;
         var get3: tool.Cooldown.CdInst;
         var cdInst3: tool.Cooldown.CdInst;
-        var arg0Cd3: tool.Cooldown;
-        var var87: Float;
         var get4: tool.Cooldown.CdInst;
         var cdInst4: tool.Cooldown.CdInst;
         var arg0Cd4: tool.Cooldown;
@@ -1293,107 +1080,52 @@ class Collector extends en.mob.Boss {
         var var192: Float;
         var get7: tool.Cooldown.CdInst;
         var cdInst7: tool.Cooldown.CdInst;
-        var arg0Cd7: tool.Cooldown;
-        var arg0Cd8: tool.Cooldown;
         var get8: tool.Cooldown.CdInst;
         var var218: Float;
-        var var228: Float;
         var get9: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
-        var arg0CurrentSay: Int;
         var var4: Null<Float> = cast 1;
         if (var4 == null) {
             var4 = cast -1;
         }
         if (cast(var4, Float) >= 0.0) {
             var arg0Cd: tool.Cooldown = this.cd;
-            var var34: Float = Math.ffloor(cast(var4, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(528482304);
-            if (get2 == null || !(var34 < get2.frames) || !false) {
-                if (var34 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var34;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(528482304, var34);
-                        arg0Cd.fastCheck.set(528482304, cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            arg0Cd._setF(528482304, cast(var4, Float) * this.cd.baseFps, false);
         } else {
             if (this.phase == 4) {
-                arg0Cd2 = this.cd;
+                var arg0Cd2: tool.Cooldown = this.cd;
                 arg0Cd2._setF(528482304, this.cd.baseFps, false);
             } else {
                 if (this.numAtkBeforePause > 0) {
-                    arg0Cd3 = this.cd;
-                    var87 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get4 = arg0Cd3.fastCheck.get(528482304);
-                    if (get4 == null || !(var87 < get4.frames) || !false) {
-                        if (var87 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                arg0Cd3.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                arg0Cd3.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var87;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(528482304, var87);
-                                arg0Cd3.fastCheck.set(528482304, cdInst4);
-                                arg0Cd3.cdList.push(cdInst4);
-                            }
-                        }
-                    }
+                    var arg0Cd3: tool.Cooldown = this.cd;
+                    arg0Cd3._setF(528482304, 1.5 * this.cd.baseFps, false);
                 } else {
                     if (this.phase == 1) {
-                        this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
+                        var rtClock = this.cd;
+                        rtClock._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 2) {
-                            this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
+                            var rtClock = this.cd;
+                            rtClock._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         } else {
                             if (this.phase == 3) {
-                                this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
+                                var rtClock = this.cd;
+                                rtClock._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                             }
                         }
                     }
-                    arg0Cd7 = this.cd;
-                    arg0Cd8 = this.cd;
+                    var arg0Cd7: tool.Cooldown = this.cd;
+                    var arg0Cd8: tool.Cooldown = this.cd;
                     get8 = this.cd.fastCheck.get(528482304);
                     if (get8 == null) {
                         var218 = 0.0;
                     } else {
                         var218 = get8.frames;
                     }
-                    var228 = Math.ffloor(var218 / this.cd.baseFps * arg0Cd8.baseFps * 1000.0) / 1000.0;
-                    get9 = arg0Cd7.fastCheck.get(31457280);
-                    if (get9 == null || !(var228 < get9.frames) || !false) {
-                        if (var228 <= 0.0 && get9 != null) {
-                            if (get9 != null) {
-                                arg0Cd7.cdList.remove(get9);
-                                get9.frames = 0.0;
-                                arg0Cd7.fastCheck.remove(get9.k);
-                            }
-                        } else {
-                            if (get9 != null) {
-                                get9.frames = var228;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(31457280, var228);
-                                arg0Cd7.fastCheck.set(31457280, cdInst2);
-                                arg0Cd7.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    arg0Cd7._setF(31457280, var218 / this.cd.baseFps * arg0Cd8.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
-                    arg0CurrentSay = this.currentSay;
+                    var arg0CurrentSay: Int = this.currentSay;
                     if (arg0CurrentSay >= this.randomSay.length) {
                         this.currentSay = 0;
                     }
@@ -1406,7 +1138,7 @@ class Collector extends en.mob.Boss {
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("smallDash");
         this.smallDashArea = new tool.Area(96.0, cast 72);
         this.smallDashArea.setRelativePos(this, this.smallDashArea.widPx * 0.5 + 48.0, 24.0);
-        var announced1: Array<Bool> = [false];
+        var announced1: Bool = false;
         this.smallDashSkill = super.createOldSkill("smallDash", null);
         this.smallDashSkill.setTimers(inf1.charge, inf1.coolDown, null);
         this.smallDashSkill.useSoundsFromMob(inf1);
@@ -1416,8 +1148,7 @@ class Collector extends en.mob.Boss {
         var var55: Int;
         var pf: Platform;
         this.smallDashSkill.playChargeSfx(null, null);
-        var var9: Array<Dynamic> = announced1;
-        var9[0] = false;
+        announced1 = false;
         this.spr.get_anim().play("dashLoad", null, null).loop(null);
         var var41: en.mob.boss.Collector = this;
         var41.curSmallDash--;
@@ -1460,7 +1191,7 @@ class Collector extends en.mob.Boss {
         this.smallDashSkill.dynOnCharging = (announced) -> {
         var var17: Float;
         var var11: Bool;
-        var var6: Bool = announced1[0];
+        var var6: Bool = announced1;
         if (!var6) {
             var smallDashSkill2: OldSkill = this.smallDashSkill;
             if (smallDashSkill2.chargeF > 0.0) {
@@ -1473,8 +1204,7 @@ class Collector extends en.mob.Boss {
             var11 = false;
         }
         if (var11) {
-            var var19: Array<Dynamic> = announced1;
-            var19[0] = true;
+            announced1 = true;
             this._level.fx.attackAnnounce(this);
         }
         return;
@@ -1490,7 +1220,7 @@ class Collector extends en.mob.Boss {
         var arg0Cd: tool.Cooldown = this.cd;
         var var57: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(27262976);
-        if (get2 == null || !(var57 < get2.frames) || !false) {
+        if (!(get2 != null && var57 < get2.frames && false)) {
             if (var57 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     arg0Cd.cdList.remove(get2);
@@ -1517,7 +1247,7 @@ class Collector extends en.mob.Boss {
         }
         var var87: Float = Math.ffloor(var77 / this.cd.baseFps * arg0Cd3.baseFps * 1000.0) / 1000.0;
         var get4: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(-1577058304);
-        if (get4 == null || !(var87 < get4.frames) || !false) {
+        if (!(get4 != null && var87 < get4.frames && false)) {
             if (var87 <= 0.0 && get4 != null) {
                 if (get4 != null) {
                     arg0Cd2.cdList.remove(get4);
@@ -1551,15 +1281,23 @@ class Collector extends en.mob.Boss {
         this.lookAt(this.aTarget);
         this.spinSpeed = 0.0;
     };
-        this.spinSkill.dynOnExecute = function(__lam0: Float): Void { __anon_29089(__ClosureCtx_14545.Ctx(this, inf2), __lam0); };
+        this.spinSkill.dynOnExecute = function(__lam0: Float) {
+            var cd2: tool.Cooldown = this.cd;
+            var var5: Float = cast(inf2.props.duration, Float) + 0.01;
+            var5 *= this.cd.baseFps;
+            cd2._setF(25165824, var5, false);
+            var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(25165824);
+            this.setAffectS(6, (get3 == null ? 0.0 : get3.frames) / this.cd.baseFps);
+            var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(25165824);
+            this.lockAiS((get4 == null ? 0.0 : get4.frames) / this.cd.baseFps + 0.2);
+            this.spinSkill.playReleaseSfx(1.0, () -> this.cd.fastCheck.exists(25165824), true, 0.1, null);
+            this.spr.get_anim().stopWithStateAnims();
+        };
         this.spinSkill.dynOnInterrupt = function(_arg: Float) {
         var cdInst: tool.Cooldown.CdInst;
-        var arg0Cd2: tool.Cooldown;
         var var56: Float;
         var get3: tool.Cooldown.CdInst;
         var cdInst3: tool.Cooldown.CdInst;
-        var arg0Cd3: tool.Cooldown;
-        var var87: Float;
         var get4: tool.Cooldown.CdInst;
         var cdInst4: tool.Cooldown.CdInst;
         var arg0Cd4: tool.Cooldown;
@@ -1574,107 +1312,52 @@ class Collector extends en.mob.Boss {
         var var192: Float;
         var get7: tool.Cooldown.CdInst;
         var cdInst7: tool.Cooldown.CdInst;
-        var arg0Cd7: tool.Cooldown;
-        var arg0Cd8: tool.Cooldown;
         var get8: tool.Cooldown.CdInst;
         var var218: Float;
-        var var228: Float;
         var get9: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
-        var arg0CurrentSay: Int;
         var var4: Null<Float> = cast 1;
         if (var4 == null) {
             var4 = cast -1;
         }
         if (cast(var4, Float) >= 0.0) {
             var arg0Cd: tool.Cooldown = this.cd;
-            var var34: Float = Math.ffloor(cast(var4, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(528482304);
-            if (get2 == null || !(var34 < get2.frames) || !false) {
-                if (var34 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var34;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(528482304, var34);
-                        arg0Cd.fastCheck.set(528482304, cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            arg0Cd._setF(528482304, cast(var4, Float) * this.cd.baseFps, false);
         } else {
             if (this.phase == 4) {
-                arg0Cd2 = this.cd;
+                var arg0Cd2: tool.Cooldown = this.cd;
                 arg0Cd2._setF(528482304, this.cd.baseFps, false);
             } else {
                 if (this.numAtkBeforePause > 0) {
-                    arg0Cd3 = this.cd;
-                    var87 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get4 = arg0Cd3.fastCheck.get(528482304);
-                    if (get4 == null || !(var87 < get4.frames) || !false) {
-                        if (var87 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                arg0Cd3.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                arg0Cd3.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var87;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(528482304, var87);
-                                arg0Cd3.fastCheck.set(528482304, cdInst4);
-                                arg0Cd3.cdList.push(cdInst4);
-                            }
-                        }
-                    }
+                    var arg0Cd3: tool.Cooldown = this.cd;
+                    arg0Cd3._setF(528482304, 1.5 * this.cd.baseFps, false);
                 } else {
                     if (this.phase == 1) {
-                        this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
+                        var rtClock = this.cd;
+                        rtClock._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 2) {
-                            this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
+                            var rtClock = this.cd;
+                            rtClock._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         } else {
                             if (this.phase == 3) {
-                                this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
+                                var rtClock = this.cd;
+                                rtClock._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                             }
                         }
                     }
-                    arg0Cd7 = this.cd;
-                    arg0Cd8 = this.cd;
+                    var arg0Cd7: tool.Cooldown = this.cd;
+                    var arg0Cd8: tool.Cooldown = this.cd;
                     get8 = this.cd.fastCheck.get(528482304);
                     if (get8 == null) {
                         var218 = 0.0;
                     } else {
                         var218 = get8.frames;
                     }
-                    var228 = Math.ffloor(var218 / this.cd.baseFps * arg0Cd8.baseFps * 1000.0) / 1000.0;
-                    get9 = arg0Cd7.fastCheck.get(31457280);
-                    if (get9 == null || !(var228 < get9.frames) || !false) {
-                        if (var228 <= 0.0 && get9 != null) {
-                            if (get9 != null) {
-                                arg0Cd7.cdList.remove(get9);
-                                get9.frames = 0.0;
-                                arg0Cd7.fastCheck.remove(get9.k);
-                            }
-                        } else {
-                            if (get9 != null) {
-                                get9.frames = var228;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(31457280, var228);
-                                arg0Cd7.fastCheck.set(31457280, cdInst2);
-                                arg0Cd7.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    arg0Cd7._setF(31457280, var218 / this.cd.baseFps * arg0Cd8.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
-                    arg0CurrentSay = this.currentSay;
+                    var arg0CurrentSay: Int = this.currentSay;
                     if (arg0CurrentSay >= this.randomSay.length) {
                         this.currentSay = 0;
                     }
@@ -1687,13 +1370,12 @@ class Collector extends en.mob.Boss {
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("laserBeam");
         this.laserBeamArea = new tool.Area(48.0 * inf3.radius, 24.0 * cast(inf3.props.height, Float));
         this.laserBeamArea.setRelativePos(this, 0.0, this.laserBeamArea.heiPx * 0.5 + 24.0);
-        var announced2: Array<Bool> = [false];
+        var announced2: Bool = false;
         this.laserBeamSkill = super.createOldSkill("laserBeam", null);
         this.laserBeamSkill.useMobSkillInfos(inf3, 1.0);
         this.laserBeamSkill.dynOnChargeStart = () -> {
         this.laserBeamSkill.playChargeSfx(null, null);
-        var var9: Array<Dynamic> = announced2;
-        var9[0] = false;
+        announced2 = false;
         var var15: en.mob.boss.Collector = this;
         var15.curLaser--;
         return;
@@ -1709,7 +1391,7 @@ class Collector extends en.mob.Boss {
         var relativeTo3: Entity;
         var relativeTo4: Entity;
         var var30: LevelMap;
-        var var6: Bool = announced2[0];
+        var var6: Bool = announced2;
         if (!var6) {
             var laserBeamSkill2: OldSkill = this.laserBeamSkill;
             if (laserBeamSkill2.chargeF > 0.0) {
@@ -1722,8 +1404,7 @@ class Collector extends en.mob.Boss {
             var11 = false;
         }
         if (var11) {
-            var var36: Array<Dynamic> = announced2;
-            var36[0] = true;
+            announced2 = true;
             this._level.fx.attackAnnounce(this);
         }
         var cd2: tool.Cooldown = this.cd;
@@ -1733,7 +1414,7 @@ class Collector extends en.mob.Boss {
         } else {
             var var53: Float = Math.ffloor(var48 * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1572864000);
-            if (get2 == null || !(var53 < get2.frames) || !false) {
+            if (!(get2 != null && var53 < get2.frames && false)) {
                 if (var53 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
@@ -1786,7 +1467,7 @@ class Collector extends en.mob.Boss {
         return;
     };
         this.laserBeamSkill.dynOnAttackAnim = function() {
-        var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxCollector, "fxLaserBeam", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, this.laserBeamSkill.getCastSpeed());
+        var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxCollector, "fxLaserBeam", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.laserBeamSkill.getCastSpeed());
         this.spr.get_anim().play("laserBeam", null, null).stopOnLastFrame();
         this._level.fx.attachToEntity(p, this, null, null);
     };
@@ -1798,24 +1479,19 @@ class Collector extends en.mob.Boss {
         var relativeTo2: Entity;
         var var116: Float;
         var relativeTo3: Entity;
-        var var42: Bool;
         var var147: Float;
         var relativeTo4: Entity;
         var relativeTo5: Entity;
-        var var45: Bool;
         var var206: Float;
         var relativeTo6: Entity;
         var relativeTo7: Entity;
-        var var84: Bool;
         var var268: Float;
         var relativeTo8: Entity;
         var var294: Float;
         var relativeTo9: Entity;
-        var var319: Bool;
         var var321: Float;
         var relativeTo10: Entity;
         var relativeTo11: Entity;
-        var var374: Bool;
         var var376: Float;
         var relativeTo12: Entity;
         var relativeTo13: Entity;
@@ -1824,17 +1500,13 @@ class Collector extends en.mob.Boss {
         var var450: Float;
         var relativeTo15: Entity;
         var relativeTo16: Entity;
-        var var492: Float;
-        var var502: Float;
         var var530: Float;
         var relativeTo17: Entity;
         var var560: Float;
         var relativeTo18: Entity;
-        var var588: Bool;
         var var591: Float;
         var relativeTo19: Entity;
         var relativeTo20: Entity;
-        var var646: Bool;
         var var649: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
@@ -1842,7 +1514,7 @@ class Collector extends en.mob.Boss {
         var cd2: tool.Cooldown = this.cd;
         var var57: Float = Math.ffloor(cast(inf3.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(23068672);
-        if (get2 == null || !(var57 < get2.frames) || !false) {
+        if (!(get2 != null && var57 < get2.frames && false)) {
             if (var57 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);
@@ -1869,9 +1541,12 @@ class Collector extends en.mob.Boss {
             o = var76.opponentsIterator.reset(var76);
         }
         while (o.hasNext()) {
-            o1 = o.next();
+            var o1 = o.next();
             var laserBeamArea2: tool.Area = this.laserBeamArea;
-            if (o1.life > 0 && !o1.destroyed) {
+            var var84: Bool;
+            if (!(o1.life > 0 && !o1.destroyed)) {
+                var84 = false;
+            } else {
                 if (o1.useRectHitbox) {
                     if (laserBeamArea2.isCircle) {
                         if (laserBeamArea2.relativeTo == null) {
@@ -1880,6 +1555,7 @@ class Collector extends en.mob.Boss {
                             relativeTo2 = laserBeamArea2.relativeTo;
                             var87 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
+                        var var42: Bool;
                         if (var87 >= (o1.cx + o1.xr) * 24.0 - o1.radius - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             if (laserBeamArea2.relativeTo == null) {
                                 var116 = laserBeamArea2.x;
@@ -1891,6 +1567,7 @@ class Collector extends en.mob.Boss {
                         } else {
                             var42 = false;
                         }
+                        var var45: Bool;
                         if (var42) {
                             if (laserBeamArea2.relativeTo == null) {
                                 var147 = laserBeamArea2.y;
@@ -1930,6 +1607,7 @@ class Collector extends en.mob.Boss {
                             relativeTo8 = laserBeamArea2.relativeTo;
                             var268 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
+                        var var319: Bool;
                         if (var268 >= (o1.cx + o1.xr) * 24.0 - o1.radius - laserBeamArea2.widPx * 0.5) {
                             if (laserBeamArea2.relativeTo == null) {
                                 var294 = laserBeamArea2.x;
@@ -1941,6 +1619,7 @@ class Collector extends en.mob.Boss {
                         } else {
                             var319 = false;
                         }
+                        var var374: Bool;
                         if (var319) {
                             if (laserBeamArea2.relativeTo == null) {
                                 var321 = laserBeamArea2.y;
@@ -1993,8 +1672,8 @@ class Collector extends en.mob.Boss {
                                 var450 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + laserBeamArea2.y;
                             }
                         }
-                        var492 = (o1.cx + o1.xr) * 24.0;
-                        var502 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
+                        var var492: Float = (o1.cx + o1.xr) * 24.0;
+                        var var502: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
                         var84 = (var434 - var492) * (var434 - var492) + (var450 - var502) * (var450 - var502) <= (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
                     } else {
                         if (laserBeamArea2.relativeTo == null) {
@@ -2003,6 +1682,7 @@ class Collector extends en.mob.Boss {
                             relativeTo17 = laserBeamArea2.relativeTo;
                             var530 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
+                        var var588: Bool;
                         if ((o1.cx + o1.xr) * 24.0 >= var530 - laserBeamArea2.widPx * 0.5 - o1.radius * 0.75) {
                             if (laserBeamArea2.relativeTo == null) {
                                 var560 = laserBeamArea2.x;
@@ -2014,6 +1694,7 @@ class Collector extends en.mob.Boss {
                         } else {
                             var588 = false;
                         }
+                        var var646: Bool;
                         if (var588) {
                             if (laserBeamArea2.relativeTo == null) {
                                 var591 = laserBeamArea2.y;
@@ -2048,8 +1729,6 @@ class Collector extends en.mob.Boss {
                         }
                     }
                 }
-            } else {
-                var84 = false;
             }
             if (var84) {
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromCollector(this, inf3.power, null);
@@ -2070,13 +1749,12 @@ class Collector extends en.mob.Boss {
     };
         this.laserBeamSkill.dynOnInterrupt = function(_arg): Void { this.endLaserBeamPhase(true); };
         var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("fireWalls");
-        var announced3: Array<Bool> = [false];
+        var announced3: Bool = false;
         this.fireWallsSkill = super.createOldSkill("fireWalls", null);
         this.fireWallsSkill.useMobSkillInfos(inf4, 1.0);
         this.fireWallsSkill.dynOnChargeStart = () -> {
         this.fireWallsSkill.playChargeSfx(null, null);
-        var var9: Array<Dynamic> = announced3;
-        var9[0] = false;
+        announced3 = false;
         var sprGroupName: String = this.spr.groupName;
         if (sprGroupName != "pillar") {
             this.spr.get_anim().play("pillarLoad", null, null).loop(null);
@@ -2093,7 +1771,7 @@ class Collector extends en.mob.Boss {
         this.fireWallsSkill.dynOnCharging = (announced) -> {
         var var17: Float;
         var var11: Bool;
-        var var6: Bool = announced3[0];
+        var var6: Bool = announced3;
         if (!var6) {
             var fireWallsSkill2: OldSkill = this.fireWallsSkill;
             if (fireWallsSkill2.chargeF > 0.0) {
@@ -2106,8 +1784,7 @@ class Collector extends en.mob.Boss {
             var11 = false;
         }
         if (var11) {
-            var var19: Array<Dynamic> = announced3;
-            var19[0] = true;
+            announced3 = true;
             this._level.fx.attackAnnounce(this);
         }
         return;
@@ -2132,31 +1809,31 @@ class Collector extends en.mob.Boss {
         var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("throwBomb");
         var var26: Array<Int> = ([] : Array<Int>);
         var var28: Array<Int> = ([] : Array<Int>);
-        hxbit.Serializer.SEQ << 24;
-        hxbit.Serializer.UID++;
+        var rtID:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
         var28[0] = -1;
         var26[0] = -1;
-        var announced4: Array<Bool> = [false];
+        var announced4: Bool = false;
         this.throwBombSkill = super.createOldSkill("throwBomb", null);
         this.throwBombSkill.useMobSkillInfos(inf5, 1.0);
+        var rtCellX = var28;
+        var rtCellY = var26;
         this.throwBombSkill.dynOnChargeStart = () -> {
         var aTargetCx: Int = this.aTarget.cx;
         var var6: LevelMap = (this._level == null ? null : this._level.map);
         var groundY: Int = var6.getGroundY(this.aTarget.cx, this.aTarget.cy);
-        var var9: Array<Int> = var28;
+        var var9: Array<Int> = rtCellX;
         var9[0] = aTargetCx;
-        var var33: Array<Int> = var26;
+        var var33: Array<Int> = rtCellY;
         var33[0] = groundY;
         this.throwBombSkill.playChargeSfx(null, null);
-        var var18: Array<Dynamic> = announced4;
-        var18[0] = false;
+        announced4 = false;
         return;
     };
         this.throwBombSkill.dynOnCharging = (announced) -> {
         var var23: Float;
         var var11: Bool;
         var var17: LevelMap;
-        var var6: Bool = announced4[0];
+        var var6: Bool = announced4;
         if (!var6) {
             var throwBombSkill2: OldSkill = this.throwBombSkill;
             if (throwBombSkill2.chargeF > 0.0) {
@@ -2169,11 +1846,10 @@ class Collector extends en.mob.Boss {
             var11 = false;
         }
         if (var11) {
-            var var25: Array<Dynamic> = announced4;
-            var25[0] = true;
+            announced4 = true;
             this._level.fx.attackAnnounce(this);
         }
-        var var36: Bool = announced4[0];
+        var var36: Bool = announced4;
         if (!var36) {
             var aTargetCx: Int = this.aTarget.cx;
             if (this._level == null) {
@@ -2182,15 +1858,15 @@ class Collector extends en.mob.Boss {
                 var17 = this._level.map;
             }
             var groundY: Int = var17.getGroundY(this.aTarget.cx, this.aTarget.cy);
-            var var19: Array<Int> = var28;
+            var var19: Array<Int> = rtCellX;
             var19[0] = aTargetCx;
-            var var54: Array<Int> = var26;
+            var var54: Array<Int> = rtCellY;
             var54[0] = groundY;
         }
         return;
     };
         this.throwBombSkill.dynOnAttackAnim = () -> {
-        var var30: Int = (((var28[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
+        var var30: Int = (((rtCellX[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var30) {
             this.onDirChange(var30);
         }
@@ -2202,12 +1878,12 @@ class Collector extends en.mob.Boss {
         this.throwBombSkill.playReleaseSfx(null, null);
         var g: en.mob.boss.collector.CollectorBomb = new en.mob.boss.collector.CollectorBomb(this, this.cx, this.cy - 8);
         g.init();
-        g.throwUsingFakePhysics(var28[0], var26[0]);
+        g.throwUsingFakePhysics(rtCellX[0], rtCellY[0]);
         return;
     };
-        inf5 = super.getOldSkillInfos("energyBall");
-        var announced5: Array<Bool> = [false];
-        var eb: Array<en.mob.boss.collector.CollectorEnergyBall> = [null];
+        var inf5 = super.getOldSkillInfos("energyBall");
+        var announced5: Bool = false;
+        var eb: en.mob.boss.collector.CollectorEnergyBall = null;
         this.energyBallSkill = super.createOldSkill("energyBall", null);
         this.energyBallSkill.useSoundsFromMob(inf5);
         this.energyBallSkill.setTimers(inf5.charge, inf5.coolDown, null);
@@ -2215,36 +1891,42 @@ class Collector extends en.mob.Boss {
         this.energyBallSkill.dynOnChargeStart = () -> {
         this.energyBallSkill.playChargeSfx(null, null);
         this.spr.get_anim().play("ball", null, null).loop(null);
-        var var14: Array<Dynamic> = announced5;
-        var14[0] = false;
+        announced5 = false;
         var var28: en.mob.boss.Collector = this;
         var28.curEB--;
         var collectorEnergyBall: en.mob.boss.collector.CollectorEnergyBall = new en.mob.boss.collector.CollectorEnergyBall(this, 0, 0);
         collectorEnergyBall.init();
-        var var34: Array<en.mob.boss.collector.CollectorEnergyBall> = eb;
-        var34[0] = collectorEnergyBall;
-        eb[0].sprScaleX = eb[0].sprScaleY = 0.0;
+    
+        eb = collectorEnergyBall;
+        eb.sprScaleX = eb.sprScaleY = 0.0;
         return;
     };
-        this.energyBallSkill.dynOnCharging = function(__lam0: Float): Void { __anon_29118(__ClosureCtx_14543.Ctx(this, eb), __lam0); };
+        this.energyBallSkill.dynOnCharging = function(__lam0: Float): Void {
+            eb.sprScaleX = eb.sprScaleY = __lam0;
+            var var22: Float = this.get_headX() - 30.0 * this.dir;
+            var var26: Float = this.get_headY() - 72.0;
+            eb.setPosPixel(var22, var26);
+        };
         this.energyBallSkill.dynOnExecute = (this_) -> {
-        eb[0].launchTo(this.nemesisTarget);
+        eb.launchTo(this.nemesisTarget);
         this.energyBallSkill.playReleaseSfx(null, null);
         return;
     };
-        this.energyBallSkill.dynOnInterrupt = function(_arg): Void { eb[0].destroy(); };
-        inf5 = super.getOldSkillInfos("switchRoom");
+        this.energyBallSkill.dynOnInterrupt = function(_arg): Void { eb.destroy(); };
+        var inf5 = super.getOldSkillInfos("switchRoom");
         var announced: Bool = false;
         this.switchRoomSkill = super.createOldSkill("switchRoom", null);
         this.switchRoomSkill.setTimers(inf5.charge, 0.0, null);
         this.switchRoomSkill.dynOnChargeStart = () -> {
         var cdInst: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
-        this.cd._setS(-1568669696, 0.6, false);
+        var rtClock = this.cd;
+        rtClock._setF(-1568669696, 0.6 * this.cd.baseFps, false);
         this.spr.get_anim().stopWithStateAnims();
         this.spr.get_anim().play("teleport", null, null).loop(null);
         this.setAffectS(28, 99999.0);
-        this.cd._setS(-1566572544, (inf5.charge + 1.0), false);
+        var rtClock = this.cd;
+        rtClock._setF(-1566572544, (inf5.charge + 1.0) * this.cd.baseFps, false);
         var audioTmp2 = this._level.lAudio;
         var loaderTmp2 = hxd.Res.get_loader();
         audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
@@ -2274,7 +1956,6 @@ class Collector extends en.mob.Boss {
         var var193: Int;
         var var195: Room;
         var var197: LevelMap;
-        var arg0Cd: tool.Cooldown;
         var var18: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
@@ -2282,7 +1963,6 @@ class Collector extends en.mob.Boss {
         var cdInst3: tool.Cooldown.CdInst;
         var var317: Room;
         var var319: LevelMap;
-        var var331: Int;
         var var336: Room;
         var var338: LevelMap;
         var fireWall2: en.FireWall;
@@ -2327,133 +2007,100 @@ class Collector extends en.mob.Boss {
             var19 = var20.getRoomAt(this.cx, this.cy);
         }
         this.battleZone = var19.getMarker("CustomSpot", "battleZone" + this.phase);
-        if (this._level == null) {
-            var22 = null;
-        } else {
+        {
+            var rtInCinematic:Bool = false;
+            var rtRoomSelf = this;
             if (this._level == null) {
-                var97 = null;
-            } else {
-                var97 = this._level.map;
-            }
-            var22 = var97.getRoomAt(this.cx, this.cy);
-        }
-        var marker2: Marker = var22.getMarker("CustomSpot", "spawnBoss" + this.phase);
-        if (this._level == null) {
-            var111 = null;
-        } else {
-            if (this._level == null) {
-                var113 = null;
-            } else {
-                var113 = this._level.map;
-            }
-            var111 = var113.getRoomAt(this.cx, this.cy);
-        }
-        var marker: Marker = var111.getMarker("CustomSpot", "spawnHero" + this.phase);
-        this._level.viewport.stopTracking();
-        var audioTmp3 = this._level.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-        var gameHero: en.Hero = this._level.game.hero;
-        if (this._level == null) {
-            var133 = null;
-        } else {
-            if (this._level == null) {
-                var135 = null;
-            } else {
-                var135 = this._level.map;
-            }
-            var133 = var135.getRoomAt(this.cx, this.cy);
-        }
-        var var141: Int = var133.x + marker.cx;
-        if (this._level == null) {
-            var143 = null;
-        } else {
-            if (this._level == null) {
-                var145 = null;
-            } else {
-                var145 = this._level.map;
-            }
-            var143 = var145.getRoomAt(this.cx, this.cy);
-        }
-        gameHero.setPosCase(var141, var143.y + marker.cy, null, null);
-        if (this._level == null) {
-            var155 = null;
-        } else {
-            if (this._level == null) {
-                var157 = null;
-            } else {
-                var157 = this._level.map;
-            }
-            var155 = var157.getRoomAt(this.cx, this.cy);
-        }
-        var var163: Int = var155.x + marker2.cx;
-        if (this._level == null) {
-            var165 = null;
-        } else {
-            if (this._level == null) {
-                var167 = null;
-            } else {
-                var167 = this._level.map;
-            }
-            var165 = var167.getRoomAt(this.cx, this.cy);
-        }
-        this.setPosCase(var163, var165.y + marker2.cy, null, null);
-        for (var42 in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
-            if (this._level == null) {
-                var40 = null;
+                var22 = null;
             } else {
                 if (this._level == null) {
-                    var187 = null;
+                    var97 = null;
                 } else {
-                    var187 = this._level.map;
+                    var97 = this._level.map;
                 }
-                var40 = var187.getRoomAt(this.cx, this.cy);
+                var22 = var97.getRoomAt(this.cx, this.cy);
             }
-            var193 = var40.x + marker.cx;
+            var marker2: Marker = var22.getMarker("CustomSpot", "spawnBoss" + this.phase);
             if (this._level == null) {
-                var195 = null;
+                var111 = null;
             } else {
                 if (this._level == null) {
-                    var197 = null;
+                    var113 = null;
                 } else {
-                    var197 = this._level.map;
+                    var113 = this._level.map;
                 }
-                var195 = var197.getRoomAt(this.cx, this.cy);
+                var111 = var113.getRoomAt(this.cx, this.cy);
             }
-            var42.setPosCase(var193, var195.y + marker.cy, null, null);
+            var marker: Marker = var111.getMarker("CustomSpot", "spawnHero" + this.phase);
+            this._level.viewport.stopTracking();
+            var audioTmp3 = this._level.lAudio;
+            var loaderTmp3 = hxd.Res.get_loader();
+            audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var gameHero: en.Hero = this._level.game.hero;
+            gameHero.setPosCase((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + marker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + marker.cy, null, null);
+            if (this._level == null) {
+                var155 = null;
+            } else {
+                if (this._level == null) {
+                    var157 = null;
+                } else {
+                    var157 = this._level.map;
+                }
+                var155 = var157.getRoomAt(this.cx, this.cy);
+            }
+            var var163: Int = var155.x + marker2.cx;
+            if (this._level == null) {
+                var165 = null;
+            } else {
+                if (this._level == null) {
+                    var167 = null;
+                } else {
+                    var167 = this._level.map;
+                }
+                var165 = var167.getRoomAt(this.cx, this.cy);
+            }
+            this.setPosCase(var163, var165.y + marker2.cy, null, null);
+            for (var42 in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
+                var42.setPosCase((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + marker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + marker.cy, null, null);
+            }
+            this._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
+            this._level.delayer.addS(null, function() {
+                if (!rtInCinematic) {
+                    rtRoomSelf._level.viewport.track(rtRoomSelf._level.game.hero, false);
+                }
+                rtRoomSelf.set_sprAlpha(1.0);
+                rtRoomSelf._level.game.hero.set_sprAlpha(1.0);
+            }, 0.1);
+            this._level.delayer.addS(null, function() {
+            switch (rtRoomSelf.phase) {
+                case 1:
+                    rtRoomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
+                case 2:
+                    rtRoomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
+                case 3:
+                    rtRoomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
+                case 4:
+                    rtRoomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
+                default:
+                    throw "There is no phase " + rtRoomSelf.phase + " during Collector Fight";
+            }
+            }, 0.25);
         }
-        this._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
-        this._level.delayer.addS(null, () -> __anon_29137(__ClosureCtx_14560.Ctx(false, this)), 0.1);
-        this._level.delayer.addS(null, function() {
-        var arg0Phase: Int = this.phase;
-        switch (arg0Phase) {
-            case 1:
-                this._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
-            case 2:
-                this._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
-            case 3:
-                this._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
-            case 4:
-                this._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
-            default:
-                throw "There is no phase " + this.phase + " during Collector Fight";
-        }
-        }, 0.25);
-        (this._level.entitiesByClass.get(8781) : Array<Dynamic>)[0].isActive = false;
+        (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)[0].isActive = false;
         this.removeAllAffects(28);
         this.spr.get_anim().stopWithStateAnims();
-        var arg0Phase2: Int = this.phase;
-        switch (arg0Phase2) {
+        switch (this.phase) {
             case 1:
                 this.stepPhase1++;
                 if (this.stepPhase1 > 1) {
-                    arg0Cd = this.cd;
+                    var arg0Cd: tool.Cooldown = this.cd;
                     arg0Cd._setF(530579456, this.cd.baseFps, false);
                 }
             case 2:
                 this.stepPhase2++;
-                (this._level.entitiesByClass.get(8781) : Array<Dynamic>)[0].isActive = true;
-                this.cd._setS(532676608, 2.0, false);
+                (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)[0].isActive = true;
+                var rtClock = this.cd;
+                rtClock._setF(532676608, 2.0 * this.cd.baseFps, false);
                 var arg0Cd3: tool.Cooldown = this.cd;
                 arg0Cd3._setF(534773760, this.cd.baseFps, false);
                 this.lockAiS(99999.0);
@@ -2473,7 +2120,7 @@ class Collector extends en.mob.Boss {
                         }
                         var317 = var319.getRoomAt(this.cx, this.cy);
                     }
-                    var331 = var317.y + this.battleZone.cy + this.battleZone.height - 1;
+                    var var331: Int = var317.y + this.battleZone.cy + this.battleZone.height - 1;
                     this.getOldSkillInfos("fireWalls");
                     if (this.stepPhase3 == 2) {
                         if (this._level == null) {
@@ -2571,29 +2218,23 @@ class Collector extends en.mob.Boss {
         for (i in 0...n) {
             var assetsFxEnemy: SpriteLib;
             assetsFxEnemy = Assets.fxEnemy;
-            if (0 < 0 || !assetsFxEnemy.groups.exists("golemOrgue") || (assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length <= 0) {
+            var rtChooser:Int->Int = null;
+            var rtParent:Null<h2d.Object<Dynamic>> = null;
+            var rtFirst = 0;
+            if (rtFirst < 0 || !assetsFxEnemy.groups.exists("golemOrgue") || (assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length <= rtFirst) {
                 throw "Unknown group " + "golemOrgue";
             }
             var var22: ((Int) -> Int);
-            var22 = (null == null ? Std.random : null);
-            var groups2: haxe.ds.StringMap<LibGroup>;
-            groups2 = assetsFxEnemy.groups;
-            var get2: LibGroup;
-            get2 = assetsFxEnemy.groups.get("golemOrgue");
-            var frames2: Array<Dynamic>;
-            frames2 = get2.frames;
-            var var13: Int;
-            var13 = get2.frames.length;
-            var13 = var22(get2.frames.length);
-            var var23: Null<Int>;
-            var23 = var13;
+            var22 = (rtChooser == null ? Std.random : rtChooser);
+            var var23: Null<Int> = var22((assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length);
+            var rtSmooth:Null<Bool> = null;
             if (var23 == null) {
                 var23 = 0;
             }
             var e: HSprite;
             e = new HSprite(assetsFxEnemy, "golemOrgue", var23);
-            if (null != null) {
-                null.addChild(e);
+            if (rtParent != null) {
+                rtParent.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -2601,8 +2242,8 @@ class Collector extends en.mob.Boss {
             ePivot.centerFactorY = 0.0;
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (rtSmooth != null) {
+                e.smooth = rtSmooth;
             }
             var ePivot2: SpritePivot;
             ePivot2 = e.pivot;

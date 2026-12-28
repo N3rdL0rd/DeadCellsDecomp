@@ -165,11 +165,17 @@ class BossRushData implements hxbit.Serializable {
     }
 
     public function hasSeenEnoughBoss(isShort: Bool): Bool {
-        for (brData in (cast (cast (Data.bossRush.all)) : Array<{ var baseLootLevel: Int; var bosses: Array<DynElem>; var id: String; var longModeLength: Int; var name: String; }>)) {
+        var rtIterator57Rows = (cast (cast (Data.bossRush.all)) : Array<{ var baseLootLevel: Int; var bosses: Array<DynElem>; var id: String; var longModeLength: Int; var name: String; }>);
+        var rtIterator57Index: Int = 0;
+        while (rtIterator57Index < rtIterator57Rows.length) {
+            var brData = rtIterator57Rows[rtIterator57Index++];
             var count: Int;
             count = 0;
             var length: Int = (isShort ? 1 : brData.longModeLength);
-            for (stage in (cast brData.bosses : Array<{ var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }>)) {
+            var rtIterator345Rows = (cast brData.bosses : Array<{ var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }>);
+            var rtIterator345Index: Int = 0;
+            while (rtIterator345Index < rtIterator345Rows.length) {
+                var stage = rtIterator345Rows[rtIterator345Index++];
                 var dlc2: String;
                 dlc2 = (stage : Data.BossRush_bosses).boss.dlc;
                 var var13: Bool;

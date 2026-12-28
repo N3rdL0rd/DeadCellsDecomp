@@ -29,8 +29,7 @@ class DebugScrollingGraph extends h2d.Drawable {
             arrayBytes_Single[var40 - 1] = var16;
         }
         this.fbuf = arrayBytes_Single;
-        var nQuads2: Int = this.nQuads;
-        for (i in 0...nQuads2) {
+        for (i in 0...this.nQuads) {
             this.setQuad(i, i, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0);
         }
         this.buffer = h3d.Buffer.ofFloats(this.fbuf, 8, [h3d.BufferFlag.Dynamic, h3d.BufferFlag.Quads, h3d.BufferFlag.RawFormat], null);

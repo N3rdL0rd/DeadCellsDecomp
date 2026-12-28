@@ -164,39 +164,35 @@ class LogoSplashscreen extends Process {
     public override function update(): Void {
         super.update();
         var controller2: tool.Controller.ControllerAccess = this.controller;
-        var var83: Bool;
+        var rtAction:Int = 14;
+            var var83: Bool;
         if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
             var parent2: tool.Controller = controller2.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
+            if (!parent2.padIsPressed(parent2.get_bindings().padA[rtAction]) && !parent2.padIsPressed(parent2.get_bindings().padB[rtAction]) && !parent2.padIsPressed(parent2.get_bindings().padC[rtAction])) {
                 var var49: Int;
-                var49 = parent2.get_bindings().primary[14];
+                var49 = parent2.get_bindings().primary[rtAction];
                 var var57: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var49 >= 0) {
-                    var57 = hxd.Key.isPressed(var49);
-                } else {
+                if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var49 < 0) {
                     var57 = false;
+                } else {
+                    var57 = hxd.Key.isPressed(var49);
                 }
                 var var17: Bool;
                 if (!var57) {
                     var var61: Int;
-                    var61 = parent2.get_bindings().secondary[14];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var61 >= 0) {
-                        var17 = hxd.Key.isPressed(var61);
-                    } else {
+                    var61 = parent2.get_bindings().secondary[rtAction];
+                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var61 < 0) {
                         var17 = false;
+                    } else {
+                        var17 = hxd.Key.isPressed(var61);
                     }
                 } else {
                     var17 = true;
                 }
                 if (!var17) {
                     var var73: Int;
-                    var73 = parent2.get_bindings().third[14];
-                    var var19: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var73 >= 0) {
-                        var19 = hxd.Key.isPressed(var73);
-                    } else {
-                        var19 = false;
-                    }
+                    var73 = parent2.get_bindings().third[rtAction];
+                    var var19: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0 || var73 < 0 ? false : hxd.Key.isPressed(var73);
                     var83 = var19;
                 } else {
                     var83 = true;

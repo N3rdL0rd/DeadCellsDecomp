@@ -526,33 +526,8 @@ class ItemDrop extends en.Interactive {
                     var var50: LevelMap;
                     var var52: Int;
                     var var53: Int;
-                    if (var24.hasColl(cx2, var26)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var8: LevelMap;
-                        if (this._level == null) {
-                            var8 = null;
-                        } else {
-                            var8 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var18 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var50 = null;
-                                } else {
-                                    var50 = this._level.map;
-                                }
-                                var52 = this.cx;
-                                var53 = this.cy;
-                                var18 = var52 >= 0 && var52 < var50.wid && var53 >= 0 && var53 < var50.hei && var50.collisions[var52 + var53 * var50.wid] & 512 != 0;
-                            } else {
-                                var18 = false;
-                            }
-                        }
+                    if ((var24.hasColl(cx2, var26)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var18 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                             if (this._level == null) {
@@ -2023,7 +1998,7 @@ class ItemDrop extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var19: Bool;
+            var var19: Bool;
         if (super.canBeActivated(by) && this.visible) {
             if (by._level != null) {
                 var var4: LevelMap;
@@ -2046,33 +2021,8 @@ class ItemDrop extends en.Interactive {
                     var var101: LevelMap;
                     var var103: Int;
                     var var104: Int;
-                    if (var75.hasColl(byCx, var77)) {
-                        var byYr: Float;
-                        byYr = by.yr;
-                        var var9: LevelMap;
-                        if (by._level == null) {
-                            var9 = null;
-                        } else {
-                            var9 = by._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var9.getGroundYr(by.cx, by.cy, by.xr, by.yr);
-                        if (byYr >= groundYr && by.dy == 0.0) {
-                            var19 = true;
-                        } else {
-                            if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                                if (by._level == null) {
-                                    var101 = null;
-                                } else {
-                                    var101 = by._level.map;
-                                }
-                                var103 = by.cx;
-                                var104 = by.cy;
-                                var19 = var103 >= 0 && var103 < var101.wid && var104 >= 0 && var104 < var101.hei && var101.collisions[var103 + var104 * var101.wid] & 512 != 0;
-                            } else {
-                                var19 = false;
-                            }
-                        }
+                    if ((var75.hasColl(byCx, var77)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                        var19 = true;
                     } else {
                         if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
                             if (by._level == null) {
@@ -2096,7 +2046,7 @@ class ItemDrop extends en.Interactive {
         } else {
             var19 = false;
         }
-        var var176: Bool;
+            var var176: Bool;
         if (var19) {
             var var120: LevelMap;
             if (this._level == null) {
@@ -2108,9 +2058,10 @@ class ItemDrop extends en.Interactive {
             var cy2: Int = this.cy;
             if (!(var120.hasColl(cx2, cy2))) {
                 var var28: Bool;
-                if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
-                    var28 = false;
-                } else {
+                var rtFlag0:Bool = false;
+                var rtLimit0:Null<Int> = null;
+                var rtOwner0:Entity = by;
+                if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
                     var var144: LevelMap;
                     if (by._level == null) {
                         var144 = null;
@@ -2122,9 +2073,11 @@ class ItemDrop extends en.Interactive {
                     var cy3: Int;
                     cy3 = this.cy;
                     var28 = var144.hasColl(cx3, cy3);
+                } else {
+                    var28 = false;
                 }
                 if (var28) {
-                    var176 = by.sightCheckCase(this.cx - 1, this.cy, false, null) || by.sightCheckCase(this.cx + 1, this.cy, false, null);
+                    var176 = by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
                 } else {
                     var var185: Int;
                     var185 = Std.int((by.cx + by.xr) * 24.0 / 24.0);
@@ -2134,7 +2087,7 @@ class ItemDrop extends en.Interactive {
                     var205 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var var216: Int;
                     var216 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    if (rtLimit0 != null) {
                         var var217: Int;
                         var217 = var185;
                         var var36: Int;
@@ -2151,35 +2104,8 @@ class ItemDrop extends en.Interactive {
                         }
                         var var21: LevelMap;
                         var var44: Bool;
-                        if (var185 >= 0 && var185 < var219.wid && var196 >= 0 && var196 < var219.hei) {
-                            if (var219.hasColl(var185, var196) && var219.collisions[var185 + var196 * var219.wid] & 4 == 0) {
-                                if (false) {
-                                    if (by._level == null) {
-                                        var21 = null;
-                                    } else {
-                                        var21 = by._level.map;
-                                    }
-                                    if (var185 >= 0 && var185 < var21.wid && var196 >= 0 && var196 < var21.hei) {
-                                        if (var21.collisions[var185 + var196 * var21.wid] & 8 != 0) {
-                                            if (var21.hasColl(var185, var196 + 1)) {
-                                                var44 = var185 >= 0 && var185 < var21.wid && var196 - 1 >= 0 && var196 - 1 < var21.hei && var21.collisions[var185 + (var196 - 1) * var21.wid] & 512 != 0;
-                                            } else {
-                                                var44 = true;
-                                            }
-                                        } else {
-                                            var44 = false;
-                                        }
-                                    } else {
-                                        var44 = false;
-                                    }
-                                } else {
-                                    var44 = false;
-                                }
-                            } else {
-                                var44 = true;
-                            }
-                        } else {
-                            if (false) {
+                        if (!(var185 >= 0 && var185 < var219.wid && var196 >= 0 && var196 < var219.hei) || var219.hasColl(var185, var196) && var219.collisions[var185 + var196 * var219.wid] & 4 == 0) {
+                            if (rtFlag0) {
                                 if (by._level == null) {
                                     var21 = null;
                                 } else {
@@ -2188,7 +2114,8 @@ class ItemDrop extends en.Interactive {
                                 if (var185 >= 0 && var185 < var21.wid && var196 >= 0 && var196 < var21.hei) {
                                     if (var21.collisions[var185 + var196 * var21.wid] & 8 != 0) {
                                         if (var21.hasColl(var185, var196 + 1)) {
-                                            var44 = var185 >= 0 && var185 < var21.wid && var196 - 1 >= 0 && var196 - 1 < var21.hei && var21.collisions[var185 + (var196 - 1) * var21.wid] & 512 != 0;
+                                            var rtIndex = var196 - 1;
+                                            var44 = var185 >= 0 && var185 < var21.wid && rtIndex >= 0 && rtIndex < var21.hei && var21.collisions[var185 + (rtIndex) * var21.wid] & 512 != 0;
                                         } else {
                                             var44 = true;
                                         }
@@ -2201,6 +2128,8 @@ class ItemDrop extends en.Interactive {
                             } else {
                                 var44 = false;
                             }
+                        } else {
+                            var44 = true;
                         }
                         var var47: Bool;
                         if (!var44) {
@@ -2211,7 +2140,7 @@ class ItemDrop extends en.Interactive {
                                 var305 = by._level.map;
                             }
                             var var307: Int;
-                            var307 = cast(null, Int);
+                            var307 = cast(rtLimit0, Int);
                             var var310: Int;
                             var310 = var185 + var196 * var305.wid;
                             if (var310 >= var305.fastSpots.length) {
@@ -2234,35 +2163,8 @@ class ItemDrop extends en.Interactive {
                             }
                             var var42: LevelMap;
                             var var51: Bool;
-                            if (var205 >= 0 && var205 < var321.wid && var216 >= 0 && var216 < var321.hei) {
-                                if (var321.hasColl(var205, var216) && var321.collisions[var205 + var216 * var321.wid] & 4 == 0) {
-                                    if (false) {
-                                        if (by._level == null) {
-                                            var42 = null;
-                                        } else {
-                                            var42 = by._level.map;
-                                        }
-                                        if (var205 >= 0 && var205 < var42.wid && var216 >= 0 && var216 < var42.hei) {
-                                            if (var42.collisions[var205 + var216 * var42.wid] & 8 != 0) {
-                                                if (var42.hasColl(var205, var216 + 1)) {
-                                                    var51 = var205 >= 0 && var205 < var42.wid && var216 - 1 >= 0 && var216 - 1 < var42.hei && var42.collisions[var205 + (var216 - 1) * var42.wid] & 512 != 0;
-                                                } else {
-                                                    var51 = true;
-                                                }
-                                            } else {
-                                                var51 = false;
-                                            }
-                                        } else {
-                                            var51 = false;
-                                        }
-                                    } else {
-                                        var51 = false;
-                                    }
-                                } else {
-                                    var51 = true;
-                                }
-                            } else {
-                                if (false) {
+                            if (!(var205 >= 0 && var205 < var321.wid && var216 >= 0 && var216 < var321.hei) || var321.hasColl(var205, var216) && var321.collisions[var205 + var216 * var321.wid] & 4 == 0) {
+                                if (rtFlag0) {
                                     if (by._level == null) {
                                         var42 = null;
                                     } else {
@@ -2271,7 +2173,8 @@ class ItemDrop extends en.Interactive {
                                     if (var205 >= 0 && var205 < var42.wid && var216 >= 0 && var216 < var42.hei) {
                                         if (var42.collisions[var205 + var216 * var42.wid] & 8 != 0) {
                                             if (var42.hasColl(var205, var216 + 1)) {
-                                                var51 = var205 >= 0 && var205 < var42.wid && var216 - 1 >= 0 && var216 - 1 < var42.hei && var42.collisions[var205 + (var216 - 1) * var42.wid] & 512 != 0;
+                                                var rtIndex = var216 - 1;
+                                                var51 = var205 >= 0 && var205 < var42.wid && rtIndex >= 0 && rtIndex < var42.hei && var42.collisions[var205 + (rtIndex) * var42.wid] & 512 != 0;
                                             } else {
                                                 var51 = true;
                                             }
@@ -2284,6 +2187,8 @@ class ItemDrop extends en.Interactive {
                                 } else {
                                     var51 = false;
                                 }
+                            } else {
+                                var51 = true;
                             }
                             var var52: Bool;
                             if (!var51) {
@@ -2294,7 +2199,7 @@ class ItemDrop extends en.Interactive {
                                     var412 = by._level.map;
                                 }
                                 var var414: Int;
-                                var414 = cast(null, Int);
+                                var414 = cast(rtLimit0, Int);
                                 var var417: Int;
                                 var417 = var205 + var216 * var412.wid;
                                 if (var417 >= var412.fastSpots.length) {
@@ -2324,7 +2229,7 @@ class ItemDrop extends en.Interactive {
                             var439 = (var435 < 0 ? -var435 : var435);
                             var var440: Bool;
                             var440 = var437 > var439;
-                            if (var437 > var439) {
+                            if (var440) {
                                 var217 = var196;
                                 var36 = var185;
                                 var37 = var216;
@@ -2357,68 +2262,27 @@ class ItemDrop extends en.Interactive {
                             var451 = true;
                             if (var440) {
                                 var var59: Int;
-                                var59 = var37 + 1;
-                                for (var452 in var217...var59) {
+                                for (var452 in var217...(var37 + 1)) {
                                     var var454: LevelMap;
-                                    if (by._level == null) {
+                                    if (rtOwner0._level == null) {
                                         var454 = null;
                                     } else {
-                                        var454 = by._level.map;
+                                        var454 = rtOwner0._level.map;
                                     }
                                     var var487: LevelMap;
                                     var var65: Bool;
-                                    if (var56 >= 0 && var56 < var454.wid && var452 >= 0 && var452 < var454.hei) {
-                                        var var473: Bool;
-                                        if (var56 >= 0 && var56 < var454.wid && var452 >= 0 && var452 < var454.hei) {
-                                            var wid2: Int;
-                                            wid2 = var454.wid;
-                                            var473 = var454.collisions[var56 + var452 * var454.wid] & 1 != 0;
-                                        } else {
-                                            var473 = true;
-                                        }
-                                        if (var473) {
-                                            var wid3: Int;
-                                            wid3 = var454.wid;
-                                            if (var454.collisions[var56 + var452 * var454.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (by._level == null) {
-                                                        var487 = null;
-                                                    } else {
-                                                        var487 = by._level.map;
-                                                    }
-                                                    if (var56 >= 0 && var56 < var487.wid && var452 >= 0 && var452 < var487.hei) {
-                                                        if (var487.collisions[var56 + var452 * var487.wid] & 8 != 0) {
-                                                            if (var487.hasColl(var56, var452 + 1)) {
-                                                                var65 = var56 >= 0 && var56 < var487.wid && var452 - 1 >= 0 && var452 - 1 < var487.hei && var487.collisions[var56 + (var452 - 1) * var487.wid] & 512 != 0;
-                                                            } else {
-                                                                var65 = true;
-                                                            }
-                                                        } else {
-                                                            var65 = false;
-                                                        }
-                                                    } else {
-                                                        var65 = false;
-                                                    }
-                                                } else {
-                                                    var65 = false;
-                                                }
-                                            } else {
-                                                var65 = true;
-                                            }
-                                        } else {
-                                            var65 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (by._level == null) {
+                                    if (!(var56 >= 0 && var56 < var454.wid && var452 >= 0 && var452 < var454.hei) || (var56 >= 0 && var56 < var454.wid && var452 >= 0 && var452 < var454.hei ? var454.collisions[var56 + var452 * var454.wid] & 1 != 0 : true) && var454.collisions[var56 + var452 * var454.wid] & 4 == 0) {
+                                        if (rtFlag0) {
+                                            if (rtOwner0._level == null) {
                                                 var487 = null;
                                             } else {
-                                                var487 = by._level.map;
+                                                var487 = rtOwner0._level.map;
                                             }
                                             if (var56 >= 0 && var56 < var487.wid && var452 >= 0 && var452 < var487.hei) {
                                                 if (var487.collisions[var56 + var452 * var487.wid] & 8 != 0) {
                                                     if (var487.hasColl(var56, var452 + 1)) {
-                                                        var65 = var56 >= 0 && var56 < var487.wid && var452 - 1 >= 0 && var452 - 1 < var487.hei && var487.collisions[var56 + (var452 - 1) * var487.wid] & 512 != 0;
+                                                        var rtIndex = var452 - 1;
+                                                        var65 = var56 >= 0 && var56 < var487.wid && rtIndex >= 0 && rtIndex < var487.hei && var487.collisions[var56 + (rtIndex) * var487.wid] & 512 != 0;
                                                     } else {
                                                         var65 = true;
                                                     }
@@ -2431,19 +2295,20 @@ class ItemDrop extends en.Interactive {
                                         } else {
                                             var65 = false;
                                         }
+                                    } else {
+                                        var65 = true;
                                     }
                                     var var67: Bool;
                                     if (!var65) {
                                         var var541: LevelMap;
-                                        if (by._level == null) {
+                                        if (rtOwner0._level == null) {
                                             var541 = null;
                                         } else {
-                                            var541 = by._level.map;
+                                            var541 = rtOwner0._level.map;
                                         }
                                         var var543: Int;
-                                        var543 = cast(null, Int);
+                                        var543 = cast(rtLimit0, Int);
                                         var wid4: Int;
-                                        wid4 = var541.wid;
                                         var var546: Int;
                                         var546 = var56 + var452 * var541.wid;
                                         if (var546 >= var541.fastSpots.length) {
@@ -2470,68 +2335,27 @@ class ItemDrop extends en.Interactive {
                                 }
                             } else {
                                 var var567: Int;
-                                var567 = var37 + 1;
-                                for (var568 in var217...var567) {
+                                for (var568 in var217...(var37 + 1)) {
                                     var var570: LevelMap;
-                                    if (by._level == null) {
+                                    if (rtOwner0._level == null) {
                                         var570 = null;
                                     } else {
-                                        var570 = by._level.map;
+                                        var570 = rtOwner0._level.map;
                                     }
                                     var var606: LevelMap;
                                     var var661: Bool;
-                                    if (var568 >= 0 && var568 < var570.wid && var56 >= 0 && var56 < var570.hei) {
-                                        var var592: Bool;
-                                        if (var568 >= 0 && var568 < var570.wid && var56 >= 0 && var56 < var570.hei) {
-                                            var wid5: Int;
-                                            wid5 = var570.wid;
-                                            var592 = var570.collisions[var568 + var56 * var570.wid] & 1 != 0;
-                                        } else {
-                                            var592 = true;
-                                        }
-                                        if (var592) {
-                                            var wid6: Int;
-                                            wid6 = var570.wid;
-                                            if (var570.collisions[var568 + var56 * var570.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (by._level == null) {
-                                                        var606 = null;
-                                                    } else {
-                                                        var606 = by._level.map;
-                                                    }
-                                                    if (var568 >= 0 && var568 < var606.wid && var56 >= 0 && var56 < var606.hei) {
-                                                        if (var606.collisions[var568 + var56 * var606.wid] & 8 != 0) {
-                                                            if (var606.hasColl(var568, var56 + 1)) {
-                                                                var661 = var568 >= 0 && var568 < var606.wid && var56 - 1 >= 0 && var56 - 1 < var606.hei && var606.collisions[var568 + (var56 - 1) * var606.wid] & 512 != 0;
-                                                            } else {
-                                                                var661 = true;
-                                                            }
-                                                        } else {
-                                                            var661 = false;
-                                                        }
-                                                    } else {
-                                                        var661 = false;
-                                                    }
-                                                } else {
-                                                    var661 = false;
-                                                }
-                                            } else {
-                                                var661 = true;
-                                            }
-                                        } else {
-                                            var661 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (by._level == null) {
+                                    if (!(var568 >= 0 && var568 < var570.wid && var56 >= 0 && var56 < var570.hei) || (var568 >= 0 && var568 < var570.wid && var56 >= 0 && var56 < var570.hei ? var570.collisions[var568 + var56 * var570.wid] & 1 != 0 : true) && var570.collisions[var568 + var56 * var570.wid] & 4 == 0) {
+                                        if (rtFlag0) {
+                                            if (rtOwner0._level == null) {
                                                 var606 = null;
                                             } else {
-                                                var606 = by._level.map;
+                                                var606 = rtOwner0._level.map;
                                             }
                                             if (var568 >= 0 && var568 < var606.wid && var56 >= 0 && var56 < var606.hei) {
                                                 if (var606.collisions[var568 + var56 * var606.wid] & 8 != 0) {
                                                     if (var606.hasColl(var568, var56 + 1)) {
-                                                        var661 = var568 >= 0 && var568 < var606.wid && var56 - 1 >= 0 && var56 - 1 < var606.hei && var606.collisions[var568 + (var56 - 1) * var606.wid] & 512 != 0;
+                                                        var rtIndex = var56 - 1;
+                                                        var661 = var568 >= 0 && var568 < var606.wid && rtIndex >= 0 && rtIndex < var606.hei && var606.collisions[var568 + (rtIndex) * var606.wid] & 512 != 0;
                                                     } else {
                                                         var661 = true;
                                                     }
@@ -2544,19 +2368,20 @@ class ItemDrop extends en.Interactive {
                                         } else {
                                             var661 = false;
                                         }
+                                    } else {
+                                        var661 = true;
                                     }
                                     var var671: Bool;
                                     if (!var661) {
                                         var var663: LevelMap;
-                                        if (by._level == null) {
+                                        if (rtOwner0._level == null) {
                                             var663 = null;
                                         } else {
-                                            var663 = by._level.map;
+                                            var663 = rtOwner0._level.map;
                                         }
                                         var var665: Int;
-                                        var665 = cast(null, Int);
+                                        var665 = cast(rtLimit0, Int);
                                         var wid7: Int;
-                                        wid7 = var663.wid;
                                         var var668: Int;
                                         var668 = var568 + var56 * var663.wid;
                                         if (var668 >= var663.fastSpots.length) {
@@ -2594,12 +2419,14 @@ class ItemDrop extends en.Interactive {
                         var var691: Int;
                         var691 = var216;
                         var var68: ((Int, Int) -> Bool);
-                        if (false) {
+                        if (rtFlag0) {
                             var68 = by.isPositionEmptyWithoutOneWay;
                         } else {
                             var68 = by.isPositionEmpty;
                         }
-                        if (var68(var185, var196) && var68(var205, var216)) {
+                        if (!(var68(var185, var196) && var68(var205, var216))) {
+                            var176 = false;
+                        } else {
                             var var695: Int;
                             var695 = var216 - var196;
                             var var696: Int;
@@ -2610,7 +2437,7 @@ class ItemDrop extends en.Interactive {
                             var700 = (var696 < 0 ? -var696 : var696);
                             var var701: Bool;
                             var701 = var698 > var700;
-                            if (var698 > var700) {
+                            if (var701) {
                                 var688 = var196;
                                 var689 = var185;
                                 var690 = var216;
@@ -2643,8 +2470,7 @@ class ItemDrop extends en.Interactive {
                             var716 = true;
                             if (var701) {
                                 var var719: Int;
-                                var719 = var690 + 1;
-                                for (var720 in var688...var719) {
+                                for (var720 in var688...(var690 + 1)) {
                                     if (!var68(var714, var720)) {
                                         var716 = false;
                                         break;
@@ -2659,8 +2485,7 @@ class ItemDrop extends en.Interactive {
                                 }
                             } else {
                                 var var729: Int;
-                                var729 = var690 + 1;
-                                for (var730 in var688...var729) {
+                                for (var730 in var688...(var690 + 1)) {
                                     if (!var68(var730, var714)) {
                                         var716 = false;
                                         break;
@@ -2675,8 +2500,6 @@ class ItemDrop extends en.Interactive {
                                 }
                             }
                             var176 = var716;
-                        } else {
-                            var176 = false;
                         }
                     }
                 }
@@ -2835,33 +2658,8 @@ class ItemDrop extends en.Interactive {
                     var var108: LevelMap;
                     var var110: Int;
                     var var111: Int;
-                    if (var78.hasColl(cx2, var81)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var26: LevelMap;
-                        if (this._level == null) {
-                            var26 = null;
-                        } else {
-                            var26 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var26.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var126 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var108 = null;
-                                } else {
-                                    var108 = this._level.map;
-                                }
-                                var110 = this.cx;
-                                var111 = this.cy;
-                                var126 = var110 >= 0 && var110 < var108.wid && var111 >= 0 && var111 < var108.hei && var108.collisions[var110 + var111 * var108.wid] & 512 != 0;
-                            } else {
-                                var126 = false;
-                            }
-                        }
+                    if ((var78.hasColl(cx2, var81)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var126 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                             if (this._level == null) {
@@ -3127,7 +2925,9 @@ class ItemDrop extends en.Interactive {
             var14 = true;
         }
         if (var14) {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/drop_scroll.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            var rtPaired6120Obj = this._level.lAudio;
+            var rtPaired6120Loader = hxd.Res.get_loader();
+            rtPaired6120Obj.playEventAt((cast rtPaired6120Loader.loadCache("sfx/inter/drop_scroll.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         } else {
             var itemKind6: tool.InventItemKind = this.item.kind;
             switch (itemKind6) {
@@ -3160,7 +2960,9 @@ class ItemDrop extends en.Interactive {
             }
             var var147: String = "TridentMapQuarter";
             if (var8 == "TridentMapQuarter") {
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/drop_blueprint.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                var rtPaired7546Obj = this._level.lAudio;
+                var rtPaired7546Loader = hxd.Res.get_loader();
+                rtPaired7546Obj.playEventAt((cast rtPaired7546Loader.loadCache("sfx/inter/drop_blueprint.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             } else {
                 item2 = this.item;
                 if (item2._itemData == null) {
@@ -3197,13 +2999,19 @@ class ItemDrop extends en.Interactive {
                     item2._itemData = dataItem.byId.get(var147);
                 }
                 if (item2._itemData.group == 11) {
-                    this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/drop_goldbig.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                    var rtPaired9345Obj = this._level.lAudio;
+                    var rtPaired9345Loader = hxd.Res.get_loader();
+                    rtPaired9345Obj.playEvent((cast rtPaired9345Loader.loadCache("sfx/inter/drop_goldbig.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
                 } else {
                     if (this.item.hasTag("Key")) {
-                        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                        var rtPaired9577Obj = this._level.lAudio;
+                        var rtPaired9577Loader = hxd.Res.get_loader();
+                        rtPaired9577Obj.playEvent((cast rtPaired9577Loader.loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
                     } else {
                         if (this.item.isHealing()) {
-                            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/drop_food.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                            var rtPaired9815Obj = this._level.lAudio;
+                            var rtPaired9815Loader = hxd.Res.get_loader();
+                            rtPaired9815Obj.playEventAt((cast rtPaired9815Loader.loadCache("sfx/inter/drop_food.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                         } else {
                             if (this.item.hasAffix("Legendary")) {
                                 var250 = 0.3;
@@ -3215,7 +3023,9 @@ class ItemDrop extends en.Interactive {
                                     var250 = 0.35;
                                 }
                                 this._level.fx.customMask(16754176, cast(var250, Float), 0.04, cast(var252, Float), cast(var252, Float) * 1.5, null);
-                                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/drop_legend.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                                var rtPaired10634Obj = this._level.lAudio;
+                                var rtPaired10634Loader = hxd.Res.get_loader();
+                                rtPaired10634Obj.playEventAt((cast rtPaired10634Loader.loadCache("sfx/inter/drop_legend.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                             }
                         }
                     }

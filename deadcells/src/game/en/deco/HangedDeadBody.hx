@@ -24,27 +24,29 @@ class HangedDeadBody extends en.deco.Pendulum {
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
         var slib2: SpriteLib = this._level.slib;
-        if (0 < 0 || !slib2.groups.exists("cadavre") || (slib2.groups.get("cadavre") : LibGroup).frames.length <= 0) {
+        var rtChooser:Int->Int = null;
+        var rtParent:Null<h2d.Object<Dynamic>> = null;
+        var rtFirst = 0;
+        if (rtFirst < 0 || !slib2.groups.exists("cadavre") || (slib2.groups.get("cadavre") : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + "cadavre";
         }
-        var var17: ((Int) -> Int) = (null == null ? Std.random : null);
-        var var8: Int = (slib2.groups.get("cadavre") : LibGroup).frames.length;
-        var8 = var17(var8);
-        var var18: Null<Int> = var8;
+        var var17: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
+        var var18: Null<Int> = var17((slib2.groups.get("cadavre") : LibGroup).frames.length);
+        var rtSmooth:Null<Bool> = null;
         if (var18 == null) {
             var18 = 0;
         }
         var hSprite: HSprite = new HSprite(slib2, "cadavre", var18);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (rtParent != null) {
+            rtParent.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSmooth != null) {
+            hSprite.smooth = rtSmooth;
         }
         this.dc = hSprite;
         var dcPivot: SpritePivot = this.dc.pivot;

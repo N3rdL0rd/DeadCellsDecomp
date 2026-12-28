@@ -665,28 +665,8 @@ class Mushroom extends en.Interactive {
                     var var107: LevelMap;
                     var var109: Int;
                     var var110: Int;
-                    if (var74.hasColl(cx3, var79)) {
-                        var yr2: Float;
-                        yr2 = gameHero.yr;
-                        var var11: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
-                        var groundYr: Float;
-                        groundYr = var11.getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr);
-                        if (yr2 >= groundYr && gameHero.dy == 0.0) {
-                            var24 = true;
-                        } else {
-                            if (!gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1) {
-                                if (gameHero._level == null) {
-                                    var107 = null;
-                                } else {
-                                    var107 = gameHero._level.map;
-                                }
-                                var109 = gameHero.cx;
-                                var110 = gameHero.cy;
-                                var24 = var109 >= 0 && var109 < var107.wid && var110 >= 0 && var110 < var107.hei && var107.collisions[var109 + var110 * var107.wid] & 512 != 0;
-                            } else {
-                                var24 = false;
-                            }
-                        }
+                    if ((var74.hasColl(cx3, var79)) && gameHero.yr >= (gameHero._level == null ? null : gameHero._level.map).getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0) {
+                        var24 = true;
                     } else {
                         if (!gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1) {
                             if (gameHero._level == null) {
@@ -720,10 +700,11 @@ class Mushroom extends en.Interactive {
                 if (gameHero2 == null) {
                     var170 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var177: Float;
                     var177 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
                     var var190: Float;
-                    var190 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                    var190 = this.cy + this.yr - roundtripScale * this.hei - (gameHero2.cy + gameHero2.yr - roundtripScale * gameHero2.hei);
                     var170 = var177 * var177 + var190 * var190;
                 }
                 var169 = Math.sqrt(var170);
@@ -740,10 +721,11 @@ class Mushroom extends en.Interactive {
                     if (gameHero3 == null) {
                         var202 = 99999.0;
                     } else {
+                        var roundtripScale:Float = 0.020833333333333332;
                         var var212: Float;
                         var212 = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
                         var var226: Float;
-                        var226 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
+                        var226 = this.cy + this.yr - roundtripScale * this.hei - (gameHero3.cy + gameHero3.yr - roundtripScale * gameHero3.hei);
                         var202 = var212 * var212 + var226 * var226;
                     }
                     var200 = Math.sqrt(var202);
@@ -773,10 +755,11 @@ class Mushroom extends en.Interactive {
                 if (gameHero4 == null) {
                     var282 = 99999.0;
                 } else {
+                    var roundtripScale:Float = 0.020833333333333332;
                     var var292: Float;
                     var292 = this.cx + this.xr - (gameHero4.cx + gameHero4.xr);
                     var var307: Float;
-                    var307 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero4.cy + gameHero4.yr - 0.020833333333333332 * gameHero4.hei);
+                    var307 = this.cy + this.yr - roundtripScale * this.hei - (gameHero4.cy + gameHero4.yr - roundtripScale * gameHero4.hei);
                     var282 = var292 * var292 + var307 * var307;
                 }
                 var280 = Math.sqrt(var282);

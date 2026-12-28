@@ -44,12 +44,15 @@ class DookuRock extends en.Bullet {
         super.initGfx();
         super.initSprite(this._level.slib, "towerProjectile", 0.5, 0.5, Const.DP_FOREGROUND_FX, null, null, null);
         var spr2: HSprite = this.spr;
+        var rtLib:SpriteLib = null;
+        var rtRandom = Std.random;
         var lib2: SpriteLib = spr2.lib;
-        if (0 < 0 || !lib2.groups.exists("towerProjectile") || (lib2.groups.get("towerProjectile") : LibGroup).frames.length <= 0) {
+        var rtFrame = 0;
+        if (rtFrame < 0 || !lib2.groups.exists("towerProjectile") || (lib2.groups.get("towerProjectile") : LibGroup).frames.length <= rtFrame) {
             throw "Unknown group " + "towerProjectile";
         }
-        var var60: Int = (Std.random == null ? Std.random : Std.random)((lib2.groups.get("towerProjectile") : LibGroup).frames.length);
-                spr2.set(null, "towerProjectile", var60);
+        var var60: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("towerProjectile") : LibGroup).frames.length);
+                spr2.set(rtLib, "towerProjectile", var60);
         var var129: Null<Float> = 0.5;
         if (var129 == null) {
             var129 = 1.0;

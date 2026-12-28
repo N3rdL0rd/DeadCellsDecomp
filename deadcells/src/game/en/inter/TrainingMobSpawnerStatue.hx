@@ -129,24 +129,24 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         }
         this.offsetY = var10;
         if (this.selectedMob == "NoMob") {
-            var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
+            var loreAtlas: libs.heaps.slib.SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
             if (loreAtlas != null) {
                 var var14: Null<Float>;
                 var14 = 0.5;
                 var var15: Null<Float>;
-                var15 = cast 0;
+                var15 = (0 : Float);
                 if (var15 == null) {
                     var15 = 0.0;
                 }
                 if (var14 == null) {
                     var14 = 0.0;
                 }
-                var hSprite: HSprite;
-                hSprite = new HSprite(loreAtlas, "dummyTrainingRoom");
+                var hSprite: libs.heaps.slib.HSprite;
+                hSprite = new libs.heaps.slib.HSprite(loreAtlas, "dummyTrainingRoom", 0, null);
                 if (null != null) {
                     null.addChild(hSprite);
                 }
-                var pivot2: SpritePivot;
+                var pivot2: libs.heaps.slib.SpritePivot;
                 pivot2 = hSprite.pivot;
                 pivot2.centerFactorX = cast(var14, Float);
                 pivot2.centerFactorY = cast(var15, Float);
@@ -162,19 +162,19 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         }
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_MAIN_BACK);
         this.spr.get_anim().stopWithoutStateAnims(null, null);
-        var sprPivot: SpritePivot = this.spr.pivot;
+        var sprPivot: libs.heaps.slib.SpritePivot = this.spr.pivot;
         sprPivot.centerFactorX = 0.5;
         sprPivot.centerFactorY = this.offsetY;
         sprPivot.usingFactor = true;
         sprPivot.isUndefined = false;
-        (cast this.spr.addShader(new Stone(1.25, 3.0)) : Stone);
-        this.nrmShader = (cast this.spr.getShader(NormalMap) : NormalMap);
+        (cast this.spr.addShader(new shader.Stone(1.25, 3.0)) : shader.Stone);
+        this.nrmShader = (cast this.spr.getShader(shader.NormalMap) : shader.NormalMap);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
-        var spr2: HSprite = this.spr;
+        var spr2: libs.heaps.slib.HSprite = this.spr;
         var var42: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
-            var frameData2: FrameData = spr2.frameData;
+            var frameData2: libs.heaps.slib.FrameData = spr2.frameData;
             spr2.rawTile.setPosition(frameData2.x, frameData2.y);
             spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
             var realX2: Float = frameData2.realX;
@@ -182,11 +182,14 @@ class TrainingMobSpawnerStatue extends en.Interactive {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var42 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot3: libs.heaps.slib.SpritePivot = spr2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var42.x = -Std.int(spr2.pivot.coordX + realX2);
                 var42.y = -Std.int(spr2.pivot.coordY + realY2);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot4: libs.heaps.slib.SpritePivot;
+                pivot4 = spr2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var42.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                     var42.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                 }
@@ -195,11 +198,14 @@ class TrainingMobSpawnerStatue extends en.Interactive {
             var rawTileWidth: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
             var42 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot5: libs.heaps.slib.SpritePivot = spr2.pivot;
+            if (!pivot5.isUndefined && !pivot5.usingFactor) {
                 var42.x = -Std.int(spr2.pivot.coordX);
                 var42.y = -Std.int(spr2.pivot.coordY);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot6: libs.heaps.slib.SpritePivot;
+                pivot6 = spr2.pivot;
+                if (!pivot6.isUndefined && pivot6.usingFactor) {
                     var42.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                     var42.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                 }
@@ -208,10 +214,10 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         spr2.rawTile.dx = var42.x;
         spr2.rawTile.dy = var42.y;
         this.hei = spr2.rawTile.height;
-        var spr3: HSprite = this.spr;
+        var spr3: libs.heaps.slib.HSprite = this.spr;
         var var213: h2d.col.IPoint;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
-            var frameData3: FrameData = spr3.frameData;
+            var frameData3: libs.heaps.slib.FrameData = spr3.frameData;
             spr3.rawTile.setPosition(frameData3.x, frameData3.y);
             spr3.rawTile.setSize(frameData3.wid, frameData3.hei);
             var realX3: Float = frameData3.realX;
@@ -219,11 +225,14 @@ class TrainingMobSpawnerStatue extends en.Interactive {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var213 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+            var pivot7: libs.heaps.slib.SpritePivot = spr3.pivot;
+            if (!pivot7.isUndefined && !pivot7.usingFactor) {
                 var213.x = -Std.int(spr3.pivot.coordX + realX3);
                 var213.y = -Std.int(spr3.pivot.coordY + realY3);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                var pivot8: libs.heaps.slib.SpritePivot;
+                pivot8 = spr3.pivot;
+                if (!pivot8.isUndefined && pivot8.usingFactor) {
                     var213.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
                     var213.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
                 }
@@ -232,11 +241,14 @@ class TrainingMobSpawnerStatue extends en.Interactive {
             var rawTileWidth2: Float = spr3.rawTile.width;
             var rawTileHeight2: Float = spr3.rawTile.height;
             var213 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+            var pivot9: libs.heaps.slib.SpritePivot = spr3.pivot;
+            if (!pivot9.isUndefined && !pivot9.usingFactor) {
                 var213.x = -Std.int(spr3.pivot.coordX);
                 var213.y = -Std.int(spr3.pivot.coordY);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                var pivot10: libs.heaps.slib.SpritePivot;
+                pivot10 = spr3.pivot;
+                if (!pivot10.isUndefined && pivot10.usingFactor) {
                     var213.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
                     var213.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
                 }

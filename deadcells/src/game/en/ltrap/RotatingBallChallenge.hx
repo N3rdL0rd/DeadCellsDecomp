@@ -42,7 +42,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
     }
 
     public override function setChainSprite(): Void {
-        var var49: Float = this.radius / Assets.gameElements.getTile("chain", 0, (null : libs.heaps.slib.TileFlipMode)).width;
+        var var49: Float = this.radius / Assets.gameElements.getTile("chain").width;
         var var14: Int;
         if (var49 > 0.0) {
             var var52: Int = Std.int(var49 + 0.5);
@@ -56,17 +56,17 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var14 = 0;
             }
         }
-        var var17: Array<HSprite> = ([] : Array<HSprite>);
+        var var17: Array<libs.heaps.slib.HSprite> = ([] : Array<libs.heaps.slib.HSprite>);
         if (var14 > 0) {
             var17[var14 - 1] = cast null;
         }
-        this.chains = var17;
+        this.chains = cast var17;
         var chainsLength: Int = this.chains.length;
         for (i in 0...chainsLength) {
             var var24: Null<Int>;
             var24 = 0;
             var var25: Null<Float>;
-            var25 = cast 0;
+            var25 = (0 : Float);
             var var26: Null<Float>;
             var26 = 0.5;
             if (var26 == null) {
@@ -78,12 +78,12 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
             if (var24 == null) {
                 var24 = 0;
             }
-            var e: HSprite;
-            e = new HSprite(Assets.gameElements, "chain", var24, null);
+            var e: libs.heaps.slib.HSprite;
+            e = new libs.heaps.slib.HSprite(Assets.gameElements, "chain", var24, null);
             if (null != null) {
                 null.addChild(e);
             }
-            var ePivot: SpritePivot;
+            var ePivot: libs.heaps.slib.SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var25, Float);
             ePivot.centerFactorY = cast(var26, Float);
@@ -96,7 +96,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
             var85 = this.radius / this.chains.length;
             var var41: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
-                var eFrameData: FrameData;
+                var eFrameData: libs.heaps.slib.FrameData;
                 eFrameData = e.frameData;
                 e.rawTile.setPosition(eFrameData.x, eFrameData.y);
                 e.rawTile.setSize(eFrameData.wid, eFrameData.hei);
@@ -109,11 +109,15 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var realHei2: Float;
                 realHei2 = eFrameData.realHei;
                 var41 = new h2d.col.IPoint();
-                if (e.pivot.isUsingCoord()) {
+                var ePivot2: libs.heaps.slib.SpritePivot;
+                ePivot2 = e.pivot;
+                if (!ePivot2.isUndefined && !ePivot2.usingFactor) {
                     var41.x = -Std.int(e.pivot.coordX + realX2);
                     var41.y = -Std.int(e.pivot.coordY + realY2);
                 } else {
-                    if (e.pivot.isUsingFactor()) {
+                    var ePivot3: libs.heaps.slib.SpritePivot;
+                    ePivot3 = e.pivot;
+                    if (!ePivot3.isUndefined && ePivot3.usingFactor) {
                         var41.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
                         var41.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
                     }
@@ -124,11 +128,15 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
                 var41 = new h2d.col.IPoint();
-                if (e.pivot.isUsingCoord()) {
+                var ePivot4: libs.heaps.slib.SpritePivot;
+                ePivot4 = e.pivot;
+                if (!ePivot4.isUndefined && !ePivot4.usingFactor) {
                     var41.x = -Std.int(e.pivot.coordX);
                     var41.y = -Std.int(e.pivot.coordY);
                 } else {
-                    if (e.pivot.isUsingFactor()) {
+                    var ePivot5: libs.heaps.slib.SpritePivot;
+                    ePivot5 = e.pivot;
+                    if (!ePivot5.isUndefined && ePivot5.usingFactor) {
                         var41.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
                         var41.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
                     }

@@ -151,28 +151,8 @@ class SlicePart extends Entity {
                 var var55: LevelMap;
                 var var57: Int;
                 var var58: Int;
-                if (cx2 < 0 || cx2 >= var30.wid || var32 < 0 || var32 >= var30.hei || var30.collisions[cx2 + var32 * var30.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var9: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var19 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var55 = null;
-                            } else {
-                                var55 = this._level.map;
-                            }
-                            var57 = this.cx;
-                            var58 = this.cy;
-                            var19 = var57 >= 0 && var57 < var55.wid && var58 >= 0 && var58 < var55.hei && var55.collisions[var57 + var58 * var55.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
-                    }
+                if ((cx2 >= 0 && cx2 < var30.wid && var32 >= 0 && var32 < var30.hei ? var30.collisions[cx2 + var32 * var30.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var19 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
@@ -210,8 +190,8 @@ class SlicePart extends Entity {
             spr3.rotation = var83;
         }
         if (!this.cd.fastCheck.exists(132120576)) {
-            var var99: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
-            this.sprScaleX = this.sprScaleY = var99 * 0.993;
+            var rtMotionSelf = this;
+            rtMotionSelf.sprScaleX = rtMotionSelf.sprScaleY = (rtMotionSelf.sprScaleX + rtMotionSelf.sprScaleY) * 0.5 * 0.993;
             if ((this.sprScaleX + this.sprScaleY) * 0.5 <= 0.2) {
                 super.destroy();
             }

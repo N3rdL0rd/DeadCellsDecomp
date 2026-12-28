@@ -1024,33 +1024,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         var var84: LevelMap;
                         var var86: Int;
                         var var87: Int;
-                        if (var55.hasColl(cx2, var59)) {
-                            var yr2: Float;
-                            yr2 = this.yr;
-                            var var19: LevelMap;
-                            if (this._level == null) {
-                                var19 = null;
-                            } else {
-                                var19 = this._level.map;
-                            }
-                            var groundYr: Float;
-                            groundYr = var19.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr2 >= groundYr && this.dy == 0.0) {
-                                var28 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var84 = null;
-                                    } else {
-                                        var84 = this._level.map;
-                                    }
-                                    var86 = this.cx;
-                                    var87 = this.cy;
-                                    var28 = var86 >= 0 && var86 < var84.wid && var87 >= 0 && var87 < var84.hei && var84.collisions[var86 + var87 * var84.wid] & 512 != 0;
-                                } else {
-                                    var28 = false;
-                                }
-                            }
+                        if ((var55.hasColl(cx2, var59)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                            var28 = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                                 if (this._level == null) {

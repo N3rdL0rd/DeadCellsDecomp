@@ -393,11 +393,11 @@ class CastleAlchemy extends Castle {
 
     public function addShelvesScroller(posX: Int, posY: Int, maxDelta: Int, name: String, roomX: Int, roomWidth: Int): { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; } {
         var tile: h2d.Tile = this.level.slib.getTile(name);
-        var sprite: HSprite = new HSprite(this.level.slib, name);
+        var sprite: libs.heaps.slib.HSprite = new libs.heaps.slib.HSprite(this.level.slib, name, 0, null);
         if (null != null) {
             null.addChild(sprite);
         }
-        var spritePivot: SpritePivot = sprite.pivot;
+        var spritePivot: libs.heaps.slib.SpritePivot = sprite.pivot;
         spritePivot.centerFactorX = 0.0;
         spritePivot.centerFactorY = 0.0;
         spritePivot.usingFactor = true;
@@ -409,7 +409,7 @@ class CastleAlchemy extends Castle {
         sprite.x = posX;
         sprite.posChanged = true;
         sprite.y = posY;
-        var shelf: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; } = { xmin: posX, maxDelta: maxDelta, ymin: posY, sprite: sprite, roomX: roomX, roomWidth: roomWidth, delta: cast 0 };
+        var shelf: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: libs.heaps.slib.HSprite; var xmin: Int; var ymin: Int; } = { xmin: posX, maxDelta: maxDelta, ymin: posY, sprite: sprite, roomX: roomX, roomWidth: roomWidth, delta: (0 : Float) };
         this.shelvesScroll.push(shelf);
         this.level.scroller.addChildAt(sprite, Const.DP_BACKGROUND);
         return shelf;

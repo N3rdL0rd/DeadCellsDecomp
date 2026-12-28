@@ -117,11 +117,12 @@ class StiltVillage extends BiomeDisp {
     }
 
     public function addWater(): Void {
-        var w: Water = new Water(null);
+        var _capturedThis: level.disp.StiltVillage = this;
+        var w: light.Water = new light.Water(null);
         var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
         t.set_wrap(h3d.mat.Wrap.Repeat);
         w.shader.normal__ = t;
-        var wShader: SSReflection = w.shader;
+        var wShader: shader.SSReflection = w.shader;
         wShader.constModified = true;
         wShader.applyNoiseOnOriginalColor__ = true;
         var tile: h2d.Tile = (cast hxd.Res.get_loader().loadCache("textures/stiltVillageWaterGradient.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
@@ -136,28 +137,29 @@ class StiltVillage extends BiomeDisp {
         g.scaleY = (this.frontY - this.reflectY) / tile.height;
         g.set_tileWrap(true);
         g.blendMode = h2d.BlendMode.None;
-        (cast g.addShader(w.shader) : SSReflection);
+        (cast ((g : h2d.Drawable).addShader(w.shader)) : shader.SSReflection);
         this.level.scroller.hasReflectBg = false;
         this.level.scroller.reflectFarY = this.reflectY;
         this.level.scroller.reflectedDefaultY = this.reflectY;
         this.level.scroller.reflectNearY = this.frontY;
         this.level.scroller.addChildAt(w, Const.DP_FOREGROUND_BG);
         var levelFx: Fx = this.level.fx;
-        var e: Emitter = new Emitter("waterWave", 60);
-        if (null != null) {
-            e.x = cast(null, Float);
+        var var28: Null<Float> = null;
+        var var29: Null<Float> = null;
+        var var30: Null<Float> = null;
+        var e: libs.heaps.Emitter = new libs.heaps.Emitter("waterWave", 60);
+        if (var28 != null) {
+            e.x = cast(var28, Float);
         }
-        if (null != null) {
-            e.y = cast(null, Float);
+        if (var29 != null) {
+            e.y = cast(var29, Float);
         }
-        if (null != null) {
-            e.tickS = cast(null, Float);
+        if (var30 != null) {
+            e.tickS = cast(var30, Float);
         }
         e.padding = 100;
         levelFx.emitters.push(e);
         e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
@@ -165,11 +167,13 @@ class StiltVillage extends BiomeDisp {
         if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
             var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
             var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
+            if (!(x2 + wid2 < var25)) {
                 if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
+                    var var44: Float;
                     var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
+                    var hei2: Float;
                     hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
+                    if (!(y2 + hei2 < var44)) {
                         return true;
                     }
                 }
@@ -197,12 +201,12 @@ class StiltVillage extends BiomeDisp {
         var i: Int = 0;
         while (i < 15) {
             i++;
-            var var6: StiltVillage = this;
+            var var6: level.disp.StiltVillage = this;
             var level2: pr.Level = var6.level;
             var levelViewport: Viewport = var6.level.viewport;
             var wid2: Int = levelViewport.wid;
             var var23: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
-            var var24: StiltVillage = this;
+            var var24: level.disp.StiltVillage = this;
             var level3: pr.Level = var24.level;
             var levelViewport2: Viewport = var24.level.viewport;
             var realX2: Float = levelViewport2.realX;
@@ -212,39 +216,39 @@ class StiltVillage extends BiomeDisp {
             var x: Float = var23 + levelFx2;
             var y2: Float = e.y;
             var y3: Float = e.y;
-            var var38: Emitter = e;
+            var var38: libs.heaps.Emitter = e;
             var hei2: Float = var38.hei;
             var var39: Float = y3 + var38.hei;
             var var42: Float = Math.random() * (var39 - 1.0 - y2);
             var y: Float = y2 + var42;
-            var var43: Emitter = e;
+            var var43: libs.heaps.Emitter = e;
             var y4: Float = var43.y;
             var var45: Float = y - var43.y;
-            var wShader: Emitter = e;
+            var wShader: libs.heaps.Emitter = e;
             var hei3: Float = wShader.hei;
             var z: Float = var45 / wShader.hei;
-            var var48: StiltVillage = this;
+            var var48: level.disp.StiltVillage = this;
             var level4: pr.Level = var48.level;
             var48.level.fx.waterWave(this.sbWaterFx, x, y, z);
         }
-        return;
     };
         var levelFx2: Fx = this.level.fx;
-        var e1: Emitter = new Emitter("waterHalo", 60);
-        if (null != null) {
-            e1.x = cast(null, Float);
+        var var104: Null<Float> = null;
+        var var105: Null<Float> = null;
+        var var39: Null<Float> = null;
+        var e1: libs.heaps.Emitter = new libs.heaps.Emitter("waterHalo", 60);
+        if (var104 != null) {
+            e1.x = cast(var104, Float);
         }
-        if (null != null) {
-            e1.y = cast(null, Float);
+        if (var105 != null) {
+            e1.y = cast(var105, Float);
         }
-        if (null != null) {
-            e1.tickS = cast(null, Float);
+        if (var39 != null) {
+            e1.tickS = cast(var39, Float);
         }
         e1.padding = 100;
         levelFx2.emitters.push(e1);
         e1.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx2.viewport;
         var x2: Float = e1.x;
         var y2: Float = e1.y;
@@ -252,11 +256,13 @@ class StiltVillage extends BiomeDisp {
         if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
             var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
             var wid2: Float = e1.wid;
-            if (x2 + wid2 >= var25) {
+            if (!(x2 + wid2 < var25)) {
                 if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
+                    var var44: Float;
                     var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
+                    var hei2: Float;
                     hei2 = e1.hei;
-                    if (y2 + hei2 >= var44) {
+                    if (!(y2 + hei2 < var44)) {
                         return true;
                     }
                 }
@@ -281,17 +287,16 @@ class StiltVillage extends BiomeDisp {
         }
         e1.tickS = 0.25;
         e1.onUpdate = () -> {
-        var levelViewport: Viewport = this.level.viewport;
+        var levelViewport: Viewport = _capturedThis.level.viewport;
         var var22: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
-        var levelViewport2: Viewport = this.level.viewport;
+        var levelViewport2: Viewport = _capturedThis.level.viewport;
         var var31: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
         var x: Float = var22 + Math.random() * (var31 - var22);
         var y2: Float = e1.y;
         var var38: Float = e1.y + e1.hei;
         var y: Float = y2 + Math.random() * (var38 - 1.0 - y2);
         var z: Float = (y - e1.y) / e1.hei;
-        this.level.fx.waterHalo(this.sbWaterFx, x, y, z, null);
-        return;
+        _capturedThis.level.fx.waterHalo(_capturedThis.sbWaterFx, x, y, z, null);
     };
     }
 

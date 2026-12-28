@@ -58,7 +58,7 @@ class PlagueDoctor extends en.inter.Npc {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.__beginNewQueue();
             gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-            gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 3, -this.dir, 2.0, null), 0, null);
+            gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 3, -this.dir, (null : (Void -> Void))), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(() -> this.h.lookAt(this), 0, null);
@@ -99,7 +99,7 @@ class PlagueDoctor extends en.inter.Npc {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-        gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, 2.0, null), 0, null);
+        gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, (null : (Void -> Void))), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(function() {}, 100, null);
         gc.cm.__add(() -> this.h.lookAt(this), 0, null);

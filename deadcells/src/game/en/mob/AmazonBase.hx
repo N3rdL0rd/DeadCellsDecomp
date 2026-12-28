@@ -1558,34 +1558,8 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                             var var79: LevelMap;
                             var var81: Int;
                             var var82: Int;
-                            if (var51.hasColl(cx2, var55)) {
-                                var yr2: Float;
-                                yr2 = sAmazon.yr;
-                                var var19: LevelMap;
-                                if (sAmazon._level == null) {
-                                    var19 = null;
-                                } else {
-                                    var19 = sAmazon._level.map;
-                                }
-                                var var24: Float;
-                                var24 = sAmazon.xr;
-                                var24 = var19.getGroundYr(sAmazon.cx, sAmazon.cy, sAmazon.xr, sAmazon.yr);
-                                if (yr2 >= var24 && sAmazon.dy == 0.0) {
-                                    var29 = true;
-                                } else {
-                                    if (!sAmazon.ignoreSlopes && Math.abs(sAmazon.dy) < 0.1) {
-                                        if (sAmazon._level == null) {
-                                            var79 = null;
-                                        } else {
-                                            var79 = sAmazon._level.map;
-                                        }
-                                        var81 = sAmazon.cx;
-                                        var82 = sAmazon.cy;
-                                        var29 = var81 >= 0 && var81 < var79.wid && var82 >= 0 && var82 < var79.hei && var79.collisions[var81 + var82 * var79.wid] & 512 != 0;
-                                    } else {
-                                        var29 = false;
-                                    }
-                                }
+                            if ((var51.hasColl(cx2, var55)) && sAmazon.yr >= (sAmazon._level == null ? null : sAmazon._level.map).getGroundYr(sAmazon.cx, sAmazon.cy, sAmazon.xr, sAmazon.yr) && sAmazon.dy == 0.0) {
+                                var29 = true;
                             } else {
                                 if (!sAmazon.ignoreSlopes && Math.abs(sAmazon.dy) < 0.1) {
                                     if (sAmazon._level == null) {

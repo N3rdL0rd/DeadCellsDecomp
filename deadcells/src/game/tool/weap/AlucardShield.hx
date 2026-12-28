@@ -25,7 +25,7 @@ class AlucardShield extends tool.weap.BaseShield {
                 itemGen = new ItemGen(game.curLevel.map.seed, game.isScoring());
                 var newItem: tool.InventItem;
                 newItem = tool.InventItem.fromItem("TPSword", this.item.getRawItemLevel());
-                itemGen.generateStats(newItem, game.user, this.item.getUpgradeLevel(), true, false, false, 0, null);
+                itemGen.generateStats(newItem, game.user, this.item.getUpgradeLevel(), true, (null : Array<String>));
                 itemGen.finalizeLegendary(newItem);
                 var var30: Null<Float>;
                 var30 = 0.3;
@@ -64,16 +64,30 @@ class AlucardShield extends tool.weap.BaseShield {
         var partialPct: Float = this.item.getShieldAbsorb();
         var animDurationMultiplier: Null<Float> = chainInf.props.duration;
         var totalParryDurationS: Null<Float> = chainInf.props.duration2;
-        var playedAnim: Array<Dynamic> = [false];
+        var playedAnim: Bool = false;
         s.dynOnChargeStart = () -> {
-        var var1: Array<Dynamic> = playedAnim;
-        var1[0] = false;
+        playedAnim = false;
         if (this.get_cycle() != 2 && this.get_cycle() != 5) {
             this.parryForS(cast(totalParryDurationS, Float));
         }
         return;
     };
-        s.dynOnCharging = function(__lam0: Float): Void { __anon_36153(__ClosureCtx_22679.Ctx(chainInf, animDurationMultiplier, playedAnim, this), __lam0); };
+        s.dynOnCharging = function(rtElapsed:Float): Void {
+            var var6: Bool = playedAnim;
+            if (!var6) {
+                var hasAlucardSword: Bool = this.owner.weaponsManager.hasInMain(tool.weap.TPSword);
+                var animId: String = (this.get_cycle() < 3 && hasAlucardSword ? chainInf.props.altAnim : chainInf.animId);
+                var play2: AnimManager = this.owner.spr.get_anim().play(animId, null, null);
+                var sprLib: SpriteLib = this.owner.spr.lib;
+                var var22: LibGroup = (animId == null ? sprLib.currentGroup : sprLib.groups.get(animId));
+                if (!play2.destroyed && play2.stack.length > 0) {
+                    var var25: AnimInstance;
+                    var25 = play2.stack[play2.stack.length - 1];
+                    var25.speed = var22.anim.length / (cast(animDurationMultiplier, Float) * 30.0);
+                }
+                playedAnim = true;
+            }
+        };
         s.dynOnAttackAnim = __anon_36154;
         s.dynOnInterrupt = function(r: Float) {
         if (pr.Game.ME == null) {
@@ -111,7 +125,7 @@ class AlucardShield extends tool.weap.BaseShield {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        super.playReleaseSfx(null, null, false, null, null);
+        super.playReleaseSfx(null, null, (null : Null<Float>), null);
         var owner2: en.Hero = this.owner;
         var var43: Float = 0.1 * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
@@ -139,8 +153,7 @@ class AlucardShield extends tool.weap.BaseShield {
                 (cast owner2 : Entity).bump(var43, 0.0, true);
             }
         }
-        var cycle: Int = super.get_cycle();
-        switch (cycle) {
+        switch (super.get_cycle()) {
             case 1:
                 this.owner._level.viewport.shakeS(0.4, 0.25, 0.2);
                 this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);

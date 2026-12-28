@@ -234,23 +234,24 @@ class Main extends Process {
         var dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = null;
         if (Data.level != null) {
             switch (mode) {
-                case LoadSave, NewScoringGame:
+                case LoadSave:
                 case NewGame(_, _):
-                    dispData = cast { level: "PrisonStart", bossRuneActivated: null };
+                    dispData = cast { level: "PrisonStart", bossRuneActivated: (null:Null<Int>) };
                     if (tool.mod.script.ScriptManager.get_instance().doesOverrideStructure()) {
                         dispData = null;
                     }
+                case NewScoringGame:
                 case NewTrainingGame(_):
-                    dispData = cast { level: "TrainingDojo", bossRuneActivated: null };
+                    dispData = cast { level: "TrainingDojo", bossRuneActivated: (null:Null<Int>) };
                 case NewBossRushGame(_, _, _, _):
                 case Debug(_, _, _):
                     if (this.options.debug != null && this.options.debug.level != null) {
                         var lvl: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
                         lvl = Data.level.resolve(this.options.debug.level, true);
-                        var var76: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (lvl == null ? null : cast { level: lvl.id, bossRuneActivated: null });
+                        var var76: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (lvl == null ? null : cast { level: lvl.id, bossRuneActivated: (null:Null<Int>) });
                         dispData = var76;
                     } else {
-                        dispData = cast { level: "PrisonStart", bossRuneActivated: null };
+                        dispData = cast { level: "PrisonStart", bossRuneActivated: (null:Null<Int>) };
                     }
             }
         }
@@ -260,7 +261,54 @@ class Main extends Process {
             if (trainingMode) {
                 this.transition(null, this.getGame.bind(mode), tpause, fadeOutS, dispData);
             } else {
-                this.transition(null, () -> __anon_8359(__ClosureCtx_5542.Ctx(mode, tpause, fadeOutS, this)), true, null, null);
+                this.transition(null, function(): Process {
+            this.loadDailySeed(function() {
+            var var18: (Void -> pr.Game);
+            var canLaunch: Bool = this.dailyParam.validVersion;
+            var showWarning: Bool = false;
+            var dailyParam2: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; } = this.dailyParam;
+            if (dailyParam2.runId == null) {
+                canLaunch = true;
+                showWarning = !Main.saveScoreUnavailableWarningShown;
+            }
+            if (showWarning) {
+                Main.saveScoreUnavailableWarningShown = true;
+                this.transition(null, function(): Process {
+            var game: pr.Game = this.getGame(mode);
+            game.delayer.addS(null, function() {
+            game.pause();
+            game.hud.hide(null);
+            var mp: ModalPopUp = new ModalPopUp((null:Null<Int>));
+            mp.text(GetText.inlineL113(Lang.t, "Avertissement", null), null, true);
+            mp.text(GetText.inlineL113(Lang.t, "Votre score ne pourra pas être enregistré, cette fonctionnalité nécessite d'être connecté sur ::platform::.", { _platform: tool.ServerApi.getPlatformName() }), null, true);
+            mp.onClose = function() {
+            game.hud.show(null);
+            game.resume();
+            };
+            }, 0.1);
+            return game;
+            }, tpause, fadeOutS, null);
+            } else {
+                if (canLaunch) {
+                    var18 = this.getGame.bind(mode);
+                    this.transition(null, var18, tpause, fadeOutS, null);
+                } else {
+                    this.transition(null, function():Process {
+            var mp: ModalPopUp = new ModalPopUp((null:Null<Int>));
+            mp.text(GetText.inlineL113(Lang.t, "Échec", null), null, true);
+            mp.text(GetText.inlineL113(Lang.t, "Votre version n'est pas à jour. Veuillez mettre à jour le jeu, s'il vous plaît.", null), null, true);
+            return new TitleScreen(null);
+        }, (null:Null<Float>), null);
+                }
+            }
+        }, () -> this.transition(null, function():Process {
+            var mp: ModalPopUp = new ModalPopUp((null:Null<Int>));
+            mp.text(GetText.inlineL113(Lang.t, "Échec", null), null, true);
+            mp.text(GetText.inlineL113(Lang.t, "Problème de connexion au serveur.\nVeuillez vérifier votre connexion internet.", null), null, true);
+            return new TitleScreen(null);
+        }, (null:Null<Float>), null));
+            return null;
+        }, (null:Null<Float>), null);
             }
         }
     }

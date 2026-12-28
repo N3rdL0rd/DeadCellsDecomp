@@ -53,164 +53,79 @@ class ShopReroll extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var12: Bool;
         var var8: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
         var var90: Bool;
-        var var97: Int;
-        var var108: Int;
-        var var117: Int;
-        var var128: Int;
-        var var129: Int;
-        var var28: Int;
-        var var29: Int;
-        var var30: Int;
         var var131: LevelMap;
         var var15: LevelMap;
-        var var36: Bool;
         var var217: LevelMap;
-        var var219: Int;
-        var var222: Int;
-        var var39: Bool;
         var var40: SpotFlags;
         var var227: Int;
         var var233: LevelMap;
         var var34: LevelMap;
-        var var43: Bool;
         var var324: LevelMap;
-        var var326: Int;
-        var var329: Int;
-        var var44: Bool;
         var var334: SpotFlags;
         var var338: Int;
-        var var343: Bool;
-        var var346: Int;
-        var var347: Int;
-        var var349: Int;
-        var var351: Int;
-        var var352: Bool;
-        var var353: Int;
-        var var354: Int;
-        var var355: Int;
         var var356: Int;
-        var var358: Int;
-        var var362: Int;
-        var var48: Int;
-        var var49: Int;
-        var var363: Bool;
         var var51: Int;
         var var366: LevelMap;
         var wid2: Int;
         var var385: Bool;
         var wid3: Int;
         var var399: LevelMap;
-        var var57: Bool;
         var var453: LevelMap;
-        var var455: Int;
         var wid4: Int;
-        var var458: Int;
-        var var59: Bool;
         var var463: SpotFlags;
         var var467: Int;
-        var var473: Int;
         var var479: Int;
         var var482: LevelMap;
         var wid5: Int;
         var var504: Bool;
         var wid6: Int;
         var var518: LevelMap;
-        var var573: Bool;
         var var575: LevelMap;
-        var var577: Int;
         var wid7: Int;
-        var var580: Int;
-        var var583: Bool;
         var var586: SpotFlags;
         var var590: Int;
-        var var596: Int;
-        var var600: Int;
-        var var601: Int;
-        var var602: Int;
-        var var603: Int;
-        var var60: ((Int, Int) -> Bool);
-        var var607: Int;
-        var var608: Int;
-        var var610: Int;
-        var var612: Int;
-        var var613: Bool;
-        var var614: Int;
-        var var615: Int;
-        var var616: Int;
         var var617: Int;
-        var var621: Int;
-        var var625: Int;
-        var var626: Int;
-        var var627: Int;
-        var var628: Bool;
         var var631: Int;
-        var var635: Int;
         var var641: Int;
-        var var645: Int;
         if (super.canBeActivated(by) && this.visible) {
-            if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
-                var12 = false;
-            } else {
+            var rtFlag0:Bool = false;
+            var rtLimit0:Null<Int> = null;
+            var rtOwner0:Entity = by;
+            var var12: Bool;
+            if (Std.is(this, en.inter.Door) || Std.is(this, en.active.EtheralDoorSocle)) {
                 if (by._level == null) {
                     var8 = null;
                 } else {
                     var8 = by._level.map;
                 }
-                cx2 = this.cx;
-                cy2 = this.cy;
+                var cx2: Int = this.cx;
+                var cy2: Int = this.cy;
                 var12 = var8.hasColl(cx2, cy2);
+            } else {
+                var12 = false;
             }
             if (var12) {
-                var90 = by.sightCheckCase(this.cx - 1, this.cy, false, null) || by.sightCheckCase(this.cx + 1, this.cy, false, null);
+                var90 = by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
             } else {
-                var97 = Std.int((by.cx + by.xr) * 24.0 / 24.0);
-                var108 = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
-                var117 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var128 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                if (null != null) {
-                    var129 = var97;
-                    var28 = var108;
-                    var29 = var117;
-                    var30 = var128;
+                var var97: Int = Std.int((by.cx + by.xr) * 24.0 / 24.0);
+                var var108: Int = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
+                var var117: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var128: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                if (rtLimit0 != null) {
+                    var var129: Int = var97;
+                    var var28: Int = var108;
+                    var var29: Int = var117;
+                    var var30: Int = var128;
                     if (by._level == null) {
                         var131 = null;
                     } else {
                         var131 = by._level.map;
                     }
-                    if (var97 >= 0 && var97 < var131.wid && var108 >= 0 && var108 < var131.hei) {
-                        if (var131.hasColl(var97, var108) && var131.collisions[var97 + var108 * var131.wid] & 4 == 0) {
-                            if (false) {
-                                if (by._level == null) {
-                                    var15 = null;
-                                } else {
-                                    var15 = by._level.map;
-                                }
-                                if (var97 >= 0 && var97 < var15.wid && var108 >= 0 && var108 < var15.hei) {
-                                    if (var15.collisions[var97 + var108 * var15.wid] & 8 != 0) {
-                                        if (var15.hasColl(var97, var108 + 1)) {
-                                            var36 = var97 >= 0 && var97 < var15.wid && var108 - 1 >= 0 && var108 - 1 < var15.hei && var15.collisions[var97 + (var108 - 1) * var15.wid] & 512 != 0;
-                                        } else {
-                                            var36 = true;
-                                        }
-                                    } else {
-                                        var36 = false;
-                                    }
-                                } else {
-                                    var36 = false;
-                                }
-                            } else {
-                                var36 = false;
-                            }
-                        } else {
-                            var36 = true;
-                        }
-                    } else {
-                        if (false) {
+                    var var36: Bool;
+                    if (!(var97 >= 0 && var97 < var131.wid && var108 >= 0 && var108 < var131.hei) || var131.hasColl(var97, var108) && var131.collisions[var97 + var108 * var131.wid] & 4 == 0) {
+                        if (rtFlag0) {
                             if (by._level == null) {
                                 var15 = null;
                             } else {
@@ -219,7 +134,8 @@ class ShopReroll extends en.Interactive {
                             if (var97 >= 0 && var97 < var15.wid && var108 >= 0 && var108 < var15.hei) {
                                 if (var15.collisions[var97 + var108 * var15.wid] & 8 != 0) {
                                     if (var15.hasColl(var97, var108 + 1)) {
-                                        var36 = var97 >= 0 && var97 < var15.wid && var108 - 1 >= 0 && var108 - 1 < var15.hei && var15.collisions[var97 + (var108 - 1) * var15.wid] & 512 != 0;
+                                        var rtIndex = var108 - 1;
+                                        var36 = var97 >= 0 && var97 < var15.wid && rtIndex >= 0 && rtIndex < var15.hei && var15.collisions[var97 + (rtIndex) * var15.wid] & 512 != 0;
                                     } else {
                                         var36 = true;
                                     }
@@ -232,15 +148,18 @@ class ShopReroll extends en.Interactive {
                         } else {
                             var36 = false;
                         }
+                    } else {
+                        var36 = true;
                     }
+                    var var39: Bool;
                     if (!var36) {
                         if (by._level == null) {
                             var217 = null;
                         } else {
                             var217 = by._level.map;
                         }
-                        var219 = cast(null, Int);
-                        var222 = var97 + var108 * var217.wid;
+                        var var219: Int = cast(rtLimit0, Int);
+                        var var222: Int = var97 + var108 * var217.wid;
                         if (var222 >= var217.fastSpots.length) {
                             var39 = false;
                         } else {
@@ -250,41 +169,16 @@ class ShopReroll extends en.Interactive {
                     } else {
                         var39 = true;
                     }
+                    var var343: Bool;
                     if (var39) {
                         if (by._level == null) {
                             var233 = null;
                         } else {
                             var233 = by._level.map;
                         }
-                        if (var117 >= 0 && var117 < var233.wid && var128 >= 0 && var128 < var233.hei) {
-                            if (var233.hasColl(var117, var128) && var233.collisions[var117 + var128 * var233.wid] & 4 == 0) {
-                                if (false) {
-                                    if (by._level == null) {
-                                        var34 = null;
-                                    } else {
-                                        var34 = by._level.map;
-                                    }
-                                    if (var117 >= 0 && var117 < var34.wid && var128 >= 0 && var128 < var34.hei) {
-                                        if (var34.collisions[var117 + var128 * var34.wid] & 8 != 0) {
-                                            if (var34.hasColl(var117, var128 + 1)) {
-                                                var43 = var117 >= 0 && var117 < var34.wid && var128 - 1 >= 0 && var128 - 1 < var34.hei && var34.collisions[var117 + (var128 - 1) * var34.wid] & 512 != 0;
-                                            } else {
-                                                var43 = true;
-                                            }
-                                        } else {
-                                            var43 = false;
-                                        }
-                                    } else {
-                                        var43 = false;
-                                    }
-                                } else {
-                                    var43 = false;
-                                }
-                            } else {
-                                var43 = true;
-                            }
-                        } else {
-                            if (false) {
+                        var var43: Bool;
+                        if (!(var117 >= 0 && var117 < var233.wid && var128 >= 0 && var128 < var233.hei) || var233.hasColl(var117, var128) && var233.collisions[var117 + var128 * var233.wid] & 4 == 0) {
+                            if (rtFlag0) {
                                 if (by._level == null) {
                                     var34 = null;
                                 } else {
@@ -293,7 +187,8 @@ class ShopReroll extends en.Interactive {
                                 if (var117 >= 0 && var117 < var34.wid && var128 >= 0 && var128 < var34.hei) {
                                     if (var34.collisions[var117 + var128 * var34.wid] & 8 != 0) {
                                         if (var34.hasColl(var117, var128 + 1)) {
-                                            var43 = var117 >= 0 && var117 < var34.wid && var128 - 1 >= 0 && var128 - 1 < var34.hei && var34.collisions[var117 + (var128 - 1) * var34.wid] & 512 != 0;
+                                            var rtIndex = var128 - 1;
+                                            var43 = var117 >= 0 && var117 < var34.wid && rtIndex >= 0 && rtIndex < var34.hei && var34.collisions[var117 + (rtIndex) * var34.wid] & 512 != 0;
                                         } else {
                                             var43 = true;
                                         }
@@ -306,15 +201,18 @@ class ShopReroll extends en.Interactive {
                             } else {
                                 var43 = false;
                             }
+                        } else {
+                            var43 = true;
                         }
+                        var var44: Bool;
                         if (!var43) {
                             if (by._level == null) {
                                 var324 = null;
                             } else {
                                 var324 = by._level.map;
                             }
-                            var326 = cast(null, Int);
-                            var329 = var117 + var128 * var324.wid;
+                            var var326: Int = cast(rtLimit0, Int);
+                            var var329: Int = var117 + var128 * var324.wid;
                             if (var329 >= var324.fastSpots.length) {
                                 var44 = false;
                             } else {
@@ -331,90 +229,53 @@ class ShopReroll extends en.Interactive {
                     if (var343) {
                         var90 = false;
                     } else {
-                        var346 = var128 - var108;
-                        var347 = var117 - var97;
-                        var349 = (var346 < 0 ? -var346 : var346);
-                        var351 = (var347 < 0 ? -var347 : var347);
-                        var352 = var349 > var351;
-                        if (var349 > var351) {
+                        var var346: Int = var128 - var108;
+                        var var347: Int = var117 - var97;
+                        var var349: Int = (var346 < 0 ? -var346 : var346);
+                        var var351: Int = (var347 < 0 ? -var347 : var347);
+                        var var352: Bool = var349 > var351;
+                        if (var352) {
                             var129 = var108;
                             var28 = var97;
                             var29 = var128;
                             var30 = var117;
                         }
                         if (var29 < var129) {
-                            var353 = var129;
+                            var var353: Int = var129;
                             var129 = var29;
                             var29 = var353;
-                            var354 = var28;
+                            var var354: Int = var28;
                             var28 = var30;
                             var30 = var354;
                         }
-                        var355 = var29 - var129;
-                        var356 = var30 - var28;
+                        var var355: Int = var29 - var129;
+                        var var356: Int = var30 - var28;
                         var var358T: Int = (var356 < 0 ? -var356 : var356);
-                        var358 = Math.floor(var358T);
-                        var362 = Math.floor(var355 / 2.0);
-                        var48 = var28;
-                        var49 = (var28 < var30 ? 1 : -1);
-                        var363 = true;
+                        var var358: Int = Math.floor(var358T);
+                        var var362: Int = Math.floor(var355 / 2.0);
+                        var var48: Int = var28;
+                        var var49: Int = (var28 < var30 ? 1 : -1);
+                        var var363: Bool = true;
                         if (var352) {
-                            var51 = var29 + 1;
-                            for (var364 in var129...var51) {
-                                if (by._level == null) {
+                            for (var364 in var129...(var29 + 1)) {
+                                if (rtOwner0._level == null) {
                                     var366 = null;
                                 } else {
-                                    var366 = by._level.map;
+                                    var366 = rtOwner0._level.map;
                                 }
-                                if (var48 >= 0 && var48 < var366.wid && var364 >= 0 && var364 < var366.hei) {
-                                    if (var48 >= 0 && var48 < var366.wid && var364 >= 0 && var364 < var366.hei) {
-                                        wid2 = var366.wid;
-                                        var385 = var366.collisions[var48 + var364 * var366.wid] & 1 != 0;
-                                    } else {
-                                        var385 = true;
-                                    }
-                                    if (var385) {
-                                        wid3 = var366.wid;
-                                        if (var366.collisions[var48 + var364 * var366.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (by._level == null) {
-                                                    var399 = null;
-                                                } else {
-                                                    var399 = by._level.map;
-                                                }
-                                                if (var48 >= 0 && var48 < var399.wid && var364 >= 0 && var364 < var399.hei) {
-                                                    if (var399.collisions[var48 + var364 * var399.wid] & 8 != 0) {
-                                                        if (var399.hasColl(var48, var364 + 1)) {
-                                                            var57 = var48 >= 0 && var48 < var399.wid && var364 - 1 >= 0 && var364 - 1 < var399.hei && var399.collisions[var48 + (var364 - 1) * var399.wid] & 512 != 0;
-                                                        } else {
-                                                            var57 = true;
-                                                        }
-                                                    } else {
-                                                        var57 = false;
-                                                    }
-                                                } else {
-                                                    var57 = false;
-                                                }
-                                            } else {
-                                                var57 = false;
-                                            }
-                                        } else {
-                                            var57 = true;
-                                        }
-                                    } else {
-                                        var57 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (by._level == null) {
+                                var var57: Bool;
+                                if (!(var48 >= 0 && var48 < var366.wid && var364 >= 0 && var364 < var366.hei) || (var48 >= 0 && var48 < var366.wid && var364 >= 0 && var364 < var366.hei ? var366.collisions[var48 + var364 * var366.wid] & 1 != 0 : true) && var366.collisions[var48 + var364 * var366.wid] & 4 == 0) {
+                                    if (rtFlag0) {
+                                        if (rtOwner0._level == null) {
                                             var399 = null;
                                         } else {
-                                            var399 = by._level.map;
+                                            var399 = rtOwner0._level.map;
                                         }
                                         if (var48 >= 0 && var48 < var399.wid && var364 >= 0 && var364 < var399.hei) {
                                             if (var399.collisions[var48 + var364 * var399.wid] & 8 != 0) {
                                                 if (var399.hasColl(var48, var364 + 1)) {
-                                                    var57 = var48 >= 0 && var48 < var399.wid && var364 - 1 >= 0 && var364 - 1 < var399.hei && var399.collisions[var48 + (var364 - 1) * var399.wid] & 512 != 0;
+                                                    var rtIndex = var364 - 1;
+                                                    var57 = var48 >= 0 && var48 < var399.wid && rtIndex >= 0 && rtIndex < var399.hei && var399.collisions[var48 + (rtIndex) * var399.wid] & 512 != 0;
                                                 } else {
                                                     var57 = true;
                                                 }
@@ -427,16 +288,18 @@ class ShopReroll extends en.Interactive {
                                     } else {
                                         var57 = false;
                                     }
+                                } else {
+                                    var57 = true;
                                 }
+                                var var59: Bool;
                                 if (!var57) {
-                                    if (by._level == null) {
+                                    if (rtOwner0._level == null) {
                                         var453 = null;
                                     } else {
-                                        var453 = by._level.map;
+                                        var453 = rtOwner0._level.map;
                                     }
-                                    var455 = cast(null, Int);
-                                    wid4 = var453.wid;
-                                    var458 = var48 + var364 * var453.wid;
+                                    var var455: Int = cast(rtLimit0, Int);
+                                    var var458: Int = var48 + var364 * var453.wid;
                                     if (var458 >= var453.fastSpots.length) {
                                         var59 = false;
                                     } else {
@@ -450,7 +313,7 @@ class ShopReroll extends en.Interactive {
                                     var363 = false;
                                     break;
                                 }
-                                var473 = var362 - var358;
+                                var var473: Int = var362 - var358;
                                 var362 = var473;
                                 if (var473 < 0) {
                                     var48 += var49;
@@ -458,62 +321,25 @@ class ShopReroll extends en.Interactive {
                                 }
                             }
                         } else {
-                            var479 = var29 + 1;
-                            for (var480 in var129...var479) {
-                                if (by._level == null) {
+                            for (var480 in var129...(var29 + 1)) {
+                                if (rtOwner0._level == null) {
                                     var482 = null;
                                 } else {
-                                    var482 = by._level.map;
+                                    var482 = rtOwner0._level.map;
                                 }
-                                if (var480 >= 0 && var480 < var482.wid && var48 >= 0 && var48 < var482.hei) {
-                                    if (var480 >= 0 && var480 < var482.wid && var48 >= 0 && var48 < var482.hei) {
-                                        wid5 = var482.wid;
-                                        var504 = var482.collisions[var480 + var48 * var482.wid] & 1 != 0;
-                                    } else {
-                                        var504 = true;
-                                    }
-                                    if (var504) {
-                                        wid6 = var482.wid;
-                                        if (var482.collisions[var480 + var48 * var482.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (by._level == null) {
-                                                    var518 = null;
-                                                } else {
-                                                    var518 = by._level.map;
-                                                }
-                                                if (var480 >= 0 && var480 < var518.wid && var48 >= 0 && var48 < var518.hei) {
-                                                    if (var518.collisions[var480 + var48 * var518.wid] & 8 != 0) {
-                                                        if (var518.hasColl(var480, var48 + 1)) {
-                                                            var573 = var480 >= 0 && var480 < var518.wid && var48 - 1 >= 0 && var48 - 1 < var518.hei && var518.collisions[var480 + (var48 - 1) * var518.wid] & 512 != 0;
-                                                        } else {
-                                                            var573 = true;
-                                                        }
-                                                    } else {
-                                                        var573 = false;
-                                                    }
-                                                } else {
-                                                    var573 = false;
-                                                }
-                                            } else {
-                                                var573 = false;
-                                            }
-                                        } else {
-                                            var573 = true;
-                                        }
-                                    } else {
-                                        var573 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (by._level == null) {
+                                var var573: Bool;
+                                if (!(var480 >= 0 && var480 < var482.wid && var48 >= 0 && var48 < var482.hei) || (var480 >= 0 && var480 < var482.wid && var48 >= 0 && var48 < var482.hei ? var482.collisions[var480 + var48 * var482.wid] & 1 != 0 : true) && var482.collisions[var480 + var48 * var482.wid] & 4 == 0) {
+                                    if (rtFlag0) {
+                                        if (rtOwner0._level == null) {
                                             var518 = null;
                                         } else {
-                                            var518 = by._level.map;
+                                            var518 = rtOwner0._level.map;
                                         }
                                         if (var480 >= 0 && var480 < var518.wid && var48 >= 0 && var48 < var518.hei) {
                                             if (var518.collisions[var480 + var48 * var518.wid] & 8 != 0) {
                                                 if (var518.hasColl(var480, var48 + 1)) {
-                                                    var573 = var480 >= 0 && var480 < var518.wid && var48 - 1 >= 0 && var48 - 1 < var518.hei && var518.collisions[var480 + (var48 - 1) * var518.wid] & 512 != 0;
+                                                    var rtIndex = var48 - 1;
+                                                    var573 = var480 >= 0 && var480 < var518.wid && rtIndex >= 0 && rtIndex < var518.hei && var518.collisions[var480 + (rtIndex) * var518.wid] & 512 != 0;
                                                 } else {
                                                     var573 = true;
                                                 }
@@ -526,16 +352,18 @@ class ShopReroll extends en.Interactive {
                                     } else {
                                         var573 = false;
                                     }
+                                } else {
+                                    var573 = true;
                                 }
+                                var var583: Bool;
                                 if (!var573) {
-                                    if (by._level == null) {
+                                    if (rtOwner0._level == null) {
                                         var575 = null;
                                     } else {
-                                        var575 = by._level.map;
+                                        var575 = rtOwner0._level.map;
                                     }
-                                    var577 = cast(null, Int);
-                                    wid7 = var575.wid;
-                                    var580 = var480 + var48 * var575.wid;
+                                    var var577: Int = cast(rtLimit0, Int);
+                                    var var580: Int = var480 + var48 * var575.wid;
                                     if (var580 >= var575.fastSpots.length) {
                                         var583 = false;
                                     } else {
@@ -549,7 +377,7 @@ class ShopReroll extends en.Interactive {
                                     var363 = false;
                                     break;
                                 }
-                                var596 = var362 - var358;
+                                var var596: Int = var362 - var358;
                                 var362 = var596;
                                 if (var596 < 0) {
                                     var48 += var49;
@@ -560,51 +388,48 @@ class ShopReroll extends en.Interactive {
                         var90 = var363;
                     }
                 } else {
-                    var600 = var97;
-                    var601 = var108;
-                    var602 = var117;
-                    var603 = var128;
-                    if (false) {
-                        var60 = by.isPositionEmptyWithoutOneWay;
+                    var var600: Int = var97;
+                    var var601: Int = var108;
+                    var var602: Int = var117;
+                    var var603: Int = var128;
+                    var var60: ((Int, Int) -> Bool) = (rtFlag0 ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
+                    if (!(var60(var97, var108) && var60(var117, var128))) {
+                        var90 = false;
                     } else {
-                        var60 = by.isPositionEmpty;
-                    }
-                    if (var60(var97, var108) && var60(var117, var128)) {
-                        var607 = var128 - var108;
-                        var608 = var117 - var97;
-                        var610 = (var607 < 0 ? -var607 : var607);
-                        var612 = (var608 < 0 ? -var608 : var608);
-                        var613 = var610 > var612;
-                        if (var610 > var612) {
+                        var var607: Int = var128 - var108;
+                        var var608: Int = var117 - var97;
+                        var var610: Int = (var607 < 0 ? -var607 : var607);
+                        var var612: Int = (var608 < 0 ? -var608 : var608);
+                        var var613: Bool = var610 > var612;
+                        if (var613) {
                             var600 = var108;
                             var601 = var97;
                             var602 = var128;
                             var603 = var117;
                         }
                         if (var602 < var600) {
-                            var614 = var600;
+                            var var614: Int = var600;
                             var600 = var602;
                             var602 = var614;
-                            var615 = var601;
+                            var var615: Int = var601;
                             var601 = var603;
                             var603 = var615;
                         }
-                        var616 = var602 - var600;
-                        var617 = var603 - var601;
+                        var var616: Int = var602 - var600;
+                        var var617: Int = var603 - var601;
                         var var621T: Int = (var617 < 0 ? -var617 : var617);
-                        var621 = Math.floor(var621T);
-                        var625 = Math.floor(var616 / 2.0);
-                        var626 = var601;
-                        var627 = (var601 < var603 ? 1 : -1);
-                        var628 = true;
+                        var var621: Int = Math.floor(var621T);
+                        var var625: Int = Math.floor(var616 / 2.0);
+                        var var626: Int = var601;
+                        var var627: Int = (var601 < var603 ? 1 : -1);
+                        var var628: Bool = true;
                         if (var613) {
-                            var631 = var602 + 1;
-                            for (var632 in var600...var631) {
+                            for (var632 in var600...(var602 + 1)) {
                                 if (!var60(var626, var632)) {
                                     var628 = false;
                                     break;
                                 }
-                                var635 = var625 - var621;
+                                var var635: Int = var625 - var621;
                                 var625 = var635;
                                 if (var635 < 0) {
                                     var626 += var627;
@@ -612,13 +437,12 @@ class ShopReroll extends en.Interactive {
                                 }
                             }
                         } else {
-                            var641 = var602 + 1;
-                            for (var642 in var600...var641) {
+                            for (var642 in var600...(var602 + 1)) {
                                 if (!var60(var642, var626)) {
                                     var628 = false;
                                     break;
                                 }
-                                var645 = var625 - var621;
+                                var var645: Int = var625 - var621;
                                 var625 = var645;
                                 if (var645 < 0) {
                                     var626 += var627;
@@ -627,8 +451,6 @@ class ShopReroll extends en.Interactive {
                             }
                         }
                         var90 = var628;
-                    } else {
-                        var90 = false;
                     }
                 }
             }

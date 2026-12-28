@@ -44,28 +44,8 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 var var51: LevelMap;
                 var var53: Int;
                 var var54: Int;
-                if (cx2 < 0 || cx2 >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[cx2 + var28 * var26.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = hero2.yr;
-                    var var10: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                    var groundYr: Float;
-                    groundYr = var10.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                    if (yr2 >= groundYr && hero2.dy == 0.0) {
-                        var20 = true;
-                    } else {
-                        if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            if (hero2._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = hero2._level.map;
-                            }
-                            var53 = hero2.cx;
-                            var54 = hero2.cy;
-                            var20 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var20 = false;
-                        }
-                    }
+                if ((cx2 >= 0 && cx2 < var26.wid && var28 >= 0 && var28 < var26.hei ? var26.collisions[cx2 + var28 * var26.wid] & 1 != 0 : true) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                    var20 = true;
                 } else {
                     if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
                         if (hero2._level == null) {

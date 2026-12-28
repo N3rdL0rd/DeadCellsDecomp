@@ -423,8 +423,7 @@ class BossCell extends Pkg_libs_Process {
             e.rotation += 0.001 + 0.003 * i;
             e.alpha = (this.inTube ? 0.2 : 0.45);
         }
-        var coresLength: Int = this.cores.length;
-        for (i in 0...coresLength) {
+        for (i in 0...this.cores.length) {
             e = this.cores[i];
             var var127: Float;
             var127 = Math.cos(i * 2 + this.ftime * 0.03);

@@ -40,16 +40,19 @@ class GardenerSeed extends en.Interactive {
         super.initGfx();
         super.initSprite(Assets.gameElements, "seed_spore", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         var spr2: HSprite = this.spr;
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var groupName2: String = spr2.groupName;
-            var var17: ((Int) -> Int) = (null == null ? Std.random : null);
+        var chooseFrame:Int->Int = null;
+            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+            var overrideLib:SpriteLib = null;
+                var groupName2: String = spr2.groupName;
+            var var17: ((Int) -> Int) = (chooseFrame == null ? Std.random : chooseFrame);
             var lib2: SpriteLib = spr2.lib;
-            if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
+            var firstFrame:Int = 0;
+                if (groupName2 == null || firstFrame < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= firstFrame) {
                 throw "Unknown group " + groupName2;
             }
             var var54: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var59: Int = (var17 == null ? Std.random : var17)(var54.frames.length);
-                        spr2.set(null, groupName2, var59);
+                        spr2.set(overrideLib, groupName2, var59);
         }
         super.set_easeSpritePos(true);
     }
@@ -110,36 +113,7 @@ class GardenerSeed extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var34: Float = 0.05 * this.cd.baseFps;
-        var var9: Bool;
-        var var10: Float;
-        if (cd2.fastCheck.exists(1975517184)) {
-            var9 = true;
-        } else {
-            var10 = Math.ffloor(var34 * 1000.0);
-            var10 /= 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1975517184);
-            if (get2 == null || !(var10 < get2.frames) || !false) {
-                if (var10 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var10;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(1975517184, var10);
-                        cd2.fastCheck.set(1975517184, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
+        var var9:Bool = this.cd._hasSetS(1975517184, 0.05, false);
         if (!var9) {
             this._level.fx.mushSpores((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -0.5 + Math.random(), 7682459, null);
         }
@@ -155,27 +129,8 @@ class GardenerSeed extends en.Interactive {
                 var var87: LevelMap;
                 var var89: Int;
                 var var90: Int;
-                if (var58.hasColl(cx2, var61)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var24: LevelMap = (this._level == null ? null : this._level.map);
-                    var10 = var24.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= var10 && this.dy == 0.0) {
-                        var30 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var87 = null;
-                            } else {
-                                var87 = this._level.map;
-                            }
-                            var89 = this.cx;
-                            var90 = this.cy;
-                            var30 = var89 >= 0 && var89 < var87.wid && var90 >= 0 && var90 < var87.hei && var87.collisions[var89 + var90 * var87.wid] & 512 != 0;
-                        } else {
-                            var30 = false;
-                        }
-                    }
+                if ((var58.hasColl(cx2, var61)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var30 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {

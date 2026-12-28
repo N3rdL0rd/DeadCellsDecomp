@@ -429,7 +429,7 @@ class Pet extends Entity {
         var var222: Bool;
         super.fixedUpdate();
         var itemInParentInventory: Bool = false;
-        for (i in (cast (cast this.parent : en.Hero).inventory.items : Array<tool.InventItem>)) {
+        for (i in cast(this.parent, en.Hero).inventory.items) {
             if (this.item.permanentId == i.permanentId) {
                 itemInParentInventory = true;
                 break;
