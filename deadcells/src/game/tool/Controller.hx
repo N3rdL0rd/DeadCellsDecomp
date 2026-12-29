@@ -585,6 +585,15 @@ class Controller {
     extern public inline function isHeld(act: Int): Bool {
         return (((this.keyIsDown(this.get_bindings().primary[act]) || this.keyIsDown(this.get_bindings().secondary[act])) || this.keyIsDown(this.get_bindings().third[act])) || this.padIsDown(this.get_bindings().padA[act]) || this.padIsDown(this.get_bindings().padB[act])) || this.padIsDown(this.get_bindings().padC[act]);
     }
+
+    /** 0 to 1 while a button is held past a short press towards a long one. */
+    extern public inline function getLongPressRatio(act: Int): Float {
+        return if (this.framePresses[act] <= 0 && !(this.pressTimers[act] < 0.0)) {
+            libs.MLib.fclamp((Sys.time() - this.pressTimers[act] - tool.Controller.SHORT_PRESS) / (tool.Controller.LONG_PRESS - tool.Controller.SHORT_PRESS), 0.0, 1.0);
+        } else {
+            0.0;
+        }
+    }
 }
 
 class BindingProfiles {
@@ -787,4 +796,42 @@ class ControllerAccess {
             0.0;
         }
     }
+
+    /** -1 or 1 from the bindings of two directions, scaled. */
+    extern public inline function digitalAxis(negative: Int, positive: Int, scale: Float): Float {
+        var back: Int = negative;
+        var forward: Int = positive;
+        return if (!this.isInputLocked()) {
+            if (this.parent.isHeld(back)) {
+                -1.0 * scale;
+            } else if (this.parent.isHeld(forward)) {
+                1.0 * scale;
+            } else {
+                0.0;
+            }
+        } else {
+            0.0;
+        }
+    }
+
+    extern public inline function isKeyboardDown(key: Int): Bool {
+        return !this.isInputLocked() && this.parent.keyIsDown(key);
+    }
+
+    extern public inline function isKeyboardPressed(key: Int): Bool {
+        return !this.isInputLocked() && this.parent.keyIsPressed(key);
+    }
+
+    extern public inline function getLongPressRatio(act: Int): Float {
+        return !this.isInputLocked() ? this.parent.getLongPressRatio(act) : 0.0;
+    }
+
+    extern public inline function isLongPressing(act: Int): Bool {
+        return !this.isInputLocked() && this.parent.getLongPressRatio(act) > 0.0;
+    }
+
+    extern public inline function isLongPressed(act: Int): Bool {
+        return !this.isInputLocked() && this.parent.framePresses[act] == 2;
+    }
 }
+

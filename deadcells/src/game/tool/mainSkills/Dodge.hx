@@ -1163,15 +1163,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
         this.hero.colorBlink(16724787, 0.9, 0.3);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(738197504, 0.3 * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        var var102: Float = 0.5 * this.cd.baseFps;
-        var var20: Bool;
-        if (cd3.fastCheck.exists(740294656)) {
-            var20 = true;
-        } else {
-            cd3._setF(740294656, var102, false);
-            var20 = false;
-        }
+        var var20: Bool = this.cd._hasSetF(740294656, 0.5 * this.cd.baseFps, false);
         var playFX: Bool = !var20;
         if (playFX) {
             this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/perk_perfectdodge.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
@@ -1186,64 +1178,14 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
         }
         if (this.hero.inventory.hasItem("P_DodgeSlow")) {
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get("P_DodgeSlow");
-            var var41: Float;
             if (playFX) {
                 this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/perk_perfectdodge_tactical_retreat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
-                var hero4: en.Hero;
-                hero4 = this.hero;
-                var hero2: en.Hero;
-                hero2 = this.hero;
-                var var175: pr.Level;
-                var175 = this.hero._level;
-                var var179: Float;
-                var179 = hero4.cx + hero4.xr;
-                var var185: Float;
-                var185 = hero2.cy + hero2.yr;
-                var hei2: Float;
-                hei2 = hero2.hei;
-                var41 = 0.5;
-                var var189: Float;
-                var189 = hei2 * var41;
-                var var190: Float;
-                var190 = var185 * 24.0 - var189;
-                var propsRange: Float;
-                propsRange = cast(inf.props.range, Float);
-                var41 = 24.0;
-                var var195: Float;
-                var195 = propsRange * var41;
-                var41 = 1.3;
-                var var196: Float;
-                var196 = var195 * var41;
-                var41 = 0.5;
-                var var197: Null<Float>;
-                var197 = var41;
-                FlashLight.create(var175, var179 * 24.0, var190, 7625956, var196, var197, null, null);
-                var hero5: en.Hero;
-                hero5 = this.hero;
-                var hero3: en.Hero;
-                hero3 = this.hero;
-                var fx2: Fx;
-                fx2 = this.hero._level.fx;
-                var var205: Float;
-                var205 = hero5.cx + hero5.xr;
-                var var211: Float;
-                var211 = hero3.cy + hero3.yr;
-                var hei3: Float;
-                hei3 = hero3.hei;
-                var41 = 0.5;
-                var var215: Float;
-                var215 = hei3 * var41;
-                var var216: Float;
-                var216 = var211 * 24.0 - var215;
-                var propsRange2: Float;
-                propsRange2 = cast(inf.props.range, Float);
-                var41 = 24.0;
-                var var220: Float;
-                var220 = propsRange2 * var41;
-                var41 = 0.1;
-                var var221: Null<Float>;
-                var221 = var41;
-                fx2.frostNova(var205 * 24.0, var216, var220, var221);
+                var lightX: en.Hero = this.hero;
+                var lightY: en.Hero = this.hero;
+                FlashLight.create(this.hero._level, (lightX.cx + lightX.xr) * 24.0, (lightY.cy + lightY.yr) * 24.0 - lightY.hei * 0.5, 7625956, cast(inf.props.range, Float) * 24.0 * 1.3, 0.5, null, null);
+                var novaX: en.Hero = this.hero;
+                var novaY: en.Hero = this.hero;
+                this.hero._level.fx.frostNova((novaX.cx + novaX.xr) * 24.0, (novaY.cy + novaY.yr) * 24.0 - novaY.hei * 0.5, cast(inf.props.range, Float) * 24.0, 0.1);
             }
             var hero6: en.Hero = this.hero;
             var e: tool.Team.TeamIterator;
@@ -1269,14 +1211,10 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                         if (e1 == null) {
                             var234 = 99999.0;
                         } else {
-                            var41 = hero7.cx;
-                            var41 += hero7.xr;
-                            var41 -= e1.cx + e1.xr;
-                            var var252: Float;
-                            var252 = hero7.cy + hero7.yr - 0.020833333333333332 * hero7.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
-                            var var253: Float;
-                            var253 = var41 * var41;
-                            var234 = var253 + var252 * var252;
+                            var k: Float = 0.020833333333333332;
+                            var dx: Float = hero7.cx + hero7.xr - (e1.cx + e1.xr);
+                            var dy: Float = hero7.cy + hero7.yr - k * hero7.hei - (e1.cy + e1.yr - k * e1.hei);
+                            var234 = dx * dx + dy * dy;
                         }
                         var232 = Math.sqrt(var234);
                     }
@@ -1287,106 +1225,14 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                 if (var55) {
                     var propsDuration: Null<Float>;
                     propsDuration = inf.props.duration;
-                    var var264: Float;
-                    if (propsDuration == null) {
-                        var264 = 0.0;
-                    } else {
-                        var typeof2: Type.ValueType;
-                        typeof2 = Type.typeof(propsDuration);
-                        switch (typeof2) {
-                            case TInt, TFloat:
-                                var264 = cast(propsDuration, Float);
-                            case TBool:
-                                var264 = (cast(propsDuration, Bool) == true ? 1.0 : 0.0);
-                            case TClass(var62):
-                                if (var62 != hl.types.ArrayBase) {
-                                    if (var62 != String) {
-                                        var264 = 0.0;
-                                    } else {
-                                        var var70: String = (propsDuration == null ? null : Std.string(propsDuration));
-                                        var264 = cast(Std.parseInt("0x" + var70.substr(1, 999)), Int);
-                                    }
-                                } else {
-                                    var var65: Array<Float>;
-                                    var65 = cast cast propsDuration;
-                                    if (var65.length == 1) {
-                                        if (!false && !Cdb.NO_RANDOM) {
-                                            var var280: Float;
-                                            var280 = var65[0];
-                                            var var287: Float;
-                                            if (null == null) {
-                                                var41 = 0.9;
-                                                var var286: Float;
-                                                var286 = Math.random() * 0.20000000000000007;
-                                                var41 += var286;
-                                                var287 = var41;
-                                            } else {
-                                                var41 = null.seed;
-                                                var41 *= 16807.0;
-                                                var41 %= 2147483647.0;
-                                                null.seed = var41;
-                                                var var291: Int;
-                                                var291 = Std.int(var41);
-                                                var287 = 0.9 + ((var291 & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var41 = var280 * var287;
-                                            var var314: Float;
-                                            if (Type.typeof(var65[0]) == Type.ValueType.TInt) {
-                                                var var310: Float;
-                                                var310 = (var41 > 0.0 ? var41 + 0.5 : (var41 < 0.0 ? var41 - 0.5 : 0.0));
-                                                var var313: Int;
-                                                var313 = Std.int(var310);
-                                                var314 = var313;
-                                            } else {
-                                                var314 = var41;
-                                            }
-                                            var264 = var314;
-                                        } else {
-                                            var264 = var65[0];
-                                        }
-                                    } else {
-                                        if (false) {
-                                            var264 = (var65[0] + var65[1]) * 0.5;
-                                        } else {
-                                            if (null == null) {
-                                                var var332: Float;
-                                                var332 = var65[0];
-                                                var41 = var332 + Math.random() * (var65[1] - var332);
-                                                var264 = var41;
-                                            } else {
-                                                var var347: Float;
-                                                var347 = var65[0];
-                                                var seed2: Float;
-                                                seed2 = null.seed;
-                                                var41 = 16807.0;
-                                                var var352: Float;
-                                                var352 = seed2 * var41;
-                                                var41 = 2147483647.0;
-                                                var var353: Float;
-                                                var353 = var352 % var41;
-                                                null.seed = var353;
-                                                var41 = var347 + ((Std.int(var353) & 1073741823) : Int) % 10007 / 10007.0 * (var65[1] - var347);
-                                                var264 = var41;
-                                            }
-                                        }
-                                    }
-                                }
-                            default:
-                                var264 = 0.0;
-                        }
-                    }
-                    duration = Const.scaleValueToTier(var264, this.hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float));
-                    duration = Math.min(cast(inf.commonProps.scaledValueCap, Float), duration);
-                    var propsCount: Null<Int>;
-                    propsCount = inf.props.count;
-                    var var390: hl.Ref<Float>;
-                    if (propsCount == null) {
-                        var390 = null;
-                    } else {
-                        var41 = cast(propsCount, Int);
-                        var390 = new hl.Ref(var41);
-                    }
-                    e1.setAffectS(133, duration, propsCount, null);
+                    var var56: libs.Rand;
+                    var56 = null;
+                    var var262: Bool;
+                    var262 = false;
+                    var var264: Float = Cdb.toFloat(propsDuration);
+                    var tierDuration: Float = Const.scaleValueToTier(var264, this.hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float));
+                    tierDuration = Math.min(cast(inf.commonProps.scaledValueCap, Float), tierDuration);
+                    e1.setAffectS(133, tierDuration, inf.props.count, null);
                 }
             }
         }

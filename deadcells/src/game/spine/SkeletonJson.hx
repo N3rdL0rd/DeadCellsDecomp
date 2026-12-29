@@ -15,354 +15,296 @@ class SkeletonJson {
         this.attachmentLoader = attachmentLoader;
     }
 
-    public function readAttachment(map: CrashlinkStructs.Rec14778, skin: spine.Skin, slotIndex: Int, name: String, skeletonData: spine.SkeletonData): spine.attachments.Attachment {
+    extern public inline function readSkeletonData(file: spine.support.files.FileHandle): spine.SkeletonData {
+        if (file == null) {
+            throw new spine.support.error.IllegalArgumentException("file cannot be null.");
+        }
+        var scale: Float = this.scale;
+        var skeletonData: spine.SkeletonData = new spine.SkeletonData();
+        skeletonData.name = spine.support.extensions.FileExtensions.nameWithoutExtension(file);
+        var root: spine.support.utils.JsonValue = (new spine.support.utils.JsonReader()).parse(file);
+        var skeletonMap: spine.support.utils.JsonValue = root.get("skeleton");
+        if (skeletonMap != null) {
+            skeletonData.hash = skeletonMap.getString("hash", null);
+            skeletonData.version = skeletonMap.getString("spine", null);
+            skeletonData.width = skeletonMap.getFloat("width", 0);
+            skeletonData.height = skeletonMap.getFloat("height", 0);
+            skeletonData.fps = skeletonMap.getFloat("fps", 30);
+            skeletonData.imagesPath = skeletonMap.getString("images", null);
+        }
+        var boneMap: spine.support.utils.JsonValue = root.getChild("bones");
+        while (boneMap != null) {
+            var parent: spine.BoneData = null;
+            var parentName: String = boneMap.getString("parent", null);
+            if (parentName != null) {
+                parent = skeletonData.findBone(parentName);
+                if (parent == null) {
+                    throw new spine.support.utils.SerializationException("Parent bone not found: " + parentName, null);
+                }
+            }
+            var data: spine.BoneData = new spine.BoneData(skeletonData.bones.length, boneMap.getString("name", null), parent);
+            data.length = boneMap.getFloat("length", 0) * scale;
+            data.x = boneMap.getFloat("x", 0) * scale;
+            data.y = boneMap.getFloat("y", 0) * scale;
+            data.rotation = boneMap.getFloat("rotation", 0);
+            data.scaleX = boneMap.getFloat("scaleX", 1);
+            data.scaleY = boneMap.getFloat("scaleY", 1);
+            data.shearX = boneMap.getFloat("shearX", 0);
+            data.shearY = boneMap.getFloat("shearY", 0);
+            data.transformMode = spine.BoneData.TransformMode_enum.valueOf(boneMap.getString("transform", "normal"));
+            var color: String = boneMap.getString("color", null);
+            if (color != null) {
+                data.color.set(spine.support.graphics.Color.valueOf(color));
+            }
+            skeletonData.bones.push(data);
+            boneMap = boneMap.next;
+        }
+        var slotMap: spine.support.utils.JsonValue = root.getChild("slots");
+        while (slotMap != null) {
+            var slotName: String = slotMap.getString("name", null);
+            var boneName: String = slotMap.getString("bone", null);
+            var boneData: spine.BoneData = skeletonData.findBone(boneName);
+            if (boneData == null) {
+                throw new spine.support.utils.SerializationException("Slot bone not found: " + boneName, null);
+            }
+            var data: spine.SlotData = new spine.SlotData(skeletonData.slots.length, slotName, boneData);
+            var color: String = slotMap.getString("color", null);
+            if (color != null) {
+                data.color.set(spine.support.graphics.Color.valueOf(color));
+            }
+            var dark: String = slotMap.getString("dark", null);
+            if (dark != null) {
+                data.darkColor = spine.support.graphics.Color.valueOf(dark);
+            }
+            data.attachmentName = slotMap.getString("attachment", null);
+            data.blendMode = spine.BlendMode.BlendMode_enum.valueOf(slotMap.getString("blend", "normal"));
+            skeletonData.slots.push(data);
+            slotMap = slotMap.next;
+        }
+        var constraintMap: spine.support.utils.JsonValue = root.getChild("ik");
+        while (constraintMap != null) {
+            var data: spine.IkConstraintData = new spine.IkConstraintData(constraintMap.getString("name", null));
+            data.order = constraintMap.getInt("order", 0);
+            var boneMap: spine.support.utils.JsonValue = constraintMap.getChild("bones");
+            while (boneMap != null) {
+                var boneName: String = boneMap.asString();
+                var bone: spine.BoneData = skeletonData.findBone(boneName);
+                if (bone == null) {
+                    throw new spine.support.utils.SerializationException("IK bone not found: " + boneName, null);
+                }
+                data.bones.push(bone);
+                boneMap = boneMap.next;
+            }
+            var targetName: String = constraintMap.getString("target", null);
+            data.target = skeletonData.findBone(targetName);
+            if (data.target == null) {
+                throw new spine.support.utils.SerializationException("IK target bone not found: " + targetName, null);
+            }
+            data.bendDirection = constraintMap.getBoolean("bendPositive", true) ? 1 : -1;
+            data.mix = constraintMap.getFloat("mix", 1);
+            skeletonData.ikConstraints.push(data);
+            constraintMap = constraintMap.next;
+        }
+        var constraintMap: spine.support.utils.JsonValue = root.getChild("transform");
+        while (constraintMap != null) {
+            var data: spine.TransformConstraintData = new spine.TransformConstraintData(constraintMap.getString("name", null));
+            data.order = constraintMap.getInt("order", 0);
+            var boneMap: spine.support.utils.JsonValue = constraintMap.getChild("bones");
+            while (boneMap != null) {
+                var boneName: String = boneMap.asString();
+                var bone: spine.BoneData = skeletonData.findBone(boneName);
+                if (bone == null) {
+                    throw new spine.support.utils.SerializationException("Transform constraint bone not found: " + boneName, null);
+                }
+                data.bones.push(bone);
+                boneMap = boneMap.next;
+            }
+            var targetName: String = constraintMap.getString("target", null);
+            data.target = skeletonData.findBone(targetName);
+            if (data.target == null) {
+                throw new spine.support.utils.SerializationException("Transform constraint target bone not found: " + targetName, null);
+            }
+            data.local = constraintMap.getBoolean("local", false);
+            data.relative = constraintMap.getBoolean("relative", false);
+            data.offsetRotation = constraintMap.getFloat("rotation", 0);
+            data.offsetX = constraintMap.getFloat("x", 0) * scale;
+            data.offsetY = constraintMap.getFloat("y", 0) * scale;
+            data.offsetScaleX = constraintMap.getFloat("scaleX", 0);
+            data.offsetScaleY = constraintMap.getFloat("scaleY", 0);
+            data.offsetShearY = constraintMap.getFloat("shearY", 0);
+            data.rotateMix = constraintMap.getFloat("rotateMix", 1);
+            data.translateMix = constraintMap.getFloat("translateMix", 1);
+            data.scaleMix = constraintMap.getFloat("scaleMix", 1);
+            data.shearMix = constraintMap.getFloat("shearMix", 1);
+            skeletonData.transformConstraints.push(data);
+            constraintMap = constraintMap.next;
+        }
+        var constraintMap: spine.support.utils.JsonValue = root.getChild("path");
+        while (constraintMap != null) {
+            var data: spine.PathConstraintData = new spine.PathConstraintData(constraintMap.getString("name", null));
+            data.order = constraintMap.getInt("order", 0);
+            var boneMap: spine.support.utils.JsonValue = constraintMap.getChild("bones");
+            while (boneMap != null) {
+                var boneName: String = boneMap.asString();
+                var bone: spine.BoneData = skeletonData.findBone(boneName);
+                if (bone == null) {
+                    throw new spine.support.utils.SerializationException("Path bone not found: " + boneName, null);
+                }
+                data.bones.push(bone);
+                boneMap = boneMap.next;
+            }
+            var targetName: String = constraintMap.getString("target", null);
+            data.target = skeletonData.findSlot(targetName);
+            if (data.target == null) {
+                throw new spine.support.utils.SerializationException("Path target slot not found: " + targetName, null);
+            }
+            data.positionMode = spine.PathConstraintData.PositionMode_enum.valueOf(constraintMap.getString("positionMode", "percent"));
+            data.spacingMode = spine.PathConstraintData.SpacingMode_enum.valueOf(constraintMap.getString("spacingMode", "length"));
+            data.rotateMode = spine.PathConstraintData.RotateMode_enum.valueOf(constraintMap.getString("rotateMode", "tangent"));
+            data.offsetRotation = constraintMap.getFloat("rotation", 0);
+            data.position = constraintMap.getFloat("position", 0);
+            if (data.positionMode == spine.PathConstraintData.PositionMode.fixed) {
+                data.position *= scale;
+            }
+            data.spacing = constraintMap.getFloat("spacing", 0);
+            if (data.spacingMode == spine.PathConstraintData.SpacingMode.length || data.spacingMode == spine.PathConstraintData.SpacingMode.fixed) {
+                data.spacing *= scale;
+            }
+            data.rotateMix = constraintMap.getFloat("rotateMix", 1);
+            data.translateMix = constraintMap.getFloat("translateMix", 1);
+            skeletonData.pathConstraints.push(data);
+            constraintMap = constraintMap.next;
+        }
+        var skinMap: spine.support.utils.JsonValue = root.getChild("skins");
+        while (skinMap != null) {
+            var skin: spine.Skin = new spine.Skin(skinMap.name);
+            var slotEntry: spine.support.utils.JsonValue = skinMap.child;
+            while (slotEntry != null) {
+                var slot: spine.SlotData = skeletonData.findSlot(slotEntry.name);
+                if (slot == null) {
+                    throw new spine.support.utils.SerializationException("Slot not found: " + slotEntry.name, null);
+                }
+                var entry: spine.support.utils.JsonValue = slotEntry.child;
+                while (entry != null) {
+                    try {
+                        var attachment: spine.attachments.Attachment = this.readAttachment(entry, skin, slot.index, entry.name, skeletonData);
+                        if (attachment != null) {
+                            skin.addAttachment(slot.index, entry.name, attachment);
+                        }
+                    } catch (ex: Dynamic) {
+                        throw new spine.support.utils.SerializationException("Error reading attachment: " + entry.name + ", skin: " + skin, ex);
+                    }
+                    entry = entry.next;
+                }
+                slotEntry = slotEntry.next;
+            }
+            skeletonData.skins.push(skin);
+            if (skin.name == "default") {
+                skeletonData.defaultSkin = skin;
+            }
+            skinMap = skinMap.next;
+        }
+        var i: Int = 0;
+        var n: Int = this.linkedMeshes.length;
+        while (i < n) {
+            var linkedMesh: spine.SkeletonJson.LinkedMesh = this.linkedMeshes[i];
+            var skin: spine.Skin = linkedMesh.skin == null ? skeletonData.getDefaultSkin() : skeletonData.findSkin(linkedMesh.skin);
+            if (skin == null) {
+                throw new spine.support.utils.SerializationException("Skin not found: " + linkedMesh.skin, null);
+            }
+            var parent: spine.attachments.Attachment = skin.getAttachment(linkedMesh.slotIndex, linkedMesh.parent);
+            if (parent == null) {
+                throw new spine.support.utils.SerializationException("Parent mesh not found: " + linkedMesh.parent, null);
+            }
+            linkedMesh.mesh.setParentMesh(cast(parent, spine.attachments.MeshAttachment));
+            linkedMesh.mesh.updateUVs();
+            i++;
+        }
+        var linked: Array<spine.SkeletonJson.LinkedMesh> = this.linkedMeshes;
+        linked.splice(0, linked.length);
+        var eventMap: spine.support.utils.JsonValue = root.getChild("events");
+        while (eventMap != null) {
+            var data: spine.EventData = new spine.EventData(eventMap.name);
+            data.intValue = eventMap.getInt("int", 0);
+            data.floatValue = eventMap.getFloat("float", 0);
+            data.stringValue = eventMap.getString("string", "");
+            skeletonData.events.push(data);
+            eventMap = eventMap.next;
+        }
+        var animationMap: spine.support.utils.JsonValue = root.getChild("animations");
+        while (animationMap != null) {
+            try {
+                this.readAnimation(animationMap, animationMap.name, skeletonData);
+            } catch (ex: Dynamic) {
+                throw new spine.support.utils.SerializationException("Error reading animation: " + animationMap.name, ex);
+            }
+            animationMap = animationMap.next;
+        }
+        return skeletonData;
+    }
+
+    public function readAttachment(map: spine.support.utils.JsonValue, skin: spine.Skin, slotIndex: Int, name: String, skeletonData: spine.SkeletonData): spine.attachments.Attachment {
         var scale: Float = this.scale;
         name = map.getString("name", name);
-        var region: spine.attachments.RegionAttachment;
         var type: String = map.getString("type", "region");
         var _continueAfterSwitch0: Bool = false;
-        if (true) {
-            var mesh: spine.attachments.MeshAttachment;
-            var path: spine.attachments.PathAttachment;
-            var point: spine.attachments.PointAttachment;
-            var _switchCond0: Int = switch (type) {
-                case "boundingbox": 1;
-                case "clipping": 6;
-                case "linkedmesh": 3;
-                case "mesh": 2;
-                case "path": 4;
-                case "point": 5;
-                case "region": 0;
-                default: 0;
-            }
-            var path1: String;
-            var color: String;
-            var var30: Float;
-            var var31: Float;
-            var var34: Float;
-            var var35: Float;
-            var var36: Float;
-            var var37: Float;
-            var var41: Float;
-            if (_switchCond0 == 0) {
-                path1 = map.getString("path", name);
-                region = this.attachmentLoader.newRegionAttachment(skin, name, path1);
+        while (true) {
+            var _switchCond0 = spine.attachments.AttachmentType.AttachmentType_enum.valueOf(type);
+            if (_switchCond0 == spine.attachments.AttachmentType.region) {
+                var path: String = map.getString("path", name);
+                var region: spine.attachments.RegionAttachment = this.attachmentLoader.newRegionAttachment(skin, name, path);
                 if (region == null) {
                     return null;
                 }
-                region.path = path1;
-                region.x = map.getFloat("x", cast 0) * scale;
-                region.y = map.getFloat("y", cast 0) * scale;
-                region.scaleX = map.getFloat("scaleX", cast 1);
-                region.scaleY = map.getFloat("scaleY", cast 1);
-                region.rotation = map.getFloat("rotation", cast 0);
+                region.path = path;
+                region.x = map.getFloat("x", 0) * scale;
+                region.y = map.getFloat("y", 0) * scale;
+                region.scaleX = map.getFloat("scaleX", 1);
+                region.scaleY = map.getFloat("scaleY", 1);
+                region.rotation = map.getFloat("rotation", 0);
                 region.width = map.getFloat("width") * scale;
                 region.height = map.getFloat("height") * scale;
-                color = map.getString("color", null);
+                var color: String = map.getString("color", null);
                 if (color != null) {
-                    var regionColor: spine.support.graphics.Color;
-                    regionColor = region.color;
-                    var valueOf2: spine.support.graphics.Color;
-                    valueOf2 = spine.support.graphics.Color.valueOf(color);
-                    regionColor.r = valueOf2.r;
-                    regionColor.g = valueOf2.g;
-                    regionColor.b = valueOf2.b;
-                    regionColor.a = valueOf2.a;
+                    region.color.set(spine.support.graphics.Color.valueOf(color));
                 }
-                var30 = region.width;
-                var31 = region.height;
-                var34 = var30 / 2.0;
-                var35 = var31 / 2.0;
-                var36 = -var34;
-                var37 = -var35;
-                if (Std.is(region.region, spine.support.graphics.TextureAtlas.AtlasRegion)) {
-                    var regionRegion: spine.support.graphics.TextureAtlas.AtlasRegion;
-                    regionRegion = (cast region.region : spine.support.graphics.TextureAtlas.AtlasRegion);
-                    if (regionRegion.rotate) {
-                        var36 += regionRegion.offsetX / regionRegion.originalWidth * var30;
-                        var37 += regionRegion.offsetY / regionRegion.originalHeight * var31;
-                        var34 -= (regionRegion.originalWidth - regionRegion.offsetX - regionRegion.packedHeight) / regionRegion.originalWidth * var30;
-                        var35 -= (regionRegion.originalHeight - regionRegion.offsetY - regionRegion.packedWidth) / regionRegion.originalHeight * var31;
-                    } else {
-                        var36 += regionRegion.offsetX / regionRegion.originalWidth * var30;
-                        var37 += regionRegion.offsetY / regionRegion.originalHeight * var31;
-                        var34 -= (regionRegion.originalWidth - regionRegion.offsetX - regionRegion.packedWidth) / regionRegion.originalWidth * var30;
-                        var35 -= (regionRegion.originalHeight - regionRegion.offsetY - regionRegion.packedHeight) / regionRegion.originalHeight * var31;
-                    }
-                }
-                var41 = region.scaleX;
-                var regionScaleY: Float;
-                regionScaleY = region.scaleY;
-                var36 *= var41;
-                var37 *= regionScaleY;
-                var34 *= var41;
-                var35 *= regionScaleY;
-                var regionRotation: Float;
-                regionRotation = region.rotation;
-                var var218: Float;
-                var218 = Math.cos(spine.support.math.MathUtils.degRad * regionRotation);
-                var var221: Float;
-                var221 = Math.sin(spine.support.math.MathUtils.degRad * regionRotation);
-                var regionX: Float;
-                regionX = region.x;
-                var regionY: Float;
-                regionY = region.y;
-                var var222: Float;
-                var222 = var36 * var218 + regionX;
-                var var50: Float;
-                var50 = var36 * var221;
-                var var223: Float;
-                var223 = var37 * var218 + regionY;
-                var var52: Float;
-                var52 = var37 * var221;
-                var var224: Float;
-                var224 = var34 * var218 + regionX;
-                var var54: Float;
-                var54 = var34 * var221;
-                var var225: Float;
-                var225 = var35 * var218 + regionY;
-                var var56: Float;
-                var56 = var35 * var221;
-                var regionOffset: Array<Float>;
-                regionOffset = region.offset;
-                regionOffset[0] = var222 - var52;
-                regionOffset[1] = var223 + var50;
-                regionOffset[2] = var222 - var56;
-                regionOffset[3] = var225 + var50;
-                regionOffset[4] = var224 - var56;
-                regionOffset[5] = var225 + var54;
-                regionOffset[6] = var224 - var52;
-                regionOffset[7] = var223 + var54;
+                region.updateOffset();
                 return region;
-            }
-            var vertexCount: Int;
-            if (_switchCond0 == 1) {
-                var box: spine.attachments.BoundingBoxAttachment;
-                box = this.attachmentLoader.newBoundingBoxAttachment(skin, name);
+            } else if (_switchCond0 == spine.attachments.AttachmentType.boundingbox) {
+                var box: spine.attachments.BoundingBoxAttachment = this.attachmentLoader.newBoundingBoxAttachment(skin, name);
                 if (box == null) {
                     return null;
                 }
-                var var279: Int;
-                var279 = map.getInt("vertexCount") << 1;
-                box.worldVerticesLength = var279;
-                var asFloatArray2: Array<Float>;
-                asFloatArray2 = map.require("vertices").asFloatArray();
-                if (var279 == asFloatArray2.length) {
-                    var30 = this.scale;
-                    if (var30 != 1.0) {
-                        var var282: Int;
-                        var282 = 0;
-                        var length2: Int;
-                        length2 = asFloatArray2.length;
-                        while (var282 < length2) {
-                            var30 = asFloatArray2[var282];
-                            var30 *= this.scale;
-                            asFloatArray2[var282] = var30;
-                            var282++;
-                        }
-                    }
-                    box.vertices = asFloatArray2;
-                } else {
-                    var var65: Array<Float>;
-                    var65 = ([] : Array<Float>);
-                    var var67: Array<Int>;
-                    var67 = ([] : Array<Int>);
-                    var var295: Int;
-                    var295 = 0;
-                    var length3: Int;
-                    length3 = asFloatArray2.length;
-                    while (var295 < length3) {
-                        var var63: Int;
-                        var63 = var295;
-                        var295++;
-                        var30 = asFloatArray2[var63];
-                        var var301: Int;
-                        var301 = Std.int(var30);
-                        var67.push(var301);
-                        var var303: Int;
-                        var303 = var295 + var301 * 4;
-                        while (var295 < var303) {
-                            var31 = asFloatArray2[var295];
-                            var67.push(Std.int(var31));
-                            var31 = asFloatArray2[var295 + 1];
-                            var31 *= this.scale;
-                            var65.push(var31);
-                            var31 = asFloatArray2[var295 + 2];
-                            var31 *= this.scale;
-                            var65.push(var31);
-                            var31 = asFloatArray2[var295 + 3];
-                            var65.push(var31);
-                            var295 += 4;
-                        }
-                    }
-                    box.bones = var67;
-                    box.vertices = var65;
-                }
-                color = map.getString("color", null);
+                this.readVertices(map, box, map.getInt("vertexCount") << 1);
+                var color: String = map.getString("color", null);
                 if (color != null) {
-                    var boxColor: spine.support.graphics.Color;
-                    boxColor = box.color;
-                    var valueOf3: spine.support.graphics.Color;
-                    valueOf3 = spine.support.graphics.Color.valueOf(color);
-                    boxColor.r = valueOf3.r;
-                    boxColor.g = valueOf3.g;
-                    boxColor.b = valueOf3.b;
-                    boxColor.a = valueOf3.a;
+                    box.color.set(spine.support.graphics.Color.valueOf(color));
                 }
                 return box;
-            }
-            var parent: String;
-            var uvs: Array<Float>;
-            if (_switchCond0 == 2) {
-                path1 = map.getString("path", name);
-                mesh = this.attachmentLoader.newMeshAttachment(skin, name, path1);
+            } else if (_switchCond0 == spine.attachments.AttachmentType.mesh) {
+                var path: String = map.getString("path", name);
+                var mesh: spine.attachments.MeshAttachment = this.attachmentLoader.newMeshAttachment(skin, name, path);
                 if (mesh == null) {
                     return null;
                 }
-                mesh.path = path1;
-                color = map.getString("color", null);
+                mesh.path = path;
+                var color: String = map.getString("color", null);
                 if (color != null) {
-                    var meshColor: spine.support.graphics.Color;
-                    meshColor = mesh.color;
-                    var valueOf4: spine.support.graphics.Color;
-                    valueOf4 = spine.support.graphics.Color.valueOf(color);
-                    meshColor.r = valueOf4.r;
-                    meshColor.g = valueOf4.g;
-                    meshColor.b = valueOf4.b;
-                    meshColor.a = valueOf4.a;
+                    mesh.color.set(spine.support.graphics.Color.valueOf(color));
                 }
-                mesh.width = map.getFloat("width", cast 0) * scale;
-                mesh.height = map.getFloat("height", cast 0) * scale;
-                parent = map.getString("parent", null);
+                mesh.width = map.getFloat("width", 0) * scale;
+                mesh.height = map.getFloat("height", 0) * scale;
+                var parent: String = map.getString("parent", null);
                 if (parent != null) {
                     mesh.inheritDeform = map.getBoolean("deform", true);
                     this.linkedMeshes.push(new spine.SkeletonJson.LinkedMesh(mesh, map.getString("skin", null), slotIndex, parent));
                     return mesh;
                 }
-                uvs = map.require("uvs").asFloatArray();
-                var uvsLength: Int;
-                uvsLength = uvs.length;
-                mesh.worldVerticesLength = uvsLength;
-                var asFloatArray3: Array<Float>;
-                asFloatArray3 = map.require("vertices").asFloatArray();
-                if (uvsLength == asFloatArray3.length) {
-                    var34 = this.scale;
-                    var35 = 1.0;
-                    if (var34 != 1.0) {
-                        var var363: Int;
-                        var363 = 0;
-                        var length4: Int;
-                        length4 = asFloatArray3.length;
-                        while (var363 < length4) {
-                            var34 = asFloatArray3[var363];
-                            var34 *= this.scale;
-                            asFloatArray3[var363] = var34;
-                            var363++;
-                        }
-                    }
-                    mesh.vertices = asFloatArray3;
-                } else {
-                    var var68: Array<Float>;
-                    var68 = ([] : Array<Float>);
-                    var var379: Array<Int>;
-                    var379 = ([] : Array<Int>);
-                    var var380: Int;
-                    var380 = 0;
-                    var length5: Int;
-                    length5 = asFloatArray3.length;
-                    while (var380 < length5) {
-                        var var382: Int;
-                        var382 = var380;
-                        var380++;
-                        var34 = asFloatArray3[var382];
-                        var var387: Int;
-                        var387 = Std.int(var34);
-                        var379.push(var387);
-                        var var391: Int;
-                        var391 = var380 + var387 * 4;
-                        while (var380 < var391) {
-                            var35 = asFloatArray3[var380];
-                            var379.push(Std.int(var35));
-                            var35 = asFloatArray3[var380 + 1];
-                            var35 *= this.scale;
-                            var68.push(var35);
-                            var35 = asFloatArray3[var380 + 2];
-                            var35 *= this.scale;
-                            var68.push(var35);
-                            var35 = asFloatArray3[var380 + 3];
-                            var68.push(var35);
-                            var380 += 4;
-                        }
-                    }
-                    mesh.bones = var379;
-                    mesh.vertices = var68;
-                }
+                var uvs: Array<Float> = map.require("uvs").asFloatArray();
+                this.readVertices(map, mesh, uvs.length);
                 mesh.triangles = map.require("triangles").asShortArray();
                 mesh.regionUVs = uvs;
-                if (mesh.region == null) {
-                    var35 = 0.0;
-                    var34 = 0.0;
-                    var37 = 1.0;
-                    var36 = 1.0;
-                } else {
-                    var34 = mesh.region.u;
-                    var35 = mesh.region.v;
-                    var36 = mesh.region.u2 - var34;
-                    var37 = mesh.region.v2 - var35;
-                }
-                var meshRegionUVs: Array<Float>;
-                meshRegionUVs = mesh.regionUVs;
-                if (mesh.uvs == null || mesh.uvs.length != meshRegionUVs.length) {
-                    var41 = meshRegionUVs.length;
-                    var var435: Int;
-                    var435 = Std.int(var41);
-                    var var440: Array<Float>;
-                    var440 = ([] : Array<Float>);
-                    if (var41 > 0.0) {
-                        var var443: Int;
-                        var443 = var440.length;
-                        if (var435 < var443) {
-                            (cast var440.splice(var435, var435 - var443) : Array<Float>);
-                        } else {
-                            if (var443 < var435) {
-                                while (var443 < var435) {
-                                    var440.push(0.0);
-                                    var443++;
-                                }
-                            }
-                        }
-                    }
-                    mesh.uvs = var440;
-                }
-                var meshUvs: Array<Float>;
-                meshUvs = mesh.uvs;
-                if (Std.is(mesh.region, spine.support.graphics.TextureAtlas.AtlasRegion) && (cast mesh.region : spine.support.graphics.TextureAtlas.AtlasRegion).rotate) {
-                    var var452: Int;
-                    var452 = 0;
-                    var length6: Int;
-                    length6 = meshUvs.length;
-                    while (var452 < length6) {
-                        meshUvs[var452] = var34 + meshRegionUVs[var452 + 1] * var36;
-                        var var469: Float;
-                        var469 = meshRegionUVs[var452];
-                        var41 = var35 + var37 - var469 * var37;
-                        meshUvs[var452 + 1] = var35 + var37 - var469 * var37;
-                        var452 += 2;
-                    }
-                } else {
-                    var var480: Int;
-                    var480 = 0;
-                    var length7: Int;
-                    length7 = meshUvs.length;
-                    while (var480 < length7) {
-                        meshUvs[var480] = var34 + meshRegionUVs[var480] * var36;
-                        var var497: Float;
-                        var497 = meshRegionUVs[var480 + 1];
-                        var41 = var35 + var497 * var37;
-                        meshUvs[var480 + 1] = var35 + var497 * var37;
-                        var480 += 2;
-                    }
-                }
+                mesh.updateUVs();
                 if (map.has("hull")) {
                     mesh.hullLength = map.require("hull").asInt() * 2;
                 }
@@ -370,153 +312,30 @@ class SkeletonJson {
                     mesh.edges = map.require("edges").asShortArray();
                 }
                 return mesh;
-            }
-            if (_switchCond0 == 3) {
-                path1 = map.getString("path", name);
-                mesh = this.attachmentLoader.newMeshAttachment(skin, name, path1);
+            } else if (_switchCond0 == spine.attachments.AttachmentType.linkedmesh) {
+                var path: String = map.getString("path", name);
+                var mesh: spine.attachments.MeshAttachment = this.attachmentLoader.newMeshAttachment(skin, name, path);
                 if (mesh == null) {
                     return null;
                 }
-                mesh.path = path1;
-                color = map.getString("color", null);
+                mesh.path = path;
+                var color: String = map.getString("color", null);
                 if (color != null) {
-                    var meshColor2: spine.support.graphics.Color;
-                    meshColor2 = mesh.color;
-                    var valueOf5: spine.support.graphics.Color;
-                    valueOf5 = spine.support.graphics.Color.valueOf(color);
-                    meshColor2.r = valueOf5.r;
-                    meshColor2.g = valueOf5.g;
-                    meshColor2.b = valueOf5.b;
-                    meshColor2.a = valueOf5.a;
+                    mesh.color.set(spine.support.graphics.Color.valueOf(color));
                 }
-                mesh.width = map.getFloat("width", cast 0) * scale;
-                mesh.height = map.getFloat("height", cast 0) * scale;
-                parent = map.getString("parent", null);
+                mesh.width = map.getFloat("width", 0) * scale;
+                mesh.height = map.getFloat("height", 0) * scale;
+                var parent: String = map.getString("parent", null);
                 if (parent != null) {
                     mesh.inheritDeform = map.getBoolean("deform", true);
                     this.linkedMeshes.push(new spine.SkeletonJson.LinkedMesh(mesh, map.getString("skin", null), slotIndex, parent));
                     return mesh;
                 }
-                uvs = map.require("uvs").asFloatArray();
-                var uvsLength2: Int;
-                uvsLength2 = uvs.length;
-                mesh.worldVerticesLength = uvsLength2;
-                var asFloatArray4: Array<Float>;
-                asFloatArray4 = map.require("vertices").asFloatArray();
-                if (uvsLength2 == asFloatArray4.length) {
-                    var36 = this.scale;
-                    var37 = 1.0;
-                    if (var36 != 1.0) {
-                        var var549: Int;
-                        var549 = 0;
-                        var length8: Int;
-                        length8 = asFloatArray4.length;
-                        while (var549 < length8) {
-                            var36 = asFloatArray4[var549];
-                            var36 *= this.scale;
-                            asFloatArray4[var549] = var36;
-                            var549++;
-                        }
-                    }
-                    mesh.vertices = asFloatArray4;
-                } else {
-                    var var560: Array<Float>;
-                    var560 = ([] : Array<Float>);
-                    var var566: Array<Int>;
-                    var566 = ([] : Array<Int>);
-                    var var567: Int;
-                    var567 = 0;
-                    var length9: Int;
-                    length9 = asFloatArray4.length;
-                    while (var567 < length9) {
-                        var var569: Int;
-                        var569 = var567;
-                        var567++;
-                        var36 = asFloatArray4[var569];
-                        var var574: Int;
-                        var574 = Std.int(var36);
-                        var566.push(var574);
-                        var var578: Int;
-                        var578 = var567 + var574 * 4;
-                        while (var567 < var578) {
-                            var37 = asFloatArray4[var567];
-                            var566.push(Std.int(var37));
-                            var37 = asFloatArray4[var567 + 1];
-                            var37 *= this.scale;
-                            var560.push(var37);
-                            var37 = asFloatArray4[var567 + 2];
-                            var37 *= this.scale;
-                            var560.push(var37);
-                            var37 = asFloatArray4[var567 + 3];
-                            var560.push(var37);
-                            var567 += 4;
-                        }
-                    }
-                    mesh.bones = var566;
-                    mesh.vertices = var560;
-                }
+                var uvs: Array<Float> = map.require("uvs").asFloatArray();
+                this.readVertices(map, mesh, uvs.length);
                 mesh.triangles = map.require("triangles").asShortArray();
                 mesh.regionUVs = uvs;
-                var var615: Float;
-                if (mesh.region == null) {
-                    var37 = 0.0;
-                    var36 = 0.0;
-                    var615 = 1.0;
-                    var41 = 1.0;
-                } else {
-                    var36 = mesh.region.u;
-                    var37 = mesh.region.v;
-                    var41 = mesh.region.u2 - var36;
-                    var615 = mesh.region.v2 - var37;
-                }
-                var meshRegionUVs2: Array<Float>;
-                meshRegionUVs2 = mesh.regionUVs;
-                if (mesh.uvs == null || mesh.uvs.length != meshRegionUVs2.length) {
-                    var length10: Float;
-                    length10 = meshRegionUVs2.length;
-                    var var633: Int;
-                    var633 = Std.int(length10);
-                    var var638: Array<Float>;
-                    var638 = ([] : Array<Float>);
-                    if (length10 > 0.0) {
-                        var var641: Int;
-                        var641 = var638.length;
-                        if (var633 < var641) {
-                            (cast var638.splice(var633, var633 - var641) : Array<Float>);
-                        } else {
-                            if (var641 < var633) {
-                                while (var641 < var633) {
-                                    var638.push(0.0);
-                                    var641++;
-                                }
-                            }
-                        }
-                    }
-                    mesh.uvs = var638;
-                }
-                var meshUvs2: Array<Float>;
-                meshUvs2 = mesh.uvs;
-                if (Std.is(mesh.region, spine.support.graphics.TextureAtlas.AtlasRegion) && (cast mesh.region : spine.support.graphics.TextureAtlas.AtlasRegion).rotate) {
-                    var var652: Int;
-                    var652 = 0;
-                    var length11: Int;
-                    length11 = meshUvs2.length;
-                    while (var652 < length11) {
-                        meshUvs2[var652] = var36 + meshRegionUVs2[var652 + 1] * var41;
-                        meshUvs2[var652 + 1] = var37 + var615 - meshRegionUVs2[var652] * var615;
-                        var652 += 2;
-                    }
-                } else {
-                    var var683: Int;
-                    var683 = 0;
-                    var length12: Int;
-                    length12 = meshUvs2.length;
-                    while (var683 < length12) {
-                        meshUvs2[var683] = var36 + meshRegionUVs2[var683] * var41;
-                        meshUvs2[var683 + 1] = var37 + meshRegionUVs2[var683 + 1] * var615;
-                        var683 += 2;
-                    }
-                }
+                mesh.updateUVs();
                 if (map.has("hull")) {
                     mesh.hullLength = map.require("hull").asInt() * 2;
                 }
@@ -524,225 +343,456 @@ class SkeletonJson {
                     mesh.edges = map.require("edges").asShortArray();
                 }
                 return mesh;
-            }
-            if (_switchCond0 == 4) {
-                path = this.attachmentLoader.newPathAttachment(skin, name);
+            } else if (_switchCond0 == spine.attachments.AttachmentType.path) {
+                var path: spine.attachments.PathAttachment = this.attachmentLoader.newPathAttachment(skin, name);
                 if (path == null) {
                     return null;
                 }
                 path.closed = map.getBoolean("closed", false);
                 path.constantSpeed = map.getBoolean("constantSpeed", true);
-                vertexCount = map.getInt("vertexCount");
-                var var733: Int;
-                var733 = vertexCount << 1;
-                path.worldVerticesLength = vertexCount << 1;
-                var asFloatArray5: Array<Float>;
-                asFloatArray5 = map.require("vertices").asFloatArray();
-                if (var733 == asFloatArray5.length) {
-                    var36 = this.scale;
-                    if (var36 != 1.0) {
-                        var var738: Int;
-                        var738 = 0;
-                        var length13: Int;
-                        length13 = asFloatArray5.length;
-                        while (var738 < length13) {
-                            var36 = asFloatArray5[var738];
-                            var36 *= this.scale;
-                            asFloatArray5[var738] = var36;
-                            var738++;
-                        }
-                    }
-                    path.vertices = asFloatArray5;
-                } else {
-                    var var749: Array<Float>;
-                    var749 = ([] : Array<Float>);
-                    var var755: Array<Int>;
-                    var755 = ([] : Array<Int>);
-                    var var756: Int;
-                    var756 = 0;
-                    var length14: Int;
-                    length14 = asFloatArray5.length;
-                    while (var756 < length14) {
-                        var var758: Int;
-                        var758 = var756;
-                        var756++;
-                        var36 = asFloatArray5[var758];
-                        var var763: Int;
-                        var763 = Std.int(var36);
-                        var755.push(var763);
-                        var var766: Int;
-                        var766 = var756 + var763 * 4;
-                        while (var756 < var766) {
-                            var37 = asFloatArray5[var756];
-                            var755.push(Std.int(var37));
-                            var37 = asFloatArray5[var756 + 1];
-                            var37 *= this.scale;
-                            var749.push(var37);
-                            var37 = asFloatArray5[var756 + 2];
-                            var37 *= this.scale;
-                            var749.push(var37);
-                            var37 = asFloatArray5[var756 + 3];
-                            var749.push(var37);
-                            var756 += 4;
-                        }
-                    }
-                    path.bones = var755;
-                    path.vertices = var749;
-                }
-                var36 = vertexCount / 3.0;
-                var var796: Int;
-                var796 = Std.int(var36);
-                var var801: Array<Float>;
-                var801 = ([] : Array<Float>);
-                if (var36 > 0.0) {
-                    var var803: Int;
-                    var803 = var801.length;
-                    if (var796 < var803) {
-                        (cast var801.splice(var796, var796 - var803) : Array<Float>);
-                    } else {
-                        if (var803 < var796) {
-                            while (var803 < var796) {
-                                var801.push(0.0);
-                                var803++;
-                            }
-                        }
-                    }
-                }
-                var lengths: Array<Float>;
-                lengths = var801;
-                var i: Int;
-                i = 0;
-                var curves: CrashlinkStructs.Rec14778;
-                curves = map.require("lengths").get_child();
+                var vertexCount: Int = map.getInt("vertexCount");
+                this.readVertices(map, path, vertexCount << 1);
+                var lengths: Array<Float> = spine.support.utils.Array.createFloatArray(vertexCount / 3);
+                var i: Int = 0;
+                var curves: spine.support.utils.JsonValue = map.require("lengths").child;
                 while (curves != null) {
-                    var var810: Int;
-                    var810 = i;
-                    i++;
-                    var37 = curves.asFloat();
-                    var37 *= scale;
-                    lengths[var810] = var37;
-                    curves = curves.get_next();
+                    lengths[i++] = curves.asFloat() * scale;
+                    curves = curves.next;
                 }
                 path.lengths = lengths;
-                color = map.getString("color", null);
+                var color: String = map.getString("color", null);
                 if (color != null) {
-                    var pathColor: spine.support.graphics.Color;
-                    pathColor = path.color;
-                    var valueOf6: spine.support.graphics.Color;
-                    valueOf6 = spine.support.graphics.Color.valueOf(color);
-                    pathColor.r = valueOf6.r;
-                    pathColor.g = valueOf6.g;
-                    pathColor.b = valueOf6.b;
-                    pathColor.a = valueOf6.a;
+                    path.color.set(spine.support.graphics.Color.valueOf(color));
                 }
                 return path;
+            } else if (_switchCond0 == spine.attachments.AttachmentType.point) {
+                var point: spine.attachments.PointAttachment = this.attachmentLoader.newPointAttachment(skin, name);
+                if (point == null) {
+                    return null;
+                }
+                point.x = map.getFloat("x", 0) * scale;
+                point.y = map.getFloat("y", 0) * scale;
+                point.rotation = map.getFloat("rotation", 0);
+                var color: String = map.getString("color", null);
+                if (color != null) {
+                    point.color.set(spine.support.graphics.Color.valueOf(color));
+                }
+                return point;
+            } else if (_switchCond0 == spine.attachments.AttachmentType.clipping) {
+                var clip: spine.attachments.ClippingAttachment = this.attachmentLoader.newClippingAttachment(skin, name);
+                if (clip == null) {
+                    return null;
+                }
+                var end: String = map.getString("end", null);
+                if (end != null) {
+                    var slot: spine.SlotData = skeletonData.findSlot(end);
+                    if (slot == null) {
+                        throw new spine.support.utils.SerializationException("Clipping end slot not found: " + end, null);
+                    }
+                    clip.endSlot = slot;
+                }
+                this.readVertices(map, clip, map.getInt("vertexCount") << 1);
+                var color: String = map.getString("color", null);
+                if (color != null) {
+                    clip.color.set(spine.support.graphics.Color.valueOf(color));
+                }
+                return clip;
             }
-            var clip: spine.attachments.ClippingAttachment;
-            var end: String;
-            var var850: Int;
-            var asFloatArray6: Array<Float>;
-            switch (_switchCond0) {
-                case 5:
-                    point = this.attachmentLoader.newPointAttachment(skin, name);
-                    if (point == null) {
-                        return null;
-                    }
-                    point.x = map.getFloat("x", cast 0) * scale;
-                    point.y = map.getFloat("y", cast 0) * scale;
-                    point.rotation = map.getFloat("rotation", cast 0);
-                    color = map.getString("color", null);
-                    if (color != null) {
-                        var pointColor: spine.support.graphics.Color;
-                        pointColor = point.color;
-                        var valueOf7: spine.support.graphics.Color;
-                        valueOf7 = spine.support.graphics.Color.valueOf(color);
-                        pointColor.r = valueOf7.r;
-                        pointColor.g = valueOf7.g;
-                        pointColor.b = valueOf7.b;
-                        pointColor.a = valueOf7.a;
-                    }
-                    return point;
-                case 6:
-                    clip = this.attachmentLoader.newClippingAttachment(skin, name);
-                    if (clip == null) {
-                        return null;
-                    }
-                    end = map.getString("end", null);
-                    if (end != null) {
-                        var slot: spine.SlotData;
-                        slot = skeletonData.findSlot(end);
-                        if (slot == null) {
-                            throw new spine.support.utils.SerializationException("Clipping end slot not found: " + end, null);
-                        }
-                        clip.endSlot = slot;
-                    }
-                    var850 = map.getInt("vertexCount") << 1;
-                    clip.worldVerticesLength = var850;
-                    asFloatArray6 = map.require("vertices").asFloatArray();
-                    if (var850 == asFloatArray6.length) {
-                        if (this.scale != 1.0) {
-                            var var857: Int;
-                            var857 = 0;
-                            var length15: Int;
-                            length15 = asFloatArray6.length;
-                            while (var857 < length15) {
-                                var scale2: Float;
-                                scale2 = this.scale;
-                                asFloatArray6[var857] = asFloatArray6[var857] * this.scale;
-                                var857++;
-                            }
-                        }
-                        clip.vertices = asFloatArray6;
-                    } else {
-                        var var871: Array<Float>;
-                        var871 = ([] : Array<Float>);
-                        var var877: Array<Int>;
-                        var877 = ([] : Array<Int>);
-                        var var878: Int;
-                        var878 = 0;
-                        var length16: Int;
-                        length16 = asFloatArray6.length;
-                        while (var878 < length16) {
-                            var var880: Int;
-                            var880 = var878;
-                            var878++;
-                            var var882: Float;
-                            var882 = asFloatArray6[var880];
-                            var var886: Int;
-                            var886 = Std.int(var882);
-                            var877.push(var886);
-                            var var890: Int;
-                            var890 = var878 + var886 * 4;
-                            while (var878 < var890) {
-                                var877.push(Std.int(asFloatArray6[var878]));
-                                var scale3: Float;
-                                scale3 = this.scale;
-                                var871.push(asFloatArray6[var878 + 1] * this.scale);
-                                var scale4: Float;
-                                scale4 = this.scale;
-                                var871.push(asFloatArray6[var878 + 2] * this.scale);
-                                var871.push(asFloatArray6[var878 + 3]);
-                                var878 += 4;
-                            }
-                        }
-                        clip.bones = var877;
-                        clip.vertices = var871;
-                    }
-                    color = map.getString("color", null);
-                    if (color != null) {
-                        var clipColor: spine.support.graphics.Color;
-                        clipColor = clip.color;
-                        var valueOf8: spine.support.graphics.Color;
-                        valueOf8 = spine.support.graphics.Color.valueOf(color);
-                        clipColor.r = valueOf8.r;
-                        clipColor.g = valueOf8.g;
-                        clipColor.b = valueOf8.b;
-                        clipColor.a = valueOf8.a;
-                    }
-                    return clip;
-            }
+            break;
         }
         return null;
+    }
+
+    extern inline function readVertices(map: spine.support.utils.JsonValue, attachment: spine.attachments.VertexAttachment, verticesLength: Int): Void {
+        attachment.worldVerticesLength = verticesLength;
+        var vertices: Array<Float> = map.require("vertices").asFloatArray();
+        if (verticesLength == vertices.length) {
+            if (this.scale != 1) {
+                var i: Int = 0;
+                var n: Int = vertices.length;
+                while (i < n) {
+                    vertices[i] *= this.scale;
+                    i++;
+                }
+            }
+            attachment.vertices = vertices;
+        } else {
+            var weights: Array<Float> = [];
+            var bones: Array<Int> = [];
+            var i: Int = 0;
+            var n: Int = vertices.length;
+            while (i < n) {
+                var boneCount: Int = Std.int(vertices[i++]);
+                bones.push(boneCount);
+                var nn: Int = i + boneCount * 4;
+                while (i < nn) {
+                    bones.push(Std.int(vertices[i]));
+                    weights.push(vertices[i + 1] * this.scale);
+                    weights.push(vertices[i + 2] * this.scale);
+                    weights.push(vertices[i + 3]);
+                    i += 4;
+                }
+            }
+            attachment.bones = bones;
+            attachment.vertices = weights;
+        }
+    }
+
+    extern inline function readAnimation(map: spine.support.utils.JsonValue, name: String, skeletonData: spine.SkeletonData): Void {
+        var scale: Float = this.scale;
+        var empty: Array<spine.Timeline> = [];
+        var timelines: Array<spine.Timeline> = empty;
+        var duration: Float = 0;
+        var slotMap: spine.support.utils.JsonValue = map.getChild("slots");
+        while (slotMap != null) {
+            var slot: spine.SlotData = skeletonData.findSlot(slotMap.name);
+            if (slot == null) {
+                throw new spine.support.utils.SerializationException("Slot not found: " + slotMap.name, null);
+            }
+            var timelineMap: spine.support.utils.JsonValue = slotMap.child;
+            while (timelineMap != null) {
+                var timelineName: String = timelineMap.name;
+                if (timelineName == "attachment") {
+                    var timeline: spine.Animation.AttachmentTimeline = new spine.Animation.AttachmentTimeline(timelineMap.size);
+                    timeline.slotIndex = slot.index;
+                    var frameIndex: Int = 0;
+                    var valueMap: spine.support.utils.JsonValue = timelineMap.child;
+                    while (valueMap != null) {
+                        timeline.setFrame(frameIndex++, valueMap.getFloat("time"), valueMap.getString("name", null));
+                        valueMap = valueMap.next;
+                    }
+                    timelines.push(timeline);
+                    duration = Math.max(duration, timeline.frames[timeline.getFrameCount() - 1]);
+                } else if (timelineName == "color") {
+                    var timeline: spine.Animation.ColorTimeline = new spine.Animation.ColorTimeline(timelineMap.size);
+                    timeline.slotIndex = slot.index;
+                    var frameIndex: Int = 0;
+                    var valueMap: spine.support.utils.JsonValue = timelineMap.child;
+                    while (valueMap != null) {
+                        var color: spine.support.graphics.Color = spine.support.graphics.Color.valueOf(valueMap.getString("color", null));
+                        timeline.setFrame(frameIndex, valueMap.getFloat("time"), color.r, color.g, color.b, color.a);
+                        this.readCurve(valueMap, timeline, frameIndex);
+                        frameIndex++;
+                        valueMap = valueMap.next;
+                    }
+                    timelines.push(timeline);
+                    duration = Math.max(duration, timeline.frames[(timeline.getFrameCount() - 1) * 5]);
+                } else if (timelineName == "twoColor") {
+                    var timeline: spine.Animation.TwoColorTimeline = new spine.Animation.TwoColorTimeline(timelineMap.size);
+                    timeline.slotIndex = slot.index;
+                    var frameIndex: Int = 0;
+                    var valueMap: spine.support.utils.JsonValue = timelineMap.child;
+                    while (valueMap != null) {
+                        var light: spine.support.graphics.Color = spine.support.graphics.Color.valueOf(valueMap.getString("light", null));
+                        var dark: spine.support.graphics.Color = spine.support.graphics.Color.valueOf(valueMap.getString("dark", null));
+                        timeline.setFrame(frameIndex, valueMap.getFloat("time"), light.r, light.g, light.b, light.a, dark.r, dark.g, dark.b);
+                        this.readCurve(valueMap, timeline, frameIndex);
+                        frameIndex++;
+                        valueMap = valueMap.next;
+                    }
+                    timelines.push(timeline);
+                    duration = Math.max(duration, timeline.frames[(timeline.getFrameCount() - 1) * 8]);
+                } else {
+                    throw new spine.support.error.RuntimeException("Invalid timeline type for a slot: " + timelineName + " (" + slotMap.name + ")");
+                }
+                timelineMap = timelineMap.next;
+            }
+            slotMap = slotMap.next;
+        }
+        var boneMap: spine.support.utils.JsonValue = map.getChild("bones");
+        while (boneMap != null) {
+            var bone: spine.BoneData = skeletonData.findBone(boneMap.name);
+            if (bone == null) {
+                throw new spine.support.utils.SerializationException("Bone not found: " + boneMap.name, null);
+            }
+            var timelineMap: spine.support.utils.JsonValue = boneMap.child;
+            while (timelineMap != null) {
+                var timelineName: String = timelineMap.name;
+                if (timelineName == "rotate") {
+                    var timeline: spine.Animation.RotateTimeline = new spine.Animation.RotateTimeline(timelineMap.size);
+                    timeline.boneIndex = bone.index;
+                    var frameIndex: Int = 0;
+                    var valueMap: spine.support.utils.JsonValue = timelineMap.child;
+                    while (valueMap != null) {
+                        timeline.setFrame(frameIndex, valueMap.getFloat("time"), valueMap.getFloat("angle"));
+                        this.readCurve(valueMap, timeline, frameIndex);
+                        frameIndex++;
+                        valueMap = valueMap.next;
+                    }
+                    timelines.push(timeline);
+                    duration = Math.max(duration, timeline.frames[(timeline.getFrameCount() - 1) * 2]);
+                } else if (timelineName == "translate" || timelineName == "scale" || timelineName == "shear") {
+                    var timeline: spine.Animation.TranslateTimeline = null;
+                    var timelineScale: Float = 1;
+                    if (timelineName == "scale") {
+                        timeline = new spine.Animation.ScaleTimeline(timelineMap.size);
+                    } else if (timelineName == "shear") {
+                        timeline = new spine.Animation.ShearTimeline(timelineMap.size);
+                    } else {
+                        timeline = new spine.Animation.TranslateTimeline(timelineMap.size);
+                        timelineScale = scale;
+                    }
+                    timeline.boneIndex = bone.index;
+                    var frameIndex: Int = 0;
+                    var valueMap: spine.support.utils.JsonValue = timelineMap.child;
+                    while (valueMap != null) {
+                        var x: Float = valueMap.getFloat("x", 0);
+                        var y: Float = valueMap.getFloat("y", 0);
+                        timeline.setFrame(frameIndex, valueMap.getFloat("time"), x * timelineScale, y * timelineScale);
+                        this.readCurve(valueMap, timeline, frameIndex);
+                        frameIndex++;
+                        valueMap = valueMap.next;
+                    }
+                    timelines.push(timeline);
+                    duration = Math.max(duration, timeline.frames[(timeline.getFrameCount() - 1) * 3]);
+                } else {
+                    throw new spine.support.error.RuntimeException("Invalid timeline type for a bone: " + timelineName + " (" + boneMap.name + ")");
+                }
+                timelineMap = timelineMap.next;
+            }
+            boneMap = boneMap.next;
+        }
+        var constraintMap: spine.support.utils.JsonValue = map.getChild("ik");
+        while (constraintMap != null) {
+            var constraint: spine.IkConstraintData = skeletonData.findIkConstraint(constraintMap.name);
+            var timeline: spine.Animation.IkConstraintTimeline = new spine.Animation.IkConstraintTimeline(constraintMap.size);
+            timeline.ikConstraintIndex = skeletonData.ikConstraints.indexOf(constraint);
+            var frameIndex: Int = 0;
+            var valueMap: spine.support.utils.JsonValue = constraintMap.child;
+            while (valueMap != null) {
+                timeline.setFrame(frameIndex, valueMap.getFloat("time"), valueMap.getFloat("mix", 1), valueMap.getBoolean("bendPositive", true) ? 1 : -1);
+                this.readCurve(valueMap, timeline, frameIndex);
+                frameIndex++;
+                valueMap = valueMap.next;
+            }
+            timelines.push(timeline);
+            duration = Math.max(duration, timeline.frames[(timeline.getFrameCount() - 1) * 3]);
+            constraintMap = constraintMap.next;
+        }
+        var constraintMap: spine.support.utils.JsonValue = map.getChild("transform");
+        while (constraintMap != null) {
+            var constraint: spine.TransformConstraintData = skeletonData.findTransformConstraint(constraintMap.name);
+            var timeline: spine.Animation.TransformConstraintTimeline = new spine.Animation.TransformConstraintTimeline(constraintMap.size);
+            timeline.transformConstraintIndex = skeletonData.transformConstraints.indexOf(constraint);
+            var frameIndex: Int = 0;
+            var valueMap: spine.support.utils.JsonValue = constraintMap.child;
+            while (valueMap != null) {
+                timeline.setFrame(frameIndex, valueMap.getFloat("time"), valueMap.getFloat("rotateMix", 1), valueMap.getFloat("translateMix", 1), valueMap.getFloat("scaleMix", 1), valueMap.getFloat("shearMix", 1));
+                this.readCurve(valueMap, timeline, frameIndex);
+                frameIndex++;
+                valueMap = valueMap.next;
+            }
+            timelines.push(timeline);
+            duration = Math.max(duration, timeline.frames[(timeline.getFrameCount() - 1) * 5]);
+            constraintMap = constraintMap.next;
+        }
+        var constraintMap: spine.support.utils.JsonValue = map.getChild("paths");
+        while (constraintMap != null) {
+            var data: spine.PathConstraintData = skeletonData.findPathConstraint(constraintMap.name);
+            if (data == null) {
+                throw new spine.support.utils.SerializationException("Path constraint not found: " + constraintMap.name, null);
+            }
+            var index: Int = skeletonData.pathConstraints.indexOf(data);
+            var timelineMap: spine.support.utils.JsonValue = constraintMap.child;
+            while (timelineMap != null) {
+                var timelineName: String = timelineMap.name;
+                if (timelineName == "position" || timelineName == "spacing") {
+                    var timeline: spine.Animation.PathConstraintPositionTimeline = null;
+                    var timelineScale: Float = 1;
+                    if (timelineName == "spacing") {
+                        timeline = new spine.Animation.PathConstraintSpacingTimeline(timelineMap.size);
+                        if (data.spacingMode == spine.PathConstraintData.SpacingMode.length || data.spacingMode == spine.PathConstraintData.SpacingMode.fixed) {
+                            timelineScale = scale;
+                        }
+                    } else {
+                        timeline = new spine.Animation.PathConstraintPositionTimeline(timelineMap.size);
+                        if (data.positionMode == spine.PathConstraintData.PositionMode.fixed) {
+                            timelineScale = scale;
+                        }
+                    }
+                    timeline.pathConstraintIndex = index;
+                    var frameIndex: Int = 0;
+                    var valueMap: spine.support.utils.JsonValue = timelineMap.child;
+                    while (valueMap != null) {
+                        timeline.setFrame(frameIndex, valueMap.getFloat("time"), valueMap.getFloat(timelineName, 0) * timelineScale);
+                        this.readCurve(valueMap, timeline, frameIndex);
+                        frameIndex++;
+                        valueMap = valueMap.next;
+                    }
+                    timelines.push(timeline);
+                    duration = Math.max(duration, timeline.frames[(timeline.getFrameCount() - 1) * 2]);
+                } else if (timelineName == "mix") {
+                    var timeline: spine.Animation.PathConstraintMixTimeline = new spine.Animation.PathConstraintMixTimeline(timelineMap.size);
+                    timeline.pathConstraintIndex = index;
+                    var frameIndex: Int = 0;
+                    var valueMap: spine.support.utils.JsonValue = timelineMap.child;
+                    while (valueMap != null) {
+                        timeline.setFrame(frameIndex, valueMap.getFloat("time"), valueMap.getFloat("rotateMix", 1), valueMap.getFloat("translateMix", 1));
+                        this.readCurve(valueMap, timeline, frameIndex);
+                        frameIndex++;
+                        valueMap = valueMap.next;
+                    }
+                    timelines.push(timeline);
+                    duration = Math.max(duration, timeline.frames[(timeline.getFrameCount() - 1) * 3]);
+                }
+                timelineMap = timelineMap.next;
+            }
+            constraintMap = constraintMap.next;
+        }
+        var deformMap: spine.support.utils.JsonValue = map.getChild("deform");
+        while (deformMap != null) {
+            var skin: spine.Skin = skeletonData.findSkin(deformMap.name);
+            if (skin == null) {
+                throw new spine.support.utils.SerializationException("Skin not found: " + deformMap.name, null);
+            }
+            var slotMap: spine.support.utils.JsonValue = deformMap.child;
+            while (slotMap != null) {
+                var slot: spine.SlotData = skeletonData.findSlot(slotMap.name);
+                if (slot == null) {
+                    throw new spine.support.utils.SerializationException("Slot not found: " + slotMap.name, null);
+                }
+                var timelineMap: spine.support.utils.JsonValue = slotMap.child;
+                while (timelineMap != null) {
+                    var attachment: spine.attachments.VertexAttachment = cast(skin.getAttachment(slot.index, timelineMap.name), spine.attachments.VertexAttachment);
+                    if (attachment == null) {
+                        throw new spine.support.utils.SerializationException("Deform attachment not found: " + timelineMap.name, null);
+                    }
+                    var weighted: Bool = attachment.bones != null;
+                    var vertices: Array<Float> = attachment.vertices;
+                    var deformLength: Int = weighted ? Std.int(vertices.length / 3 * 2) : vertices.length;
+                    var timeline: spine.Animation.DeformTimeline = new spine.Animation.DeformTimeline(timelineMap.size);
+                    timeline.slotIndex = slot.index;
+                    timeline.attachment = attachment;
+                    var frameIndex: Int = 0;
+                    var valueMap: spine.support.utils.JsonValue = timelineMap.child;
+                    while (valueMap != null) {
+                        var deform: Array<Float> = null;
+                        var verticesValue: spine.support.utils.JsonValue = valueMap.get("vertices");
+                        if (verticesValue == null) {
+                            deform = weighted ? spine.support.utils.Array.createFloatArray(deformLength) : vertices;
+                        } else {
+                            deform = spine.support.utils.Array.createFloatArray(deformLength);
+                            var start: Int = valueMap.getInt("offset", 0);
+                            spine.support.utils.Array.copy(verticesValue.asFloatArray(), 0, deform, start, verticesValue.size);
+                            if (scale != 1) {
+                                var i: Int = start;
+                                var n: Int = i + verticesValue.size;
+                                while (i < n) {
+                                    deform[i] *= scale;
+                                    i++;
+                                }
+                            }
+                            if (!weighted) {
+                                var i: Int = 0;
+                                while (i < deformLength) {
+                                    deform[i] += vertices[i];
+                                    i++;
+                                }
+                            }
+                        }
+                        timeline.setFrame(frameIndex, valueMap.getFloat("time"), deform);
+                        this.readCurve(valueMap, timeline, frameIndex);
+                        frameIndex++;
+                        valueMap = valueMap.next;
+                    }
+                    timelines.push(timeline);
+                    duration = Math.max(duration, timeline.frames[timeline.getFrameCount() - 1]);
+                    timelineMap = timelineMap.next;
+                }
+                slotMap = slotMap.next;
+            }
+            deformMap = deformMap.next;
+        }
+        var drawOrdersMap: spine.support.utils.JsonValue = map.get("drawOrder");
+        if (drawOrdersMap == null) {
+            drawOrdersMap = map.get("draworder");
+        }
+        if (drawOrdersMap != null) {
+            var timeline: spine.Animation.DrawOrderTimeline = new spine.Animation.DrawOrderTimeline(drawOrdersMap.size);
+            var slotCount: Int = skeletonData.slots.length;
+            var frameIndex: Int = 0;
+            var drawOrderMap: spine.support.utils.JsonValue = drawOrdersMap.child;
+            while (drawOrderMap != null) {
+                var drawOrder: Array<Int> = null;
+                var offsets: spine.support.utils.JsonValue = drawOrderMap.get("offsets");
+                if (offsets != null) {
+                    drawOrder = spine.support.utils.Array.createIntArray(slotCount);
+                    var i: Int = slotCount - 1;
+                    while (i >= 0) {
+                        drawOrder[i] = -1;
+                        i--;
+                    }
+                    var unchanged: Array<Int> = spine.support.utils.Array.createIntArray(slotCount - offsets.size);
+                    var originalIndex: Int = 0;
+                    var unchangedIndex: Int = 0;
+                    var offsetMap: spine.support.utils.JsonValue = offsets.child;
+                    while (offsetMap != null) {
+                        var slot: spine.SlotData = skeletonData.findSlot(offsetMap.getString("slot", null));
+                        if (slot == null) {
+                            throw new spine.support.utils.SerializationException("Slot not found: " + offsetMap.getString("slot", null), null);
+                        }
+                        while (originalIndex != slot.index) {
+                            unchanged[unchangedIndex++] = originalIndex++;
+                        }
+                        drawOrder[originalIndex + offsetMap.getInt("offset")] = originalIndex++;
+                        offsetMap = offsetMap.next;
+                    }
+                    while (originalIndex < slotCount) {
+                        unchanged[unchangedIndex++] = originalIndex++;
+                    }
+                    var i: Int = slotCount - 1;
+                    while (i >= 0) {
+                        if (drawOrder[i] == -1) {
+                            drawOrder[i] = unchanged[--unchangedIndex];
+                        }
+                        i--;
+                    }
+                }
+                timeline.setFrame(frameIndex++, drawOrderMap.getFloat("time"), drawOrder);
+                drawOrderMap = drawOrderMap.next;
+            }
+            timelines.push(timeline);
+            duration = Math.max(duration, timeline.frames[timeline.getFrameCount() - 1]);
+        }
+        var eventsMap: spine.support.utils.JsonValue = map.get("events");
+        if (eventsMap != null) {
+            var timeline: spine.Animation.EventTimeline = new spine.Animation.EventTimeline(eventsMap.size);
+            var frameIndex: Int = 0;
+            var eventMap: spine.support.utils.JsonValue = eventsMap.child;
+            while (eventMap != null) {
+                var eventData: spine.EventData = skeletonData.findEvent(eventMap.getString("name", null));
+                if (eventData == null) {
+                    throw new spine.support.utils.SerializationException("Event not found: " + eventMap.getString("name", null), null);
+                }
+                var event: spine.Event = new spine.Event(eventMap.getFloat("time"), eventData);
+                event.intValue = eventMap.getInt("int", eventData.intValue);
+                event.floatValue = eventMap.getFloat("float", eventData.floatValue);
+                event.stringValue = eventMap.getString("string", eventData.stringValue);
+                timeline.setFrame(frameIndex++, event);
+                eventMap = eventMap.next;
+            }
+            timelines.push(timeline);
+            duration = Math.max(duration, timeline.frames[timeline.getFrameCount() - 1]);
+        }
+        skeletonData.animations.push(new spine.Animation(name, timelines, duration));
+    }
+
+    extern public inline function readCurve(map: spine.support.utils.JsonValue, timeline: spine.Animation.CurveTimeline, frameIndex: Int): Void {
+        var curve: spine.support.utils.JsonValue = map.get("curve");
+        if (curve == null) {
+            return;
+        }
+        if (curve.isString() && curve.asString() == "stepped") {
+            timeline.setStepped(frameIndex);
+        } else if (curve.isArray()) {
+            timeline.setCurve(frameIndex, curve.getFloat(0), curve.getFloat(1), curve.getFloat(2), curve.getFloat(3));
+        } else {
+            var cx1: Float = curve.asFloat();
+            var cy1: Float = map.getFloat("c2", 0);
+            var cx2: Float = map.getFloat("c3", 1);
+            var cy2: Float = map.getFloat("c4", 1);
+            timeline.setCurve(frameIndex, cx1, cy1, cx2, cy2);
+        }
     }
 }
 

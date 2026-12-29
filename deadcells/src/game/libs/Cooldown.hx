@@ -130,6 +130,26 @@ import cine.EDBR_Maria;
         }
     }
 
+    extern public inline function _hasSetF(k: Int, frames: Float, onlyIfLonger: Bool): Bool {
+        if (this.fastCheck.exists(k)) {
+            return true;
+        }
+        this._setCd(k, frames, onlyIfLonger, null);
+        return false;
+    }
+
+    extern public inline function _unsetK(k: Int): Void {
+        for (cd in this.cdList) {
+            if (cd.k == k) {
+                this.cdList.remove(cd);
+                cd.frames = 0.0;
+                cd.cb = null;
+                this.fastCheck.remove(cd.k);
+                break;
+            }
+        }
+    }
+
     public function _getCdObject(k: Int): CdInst {
         for (cd in this.cdList) {
             if (cd.k == k) {

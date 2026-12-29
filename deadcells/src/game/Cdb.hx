@@ -2,6 +2,68 @@
 class Cdb {
     public static var NO_RANDOM: Bool = false;
 
+    extern public static inline function rollRange(range: Array<Float>, ?rng: libs.Rand): Float {
+        var rangeRng: libs.Rand = rng;
+        return if (range.length == 1) {
+            if (Cdb.NO_RANDOM) {
+                range[0];
+            } else {
+                var rolled: Float = range[0] * (rangeRng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rangeRng.rand() * 0.20000000000000007);
+                Type.typeof(range[0]) == Type.ValueType.TInt ? libs.MLib.round(rolled) : rolled;
+            }
+        } else if (rangeRng == null) {
+            var low: Float = range[0];
+            var high: Float = range[1];
+            low + Math.random() * (high - low);
+        } else {
+            var base: Float = range[0];
+            base + rangeRng.rand() * (range[1] - base);
+        };
+    }
+
+    extern public static inline function rollTier(range: Array<Float>, ?rng: libs.Rand, deterministic: Bool = false): Float {
+        var rangeRng: libs.Rand = rng;
+        return if (range.length == 1) {
+            if (deterministic || Cdb.NO_RANDOM) {
+                range[0];
+            } else {
+                var rolled: Float = range[0] * (rangeRng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rangeRng.rand() * 0.20000000000000007);
+                Type.typeof(range[0]) == Type.ValueType.TInt ? libs.MLib.round(rolled) : rolled;
+            }
+        } else if (deterministic) {
+            (range[0] + range[1]) * 0.5;
+        } else if (rangeRng == null) {
+            var low: Float = range[0];
+            var high: Float = range[1];
+            low + Math.random() * (high - low);
+        } else {
+            var base: Float = range[0];
+            base + rangeRng.rand() * (range[1] - base);
+        };
+    }
+
+    extern public static inline function toFloat(value: Dynamic, ?rng: libs.Rand, deterministic: Bool = false): Float {
+        var tierRng: libs.Rand = rng;
+        var tierDet: Bool = deterministic;
+        return if (value == null) {
+            0.0;
+        } else {
+            switch (Type.typeof(value)) {
+                case TInt, TFloat:
+                    cast(value, Float);
+                case TBool:
+                    cast(value, Bool) == true ? 1.0 : 0.0;
+                case TClass(Array):
+                    var arr: Array<Float> = cast value;
+                    Cdb.rollTier(arr, tierRng, tierDet);
+                case TClass(String):
+                    cast(Std.parseInt("0x" + (value == null ? null : Std.string(value)).substr(1, 999)), Int);
+                default:
+                    0.0;
+            }
+        };
+    }
+
     public static function getGUIColor(k: String): Int {
         var v: Null<Int> = (cast Data.gui.byId.get(k) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).color;
         if (v == null) {

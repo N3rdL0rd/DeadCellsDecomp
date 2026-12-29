@@ -2589,6 +2589,18 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         return this.baseWeight;
     }
 
+    extern public inline function getFootX(): Float {
+        return (this.cx + this.xr) * 24.0;
+    }
+
+    extern public inline function getFootY(): Float {
+        return (this.cy + this.yr) * 24.0;
+    }
+
+    extern public inline function getCenterY(): Float {
+        return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+    }
+
     public function isAlive(): Bool {
         if (this.life > 0) {
             return !this.destroyed;
@@ -2858,6 +2870,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function isBehind(e: Entity): Bool {
         var var3: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
         return var3 == e.dir;
+    }
+
+    extern public inline function isOnGround(): Bool {
+        return if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            if (!((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0))
+                !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && (this._level == null ? null : this._level.map).isSlope(this.cx, this.cy);
+            else true;
+        } else false;
     }
 
     public function distToGroundCase(): Float {

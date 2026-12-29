@@ -39,3 +39,24 @@ class BoneData {
         this.parent = parent;
     }
 }
+
+@:enum abstract TransformMode(Int) from Int to Int {
+    var normal = 0;
+    var onlyTranslation = 1;
+    var noRotationOrReflection = 2;
+    var noScale = 3;
+    var noScaleOrReflection = 4;
+}
+
+extern class TransformMode_enum {
+    public static inline function valueOf(value: String): TransformMode {
+        return switch (value) {
+            case "normal": TransformMode.normal;
+            case "onlyTranslation": TransformMode.onlyTranslation;
+            case "noRotationOrReflection": TransformMode.noRotationOrReflection;
+            case "noScale": TransformMode.noScale;
+            case "noScaleOrReflection": TransformMode.noScaleOrReflection;
+            default: TransformMode.normal;
+        }
+    }
+}

@@ -28,6 +28,40 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
     @:extern public var animAllocated: Bool;
     public var anim(get, never): AnimManager;
 
+    extern public inline function syncTile(): Void {
+        var offset: h2d.col.IPoint;
+        if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
+            var frameData: FrameData = this.frameData;
+            this.rawTile.setPosition(frameData.x, frameData.y);
+            this.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX: Float = frameData.realX;
+            var realY: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            offset = new h2d.col.IPoint();
+            if (this.pivot.isUsingCoord()) {
+                offset.x = -Std.int(this.pivot.coordX + realX);
+                offset.y = -Std.int(this.pivot.coordY + realY);
+            } else if (this.pivot.isUsingFactor()) {
+                offset.x = -Std.int(realWid * this.pivot.centerFactorX + realX);
+                offset.y = -Std.int(realHei * this.pivot.centerFactorY + realY);
+            }
+        } else {
+            var rawTileWidth: Float = this.rawTile.width;
+            var rawTileHeight: Float = this.rawTile.height;
+            offset = new h2d.col.IPoint();
+            if (this.pivot.isUsingCoord()) {
+                offset.x = -Std.int(this.pivot.coordX);
+                offset.y = -Std.int(this.pivot.coordY);
+            } else if (this.pivot.isUsingFactor()) {
+                offset.x = -Std.int(rawTileWidth * this.pivot.centerFactorX);
+                offset.y = -Std.int(rawTileHeight * this.pivot.centerFactorY);
+            }
+        }
+        this.rawTile.dx = offset.x;
+        this.rawTile.dy = offset.y;
+    }
+
     public function new(l: SpriteLib, g: String, f: Int = 0, parent: h2d.Object<Dynamic> = null) {
         super(parent);
         this.destroyed = false;

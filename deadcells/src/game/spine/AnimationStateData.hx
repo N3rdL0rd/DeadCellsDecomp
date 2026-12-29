@@ -16,6 +16,31 @@ class AnimationStateData {
         }
         this.skeletonData = skeletonData;
     }
+
+    extern public inline function getMix(from: spine.Animation, to: spine.Animation): Float {
+        if (from == null) {
+            throw new spine.support.error.IllegalArgumentException("from cannot be null.");
+        }
+        if (to == null) {
+            throw new spine.support.error.IllegalArgumentException("to cannot be null.");
+        }
+        this.tempAnimationStateDataKey.a1 = from;
+        this.tempAnimationStateDataKey.a2 = to;
+        var key: spine.AnimationStateData.AnimationStateDataKey = this.tempAnimationStateDataKey;
+        var defaultValue: Float = this.defaultMix;
+        var entries: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast this.animationToMixTime.get(key.getHashCode());
+        var mix: Float = defaultValue;
+        if (entries != null) {
+            for (i in 0...entries.length) {
+                var entry: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey> = entries[i];
+                if ((entry.key : spine.AnimationStateData.AnimationStateDataKey).equals(key)) {
+                    mix = cast(entry.value, Float);
+                    break;
+                }
+            }
+        }
+        return mix;
+    }
 }
 
 class AnimationStateDataKey {

@@ -31,6 +31,108 @@ class AnimationState {
         this.data = data;
     }
 
+    extern public inline function setAnimationByName(trackIndex: Int, animationName: String, loop: Bool): spine.AnimationState.TrackEntry {
+        var animation: spine.Animation = this.data.skeletonData.findAnimation(animationName);
+        if (animation == null) {
+            throw new spine.support.error.IllegalArgumentException("Animation not found: " + animationName);
+        }
+        return this.setAnimation(trackIndex, animation, loop);
+    }
+
+    extern public inline function setAnimation(trackIndex: Int, animation: spine.Animation, loop: Bool): spine.AnimationState.TrackEntry {
+        if (animation == null) {
+            throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
+        }
+        var interrupt: Bool = true;
+        var current: spine.AnimationState.TrackEntry = this.expandToIndex(trackIndex);
+        if (current != null) {
+            if (current.nextTrackLast == -1.0) {
+                this.tracks[trackIndex] = current.mixingFrom;
+                this.queue.interrupt(current);
+                this.queue.end(current);
+                this.disposeNext(current);
+                current = current.mixingFrom;
+                interrupt = false;
+            } else {
+                this.disposeNext(current);
+            }
+        }
+        var entry: spine.AnimationState.TrackEntry = this.trackEntry(trackIndex, animation, loop, current);
+        this.setCurrent(trackIndex, entry, interrupt);
+        this.queue.drain();
+        return entry;
+    }
+
+    extern public inline function expandToIndex(index: Int): spine.AnimationState.TrackEntry {
+        if (index < this.tracks.length) {
+            return this.tracks[index];
+        }
+        var tracks: Array<spine.AnimationState.TrackEntry> = cast this.tracks;
+        var newSize: Int = index + 1;
+        var length: Int = tracks.length;
+        if (newSize < length) {
+            tracks.splice(newSize, newSize - length);
+        } else {
+            if (length < newSize) {
+                tracks[newSize - 1] = null;
+            }
+        }
+        return null;
+    }
+
+    extern public inline function trackEntry(trackIndex: Int, animation: spine.Animation, loop: Bool, last: spine.AnimationState.TrackEntry): spine.AnimationState.TrackEntry {
+        var entry: spine.AnimationState.TrackEntry = this.trackEntryPool.obtain();
+        entry.trackIndex = trackIndex;
+        entry.animation = animation;
+        entry.loop = loop;
+        entry.eventThreshold = 0.0;
+        entry.attachmentThreshold = 0.0;
+        entry.drawOrderThreshold = 0.0;
+        entry.animationStart = 0.0;
+        entry.animationEnd = animation.getDuration();
+        entry.animationLast = -1.0;
+        entry.nextAnimationLast = -1.0;
+        entry.delay = 0.0;
+        entry.trackTime = 0.0;
+        entry.trackLast = -1.0;
+        entry.nextTrackLast = -1.0;
+        entry.trackEnd = 999999999.0;
+        entry.timeScale = 1.0;
+        entry.alpha = 1.0;
+        entry.interruptAlpha = 1.0;
+        entry.mixTime = 0.0;
+        entry.mixDuration = (last == null ? 0.0 : this.data.getMix(last.animation, animation));
+        return entry;
+    }
+
+    extern public inline function disposeNext(entry: spine.AnimationState.TrackEntry): Void {
+        var next: spine.AnimationState.TrackEntry = entry.next;
+        while (next != null) {
+            this.queue.dispose(next);
+            next = next.next;
+        }
+        entry.next = null;
+    }
+
+    extern public inline function setCurrent(index: Int, current: spine.AnimationState.TrackEntry, interrupt: Bool): Void {
+        var from: spine.AnimationState.TrackEntry = this.expandToIndex(index);
+        this.tracks[index] = current;
+        if (from != null) {
+            if (interrupt) {
+                this.queue.interrupt(from);
+            }
+            current.mixingFrom = from;
+            current.mixTime = 0.0;
+            if (from.mixingFrom != null && from.mixDuration > 0.0) {
+                var mix: Float = from.mixTime / from.mixDuration;
+                current.interruptAlpha *= Std.int(Math.min(1.0, Std.int(mix)));
+            }
+            var rotation: Array<Float> = from.timelinesRotation;
+            (cast rotation.splice(0, rotation.length) : Array<Float>);
+        }
+        this.queue.start(current);
+    }
+
     public function updateMixingFrom(to: spine.AnimationState.TrackEntry, delta: Float): Bool {
         var from: spine.AnimationState.TrackEntry = to.mixingFrom;
         if (from == null) {
@@ -1020,6 +1122,135 @@ class EventQueue {
     public function new() {
         this.drainDisabled = false;
         this.objects = [];
+    }
+
+    extern public inline function start(entry: spine.AnimationState.TrackEntry): Void {
+        this.objects.push(0);
+        this.objects.push(entry);
+        this.AnimationState_this.animationsChanged = true;
+    }
+
+    extern public inline function interrupt(entry: spine.AnimationState.TrackEntry): Void {
+        this.objects.push(1);
+        this.objects.push(entry);
+    }
+
+    extern public inline function end(entry: spine.AnimationState.TrackEntry): Void {
+        this.objects.push(2);
+        this.objects.push(entry);
+        this.AnimationState_this.animationsChanged = true;
+    }
+
+    extern public inline function dispose(entry: spine.AnimationState.TrackEntry): Void {
+        this.objects.push(3);
+        this.objects.push(entry);
+    }
+
+    extern public inline function complete(entry: spine.AnimationState.TrackEntry): Void {
+        this.objects.push(4);
+        this.objects.push(entry);
+    }
+
+    extern public inline function event(entry: spine.AnimationState.TrackEntry, event: spine.Event): Void {
+        this.objects.push(5);
+        this.objects.push(entry);
+        this.objects.push(event);
+    }
+
+    extern public inline function clear(): Void {
+        var queued: Array<Dynamic> = this.objects;
+        queued.splice(0, queued.length);
+    }
+
+    extern public inline function drain(): Void {
+        if (!this.drainDisabled) {
+            this.drainDisabled = true;
+            var objects: Array<Dynamic> = this.objects;
+            var listeners: Array<spine.AnimationStateListener> = this.AnimationState_this.listeners;
+            var i: Int = 0;
+            while (i < objects.length) {
+                var type: Int = cast(objects[i], Int);
+                var entry: spine.AnimationState.TrackEntry = objects[i + 1];
+                while (true) {
+                    if (type == 0) {
+                        if (entry.listener != null) {
+                            entry.listener.start(entry);
+                        }
+                        var ii: Int = 0;
+                        while (ii < listeners.length) {
+                            listeners[ii].start(entry);
+                            ii++;
+                        }
+                        break;
+                    } else if (type == 1) {
+                        if (entry.listener != null) {
+                            entry.listener.interrupt(entry);
+                        }
+                        var ii: Int = 0;
+                        while (ii < listeners.length) {
+                            listeners[ii].interrupt(entry);
+                            ii++;
+                        }
+                        break;
+                    } else if (type == 2) {
+                        if (entry.listener != null) {
+                            entry.listener.end(entry);
+                        }
+                        var ii: Int = 0;
+                        while (ii < listeners.length) {
+                            listeners[ii].end(entry);
+                            ii++;
+                        }
+                        if (entry.listener != null) {
+                            entry.listener.dispose(entry);
+                        }
+                        var jj: Int = 0;
+                        while (jj < listeners.length) {
+                            listeners[jj].dispose(entry);
+                            jj++;
+                        }
+                        this.AnimationState_this.trackEntryPool.free(entry);
+                        break;
+                    } else if (type == 3) {
+                        if (entry.listener != null) {
+                            entry.listener.dispose(entry);
+                        }
+                        var ii: Int = 0;
+                        while (ii < listeners.length) {
+                            listeners[ii].dispose(entry);
+                            ii++;
+                        }
+                        this.AnimationState_this.trackEntryPool.free(entry);
+                        break;
+                    } else if (type == 4) {
+                        if (entry.listener != null) {
+                            entry.listener.complete(entry);
+                        }
+                        var ii: Int = 0;
+                        while (ii < listeners.length) {
+                            listeners[ii].complete(entry);
+                            ii++;
+                        }
+                        break;
+                    } else if (type == 5) {
+                        var event: spine.Event = objects[i++ + 2];
+                        if (entry.listener != null) {
+                            entry.listener.event(entry, event);
+                        }
+                        var ii: Int = 0;
+                        while (ii < listeners.length) {
+                            listeners[ii].event(entry, event);
+                            ii++;
+                        }
+                        break;
+                    }
+                    break;
+                }
+                i += 2;
+            }
+            this.clear();
+            this.drainDisabled = false;
+        }
     }
 }
 

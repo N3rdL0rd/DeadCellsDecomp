@@ -25,4 +25,11 @@ class Color {
         var a: Float = (hex.length != 8 ? 255.0 : cast(Std.parseInt("0x" + hex.substring(6, 8)), Int));
         return new spine.support.graphics.Color(r / 255.0, g / 255.0, b / 255.0, a / 255.0);
     }
+
+    extern public inline function set(color: spine.support.graphics.Color): Void {
+        this.r = color.r;
+        this.g = color.g;
+        this.b = color.b;
+        this.a = color.a;
+    }
 }

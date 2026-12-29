@@ -21,6 +21,13 @@ class SpritePivot {
         return !isUndefined && !usingFactor;
     }
 
+    extern public inline function setCenterRatio(xr: Float, yr: Float): Void {
+        centerFactorX = xr;
+        centerFactorY = yr;
+        usingFactor = true;
+        isUndefined = false;
+    }
+
     public function copyFrom(from: libs.heaps.slib.SpritePivot): Void {
         if (!from.isUndefined && !from.usingFactor) {
             this.coordX = from.coordX;

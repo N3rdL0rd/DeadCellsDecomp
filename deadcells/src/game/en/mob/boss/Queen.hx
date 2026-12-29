@@ -6262,53 +6262,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function detectedUrgentThreat(): Bool {
         var var19: tool.Area;
-        var findChargingWeapon2: tool.Cooldown.Weapon;
         var var77: tool.Area;
-        var var25: Float;
-        var relativeTo2: Entity;
-        var var114: Float;
-        var relativeTo3: Entity;
-        var var30: Bool;
-        var var145: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var32: Bool;
-        var var205: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
         var var83: Bool;
-        var var267: Float;
-        var relativeTo8: Entity;
-        var var293: Float;
-        var relativeTo9: Entity;
-        var var318: Bool;
-        var var320: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var373: Bool;
-        var var375: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var24: Float;
-        var relativeTo14: Entity;
-        var var448: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var490: Float;
-        var var500: Float;
-        var var528: Float;
-        var relativeTo17: Entity;
-        var var558: Float;
-        var relativeTo18: Entity;
-        var var586: Bool;
-        var var589: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var644: Bool;
-        var var647: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
-        var grenadeDx: Float;
         var var753: Bool;
         if (this.get_isInTutorialPhase()) {
             return false;
@@ -6319,7 +6274,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 return false;
             }
         }
-        if (cast(this.parrySkillInf.props.count, Int) < this.attackReceivedMemory.melee && this._level.game.hero.weaponsManager.hasChargingWeapon() && this._level.game.hero.weaponsManager.findChargingWeapon().item.isGroup(4) && this._level.game.hero.weaponsManager.findChargingWeapon().isPlayingAttackAnim() && this.parrySkill.isReady()) {
+        if (!(this.attackReceivedMemory.melee > cast(this.parrySkillInf.props.count, Int) && this._level.game.hero.weaponsManager.hasChargingWeapon() && this._level.game.hero.weaponsManager.findChargingWeapon().item.isGroup(4) && this._level.game.hero.weaponsManager.findChargingWeapon().isPlayingAttackAnim() && this.parrySkill.isReady())) {
+            var83 = false;
+        } else {
             var findChargingWeapon3: tool.Cooldown.Weapon = this._level.game.hero.weaponsManager.findChargingWeapon();
             if (findChargingWeapon3.areas != null) {
                 var19 = findChargingWeapon3.areas[findChargingWeapon3.get_cycle()];
@@ -6327,212 +6284,31 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var19 = null;
             }
             if (var19 != null) {
-                findChargingWeapon2 = this._level.game.hero.weaponsManager.findChargingWeapon();
+                var findChargingWeapon2: tool.Cooldown.Weapon = this._level.game.hero.weaponsManager.findChargingWeapon();
                 if (findChargingWeapon2.areas != null) {
                     var77 = findChargingWeapon2.areas[findChargingWeapon2.get_cycle()];
                 } else {
                     var77 = null;
                 }
-                if (this.life > 0 && !this.destroyed) {
-                    if (this.useRectHitbox) {
-                        if (var77.isCircle) {
-                            if (var77.relativeTo == null) {
-                                var25 = var77.x;
-                            } else {
-                                relativeTo2 = var77.relativeTo;
-                                var25 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + var77.x * var77.relativeTo.dir;
-                            }
-                            if (var25 >= (this.cx + this.xr) * 24.0 - this.radius - var77.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                if (var77.relativeTo == null) {
-                                    var114 = var77.x;
-                                } else {
-                                    relativeTo3 = var77.relativeTo;
-                                    var114 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + var77.x * var77.relativeTo.dir;
-                                }
-                                var30 = var114 < (this.cx + this.xr) * 24.0 + this.radius + var77.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                            } else {
-                                var30 = false;
-                            }
-                            if (var30) {
-                                if (var77.relativeTo == null) {
-                                    var145 = var77.y;
-                                } else {
-                                    if (var77.relativeTo.affects[0].length > 0) {
-                                        relativeTo4 = var77.relativeTo;
-                                        var145 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - var77.relativeTo.hei * 0.5 + var77.y;
-                                    } else {
-                                        relativeTo5 = var77.relativeTo;
-                                        var145 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + var77.y;
-                                    }
-                                }
-                                var32 = var145 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.hei * 0.5 - var77.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                            } else {
-                                var32 = false;
-                            }
-                            if (var32) {
-                                if (var77.relativeTo == null) {
-                                    var205 = var77.y;
-                                } else {
-                                    if (var77.relativeTo.affects[0].length > 0) {
-                                        relativeTo6 = var77.relativeTo;
-                                        var205 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - var77.relativeTo.hei * 0.5 + var77.y;
-                                    } else {
-                                        relativeTo7 = var77.relativeTo;
-                                        var205 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + var77.y;
-                                    }
-                                }
-                                var83 = var205 < (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.hei * 0.5 + var77.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                            } else {
-                                var83 = false;
-                            }
-                        } else {
-                            if (var77.relativeTo == null) {
-                                var267 = var77.x;
-                            } else {
-                                relativeTo8 = var77.relativeTo;
-                                var267 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + var77.x * var77.relativeTo.dir;
-                            }
-                            if (var267 >= (this.cx + this.xr) * 24.0 - this.radius - var77.widPx * 0.5) {
-                                if (var77.relativeTo == null) {
-                                    var293 = var77.x;
-                                } else {
-                                    relativeTo9 = var77.relativeTo;
-                                    var293 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + var77.x * var77.relativeTo.dir;
-                                }
-                                var318 = var293 < (this.cx + this.xr) * 24.0 + this.radius + var77.widPx * 0.5;
-                            } else {
-                                var318 = false;
-                            }
-                            if (var318) {
-                                if (var77.relativeTo == null) {
-                                    var320 = var77.y;
-                                } else {
-                                    if (var77.relativeTo.affects[0].length > 0) {
-                                        relativeTo10 = var77.relativeTo;
-                                        var320 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - var77.relativeTo.hei * 0.5 + var77.y;
-                                    } else {
-                                        relativeTo11 = var77.relativeTo;
-                                        var320 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + var77.y;
-                                    }
-                                }
-                                var373 = var320 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.hei * 0.5 - var77.heiPx * 0.5;
-                            } else {
-                                var373 = false;
-                            }
-                            if (var373) {
-                                if (var77.relativeTo == null) {
-                                    var375 = var77.y;
-                                } else {
-                                    if (var77.relativeTo.affects[0].length > 0) {
-                                        relativeTo12 = var77.relativeTo;
-                                        var375 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - var77.relativeTo.hei * 0.5 + var77.y;
-                                    } else {
-                                        relativeTo13 = var77.relativeTo;
-                                        var375 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + var77.y;
-                                    }
-                                }
-                                var83 = var375 < (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.hei * 0.5 + var77.heiPx * 0.5;
-                            } else {
-                                var83 = false;
-                            }
-                        }
-                    } else {
-                        if (var77.isCircle) {
-                            if (var77.relativeTo == null) {
-                                var24 = var77.x;
-                            } else {
-                                relativeTo14 = var77.relativeTo;
-                                var24 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + var77.x * var77.relativeTo.dir;
-                            }
-                            if (var77.relativeTo == null) {
-                                var448 = var77.y;
-                            } else {
-                                if (var77.relativeTo.affects[0].length > 0) {
-                                    relativeTo15 = var77.relativeTo;
-                                    var448 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - var77.relativeTo.hei * 0.5 + var77.y;
-                                } else {
-                                    relativeTo16 = var77.relativeTo;
-                                    var448 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + var77.y;
-                                }
-                            }
-                            var490 = (this.cx + this.xr) * 24.0;
-                            var500 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                            var83 = (var24 - var490) * (var24 - var490) + (var448 - var500) * (var448 - var500) <= (var77.widPx / 24.0 * 24.0 * 0.5 + this.radius) * (var77.widPx / 24.0 * 24.0 * 0.5 + this.radius);
-                        } else {
-                            if (var77.relativeTo == null) {
-                                var528 = var77.x;
-                            } else {
-                                relativeTo17 = var77.relativeTo;
-                                var528 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + var77.x * var77.relativeTo.dir;
-                            }
-                            if ((this.cx + this.xr) * 24.0 >= var528 - var77.widPx * 0.5 - this.radius * 0.75) {
-                                if (var77.relativeTo == null) {
-                                    var558 = var77.x;
-                                } else {
-                                    relativeTo18 = var77.relativeTo;
-                                    var558 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + var77.x * var77.relativeTo.dir;
-                                }
-                                var586 = (this.cx + this.xr) * 24.0 < var558 + var77.widPx * 0.5 + this.radius * 0.75;
-                            } else {
-                                var586 = false;
-                            }
-                            if (var586) {
-                                if (var77.relativeTo == null) {
-                                    var589 = var77.y;
-                                } else {
-                                    if (var77.relativeTo.affects[0].length > 0) {
-                                        relativeTo19 = var77.relativeTo;
-                                        var589 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - var77.relativeTo.hei * 0.5 + var77.y;
-                                    } else {
-                                        relativeTo20 = var77.relativeTo;
-                                        var589 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + var77.y;
-                                    }
-                                }
-                                var644 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 >= var589 - var77.heiPx * 0.5 - this.radius * 0.75;
-                            } else {
-                                var644 = false;
-                            }
-                            if (var644) {
-                                if (var77.relativeTo == null) {
-                                    var647 = var77.y;
-                                } else {
-                                    if (var77.relativeTo.affects[0].length > 0) {
-                                        relativeTo21 = var77.relativeTo;
-                                        var647 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - var77.relativeTo.hei * 0.5 + var77.y;
-                                    } else {
-                                        relativeTo22 = var77.relativeTo;
-                                        var647 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + var77.y;
-                                    }
-                                }
-                                var83 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 < var647 + var77.heiPx * 0.5 + this.radius * 0.75;
-                            } else {
-                                var83 = false;
-                            }
-                        }
-                    }
-                } else {
-                    var83 = false;
-                }
+                var83 = var77.hits(this);
             } else {
                 var83 = true;
             }
-        } else {
-            var83 = false;
         }
         if (var83) {
             this.interruptSkills();
             this.parrySkill.prepare(null);
             return true;
         }
-        if (this.repelBulletSkill.isReady() && cast(this.repelBulletSkillInf.props.count, Int) < this.attackReceivedMemory.ranged && this.getIncomingEnemyBullets().length > 0) {
+        if (this.repelBulletSkill.isReady() && this.attackReceivedMemory.ranged > cast(this.repelBulletSkillInf.props.count, Int) && this.getIncomingEnemyBullets().length > 0) {
             this.repelBulletSkill.prepare(null);
             return true;
         }
         if (this.attackReceivedMemory.grenade > 1) {
             for (grenade in (cast pr.Level.inlineL41(this._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
                 if (!grenade.isMinorGrenade) {
-                    grenadeDx = grenade.dx;
-                    var753 = (grenadeDx > 0.0 ? 1 : (grenadeDx < 0.0 ? -1 : 0)) == ((this.cx + this.xr) * 24.0 < (grenade.cx + grenade.xr) * 24.0 ? -1 : 1);
+                    var grenadeDx: Float = grenade.dx;
+                    var753 = (grenadeDx > 0.0 ? 1 : (grenadeDx < 0.0 ? -1 : 0)) == ((grenade.cx + grenade.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
                 } else {
                     var753 = false;
                 }

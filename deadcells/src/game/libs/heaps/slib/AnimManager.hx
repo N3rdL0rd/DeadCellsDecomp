@@ -37,6 +37,33 @@ class AnimManager {
         this.spr = spr;
     }
 
+    extern public inline function hasAnim(): Bool {
+        return !this.destroyed && this.stack.length > 0;
+    }
+
+    extern public inline function getCurrentAnim(): AnimInstance {
+        return this.stack[0];
+    }
+
+    extern public inline function getLastAnim(): AnimInstance {
+        return this.stack[this.stack.length - 1];
+    }
+
+    extern public inline function setSpeed(spd: Float): AnimManager {
+        if (this.hasAnim()) {
+            this.getLastAnim().speed = spd;
+        }
+        return this;
+    }
+
+    extern public inline function isPlaying(group: String): Bool {
+        return this.hasAnim() && this.getCurrentAnim().group == group;
+    }
+
+    extern public inline function getAnimId(): String {
+        return this.hasAnim() ? this.getCurrentAnim().group : null;
+    }
+
     public function getDurationF(): Float {
         if (this.destroyed || this.stack.length <= 0) {
             return 0.0;
@@ -838,6 +865,14 @@ class SpriteLib {
         this.children = ([] : Array<SpriteInterface>);
         this.pages = pages;
         this.normalPages = normalPages;
+    }
+
+    extern public inline function exists(k: String, frame: Int = 0): Bool {
+        return k != null && frame >= 0 && this.groups.exists(k) && (this.groups.get(k) : LibGroup).frames.length > frame;
+    }
+
+    extern public inline function getGroup(k: String): LibGroup {
+        return k == null ? this.currentGroup : this.groups.get(k);
     }
 
     public function reloadUsing(l: SpriteLib): Void {

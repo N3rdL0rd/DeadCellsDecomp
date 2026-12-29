@@ -25,4 +25,40 @@ abstract Array(Dynamic) from Dynamic to Dynamic {
         }
     }
 
+
+    extern public static inline function createFloatArray(length: Float): std.Array<Float> {
+        var size: Int = Std.int(length);
+        var empty: std.Array<Float> = [];
+        var array: std.Array<Float> = empty;
+        if (length > 0) {
+            var len: Int = array.length;
+            if (len > size) {
+                array.splice(size, size - len);
+            } else if (len < size) {
+                while (len < size) {
+                    array.push(0.0);
+                    len++;
+                }
+            }
+        }
+        return array;
+    }
+
+    extern public static inline function createIntArray(length: Float): std.Array<Int> {
+        var size: Int = Std.int(length);
+        var empty: std.Array<Int> = [];
+        var array: std.Array<Int> = empty;
+        if (length != 0) {
+            var len: Int = array.length;
+            if (len > size) {
+                array.splice(size, size - len);
+            } else if (len < size) {
+                while (len < size) {
+                    array.push(0);
+                    len++;
+                }
+            }
+        }
+        return array;
+    }
 }

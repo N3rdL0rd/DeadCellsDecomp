@@ -5572,6 +5572,10 @@ class LevelMap implements hxbit.Serializable {
         return true;
     }
 
+    extern public inline function isSlope(cx: Int, cy: Int): Bool {
+        return cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei && this.collisions[cx + cy * this.wid] & 512 != 0;
+    }
+
     public inline function hasCollEq(cx: Int, cy: Int, mask: Int, v: Int): Bool {
         if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
             return this.collisions[cx + cy * this.wid] & mask == v;

@@ -51,6 +51,21 @@ abstract AttachmentMap(haxe.ds.IntMap<std.Array<Dynamic>>) from haxe.ds.IntMap<s
         return entries;
     }
 
+
+    extern public inline function get(key: spine.Skin.Key, defaultValue: spine.attachments.Attachment = null): spine.attachments.Attachment {
+        var entries: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = (cast this : haxe.ds.IntMap<std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>>>).get(key.getHashCode());
+        var result: spine.attachments.Attachment = defaultValue;
+        if (entries != null) {
+            for (i in 0...entries.length) {
+                var entry: spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment> = entries[i];
+                if ((entry.key : spine.Skin.Key).equals(key)) {
+                    result = entry.value;
+                    break;
+                }
+            }
+        }
+        return result;
+    }
 }
 
 class Entry<T, T1> {

@@ -163,6 +163,14 @@ class CurveTimeline implements spine.Timeline {
         var y: Float = curves[i - 1];
         return y + (1.0 - y) * (percent - x) / (1.0 - x);
     }
+
+    extern public inline function getFrameCount(): Int {
+        return Std.int(this.curves.length / 19 + 1);
+    }
+
+    extern public inline function setStepped(frameIndex: Int): Void {
+        this.curves[frameIndex * 19] = 1.0;
+    }
 }
 
 class RotateTimeline extends spine.Animation.CurveTimeline {
@@ -247,6 +255,12 @@ class RotateTimeline extends spine.Animation.CurveTimeline {
             r -= var167;
             bone.rotation += r * alpha;
         }
+    }
+
+    extern public inline function setFrame(frameIndex: Int, time: Float, degrees: Float): Void {
+        frameIndex <<= 1;
+        this.frames[frameIndex] = time;
+        this.frames[frameIndex + 1] = degrees;
     }
 }
 
@@ -334,6 +348,13 @@ class TranslateTimeline extends spine.Animation.CurveTimeline {
             var var148: Float = (bone.data.y + y - bone.y) * alpha;
             bone.y = boneY2 + var148;
         }
+    }
+
+    extern public inline function setFrame(frameIndex: Int, time: Float, x: Float, y: Float): Void {
+        frameIndex *= 3;
+        this.frames[frameIndex] = time;
+        this.frames[frameIndex + 1] = x;
+        this.frames[frameIndex + 2] = y;
     }
 }
 
@@ -625,6 +646,15 @@ class ColorTimeline extends spine.Animation.CurveTimeline {
             color.a = colorA2 + var214;
         }
     }
+
+    extern public inline function setFrame(frameIndex: Int, time: Float, r: Float, g: Float, b: Float, a: Float): Void {
+        frameIndex *= 5;
+        this.frames[frameIndex] = time;
+        this.frames[frameIndex + 1] = r;
+        this.frames[frameIndex + 2] = g;
+        this.frames[frameIndex + 3] = b;
+        this.frames[frameIndex + 4] = a;
+    }
 }
 
 class TwoColorTimeline extends spine.Animation.CurveTimeline {
@@ -828,6 +858,18 @@ class TwoColorTimeline extends spine.Animation.CurveTimeline {
             dark.a += 0.0;
         }
     }
+
+    extern public inline function setFrame(frameIndex: Int, time: Float, r: Float, g: Float, b: Float, a: Float, r2: Float, g2: Float, b2: Float): Void {
+        frameIndex *= 8;
+        this.frames[frameIndex] = time;
+        this.frames[frameIndex + 1] = r;
+        this.frames[frameIndex + 2] = g;
+        this.frames[frameIndex + 3] = b;
+        this.frames[frameIndex + 4] = a;
+        this.frames[frameIndex + 5] = r2;
+        this.frames[frameIndex + 6] = g2;
+        this.frames[frameIndex + 7] = b2;
+    }
 }
 
 class AttachmentTimeline implements spine.Timeline {
@@ -916,6 +958,15 @@ class AttachmentTimeline implements spine.Timeline {
             var slotAttachmentVertices3: Array<Float> = slot.attachmentVertices;
             (cast slotAttachmentVertices3.splice(0, slotAttachmentVertices3.length) : Array<Float>);
         }
+    }
+
+    extern public inline function getFrameCount(): Int {
+        return this.frames.length;
+    }
+
+    extern public inline function setFrame(frameIndex: Int, time: Float, attachmentName: String): Void {
+        this.frames[frameIndex] = time;
+        this.attachmentNames[frameIndex] = attachmentName;
     }
 }
 
@@ -1116,6 +1167,11 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
             }
         }
     }
+
+    extern public inline function setFrame(frameIndex: Int, time: Float, vertices: Array<Float>): Void {
+        this.frames[frameIndex] = time;
+        this.frameVertices[frameIndex] = vertices;
+    }
 }
 
 class EventTimeline implements spine.Timeline {
@@ -1197,6 +1253,15 @@ class EventTimeline implements spine.Timeline {
             frame++;
         }
     }
+
+    extern public inline function getFrameCount(): Int {
+        return this.frames.length;
+    }
+
+    extern public inline function setFrame(frameIndex: Int, event: spine.Event): Void {
+        this.frames[frameIndex] = event.time;
+        this.events[frameIndex] = event;
+    }
 }
 
 class DrawOrderTimeline implements spine.Timeline {
@@ -1277,6 +1342,15 @@ class DrawOrderTimeline implements spine.Timeline {
             }
         }
     }
+
+    extern public inline function getFrameCount(): Int {
+        return this.frames.length;
+    }
+
+    extern public inline function setFrame(frameIndex: Int, time: Float, drawOrder: Array<Int>): Void {
+        this.frames[frameIndex] = time;
+        this.drawOrders[frameIndex] = drawOrder;
+    }
 }
 
 class IkConstraintTimeline extends spine.Animation.CurveTimeline {
@@ -1355,6 +1429,13 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
                 constraint.bendDirection = Std.int(frames[frame + -1]);
             }
         }
+    }
+
+    extern public inline function setFrame(frameIndex: Int, time: Float, mix: Float, bendDirection: Int): Void {
+        frameIndex *= 3;
+        this.frames[frameIndex] = time;
+        this.frames[frameIndex + 1] = mix;
+        this.frames[frameIndex + 2] = bendDirection;
     }
 }
 
@@ -1485,6 +1566,15 @@ class TransformConstraintTimeline extends spine.Animation.CurveTimeline {
             constraint.shearMix = constraintShearMix2 + var222;
         }
     }
+
+    extern public inline function setFrame(frameIndex: Int, time: Float, rotateMix: Float, translateMix: Float, scaleMix: Float, shearMix: Float): Void {
+        frameIndex *= 5;
+        this.frames[frameIndex] = time;
+        this.frames[frameIndex + 1] = rotateMix;
+        this.frames[frameIndex + 2] = translateMix;
+        this.frames[frameIndex + 3] = scaleMix;
+        this.frames[frameIndex + 4] = shearMix;
+    }
 }
 
 class PathConstraintPositionTimeline extends spine.Animation.CurveTimeline {
@@ -1558,6 +1648,12 @@ class PathConstraintPositionTimeline extends spine.Animation.CurveTimeline {
             var var102: Float = (position - constraint.position) * alpha;
             constraint.position = constraintPosition2 + var102;
         }
+    }
+
+    extern public inline function setFrame(frameIndex: Int, time: Float, position: Float): Void {
+        frameIndex *= 2;
+        this.frames[frameIndex] = time;
+        this.frames[frameIndex + 1] = position;
     }
 }
 
@@ -1702,5 +1798,12 @@ class PathConstraintMixTimeline extends spine.Animation.CurveTimeline {
             var var148: Float = (translate - constraint.translateMix) * alpha;
             constraint.translateMix = constraintTranslateMix2 + var148;
         }
+    }
+
+    extern public inline function setFrame(frameIndex: Int, time: Float, rotateMix: Float, translateMix: Float): Void {
+        frameIndex *= 3;
+        this.frames[frameIndex] = time;
+        this.frames[frameIndex + 1] = rotateMix;
+        this.frames[frameIndex + 2] = translateMix;
     }
 }

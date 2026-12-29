@@ -2542,67 +2542,16 @@ class S_Cat extends en.pet.PetMob {
 
     public function clawFuryUpdate(): Void {
         var var30: String;
-        var var18: Array<Float>;
-        var var75: Float;
         var var22: Float;
-        var var85: Float;
-        var var97: Float;
         var var110: Float;
-        var var128: Float;
-        var var144: Float;
-        var var152: Float;
         var target: tool.Team.TeamIterator;
-        var target1: Entity;
-        var var192: Float;
-        var relativeTo2: Entity;
-        var var223: Float;
-        var relativeTo3: Entity;
-        var var41: Bool;
-        var var255: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var44: Bool;
-        var var313: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
         var var189: Bool;
-        var var375: Float;
-        var relativeTo8: Entity;
-        var var401: Float;
-        var relativeTo9: Entity;
-        var var426: Bool;
-        var var428: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var481: Bool;
-        var var483: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var541: Float;
-        var relativeTo14: Entity;
-        var var557: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var599: Float;
-        var var609: Float;
-        var var637: Float;
-        var relativeTo17: Entity;
-        var var667: Float;
-        var relativeTo18: Entity;
-        var var695: Bool;
-        var var698: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var753: Bool;
-        var var756: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
         var var814: Bool;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var869: Int;
         var item2: tool.InventItem = this.item;
         var furySkillInfPower: Dynamic = this.furySkillInf.power;
+        var var5: libs.Rand = null;
+        var var6: Bool = false;
         var var8: Float;
         if (furySkillInfPower == null) {
             var8 = 0.0;
@@ -2614,50 +2563,43 @@ class S_Cat extends en.pet.PetMob {
                 case TBool:
                     var8 = (cast(furySkillInfPower, Bool) == true ? 1.0 : 0.0);
                 case TClass(var15):
-                    if (var15 != hl.types.ArrayBase) {
+                    if (!(var15 != hl.types.ArrayBase)) {
+                        var var18: Array<Float> = furySkillInfPower;
+                        if (var18.length == 1) {
+                            if (var6 || Cdb.NO_RANDOM) {
+                                var8 = var18[0];
+                            } else {
+                                var var75: Float = var18[0];
+                                if (var5 == null) {
+                                    var22 = 0.9 + Math.random() * 0.20000000000000007;
+                                } else {
+                                    var22 = 0.9 + var5.rand() * 0.20000000000000007;
+                                }
+                                var var97: Float = var75 * var22;
+                                var110 = (Type.typeof(var18[0]) == Type.ValueType.TInt ? Std.int((var97 > 0.0 ? var97 + 0.5 : (var97 < 0.0 ? var97 - 0.5 : 0.0))) : var97);
+                                var8 = var110;
+                            }
+                        } else {
+                            if (var6) {
+                                var8 = (var18[0] + var18[1]) * 0.5;
+                            } else {
+                                if (var5 == null) {
+                                    var var128: Float = var18[0];
+                                    var var134: Float = var18[1];
+                                    var8 = var128 + Math.random() * (var134 - var128);
+                                } else {
+                                    var var144: Float = var18[0];
+                                    var8 = var144 + var5.rand() * (var18[1] - var144);
+                                }
+                            }
+                        }
+                    } else {
                         if (var15 != String) {
                             var8 = 0.0;
                         } else {
                             var var170: String = (furySkillInfPower == null ? null : Std.string(furySkillInfPower));
                             var30 = var170.substr(1, 999);
                             var8 = cast(Std.parseInt("0x" + var30), Int);
-                        }
-                    } else {
-                        var18 = furySkillInfPower;
-                        if (var18.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var75 = var18[0];
-                                if (null == null) {
-                                    var22 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var85 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var85;
-                                    var22 = 0.9 + ((Std.int(var85) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var97 = var75 * var22;
-                                if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                    var110 = Std.int((var97 > 0.0 ? var97 + 0.5 : (var97 < 0.0 ? var97 - 0.5 : 0.0)));
-                                } else {
-                                    var110 = var97;
-                                }
-                                var8 = var110;
-                            } else {
-                                var8 = var18[0];
-                            }
-                        } else {
-                            if (false) {
-                                var8 = (var18[0] + var18[1]) * 0.5;
-                            } else {
-                                if (null == null) {
-                                    var128 = var18[0];
-                                    var8 = var128 + Math.random() * (var18[1] - var128);
-                                } else {
-                                    var144 = var18[0];
-                                    var152 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var152;
-                                    var8 = var144 + ((Std.int(var152) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var144);
-                                }
-                            }
                         }
                     }
                 default:
@@ -2673,189 +2615,10 @@ class S_Cat extends en.pet.PetMob {
             target = var180.opponentsIterator.reset(var180);
         }
         while (target.hasNext()) {
-            target1 = target.next();
+            var target1: Entity = target.next();
             if (target1._targetable) {
                 var furySkillArea2: tool.Area = this.furySkillArea;
-                if (target1.life > 0 && !target1.destroyed) {
-                    if (target1.useRectHitbox) {
-                        if (furySkillArea2.isCircle) {
-                            if (furySkillArea2.relativeTo == null) {
-                                var192 = furySkillArea2.x;
-                            } else {
-                                relativeTo2 = furySkillArea2.relativeTo;
-                                var192 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + furySkillArea2.x * furySkillArea2.relativeTo.dir;
-                            }
-                            if (var192 >= (target1.cx + target1.xr) * 24.0 - target1.radius - furySkillArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                if (furySkillArea2.relativeTo == null) {
-                                    var223 = furySkillArea2.x;
-                                } else {
-                                    relativeTo3 = furySkillArea2.relativeTo;
-                                    var223 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + furySkillArea2.x * furySkillArea2.relativeTo.dir;
-                                }
-                                var41 = var223 < (target1.cx + target1.xr) * 24.0 + target1.radius + furySkillArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                            } else {
-                                var41 = false;
-                            }
-                            if (var41) {
-                                if (furySkillArea2.relativeTo == null) {
-                                    var255 = furySkillArea2.y;
-                                } else {
-                                    if (furySkillArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo4 = furySkillArea2.relativeTo;
-                                        var255 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - furySkillArea2.relativeTo.hei * 0.5 + furySkillArea2.y;
-                                    } else {
-                                        relativeTo5 = furySkillArea2.relativeTo;
-                                        var255 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + furySkillArea2.y;
-                                    }
-                                }
-                                var44 = var255 >= (target1.cy + target1.yr) * 24.0 - target1.hei * 0.5 - target1.hei * 0.5 - furySkillArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                            } else {
-                                var44 = false;
-                            }
-                            if (var44) {
-                                if (furySkillArea2.relativeTo == null) {
-                                    var313 = furySkillArea2.y;
-                                } else {
-                                    if (furySkillArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo6 = furySkillArea2.relativeTo;
-                                        var313 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - furySkillArea2.relativeTo.hei * 0.5 + furySkillArea2.y;
-                                    } else {
-                                        relativeTo7 = furySkillArea2.relativeTo;
-                                        var313 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + furySkillArea2.y;
-                                    }
-                                }
-                                var189 = var313 < (target1.cy + target1.yr) * 24.0 - target1.hei * 0.5 + target1.hei * 0.5 + furySkillArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                            } else {
-                                var189 = false;
-                            }
-                        } else {
-                            if (furySkillArea2.relativeTo == null) {
-                                var375 = furySkillArea2.x;
-                            } else {
-                                relativeTo8 = furySkillArea2.relativeTo;
-                                var375 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + furySkillArea2.x * furySkillArea2.relativeTo.dir;
-                            }
-                            if (var375 >= (target1.cx + target1.xr) * 24.0 - target1.radius - furySkillArea2.widPx * 0.5) {
-                                if (furySkillArea2.relativeTo == null) {
-                                    var401 = furySkillArea2.x;
-                                } else {
-                                    relativeTo9 = furySkillArea2.relativeTo;
-                                    var401 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + furySkillArea2.x * furySkillArea2.relativeTo.dir;
-                                }
-                                var426 = var401 < (target1.cx + target1.xr) * 24.0 + target1.radius + furySkillArea2.widPx * 0.5;
-                            } else {
-                                var426 = false;
-                            }
-                            if (var426) {
-                                if (furySkillArea2.relativeTo == null) {
-                                    var428 = furySkillArea2.y;
-                                } else {
-                                    if (furySkillArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo10 = furySkillArea2.relativeTo;
-                                        var428 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - furySkillArea2.relativeTo.hei * 0.5 + furySkillArea2.y;
-                                    } else {
-                                        relativeTo11 = furySkillArea2.relativeTo;
-                                        var428 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + furySkillArea2.y;
-                                    }
-                                }
-                                var481 = var428 >= (target1.cy + target1.yr) * 24.0 - target1.hei * 0.5 - target1.hei * 0.5 - furySkillArea2.heiPx * 0.5;
-                            } else {
-                                var481 = false;
-                            }
-                            if (var481) {
-                                if (furySkillArea2.relativeTo == null) {
-                                    var483 = furySkillArea2.y;
-                                } else {
-                                    if (furySkillArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo12 = furySkillArea2.relativeTo;
-                                        var483 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - furySkillArea2.relativeTo.hei * 0.5 + furySkillArea2.y;
-                                    } else {
-                                        relativeTo13 = furySkillArea2.relativeTo;
-                                        var483 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + furySkillArea2.y;
-                                    }
-                                }
-                                var189 = var483 < (target1.cy + target1.yr) * 24.0 - target1.hei * 0.5 + target1.hei * 0.5 + furySkillArea2.heiPx * 0.5;
-                            } else {
-                                var189 = false;
-                            }
-                        }
-                    } else {
-                        if (furySkillArea2.isCircle) {
-                            if (furySkillArea2.relativeTo == null) {
-                                var541 = furySkillArea2.x;
-                            } else {
-                                relativeTo14 = furySkillArea2.relativeTo;
-                                var541 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + furySkillArea2.x * furySkillArea2.relativeTo.dir;
-                            }
-                            if (furySkillArea2.relativeTo == null) {
-                                var557 = furySkillArea2.y;
-                            } else {
-                                if (furySkillArea2.relativeTo.affects[0].length > 0) {
-                                    relativeTo15 = furySkillArea2.relativeTo;
-                                    var557 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - furySkillArea2.relativeTo.hei * 0.5 + furySkillArea2.y;
-                                } else {
-                                    relativeTo16 = furySkillArea2.relativeTo;
-                                    var557 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + furySkillArea2.y;
-                                }
-                            }
-                            var599 = (target1.cx + target1.xr) * 24.0;
-                            var609 = (target1.cy + target1.yr) * 24.0 - target1.hei * 0.5;
-                            var189 = (var541 - var599) * (var541 - var599) + (var557 - var609) * (var557 - var609) <= (furySkillArea2.widPx / 24.0 * 24.0 * 0.5 + target1.radius) * (furySkillArea2.widPx / 24.0 * 24.0 * 0.5 + target1.radius);
-                        } else {
-                            if (furySkillArea2.relativeTo == null) {
-                                var637 = furySkillArea2.x;
-                            } else {
-                                relativeTo17 = furySkillArea2.relativeTo;
-                                var637 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + furySkillArea2.x * furySkillArea2.relativeTo.dir;
-                            }
-                            if ((target1.cx + target1.xr) * 24.0 >= var637 - furySkillArea2.widPx * 0.5 - target1.radius * 0.75) {
-                                if (furySkillArea2.relativeTo == null) {
-                                    var667 = furySkillArea2.x;
-                                } else {
-                                    relativeTo18 = furySkillArea2.relativeTo;
-                                    var667 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + furySkillArea2.x * furySkillArea2.relativeTo.dir;
-                                }
-                                var695 = (target1.cx + target1.xr) * 24.0 < var667 + furySkillArea2.widPx * 0.5 + target1.radius * 0.75;
-                            } else {
-                                var695 = false;
-                            }
-                            if (var695) {
-                                if (furySkillArea2.relativeTo == null) {
-                                    var698 = furySkillArea2.y;
-                                } else {
-                                    if (furySkillArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo19 = furySkillArea2.relativeTo;
-                                        var698 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - furySkillArea2.relativeTo.hei * 0.5 + furySkillArea2.y;
-                                    } else {
-                                        relativeTo20 = furySkillArea2.relativeTo;
-                                        var698 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + furySkillArea2.y;
-                                    }
-                                }
-                                var753 = (target1.cy + target1.yr) * 24.0 - target1.hei * 0.5 >= var698 - furySkillArea2.heiPx * 0.5 - target1.radius * 0.75;
-                            } else {
-                                var753 = false;
-                            }
-                            if (var753) {
-                                if (furySkillArea2.relativeTo == null) {
-                                    var756 = furySkillArea2.y;
-                                } else {
-                                    if (furySkillArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo21 = furySkillArea2.relativeTo;
-                                        var756 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - furySkillArea2.relativeTo.hei * 0.5 + furySkillArea2.y;
-                                    } else {
-                                        relativeTo22 = furySkillArea2.relativeTo;
-                                        var756 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + furySkillArea2.y;
-                                    }
-                                }
-                                var189 = (target1.cy + target1.yr) * 24.0 - target1.hei * 0.5 < var756 + furySkillArea2.heiPx * 0.5 + target1.radius * 0.75;
-                            } else {
-                                var189 = false;
-                            }
-                        }
-                    }
-                } else {
-                    var189 = false;
-                }
+                var189 = furySkillArea2.hits(target1);
                 var814 = !var189;
             } else {
                 var814 = true;
@@ -2867,8 +2630,8 @@ class S_Cat extends en.pet.PetMob {
                 var attackDataCritMul: Float = attackData.critMul;
                 var item3: tool.InventItem = this.item;
                 if (item3._itemData == null) {
-                    dataItem = Data.item;
-                    kind2 = item3.kind;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind2: tool.InventItemKind = item3.kind;
                     switch (kind2) {
                         case Weapon(enumParam890):
                             var30 = enumParam890;
@@ -2902,11 +2665,7 @@ class S_Cat extends en.pet.PetMob {
                 attackData.critMul = attackDataCritMul * cast(item3._itemData.props.limit, Float);
                 tool.atk.AttackUtils.hit(attackData, target1);
                 if (attackData.isSuccess()) {
-                    if (target1 == null) {
-                        var869 = this.dir;
-                    } else {
-                        var869 = ((target1.cx + target1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var869 = (target1 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (target1.cx + target1.xr) * 24.0 ? -1 : 1));
                     target1.bump(var869 * cast(this.furySkillInf.props.bump, Float), -0.1, null);
                 }
             }

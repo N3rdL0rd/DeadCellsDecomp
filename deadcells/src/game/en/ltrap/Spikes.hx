@@ -247,32 +247,10 @@ class Spikes extends en.LevelTrap {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var17: en.Mob;
         var var25: Bool;
-        var var26: Array<Float>;
         var dmg: Float;
-        var var116: Float;
-        var var32: Float;
-        var var126: Float;
-        var var138: Float;
-        var var152: Float;
-        var var155: Float;
-        var var171: Float;
-        var var179: Float;
-        var var205: Array<Float>;
-        var var219: Float;
-        var var228: Float;
-        var var233: Float;
-        var var246: Float;
-        var var262: Float;
-        var var265: Float;
-        var var281: Float;
-        var var289: Float;
         var cd: Float;
         var a: tool.atk.AttackData;
-        var eCd: tool.Cooldown;
-        var spr2: HSprite;
-        var bloodySprite: String;
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
         var groupName2: String;
@@ -299,7 +277,7 @@ class Spikes extends en.LevelTrap {
             return;
         }
         if (Std.is(e, en.Mob)) {
-            var17 = (cast e : en.Mob);
+            var var17: en.Mob = (cast e : en.Mob);
             if (var17._infos == null) {
                 var17._infos = Data.mob.byId.get(var17.type);
             }
@@ -314,85 +292,15 @@ class Spikes extends en.LevelTrap {
             return;
         }
         if (Std.is(e, en.Mob)) {
-            var26 = [25.0];
-            if (var26.length == 1) {
-                if (Cdb.NO_RANDOM) {
-                    dmg = var26[0];
-                } else {
-                    var116 = var26[0];
-                    if (null == null) {
-                        var32 = 0.9 + Math.random() * 0.20000000000000007;
-                    } else {
-                        var126 = (null.seed * 16807.0) % 2147483647.0;
-                        null.seed = var126;
-                        var32 = 0.9 + ((Std.int(var126) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                    }
-                    var138 = var116 * var32;
-                    if (Type.typeof(var26[0]) == Type.ValueType.TInt) {
-                        var152 = Std.int((var138 > 0.0 ? var138 + 0.5 : (var138 < 0.0 ? var138 - 0.5 : 0.0)));
-                    } else {
-                        var152 = var138;
-                    }
-                    dmg = var152;
-                }
-            } else {
-                if (null == null) {
-                    var155 = var26[0];
-                    dmg = var155 + Math.random() * (var26[1] - var155);
-                } else {
-                    var171 = var26[0];
-                    var179 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var179;
-                    dmg = var171 + ((Std.int(var179) & 1073741823) : Int) % 10007 / 10007.0 * (var26[1] - var171);
-                }
-            }
+            dmg = Cdb.rollRange([25.0]);
         } else {
-            var205 = [22.0];
-            if (var205.length == 1) {
-                if (Cdb.NO_RANDOM) {
-                    dmg = var205[0];
-                } else {
-                    var219 = var205[0];
-                    if (null == null) {
-                        var228 = 0.9 + Math.random() * 0.20000000000000007;
-                    } else {
-                        var233 = (null.seed * 16807.0) % 2147483647.0;
-                        null.seed = var233;
-                        var228 = 0.9 + ((Std.int(var233) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                    }
-                    var246 = var219 * var228;
-                    if (Type.typeof(var205[0]) == Type.ValueType.TInt) {
-                        var262 = Std.int((var246 > 0.0 ? var246 + 0.5 : (var246 < 0.0 ? var246 - 0.5 : 0.0)));
-                    } else {
-                        var262 = var246;
-                    }
-                    dmg = var262;
-                }
-            } else {
-                if (null == null) {
-                    var265 = var205[0];
-                    dmg = var265 + Math.random() * (var205[1] - var265);
-                } else {
-                    var281 = var205[0];
-                    var289 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var289;
-                    dmg = var281 + ((Std.int(var289) & 1073741823) : Int) % 10007 / 10007.0 * (var205[1] - var281);
-                }
-            }
+            dmg = Cdb.rollRange([22.0]);
         }
-        if (Std.is(e, en.Mob)) {
-            cd = 0.2;
-        } else {
-            cd = cast 2;
-        }
+        cd = (Std.is(e, en.Mob) ? 0.2 : cast 2);
         if (e.collisionMode == CollisionMode.WallGrab) {
             cd *= 0.6;
         }
-        if (e._team != this._level.teamHero) {
-            a = tool.atk.AttackUtils.createFromHero(this, dmg, null);
-        } else {
-            a = tool.atk.AttackUtils.createFromMob(this, dmg, null);
-        }
+        a = (e._team != this._level.teamHero ? tool.atk.AttackUtils.createFromHero(this, dmg, null) : tool.atk.AttackUtils.createFromMob(this, dmg, null));
         a.addTag(19);
         a.addTag(7);
         var var320: Float = this.ang;
@@ -423,20 +331,16 @@ class Spikes extends en.LevelTrap {
                 this.onHitHero();
                 e.setAffectS(8, 0.5);
             }
-            eCd = e.cd;
+            var eCd: tool.Cooldown = e.cd;
             eCd._setF(1826619392, (cd + (Main.ME.options.assistMode.easyTrap ? cd : 0.0)) * e.cd.baseFps, false);
             this.blood = true;
             if (Main.ME != null && Main.ME.options.noBlood == false) {
-                spr2 = this.spr;
-                bloodySprite = this.get_bloodySprite();
+                var spr2: HSprite = this.spr;
+                var bloodySprite: String = this.get_bloodySprite();
                                 spr2.set(null, bloodySprite);
             }
         }
-        if (e == null) {
-            angB = 0.0;
-        } else {
-            angB = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-        }
+        angB = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         e.bump(Math.cos(angB) * 0.1, Math.sin(angB) * 0.1, null);
         if (e.cd.fastCheck.exists(593494016)) {
             Achievements.setAchievement(EAchievement.FEAT_HANDHOOK_SPIKES);
