@@ -161,13 +161,8 @@ class GreenhouseMapBuilder extends MapBuilder {
         }
     }
 
-    public function shouldKeepUnusedLink(room: Room, roomNode: RoomNode, link: RoomTemplateLink, allRooms: Array<Dynamic>): Bool {
-        var var8: Bool = false;
-        var correctNeighbor: Bool;
-        var linkDir: LinkDirection;
-        var var201: LinkDirection;
-        var oppositeDir: LinkDirection;
-        if (roomNode.group != 75 && roomNode.group != 76) {
+    public function shouldKeepUnusedLink(room: Room, roomNode: RoomNode, link: RoomTemplateLink, allRooms: Array<Room>): Bool {
+                if (roomNode.group != 75 && roomNode.group != 76) {
             return false;
         }
         for (otherRoomNode in this.roomNodes) {
@@ -180,43 +175,19 @@ class GreenhouseMapBuilder extends MapBuilder {
                 oxmax = ox + otherRoomNode.template.wid;
                 var oymax: Int;
                 oymax = oy + otherRoomNode.template.hei;
-                var var36: Int;
-                var36 = Type.enumIndex(link.dir);
-                var var85: Bool;
-                switch (var36) {
-                    case 0:
-                        correctNeighbor = room.x == ox && room.y + 1 == oymax;
-                        var85 = correctNeighbor;
-                    case 1:
-                        correctNeighbor = room.x == ox && room.y + room.hei == oy + 1;
-                        var85 = correctNeighbor;
-                    case 2:
-                        correctNeighbor = room.x + room.wid == ox + 1 && room.y == oy;
-                        var85 = correctNeighbor;
-                    case 3:
-                        correctNeighbor = room.x + 1 == oxmax && room.y == oy;
-                        var85 = correctNeighbor;
-                    default:
-                        var85 = var8;
-                }
+                                var var85: Bool = switch (link.dir) {
+                    case Up: room.x == ox && room.y + 1 == oymax;
+                    case Down: room.x == ox && room.y + room.hei == oy + 1;
+                    case Right: room.x + room.wid == ox + 1 && room.y == oy;
+                    case Left: room.x + 1 == oxmax && room.y == oy;
+                };
                 if (var85) {
-                    linkDir = link.dir;
-                    switch (linkDir) {
-                        case Up:
-                            oppositeDir = LinkDirection.Down;
-                            var201 = oppositeDir;
-                        case Down:
-                            oppositeDir = LinkDirection.Up;
-                            var201 = oppositeDir;
-                        case Right:
-                            oppositeDir = LinkDirection.Left;
-                            var201 = oppositeDir;
-                        case Left:
-                            oppositeDir = LinkDirection.Right;
-                            var201 = oppositeDir;
-                        default:
-                            var201 = linkDir;
-                    }
+                    var var201: LinkDirection = switch (link.dir) {
+                        case Up: LinkDirection.Down;
+                        case Down: LinkDirection.Up;
+                        case Right: LinkDirection.Left;
+                        case Left: LinkDirection.Right;
+                    };
                     for (otherLink in (cast otherRoomNode.template.links : Array<RoomTemplateLink>)) {
                         if (otherLink.dir == var201 && (otherLink.doorX == link.doorX && otherLink.doorY == room.hei - 1 - link.doorY || otherLink.doorY == link.doorY && otherLink.doorX == room.wid - 1 - link.doorX)) {
                             return true;

@@ -2444,7 +2444,8 @@ class OldMobSkill extends OldSkill {
             }
         }
         if (var689) {
-            for (entity in (cast (cast this.owner : en.Mob)._level.listCurrentQuadElements : Array<Entity>)) {
+            var ownerMob: en.Mob = (cast this.owner : en.Mob);
+            for (entity in ownerMob._level.listCurrentQuadElements) {
                 var var730: Bool;
                 if (entity != this.owner && entity.life > 0 && a != null) {
                     if (entity.life > 0 && !entity.destroyed) {

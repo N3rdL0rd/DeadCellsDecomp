@@ -190,39 +190,15 @@ class Shield extends en.Mob {
         atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
         atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
         atk.canUseOn = function(e: Entity): Bool {
-        var var5: LevelMap;
-        var var24: LevelMap;
-        var arg0Cx: Int;
-        var var27: Int;
-        var arg0Yr: Float;
-        var var9: LevelMap;
         var var51: LevelMap;
         var arg0Cx2: Int;
         var arg0Cy: Int;
         var var62: Int;
         if (this.hasPlatformUntil(e.cx)) {
             if (this._level != null) {
-                if (this._level == null) {
-                    var5 = null;
-                } else {
-                    var5 = this._level.map;
-                }
-                if (var5 != null) {
-                    if (this._level == null) {
-                        var24 = null;
-                    } else {
-                        var24 = this._level.map;
-                    }
-                    arg0Cx = this.cx;
-                    var27 = this.cy + 1;
-                    if (var24.hasColl(arg0Cx, var27)) {
-                        arg0Yr = this.yr;
-                        if (this._level == null) {
-                            var9 = null;
-                        } else {
-                            var9 = this._level.map;
-                        }
-                        if (arg0Yr >= var9.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((this._level == null ? null : this._level.map) != null) {
+                    if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
+                        if ((this.yr : Float) >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             return true;
                         }
                     }
@@ -253,111 +229,32 @@ class Shield extends en.Mob {
             this.spr.get_anim().play("atk", null, null);
         };
         atk.dynOnChargeComplete = () -> {
-        var var4: LevelMap;
-        var var46: LevelMap;
-        var cx2: Int;
-        var var51: Int;
         var yr2: Float;
         var var10: LevelMap;
         var cx3: Int;
         var cy2: Int;
         var var15: Float;
-        var dy2: Float;
         var var85: LevelMap;
         var var89: Int;
         var var91: Int;
         var var20: Bool;
-        var var146: Float;
-        if (this._level != null) {
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
-            if (var4 != null) {
-                if (this._level == null) {
-                    var46 = null;
-                } else {
-                    var46 = this._level.map;
-                }
-                cx2 = this.cx;
-                var51 = this.cy + 1;
-                if (var46.hasColl(cx2, var51)) {
-                    yr2 = this.yr;
-                    if (this._level == null) {
-                        var10 = null;
-                    } else {
-                        var10 = this._level.map;
-                    }
-                    cx3 = this.cx;
-                    cy2 = this.cy;
-                    var15 = this.xr;
-                    var15 = var10.getGroundYr(cx3, cy2, var15, this.yr);
-                    if (yr2 >= var15) {
-                        dy2 = this.dy;
-                        if (dy2 != 0.0) {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var85 = null;
-                                } else {
-                                    var85 = this._level.map;
-                                }
-                                var89 = this.cx;
-                                var91 = this.cy;
-                                var20 = var89 >= 0 && var89 < var85.wid && var91 >= 0 && var91 < var85.hei && var85.collisions[var89 + var91 * var85.wid] & 512 != 0;
-                            } else {
-                                var20 = false;
-                            }
-                        } else {
-                            var20 = true;
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var85 = null;
-                            } else {
-                                var85 = this._level.map;
-                            }
-                            var89 = this.cx;
-                            var91 = this.cy;
-                            var20 = var89 >= 0 && var89 < var85.wid && var91 >= 0 && var91 < var85.hei && var85.collisions[var89 + var91 * var85.wid] & 512 != 0;
-                        } else {
-                            var20 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var85 = null;
-                        } else {
-                            var85 = this._level.map;
-                        }
-                        var89 = this.cx;
-                        var91 = this.cy;
-                        var20 = var89 >= 0 && var89 < var85.wid && var91 >= 0 && var91 < var85.hei && var85.collisions[var89 + var91 * var85.wid] & 512 != 0;
-                    } else {
-                        var20 = false;
-                    }
-                }
-            } else {
-                var20 = false;
-            }
+        if ((this._level != null) && ((this._level == null ? null : this._level.map) != null)) {
+            var20 = (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+                var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                var slopeX: Int = this.cx;
+                var slopeY: Int = this.cy;
+                slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+            });
         } else {
             var20 = false;
         }
         if (!var20) {
             return;
         }
-        this.cd._setS(1170210816, 0.5, false);
+        this.cd._setF(1170210816, 0.5 * this.cd.baseFps, false);
         this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float), 0.0, 3.0, false);
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(1170210816);
-        var var145: en.mob.Shield = this;
-        if (get3 == null) {
-            var146 = 0.0;
-        } else {
-            var146 = get3.frames;
-        }
-        var145.lockAiS(var146 / this.cd.baseFps + cast(inf.props.duration, Float));
+        this.lockAiS((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + cast(inf.props.duration, Float));
         atk.playReleaseSfx(null, null);
         return;
     };

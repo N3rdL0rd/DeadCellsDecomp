@@ -2065,75 +2065,56 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     propsPower2 = this.chargingSkillInf.props.power2;
                     var var106: Float;
                     var var45: Float;
+                    var rangeRng: libs.Rand = null;
+                    var rangeDeterministic: Bool = false;
                     if (propsPower2 == null) {
                         var106 = 0.0;
                     } else {
-                        var typeof2: Type.ValueType;
-                        typeof2 = Type.typeof(propsPower2);
-                        switch (typeof2) {
+                        switch (Type.typeof(propsPower2)) {
                             case TInt, TFloat:
                                 var106 = cast(propsPower2, Float);
                             case TBool:
                                 var106 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
-                            case TClass(var39):
-                                if (var39 != hl.types.ArrayBase) {
-                                    if (var39 != String) {
-                                        var106 = 0.0;
+                            case TClass(Array):
+                                var range: Array<Float> = propsPower2;
+                                if (range.length == 1) {
+                                    if (rangeDeterministic || Cdb.NO_RANDOM) {
+                                        var106 = range[0];
                                     } else {
-                                        var var50: String = (propsPower2 == null ? null : Std.string(propsPower2));
-                                        var106 = cast(Std.parseInt("0x" + var50.substr(1, 999)), Int);
+                                        var first: Float = range[0];
+                                        var spread: Float;
+                                        if (rangeRng == null) {
+                                            spread = 0.9 + Math.random() * 0.20000000000000007;
+                                        } else {
+                                            spread = 0.9 + rangeRng.rand() * 0.20000000000000007;
+                                        }
+                                        var scaled: Float = first * spread;
+                                        var rounded: Float = (Type.typeof(range[0]) == Type.ValueType.TInt ? Std.int((scaled > 0.0 ? scaled + 0.5 : (scaled < 0.0 ? scaled - 0.5 : 0.0))) : scaled);
+                                        var106 = rounded;
                                     }
                                 } else {
-                                    var var42: Array<Float>;
-                                    var42 = propsPower2;
-                                    if (var42.length == 1) {
-                                        if (!false && !Cdb.NO_RANDOM) {
-                                            var var122: Float;
-                                            var122 = var42[0];
-                                            var var32: Float;
-                                            if (null == null) {
-                                                var32 = 0.9 + Math.random() * 0.20000000000000007;
-                                            } else {
-                                                var45 = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = var45;
-                                                var32 = 0.9 + ((Std.int(var45) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                            }
-                                            var45 = var122 * var32;
-                                            var var152: Float = (Type.typeof(var42[0]) == Type.ValueType.TInt ? Std.int((var45 > 0.0 ? var45 + 0.5 : (var45 < 0.0 ? var45 - 0.5 : 0.0))) : var45);
-                                            var106 = var152;
-                                        } else {
-                                            var106 = var42[0];
-                                        }
+                                    if (rangeDeterministic) {
+                                        var106 = (range[0] + range[1]) * 0.5;
                                     } else {
-                                        if (false) {
-                                            var106 = (var42[0] + var42[1]) * 0.5;
+                                        if (rangeRng == null) {
+                                            var low: Float = range[0];
+                                            var high: Float = range[1];
+                                            var106 = low + Math.random() * (high - low);
                                         } else {
-                                            if (null == null) {
-                                                var var170: Float;
-                                                var170 = var42[0];
-                                                var106 = var170 + Math.random() * (var42[1] - var170);
-                                            } else {
-                                                var var185: Float;
-                                                var185 = var42[0];
-                                                var var191: Float;
-                                                var191 = (null.seed * 16807.0) % 2147483647.0;
-                                                null.seed = var191;
-                                                var106 = var185 + ((Std.int(var191) & 1073741823) : Int) % 10007 / 10007.0 * (var42[1] - var185);
-                                            }
+                                            var low2: Float = range[0];
+                                            var106 = low2 + rangeRng.rand() * (range[1] - low2);
                                         }
                                     }
                                 }
+                            case TClass(String):
+                                var106 = cast(Std.parseInt("0x" + ((propsPower2 == null ? null : Std.string(propsPower2))).substr(1, 999)), Int);
                             default:
                                 var106 = 0.0;
                         }
                     }
-                    var45 = Const.scaleHeroValueToTier(var106, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
-                    var45 *= 1.0 + this.item.getDamageBonus();
-                    var45 *= nnFactor;
-                    e.setAffectS(104, 0.66, var45, null);
-                    var eCd: tool.Cooldown;
-                    eCd = e.cd;
-                    eCd._setF(1553989632, cast(this.chargingSkillInf.props.delay, Float) * e.cd.baseFps, false);
+                    var tierF: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
+                    e.setAffectS(104, 0.66, Const.scaleHeroValueToTier(var106, Std.int(tierF)) * (1.0 + this.item.getDamageBonus()) * nnFactor, null);
+                    e.cd._setF(1553989632, cast(this.chargingSkillInf.props.delay, Float) * e.cd.baseFps, false);
                 }
                 this.stopCharging();
             }

@@ -111,61 +111,42 @@ class PetMob extends en.Mob {
     }
 
     public function getJumpingSpot(): { var x: Int; var y: Int; } {
-        var var5: Array<{ var x: Int; var y: Int; }>;
-        var points: Array<tool.CPoint>;
+        var self = this;
         if (this.parent.get_pf() != null) {
-            var5 = ([] : Array<{ var x: Int; var y: Int; }>);
-            points = this.parent.get_pf().getPoints();
-        } else {
-            return null;
-        }
-        for (var12 in points) {
-            var5.push({ x: var12.cx, y: var12.cy });
-        }
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var41 in 0...dhElementsCount) {
-            if (!dh.all[var41].out) {
-                var var54: Float;
-                var54 = Math.abs(this.parent.cx - (cast dh.all[var41].item : { var x: Int; var y: Int; }).x);
-                if (!(cast(this.teleJumpInf.props.range, Int) >= var54)) {
-                    dh.all[var41].out = true;
+            var points: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
+            for (pt in this.parent.get_pf().getPoints()) {
+                points.push({ x: pt.cx, y: pt.cy });
+            }
+            var dh: tool.DecisionHelper<{ var x: Int; var y: Int; }> = new tool.DecisionHelper<{ var x: Int; var y: Int; }>(points);
+            for (i in 0...dh.elementsCount) {
+                if (!dh.all[i].out) {
+                    var d: Float = Math.abs(self.parent.cx - dh.all[i].item.x);
+                    if (!(cast(self.teleJumpInf.props.range, Int) >= d)) {
+                        dh.all[i].out = true;
+                    }
                 }
             }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var64 in 0...dhElementsCount2) {
-            if (!dh.all[var64].out) {
-                var item2: { var x: Int; var y: Int; };
-                item2 = dh.all[var64].item;
-                var viewport2: Viewport;
-                viewport2 = this._level.viewport;
-                var var84: Float;
-                var84 = item2.x * 24 - viewport2.x;
-                var var30: Bool;
-                if (((viewport2.wid >> 1) + 100 : Float) >= (var84 < 0.0 ? -var84 : var84)) {
-                    var var96: Float;
-                    var96 = item2.y * 24 - viewport2.y;
-                    var30 = (var96 < 0.0 ? -var96 : var96) <= ((viewport2.hei >> 1) + 100 : Float);
+            dh.score(function(pt) {
+                var viewport: Viewport = this._level.viewport;
+                var pad: Int = 100;
+                var dx: Float = pt.x * 24 - viewport.x;
+                var onScreen: Bool;
+                if ((dx < 0.0 ? -dx : dx) <= ((viewport.wid >> 1) + pad : Float)) {
+                    var dy: Float = pt.y * 24 - viewport.y;
+                    onScreen = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + pad : Float);
                 } else {
-                    var30 = false;
+                    onScreen = false;
                 }
-                var var105: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var105 = dh.all[var64];
-                var105.score += (var30 ? 2.0 : 0.0);
-            }
+                return onScreen ? 2.0 : 0.0;
+            });
+            dh.score(function(pt) {
+                return Math.random();
+            });
+            return dh.getBest();
         }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var113 in 0...dhElementsCount3) {
-            if (!dh.all[var113].out) {
-                dh.all[var113].item;
-                var var129: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var129 = dh.all[var113];
-                var129.score += Math.random();
-            }
-        }
-        return cast dh.getBest();
+        return null;
     }
+
 
     public override function initSkills(): Void {
         super.initSkills();

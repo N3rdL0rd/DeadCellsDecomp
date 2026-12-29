@@ -231,86 +231,31 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/timeKeeper.atlas");
+        var atlas: SpriteLib = Assets.lib.get("atlas/timeKeeper.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/timeKeeper0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(atlas, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/timeKeeper0_n.png", hxd.res.Image) : hxd.res.Image)));
         super.setColorMap("timeKeeper", "default", null);
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
-        var var9: Array<Dynamic>;
         if (!this.isBeaten) {
-            var9 = this.affects[8];
-        } else {
-            return true;
+            return this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15;
         }
-        return var9.length > 0 && this.getHighestAffectDurationS(8) > 0.15;
+        return true;
     });
         this.spr.get_anim().registerStateAnim("walk", 2, cast 1, function(): Bool {
-        var get2: LevelMap;
-        var var29: LevelMap;
-        var arg0Cx: Int;
-        var var31: Int;
-        var arg0Yr: Float;
-        var var8: LevelMap;
-        var groundYr: Float;
         var var18: Bool;
-        var var54: LevelMap;
-        var var56: Int;
-        var var57: Int;
         var var23: Bool;
-        if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
-            if (get2 != null) {
-                if (this._level == null) {
-                    var29 = null;
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            if (!((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var var54: LevelMap = (this._level == null ? null : this._level.map);
+                    var var56: Int = this.cx;
+                    var var57: Int = this.cy;
+                    var18 = var56 >= 0 && var56 < var54.wid && var57 >= 0 && var57 < var54.hei && var54.collisions[var56 + var57 * var54.wid] & 512 != 0;
                 } else {
-                    var29 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var31 = this.cy + 1;
-                if (var29.hasColl(arg0Cx, var31)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var54 = null;
-                            } else {
-                                var54 = this._level.map;
-                            }
-                            var56 = this.cx;
-                            var57 = this.cy;
-                            var18 = var56 >= 0 && var56 < var54.wid && var57 >= 0 && var57 < var54.hei && var54.collisions[var56 + var57 * var54.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var54 = null;
-                        } else {
-                            var54 = this._level.map;
-                        }
-                        var56 = this.cx;
-                        var57 = this.cy;
-                        var18 = var56 >= 0 && var56 < var54.wid && var57 >= 0 && var57 < var54.hei && var54.collisions[var56 + var57 * var54.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
+                    var18 = false;
                 }
             } else {
-                var18 = false;
+                var18 = true;
             }
         } else {
             var18 = false;
@@ -330,72 +275,20 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     });
         this.spr.get_anim().registerStateAnim("run", 1, cast 1, function(): Bool {
-        var get2: LevelMap;
-        var var27: LevelMap;
-        var arg0Cx: Int;
-        var var29: Int;
-        var arg0Yr: Float;
-        var var8: LevelMap;
-        var groundYr: Float;
         var var18: Bool;
-        var var52: LevelMap;
-        var var54: Int;
-        var var55: Int;
         var var21: Bool;
-        if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
-            if (get2 != null) {
-                if (this._level == null) {
-                    var27 = null;
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            if (!((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var var52: LevelMap = (this._level == null ? null : this._level.map);
+                    var var54: Int = this.cx;
+                    var var55: Int = this.cy;
+                    var18 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
                 } else {
-                    var27 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var29 = this.cy + 1;
-                if (var27.hasColl(arg0Cx, var29)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var52 = null;
-                            } else {
-                                var52 = this._level.map;
-                            }
-                            var54 = this.cx;
-                            var55 = this.cy;
-                            var18 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var52 = null;
-                        } else {
-                            var52 = this._level.map;
-                        }
-                        var54 = this.cx;
-                        var55 = this.cy;
-                        var18 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
+                    var18 = false;
                 }
             } else {
-                var18 = false;
+                var18 = true;
             }
         } else {
             var18 = false;
@@ -415,43 +308,19 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().onEnterFrame = function(f: Int) {
-        var fx2: Fx;
-        var anim2: AnimManager;
-        var var20: Null<Float>;
-        var genSpeed2: Float;
-        var var21: Float;
-        var fx3: Fx;
-        var anim3: AnimManager;
-        var var52: Null<Float>;
-        var genSpeed3: Float;
-        var var67: Float;
+        this.spr.get_anim().onEnterFrame = function(f: Int): Void {
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
             if (anim.stack[0].group == "atk") {
                 if (f == 5) {
-                    fx2 = this._level.fx;
-                    anim2 = this.spr.get_anim();
-                    var20 = 1.0;
-                    genSpeed2 = anim2.genSpeed;
-                    if (!anim2.destroyed && anim2.stack.length > 0) {
-                        var21 = anim2.stack[anim2.stack.length - 1].speed;
-                    } else {
-                        var21 = 1.0;
-                    }
-                    fx2.playMobAttackAnim(this, "bigZombieFxA", null, var20, genSpeed2 * var21);
+                    var fx2: Fx = this._level.fx;
+                    var anim2: AnimManager = this.spr.get_anim();
+                    fx2.playMobAttackAnim(this, "bigZombieFxA", null, (1.0 : Null<Float>), (anim2.genSpeed : Float) * ((!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[anim2.stack.length - 1].speed : 1.0) : Float));
                 }
                 if (f == 10) {
-                    fx3 = this._level.fx;
-                    anim3 = this.spr.get_anim();
-                    var52 = 1.0;
-                    genSpeed3 = anim3.genSpeed;
-                    if (!anim3.destroyed && anim3.stack.length > 0) {
-                        var67 = anim3.stack[anim3.stack.length - 1].speed;
-                    } else {
-                        var67 = 1.0;
-                    }
-                    fx3.playMobAttackAnim(this, "bigZombieFxB", null, var52, genSpeed3 * var67);
+                    var fx3: Fx = this._level.fx;
+                    var anim3: AnimManager = this.spr.get_anim();
+                    fx3.playMobAttackAnim(this, "bigZombieFxB", null, (1.0 : Null<Float>), (anim3.genSpeed : Float) * ((!anim3.destroyed && anim3.stack.length > 0 ? anim3.stack[anim3.stack.length - 1].speed : 1.0) : Float));
                 }
             }
         }
@@ -462,7 +331,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().registerTransition("idle", "atkLoadA", "idleAtkLoadA", null, null, null);
         this.spr.get_anim().registerTransition("dash", "idle", "dashIdle", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var targetGetterFunction: (Void -> Array<Dynamic>) = function(): Array<Dynamic> {
+        var targetGetterFunction: (Void -> Array<Entity>) = function(): Array<Entity> {
         var ret: Array<Entity> = ([] : Array<Entity>);
         for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
             ret.push(h);

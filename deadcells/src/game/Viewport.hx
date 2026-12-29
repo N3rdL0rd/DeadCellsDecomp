@@ -453,27 +453,25 @@ class Viewport extends Process implements hxbit.Serializable {
 
     public function showFocus(x: Float, y: Float, alpha: Float = 1.0): Void {
         if (this.bmpFocus == null) {
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "focus");
-            if (null != null) {
-                null.addChild(hSprite);
+            var rtSpriteSmooth2: Null<Bool> = null;
+            var rtSpriteParent2: h2d.Object<Dynamic> = null;
+            var hSprite: HSprite = new HSprite(Assets.gameElements, "focus", 0);
+            if (rtSpriteParent2 != null) {
+                rtSpriteParent2.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (rtSpriteSmooth2 != null) {
+                hSprite.smooth = rtSpriteSmooth2;
             }
             this.bmpFocus = hSprite;
         }
+        {
         var bmpFocus3: HSprite = this.bmpFocus;
-        var var20: Int = Process.CUSTOM_STAGE_WIDTH;
-        if (var20 > 0) {
-            var20 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var20 = hxd.Window.getInstance().get_width();
-        }
+        var var20: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var bmpFocus2: HSprite = this.bmpFocus;
         var var30: h2d.col.IPoint;
         if (!bmpFocus2.destroyed && bmpFocus2.lib != null && bmpFocus2.groupName != null && bmpFocus2.frameData != null) {
@@ -485,11 +483,11 @@ class Viewport extends Process implements hxbit.Serializable {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var30 = new h2d.col.IPoint();
-            if (!bmpFocus2.pivot.isUndefined && !bmpFocus2.pivot.usingFactor) {
+            if (bmpFocus2.pivot.isUsingCoord()) {
                 var30.x = -Std.int(bmpFocus2.pivot.coordX + realX2);
                 var30.y = -Std.int(bmpFocus2.pivot.coordY + realY2);
             } else {
-                if (!bmpFocus2.pivot.isUndefined && bmpFocus2.pivot.usingFactor) {
+                if (bmpFocus2.pivot.isUsingFactor()) {
                     var30.x = -Std.int(realWid2 * bmpFocus2.pivot.centerFactorX + realX2);
                     var30.y = -Std.int(realHei2 * bmpFocus2.pivot.centerFactorY + realY2);
                 }
@@ -498,11 +496,11 @@ class Viewport extends Process implements hxbit.Serializable {
             var rawTileWidth: Float = bmpFocus2.rawTile.width;
             var rawTileHeight: Float = bmpFocus2.rawTile.height;
             var30 = new h2d.col.IPoint();
-            if (!bmpFocus2.pivot.isUndefined && !bmpFocus2.pivot.usingFactor) {
+            if (bmpFocus2.pivot.isUsingCoord()) {
                 var30.x = -Std.int(bmpFocus2.pivot.coordX);
                 var30.y = -Std.int(bmpFocus2.pivot.coordY);
             } else {
-                if (!bmpFocus2.pivot.isUndefined && bmpFocus2.pivot.usingFactor) {
+                if (bmpFocus2.pivot.isUsingFactor()) {
                     var30.x = -Std.int(rawTileWidth * bmpFocus2.pivot.centerFactorX);
                     var30.y = -Std.int(rawTileHeight * bmpFocus2.pivot.centerFactorY);
                 }
@@ -513,12 +511,10 @@ class Viewport extends Process implements hxbit.Serializable {
         bmpFocus3.posChanged = true;
         bmpFocus3.scaleX = var20 / bmpFocus2.rawTile.width;
         var bmpFocus4: HSprite = this.bmpFocus;
-        var20 = Process.CUSTOM_STAGE_HEIGHT;
-        if (var20 > 0) {
-            var20 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var20 = hxd.Window.getInstance().get_height();
         }
+        {
+        var bmpFocus4: HSprite = this.bmpFocus;
+        var var21: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bmpFocus5: HSprite = this.bmpFocus;
         var var170: h2d.col.IPoint;
         if (!bmpFocus5.destroyed && bmpFocus5.lib != null && bmpFocus5.groupName != null && bmpFocus5.frameData != null) {
@@ -530,11 +526,11 @@ class Viewport extends Process implements hxbit.Serializable {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var170 = new h2d.col.IPoint();
-            if (!bmpFocus5.pivot.isUndefined && !bmpFocus5.pivot.usingFactor) {
+            if (bmpFocus5.pivot.isUsingCoord()) {
                 var170.x = -Std.int(bmpFocus5.pivot.coordX + realX3);
                 var170.y = -Std.int(bmpFocus5.pivot.coordY + realY3);
             } else {
-                if (!bmpFocus5.pivot.isUndefined && bmpFocus5.pivot.usingFactor) {
+                if (bmpFocus5.pivot.isUsingFactor()) {
                     var170.x = -Std.int(realWid3 * bmpFocus5.pivot.centerFactorX + realX3);
                     var170.y = -Std.int(realHei3 * bmpFocus5.pivot.centerFactorY + realY3);
                 }
@@ -543,11 +539,11 @@ class Viewport extends Process implements hxbit.Serializable {
             var rawTileWidth2: Float = bmpFocus5.rawTile.width;
             var rawTileHeight2: Float = bmpFocus5.rawTile.height;
             var170 = new h2d.col.IPoint();
-            if (!bmpFocus5.pivot.isUndefined && !bmpFocus5.pivot.usingFactor) {
+            if (bmpFocus5.pivot.isUsingCoord()) {
                 var170.x = -Std.int(bmpFocus5.pivot.coordX);
                 var170.y = -Std.int(bmpFocus5.pivot.coordY);
             } else {
-                if (!bmpFocus5.pivot.isUndefined && bmpFocus5.pivot.usingFactor) {
+                if (bmpFocus5.pivot.isUsingFactor()) {
                     var170.x = -Std.int(rawTileWidth2 * bmpFocus5.pivot.centerFactorX);
                     var170.y = -Std.int(rawTileHeight2 * bmpFocus5.pivot.centerFactorY);
                 }
@@ -556,7 +552,8 @@ class Viewport extends Process implements hxbit.Serializable {
         bmpFocus5.rawTile.dx = var170.x;
         bmpFocus5.rawTile.dy = var170.y;
         bmpFocus4.posChanged = true;
-        bmpFocus4.scaleY = var20 / bmpFocus5.rawTile.height;
+        bmpFocus4.scaleY = var21 / bmpFocus5.rawTile.height;
+        }
         pr.Game.ME.root.addChildAt(this.bmpFocus, Const.ROOT_DP_CTX_UI);
         this.goTo(x, y, null);
         var cd2: Cooldown = this.cd;

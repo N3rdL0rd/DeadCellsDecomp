@@ -214,18 +214,9 @@ class CustomItemManager extends Process {
     }
 
     public function showGroup(): Void {
-        var var22: ((Dynamic, Dynamic) -> Int);
-        var cgUser: User;
-        var itemMeta2: tool.ItemMetaManager;
-        var hasUnlockedItem2: Bool;
-        var isLocked: Bool;
         var f: h2d.Flow;
         var hSprite: HSprite;
         var pivot2: SpritePivot;
-        var bmp: h2d.Drawable;
-        var item: { var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; };
-        var var41: __ClosureCtx_23903;
-        var var40: (Void -> Void);
         var inter: h2d.Interactive;
         var var45: ((hxd.Event) -> Void);
         var cx: Int = 0;
@@ -236,28 +227,24 @@ class CustomItemManager extends Process {
             all = cast this.metaItems;
         } else {
             if (this.group != null) {
-                for (s in (cast (cast (Data.item.all)) : Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }>)) {
+                var rtIterator855Rows = (cast (cast (Data.item.all)) : Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }>);
+                var rtIterator855Index: Int = 0;
+                while (rtIterator855Index < rtIterator855Rows.length) {
+                    var s = rtIterator855Rows[rtIterator855Index++];
                     if (s.group == this.group && s.droppable && !tool.DLC.itemIsPressHidden(s.id)) {
                         all.push(s.id);
                     }
                 }
             }
         }
-        var var21: ((String, String) -> Int) = (a, b) -> (this.cg.user.itemMeta.hasUnlockedItem(a) && !this.cg.user.itemMeta.hasUnlockedItem(b) ? -1 : 1);
-        if (var21 == null) {
-            var22 = null;
-        } else {
-            var22 = (__anon_6724).bind(var21, _, _);
-        }
-        all.sort(var22);
+        all.sort((a, b) -> (this.cg.user.itemMeta.hasUnlockedItem(a) && !this.cg.user.itemMeta.hasUnlockedItem(b) ? -1 : 1));
         for (id in all) {
             this.hei = cy + 1;
-            cgUser = this.cg.user;
-            itemMeta2 = cgUser.itemMeta;
-            hasUnlockedItem2 = cgUser.itemMeta.hasUnlockedItem(id);
-            isLocked = !hasUnlockedItem2;
+            var isLocked: Bool = !this.cg.user.itemMeta.hasUnlockedItem(id);
             f = new h2d.Flow(this.wrapperItem);
+            var bmp: h2d.Drawable;
             if (isLocked) {
+                var zzSmooth3: Null<Bool> = null;
                 hSprite = new HSprite(Assets.ui, "locked", 0, null);
                 if (f != null) {
                     f.addChild(hSprite);
@@ -267,7 +254,6 @@ class CustomItemManager extends Process {
                 pivot2.centerFactorY = 0.0;
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
-                var zzSmooth3: Null<Bool> = null;
                 if (zzSmooth3 != null) {
                     hSprite.smooth = zzSmooth3;
                 }
@@ -275,11 +261,17 @@ class CustomItemManager extends Process {
             } else {
                 bmp = Icon.createItemIcon(id, f);
             }
-            item = { f: f, id: id, cx: cx, cy: cy, isLocked: isLocked };
+            var item = { f: f, id: id, cx: cx, cy: cy, isLocked: isLocked };
             this.items.push(item);
-            var41 = __ClosureCtx_23903.Ctx(this, isLocked, bmp, item);
-            var40 = (__anon_36770).bind(var41);
-            f.onBeforeReflow = var40;
+            f.onBeforeReflow = function(): Void {
+                var pixelScale: Float = this.get_pixelScale();
+                bmp.posChanged = true;
+                bmp.scaleX = pixelScale;
+                bmp.posChanged = true;
+                bmp.scaleY = pixelScale;
+                var var18: Bool = this.cg.cgData.itemIsLocked(item.id) && !isLocked;
+                bmp.alpha = (var18 ? 0.2 : 1.0);
+            };
             inter = new h2d.Interactive(24.0, 24.0, bmp, null);
             var45 = (this_) -> {
         this.curX = item.cx;
@@ -624,7 +616,6 @@ class CustomItemManager extends Process {
     }
 
     public override function update(): Void {
-        var var82: Int;
         var var90: Bool;
         var var94: Int;
         var var18: Bool;
@@ -639,7 +630,6 @@ class CustomItemManager extends Process {
         var var207: Int;
         var var23: Bool;
         var var217: Bool;
-        var var237: Bool;
         var var281: Int;
         var var291: Bool;
         var var295: Int;
@@ -647,7 +637,6 @@ class CustomItemManager extends Process {
         var var308: Int;
         var var26: Bool;
         var var318: Bool;
-        var var338: Bool;
         var var382: Int;
         var var392: Bool;
         var var396: Int;
@@ -655,28 +644,24 @@ class CustomItemManager extends Process {
         var var409: Int;
         var var29: Bool;
         var var419: Bool;
-        var var439: Bool;
         var var483: Int;
         var var493: Bool;
         var var497: Int;
         var var506: Bool;
         var var510: Int;
         var var32: Bool;
-        var var520: Bool;
         var var564: Int;
         var var574: Bool;
         var var578: Int;
         var var587: Bool;
         var var591: Int;
         var var35: Bool;
-        var var601: Bool;
         var var645: Int;
         var var655: Bool;
         var var659: Int;
         var var668: Bool;
         var var672: Int;
         var var38: Bool;
-        var var682: Bool;
         var parent9: tool.Controller;
         var var726: Int;
         var var736: Bool;
@@ -700,372 +685,52 @@ class CustomItemManager extends Process {
         var var930: Bool;
         var var934: Int;
         var var944: Bool;
-        var var945: Bool;
         super.update();
         var controller2: tool.Controller.ControllerAccess = this.controller;
-        if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-            var parent2: tool.Controller = controller2.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[13]) && !parent2.padIsPressed(parent2.get_bindings().padB[13]) && !parent2.padIsPressed(parent2.get_bindings().padC[13])) {
-                var82 = parent2.get_bindings().primary[13];
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var82 >= 0) {
-                    var90 = hxd.Key.isPressed(var82);
-                } else {
-                    var90 = false;
-                }
-                if (!var90) {
-                    var94 = parent2.get_bindings().secondary[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var94 >= 0) {
-                        var18 = hxd.Key.isPressed(var94);
-                    } else {
-                        var18 = false;
-                    }
-                } else {
-                    var18 = true;
-                }
-                if (!var18) {
-                    var106 = parent2.get_bindings().third[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var106 >= 0) {
-                        var20 = hxd.Key.isPressed(var106);
-                    } else {
-                        var20 = false;
-                    }
-                    var116 = var20;
-                } else {
-                    var116 = true;
-                }
-            } else {
-                var116 = true;
-            }
-            var136 = var116 || parent2.padIsPressed(parent2.defaultInputsForDir(13)[0]) || parent2.padIsPressed(parent2.defaultInputsForDir(13)[1]);
-        } else {
-            var136 = false;
-        }
+        var136 = controller2.isPressedDir(13);
         if (var136) {
             this.selectItem(1, 0);
         }
         var controller3: tool.Controller.ControllerAccess = this.controller;
-        if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-            var parent3: tool.Controller = controller3.parent;
-            if (!parent3.padIsPressed(parent3.get_bindings().padA[11]) && !parent3.padIsPressed(parent3.get_bindings().padB[11]) && !parent3.padIsPressed(parent3.get_bindings().padC[11])) {
-                var180 = parent3.get_bindings().primary[11];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var180 >= 0) {
-                    var190 = hxd.Key.isPressed(var180);
-                } else {
-                    var190 = false;
-                }
-                if (!var190) {
-                    var194 = parent3.get_bindings().secondary[11];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var194 >= 0) {
-                        var203 = hxd.Key.isPressed(var194);
-                    } else {
-                        var203 = false;
-                    }
-                } else {
-                    var203 = true;
-                }
-                if (!var203) {
-                    var207 = parent3.get_bindings().third[11];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var207 >= 0) {
-                        var23 = hxd.Key.isPressed(var207);
-                    } else {
-                        var23 = false;
-                    }
-                    var217 = var23;
-                } else {
-                    var217 = true;
-                }
-            } else {
-                var217 = true;
-            }
-            var237 = var217 || parent3.padIsPressed(parent3.defaultInputsForDir(11)[0]) || parent3.padIsPressed(parent3.defaultInputsForDir(11)[1]);
-        } else {
-            var237 = false;
-        }
+        var var237: Bool = controller3.isPressedDir(11);
         if (var237) {
             this.selectItem(-1, 0);
         }
         var controller4: tool.Controller.ControllerAccess = this.controller;
-        if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-            var parent4: tool.Controller = controller4.parent;
-            if (!parent4.padIsPressed(parent4.get_bindings().padA[10]) && !parent4.padIsPressed(parent4.get_bindings().padB[10]) && !parent4.padIsPressed(parent4.get_bindings().padC[10])) {
-                var281 = parent4.get_bindings().primary[10];
-                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var281 >= 0) {
-                    var291 = hxd.Key.isPressed(var281);
-                } else {
-                    var291 = false;
-                }
-                if (!var291) {
-                    var295 = parent4.get_bindings().secondary[10];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var295 >= 0) {
-                        var304 = hxd.Key.isPressed(var295);
-                    } else {
-                        var304 = false;
-                    }
-                } else {
-                    var304 = true;
-                }
-                if (!var304) {
-                    var308 = parent4.get_bindings().third[10];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var308 >= 0) {
-                        var26 = hxd.Key.isPressed(var308);
-                    } else {
-                        var26 = false;
-                    }
-                    var318 = var26;
-                } else {
-                    var318 = true;
-                }
-            } else {
-                var318 = true;
-            }
-            var338 = var318 || parent4.padIsPressed(parent4.defaultInputsForDir(10)[0]) || parent4.padIsPressed(parent4.defaultInputsForDir(10)[1]);
-        } else {
-            var338 = false;
-        }
+        var var338: Bool = controller4.isPressedDir(10);
         if (var338) {
             this.selectItem(0, -1);
         }
         var controller5: tool.Controller.ControllerAccess = this.controller;
-        if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-            var parent5: tool.Controller = controller5.parent;
-            if (!parent5.padIsPressed(parent5.get_bindings().padA[12]) && !parent5.padIsPressed(parent5.get_bindings().padB[12]) && !parent5.padIsPressed(parent5.get_bindings().padC[12])) {
-                var382 = parent5.get_bindings().primary[12];
-                if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var382 >= 0) {
-                    var392 = hxd.Key.isPressed(var382);
-                } else {
-                    var392 = false;
-                }
-                if (!var392) {
-                    var396 = parent5.get_bindings().secondary[12];
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var396 >= 0) {
-                        var405 = hxd.Key.isPressed(var396);
-                    } else {
-                        var405 = false;
-                    }
-                } else {
-                    var405 = true;
-                }
-                if (!var405) {
-                    var409 = parent5.get_bindings().third[12];
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var409 >= 0) {
-                        var29 = hxd.Key.isPressed(var409);
-                    } else {
-                        var29 = false;
-                    }
-                    var419 = var29;
-                } else {
-                    var419 = true;
-                }
-            } else {
-                var419 = true;
-            }
-            var439 = var419 || parent5.padIsPressed(parent5.defaultInputsForDir(12)[0]) || parent5.padIsPressed(parent5.defaultInputsForDir(12)[1]);
-        } else {
-            var439 = false;
-        }
+        var var439: Bool = controller5.isPressedDir(12);
         if (var439) {
             this.selectItem(0, 1);
         }
         var controller6: tool.Controller.ControllerAccess = this.controller;
-        if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
-            var parent6: tool.Controller = controller6.parent;
-            if (!parent6.padIsPressed(parent6.get_bindings().padA[14]) && !parent6.padIsPressed(parent6.get_bindings().padB[14]) && !parent6.padIsPressed(parent6.get_bindings().padC[14])) {
-                var483 = parent6.get_bindings().primary[14];
-                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var483 >= 0) {
-                    var493 = hxd.Key.isPressed(var483);
-                } else {
-                    var493 = false;
-                }
-                if (!var493) {
-                    var497 = parent6.get_bindings().secondary[14];
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var497 >= 0) {
-                        var506 = hxd.Key.isPressed(var497);
-                    } else {
-                        var506 = false;
-                    }
-                } else {
-                    var506 = true;
-                }
-                if (!var506) {
-                    var510 = parent6.get_bindings().third[14];
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var510 >= 0) {
-                        var32 = hxd.Key.isPressed(var510);
-                    } else {
-                        var32 = false;
-                    }
-                    var520 = var32;
-                } else {
-                    var520 = true;
-                }
-            } else {
-                var520 = true;
-            }
-        } else {
-            var520 = false;
-        }
+        var var520: Bool = controller6.isPressed(14);
         if (var520) {
             this.onValidate();
         }
         var controller7: tool.Controller.ControllerAccess = this.controller;
-        if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
-            var parent7: tool.Controller = controller7.parent;
-            if (!parent7.padIsPressed(parent7.get_bindings().padA[20]) && !parent7.padIsPressed(parent7.get_bindings().padB[20]) && !parent7.padIsPressed(parent7.get_bindings().padC[20])) {
-                var564 = parent7.get_bindings().primary[20];
-                if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var564 >= 0) {
-                    var574 = hxd.Key.isPressed(var564);
-                } else {
-                    var574 = false;
-                }
-                if (!var574) {
-                    var578 = parent7.get_bindings().secondary[20];
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var578 >= 0) {
-                        var587 = hxd.Key.isPressed(var578);
-                    } else {
-                        var587 = false;
-                    }
-                } else {
-                    var587 = true;
-                }
-                if (!var587) {
-                    var591 = parent7.get_bindings().third[20];
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var591 >= 0) {
-                        var35 = hxd.Key.isPressed(var591);
-                    } else {
-                        var35 = false;
-                    }
-                    var601 = var35;
-                } else {
-                    var601 = true;
-                }
-            } else {
-                var601 = true;
-            }
-        } else {
-            var601 = false;
-        }
+        var var601: Bool = controller7.isPressed(20);
         if (var601) {
             this.toggleAll();
         }
         var controller8: tool.Controller.ControllerAccess = this.controller;
-        if (!controller8.manualLock && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
-            var parent8: tool.Controller = controller8.parent;
-            if (!parent8.padIsPressed(parent8.get_bindings().padA[21]) && !parent8.padIsPressed(parent8.get_bindings().padB[21]) && !parent8.padIsPressed(parent8.get_bindings().padC[21])) {
-                var645 = parent8.get_bindings().primary[21];
-                if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var645 >= 0) {
-                    var655 = hxd.Key.isPressed(var645);
-                } else {
-                    var655 = false;
-                }
-                if (!var655) {
-                    var659 = parent8.get_bindings().secondary[21];
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var659 >= 0) {
-                        var668 = hxd.Key.isPressed(var659);
-                    } else {
-                        var668 = false;
-                    }
-                } else {
-                    var668 = true;
-                }
-                if (!var668) {
-                    var672 = parent8.get_bindings().third[21];
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var672 >= 0) {
-                        var38 = hxd.Key.isPressed(var672);
-                    } else {
-                        var38 = false;
-                    }
-                    var682 = var38;
-                } else {
-                    var682 = true;
-                }
-            } else {
-                var682 = true;
-            }
-        } else {
-            var682 = false;
-        }
+        var var682: Bool = controller8.isPressed(21);
         if (var682) {
             this.defaultAll();
         }
         if (this.group != null) {
             var controller9: tool.Controller.ControllerAccess = this.controller;
-            if (!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
-                parent9 = controller9.parent;
-                if (!parent9.padIsPressed(parent9.get_bindings().padA[22]) && !parent9.padIsPressed(parent9.get_bindings().padB[22]) && !parent9.padIsPressed(parent9.get_bindings().padC[22])) {
-                    var726 = parent9.get_bindings().primary[22];
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var726 >= 0) {
-                        var736 = hxd.Key.isPressed(var726);
-                    } else {
-                        var736 = false;
-                    }
-                    if (!var736) {
-                        var740 = parent9.get_bindings().secondary[22];
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var740 >= 0) {
-                            var749 = hxd.Key.isPressed(var740);
-                        } else {
-                            var749 = false;
-                        }
-                    } else {
-                        var749 = true;
-                    }
-                    if (!var749) {
-                        var753 = parent9.get_bindings().third[22];
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var753 >= 0) {
-                            var42 = hxd.Key.isPressed(var753);
-                        } else {
-                            var42 = false;
-                        }
-                        var763 = var42;
-                    } else {
-                        var763 = true;
-                    }
-                } else {
-                    var763 = true;
-                }
-            } else {
-                var763 = false;
-            }
+            var763 = controller9.isPressed(22);
             if (var763) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 this.destroyed = true;
                 this.cg.openPrevGroup(cast(this.group, Int));
             } else {
                 controller10 = this.controller;
-                if (!controller10.manualLock && !controller10.parent.isLocked && (controller10.parent.exclusiveId == null || controller10.parent.exclusiveId == controller10.id) && !(Sys.time() < controller10.parent.suspendTimer)) {
-                    parent10 = controller10.parent;
-                    if (!parent10.padIsPressed(parent10.get_bindings().padA[23]) && !parent10.padIsPressed(parent10.get_bindings().padB[23]) && !parent10.padIsPressed(parent10.get_bindings().padC[23])) {
-                        var811 = parent10.get_bindings().primary[23];
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var811 >= 0) {
-                            var821 = hxd.Key.isPressed(var811);
-                        } else {
-                            var821 = false;
-                        }
-                        if (!var821) {
-                            var825 = parent10.get_bindings().secondary[23];
-                            if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var825 >= 0) {
-                                var834 = hxd.Key.isPressed(var825);
-                            } else {
-                                var834 = false;
-                            }
-                        } else {
-                            var834 = true;
-                        }
-                        if (!var834) {
-                            var838 = parent10.get_bindings().third[23];
-                            if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var838 >= 0) {
-                                var53 = hxd.Key.isPressed(var838);
-                            } else {
-                                var53 = false;
-                            }
-                            var848 = var53;
-                        } else {
-                            var848 = true;
-                        }
-                    } else {
-                        var848 = true;
-                    }
-                } else {
-                    var848 = false;
-                }
+                var848 = controller10.isPressed(23);
                 if (var848) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     this.destroyed = true;
@@ -1074,42 +739,7 @@ class CustomItemManager extends Process {
             }
         }
         var controller11: tool.Controller.ControllerAccess = this.controller;
-        if (!controller11.manualLock && !controller11.parent.isLocked && (controller11.parent.exclusiveId == null || controller11.parent.exclusiveId == controller11.id) && !(Sys.time() < controller11.parent.suspendTimer)) {
-            var parent11: tool.Controller = controller11.parent;
-            if (!parent11.padIsPressed(parent11.get_bindings().padA[16]) && !parent11.padIsPressed(parent11.get_bindings().padB[16]) && !parent11.padIsPressed(parent11.get_bindings().padC[16])) {
-                var906 = parent11.get_bindings().primary[16];
-                if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var906 >= 0) {
-                    var916 = hxd.Key.isPressed(var906);
-                } else {
-                    var916 = false;
-                }
-                if (!var916) {
-                    var920 = parent11.get_bindings().secondary[16];
-                    if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var920 >= 0) {
-                        var930 = hxd.Key.isPressed(var920);
-                    } else {
-                        var930 = false;
-                    }
-                } else {
-                    var930 = true;
-                }
-                if (!var930) {
-                    var934 = parent11.get_bindings().third[16];
-                    if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var934 >= 0) {
-                        var944 = hxd.Key.isPressed(var934);
-                    } else {
-                        var944 = false;
-                    }
-                    var945 = var944;
-                } else {
-                    var945 = true;
-                }
-            } else {
-                var945 = true;
-            }
-        } else {
-            var945 = false;
-        }
+        var var945: Bool = controller11.isPressed(16);
         if (var945) {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             this.destroyed = true;

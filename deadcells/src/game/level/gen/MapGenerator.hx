@@ -193,17 +193,13 @@ class MapGenerator {
 
     public function tryGenerateMap(): Bool {
         var stack: Array<RoomNode> = [this.root];
-        var k: { function hasNext(): Bool; function next(): String; } = this.tplUseCounts.keys();
-        while (k.hasNext()) {
-            var k1: String = k.next();
-            this.tplUseCounts.set(k1, 0);
+        var keys: Iterator<String> = this.tplUseCounts.keys();
+        for (k in keys) {
+            this.tplUseCounts.set(k, 0);
         }
         var rootTemplates: Array<RoomTemplate> = cast this.getTemplates(this.root, "Corridor");
         var rnd2: Rand = this.rnd;
-        var rootTemplatesLength: Int = rootTemplates.length;
-        var var39: Float = (rnd2.seed * 16807.0) % 2147483647.0;
-        rnd2.seed = var39;
-        this.root.template = rootTemplates[((Std.int(var39) & 1073741823) : Int) % rootTemplatesLength];
+        this.root.template = rootTemplates[rnd2.random(rootTemplates.length)];
         this.placedRooms = [this.root];
         this.rects = new haxe.ds.List<RoomRect>();
         this.addRects(this.root, this.rects);
@@ -213,21 +209,9 @@ class MapGenerator {
         this.yMax = this.root.template.hei;
         while (stack.length > 0) {
             var parentRoom: RoomNode = stack.shift();
-            var exitCombos: Array<Dynamic>;
-            if (parentRoom.children.length > 2) {
-                exitCombos = this.getAllValidExitCombos(parentRoom);
-            } else {
-                var parentRoomTemplate: RoomTemplate = parentRoom.template;
-                var childrenLength: Int = parentRoom.children.length;
-                var var73: Array<RoomTemplateLink>;
-                if (parentRoom.parentLink != null) {
-                    var73 = [parentRoom.parentLink];
-                } else {
-                    var73 = ([] : Array<RoomTemplateLink>);
-                }
-                exitCombos = parentRoomTemplate.getExitLinkCombos(childrenLength, var73);
-            }
-            Lib.shuffleArray((cast exitCombos : Array<Dynamic>), this.rnd.random);
+            var exitCombos: Array<Array<RoomTemplateLink>>;
+            exitCombos = (parentRoom.children.length > 2 ? this.getAllValidExitCombos(parentRoom) : parentRoom.template.getExitLinkCombos(parentRoom.children.length, ((parentRoom.parentLink != null ? [parentRoom.parentLink] : ([] : Array<RoomTemplateLink>)))));
+            Lib.shuffleArray(exitCombos, this.rnd.random);
             var validCombo: Bool;
             validCombo = false;
             for (ec in exitCombos) {

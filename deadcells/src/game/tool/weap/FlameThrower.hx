@@ -77,14 +77,16 @@ class FlameThrower extends tool.Cooldown.Weapon {
     }
 
     public function tick(): Void {
+        var pickFlag0: Bool = false;
+        var pickLimit: Null<Int> = null;
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var var105: Float = cast(super.get_curSkillInf().props.tick, Float) * ownerCd2.baseFps;
+        var tickF: Float = cast(super.get_curSkillInf().props.tick, Float) * ownerCd2.baseFps;
         var var14: Bool;
         if (ownerCd.fastCheck.exists(1285554176)) {
             var14 = true;
         } else {
-            ownerCd._setF(1285554176, var105, false);
+            ownerCd._setF(1285554176, tickF, false);
             var14 = false;
         }
         if (!var14) {
@@ -92,10 +94,8 @@ class FlameThrower extends tool.Cooldown.Weapon {
             if (item3._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
                 var var28: String;
-                switch (kind2) {
+                switch (item3.kind) {
                     case Weapon(enumParam1655):
                         var28 = enumParam1655;
                     case Active(enumParam1656):
@@ -127,68 +127,18 @@ class FlameThrower extends tool.Cooldown.Weapon {
             }
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = item3._itemData;
             if (ui.Console.ME.flags.exists("area")) {
-                var fx2: Fx;
-                fx2 = this.owner._level.fx;
-                var var34: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-                fx2.debugArea(var34, null);
+                this.owner._level.fx.debugArea(((this.areas != null ? this.areas[super.get_cycle()] : null)), null);
             }
-            var var151: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-            var var157: Int = Std.int(var151.widPx / 24.0);
+            var var157: Int = Std.int(((this.areas != null ? this.areas[super.get_cycle()] : null)).widPx / 24.0);
             for (d in 2...var157) {
                 var owner2: en.Hero;
                 owner2 = this.owner;
-                var ownerCx: Int;
-                ownerCx = this.owner.cx;
                 var owner3: en.Hero;
                 owner3 = this.owner;
-                var var161: Int;
-                var161 = ownerCx + this.owner.dir * d;
                 var owner4: en.Hero;
                 owner4 = this.owner;
-                var sightCheckCase2: Bool;
-                sightCheckCase2 = this.owner.sightCheckCase(var161, this.owner.cy, false, null);
-                if (sightCheckCase2) {
-                    var owner5: en.Hero;
-                    owner5 = this.owner;
-                    var var167: pr.Level;
-                    var167 = this.owner._level;
-                    var owner6: en.Hero;
-                    owner6 = this.owner;
-                    var ownerCx2: Int;
-                    ownerCx2 = this.owner.cx;
-                    var owner7: en.Hero;
-                    owner7 = this.owner;
-                    var var173: Int;
-                    var173 = ownerCx2 + this.owner.dir * d;
-                    var owner8: en.Hero;
-                    owner8 = this.owner;
-                    var ownerCy: Int;
-                    ownerCy = this.owner.cy;
-                    var infProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-                    infProps = inf.props;
-                    var propsAoeDuration: Float;
-                    propsAoeDuration = cast(inf.props.aoeDuration, Float);
-                    var infProps2: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-                    infProps2 = inf.props;
-                    var propsDuration: Float;
-                    propsDuration = cast(inf.props.duration, Float);
-                    var infProps3: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-                    infProps3 = inf.props;
-                    var propsDps: Dynamic;
-                    propsDps = inf.props.dps;
-                    var item4: tool.InventItem;
-                    item4 = this.item;
-                    var relevantTierFor: Int;
-                    relevantTierFor = this.owner.getRelevantTierFor(this.item);
-                    var scaleHeroValueToTier2: Float;
-                    scaleHeroValueToTier2 = Const.scaleHeroValueToTier(propsDps, relevantTierFor);
-                    var item5: tool.InventItem;
-                    item5 = this.item;
-                    var damageBonus: Float;
-                    damageBonus = this.item.getDamageBonus();
-                    var item6: tool.InventItem;
-                    item6 = this.item;
-                    var167.addAreaAffectS(var173, ownerCy, propsAoeDuration, 88, propsDuration, scaleHeroValueToTier2 * (1.0 + damageBonus), cast this.item.affixes);
+                if ((this.owner.sightCheckCase((this.owner.cx + this.owner.dir * d), this.owner.cy, (null : Null<Int>)))) {
+                    this.owner._level.addAreaAffectS((this.owner.cx + this.owner.dir * d), this.owner.cy, cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), (Const.scaleHeroValueToTier(inf.props.dps, this.owner.getRelevantTierFor(this.item))) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
                 }
             }
             var owner9: en.Hero = this.owner;
@@ -203,12 +153,8 @@ class FlameThrower extends tool.Cooldown.Weapon {
             while (e.hasNext()) {
                 var e1: Entity;
                 e1 = e.next();
-                var owner10: en.Hero;
-                owner10 = this.owner;
-                var e1CanBeHitBy: Bool;
-                e1CanBeHitBy = e1.canBeHitBy(this.owner);
                 var var833: Bool;
-                if (e1CanBeHitBy) {
+                if (e1.canBeHitBy(this.owner)) {
                     var var200: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
                     var var206: Bool;
                     if (e1.life > 0 && !e1.destroyed) {
@@ -222,32 +168,22 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     relativeTo3 = var200.relativeTo;
                                     var cx2: Int;
                                     cx2 = relativeTo3.cx;
-                                    var cx3: Float;
-                                    cx3 = relativeTo3.cx;
                                     var xr2: Float;
                                     xr2 = relativeTo3.xr;
-                                    var var216: Float;
-                                    var216 = (cx3 + relativeTo3.xr) * 24.0;
                                     var relativeTo2: Entity;
                                     relativeTo2 = var200.relativeTo;
-                                    var209 = var216 + var200.x * var200.relativeTo.dir;
+                                    var209 = ((relativeTo3.cx + relativeTo3.xr) * 24.0) + var200.x * var200.relativeTo.dir;
                                 }
                                 var e1Cx: Int;
                                 e1Cx = e1.cx;
-                                var e1Cx2: Float;
-                                e1Cx2 = e1.cx;
                                 var e1Xr: Float;
                                 e1Xr = e1.xr;
-                                var var226: Float;
-                                var226 = (e1Cx2 + e1.xr) * 24.0;
                                 var e1Radius: Float;
                                 e1Radius = e1.radius;
-                                var var228: Float;
-                                var228 = var226 - e1.radius;
                                 var widPx2: Float;
                                 widPx2 = var200.widPx;
                                 var var56: Bool;
-                                if (var209 >= var228 - var200.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (var209 >= (((e1.cx + e1.xr) * 24.0) - e1.radius) - var200.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var var240: Float;
                                     if (var200.relativeTo == null) {
                                         var240 = var200.x;
@@ -256,31 +192,21 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         relativeTo4 = var200.relativeTo;
                                         var cx4: Int;
                                         cx4 = relativeTo4.cx;
-                                        var cx5: Float;
-                                        cx5 = relativeTo4.cx;
                                         var xr3: Float;
                                         xr3 = relativeTo4.xr;
-                                        var var247: Float;
-                                        var247 = (cx5 + relativeTo4.xr) * 24.0;
                                         var relativeTo5: Entity;
                                         relativeTo5 = var200.relativeTo;
-                                        var240 = var247 + var200.x * var200.relativeTo.dir;
+                                        var240 = ((relativeTo4.cx + relativeTo4.xr) * 24.0) + var200.x * var200.relativeTo.dir;
                                     }
                                     var e1Cx3: Int;
                                     e1Cx3 = e1.cx;
-                                    var e1Cx4: Float;
-                                    e1Cx4 = e1.cx;
                                     var e1Xr2: Float;
                                     e1Xr2 = e1.xr;
-                                    var var258: Float;
-                                    var258 = (e1Cx4 + e1.xr) * 24.0;
                                     var e1Radius2: Float;
                                     e1Radius2 = e1.radius;
-                                    var var260: Float;
-                                    var260 = var258 + e1.radius;
                                     var widPx3: Float;
                                     widPx3 = var200.widPx;
-                                    var56 = var240 < var260 + var200.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    var56 = var240 < (((e1.cx + e1.xr) * 24.0) + e1.radius) + var200.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     var56 = false;
                                 }
@@ -297,50 +223,34 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                             relativeTo7 = var200.relativeTo;
                                             var cy2: Int;
                                             cy2 = relativeTo7.cy;
-                                            var cy3: Float;
-                                            cy3 = relativeTo7.cy;
                                             var yr2: Float;
                                             yr2 = relativeTo7.yr;
-                                            var var288: Float;
-                                            var288 = (cy3 + relativeTo7.yr) * 24.0;
                                             var relativeTo8: Entity;
                                             relativeTo8 = var200.relativeTo;
-                                            var272 = var288 - var200.relativeTo.hei * 0.5 + var200.y;
+                                            var272 = ((relativeTo7.cy + relativeTo7.yr) * 24.0) - var200.relativeTo.hei * 0.5 + var200.y;
                                         } else {
                                             var relativeTo9: Entity;
                                             relativeTo9 = var200.relativeTo;
                                             var cy4: Int;
                                             cy4 = relativeTo9.cy;
-                                            var cy5: Float;
-                                            cy5 = relativeTo9.cy;
                                             var yr3: Float;
                                             yr3 = relativeTo9.yr;
-                                            var var301: Float;
-                                            var301 = (cy5 + relativeTo9.yr) * 24.0;
                                             var hei2: Float;
                                             hei2 = relativeTo9.hei;
-                                            var272 = var301 - relativeTo9.hei * 0.5 + var200.y;
+                                            var272 = ((relativeTo9.cy + relativeTo9.yr) * 24.0) - relativeTo9.hei * 0.5 + var200.y;
                                         }
                                     }
                                     var e1Cy: Int;
                                     e1Cy = e1.cy;
-                                    var e1Cy2: Float;
-                                    e1Cy2 = e1.cy;
                                     var e1Yr: Float;
                                     e1Yr = e1.yr;
-                                    var var312: Float;
-                                    var312 = (e1Cy2 + e1.yr) * 24.0;
                                     var e1Hei: Float;
                                     e1Hei = e1.hei;
-                                    var var316: Float;
-                                    var316 = var312 - e1.hei * 0.5;
                                     var e1Hei2: Float;
                                     e1Hei2 = e1.hei;
-                                    var var320: Float;
-                                    var320 = var316 - e1.hei * 0.5;
                                     var widPx4: Float;
                                     widPx4 = var200.widPx;
-                                    var57 = var272 >= var320 - var200.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    var57 = var272 >= ((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) - e1.hei * 0.5) - var200.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     var57 = false;
                                 }
@@ -356,26 +266,20 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                             relativeTo11 = var200.relativeTo;
                                             var cy6: Int;
                                             cy6 = relativeTo11.cy;
-                                            var cy7: Float;
-                                            cy7 = relativeTo11.cy;
                                             var yr4: Float;
                                             yr4 = relativeTo11.yr;
-                                            var var348: Float;
-                                            var348 = (cy7 + relativeTo11.yr) * 24.0;
                                             var relativeTo12: Entity;
                                             relativeTo12 = var200.relativeTo;
-                                            var332 = var348 - var200.relativeTo.hei * 0.5 + var200.y;
+                                            var332 = ((relativeTo11.cy + relativeTo11.yr) * 24.0) - var200.relativeTo.hei * 0.5 + var200.y;
                                         } else {
                                             var relativeTo13: Entity;
                                             relativeTo13 = var200.relativeTo;
                                             var cy8: Int;
                                             cy8 = relativeTo13.cy;
-                                            var cy9: Float;
-                                            cy9 = relativeTo13.cy;
                                             var yr5: Float;
                                             yr5 = relativeTo13.yr;
                                             var var361: Float;
-                                            var361 = (cy9 + relativeTo13.yr) * 24.0;
+                                            var361 = (relativeTo13.cy + relativeTo13.yr) * 24.0;
                                             var hei3: Float;
                                             hei3 = relativeTo13.hei;
                                             var332 = var361 - relativeTo13.hei * 0.5 + var200.y;
@@ -915,7 +819,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                         var862 = e1.cx - 1;
                         var e1Cy16: Int;
                         e1Cy16 = e1.cy;
-                        var873 = owner11.sightCheckCase(var862, e1.cy, false, null) || owner11.sightCheckCase(e1.cx + 1, e1.cy, false, null);
+                        var873 = owner11.sightCheckCase(var862, e1.cy, (null : Null<Int>)) || owner11.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                     } else {
                         var cx16: Int;
                         cx16 = owner11.cx;
@@ -957,7 +861,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                         e1Hei12 = e1.hei;
                         var var917: Int;
                         var917 = Std.int((var910 - e1.hei * 0.5) / 24.0);
-                        if (null != null) {
+                        if (pickLimit != null) {
                             var var918: Int;
                             var918 = var882;
                             var var919: Int;
@@ -986,7 +890,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     var wid5: Int;
                                     wid5 = var922.wid;
                                     if (var922.collisions[var882 + var895 * var922.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (owner11._level == null) {
                                                 var63 = null;
                                             } else {
@@ -1019,7 +923,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     var74 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (owner11._level == null) {
                                         var63 = null;
                                     } else {
@@ -1050,7 +954,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                             if (!var74) {
                                 var var1008: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                 var var1010: Int;
-                                var1010 = cast(null, Int);
+                                var1010 = cast(pickLimit, Int);
                                 var wid6: Int;
                                 wid6 = var1008.wid;
                                 var var1013: Int;
@@ -1089,7 +993,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         var wid8: Int;
                                         wid8 = var1027.wid;
                                         if (var1027.collisions[var904 + var917 * var1027.wid] & 4 == 0) {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (owner11._level == null) {
                                                     var72 = null;
                                                 } else {
@@ -1122,7 +1026,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         var78 = true;
                                     }
                                 } else {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (owner11._level == null) {
                                             var72 = null;
                                         } else {
@@ -1153,7 +1057,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                 if (!var78) {
                                     var var1118: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                     var var1120: Int;
-                                    var1120 = cast(null, Int);
+                                    var1120 = cast(pickLimit, Int);
                                     var wid9: Int;
                                     wid9 = var1118.wid;
                                     var var1123: Int;
@@ -1187,7 +1091,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                 var1145 = (var1141 < 0 ? -var1141 : var1141);
                                 var var1146: Bool;
                                 var1146 = var1143 > var1145;
-                                if (var1143 > var1145) {
+                                if (var1146) {
                                     var918 = var895;
                                     var919 = var882;
                                     var920 = var917;
@@ -1242,7 +1146,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                 var wid10: Int;
                                                 wid10 = var1160.wid;
                                                 if (var1160.collisions[var83 + var1158 * var1160.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (owner11._level == null) {
                                                             var1193 = null;
                                                         } else {
@@ -1275,7 +1179,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                 var92 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (owner11._level == null) {
                                                     var1193 = null;
                                                 } else {
@@ -1306,7 +1210,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         if (!var92) {
                                             var var1247: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                             var var1249: Int;
-                                            var1249 = cast(null, Int);
+                                            var1249 = cast(pickLimit, Int);
                                             var wid11: Int;
                                             wid11 = var1247.wid;
                                             var var1252: Int;
@@ -1359,7 +1263,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                 var wid13: Int;
                                                 wid13 = var1276.wid;
                                                 if (var1276.collisions[var1274 + var83 * var1276.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (owner11._level == null) {
                                                             var1312 = null;
                                                         } else {
@@ -1392,7 +1296,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                 var1367 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (owner11._level == null) {
                                                     var1312 = null;
                                                 } else {
@@ -1423,7 +1327,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         if (!var1367) {
                                             var var1369: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                             var var1371: Int;
-                                            var1371 = cast(null, Int);
+                                            var1371 = cast(pickLimit, Int);
                                             var wid14: Int;
                                             wid14 = var1369.wid;
                                             var var1374: Int;
@@ -1464,7 +1368,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                             var1396 = var904;
                             var var1397: Int;
                             var1397 = var917;
-                            var var95: ((Int, Int) -> Bool) = (false ? owner11.isPositionEmptyWithoutOneWay : owner11.isPositionEmpty);
+                            var var95: ((Int, Int) -> Bool) = (pickFlag0 ? owner11.isPositionEmptyWithoutOneWay : owner11.isPositionEmpty);
                             if (var95(var882, var895) && var95(var904, var917)) {
                                 var var1401: Int;
                                 var1401 = var917 - var895;
@@ -1476,7 +1380,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                 var1406 = (var1402 < 0 ? -var1402 : var1402);
                                 var var1407: Bool;
                                 var1407 = var1404 > var1406;
-                                if (var1404 > var1406) {
+                                if (var1407) {
                                     var1394 = var895;
                                     var1395 = var882;
                                     var1396 = var917;

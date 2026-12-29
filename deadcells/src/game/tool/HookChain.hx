@@ -31,7 +31,7 @@ class HookChain extends Process {
     public var hookedSomeone: Bool;
     public var item: tool.InventItem;
     public var atkData: tool.atk.AttackData;
-    public var targetGetter: (Void -> Array<Dynamic>);
+    public var targetGetter: (Void -> Array<Entity>);
     public var enableOnionTrail: Bool;
     public var onions: Array<HSprite>;
 
@@ -53,8 +53,7 @@ class HookChain extends Process {
     public dynamic function onBlockedBy(e: Entity): Void {
     }
 
-    public function new(e: Entity, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Dynamic>)) {
-        var __dcNs: Null<Bool> = null;
+    public function new(e: Entity, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Entity>)) {
         this.oscil = 0.0;
         this.ratio = 0.0;
         this.audible = true;
@@ -74,15 +73,15 @@ class HookChain extends Process {
         var d: Float = this.maxChainLength - this.grapplingWid;
         while (d > 0.0) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
+            var rnd: Int->Int = null;
             var wrapper2: h2d.Object<Dynamic> = this.wrapper;
-            if (k == null || 0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= 0) {
+            var frame0: Int = 0;
+            if (k == null || frame0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= frame0) {
                 throw "Unknown group " + k;
             }
             var var82: LibGroup = (k == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(k));
-            var var36: ((Int) -> Int) = (null == null ? Std.random : null);
-            var var30: Int = var82.frames.length;
-            var30 = var36(var82.frames.length);
-            var var37: Null<Int> = var30;
+            var var37: Null<Int> = (rnd == null ? Std.random : rnd)(var82.frames.length);
+            var smooth: Null<Bool> = null;
             if (var37 == null) {
                 var37 = 0;
             }
@@ -95,8 +94,8 @@ class HookChain extends Process {
             e1Pivot.centerFactorY = 0.0;
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
-            if (__dcNs != null) {
-                e1.smooth = __dcNs;
+            if (smooth != null) {
+                e1.smooth = smooth;
             }
             var e1Pivot2: SpritePivot = e1.pivot;
             e1Pivot2.centerFactorX = 1.0;
@@ -114,11 +113,13 @@ class HookChain extends Process {
                 var realWid2: Float = e1FrameData.realWid;
                 var realHei2: Float = e1FrameData.realHei;
                 var49 = new h2d.col.IPoint();
-                if (!e1.pivot.isUndefined && !e1.pivot.usingFactor) {
+                var owner2932 = e1.pivot;
+                if (!owner2932.isUndefined && !owner2932.usingFactor) {
                     var49.x = -Std.int(e1.pivot.coordX + realX2);
                     var49.y = -Std.int(e1.pivot.coordY + realY2);
                 } else {
-                    if (!e1.pivot.isUndefined && e1.pivot.usingFactor) {
+                    var owner3279 = e1.pivot;
+                    if (!owner3279.isUndefined && owner3279.usingFactor) {
                         var49.x = -Std.int(realWid2 * e1.pivot.centerFactorX + realX2);
                         var49.y = -Std.int(realHei2 * e1.pivot.centerFactorY + realY2);
                     }
@@ -127,11 +128,13 @@ class HookChain extends Process {
                 var rawTileWidth: Float = e1.rawTile.width;
                 var rawTileHeight: Float = e1.rawTile.height;
                 var49 = new h2d.col.IPoint();
-                if (!e1.pivot.isUndefined && !e1.pivot.usingFactor) {
+                var piv1 = e1.pivot;
+                if (!piv1.isUndefined && !piv1.usingFactor) {
                     var49.x = -Std.int(e1.pivot.coordX);
                     var49.y = -Std.int(e1.pivot.coordY);
                 } else {
-                    if (!e1.pivot.isUndefined && e1.pivot.usingFactor) {
+                    var piv2 = e1.pivot;
+                    if (!piv2.isUndefined && piv2.usingFactor) {
                         var49.x = -Std.int(rawTileWidth * e1.pivot.centerFactorX);
                         var49.y = -Std.int(rawTileHeight * e1.pivot.centerFactorY);
                     }
@@ -144,6 +147,7 @@ class HookChain extends Process {
         var var175: Null<Int> = 0;
         var var55: Null<Float> = cast 1;
         var var56: Null<Float> = 0.5;
+        var __dcNs: Null<Bool> = null;
         var wrapper3: h2d.Object<Dynamic> = this.wrapper;
         if (var56 == null) {
             var56 = 0.0;

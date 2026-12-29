@@ -290,10 +290,9 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         if (super.get_cycle() == 0) {
+            {
             var owner2: en.Hero = this.owner;
-            var ownerDir: Int = this.owner.dir;
-            var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            var var44: Float = ownerDir * propsBump;
+            var var44: Float = (this.owner.dir : Float) * (cast(super.get_curSkillInf().props.bump, Float));
             if (owner2.life > 0 && !owner2.destroyed) {
                 var var48: Int;
                 var48 = (var44 > 0.0 ? 1 : -1);
@@ -321,20 +320,14 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                     (cast owner2 : Entity).bump(var44, 0.0, true);
                 }
             }
-            var viewport2: Viewport = this.owner._level.viewport;
-            var ownerDir2: Int = this.owner.dir;
-            var var80: Null<Float> = (this.shouldCrit ? 2.5 : cast 1);
-            viewport2.bumpDir(ownerDir2, var80);
+            }
+            this.owner._level.viewport.bumpDir(this.owner.dir, (this.shouldCrit ? 2.5 : cast 1));
         } else {
             if (super.get_cycle() == 1) {
+                {
                 var owner3: en.Hero;
                 owner3 = this.owner;
-                var ownerDir3: Int;
-                ownerDir3 = this.owner.dir;
-                var propsBump2: Float;
-                propsBump2 = cast(super.get_curSkillInf().props.bump, Float);
-                var var93: Float;
-                var93 = ownerDir3 * propsBump2;
+                var var93: Float = (this.owner.dir : Float) * (cast(super.get_curSkillInf().props.bump, Float));
                 if (owner3.life > 0 && !owner3.destroyed) {
                     var var98: Int;
                     var98 = (var93 > 0.0 ? 1 : -1);
@@ -359,30 +352,21 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                         var111 = (var127 < 0.0 ? -var127 : var127);
                     }
                     if (var108 < var111) {
-                        owner3.bump(var93, 0.0, true);
+                        (cast owner3 : Entity).bump(var93, 0.0, true);
                     }
                 }
-                var viewport3: Viewport;
-                viewport3 = this.owner._level.viewport;
-                var var148: Float;
-                var148 = Math.PI / 2.0 + Math.PI / 4.0 * -this.owner.dir;
-                var var152: Null<Float> = (this.shouldCrit ? cast 3 : cast 1);
-                viewport3.bumpAng(var148, var152);
+                }
+                this.owner._level.viewport.bumpAng(Math.PI / 2.0 + Math.PI / 4.0 * -this.owner.dir, (this.shouldCrit ? 3 : 1));
             } else {
                 if (super.get_cycle() == 2) {
-                    var viewport4: Viewport;
-                    viewport4 = this.owner._level.viewport;
-                    var var173: Float;
-                    var173 = Math.PI / 2.0 + Math.PI / 4.0 * -this.owner.dir;
-                    var var177: Null<Float> = (this.shouldCrit ? cast 2 : 0.5);
-                    viewport4.bumpAng(var173, var177);
+                    this.owner._level.viewport.bumpAng(Math.PI / 2.0 + Math.PI / 4.0 * -this.owner.dir, (this.shouldCrit ? 2 : 0.5));
                 }
             }
         }
         if (this.shouldCrit) {
             var owner4: en.Hero = this.owner;
             var owner5: en.Hero = this.owner;
-            this.owner._level.fx.dispShockWave((owner4.cx + owner4.xr) * 24.0, (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5, 0.2, 0.3, null);
+                        this.owner._level.fx.dispShockWave((owner4.cx + owner4.xr) * 24.0, (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5, 0.2, 0.3, null);
         }
         var anyHit: Bool = false;
         var owner6: en.Hero = this.owner;
@@ -411,7 +395,8 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
             this.owner._level.fx.debugArea(this.getRealCurArea(), null);
         }
         if (this.shouldCrit && super.get_cycle() == 2) {
-            super.set_cycle(super.get_cycle() - 1);
+            var weapon: tool.weap.RhythmicBlade = this;
+            weapon.set_cycle(weapon.get_cycle() - 1);
         }
         return anyHit;
     }

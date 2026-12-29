@@ -47,17 +47,6 @@ class VaniaTorch extends Entity {
         super.initGfx();
         super.initSprite(Assets.common, "torch", 0.5, 1.0, Const.DP_ROOM_WALLS, null, null, null);
         var bd: BiomeDisp = (cast this._level.lDisp : BiomeDisp);
-        var var5: Float;
-        var varY: Float;
-        var spr: HSprite;
-        var frameData: FrameData;
-        var offset: h2d.col.IPoint;
-        var realX: Float;
-        var realY: Float;
-        var realWid: Float;
-        var realHei: Float;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
         if (bd.useTorchEmitter) {
             var fx: Fx = this._level.fx;
             var varA: Null<Float> = null;
@@ -80,33 +69,28 @@ class VaniaTorch extends Entity {
         var x2: Float = emitter.x;
         var y2: Float = emitter.y;
         var padding2: Int = emitter.padding;
-        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2) {
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + emitter.wid) {
             return false;
         }
-        if (x2 + emitter.wid < viewport2.x - (viewport2.wid >> 1) - padding2) {
-            return false;
-        }
-        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2) {
-            return false;
-        }
-        if (y2 + emitter.hei < viewport2.y - (viewport2.hei >> 1) - padding2) {
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + emitter.hei) {
             return false;
         }
         return true;
     };
             this.fxEmitter = emitter;
             var fxEmitter2: Emitter = this.fxEmitter;
-            var5 = (this.cx + this.xr) * 24.0;
-            varY = (this.cy + this.yr) * 24.0;
-            spr = this.spr;
+            var var5 = (this.cx + this.xr) * 24.0;
+            var varY = (this.cy + this.yr) * 24.0;
+            var spr = this.spr;
+            var offset: h2d.col.IPoint;
             if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
-                frameData = spr.frameData;
+                var frameData = spr.frameData;
                 spr.rawTile.setPosition(frameData.x, frameData.y);
                 spr.rawTile.setSize(frameData.wid, frameData.hei);
-                realX = frameData.realX;
-                realY = frameData.realY;
-                realWid = frameData.realWid;
-                realHei = frameData.realHei;
+                var realX: Float = frameData.realX;
+                var realY: Float = frameData.realY;
+                var realWid: Float = frameData.realWid;
+                var realHei: Float = frameData.realHei;
                 offset = new h2d.col.IPoint();
                 if (spr.pivot.isUsingCoord()) {
                     offset.x = -Std.int(spr.pivot.coordX + realX);
@@ -118,8 +102,8 @@ class VaniaTorch extends Entity {
                     }
                 }
             } else {
-                rawTileWidth = spr.rawTile.width;
-                rawTileHeight = spr.rawTile.height;
+                var rawTileWidth: Float = spr.rawTile.width;
+                var rawTileHeight: Float = spr.rawTile.height;
                 offset = new h2d.col.IPoint();
                 if (spr.pivot.isUsingCoord()) {
                     offset.x = -Std.int(spr.pivot.coordX);
@@ -163,18 +147,20 @@ class VaniaTorch extends Entity {
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         lightSpr2.updateTile();
+        {
         var lightSpr3: HSpriteBE = this.lightSpr;
-        var5 = (this.cx + this.xr) * 24.0;
-        varY = (this.cy + this.yr) * 24.0;
-        spr = this.spr;
+        var var5 = (this.cx + this.xr) * 24.0;
+        var varY = (this.cy + this.yr) * 24.0;
+        var spr = this.spr;
+        var offset: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
-            frameData = spr.frameData;
+            var frameData = spr.frameData;
             spr.rawTile.setPosition(frameData.x, frameData.y);
             spr.rawTile.setSize(frameData.wid, frameData.hei);
-            realX = frameData.realX;
-            realY = frameData.realY;
-            realWid = frameData.realWid;
-            realHei = frameData.realHei;
+            var realX: Float = frameData.realX;
+            var realY: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
             offset = new h2d.col.IPoint();
             if (spr.pivot.isUsingCoord()) {
                 offset.x = -Std.int(spr.pivot.coordX + realX);
@@ -186,8 +172,8 @@ class VaniaTorch extends Entity {
                 }
             }
         } else {
-            rawTileWidth = spr.rawTile.width;
-            rawTileHeight = spr.rawTile.height;
+            var rawTileWidth: Float = spr.rawTile.width;
+            var rawTileHeight: Float = spr.rawTile.height;
             offset = new h2d.col.IPoint();
             if (spr.pivot.isUsingCoord()) {
                 offset.x = -Std.int(spr.pivot.coordX);
@@ -203,6 +189,7 @@ class VaniaTorch extends Entity {
         spr.rawTile.dy = offset.y;
         lightSpr3.x = var5;
         lightSpr3.y = varY - spr.rawTile.height;
+        }
         var lightSpr4: HSpriteBE = this.lightSpr;
         if (lightSpr4._animManager == null) {
             lightSpr4._animManager = new AnimManager(lightSpr4);
@@ -231,18 +218,20 @@ class VaniaTorch extends Entity {
         lightSpr5._animManager.unsync();
         this.light = new PointLight(null);
         this._level.scroller.addChildAt(this.light, Const.DP_ROOM_BACK_FX);
+        {
         var light2: PointLight = this.light;
-        var5 = (this.cx + this.xr) * 24.0;
-        varY = (this.cy + this.yr) * 24.0;
-        spr = this.spr;
+        var var5 = (this.cx + this.xr) * 24.0;
+        var varY = (this.cy + this.yr) * 24.0;
+        var spr = this.spr;
+        var offset: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
-            frameData = spr.frameData;
+            var frameData = spr.frameData;
             spr.rawTile.setPosition(frameData.x, frameData.y);
             spr.rawTile.setSize(frameData.wid, frameData.hei);
-            realX = frameData.realX;
-            realY = frameData.realY;
-            realWid = frameData.realWid;
-            realHei = frameData.realHei;
+            var realX: Float = frameData.realX;
+            var realY: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
             offset = new h2d.col.IPoint();
             if (spr.pivot.isUsingCoord()) {
                 offset.x = -Std.int(spr.pivot.coordX + realX);
@@ -254,8 +243,8 @@ class VaniaTorch extends Entity {
                 }
             }
         } else {
-            rawTileWidth = spr.rawTile.width;
-            rawTileHeight = spr.rawTile.height;
+            var rawTileWidth: Float = spr.rawTile.width;
+            var rawTileHeight: Float = spr.rawTile.height;
             offset = new h2d.col.IPoint();
             if (spr.pivot.isUsingCoord()) {
                 offset.x = -Std.int(spr.pivot.coordX);
@@ -273,6 +262,7 @@ class VaniaTorch extends Entity {
         light2.x = var5;
         light2.posChanged = true;
         light2.y = varY - spr.rawTile.height;
+        }
         this._level.lDisp.applyLightConf(this.light, "DookuCastleTorch", -1.0);
     }
 

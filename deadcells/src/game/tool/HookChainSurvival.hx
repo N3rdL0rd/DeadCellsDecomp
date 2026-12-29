@@ -56,8 +56,6 @@ class HookChainSurvival extends Process {
     public var lastCheck: tool.FPoint;
 
     public function new(e: en.mob.AmazonSurvival, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Entity>), _hand: String) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         this.hand = "";
         this.lastWy = 0.0;
         this.lastWx = 0.0;
@@ -86,28 +84,29 @@ class HookChainSurvival extends Process {
         var d: Float = this.maxChainLength - this.grapplingWid;
         while (d > 0.0) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            if (k == null || 0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= 0) {
+            var rnd: Int->Int = null;
+            var par: h2d.Object<Dynamic> = null;
+            var frame0: Int = 0;
+            if (k == null || frame0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= frame0) {
                 throw "Unknown group " + k;
             }
             var var93: LibGroup = (k == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(k));
-            var var35: ((Int) -> Int) = (null == null ? Std.random : null);
-            var var29: Int = var93.frames.length;
-            var29 = var35(var93.frames.length);
-            var var36: Null<Int> = var29;
+            var var36: Null<Int> = (rnd == null ? Std.random : rnd)(var93.frames.length);
+            var smooth: Null<Bool> = null;
             if (var36 == null) {
                 var36 = 0;
             }
             var e1: HSprite = new HSprite(assetsGameElements, k, var36);
-            if (__dcNp != null) {
-                __dcNp.addChild(e1);
+            if (par != null) {
+                par.addChild(e1);
             }
             var e1Pivot: SpritePivot = e1.pivot;
             e1Pivot.centerFactorX = 0.0;
             e1Pivot.centerFactorY = 0.0;
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
-            if (__dcNs != null) {
-                e1.smooth = __dcNs;
+            if (smooth != null) {
+                e1.smooth = smooth;
             }
             this.owner._level.scroller.addChildAt(e1, Const.DP_ROOM_FRONT_HERO);
             var e1Pivot2: SpritePivot = e1.pivot;
@@ -126,11 +125,13 @@ class HookChainSurvival extends Process {
                 var realWid2: Float = e1FrameData.realWid;
                 var realHei2: Float = e1FrameData.realHei;
                 var49 = new h2d.col.IPoint();
-                if (!e1.pivot.isUndefined && !e1.pivot.usingFactor) {
+                var owner3284 = e1.pivot;
+                if (!owner3284.isUndefined && !owner3284.usingFactor) {
                     var49.x = -Std.int(e1.pivot.coordX + realX2);
                     var49.y = -Std.int(e1.pivot.coordY + realY2);
                 } else {
-                    if (!e1.pivot.isUndefined && e1.pivot.usingFactor) {
+                    var owner3631 = e1.pivot;
+                    if (!owner3631.isUndefined && owner3631.usingFactor) {
                         var49.x = -Std.int(realWid2 * e1.pivot.centerFactorX + realX2);
                         var49.y = -Std.int(realHei2 * e1.pivot.centerFactorY + realY2);
                     }
@@ -139,11 +140,13 @@ class HookChainSurvival extends Process {
                 var rawTileWidth: Float = e1.rawTile.width;
                 var rawTileHeight: Float = e1.rawTile.height;
                 var49 = new h2d.col.IPoint();
-                if (!e1.pivot.isUndefined && !e1.pivot.usingFactor) {
+                var piv1 = e1.pivot;
+                if (!piv1.isUndefined && !piv1.usingFactor) {
                     var49.x = -Std.int(e1.pivot.coordX);
                     var49.y = -Std.int(e1.pivot.coordY);
                 } else {
-                    if (!e1.pivot.isUndefined && e1.pivot.usingFactor) {
+                    var piv2 = e1.pivot;
+                    if (!piv2.isUndefined && piv2.usingFactor) {
                         var49.x = -Std.int(rawTileWidth * e1.pivot.centerFactorX);
                         var49.y = -Std.int(rawTileHeight * e1.pivot.centerFactorY);
                     }
@@ -156,6 +159,7 @@ class HookChainSurvival extends Process {
         var var191: Null<Int> = 0;
         var var55: Null<Float> = 0.5;
         var var56: Null<Float> = 0.5;
+        var __dcNs: Null<Bool> = null;
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
         if (var56 == null) {
             var56 = 0.0;
@@ -184,9 +188,7 @@ class HookChainSurvival extends Process {
             glowShader = new GlowKey(null);
             (cast this.grappling.addShader(glowShader) : GlowKey);
         }
-        var var215: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var215[0] = cast { inner: 16761666 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var215);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 16761666 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         glowShader.setGlowDatas(colorsData);
     }
 

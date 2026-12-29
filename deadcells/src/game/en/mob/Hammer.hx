@@ -283,7 +283,10 @@ class Hammer extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jumpBack");
-        var s: OldSkill = super.createOldSkill(inf.id, (__lam0: Float) -> __anon_28014(__ClosureCtx_13126.Ctx(inf, this), __lam0));
+        var s: OldSkill = super.createOldSkill(inf.id, function(__lam0: Float): Void {
+            this.spr.get_anim().stopWithStateAnims();
+            this.get_mvWalk().hJump(-this.dir * cast(inf.props.distance, Float), 0.6, 1.4, false);
+        });
         s.dynOnChargeStart = function(): Void {
     this.spr.get_anim().play("idleAtkLoad", null, null).loop(null);
 };
@@ -305,8 +308,7 @@ class Hammer extends en.Mob {
         };
         atk.dynOnExecute = (inf) -> {
         atk.playReleaseSfx(null, null);
-        var var10: Null<Int> = n;
-        for (i in 0...cast(var10, Int)) {
+        for (i in 0...cast(n, Int)) {
             this.delayer.addS(null, () -> {
         var pivot2: SpritePivot;
         var var25: LibGroup;
@@ -328,29 +330,13 @@ class Hammer extends en.Mob {
         gCd._setF(369098752, cast(propsTriggerDelay, Float) * var141 * g.cd.baseFps, false);
         g.onTrigger = () -> {
         var e: tool.Team.TeamIterator;
-        var e1: Entity;
         var var86: Float;
         var var88: Float;
-        var var98: Float;
-        var var114: Float;
         var var29: Bool;
         var var125: Float;
-        var var44: String;
-        var var38: Array<Float>;
-        var var141: Float;
         var var150: Float;
-        var var155: Float;
-        var var168: Float;
-        var var181: Float;
-        var var199: Float;
-        var var215: Float;
-        var var223: Float;
         var var258: Float;
         var var260: Float;
-        var var272: Float;
-        var var288: Float;
-        var var295: Float;
-        var var297: Bool;
         var r: Float = inf1.radius;
         g._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24.0, 16711680, null);
         g._level.viewport.shakeS(0.15, 0.25, 0.25);
@@ -364,7 +350,7 @@ class Hammer extends en.Mob {
             e = var80.opponentsIterator.reset(var80);
         }
         while (e.hasNext()) {
-            e1 = e.next();
+            var e1: Entity = e.next();
             if (e1.canBeHitBy(g)) {
                 if (e1 == null) {
                     var86 = 99999.0;
@@ -372,8 +358,9 @@ class Hammer extends en.Mob {
                     if (e1 == null) {
                         var88 = 99999.0;
                     } else {
-                        var98 = g.cx + g.xr - (e1.cx + e1.xr);
-                        var114 = g.cy + g.yr - 0.020833333333333332 * g.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                        var roundtripScale: Float = 0.020833333333333332;
+                        var var98: Float = g.cx + g.xr - (e1.cx + e1.xr);
+                        var var114: Float = g.cy + g.yr - roundtripScale * g.hei - (e1.cy + e1.yr - roundtripScale * e1.hei);
                         var88 = var98 * var98 + var114 * var114;
                     }
                     var86 = Math.sqrt(var88);
@@ -388,6 +375,8 @@ class Hammer extends en.Mob {
         }
         var radius2: Float = inf1.radius;
         var power2: Dynamic = inf1.power;
+        var rng: libs.Rand = null;
+        var det: Bool = false;
         if (power2 == null) {
             var125 = 0.0;
         } else {
@@ -397,56 +386,39 @@ class Hammer extends en.Mob {
                     var125 = cast(power2, Float);
                 case TBool:
                     var125 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                case TClass(var35):
-                    if (var35 != hl.types.ArrayBase) {
-                        if (var35 != String) {
-                            var125 = 0.0;
+                case TClass(Array):
+                    var range: Array<Float> = power2;
+                    if (range.length == 1) {
+                        if (det || Cdb.NO_RANDOM) {
+                            var125 = range[0];
                         } else {
-                            if (power2 == null) {
-                                var44 = null;
+                            var first: Float = range[0];
+                            var spread: Float;
+                            if (rng == null) {
+                                spread = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var44 = Std.string(power2);
+                                spread = 0.9 + rng.rand() * 0.20000000000000007;
                             }
-                            var125 = cast(Std.parseInt("0x" + var44.substr(1, 999)), Int);
+                            var scaled: Float = first * spread;
+                            var rounded: Float = (Type.typeof(range[0]) == Type.ValueType.TInt ? Std.int((scaled > 0.0 ? scaled + 0.5 : (scaled < 0.0 ? scaled - 0.5 : 0.0))) : scaled);
+                            var125 = rounded;
                         }
                     } else {
-                        var38 = power2;
-                        if (var38.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var141 = var38[0];
-                                if (null == null) {
-                                    var150 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var155 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var155;
-                                    var150 = 0.9 + ((Std.int(var155) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var168 = var141 * var150;
-                                if (Type.typeof(var38[0]) == Type.ValueType.TInt) {
-                                    var181 = Std.int((var168 > 0.0 ? var168 + 0.5 : (var168 < 0.0 ? var168 - 0.5 : 0.0)));
-                                } else {
-                                    var181 = var168;
-                                }
-                                var125 = var181;
-                            } else {
-                                var125 = var38[0];
-                            }
+                        if (det) {
+                            var125 = (range[0] + range[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var125 = (var38[0] + var38[1]) * 0.5;
+                            if (rng == null) {
+                                var low: Float = range[0];
+                                var high: Float = range[1];
+                                var125 = low + Math.random() * (high - low);
                             } else {
-                                if (null == null) {
-                                    var199 = var38[0];
-                                    var125 = var199 + Math.random() * (var38[1] - var199);
-                                } else {
-                                    var215 = var38[0];
-                                    var223 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var223;
-                                    var125 = var215 + ((Std.int(var223) & 1073741823) : Int) % 10007 / 10007.0 * (var38[1] - var215);
-                                }
+                                var low2: Float = range[0];
+                                var125 = low2 + rng.rand() * (range[1] - low2);
                             }
                         }
                     }
+                case TClass(String):
+                    var125 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
                 default:
                     var125 = 0.0;
             }
@@ -459,18 +431,19 @@ class Hammer extends en.Mob {
                     if (var23 == null) {
                         var260 = 99999.0;
                     } else {
-                        var272 = g.cx + g.xr - (var23.cx + var23.xr);
-                        var288 = g.cy + g.yr - 0.020833333333333332 * g.hei - (var23.cy + var23.yr - 0.020833333333333332 * var23.hei);
+                        var roundtripScale: Float = 0.020833333333333332;
+                        var var272: Float = g.cx + g.xr - (var23.cx + var23.xr);
+                        var var288: Float = g.cy + g.yr - roundtripScale * g.hei - (var23.cy + var23.yr - roundtripScale * var23.hei);
                         var260 = var272 * var272 + var288 * var288;
                     }
                     var258 = Math.sqrt(var260);
                 }
                 if (var258 < radius2) {
-                    var295 = var125 * g.getIntensityFromDist(var23, radius2);
+                    var var295: Float = var125 * g.getIntensityFromDist(var23, radius2);
                     if (var295 <= 0.0) {
                         continue;
                     }
-                    var297 = true;
+                    var var297: Bool = true;
                     if (g.parent != null) {
                         var297 = Std.is(g.parent, en.Hero);
                     }
@@ -507,58 +480,36 @@ class Hammer extends en.Mob {
         return;
     };
         atk1.dynOnExecute = (inf) -> {
-        var var52: pr.Level;
-        var cx2: Int;
-        var var55: en.mob.Hammer;
-        var cy2: Int;
-        var var56: Int;
-        var brutalityTier2: Int;
-        var var59: en.mob.Hammer;
-        var survivalTier2: Int;
-        var var60: Int;
-        var var61: en.mob.Hammer;
-        var tacticTier2: Int;
-        var var66: Float;
-        var var67: Int;
-        var brutalityTier3: Int;
-        var var70: en.mob.Hammer;
-        var survivalTier3: Int;
-        var var71: Int;
-        var var72: en.mob.Hammer;
-        var tacticTier3: Int;
-        var e: en.mob.S_Fly;
-        var var93: en.mob.Hammer;
-        var aTarget2: Entity;
         this._level.viewport.shakeS(0.2, 0.5, 0.3);
         atk1.playReleaseSfx(null, null);
         this._level.fx.hammerPop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 75.6);
         var propsCount: Null<Int> = inf2.props.count;
         for (i in 0...cast(propsCount, Int)) {
-            var52 = this._level;
-            cx2 = this.cx;
-            var55 = this;
-            cy2 = var55.cy;
-            var56 = var55.cy - 2;
-            brutalityTier2 = this.brutalityTier;
-            var59 = this;
-            survivalTier2 = var59.survivalTier;
-            var60 = brutalityTier2 + var59.survivalTier;
-            var61 = this;
-            tacticTier2 = var61.tacticTier;
-            var66 = (var60 + var61.tacticTier) / 3.0;
-            var67 = Std.int(var66);
-            brutalityTier3 = this.brutalityTier;
-            var70 = this;
-            survivalTier3 = var70.survivalTier;
-            var71 = brutalityTier3 + var70.survivalTier;
-            var72 = this;
-            tacticTier3 = var72.tacticTier;
-            e = new en.mob.S_Fly(var52, cx2, var56, var67, Std.int((var71 + var72.tacticTier) / 3.0));
+            var var52: pr.Level = this._level;
+            var cx2: Int = this.cx;
+            var var55: en.mob.Hammer = this;
+            var cy2: Int = var55.cy;
+            var var56: Int = var55.cy - 2;
+            var brutalityTier2: Int = this.brutalityTier;
+            var var59: en.mob.Hammer = this;
+            var survivalTier2: Int = var59.survivalTier;
+            var var60: Int = brutalityTier2 + var59.survivalTier;
+            var var61: en.mob.Hammer = this;
+            var tacticTier2: Int = var61.tacticTier;
+            var var66: Float = (var60 + var61.tacticTier) / 3.0;
+            var var67: Int = Std.int(var66);
+            var brutalityTier3: Int = this.brutalityTier;
+            var var70: en.mob.Hammer = this;
+            var survivalTier3: Int = var70.survivalTier;
+            var var71: Int = brutalityTier3 + var70.survivalTier;
+            var var72: en.mob.Hammer = this;
+            var tacticTier3: Int = var72.tacticTier;
+            var e: en.mob.S_Fly = new en.mob.S_Fly(var52, cx2, var56, var67, Std.int((var71 + var72.tacticTier) / 3.0));
             e.init();
             e.dy = -(0.35 + Math.random() * 0.20000000000000007);
             e.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            var93 = this;
-            aTarget2 = var93.aTarget;
+            var var93: en.mob.Hammer = this;
+            var aTarget2: Entity = var93.aTarget;
             e.setNemesisTarget(var93.aTarget);
             e.parent = this;
             e.lockAiS(i * 0.1);

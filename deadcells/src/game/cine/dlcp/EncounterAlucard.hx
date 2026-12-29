@@ -9,8 +9,8 @@ class EncounterAlucard extends GameCinematic {
     public var hero: en.Hero;
 
     public function new(h: en.Hero) {
-        var elevator: en.inter.elevator.PurpleElevator = cast null;
-        var npc: en.inter.npc.AlucardNpc = cast null;
+        var elevator: en.inter.elevator.PurpleElevator;
+        var npc: en.inter.npc.AlucardNpc;
         super();
         var story: tool.StoryManager = pr.Game.ME.user.story;
         this.hero = h;
@@ -26,18 +26,8 @@ class EncounterAlucard extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var19: Int;
         var hero2: en.Hero = this.hero;
-        var var16: EncounterAlucard = this;
-        var hero3: en.Hero = this.hero;
-        var var9: Float = npc.cx * 24;
-        if (npc == null) {
-            var19 = hero2.dir;
-        } else {
-            var var21: Float = hero2.cx + hero2.xr;
-            var19 = ((npc.cx + npc.xr) * 24.0 < var21 * 24.0 ? -1 : 1);
-        }
-        var16.heroWalkUntil(hero3, var9, var19, 2.0, null);
+        this.heroWalkUntil(this.hero, npc.cx * 24, cast((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -49,7 +39,9 @@ class EncounterAlucard extends GameCinematic {
         var loaderTmp1 = hxd.Res.get_loader();
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_alucard_coffin_open.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
-        this.cm.__add(this.hero.lookAt.bind(npc), 0, null);
+        this.cm.__add(function(): Void {
+            this.hero.lookAt(npc);
+        }, 0, null);
         this.cm.__add(function(): Void {
 
     
@@ -231,7 +223,9 @@ class EncounterAlucard extends GameCinematic {
         audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/inter/mechanism1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         if (elevator != null) {
-            this.cm.__add(this.createElevatorPointer.bind(elevator), 0, null);
+            this.cm.__add(function(): Void {
+                this.createElevatorPointer(elevator);
+            }, 0, null);
         }
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);

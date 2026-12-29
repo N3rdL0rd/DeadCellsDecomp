@@ -63,7 +63,8 @@ class Fountain extends en.Interactive {
         var var24: Null<Int>;
         if (this.used) {
             var assetsFx: SpriteLib = Assets.fx;
-            if (0 < 0 || !assetsFx.groups.exists("fxAlambic") || (assetsFx.groups.get("fxAlambic") : LibGroup).frames.length <= 0) {
+            var frame: Int = 0;
+            if (frame < 0 || !assetsFx.groups.exists("fxAlambic") || (assetsFx.groups.get("fxAlambic") : LibGroup).frames.length <= frame) {
                 throw "Unknown group " + "fxAlambic";
             }
             var24 = (assetsFx.groups.get("fxAlambic") : LibGroup).frames.length - 1;
@@ -72,6 +73,8 @@ class Fountain extends en.Interactive {
         }
         var var118: Null<Float> = 0.238;
         var var120: Null<Float> = 1.0;
+        var rtSpriteSmooth25: Null<Bool> = null;
+        var rtSpriteParent25: h2d.Object<Dynamic> = null;
         if (var120 == null) {
             var120 = 0.0;
         }
@@ -82,25 +85,25 @@ class Fountain extends en.Interactive {
             var24 = 0;
         }
         var hSprite: HSprite = new HSprite(assetsFx2, "fxAlambic", var24);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (rtSpriteParent25 != null) {
+            rtSpriteParent25.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var118, Float);
         pivot2.centerFactorY = cast(var120, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSpriteSmooth25 != null) {
+            hSprite.smooth = rtSpriteSmooth25;
         }
         this.liquidFX = hSprite;
         this._level.scroller.addChildAt(this.liquidFX, Const.DP_ROOM_BACK);
         var liquidFX2: HSprite = this.liquidFX;
-        var var141: Int = Std.int((this.cx + this.xr) * 24.0 - 38.0);
+        var var141: Float = Std.int((this.cx + this.xr) * 24.0 - 38.0);
         liquidFX2.posChanged = true;
         liquidFX2.x = var141;
         var liquidFX3: HSprite = this.liquidFX;
-        var var151: Int = Std.int((this.cy + this.yr) * 24.0);
+        var var151: Float = Std.int((this.cy + this.yr) * 24.0);
         liquidFX3.posChanged = true;
         liquidFX3.y = var151;
         this.liquidFX.blendMode = h2d.BlendMode.Add;
@@ -109,14 +112,14 @@ class Fountain extends en.Interactive {
         var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
         var w2: Float = scrollerFogColor.w;
         var var41: Float;
-        if (w2 < 0.0) {
-            var41 = 0.0;
-        } else {
+        if (!(w2 < 0.0)) {
             if (w2 > 1.0) {
                 var41 = 1.0;
             } else {
                 var41 = w2;
             }
+        } else {
+            var41 = 0.0;
         }
         var var169: Int = Std.int(var41 * 255.0 + 0.499) << 24;
         var x2: Float = scrollerFogColor.x;
@@ -221,33 +224,30 @@ class Fountain extends en.Interactive {
             var var260: Float;
             var var261: Float;
             var var262: Float;
-            if (var248 != 0 && var248 != 6) {
-                switch (var248) {
-                    case 1:
-                        var260 = var252;
-                        var261 = 0.2;
-                        var262 = var250;
-                    case 2:
-                        var260 = var250;
-                        var261 = 0.2;
-                        var262 = var258;
-                    case 3:
-                        var260 = var250;
-                        var261 = var252;
-                        var262 = 0.2;
-                    case 4:
-                        var260 = var258;
-                        var261 = var250;
-                        var262 = 0.2;
-                    default:
-                        var260 = 0.2;
-                        var261 = var250;
-                        var262 = var252;
-                }
-            } else {
+            if (var248 == 0 || var248 == 6) {
                 var260 = 0.2;
                 var261 = var258;
                 var262 = var250;
+            } else if (var248 == 1) {
+                var260 = var252;
+                var261 = 0.2;
+                var262 = var250;
+            } else if (var248 == 2) {
+                var260 = var250;
+                var261 = 0.2;
+                var262 = var258;
+            } else if (var248 == 3) {
+                var260 = var250;
+                var261 = var252;
+                var262 = 0.2;
+            } else if (var248 == 4) {
+                var260 = var258;
+                var261 = var250;
+                var262 = 0.2;
+            } else {
+                var260 = 0.2;
+                var261 = var250;
+                var262 = var252;
             }
             var245 = Math.round(var260 * 255.0);
             var244 = Math.round(var261 * 255.0);

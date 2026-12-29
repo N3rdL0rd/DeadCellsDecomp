@@ -182,23 +182,9 @@ class Skull extends en.Mob {
         this.dir = var52;
         super.fixedUpdate();
         if (!super.aiLocked() && !super.moveBlocked()) {
-            var dx2: Float = this.dx;
-            var dir2: Int = this.dir;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var propsMaxSpeed: Null<Float> = this._infos.props.maxSpeed;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var propsMaxSpeed2: Null<Float> = this._infos.props.maxSpeed;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var var81: Float = cast(propsMaxSpeed, Float) - (cast(propsMaxSpeed2, Float) - cast(this._infos.props.minSpeed, Float)) * this.cd._getRatio(127926272);
-            this.dx = dx2 + dir2 * var81 * super.getMoveSpeedMul();
+            this.dx += this.dir * (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - ({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.minSpeed) * this.cd._getRatio(127926272)) * super.getMoveSpeedMul();
             var s: Float = 0.04 * super.getMoveSpeedMul();
-            if (this.floatLineY + 5.0 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
+            if ((this.cy + this.yr) * 24.0 - this.hei * 0.5 > this.floatLineY + 5.0) {
                 this.dy -= s;
             } else {
                 if ((this.cy + this.yr) * 24.0 - this.hei * 0.5 < this.floatLineY - 5.0) {
@@ -212,9 +198,7 @@ class Skull extends en.Mob {
         } else {
             var24 = this._level.map;
         }
-        var cx2: Int = this.cx;
-        var cy2: Int = this.cy;
-        if (var24.hasColl(cx2, cy2)) {
+        if (var24.hasColl(this.cx, this.cy)) {
             this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16757504, 15812366);
             super.destroy();
         }
@@ -226,22 +210,14 @@ class Skull extends en.Mob {
             } else {
                 var27 = this._level.map;
             }
-            var cx3: Int = this.cx;
-            var cy3: Int = this.cy;
-            if (!(var27.hasColl(cx3, cy3))) {
-                var distToCeilCase2: Float;
-                distToCeilCase2 = super.distToCeilCase(null);
-                if (cast(this.wallSkill.props.distance, Float) >= distToCeilCase2) {
-                    var var36: LevelMap;
-                    if (this._level == null) {
-                        var36 = null;
-                    } else {
-                        var36 = this._level.map;
-                    }
-                    this.ceilY = var36.getCeilY(this.cx, this.cy, null, null) * 24;
+            if (!(var27.hasColl(this.cx, this.cy)) && super.distToCeilCase(null) <= cast(this.wallSkill.props.distance, Float)) {
+                var var36: LevelMap;
+                if (this._level == null) {
+                    var36 = null;
                 } else {
-                    this.ceilY = (this.cy + this.yr) * 24.0 - cast(this.wallSkill.props.distance, Float) * 24.0;
+                    var36 = this._level.map;
                 }
+                this.ceilY = var36.getCeilY(this.cx, this.cy, null, null) * 24;
             } else {
                 this.ceilY = (this.cy + this.yr) * 24.0 - cast(this.wallSkill.props.distance, Float) * 24.0;
             }
@@ -251,22 +227,14 @@ class Skull extends en.Mob {
             } else {
                 var201 = this._level.map;
             }
-            var cx4: Int = this.cx;
-            var cy4: Int = this.cy;
-            if (!(var201.hasColl(cx4, cy4))) {
-                var distToGroundCase2: Float;
-                distToGroundCase2 = super.distToGroundCase();
-                if (cast(this.wallSkill.props.distance, Float) >= distToGroundCase2) {
-                    var var43: LevelMap;
-                    if (this._level == null) {
-                        var43 = null;
-                    } else {
-                        var43 = this._level.map;
-                    }
-                    this.groundY = (var43.getGroundY(this.cx, this.cy) + 1) * 24;
+            if (!(var201.hasColl(this.cx, this.cy)) && super.distToGroundCase() <= cast(this.wallSkill.props.distance, Float)) {
+                var var43: LevelMap;
+                if (this._level == null) {
+                    var43 = null;
                 } else {
-                    this.groundY = (this.cy + this.yr) * 24.0 + cast(this.wallSkill.props.distance, Float) * 24.0;
+                    var43 = this._level.map;
                 }
+                this.groundY = (var43.getGroundY(this.cx, this.cy) + 1) * 24;
             } else {
                 this.groundY = (this.cy + this.yr) * 24.0 + cast(this.wallSkill.props.distance, Float) * 24.0;
             }
@@ -279,9 +247,7 @@ class Skull extends en.Mob {
             } else {
                 var253 = this._level.map;
             }
-            var cx5: Int = this.cx;
-            var cy5: Int = this.cy;
-            var273 = !(var253.hasColl(cx5, cy5));
+            var273 = !(var253.hasColl(this.cx, this.cy));
         } else {
             var273 = false;
         }
@@ -306,7 +272,7 @@ class Skull extends en.Mob {
                 if (this.ceilY >= 0.0 && (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= this.ceilY && (this.cy + this.yr) * 24.0 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) {
                     this.wallHit(e1);
                 }
-                if (this.groundY >= 0.0 && (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= super.get_headY() && this.groundY >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) {
+                if (this.groundY >= 0.0 && (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= this.get_headY() && this.groundY >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) {
                     this.wallHit(e1);
                 }
             }

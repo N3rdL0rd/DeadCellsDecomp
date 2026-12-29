@@ -80,27 +80,23 @@ class RockDoor extends en.inter.Exit {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var28 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            if (spr2.pivot.isUsingCoord()) {
                 var28.x = -Std.int(spr2.pivot.coordX + realX2);
                 var28.y = -Std.int(spr2.pivot.coordY + realY2);
-            } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
-                    var28.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
-                    var28.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
-                }
+            } else if (spr2.pivot.isUsingFactor()) {
+                var28.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
+                var28.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
             }
         } else {
             var rawTileWidth2: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
             var28 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            if (spr2.pivot.isUsingCoord()) {
                 var28.x = -Std.int(spr2.pivot.coordX);
                 var28.y = -Std.int(spr2.pivot.coordY);
-            } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
-                    var28.x = -Std.int(rawTileWidth2 * spr2.pivot.centerFactorX);
-                    var28.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
-                }
+            } else if (spr2.pivot.isUsingFactor()) {
+                var28.x = -Std.int(rawTileWidth2 * spr2.pivot.centerFactorX);
+                var28.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
             }
         }
         spr2.rawTile.dx = var28.x;
@@ -123,14 +119,12 @@ class RockDoor extends en.inter.Exit {
                 var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var144 = new h2d.col.IPoint();
-                if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+                if (spr3.pivot.isUsingCoord()) {
                     var144.x = -Std.int(spr3.pivot.coordX + realX3);
                     var144.y = -Std.int(spr3.pivot.coordY + realY3);
-                } else {
-                    if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
-                        var144.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
-                        var144.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
-                    }
+                } else if (spr3.pivot.isUsingFactor()) {
+                    var144.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
+                    var144.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
                 }
             } else {
                 var rawTileWidth3: Float;
@@ -138,14 +132,12 @@ class RockDoor extends en.inter.Exit {
                 var rawTileHeight2: Float;
                 rawTileHeight2 = spr3.rawTile.height;
                 var144 = new h2d.col.IPoint();
-                if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+                if (spr3.pivot.isUsingCoord()) {
                     var144.x = -Std.int(spr3.pivot.coordX);
                     var144.y = -Std.int(spr3.pivot.coordY);
-                } else {
-                    if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
-                        var144.x = -Std.int(rawTileWidth3 * spr3.pivot.centerFactorX);
-                        var144.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
-                    }
+                } else if (spr3.pivot.isUsingFactor()) {
+                    var144.x = -Std.int(rawTileWidth3 * spr3.pivot.centerFactorX);
+                    var144.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
                 }
             }
             spr3.rawTile.dx = var144.x;
@@ -158,23 +150,25 @@ class RockDoor extends en.inter.Exit {
         if (this._level.map.infos.id != "Lighthouse" && this._level.map.infos.id != "T_Queen") {
             var var204: Null<Float> = 0.5;
             var var206: Null<Float> = cast 1;
+            var rtSpriteSmooth106: Null<Bool> = null;
+            var rtSpriteParent106: h2d.Object<Dynamic> = null;
             if (var206 == null) {
                 var206 = 0.0;
             }
             if (var204 == null) {
                 var204 = 0.0;
             }
-            var hSprite: HSprite = new HSprite(this._level.slib, "tumulusDoorFx");
-            if (null != null) {
-                null.addChild(hSprite);
+            var hSprite: HSprite = new HSprite(this._level.slib, "tumulusDoorFx", 0);
+            if (rtSpriteParent106 != null) {
+                rtSpriteParent106.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = cast(var204, Float);
             pivot2.centerFactorY = cast(var206, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (rtSpriteSmooth106 != null) {
+                hSprite.smooth = rtSpriteSmooth106;
             }
             this.grid = hSprite;
             this._level.scroller.addChildAt(this.grid, layer);
@@ -184,26 +178,29 @@ class RockDoor extends en.inter.Exit {
         }
         var slib2: SpriteLib = this._level.slib;
         var var238: String = tname + "Background";
-        if (var238 != null && 0 >= 0 && slib2.groups.exists(var238) && (slib2.groups.get(var238) : LibGroup).frames.length > 0) {
+        var zero: Int = 0;
+        if (var238 != null && zero >= 0 && slib2.groups.exists(var238) && (slib2.groups.get(var238) : LibGroup).frames.length > zero) {
             var var243: Null<Float> = 0.5;
             var var245: Null<Float> = cast 1;
+            var rtSpriteSmooth135: Null<Bool> = null;
+            var rtSpriteParent135: h2d.Object<Dynamic> = null;
             if (var245 == null) {
                 var245 = 0.0;
             }
             if (var243 == null) {
                 var243 = 0.0;
             }
-            var hSprite2: HSprite = new HSprite(this._level.slib, tname + "Background");
-            if (null != null) {
-                null.addChild(hSprite2);
+            var hSprite2: HSprite = new HSprite(this._level.slib, tname + "Background", 0);
+            if (rtSpriteParent135 != null) {
+                rtSpriteParent135.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
             pivot3.centerFactorX = cast(var243, Float);
             pivot3.centerFactorY = cast(var245, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (null != null) {
-                hSprite2.smooth = null;
+            if (rtSpriteSmooth135 != null) {
+                hSprite2.smooth = rtSpriteSmooth135;
             }
             this.sprBg = hSprite2;
             this._level.scroller.addChildAt(this.sprBg, layer);
@@ -242,8 +239,6 @@ class RockDoor extends en.inter.Exit {
                 if (var304 == null) {
                     var304 = 0;
                 }
-                var tile2: h2d.Tile;
-                tile2 = lDispSbAddProps.tile;
                 if (lDispSbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
                     lDispSbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
                 }

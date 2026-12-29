@@ -37,7 +37,7 @@ class CollectorSaying extends Pkg_ui_Process {
         this.bgColor = Color.capInt(2237002, 1.0, 0.32);
         this.shake = 0.0;
         super.createRootInLayers(p.root, Const.ROOT_DP_CTX_UI);
-        this.tf = new Text(null, null, null, null, null, null);
+        this.tf = new Text(null, null, null, (null : Null<Float>), null, null);
         this.uMaxWid = 150;
         this.root.addChildAt(this.tf, 1);
         this.box = UIBox.drawBoxCollector(0.0, 0.0, this.padding, this.padding, this.bgColor);

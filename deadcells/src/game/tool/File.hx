@@ -10,16 +10,13 @@ class File {
     public static var steamCloudStatus: Null<Bool> = null;
 
     public static function makeBackupZip(useCloud: Bool, reason: String): Void {
-        var b: haxe.io.Bytes = cast null;
         var var11: Dynamic;
-        var exists3: Bool;
-        var pathToBackupZip2: String;
         var now: Date = Date.now();
-        var zipEntry: ((String, haxe.io.Bytes) -> { var compressed: Bool; @:optional var crc32: Null<Int>; @:optional var data: haxe.io.Bytes; var dataSize: Int; @:optional var extraFields: haxe.ds.List<Dynamic>; @:optional var fileName: String; var fileSize: Int; @:optional var fileTime: Date; }) = (f, b) -> cast { fileName: f, fileSize: b.length, fileTime: now, compressed: false, dataSize: 0, data: b, crc32: haxe.crypto.Crc32.make(b) };
+        var zipEntry: ((String, haxe.io.Bytes) -> { var compressed: Bool; @:optional var crc32: Null<Int>; @:optional var data: haxe.io.Bytes; var dataSize: Int; @:optional var extraFields: haxe.ds.List<Dynamic>; @:optional var fileName: String; var fileSize: Int; @:optional var fileTime: Date; }) = (f, b) -> cast { fileName: f, fileSize: b.length, fileTime: now, compressed: false, dataSize: 0, data: b, crc32: (haxe.crypto.Crc32.make(b) : Null<Int>) };
         var entries: haxe.ds.List<Dynamic> = new haxe.ds.List<Dynamic>();
         for (f in tool.File.listFiles()) {
             if (f != Options.FILE && f != Options.LEGACY_FILE) {
-                b = null;
+                var b: haxe.io.Bytes = null;
                 try {
                     if (useCloud && Cloud.exists(f)) {
                         b = Cloud.read(f);
@@ -37,33 +34,26 @@ class File {
         if (entries.length == 0) {
             return;
         }
-        var var60: String = 'DEAD CELLS SAVE BACKUP\r\nTo restore this backup, disable Steam Cloud, then extract the contents of the zip file to the "save" folder.\r\n\r\nGame update...: ${Main.GAME_VERSION}\r\nMade on........: ${DateTools.format(now, "%Y-%m-%d %H:%M:%S")}\r\nReason.........: $reason';
-        var11 = useCloud;
-        var var64: String = var60 + "\r\nSteam Cloud....: " + Std.string(var11);
-        var message: String = var64 + "\r\n";
-        entries.push(zipEntry("README.TXT", haxe.io.Bytes.ofString(message, null)));
+                var readme: String = (('DEAD CELLS SAVE BACKUP\r\nTo restore this backup, disable Steam Cloud, then extract the contents of the zip file to the "save" folder.\r\n\r\nGame update...: ${Main.GAME_VERSION}\r\nMade on........: ${DateTools.format(now, "%Y-%m-%d %H:%M:%S")}\r\nReason.........: $reason') + "\r\nSteam Cloud....: " + Std.string(useCloud)) + "\r\n";
+        entries.push(zipEntry("README.TXT", haxe.io.Bytes.ofString(readme)));
         try {
-            var exists2: Bool = sys.FileSystem.exists(tool.File.PATH);
-            if (!exists2) {
+            if (!sys.FileSystem.exists(tool.File.PATH)) {
                 sys.FileSystem.createDirectory(tool.File.PATH);
             }
             var i: Int = 1;
             var outPath: String = tool.File.pathToBackupZip(now, i);
             while (true) {
-                exists3 = hxd.File.exists(outPath);
-                if (!exists3) {
+                if (!hxd.File.exists(outPath)) {
                     break;
                 }
                 i++;
-                pathToBackupZip2 = tool.File.pathToBackupZip(now, i);
-                outPath = pathToBackupZip2;
+                outPath = tool.File.pathToBackupZip(now, i);
                 if (i > 1000) {
                     return;
                 }
             }
             var output: sys.io.FileOutput = sys.io.File.write(outPath);
-            var writer: haxe.zip.Writer = new haxe.zip.Writer(output);
-            writer.write(cast entries);
+            new haxe.zip.Writer(output).write(cast entries);
             output.close();
         } catch (var11:Dynamic) {
         }
@@ -90,9 +80,8 @@ class File {
                 backupFiles.push(var26);
             }
         }
-        var var19: ((Dynamic, Dynamic) -> Int) = (((a, b) -> (a < b ? -1 : 1)) == null ? null : (__anon_6724).bind((a, b) -> (a < b ? -1 : 1), _, _));
-        backupFiles.sort(var19);
-        if (tool.File.NUMBER_OF_BACKUP_ZIPS_TO_KEEP >= backupFiles.length) {
+        backupFiles.sort((a, b) -> (a < b ? -1 : 1));
+        if (backupFiles.length <= tool.File.NUMBER_OF_BACKUP_ZIPS_TO_KEEP) {
             return;
         }
         var nukeFiles: Array<String> = backupFiles.slice(0, backupFiles.length - tool.File.NUMBER_OF_BACKUP_ZIPS_TO_KEEP);

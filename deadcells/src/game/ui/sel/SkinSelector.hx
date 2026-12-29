@@ -57,6 +57,7 @@ class SkinSelector extends GridSelector {
     }
 
     public override function initGrid(): Void {
+        var self = this;
         var spr: HSprite;
         var incompatibleHeads: Array<String>;
         this.skins = ([] : Array<{ var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; }>);
@@ -66,6 +67,7 @@ class SkinSelector extends GridSelector {
         var get2: SpriteLib = Assets.lib.get("atlas/heroSkins.atlas");
         var var16: Null<Float> = 0.5;
         var var17: Null<Float> = 0.5;
+        var zzSmooth0: Null<Bool> = null;
         var skinContainer2: h2d.Object<Dynamic> = this.skinContainer;
         if (var17 == null) {
             var17 = 0.0;
@@ -73,7 +75,7 @@ class SkinSelector extends GridSelector {
         if (var16 == null) {
             var16 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get2, "beheaded_idle");
+        var hSprite: HSprite = new HSprite(get2, "beheaded_idle", 0);
         if (skinContainer2 != null) {
             skinContainer2.addChild(hSprite);
         }
@@ -82,7 +84,6 @@ class SkinSelector extends GridSelector {
         pivot2.centerFactorY = cast(var17, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -105,11 +106,13 @@ class SkinSelector extends GridSelector {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var50 = new h2d.col.IPoint();
-            if (!lockedSprite2.pivot.isUndefined && !lockedSprite2.pivot.usingFactor) {
+            var owner2667 = lockedSprite2.pivot;
+            if (!owner2667.isUndefined && !owner2667.usingFactor) {
                 var50.x = -Std.int(lockedSprite2.pivot.coordX + realX2);
                 var50.y = -Std.int(lockedSprite2.pivot.coordY + realY2);
             } else {
-                if (!lockedSprite2.pivot.isUndefined && lockedSprite2.pivot.usingFactor) {
+                var owner2951 = lockedSprite2.pivot;
+                if (!owner2951.isUndefined && owner2951.usingFactor) {
                     var50.x = -Std.int(realWid2 * lockedSprite2.pivot.centerFactorX + realX2);
                     var50.y = -Std.int(realHei2 * lockedSprite2.pivot.centerFactorY + realY2);
                 }
@@ -118,11 +121,13 @@ class SkinSelector extends GridSelector {
             var rawTileWidth: Float = lockedSprite2.rawTile.width;
             var rawTileHeight: Float = lockedSprite2.rawTile.height;
             var50 = new h2d.col.IPoint();
-            if (!lockedSprite2.pivot.isUndefined && !lockedSprite2.pivot.usingFactor) {
+            var pivotC = lockedSprite2.pivot;
+            if (!pivotC.isUndefined && !pivotC.usingFactor) {
                 var50.x = -Std.int(lockedSprite2.pivot.coordX);
                 var50.y = -Std.int(lockedSprite2.pivot.coordY);
             } else {
-                if (!lockedSprite2.pivot.isUndefined && lockedSprite2.pivot.usingFactor) {
+                var pivotF = lockedSprite2.pivot;
+                if (!pivotF.isUndefined && pivotF.usingFactor) {
                     var50.x = -Std.int(rawTileWidth * lockedSprite2.pivot.centerFactorX);
                     var50.y = -Std.int(rawTileHeight * lockedSprite2.pivot.centerFactorY);
                 }
@@ -133,7 +138,8 @@ class SkinSelector extends GridSelector {
         this.glitchShader = new Glitch(lockedSprite2.rawTile.innerTex, noiseTex);
         var var200: Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }> = ([] : Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }>);
         for (var65 in (cast (cast (Data.skin.all)) : Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }>)) {
-            if (var65.group == this.group && !ItemTools.hasTag((cast (cast var65 : Data.Skin).item), "NotRealItem")) {
+            var skinDef: Data.Skin = cast var65;
+            if (var65.group == self.group && !ItemTools.hasTag(cast skinDef.item, "NotRealItem")) {
                 var200.push(var65);
             }
         }
@@ -142,17 +148,14 @@ class SkinSelector extends GridSelector {
             spr = null;
             var var71: pr.Game;
             var71 = pr.Game.ME;
-            var user2: User;
-            user2 = var71.user;
-            var hasUnlockedItem2: Bool;
-            hasUnlockedItem2 = var71.user.itemMeta.hasUnlockedItem(s.item);
-            if (hasUnlockedItem2) {
+            if (var71.user.itemMeta.hasUnlockedItem(s.item)) {
                 var get3: SpriteLib;
                 get3 = Assets.lib.get("atlas/heroSkins.atlas");
                 var var219: Null<Float>;
                 var219 = 0.5;
                 var var73: Null<Float>;
                 var73 = 0.5;
+                var zzSmooth1: Null<Bool> = null;
                 var skinContainer3: h2d.Object<Dynamic>;
                 skinContainer3 = this.skinContainer;
                 if (var73 == null) {
@@ -162,7 +165,7 @@ class SkinSelector extends GridSelector {
                     var219 = 0.0;
                 }
                 var hSprite2: HSprite;
-                hSprite2 = new HSprite(get3, s.model + "_idle");
+                hSprite2 = new HSprite(get3, s.model + "_idle", 0);
                 if (skinContainer3 != null) {
                     skinContainer3.addChild(hSprite2);
                 }
@@ -172,7 +175,6 @@ class SkinSelector extends GridSelector {
                 pivot3.centerFactorY = cast(var73, Float);
                 pivot3.usingFactor = true;
                 pivot3.isUndefined = false;
-                var zzSmooth1: Null<Bool> = null;
                 if (zzSmooth1 != null) {
                     hSprite2.smooth = zzSmooth1;
                 }
@@ -202,12 +204,11 @@ class SkinSelector extends GridSelector {
                 }
                 spr.set_visible(false);
                 spr.onPageChange = () -> {
-        var normalMapFromSprite: h3d.mat.Texture;
         if (spr != null && spr.frameData != null && spr.lib != null) {
             var curPage: Int = spr.frameData.page;
             if (normalShader != null) {
-                normalMapFromSprite = spr.lib.getNormalMapFromSprite(spr);
-                normalShader.texture__ = normalMapFromSprite;
+                var normal = spr.lib.getNormalMapFromSprite(spr);
+                normalShader.texture__ = normal;
             }
         }
         return;
@@ -223,11 +224,9 @@ class SkinSelector extends GridSelector {
             this.skins.push(cast { id: s.item, model: s.model, spr: spr, incompatibleHeads: incompatibleHeads, onlyDefaultHead: s.onlyDefaultHead, showHead: s.head });
         }
         var skins2: Array<{ var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; }> = cast this.skins;
-        var var94: ((Dynamic, Dynamic) -> Int) = (((a, b) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a.id) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1)) == null ? null : (a, b) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a.id) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1));
-        skins2.sort(var94);
+        skins2.sort((((a, b) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a.id) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1)) == null ? null : (a, b) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a.id) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1)));
         super.initEntries(this.skins.length);
-        var skinsLength: Int = this.skins.length;
-        for (i in 0...skinsLength) {
+        for (i in 0...this.skins.length) {
             if (this.skins[i].id == this.userSkin) {
                 this.curSkinId = i;
                 break;

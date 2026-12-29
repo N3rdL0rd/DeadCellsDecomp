@@ -4359,24 +4359,19 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function listDecoZones(req: Int, minArea: Int, excl: Int = 2): Array<DecoZone> {
-        var hei2: Int = this.hei;
-        for (var8 in 0...hei2) {
-            var wid2: Int;
-            wid2 = this.wid;
-            for (var11 in 0...wid2) {
-                if (var11 >= 0 && var11 < this.wid && var8 >= 0 && var8 < this.hei) {
-                    var var50: Int;
-                    var50 = this.decoGrid[var11 + var8 * this.wid];
-                }
+        for (var8 in 0...this.hei) {
+            for (var11 in 0...this.wid) {
+                var flags: Int = (var11 >= 0 && var11 < this.wid && var8 >= 0 && var8 < this.hei ? this.decoGrid[var11 + var8 * this.wid] : 0);
+                flags &= ~1;
             }
         }
         excl = excl | 1;
         var result: Array<DecoZone> = ([] : Array<DecoZone>);
         var tmpStack: CustomStack = new CustomStack();
-        var wid3: Int = this.wid;
+        var rowLen: Int = this.wid;
         var var63: Array<Int> = ([] : Array<Int>);
-        if (wid3 > 0) {
-            var63[wid3 - 1] = cast(null, Int);
+        if (rowLen > 0) {
+            var63[rowLen - 1] = cast(null, Int);
         }
         var tmpRow: Array<Int> = var63;
         while (true) {
@@ -4394,13 +4389,10 @@ class LevelMap implements hxbit.Serializable {
                 for (var34 in 0...cw) {
                     var var79: Int;
                     var79 = cx + var34 + (cy + var77) * this.wid;
-                    var decoGrid2: Array<Int>;
-                    decoGrid2 = this.decoGrid;
-                    var var82: Int;
-                    var82 = 1 << Type.enumIndex(var31);
-                    var varrmw0: Int;
-                    varrmw0 = decoGrid2[var79];
-                    decoGrid2[var79] = varrmw0 | var82;
+                    var grid: Array<Int> = this.decoGrid;
+                    var bit: Int = 1 << Type.enumIndex(var31);
+                    var merged: Int = grid[var79] | bit;
+                    grid[var79] = merged;
                 }
             }
             var z: DecoZone = new DecoZone(null, null, null, null);

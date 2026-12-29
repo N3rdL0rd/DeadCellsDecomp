@@ -187,120 +187,61 @@ class Bank extends BiomeDisp {
             this.level.scroller.addChildAt(ds, Const.DP_ROOM_BACK);
             this.darkSprites.push(ds);
         }
-        var var66: Int = 0;
-        var markersOfType: Array<Marker> = r.getMarkersOfType("CustomDeco");
-        while (var66 < markersOfType.length) {
-            var m: Marker = ((var66 : UInt) >= (markersOfType.length : UInt) ? null : markersOfType[var66]);
-            var66++;
-            var var5: Int;
-            var var6: Int;
+        for (m in r.getMarkersOfType("CustomDeco")) {
             if (m.customId == "entryDoor") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupBackWallProps2, "exitDoorBank", var5, r.y + m.cy, 0.5, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupBackWallProps2, "exitDoorBank", r.x + m.cx, r.y + m.cy, 0.5, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "clientsCorpes") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupBackProps, "clientsCorpes", var5, r.y + m.cy, 0.5, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupBackProps, "clientsCorpes", r.x + m.cx, r.y + m.cy, 0.5, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "fenceEnd") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupFrontWallProps, "fenceEnd", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWallProps, "fenceEnd", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "fenceTile") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupFrontWallProps, "fenceTile", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWallProps, "fenceTile", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "counter") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupFrontWallProps, "counter", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWallProps, "counter", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "counterBack") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupBackProps, "counterBack", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupBackProps, "counterBack", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "counterBack") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupBackProps, "counterBack", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupBackProps, "counterBack", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "counterCeiling") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupFrontWallProps, "counterCeiling", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWallProps, "counterCeiling", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "exitBankSign") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupBackWallProps2, "exitBankSign", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, true);
+                super.addTile(this.groupBackWallProps2, "exitBankSign", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, true);
             }
             if (m.customId == "parkourBankSign") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupBackWallProps2, "parkourBankSign", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, true);
+                super.addTile(this.groupBackWallProps2, "parkourBankSign", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, true);
             }
             if (m.customId == "guillainBag0") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupFrontWalls, "guillainBag0", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWalls, "guillainBag0", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "guillainBag1") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupFrontWalls, "guillainBag1", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWalls, "guillainBag1", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "guillainBag2") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupFrontWalls, "guillainBag2", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWalls, "guillainBag2", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "guillainChest0") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupFrontWalls, "guillainChest0", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWalls, "guillainChest0", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "guillainChest1") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupFrontWalls, "guillainChest1", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWalls, "guillainChest1", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "guillainChest2") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupFrontWalls, "guillainChest2", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWalls, "guillainChest2", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
             }
             if (m.customId == "bankChandelier") {
-                var5 = r.x;
-                var5 = r.x + m.cx;
-                var6 = r.y;
-                super.addTile(this.groupFrontWallProps, "bankChandelier", var5, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
+                super.addTile(this.groupFrontWallProps, "bankChandelier", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, null, null, null, null, null, null, null);
                 var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
                 if (fxLevelCandle != null) {
                     var candleLights2: HSpriteBatch;
                     candleLights2 = this.candleLights;
-                    var tile2: h2d.Tile;
-                    tile2 = candleLights2.tile;
                     var isDisposed2: Bool;
                     isDisposed2 = candleLights2.tile.isDisposed();
                     if (isDisposed2 && fxLevelCandle.pages.length == 1) {
@@ -325,15 +266,8 @@ class Bank extends BiomeDisp {
                         }
                     }
                     fx._animManager.play("fxCandleChandelierBank", 99999, null);
-                    var6 = r.x;
-                    var6 = r.x + m.cx;
-                    var6 *= 24;
-                    var6 -= 1;
-                    fx.x = var6;
-                    var6 = r.y;
-                    var6 = r.y + m.cy;
-                    var6 *= 24;
-                    fx.y = var6;
+                    fx.x = (r.x + m.cx) * 24 - 1;
+                    fx.y = (r.y + m.cy) * 24;
                     if (fx._animManager == null) {
                         fx._animManager = new AnimManager(fx);
                         if (fx.batch != null) {
@@ -343,42 +277,21 @@ class Bank extends BiomeDisp {
                             fx.onAnimManAlloc(fx._animManager);
                         }
                     }
-                    var var467: AnimManager;
-                    var467 = fx._animManager;
-                    var6 = Std.random(20);
-                    var6 -= 10;
-                    var var473: Float;
-                    var473 = 0.25 + var6 / 300.0;
-                    if (!var467.destroyed && var467.stack.length > 0) {
-                        var stack2: Array<AnimInstance>;
-                        stack2 = cast var467.stack;
-                        var6 = var467.stack.length;
-                        var6 = var467.stack.length - 1;
-                        stack2[var6].speed = var473;
+                    var anim: AnimManager = fx._animManager;
+                    var speed: Float = 0.25 + (Std.random(20) - 10) / 300.0;
+                    if (!anim.destroyed && anim.stack.length > 0) {
+                        anim.stack[anim.stack.length - 1].speed = speed;
                     }
-                    var fxGroup: LibGroup;
-                    fxGroup = fx.group;
-                    var groupFrames: Array<Dynamic>;
-                    groupFrames = fx.group.frames;
-                    var6 = groupFrames.length;
-                    var6 = Std.random(groupFrames.length);
-                    fx.setFrame(var6);
-                    var6 = r.x;
-                    var6 = r.x + m.cx;
-                    var6 *= 24;
-                    var var485: Float;
-                    var485 = var6;
-                    var6 = r.y;
-                    var6 = r.y + m.cy;
-                    var6 *= 24;
-                    var6 -= 24;
-                    super.addDecoLight(var485 + 1.5, var6, "BankChandelier");
+                    fx.setFrame(Std.random(fx.group.frames.length));
+                    super.addDecoLight((r.x + m.cx) * 24 + 1.5, (r.y + m.cy) * 24 - 24, "BankChandelier");
                 }
             }
             if (m.customId == "darkRoomGradient") {
                 var var496: Null<Int> = 0;
                 var var498: Null<Float> = cast 0;
                 var var500: Null<Float> = cast 0;
+                var rtSpriteSmooth216: Null<Bool> = null;
+                var rtSpriteParent216: h2d.Object<Dynamic> = null;
                 if (var500 == null) {
                     var500 = 0.0;
                 }
@@ -389,16 +302,16 @@ class Bank extends BiomeDisp {
                     var496 = 0;
                 }
                 var grad: HSprite = new HSprite(this.level.slib, "bankRampParkourroom", var496);
-                if (null != null) {
-                    null.addChild(grad);
+                if (rtSpriteParent216 != null) {
+                    rtSpriteParent216.addChild(grad);
                 }
                 var gradPivot: SpritePivot = grad.pivot;
                 gradPivot.centerFactorX = cast(var498, Float);
                 gradPivot.centerFactorY = cast(var500, Float);
                 gradPivot.usingFactor = true;
                 gradPivot.isUndefined = false;
-                if (null != null) {
-                    grad.smooth = null;
+                if (rtSpriteSmooth216 != null) {
+                    grad.smooth = rtSpriteSmooth216;
                 }
                 grad.posChanged = true;
                 var var523: Int = (r.x + m.cx) * 24 - 2;

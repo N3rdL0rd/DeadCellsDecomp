@@ -74,8 +74,6 @@ class MedusaHeadBullet extends en.Bullet {
         var var135: Bool;
         var var13: LevelMap;
         var var150: LevelMap;
-        var var189: Bool;
-        var var20: Bool;
         var var31: Bool;
         var var33: Bool;
         var var261: Bool;
@@ -88,20 +86,20 @@ class MedusaHeadBullet extends en.Bullet {
         }
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        if (cx2 >= 0 && cx2 < var6.wid && cy2 >= 0 && cy2 < var6.hei && var6.collisions[cx2 + cy2 * var6.wid] & 512 != 0) {
+        var var16: Bool = cx2 >= 0 && cx2 < var6.wid && cy2 >= 0 && cy2 < var6.hei && var6.collisions[cx2 + cy2 * var6.wid] & 512 != 0;
+        if (var16) {
             var var17: Bool = cx2 >= 0 && cx2 < var6.wid && cy2 >= 0 && cy2 < var6.hei && var6.collisions[cx2 + cy2 * var6.wid] & 512 != 0;
-            var var18: Bool = cx2 >= 0 && cx2 < var6.wid && cy2 + 1 >= 0 && cy2 + 1 < var6.hei && var6.collisions[cx2 + (cy2 + 1) * var6.wid] & 8 != 0;
+            var var19: Bool = ({ var ny: Int = cy2 + 1; cx2 >= 0 && cx2 < var6.wid && ny >= 0 && ny < var6.hei && var6.collisions[cx2 + (cy2 + 1) * var6.wid] & 8 != 0; });
             if (var17) {
                 if (var6.collisions[cx2 + cy2 * var6.wid] & 1024 != 0) {
-                    var21 = cx2 - 1 >= 0 && cx2 - 1 < var6.wid && cy2 >= 0 && cy2 < var6.hei && var6.collisions[cx2 - 1 + cy2 * var6.wid] & 8 != 0;
+                    var21 = ({ var nx: Int = cx2 - 1; nx >= 0 && nx < var6.wid && cy2 >= 0 && cy2 < var6.hei && var6.collisions[cx2 - 1 + cy2 * var6.wid] & 8 != 0; });
                 } else {
-                    var21 = cx2 + 1 >= 0 && cx2 + 1 < var6.wid && cy2 >= 0 && cy2 < var6.hei && var6.collisions[cx2 + 1 + cy2 * var6.wid] & 8 != 0;
+                    var21 = ({ var nx: Int = cx2 + 1; nx >= 0 && nx < var6.wid && cy2 >= 0 && cy2 < var6.hei && var6.collisions[cx2 + 1 + cy2 * var6.wid] & 8 != 0; });
                 }
             } else {
                 var21 = false;
             }
-            var var23: Bool = var17 && (var18 || var21);
-            var135 = !var23;
+            var135 = !(var17 && (var19 || var21));
         } else {
             var135 = false;
         }
@@ -121,14 +119,15 @@ class MedusaHeadBullet extends en.Bullet {
             }
             var cx3: Int = this.cx;
             var var155: Int = this.cy - 1;
-            if (cx3 >= 0 && cx3 < var150.wid && var155 >= 0 && var155 < var150.hei && var150.collisions[cx3 + var155 * var150.wid] & 512 != 0) {
-                var189 = cx3 >= 0 && cx3 < var150.wid && var155 >= 0 && var155 < var150.hei && var150.collisions[cx3 + var155 * var150.wid] & 512 != 0;
-                var20 = cx3 >= 0 && cx3 < var150.wid && var155 + 1 >= 0 && var155 + 1 < var150.hei && var150.collisions[cx3 + (var155 + 1) * var150.wid] & 8 != 0;
+            var isSlope2: Bool = cx3 >= 0 && cx3 < var150.wid && var155 >= 0 && var155 < var150.hei && var150.collisions[cx3 + var155 * var150.wid] & 512 != 0;
+            if (isSlope2) {
+                var var189: Bool = cx3 >= 0 && cx3 < var150.wid && var155 >= 0 && var155 < var150.hei && var150.collisions[cx3 + var155 * var150.wid] & 512 != 0;
+                var var20: Bool = ({ var ny: Int = var155 + 1; cx3 >= 0 && cx3 < var150.wid && ny >= 0 && ny < var150.hei && var150.collisions[cx3 + (var155 + 1) * var150.wid] & 8 != 0; });
                 if (var189) {
                     if (var150.collisions[cx3 + var155 * var150.wid] & 1024 != 0) {
-                        var31 = cx3 - 1 >= 0 && cx3 - 1 < var150.wid && var155 >= 0 && var155 < var150.hei && var150.collisions[cx3 - 1 + var155 * var150.wid] & 8 != 0;
+                        var31 = ({ var nx: Int = cx3 - 1; nx >= 0 && nx < var150.wid && var155 >= 0 && var155 < var150.hei && var150.collisions[cx3 - 1 + var155 * var150.wid] & 8 != 0; });
                     } else {
-                        var31 = cx3 + 1 >= 0 && cx3 + 1 < var150.wid && var155 >= 0 && var155 < var150.hei && var150.collisions[cx3 + 1 + var155 * var150.wid] & 8 != 0;
+                        var31 = ({ var nx: Int = cx3 + 1; nx >= 0 && nx < var150.wid && var155 >= 0 && var155 < var150.hei && var150.collisions[cx3 + 1 + var155 * var150.wid] & 8 != 0; });
                     }
                 } else {
                     var31 = false;

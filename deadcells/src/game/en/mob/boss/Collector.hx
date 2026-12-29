@@ -495,33 +495,28 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var3 = null;
         } else {
-            var var5: LevelMap = (this._level == null ? null : this._level.map);
-            var3 = var5.getRoomAt(this.cx, this.cy);
+            var3 = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
         }
         var zone1: Marker = var3.getMarker("CustomSpot", "fioleBombSpawn1");
         var var54: Room;
         if (this._level == null) {
             var54 = null;
         } else {
-            var var56: LevelMap = (this._level == null ? null : this._level.map);
-            var54 = var56.getRoomAt(this.cx, this.cy);
+            var54 = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
         }
         var zone2: Marker = var54.getMarker("CustomSpot", "fioleBombSpawn2");
         var var64: Room;
         if (this._level == null) {
             var64 = null;
         } else {
-            var var66: LevelMap = (this._level == null ? null : this._level.map);
-            var64 = var66.getRoomAt(this.cx, this.cy);
+            var64 = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
         }
         this.cyBomb = var64.y + zone1.cy;
-        this.cxsBomb = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
-        var var78: Int = zone1.cx + zone1.width;
-        for (x in zone1.cx...var78) {
+        this.cxsBomb = [];
+        for (x in zone1.cx...zone1.cx + zone1.width) {
             this.cxsBomb.push(x);
         }
-        var var83: Int = zone2.cx + zone2.width;
-        for (x in zone2.cx...var83) {
+        for (x in zone2.cx...zone2.cx + zone2.width) {
             this.cxsBomb.push(x);
         }
         var var18: Null<Float> = cast 2;
@@ -529,40 +524,34 @@ class Collector extends en.mob.Boss {
             var18 = cast -1;
         }
         if (cast(var18, Float) >= 0.0) {
-            this.cd._setS(528482304, cast(var18, Float), false);
+            this.cd._setF(528482304, (cast(var18, Float)) * this.cd.baseFps, false);
         } else {
             if (this.phase == 4) {
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                cd3._setF(528482304, this.cd.baseFps, false);
+                this.cd._setF(528482304, this.cd.baseFps, false);
             } else {
                 if (this.numAtkBeforePause > 0) {
-                    this.cd._setS(528482304, 1.5, false);
+                    this.cd._setF(528482304, (1.5) * this.cd.baseFps, false);
                 } else {
                     if (this.phase == 1) {
-                        this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
+                        this.cd._setF(528482304, ((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0))) * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 2) {
-                            this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
+                            this.cd._setF(528482304, ((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0))) * this.cd.baseFps, false);
                         } else {
                             if (this.phase == 3) {
-                                this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
+                                this.cd._setF(528482304, ((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0))) * this.cd.baseFps, false);
                             }
                         }
                     }
-                    var cd8: tool.Cooldown;
-                    cd8 = this.cd;
-                    var cd9: tool.Cooldown;
-                    cd9 = this.cd;
-                    var get8: tool.Cooldown.CdInst;
-                    get8 = this.cd.fastCheck.get(528482304);
-                    var var229: Float = (get8 == null ? 0.0 : get8.frames);
-                    cd8._setF(31457280, var229 / this.cd.baseFps * cd9.baseFps, false);
-                    this.say(this.randomSay[this.currentSay], null, null, null);
+                    this.cd._setF(31457280, ({
+                    var frameCd: tool.Cooldown = this.cd;
+                    var secCd: tool.Cooldown = this.cd;
+                    var inst: tool.Cooldown.CdInst = secCd.fastCheck.get(528482304);
+                    (inst == null ? 0.0 : inst.frames) / secCd.baseFps * frameCd.baseFps;
+                }), false);
+                this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
-                    var currentSay2: Int;
-                    currentSay2 = this.currentSay;
-                    if (currentSay2 >= this.randomSay.length) {
+                    if (this.currentSay >= this.randomSay.length) {
                         this.currentSay = 0;
                     }
                     this.numAtkBeforePause = (this.phase == 3 ? 2 : 3);
@@ -576,28 +565,23 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var267 = null;
         } else {
-            var var269: LevelMap = (this._level == null ? null : this._level.map);
-            var267 = var269.getRoomAt(this.cx, this.cy);
+            var267 = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
         }
         this.battleZone = var267.getMarker("CustomSpot", "battleZone" + this.phase);
-        (this._level.entitiesByClass.get(8781) : Array<Dynamic>)[0].isActive = false;
+        (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)[0].isActive = false;
         super.removeAllAffects(28);
         this.spr.get_anim().stopWithStateAnims();
-        var phase2: Int = this.phase;
-        switch (phase2) {
+        switch (this.phase) {
             case 1:
                 this.stepPhase1++;
                 if (this.stepPhase1 > 1) {
-                    var cd10: tool.Cooldown;
-                    cd10 = this.cd;
-                    cd10._setF(530579456, this.cd.baseFps, false);
+                    this.cd._setF(530579456, this.cd.baseFps, false);
                 }
             case 2:
                 this.stepPhase2++;
-                (this._level.entitiesByClass.get(8781) : Array<Dynamic>)[0].isActive = true;
-                this.cd._setS(532676608, 2.0, false);
-                var cd12: tool.Cooldown = this.cd;
-                cd12._setF(534773760, this.cd.baseFps, false);
+                (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)[0].isActive = true;
+                this.cd._setF(532676608, (2.0) * this.cd.baseFps, false);
+                this.cd._setF(534773760, this.cd.baseFps, false);
                 super.lockAiS(99999.0);
                 super.cleanDOT();
                 super.setAffectS(5, 99999.0);
@@ -609,75 +593,32 @@ class Collector extends en.mob.Boss {
                     if (this._level == null) {
                         var383 = null;
                     } else {
-                        var var385: LevelMap = (this._level == null ? null : this._level.map);
-                        var383 = var385.getRoomAt(this.cx, this.cy);
+                        var383 = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
                     }
                     var var397: Int;
                     var397 = var383.y + this.battleZone.cy + this.battleZone.height - 1;
                     super.getOldSkillInfos("fireWalls");
                     if (this.stepPhase3 == 2) {
-                        var var403: Room;
-                        if (this._level == null) {
-                            var403 = null;
-                        } else {
-                            var var405: LevelMap = (this._level == null ? null : this._level.map);
-                            var403 = var405.getRoomAt(this.cx, this.cy);
-                        }
                         var fireWall: en.FireWall;
-                        fireWall = new en.FireWall(this, "fireWalls", var403.x + this.battleZone.cx, var397, this.battleZone.height, 0.5, cast 0);
+                        fireWall = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx, var397, this.battleZone.height, 0.5, cast 0);
                         fireWall.init();
                         fireWall.xr = 0.5;
-                        var var420: Room;
-                        if (this._level == null) {
-                            var420 = null;
-                        } else {
-                            var var422: LevelMap = (this._level == null ? null : this._level.map);
-                            var420 = var422.getRoomAt(this.cx, this.cy);
-                        }
                         var fireWall2: en.FireWall;
-                        fireWall2 = new en.FireWall(this, "fireWalls", var420.x + this.battleZone.cx + this.battleZone.width - 1, var397, this.battleZone.height, 0.5, cast 0);
+                        fireWall2 = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 1, var397, this.battleZone.height, 0.5, cast 0);
                         fireWall2.init();
                         fireWall2.xr = 0.5;
                     } else {
                         if (this.stepPhase3 == 3) {
-                            var var446: Room;
-                            if (this._level == null) {
-                                var446 = null;
-                            } else {
-                                var var448: LevelMap = (this._level == null ? null : this._level.map);
-                                var446 = var448.getRoomAt(this.cx, this.cy);
-                            }
-                            (new en.FireWall(this, "fireWalls", var446.x + this.battleZone.cx + 1, var397, this.battleZone.height, 1.0, cast 0)).init();
-                            var var466: Room;
-                            if (this._level == null) {
-                                var466 = null;
-                            } else {
-                                var var468: LevelMap = (this._level == null ? null : this._level.map);
-                                var466 = var468.getRoomAt(this.cx, this.cy);
-                            }
-                            (new en.FireWall(this, "fireWalls", var466.x + this.battleZone.cx + this.battleZone.width - 1, var397, this.battleZone.height, 1.0, cast 0)).init();
+                            (new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + 1, var397, this.battleZone.height, 1.0, cast 0)).init();
+                            (new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 1, var397, this.battleZone.height, 1.0, cast 0)).init();
                         } else {
                             if (this.stepPhase3 >= 4) {
-                                var var491: Room;
-                                if (this._level == null) {
-                                    var491 = null;
-                                } else {
-                                    var var493: LevelMap = (this._level == null ? null : this._level.map);
-                                    var491 = var493.getRoomAt(this.cx, this.cy);
-                                }
                                 var fireWall3: en.FireWall;
-                                fireWall3 = new en.FireWall(this, "fireWalls", var491.x + this.battleZone.cx + 1, var397, this.battleZone.height, 1.5, cast 0);
+                                fireWall3 = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + 1, var397, this.battleZone.height, 1.5, cast 0);
                                 fireWall3.init();
                                 fireWall3.xr = 0.5;
-                                var var512: Room;
-                                if (this._level == null) {
-                                    var512 = null;
-                                } else {
-                                    var var514: LevelMap = (this._level == null ? null : this._level.map);
-                                    var512 = var514.getRoomAt(this.cx, this.cy);
-                                }
                                 var fireWall4: en.FireWall;
-                                fireWall4 = new en.FireWall(this, "fireWalls", var512.x + this.battleZone.cx + this.battleZone.width - 2, var397, this.battleZone.height, 1.5, cast 0);
+                                fireWall4 = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 2, var397, this.battleZone.height, 1.5, cast 0);
                                 fireWall4.init();
                                 fireWall4.xr = 0.5;
                             }

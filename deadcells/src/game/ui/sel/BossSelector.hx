@@ -682,7 +682,17 @@ class BossSelector extends GridSelector {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             return;
         }
-        new Confirmation(this, GetText.inlineL113(Lang.t, "U34_CONFIRM_BR_CUSTOM", null), () -> __anon_37870(__ClosureCtx_24732.Ctx(choosedBosses, this)), __anon_37873, null, null, null);
+        new Confirmation(this, GetText.inlineL113(Lang.t, "U34_CONFIRM_BR_CUSTOM", null), function(): Void {
+                this.close();
+                Audio.ME.stopMusic(cast 1);
+                (new UseBRDoor(pr.Game.ME.hero, this.parentDoor, function(): Void {
+                })).onDisposeCb = function() {
+                Main.ME.writeSave();
+                tool.log.LogUtils.logInformation("Launch boss rush from door custom", cast { fileName: "src/ui/sel/BossSelector.hx", lineNumber: 389, className: "ui.sel.BossSelector", methodName: "confirm" });
+                Main.ME.launchGame(LaunchMode.NewBossRushGame(pr.Game.ME.data.cgData != null, tool.bossRush.BossRushModeLength.Short, tool.bossRush.BossRushModeDifficulty.Simple, cast choosedBosses), null, null);
+            };
+        }, function(): Void {
+        }, null, null, null);
     }
 
     public override function getTitleText(): String {

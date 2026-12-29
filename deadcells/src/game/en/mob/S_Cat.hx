@@ -514,9 +514,142 @@ class S_Cat extends en.pet.PetMob {
         this.randomClawSkill.playReleaseSfx(null, null);
         return;
     };
-        this.randomClawSkill.dynOnExecute = function(__lam0: Float): Void { __anon_28489(__ClosureCtx_13756.Ctx(this, randomClawSkillInf), __lam0); };
+        this.randomClawSkill.dynOnExecute = function(__lam0: Float): Void {
+            var item2: tool.InventItem = this.item;
+            var power2: Dynamic = randomClawSkillInf.power;
+            var var10: Float;
+            if (power2 == null) {
+                var10 = 0.0;
+            } else {
+                switch (Type.typeof(power2)) {
+                    case TInt, TFloat:
+                        var10 = cast(power2, Float);
+                    case TBool:
+                        var10 = (cast(power2, Bool) == true ? 1.0 : 0.0);
+                    case TClass(Array):
+                        var arr: Array<Float> = power2;
+                        var rng: libs.Rand = null;
+                        var det: Bool = false;
+                        if (arr.length == 1) {
+                            if (det || Cdb.NO_RANDOM) {
+                                var10 = arr[0];
+                            } else {
+                                var first: Float = arr[0];
+                                var spread: Float;
+                                if (rng == null) {
+                                    spread = 0.9 + Math.random() * 0.20000000000000007;
+                                } else {
+                                    var nextSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
+                                    rng.seed = nextSeed;
+                                    spread = 0.9 + ((Std.int(nextSeed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                }
+                                var rolled: Float = first * spread;
+                                var10 = (Type.typeof(arr[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
+                            }
+                        } else if (det) {
+                            var10 = (arr[0] + arr[1]) * 0.5;
+                        } else if (rng == null) {
+                            var low: Float = arr[0];
+                            var high: Float = arr[1];
+                            var10 = low + Math.random() * (high - low);
+                        } else {
+                            var base: Float = arr[0];
+                            var rolledSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
+                            rng.seed = rolledSeed;
+                            var10 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (arr[1] - base);
+                        }
+                    case TClass(String):
+                        var10 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
+                    default:
+                        var10 = 0.0;
+                }
+            }
+            var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item2, var10 * this.statusMultiplier);
+            var parent2: Entity = this.parent;
+            var e: tool.Team.TeamIterator;
+            if (parent2._team == null) {
+                e = null;
+            } else {
+                var var169: tool.Team = parent2._team;
+                e = var169.opponentsIterator.reset(var169);
+            }
+            while (e.hasNext()) {
+                var e1: Entity = e.next();
+                if (this.canHit(e1, this.randomClawSkillArea)) {
+                    tool.atk.AttackUtils.hit(attackData, e1);
+                }
+            }
+            (cast (this.parent) : en.Hero).onInvisibilityBreakingAction();
+            this.randomClawSkillFollowUp.prepare(null);
+            this.cd._setF(1207959552, 0.5 * this.cd.baseFps, false);
+        };
         this.randomClawSkillFollowUp.dynOnAttackAnim = function(): Void { this.randomClawSkillFollowUp.playReleaseSfx(null, null); };
-        this.randomClawSkillFollowUp.dynOnExecute = function(__lam0: Float): Void { __anon_28491(__ClosureCtx_13756.Ctx(this, randomClawSkillFollowUpInf), __lam0); };
+        this.randomClawSkillFollowUp.dynOnExecute = function(__lam0: Float): Void {
+            var item2: tool.InventItem = this.item;
+            var power2: Dynamic = randomClawSkillFollowUpInf.power;
+            var var10: Float;
+            if (power2 == null) {
+                var10 = 0.0;
+            } else {
+                switch (Type.typeof(power2)) {
+                    case TInt, TFloat:
+                        var10 = cast(power2, Float);
+                    case TBool:
+                        var10 = (cast(power2, Bool) == true ? 1.0 : 0.0);
+                    case TClass(Array):
+                        var arr: Array<Float> = power2;
+                        var rng: libs.Rand = null;
+                        var det: Bool = false;
+                        if (arr.length == 1) {
+                            if (det || Cdb.NO_RANDOM) {
+                                var10 = arr[0];
+                            } else {
+                                var first: Float = arr[0];
+                                var spread: Float;
+                                if (rng == null) {
+                                    spread = 0.9 + Math.random() * 0.20000000000000007;
+                                } else {
+                                    var nextSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
+                                    rng.seed = nextSeed;
+                                    spread = 0.9 + ((Std.int(nextSeed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                }
+                                var rolled: Float = first * spread;
+                                var10 = (Type.typeof(arr[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
+                            }
+                        } else if (det) {
+                            var10 = (arr[0] + arr[1]) * 0.5;
+                        } else if (rng == null) {
+                            var low: Float = arr[0];
+                            var high: Float = arr[1];
+                            var10 = low + Math.random() * (high - low);
+                        } else {
+                            var base: Float = arr[0];
+                            var rolledSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
+                            rng.seed = rolledSeed;
+                            var10 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (arr[1] - base);
+                        }
+                    case TClass(String):
+                        var10 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
+                    default:
+                        var10 = 0.0;
+                }
+            }
+            var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item2, var10 * this.statusMultiplier);
+            var parent2: Entity = this.parent;
+            var e: tool.Team.TeamIterator;
+            if (parent2._team == null) {
+                e = null;
+            } else {
+                var var161: tool.Team = parent2._team;
+                e = var161.opponentsIterator.reset(var161);
+            }
+            while (e.hasNext()) {
+                var e1: Entity = e.next();
+                if (this.canHit(e1, this.randomClawSkillArea)) {
+                    tool.atk.AttackUtils.hit(attackData, e1);
+                }
+            }
+        };
         var randomClawSkillBInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("randomClawB");
         this.randomClawSkillB = super.createOldSkill(randomClawSkillBInf.id, null);
         this.randomClawSkillB.useMobSkillInfos(randomClawSkillBInf, 1.0);
@@ -532,7 +665,111 @@ class S_Cat extends en.pet.PetMob {
         return;
     };
         this.randomClawSkillB.dynOnAttackAnim = function(): Void { this.randomClawSkillB.playReleaseSfx(null, null); };
-        this.randomClawSkillB.dynOnExecute = function(__lam0: Float): Void { __anon_28494(__ClosureCtx_13756.Ctx(this, randomClawSkillBInf), __lam0); };
+        this.randomClawSkillB.dynOnExecute = function(__lam0: Float): Void {
+            var var32: String;
+            var var24: Float;
+            var e: tool.Team.TeamIterator;
+            var item2: tool.InventItem = this.item;
+            var power2: Dynamic = randomClawSkillBInf.power;
+            var var10: Float;
+            if (power2 == null) {
+                var10 = 0.0;
+            } else {
+                switch (Type.typeof(power2)) {
+                    case TInt, TFloat:
+                        var10 = cast(power2, Float);
+                    case TBool:
+                        var10 = (cast(power2, Bool) == true ? 1.0 : 0.0);
+                    case TClass(Array):
+                        var arr: Array<Float> = power2;
+                        var rng: libs.Rand = null;
+                        var det: Bool = false;
+                        if (arr.length == 1) {
+                            if (det || Cdb.NO_RANDOM) {
+                                var10 = arr[0];
+                            } else {
+                                var first: Float = arr[0];
+                                var spread: Float;
+                                if (rng == null) {
+                                    spread = 0.9 + Math.random() * 0.20000000000000007;
+                                } else {
+                                    var nextSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
+                                    rng.seed = nextSeed;
+                                    spread = 0.9 + ((Std.int(nextSeed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                }
+                                var rolled: Float = first * spread;
+                                var10 = (Type.typeof(arr[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
+                            }
+                        } else if (det) {
+                            var10 = (arr[0] + arr[1]) * 0.5;
+                        } else if (rng == null) {
+                            var low: Float = arr[0];
+                            var high: Float = arr[1];
+                            var10 = low + Math.random() * (high - low);
+                        } else {
+                            var base: Float = arr[0];
+                            var rolledSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
+                            rng.seed = rolledSeed;
+                            var10 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (arr[1] - base);
+                        }
+                    case TClass(String):
+                        var10 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
+                    default:
+                        var10 = 0.0;
+                }
+            }
+            var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item2, var10 * this.statusMultiplier);
+            var parent2: Entity = this.parent;
+            if (parent2._team == null) {
+                e = null;
+            } else {
+                var var171: tool.Team = parent2._team;
+                e = var171.opponentsIterator.reset(var171);
+            }
+            while (e.hasNext()) {
+                var e1: Entity = e.next();
+                if (this.canHit(e1, this.randomClawSkillBArea)) {
+                    attackData.setTag(2, Std.is(e1, en.Mob));
+                    var attackDataCritMul: Float = attackData.critMul;
+                    var item3: tool.InventItem = this.item;
+                    if (item3._itemData == null) {
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        switch (item3.kind) {
+                            case Weapon(enumParam204):
+                                var32 = enumParam204;
+                            case Active(enumParam205):
+                                var32 = enumParam205;
+                            case Talisman(enumParam206):
+                                var32 = enumParam206;
+                            case BagItem(enumParam207):
+                                var32 = enumParam207;
+                            case __D_Passive:
+                                var32 = null;
+                            case Consumable(enumParam208):
+                                var32 = enumParam208;
+                            case PreciousLoot(enumParam209):
+                                var32 = enumParam209;
+                            case Meta(enumParam210):
+                                var32 = enumParam210;
+                            case Perk(enumParam211):
+                                var32 = enumParam211;
+                            case Skin(enumParam212):
+                                var32 = enumParam212;
+                            case Head(enumParam213):
+                                var32 = enumParam213;
+                            case Aspect(enumParam214):
+                                var32 = enumParam214;
+                            case BossRushStatueUnlock(enumParam215):
+                                var32 = enumParam215;
+                        }
+                        item3._itemData = dataItem.byId.get(var32);
+                    }
+                    attackData.critMul = attackDataCritMul * cast(item3._itemData.props.limit, Float);
+                    tool.atk.AttackUtils.hit(attackData, e1);
+                }
+            }
+            (cast (this.parent) : en.Hero).onInvisibilityBreakingAction();
+        };
         this.furySkillInf = super.getOldSkillInfos("clawFury");
         this.furySkill = super.createOldSkill(this.furySkillInf.id, null);
         this.furySkill.useMobSkillInfos(this.furySkillInf, 1.0);
@@ -552,8 +789,7 @@ class S_Cat extends en.pet.PetMob {
         var parent3: en.Hero = (cast this.parent : en.Hero);
         if (itemEquipped._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var itemEquippedKind: tool.InventItemKind = itemEquipped.kind;
-            switch (itemEquippedKind) {
+            switch (itemEquipped.kind) {
                 case Weapon(enumParam198):
                     var18 = enumParam198;
                 case Active(enumParam199):
@@ -584,20 +820,15 @@ class S_Cat extends en.pet.PetMob {
             itemEquipped._itemData = dataItem.byId.get(var18);
         }
         parent3.startCooldownForItem(itemEquipped, itemEquipped._itemData.props.cooldown);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1205862400, this.furySkillInf.charge * this.cd.baseFps, false);
+        this.cd._setF(1205862400, this.furySkillInf.charge * this.cd.baseFps, false);
         this.spr.get_anim().play("AtkSpecialLaunch", null, null);
         this.setAffectS(4, totalDuration, true);
-        var var37: Array<Float> = catInitPosX;
-        var37[0] = (this.cx + this.xr) * 24.0;
-        var var112: Array<Float> = catInitPosY;
-        var112[0] = (this.cy + this.yr) * 24.0;
+        catInitPosX[0] = (this.cx + this.xr) * 24.0;
+        catInitPosY[0] = (this.cy + this.yr) * 24.0;
         var parent4: Entity = this.parent;
-        var var128: Array<Float> = catTargetPosX;
-        var128[0] = (parent4.cx + parent4.xr) * 24.0 + this.dir * cast(this.furySkillInf.props.distance, Float) * 24.0;
+        catTargetPosX[0] = (parent4.cx + parent4.xr) * 24.0 + this.dir * cast(this.furySkillInf.props.distance, Float) * 24.0;
         var parent2: Entity = this.parent;
-        var var153: Array<Float> = catTargetPosY;
-        var153[0] = (parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5;
+        catTargetPosY[0] = (parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5;
         (cast this.parent : en.Hero).onInvisibilityBreakingAction();
         var playCustomSequence2: AnimManager = (cast this.parent : en.Hero).spr.get_anim().playCustomSequence("AtkBatVolley", 4, 20, null);
         if (!playCustomSequence2.destroyed && playCustomSequence2.stack.length > 0) {
@@ -605,7 +836,9 @@ class S_Cat extends en.pet.PetMob {
         }
         return;
     };
-        this.furySkill.dynOnCharging = function(__lam0: Float): Void { __anon_28497(__ClosureCtx_13761.Ctx(this, catInitPosX, catInitPosY, catTargetPosX, catTargetPosY, furyChargeParabola), __lam0); };
+        this.furySkill.dynOnCharging = function(__lam0: Float): Void {
+            this.setPosPixel((catInitPosX[0] + (catTargetPosX[0] - catInitPosX[0]) * __lam0 : Float), (catInitPosY[0] + (catTargetPosY[0] - catInitPosY[0]) * __lam0 - furyChargeParabola(__lam0) * 24.0 : Float));
+        };
         this.furySkill.dynOnAttackAnim = function() {
         var play2: AnimManager = this.spr.get_anim().play(this.furySkillInf.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -614,7 +847,10 @@ class S_Cat extends en.pet.PetMob {
         this._level.fx.catSpecialFury(this.parent, this.furySkillInf.fxId);
         this.furySkill.playReleaseSfx(null, null);
     };
-        this.furySkill.dynOnExecute = function(__lam0: Float): Void { __anon_28499(__ClosureCtx_13763.Ctx(this, catTargetPosX, catTargetPosY), __lam0); };
+        this.furySkill.dynOnExecute = function(__lam0: Float): Void {
+            this.setPosPixel(catTargetPosX[0], catTargetPosY[0]);
+            this.cd._setF(1203765248, cast(this.furySkillInf.props.duration, Float) * this.cd.baseFps, false);
+        };
     }
 
     public override function onBuff(): Void {

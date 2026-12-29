@@ -132,85 +132,14 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
             return false;
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-        var var89: Bool;
-        if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
-            var parent2: tool.Controller = heroController.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[0]) && !parent2.padIsPressed(parent2.get_bindings().padB[0]) && !parent2.padIsPressed(parent2.get_bindings().padC[0])) {
-                var var55: Int;
-                var55 = parent2.get_bindings().primary[0];
-                var var63: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var55 >= 0 ? hxd.Key.isPressed(var55) : false);
-                var var18: Bool;
-                if (!var63) {
-                    var var67: Int;
-                    var67 = parent2.get_bindings().secondary[0];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var67 >= 0) {
-                        var18 = hxd.Key.isPressed(var67);
-                    } else {
-                        var18 = false;
-                    }
-                } else {
-                    var18 = true;
-                }
-                if (!var18) {
-                    var var79: Int;
-                    var79 = parent2.get_bindings().third[0];
-                    var var20: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var79 >= 0 ? hxd.Key.isPressed(var79) : false);
-                    var89 = var20;
-                } else {
-                    var89 = true;
-                }
-            } else {
-                var89 = true;
-            }
-        } else {
-            var89 = false;
+        if (heroController.isPressed(0)) {
+            return true;
         }
-        if (!var89) {
-            if (Main.ME.options.holdToJump) {
-                var heroController2: tool.Controller.ControllerAccess;
-                heroController2 = this.hero.controller;
-                var parent3: tool.Controller;
-                var var111: Int;
-                if (!heroController2.manualLock && !heroController2.parent.isLocked && (heroController2.parent.exclusiveId == null || heroController2.parent.exclusiveId == heroController2.id) && !(Sys.time() < heroController2.parent.suspendTimer)) {
-                    parent3 = heroController2.parent;
-                    var111 = parent3.get_bindings().padA[0];
-                } else {
-                    return false;
-                }
-                var padIsDown2: Bool;
-                padIsDown2 = parent3.padIsDown(var111);
-                if (!padIsDown2 && !parent3.padIsDown(parent3.get_bindings().padB[0]) && !parent3.padIsDown(parent3.get_bindings().padC[0])) {
-                    var var135: Int;
-                    var135 = parent3.get_bindings().primary[0];
-                    var var145: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var135 >= 0 ? hxd.Key.isDown(var135) : false);
-                    var var158: Bool;
-                    if (!var145) {
-                        var var149: Int;
-                        var149 = parent3.get_bindings().secondary[0];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var149 >= 0) {
-                            var158 = hxd.Key.isDown(var149);
-                        } else {
-                            var158 = false;
-                        }
-                    } else {
-                        var158 = true;
-                    }
-                    var var162: Int;
-                    if (!var158) {
-                        var162 = parent3.get_bindings().third[0];
-                    } else {
-                        return true;
-                    }
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var162 >= 0) {
-                        return hxd.Key.isDown(var162);
-                    }
-                    return false;
-                }
-                return true;
-            }
-            return false;
+        if (Main.ME.options.holdToJump) {
+            var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
+            return heroController2.isDown(0);
         }
-        return true;
+        return false;
     }
 
     public override function onStart(): Void {

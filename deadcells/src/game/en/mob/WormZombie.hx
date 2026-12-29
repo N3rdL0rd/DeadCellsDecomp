@@ -166,94 +166,21 @@ class WormZombie extends en.Mob {
             atk1.addFrontRect(range, 3.0, inf1.props.distance, null, null);
             atk1.addAboveRect(range, 8.0, cast 2, true);
             atk1.canUse = () -> {
-        var var3: LevelMap;
-        var var31: LevelMap;
-        var cx2: Int;
-        var var36: Int;
-        var yr2: Float;
         var var9: LevelMap;
         var cx3: Int;
         var cy2: Int;
         var var14: Float;
-        var dy2: Float;
         var var70: LevelMap;
         var var74: Int;
         var var76: Int;
         var var19: Bool;
-        if (this._level != null) {
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
-            if (var3 != null) {
-                if (this._level == null) {
-                    var31 = null;
-                } else {
-                    var31 = this._level.map;
-                }
-                cx2 = this.cx;
-                var36 = this.cy + 1;
-                if (var31.hasColl(cx2, var36)) {
-                    yr2 = this.yr;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
-                    cx3 = this.cx;
-                    cy2 = this.cy;
-                    var14 = this.xr;
-                    var14 = var9.getGroundYr(cx3, cy2, var14, this.yr);
-                    if (yr2 >= var14) {
-                        dy2 = this.dy;
-                        if (dy2 != 0.0) {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var70 = null;
-                                } else {
-                                    var70 = this._level.map;
-                                }
-                                var74 = this.cx;
-                                var76 = this.cy;
-                                var19 = var74 >= 0 && var74 < var70.wid && var76 >= 0 && var76 < var70.hei && var70.collisions[var74 + var76 * var70.wid] & 512 != 0;
-                            } else {
-                                var19 = false;
-                            }
-                        } else {
-                            var19 = true;
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var70 = null;
-                            } else {
-                                var70 = this._level.map;
-                            }
-                            var74 = this.cx;
-                            var76 = this.cy;
-                            var19 = var74 >= 0 && var74 < var70.wid && var76 >= 0 && var76 < var70.hei && var70.collisions[var74 + var76 * var70.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var70 = null;
-                        } else {
-                            var70 = this._level.map;
-                        }
-                        var74 = this.cx;
-                        var76 = this.cy;
-                        var19 = var74 >= 0 && var74 < var70.wid && var76 >= 0 && var76 < var70.hei && var70.collisions[var74 + var76 * var70.wid] & 512 != 0;
-                    } else {
-                        var19 = false;
-                    }
-                }
-            } else {
-                var19 = false;
-            }
+        if ((this._level != null) && ((this._level == null ? null : this._level.map) != null)) {
+            var19 = (this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+                var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                var slopeX: Int = this.cx;
+                var slopeY: Int = this.cy;
+                slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+            });
         } else {
             var19 = false;
         }
@@ -276,7 +203,8 @@ class WormZombie extends en.Mob {
         return;
     };
             atk1.dynOnCharging = function(_arg: Float) {
-        var var19: Int = (((this.aTarget.cx + this.aTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
+        var owner9442 = this.aTarget;
+        var var19: Int = (((this.cx + this.xr) * 24.0 > (owner9442.cx + owner9442.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var19) {
             this.onDirChange(var19);
         }
@@ -298,7 +226,6 @@ class WormZombie extends en.Mob {
         var var110: Float;
         var var118: Float;
         var dir: Int;
-        var var143: Float;
         var worm: en.mob.S_Worm = new en.mob.S_Worm(this._level, g.cx, g.cy, "S_Worm", Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
         worm.init();
         worm.parent = this;
@@ -330,14 +257,10 @@ class WormZombie extends en.Mob {
             if (hero3 == null) {
                 dir = g.dir;
             } else {
-                var143 = g.cx + g.xr;
-                dir = ((hero3.cx + hero3.xr) * 24.0 < var143 * 24.0 ? -1 : 1);
+                dir = ((hero3.cx + hero3.xr) * 24.0 < (g.cx + g.xr : Float) * 24.0 ? -1 : 1);
             }
-            var hero4: en.Hero = pr.Game.ME.hero;
-            var propsBump: Float = cast(inf1.props.bump, Float);
-            hero4.bump(dir * propsBump, -0.1, null);
-            var propsBump2: Float = cast(inf1.props.bump, Float);
-            worm.bump(-dir * propsBump2, -0.1, null);
+            pr.Game.ME.hero.bump(dir * cast(inf1.props.bump, Float), -0.1, null);
+            worm.bump(-dir * cast(inf1.props.bump, Float), -0.1, null);
         }
         return;
         };
@@ -349,10 +272,9 @@ class WormZombie extends en.Mob {
         if ((var4 < 0.0 ? -var4 : var4) >= 2.0) {
             var var15: Float = this.cx - this.aTarget.cx;
             var16 = (var15 < 0.0 ? -var15 : var15);
-        } else {
-            return false;
+            return var16 >= 2.0;
         }
-        return var16 >= 2.0;
+        return false;
     };
         }
     }

@@ -80,7 +80,7 @@ class StandardTurret extends en.active.Turret {
         var var13: String;
         super.initGfx();
         this.saws = ([] : Array<HSprite>);
-        var i: Int = 0;
+        for (i in 0...({
         if (this.item == null) {
             var7 = null;
         } else {
@@ -120,12 +120,13 @@ class StandardTurret extends en.active.Turret {
             }
             var7 = (cast item3._itemData);
         }
-        var propsCount: Null<Int> = var7.props.count;
-        while (i < cast(propsCount, Int)) {
-            i++;
+        var7;
+        }).props.count) {
             var var18: Null<Int> = 0;
             var var21: Null<Float> = 0.5;
             var var22: Null<Float> = 0.5;
+            var rtSpriteSmooth62: Null<Bool> = null;
+            var rtSpriteParent62: h2d.Object<Dynamic> = null;
             if (var22 == null) {
                 var22 = 0.0;
             }
@@ -136,16 +137,16 @@ class StandardTurret extends en.active.Turret {
                 var18 = 0;
             }
             var e: HSprite = new HSprite(Assets.gameElements, "flyingSaw", var18);
-            if (null != null) {
-                null.addChild(e);
+            if (rtSpriteParent62 != null) {
+                rtSpriteParent62.addChild(e);
             }
             var ePivot: SpritePivot = e.pivot;
             ePivot.centerFactorX = cast(var21, Float);
             ePivot.centerFactorY = cast(var22, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (rtSpriteSmooth62 != null) {
+                e.smooth = rtSpriteSmooth62;
             }
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
             this.saws.push(e);
@@ -154,6 +155,8 @@ class StandardTurret extends en.active.Turret {
         var var75: Null<Int> = 0;
         var var77: Null<Float> = 0.5;
         var var79: Null<Float> = 0.5;
+        var rtSpriteSmooth90: Null<Bool> = null;
+        var rtSpriteParent90: h2d.Object<Dynamic> = null;
         if (var79 == null) {
             var79 = 0.0;
         }
@@ -164,16 +167,16 @@ class StandardTurret extends en.active.Turret {
             var75 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "sawThrowerBow", var75);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (rtSpriteParent90 != null) {
+            rtSpriteParent90.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var77, Float);
         pivot2.centerFactorY = cast(var79, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSpriteSmooth90 != null) {
+            hSprite.smooth = rtSpriteSmooth90;
         }
         this.bow = hSprite;
         this._level.scroller.addChildAt(this.bow, Const.DP_ROOM_MAIN);

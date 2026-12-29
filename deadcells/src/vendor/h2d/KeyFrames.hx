@@ -1,11 +1,11 @@
 package h2d;
 
 private enum __ClosureCtx_15792 {
-    Ctx(arg0: { var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }, arg1: { var data: Array<Float>; var start_frame: Int; }, arg2: { var data: Array<Float>; var start_frame: Int; }, arg3: Float);
+    Ctx(arg0: { var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }, arg1: { var data: Array<Float>; var start_frame: Int; }, arg2: { var data: Array<Float>; var start_frame: Int; }, arg3: Float);
 }
 
 class KeyFrames extends h2d.Mask {
-    public var layers: Array<{ var animations: Array<{ var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }>; var from: Int; var id: Int; var name: String; var spr: h2d.Object<Dynamic>; var tiles: Array<Dynamic>; var to: Int; }>;
+    public var layers: Array<{ var animations: Array<{ var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }>; var from: Int; var id: Int; var name: String; var spr: h2d.Object<Dynamic>; var tiles: Array<h2d.Tile>; var to: Int; }>;
     public var filePrefix: String;
     public var curFrame: Float;
     public var frameRate: Float;
@@ -25,7 +25,7 @@ class KeyFrames extends h2d.Mask {
         var var26: Array<h2d.Tile>;
         var var88: Int;
         var bitmap: h2d.Bitmap;
-        var var36: { var animations: Array<{ var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }>; var from: Int; var id: Int; var name: String; var spr: h2d.Object<Dynamic>; var tiles: Array<Dynamic>; var to: Int; };
+        var var36: { var animations: Array<{ var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }>; var from: Int; var id: Int; var name: String; var spr: h2d.Object<Dynamic>; var tiles: Array<h2d.Tile>; var to: Int; };
         var var138: Int;
         var var141: Int;
         var key_valuesLength: Int;
@@ -47,7 +47,7 @@ class KeyFrames extends h2d.Mask {
         this.frameCount = file.animation_frame_count;
         this.frameRate = file.frame_rate;
         this.curFrame = 0.0;
-        this.layers = ([] : Array<{ var animations: Array<{ var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }>; var from: Int; var id: Int; var name: String; var spr: h2d.Object<Dynamic>; var tiles: Array<Dynamic>; var to: Int; }>);
+        this.layers = ([] : Array<{ var animations: Array<{ var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }>; var from: Int; var id: Int; var name: String; var spr: h2d.Object<Dynamic>; var tiles: Array<h2d.Tile>; var to: Int; }>);
         for (f in file.features) {
             tiles = null;
             if (f.backed_image == null) {
@@ -94,8 +94,8 @@ class KeyFrames extends h2d.Mask {
             var36.to = var141;
             var36.tiles = tiles;
             var36.spr = spr;
-            var36.animations = ([] : Array<{ var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }>);
-            for (f1 in (cast f.feature_animations : Array<{ var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }>)) {
+            var36.animations = ([] : Array<{ var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }>);
+            for (f1 in (cast f.feature_animations : Array<{ var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }>)) {
                 key_valuesLength = f1.key_values.length;
                 switch (key_valuesLength) {
                     case 0:
@@ -130,7 +130,7 @@ class KeyFrames extends h2d.Mask {
         this.set_currentFrame(startFrame);
     }
 
-    public function apply(l: { var animations: Array<{ var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }>; var from: Int; var id: Int; var name: String; var spr: h2d.Object<Dynamic>; var tiles: Array<Dynamic>; var to: Int; }, f: { var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }): Void {
+    public function apply(l: { var animations: Array<{ var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }>; var from: Int; var id: Int; var name: String; var spr: h2d.Object<Dynamic>; var tiles: Array<h2d.Tile>; var to: Int; }, f: { var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }): Void {
         var v: { var data: Array<Float>; var start_frame: Int; };
         var xVal: Float;
         var var84: Int;
@@ -255,7 +255,7 @@ class KeyFrames extends h2d.Mask {
                     bmp.tile = newTile;
                 }
             }
-            for (a in (cast l.animations : Array<{ var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }>)) {
+            for (a in (cast l.animations : Array<{ var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }>)) {
                 this.apply(l, a);
             }
         }
@@ -293,7 +293,7 @@ class KeyFrames extends h2d.Mask {
         var minT: Float = 0.0;
         var maxT: Float = 1.0;
         var maxDelta: Float = 1.0 / ((switch (f) { case __ClosureCtx_15792.Ctx(_, _, __param, _): __param; }).start_frame - (switch (f) { case __ClosureCtx_15792.Ctx(_, __param, _, _): __param; }).start_frame);
-        var curves: Array<Dynamic> = (switch (f) { case __ClosureCtx_15792.Ctx(__param, _, _, _): __param; }).timing_curves[0];
+        var curves: Array<Array<Float>> = (switch (f) { case __ClosureCtx_15792.Ctx(__param, _, _, _): __param; }).timing_curves[0];
         var c1x: Float = curves[0][0];
         var c2x: Float = curves[1][0];
         var c1y: Float = curves[0][1];

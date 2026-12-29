@@ -353,9 +353,11 @@ class Exit extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         if (by.inventory.hasItem("ASP_Damned")) {
-            var count: Float;
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get("ASP_Damned");
             var propsCount: Null<Int> = inf.props.count;
+            var var14: libs.Rand = null;
+            var var79: Bool = false;
+            var count: Float;
             if (propsCount == null) {
                 count = 0.0;
             } else {
@@ -363,61 +365,48 @@ class Exit extends en.Interactive {
                 typeof2 = Type.typeof(propsCount);
                 switch (typeof2) {
                     case TInt, TFloat:
-                        count = cast(propsCount, Float);
+                    count = cast(propsCount, Float);
                     case TBool:
-                        count = (cast(propsCount, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var23):
-                        if (var23 != hl.types.ArrayBase) {
-                            if (var23 != String) {
-                                count = 0.0;
-                            } else {
-                                var var36: String = (propsCount == null ? null : Std.string(propsCount));
-                                count = cast(Std.parseInt("0x" + var36.substr(1, 999)), Int);
-                            }
+                    count = (cast(propsCount, Bool) == true ? 1.0 : 0.0);
+                    case TClass(Array):
+                    var var26: Array<Float>;
+                    var26 = cast cast propsCount;
+                    if (var26.length == 1) {
+                        if (var79 || Cdb.NO_RANDOM) {
+                            count = var26[0];
                         } else {
-                            var var26: Array<Float>;
-                            var26 = cast cast propsCount;
-                            if (var26.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var var93: Float;
-                                    var93 = var26[0];
-                                    var var30: Float;
-                                    if (null == null) {
-                                        var30 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var var103: Float;
-                                        var103 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var103;
-                                        var30 = 0.9 + ((Std.int(var103) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var var115: Float;
-                                    var115 = var93 * var30;
-                                    var var128: Float = (Type.typeof(var26[0]) == Type.ValueType.TInt ? Std.int((var115 > 0.0 ? var115 + 0.5 : (var115 < 0.0 ? var115 - 0.5 : 0.0))) : var115);
-                                    count = var128;
-                                } else {
-                                    count = var26[0];
-                                }
+                            var var93: Float = var26[0];
+                            var var30: Float;
+                            if (var14 == null) {
+                                var30 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                if (false) {
-                                    count = (var26[0] + var26[1]) * 0.5;
-                                } else {
-                                    if (null == null) {
-                                        var var146: Float;
-                                        var146 = var26[0];
-                                        count = var146 + Math.random() * (var26[1] - var146);
-                                    } else {
-                                        var var162: Float;
-                                        var162 = var26[0];
-                                        var var170: Float;
-                                        var170 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var170;
-                                        count = var162 + ((Std.int(var170) & 1073741823) : Int) % 10007 / 10007.0 * (var26[1] - var162);
-                                    }
-                                }
+                                var30 = 0.9 + var14.rand() * 0.20000000000000007;
+                            }
+                            var var115: Float;
+                            var115 = var93 * var30;
+                            var var128: Float = (Type.typeof(var26[0]) == Type.ValueType.TInt ? Std.int((var115 > 0.0 ? var115 + 0.5 : (var115 < 0.0 ? var115 - 0.5 : 0.0))) : var115);
+                            count = var128;
+                        }
+                    } else {
+                        if (var79) {
+                            count = (var26[0] + var26[1]) * 0.5;
+                        } else {
+                            if (var14 == null) {
+                                var var146: Float;
+                                var146 = var26[0];
+                                var var152: Float = var26[1];
+                                count = var146 + Math.random() * (var152 - var146);
+                            } else {
+                                var var162: Float;
+                                var162 = var26[0];
+                                count = var162 + var14.rand() * (var26[1] - var162);
                             }
                         }
+                    }
+                    case TClass(String):
+                    count = cast(Std.parseInt("0x" + (propsCount == null ? null : Std.string(propsCount)).substr(1, 999)), Int);
                     default:
-                        count = 0.0;
+                    count = 0.0;
                 }
             }
             this._level.game.cursedChestsSpawnMul = Std.int(count);
@@ -427,8 +416,7 @@ class Exit extends en.Interactive {
         if (dlcId != null) {
             var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlcId);
             tool.DLC.installMaskCacheDirty = true;
-            var var205: Bool = tool.DLC.installMaskCacheDirty;
-            if (var205) {
+            if (tool.DLC.installMaskCacheDirty) {
                 var var206: Int;
                 var206 = 0;
                 var var207: Int;
@@ -440,20 +428,20 @@ class Exit extends en.Interactive {
                     var207 = var207 << 1;
                 }
                 tool.DLC.installMask = var206;
-                var205 = false;
                 tool.DLC.installMaskCacheDirty = false;
             }
+            var var205: Bool;
             switch (enumFromCdbId) {
                 case RiseOfTheGiant:
-                    var205 = tool.DLC.installMask & 1 != 0;
+                var205 = tool.DLC.installMask & 1 != 0;
                 case BadSeed:
-                    var205 = tool.DLC.installMask & 2 != 0;
+                var205 = tool.DLC.installMask & 2 != 0;
                 case FatalFalls:
-                    var205 = tool.DLC.installMask & 4 != 0;
+                var205 = tool.DLC.installMask & 4 != 0;
                 case TheQueenAndTheSea:
-                    var205 = tool.DLC.installMask & 8 != 0;
+                var205 = tool.DLC.installMask & 8 != 0;
                 case Purple:
-                    var205 = tool.DLC.installMask & 16 != 0;
+                var205 = tool.DLC.installMask & 16 != 0;
             }
             var var247: Bool;
             if (var205) {
@@ -468,10 +456,10 @@ class Exit extends en.Interactive {
                 if (var255 != null && tool.DLC.canShowStore()) {
                     var255.modalPause();
                     new Confirmation(null, get2, () -> {
-        var255.resume();
-        tool.DLC.showStore(enumFromCdbId);
-        return;
-    }, () -> var255.resume(), get3, Lang.t.get("Annuler", null), null);
+                        var255.resume();
+                        tool.DLC.showStore(enumFromCdbId);
+                        return;
+                    }, () -> var255.resume(), get3, Lang.t.get("Annuler", null), null);
                 } else {
                     super.popError(get2, null);
                 }
@@ -498,20 +486,27 @@ class Exit extends en.Interactive {
                         lastMainLevelInfo = Data.level.byId.get(lastMainLevel.id);
                         var var291: Float;
                         var291 = 0.1 / lastMainLevelInfo.nextLevels.length;
-                        for (levelTransition in lastMainLevelInfo.nextLevels) {
+                        var nextLevels = lastMainLevelInfo.nextLevels;
+                        var index: Int = 0;
+                        while (index < nextLevels.length) {
+                            var levelTransition = nextLevels[index++];
                             if ((cast levelTransition : Data.Level_nextLevels).level.nextLevels == null) {
                                 continue;
                             }
-                            for (l in (cast levelTransition : Data.Level_nextLevels).level.nextLevels) {
+                            var subLevels = (cast levelTransition : Data.Level_nextLevels).level.nextLevels;
+                            var subIndex: Int = 0;
+                            while (subIndex < subLevels.length) {
+                                var l = subLevels[subIndex++];
                                 var var75: User = (this._level == null ? null : this._level.game.user);
-                                var userStatsIncentivizedBiomesStats: haxe.Constraints.IMap<Dynamic, Dynamic>;
-                                userStatsIncentivizedBiomesStats = var75.userStats.incentivizedBiomesStats;
+                                var userStatsIncentivizedBiomesStats: haxe.Constraints.IMap<String, Float>;
+                                userStatsIncentivizedBiomesStats = cast var75.userStats.incentivizedBiomesStats;
                                 var lLevel: String;
                                 lLevel = l.level;
                                 var var312: User = (this._level == null ? null : this._level.game.user);
-                                var var321: Float;
-                                var321 = cast(var312.userStats.incentivizedBiomesStats.get(l.level), Float) + (l.level == this.destLevel ? var291 : -var291);
-                                userStatsIncentivizedBiomesStats.set(lLevel, (var321 < 0.0 ? 0.0 : (var321 > 1.0 ? 1.0 : var321)));
+                                var cur: Float = (cast var312.userStats.incentivizedBiomesStats : haxe.Constraints.IMap<String, Float>).get(l.level);
+                                var var321: Float = cur + (l.level == this.destLevel ? var291 : -var291);
+                                var clamped: Float = libs.MLib.fclamp(var321, 0.0, 1.0);
+                                userStatsIncentivizedBiomesStats.set(lLevel, clamped);
                             }
                         }
                     }

@@ -29,66 +29,61 @@ class HomunculusFlush extends en.Deco {
         this._level.lDisp.applyLayerConf(this.spr, "MainFrontWalls");
         var var61: Null<Float> = 0.5;
         var var63: Null<Float> = cast 0;
+        var rtSpriteSmooth13: Null<Bool> = null;
+        var rtSpriteParent13: h2d.Object<Dynamic> = null;
         if (var63 == null) {
             var63 = 0.0;
         }
         if (var61 == null) {
             var61 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "homonculusFlushFg");
-        if (null != null) {
-            null.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(Assets.common, "homonculusFlushFg", 0);
+        if (rtSpriteParent13 != null) {
+            rtSpriteParent13.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var61, Float);
         pivot2.centerFactorY = cast(var63, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSpriteSmooth13 != null) {
+            hSprite.smooth = rtSpriteSmooth13;
         }
         this.front = hSprite;
         this._level.scroller.addChildAt(this.front, Const.DP_ROOM_FRONT);
         var fx2: Fx = this._level.fx;
+        var ex: Null<Float> = null;
+        var ey: Null<Float> = null;
+        var etick: Null<Float> = null;
         var emitter: Emitter = new Emitter("hflush" + this.__uid, 60);
-        if (null != null) {
-            emitter.x = cast(null, Float);
+        if (ex != null) {
+            emitter.x = ex;
         }
-        if (null != null) {
-            emitter.y = cast(null, Float);
+        if (ey != null) {
+            emitter.y = ey;
         }
-        if (null != null) {
-            emitter.tickS = cast(null, Float);
+        if (etick != null) {
+            emitter.tickS = etick;
         }
         emitter.padding = 100;
         fx2.emitters.push(emitter);
         emitter.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = fx2.viewport;
-        var x2: Float = emitter.x;
-        var y2: Float = emitter.y;
-        var padding2: Int = emitter.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var pivot2: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = emitter.wid;
-            if (x2 + wid2 >= pivot2) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = emitter.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
+            var viewport2: Viewport = fx2.viewport;
+            var x2: Float = emitter.x;
+            var y2: Float = emitter.y;
+            var padding2: Int = emitter.padding;
+            if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + emitter.wid) {
                 return false;
             }
-        }
-        return false;
-    };
+            if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + emitter.hei) {
+                return false;
+            }
+            return true;
+        };
         this.emit = emitter;
         var emit2: Emitter = this.emit;
-        var var88: Float = this.cx + this.xr;
-        var var92: Float = this.cy + this.yr;
+        var var88: Float = (this.cx + this.xr) * 24.0;
+        var var92: Float = (this.cy + this.yr) * 24.0;
         var spr2: HSprite = this.spr;
         var var48: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
@@ -100,11 +95,13 @@ class HomunculusFlush extends en.Deco {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var48 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot: SpritePivot = spr2.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 var48.x = -Std.int(spr2.pivot.coordX + realX2);
                 var48.y = -Std.int(spr2.pivot.coordY + realY2);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var factorPivot: SpritePivot = spr2.pivot;
+                if (!factorPivot.isUndefined && factorPivot.usingFactor) {
                     var48.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                     var48.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                 }
@@ -113,11 +110,13 @@ class HomunculusFlush extends en.Deco {
             var rawTileWidth: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
             var48 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot: SpritePivot = spr2.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 var48.x = -Std.int(spr2.pivot.coordX);
                 var48.y = -Std.int(spr2.pivot.coordY);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var factorPivot: SpritePivot = spr2.pivot;
+                if (!factorPivot.isUndefined && factorPivot.usingFactor) {
                     var48.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                     var48.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                 }
@@ -125,16 +124,18 @@ class HomunculusFlush extends en.Deco {
         }
         spr2.rawTile.dx = var48.x;
         spr2.rawTile.dy = var48.y;
-        emit2.x = var88 * 24.0;
-        emit2.y = var92 * 24.0 + spr2.rawTile.height;
-        if (null != null) {
-            emit2.wid = cast(null, Float);
+        var ewid: Null<Float> = null;
+        var ehei: Null<Float> = null;
+        emit2.x = var88;
+        emit2.y = var92 + spr2.rawTile.height;
+        if (ewid != null) {
+            emit2.wid = ewid;
         }
-        if (null != null) {
-            emit2.hei = cast(null, Float);
+        if (ehei != null) {
+            emit2.hei = ehei;
         }
-        if (null == null && null != null) {
-            emit2.hei = cast(null, Float);
+        if (ehei == null && ewid != null) {
+            emit2.hei = ewid;
         }
         this.emit.onUpdate = function() {
         if (!this.emit.cd.fastCheck.exists(465567744)) {

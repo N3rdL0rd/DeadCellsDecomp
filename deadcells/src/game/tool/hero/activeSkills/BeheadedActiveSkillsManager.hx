@@ -985,72 +985,72 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     case "SeismicStomp":
                         hero2 = this.hero;
                         heroController = this.hero.controller;
-                        var598 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                        if (Main.ME.options.invertPlayerMovements) {
+                            var598 = -1;
+                        } else {
+                            var598 = 1;
+                        }
                         heroController.getMovementSticks(true);
+                        var shared12: Int = 12;
+                        var shared10: Int = 10;
                         leftDeadZone2 = heroController.leftDeadZone;
                         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
-                            var parent3: tool.Controller;
-                            parent3 = heroController.parent;
-                            var var615: Int;
-                            var615 = parent3.get_bindings().primary[12];
-                            var var624: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var615 >= 0 ? hxd.Key.isDown(var615) : false);
+                            var parent3: tool.Controller = heroController.parent;
+                            
+                            var var615: Int = parent3.get_bindings().primary[shared12];
+                            var var624: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var615 < 0 ? false : hxd.Key.isDown(var615));
                             var var103: Bool;
                             if (!var624) {
-                                var var628: Int;
-                                var628 = parent3.get_bindings().secondary[12];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var628 >= 0) {
-                                    var103 = hxd.Key.isDown(var628);
-                                } else {
+                                var var628: Int = parent3.get_bindings().secondary[shared12];
+                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var628 < 0) {
                                     var103 = false;
+                                } else {
+                                    var103 = hxd.Key.isDown(var628);
                                 }
                             } else {
                                 var103 = true;
                             }
                             var var104: Bool;
                             if (!var103) {
-                                var var641: Int;
-                                var641 = parent3.get_bindings().third[12];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var641 >= 0) {
-                                    var104 = hxd.Key.isDown(var641);
-                                } else {
+                                var var641: Int = parent3.get_bindings().third[shared12];
+                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var641 < 0) {
                                     var104 = false;
+                                } else {
+                                    var104 = hxd.Key.isDown(var641);
                                 }
                             } else {
                                 var104 = true;
                             }
-                            if (!(!var104 && !parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12])) || parent3.padIsDown(parent3.get_bindings().padC[12])) {
+                            if (!(!var104 && !parent3.padIsDown(parent3.get_bindings().padA[shared12]) && !parent3.padIsDown(parent3.get_bindings().padB[shared12])) || parent3.padIsDown(parent3.get_bindings().padC[shared12])) {
                                 var613 = -1.0 * var598;
                             } else {
-                                var parent2: tool.Controller;
-                                parent2 = heroController.parent;
-                                var var680: Int;
-                                var680 = parent2.get_bindings().primary[10];
-                                var var690: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var680 >= 0 ? hxd.Key.isDown(var680) : false);
+                                var parent2: tool.Controller = heroController.parent;
+                                
+                                var var680: Int = parent2.get_bindings().primary[shared10];
+                                var var690: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var680 < 0 ? false : hxd.Key.isDown(var680));
                                 var var105: Bool;
                                 if (!var690) {
-                                    var var694: Int;
-                                    var694 = parent2.get_bindings().secondary[10];
-                                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var694 >= 0) {
-                                        var105 = hxd.Key.isDown(var694);
-                                    } else {
+                                    var var694: Int = parent2.get_bindings().secondary[shared10];
+                                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var694 < 0) {
                                         var105 = false;
+                                    } else {
+                                        var105 = hxd.Key.isDown(var694);
                                     }
                                 } else {
                                     var105 = true;
                                 }
                                 var var106: Bool;
                                 if (!var105) {
-                                    var var706: Int;
-                                    var706 = parent2.get_bindings().third[10];
-                                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var706 >= 0) {
-                                        var106 = hxd.Key.isDown(var706);
-                                    } else {
+                                    var var706: Int = parent2.get_bindings().third[shared10];
+                                    if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var706 < 0) {
                                         var106 = false;
+                                    } else {
+                                        var106 = hxd.Key.isDown(var706);
                                     }
                                 } else {
                                     var106 = true;
                                 }
-                                if (!(!var106 && !parent2.padIsDown(parent2.get_bindings().padA[10]) && !parent2.padIsDown(parent2.get_bindings().padB[10])) || parent2.padIsDown(parent2.get_bindings().padC[10])) {
+                                if (!(!var106 && !parent2.padIsDown(parent2.get_bindings().padA[shared10]) && !parent2.padIsDown(parent2.get_bindings().padB[shared10])) || parent2.padIsDown(parent2.get_bindings().padC[shared10])) {
                                     var613 = 1.0 * var598;
                                 } else {
                                     var613 = 0.0;
@@ -1059,7 +1059,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         } else {
                             var613 = 0.0;
                         }
-                        new pow.SeismicStomp(hero2, i, var613 < 0.0, false, 0, null, null, null, null);
+                        new pow.SeismicStomp(hero2, i, var613 < 0.0, (null : tool.FxTileCache.FxTile), (null : tool.FxTileCache.FxTile));
                     case "Shockwave":
                         new Shockwave(this.hero, i);
                     case "SlowOrb":

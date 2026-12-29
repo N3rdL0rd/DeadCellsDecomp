@@ -35,61 +35,41 @@ class Saying extends Process {
     public var forceSfxPlay: Bool;
 
     public function new(e: Entity, str: String, bgCol: Null<Int>, sfxDeck: RandDeck, onSfxPlay: (Void -> Void), offsetX: Null<Int>, offsetY: Null<Int>) {
-        var var8: Int;
         if (bgCol == null) {
-            var8 = 2237002;
-            var var3: Null<Int> = var8;
-            bgCol = var3;
+            bgCol = 2237002;
         }
         this.forceSfxPlay = false;
         this.speechVolume = 1.0;
-        var8 = 150;
-        this.uMaxWid = var8;
-        var8 = 8;
-        this.padding = var8;
+        this.uMaxWid = 150;
+        this.padding = 8;
         super(e._level);
         this.level = e._level;
-        var8 = this.level.uiProcesses.push(this);
+        this.level.uiProcesses.push(this);
         this.sfxDeck = sfxDeck;
         this.onSfxPlay = onSfxPlay;
-        var8 = Saying.ALL.push(this);
-        var8 = cast(bgCol, Int);
-        var8 = Color.capInt(var8, 1.0, 0.32);
-        this.bgColor = var8;
+        Saying.ALL.push(this);
+        this.bgColor = Color.capInt(cast(bgCol, Int), 1.0, 0.32);
         this.e = e;
         this.shake = 0.0;
-        var root2: h2d.Layers = e._level.root;
-        var8 = Const.ROOT_DP_CTX_UI;
-        super.createRootInLayers(root2, var8);
+        super.createRootInLayers(e._level.root, Const.ROOT_DP_CTX_UI);
         this.tf = new Text(null, null, null);
-        var8 = 150;
-        this.uMaxWid = var8;
+        this.uMaxWid = 150;
         this.tf.customScale = Main.ME.options.dialogueTextScale;
-        var root3: h2d.Layers = this.root;
-        var tf3: Text = this.tf;
-        var8 = 1;
-        root3.addChildAt(tf3, var8);
-        var var30: ((Float, Float, ?Null<Int>, ?Null<Int>, Int) -> UIBox) = (Std.is(e, en.Hero) ? UIBox.drawBoxThink : (Std.is(e, en.inter.npc.CollectorPanelNpc) ? UIBox.drawBoxCollector : UIBox.drawBoxDialog));
-        var8 = this.padding;
-        var var33: hl.Ref<Int> = new hl.Ref(var8);
-        var padding2: Int = this.padding;
-        var var35: hl.Ref<Int> = new hl.Ref(padding2);
-        this.box = var30(0.0, 0.0, var8, padding2, this.bgColor);
+        this.root.addChildAt(this.tf, 1);
+        this.box = ((Std.is(e, en.Hero) ? UIBox.drawBoxThink : (Std.is(e, en.inter.npc.CollectorPanelNpc) ? UIBox.drawBoxCollector : UIBox.drawBoxDialog)))(0.0, 0.0, this.padding, this.padding, this.bgColor);
         this.root.addChildAt(this.box, 0);
         if (Std.is(e, en.Hero)) {
-            var get2: Int = cast(Text.COLORS.get("HT"), Int);
-            this.tf.set_textColor(get2);
+            var input1566 = (cast(Text.COLORS.get("HT"), Int));
+            this.tf.set_textColor(input1566);
         } else {
             if (Std.is(e, en.inter.npc.Collector)) {
-                var get3: Int;
-                get3 = cast(Text.COLORS.get("CO"), Int);
-                this.tf.set_textColor(get3);
+                var input1746 = (cast(Text.COLORS.get("CO"), Int));
+                this.tf.set_textColor(input1746);
             }
         }
         this.text = str;
         var tf4: Text = this.tf;
-        var uMaxWid2: Float = this.uMaxWid;
-        tf4.maxWidthWanted = Std.int(this.get_pixelScale() * uMaxWid2);
+        tf4.maxWidthWanted = Std.int(this.uMaxWid * this.get_pixelScale());
         tf4.onResize();
         this.tf.set_text(this.text);
         var tf5: Text = this.tf;
@@ -102,15 +82,13 @@ class Saying extends Process {
         var stringBuf2: StringBuf = new StringBuf();
         var var116: String = this.text;
         while (var116.length > 0) {
-            var match2: Bool = Text.REG_TAG.match(var116);
-            if (!match2) {
+            if (!Text.REG_TAG.match(var116)) {
                 break;
             }
-            var var124: Bool;
-            var124 = Text.REG_TAG.matched(2) == "img";
+            var isImg: Bool = Text.REG_TAG.matched(2) == "img";
             stringBuf.add(Text.REG_TAG.matchedLeft());
             stringBuf2.add(Text.REG_TAG.matchedLeft());
-            if (!var124) {
+            if (!isImg) {
                 this.tags.push({ from: (@:privateAccess stringBuf.pos) >> 1, to: ((@:privateAccess stringBuf.pos) >> 1) + Text.REG_TAG.matched(1).length, id: Text.REG_TAG.matched(2) });
                 stringBuf.add(Text.REG_TAG.matched(1));
                 stringBuf2.add(Text.REG_TAG.matched(1));
@@ -127,16 +105,13 @@ class Saying extends Process {
         this.cleanedText = this.tf.splitText(stringBuf.toString());
         this.charId = 0.0;
         var var55: Array<Int> = ([] : Array<Int>);
-        var cleanedTextLength: Int = this.cleanedText.length;
-        for (var57 in 0...cleanedTextLength) {
+        for (var57 in 0...this.cleanedText.length) {
             var55.push(cast(this.cleanedText.charCodeAt(var57), Int));
         }
         this.chars = var55;
         this.onResize();
-        var var204: Int = (offsetX == null ? (2 + Std.random(7)) * (Std.random(2) * 2 - 1) : cast(offsetX, Int));
-        this.ox = var204;
-        var var207: Int = (offsetY == null ? -Std.random(9) : cast(offsetY, Int));
-        this.oy = var207;
+        this.ox = ((offsetX == null ? (2 + Std.random(7)) * (Std.random(2) * 2 - 1) : cast(offsetX, Int)));
+        this.oy = ((offsetY == null ? -Std.random(9) : cast(offsetY, Int)));
         this.onResize();
         this.tf.set_text("");
         if (e._level.isBlur) {

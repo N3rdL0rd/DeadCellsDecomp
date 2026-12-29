@@ -296,50 +296,32 @@ class TriggerTrap extends en.LevelTrap {
                 var92 = (e1.cx + e1.xr) * 24.0;
                 var var100: Float;
                 var100 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                var var107: Float;
-                var107 = Math.sqrt((var92 - var72) * (var92 - var72) + (var100 - var86) * (var100 - var86));
-                if (this.bRadius + e1.radius >= var107 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
+                if (Math.sqrt((var92 - var72) * (var92 - var72) + (var100 - var86) * (var100 - var86)) <= this.bRadius + e1.radius && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
                     var var16: Float;
                     var a: tool.atk.AttackData;
                     var dir: Int;
                     if (Std.is(e1, en.Hero)) {
                         var hero: en.Hero;
                         hero = this._level.game.hero;
-                        var var30: Array<Float>;
-                        var30 = [15.0];
+                        var var30: Array<Float> = [15.0];
+                        var rng: libs.Rand = null;
                         var var151: Float;
                         if (var30.length == 1) {
                             if (Cdb.NO_RANDOM) {
                                 var151 = var30[0];
                             } else {
-                                var var154: Float;
-                                var154 = var30[0];
-                                var var159: Float;
-                                if (null == null) {
-                                    var159 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var16 = null.seed;
-                                    var16 = null.seed * 16807.0;
-                                    var16 %= 2147483647.0;
-                                    null.seed = var16;
-                                    var159 = 0.9 + ((Std.int(var16) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var16 = var154 * var159;
-                                var var186: Float = (Type.typeof(var30[0]) == Type.ValueType.TInt ? Std.int((var16 > 0.0 ? var16 + 0.5 : (var16 < 0.0 ? var16 - 0.5 : 0.0))) : var16);
-                                var151 = var186;
+                                var base: Float = var30[0];
+                                var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
+                                var151 = ((Type.typeof(var30[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
                             }
                         } else {
-                            if (null == null) {
-                                var var189: Float;
-                                var189 = var30[0];
-                                var151 = var189 + Math.random() * (var30[1] - var189);
+                            if (rng == null) {
+                                var low: Float = var30[0];
+                                var high: Float = var30[1];
+                                var151 = low + Math.random() * (high - low);
                             } else {
-                                var var204: Float;
-                                var204 = var30[0];
-                                var var210: Float;
-                                var210 = (null.seed * 16807.0) % 2147483647.0;
-                                null.seed = var210;
-                                var151 = var204 + ((Std.int(var210) & 1073741823) : Int) % 10007 / 10007.0 * (var30[1] - var204);
+                                var low: Float = var30[0];
+                                var151 = low + rng.rand() * (var30[1] - low);
                             }
                         }
                         a = tool.atk.AttackUtils.createFromMob(this, var151, null);
@@ -351,54 +333,36 @@ class TriggerTrap extends en.LevelTrap {
                             hero.cancelVelocities();
                             hero.cancelMainSkills(null);
                             hero.setAffectS(8, 0.15);
-                            hero.bump(-dir * (cast 3), -0.25, null);
+                            hero.bump(-dir * 3.0, -0.25, null);
                             Boot.ME.slowMo(0.4, 0.3, null, null);
-                            var cd2: tool.Cooldown;
-                            cd2 = this.cd;
-                            cd2._setF(931135488, this.cd.baseFps, false);
+                            this.cd._setF(931135488, this.cd.baseFps, false);
                             anyHit = true;
                         }
                     } else {
                         if (Std.is(e1, en.Mob)) {
                             var mob: en.Mob;
                             mob = (cast e1 : en.Mob);
-                            var var276: Array<Float>;
-                            var276 = [30.0];
-                            var var288: Float;
-                            if (var276.length == 1) {
-                                if (Cdb.NO_RANDOM) {
-                                    var288 = var276[0];
-                                } else {
-                                    var var291: Float;
-                                    var291 = var276[0];
-                                    var var298: Float;
-                                    if (null == null) {
-                                        var298 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var16 = null.seed;
-                                        var16 = null.seed * 16807.0;
-                                        var16 %= 2147483647.0;
-                                        null.seed = var16;
-                                        var298 = 0.9 + ((Std.int(var16) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var16 = var291 * var298;
-                                    var var328: Float = (Type.typeof(var276[0]) == Type.ValueType.TInt ? Std.int((var16 > 0.0 ? var16 + 0.5 : (var16 < 0.0 ? var16 - 0.5 : 0.0))) : var16);
-                                    var288 = var328;
-                                }
+                            var var276: Array<Float> = [30.0];
+                        var rng: libs.Rand = null;
+                        var var288: Float;
+                        if (var276.length == 1) {
+                            if (Cdb.NO_RANDOM) {
+                                var288 = var276[0];
                             } else {
-                                if (null == null) {
-                                    var var331: Float;
-                                    var331 = var276[0];
-                                    var288 = var331 + Math.random() * (var276[1] - var331);
-                                } else {
-                                    var var346: Float;
-                                    var346 = var276[0];
-                                    var var352: Float;
-                                    var352 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var352;
-                                    var288 = var346 + ((Std.int(var352) & 1073741823) : Int) % 10007 / 10007.0 * (var276[1] - var346);
-                                }
+                                var base: Float = var276[0];
+                                var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
+                                var288 = ((Type.typeof(var276[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
                             }
+                        } else {
+                            if (rng == null) {
+                                var low: Float = var276[0];
+                                var high: Float = var276[1];
+                                var288 = low + Math.random() * (high - low);
+                            } else {
+                                var low: Float = var276[0];
+                                var288 = low + rng.rand() * (var276[1] - low);
+                            }
+                        }
                             a = tool.atk.AttackUtils.createFromHero(this, var288, Std.int((mob.brutalityTier + mob.survivalTier + mob.tacticTier) / 3.0));
                             tool.atk.AttackUtils.hit(a, mob);
                             if (a.isSuccess()) {
@@ -410,10 +374,8 @@ class TriggerTrap extends en.LevelTrap {
                                 mob.setAffectS(65, 5.0);
                                 mob.setAffectS(104, 0.66, cast 10, null);
                                 mob.setAffectS(8, 0.5);
-                                mob.bump(-dir * (cast 3), -0.25, null);
-                                var cd3: tool.Cooldown;
-                                cd3 = this.cd;
-                                cd3._setF(931135488, this.cd.baseFps, false);
+                                mob.bump(-dir * 3.0, -0.25, null);
+                                this.cd._setF(931135488, this.cd.baseFps, false);
                                 anyHit = true;
                             }
                         }
@@ -421,9 +383,9 @@ class TriggerTrap extends en.LevelTrap {
                 }
             }
             if (anyHit) {
-                var audioRecv = this._level.lAudio;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv.playEventAt((cast loader.loadCache("sfx/env/trap_log_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null, null, null);
+                var rtPaired7654Obj = this._level.lAudio;
+                var rtPaired7654Loader = hxd.Res.get_loader();
+                rtPaired7654Obj.playEventAt((cast rtPaired7654Loader.loadCache("sfx/env/trap_log_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null, null, null);
             }
         }
     }

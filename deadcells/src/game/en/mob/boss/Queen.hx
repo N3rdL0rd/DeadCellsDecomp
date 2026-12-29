@@ -365,17 +365,14 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.initJumpSpeed();
         this.initAffectResists();
         if (this.get_isInCutScreenPhase()) {
-            var skillName: String = "splitScreenTest";
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos(skillName);
+            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("splitScreenTest");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             if (this.bossRushModifiers.enabled && this.bossRushModifiers.invincibilityOnSlicePhase) {
                 super.setAffectS(28, 99999.0);
             }
             var difficultyMultiplier: Float = this.bossLevel / 2.0;
-            var var14: hl.Bytes = new hl.Bytes(8);
-            var14.setF64(0 << 3, cast(inf.props.count, Int) * (this.bossLevel == 6 ? 6.0 : difficultyMultiplier));
-            var remainingAttack: Array<Float> = cast hl.types.ArrayBase.allocF64(var14, 1);
-            var angDeck: RandDeck = new RandDeck(null);
+            var remainingAttack: Float = cast(inf.props.count, Int) * (this.bossLevel == 6 ? 6.0 : difficultyMultiplier);
+        var angDeck: RandDeck = new RandDeck(null);
             var precision: Int = Std.int(cast(inf.props.tick, Float));
             this.activeCutLines = ([] : Array<{ var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }>);
             for (i in 0...precision) {
@@ -386,8 +383,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.bossRushModifiers.enabled) {
                 cooldown *= this.bossRushModifiers.slicePhaseCdMul;
             }
-            var bossLevel2: Int = this.bossLevel;
-            switch (bossLevel2) {
+            switch (this.bossLevel) {
                 case 2:
                 case 4:
                     cooldown *= 0.5;
@@ -401,7 +397,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk.canUse = () -> {
         var var6: Float;
         if (this.isInPlaceForCutScreen) {
-            var6 = remainingAttack[0];
+            var6 = remainingAttack;
         } else {
             return false;
         }
@@ -412,29 +408,20 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var getCutLine: (Void -> { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; });
             if (this.bossLevel == 6) {
                 getCutLine = () -> {
-        var safeSpotCenterX: Float;
-        var safeSpotCenterY: Float;
-        var retCenterX: Float;
-        var retCenterY: Float;
-        var retAngle: Float;
-        var var11: Float;
-        var var32: Float;
-        var var37: Float;
-        var var39: Float;
         var var19: Bool;
         var ret: { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; } = null;
         while (true) {
             if (ret != null) {
                 if (this.safeSpot != null) {
-                    safeSpotCenterX = this.safeSpot.centerX;
-                    safeSpotCenterY = this.safeSpot.centerY;
-                    retCenterX = ret.centerX;
-                    retCenterY = ret.centerY;
-                    retAngle = ret.angle;
-                    var11 = retCenterX + Math.cos(retAngle);
-                    var32 = retCenterY + Math.sin(retAngle);
-                    var37 = (safeSpotCenterX - retCenterX) * (var11 - retCenterX) + (safeSpotCenterY - retCenterY) * (var32 - retCenterY);
-                    var39 = retCenterX + ((safeSpotCenterX - retCenterX) * (var11 - retCenterX) + (safeSpotCenterY - retCenterY) * (var32 - retCenterY)) * (var11 - retCenterX);
+                    var safeSpotCenterX: Float = this.safeSpot.centerX;
+                    var safeSpotCenterY: Float = this.safeSpot.centerY;
+                    var retCenterX: Float = ret.centerX;
+                    var retCenterY: Float = ret.centerY;
+                    var retAngle: Float = ret.angle;
+                    var var11: Float = retCenterX + Math.cos(retAngle);
+                    var var32: Float = retCenterY + Math.sin(retAngle);
+                    var var37: Float = (safeSpotCenterX - retCenterX) * (var11 - retCenterX) + (safeSpotCenterY - retCenterY) * (var32 - retCenterY);
+                    var var39: Float = retCenterX + ((safeSpotCenterX - retCenterX) * (var11 - retCenterX) + (safeSpotCenterY - retCenterY) * (var32 - retCenterY)) * (var11 - retCenterX);
                     var19 = Math.sqrt((safeSpotCenterX - var39) * (safeSpotCenterX - var39) + (safeSpotCenterY - (retCenterY + var37 * (var32 - retCenterY))) * (safeSpotCenterY - (retCenterY + var37 * (var32 - retCenterY)))) <= this.nemesisTarget.radius * 2.0;
                 } else {
                     var19 = false;
@@ -448,7 +435,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var nemesisTarget3: Entity = this.nemesisTarget;
             var var70: Float = (nemesisTarget3.cx + nemesisTarget3.xr) * 24.0 + Math.random() * 360.0 * (Std.random(2) * 2 - 1);
             var nemesisTarget2: Entity = this.nemesisTarget;
-            ret = { centerX: var70, centerY: (nemesisTarget2.cy + nemesisTarget2.yr) * 24.0 - nemesisTarget2.hei * 0.5 + (-168.0 + Math.random() * 216.0), angle: Math.PI * ((1 + cast(angDeck.pop(), Int)) / (precision + 2)), isActive: true };
+            ret = { centerX: var70, centerY: (nemesisTarget2.cy + nemesisTarget2.yr) * 24.0 - nemesisTarget2.hei * 0.5 + (-168.0 + Math.random() * 216.0), angle: Math.PI * ((1 + (angDeck.pop() : Null<Int>)) / (precision + 2)), isActive: true };
         }
         return ret;
     };
@@ -456,10 +443,63 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 getCutLine = () -> {
         var nemesisTarget2: Entity = this.nemesisTarget;
         var nemesisTarget3: Entity = this.nemesisTarget;
-        return { centerX: (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0, centerY: (nemesisTarget3.cy + nemesisTarget3.yr) * 24.0 - nemesisTarget3.hei * 0.5, angle: Math.PI * ((1 + cast(angDeck.pop(), Int)) / (precision + 1)), isActive: true };
+        return { centerX: (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0, centerY: (nemesisTarget3.cy + nemesisTarget3.yr) * 24.0 - nemesisTarget3.hei * 0.5, angle: Math.PI * ((1 + (angDeck.pop() : Null<Int>)) / (precision + 1)), isActive: true };
     };
             }
-            atk.dynOnExecute = function(__lam0: Float): Void { __anon_29807(__ClosureCtx_15071.Ctx(inf, atk, remainingAttack, charge, this, getCutLine), __lam0); };
+            atk.dynOnExecute = function(__lam0: Float): Void {
+                    if (this.bossLevel == 6 && this.safeSpot == null) {
+                        var nemesisTarget2: Entity = this.nemesisTarget;
+                        var var8: Float = (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 + this.dir * 24 * 2 + (72.0 + Math.random() * 96.0) * (Std.random(2) * 2 - 1);
+                        var nemesisTarget3: Entity = this.nemesisTarget;
+                        this.safeSpot = { centerX: var8, centerY: (nemesisTarget3.cy + nemesisTarget3.yr) * 24.0 - nemesisTarget3.hei * 0.5 - Math.random() * 120.0 };
+                    }
+                    var cutLine: { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; } = getCutLine();
+                    var charged: Bool = false;
+                    this._level.lAudio.playEventAt(atk.sfxCharge, cutLine.centerX, cutLine.centerY, null, null, null).holdWhile(() -> charged, false, atk.sfxCharge.getData().get_duration(), null);
+                    this._level.fx.queenCutLine(cutLine);
+                    remainingAttack -= 1.0;
+                    var lastAttack: Bool = remainingAttack <= 0.0;
+                    if (lastAttack) {
+                        if (this.bossLevel == 6) {
+                            this.lastCutReady = true;
+                        }
+                    }
+                    if (this.bossLevel == 6) {
+                        this.activeCutLines.push(cutLine);
+                    }
+                    if (this.bossLevel != 6 || lastAttack) {
+                        this.delayer.addS("cutScreen", () -> {
+                    if (this.cd.fastCheck.exists(1405091840)) {
+                        cutLine.isActive = false;
+                        return;
+                    }
+                    if (this.bossLevel == 6) {
+                        this._level.lAudio.playEvent(atk.sfxRelease, null, null, null);
+                    } else {
+                        this._level.lAudio.playEventAt(atk.sfxRelease, cutLine.centerX, cutLine.centerY, null, null, null);
+                    }
+                    charged = true;
+                    this.activeCutLines.push(cutLine);
+                    for (activeCutLine in this.activeCutLines) {
+                        this.doCutLineAttack(activeCutLine, cast(inf.props.width, Float), inf.power);
+                    }
+                    if (lastAttack) {
+                        this.removeAllAffects(5);
+                        this.removeAllAffects(28);
+                        this.enableRepelling();
+                        if (this.canLevelUp()) {
+                            this.bossLevelUp();
+                        }
+                        for (cutLine_ in this.activeCutLines) {
+                            cutLine_.isActive = false;
+                        }
+                        var activeCutLines2 = this.activeCutLines;
+                        activeCutLines2.splice(0, activeCutLines2.length);
+                    }
+                    return;
+                }, charge);
+                    }
+            };
         } else {
             this.initOffensiveSkills();
             this.initDefensiveSkills();

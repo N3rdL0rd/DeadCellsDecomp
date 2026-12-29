@@ -50,8 +50,9 @@ class ReplaceSingleItem extends Process {
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 2, cast 4);
         this.root.addChild(this.fb);
         this.wrapper = new h2d.Layers(this.fb);
-        var wrapper2: h2d.Layers = this.wrapper;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth0: Null<Bool> = null;
+        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (wrapper2 != null) {
             wrapper2.addChild(hSprite);
         }
@@ -60,14 +61,14 @@ class ReplaceSingleItem extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey: String = "co_alphaLine";
+        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         this.line.alpha = cast(v02, Float);
         if (isBackpack) {
@@ -90,14 +91,15 @@ class ReplaceSingleItem extends Process {
         this.oiDesc.alpha = 0.5;
         var var46: Null<Float> = 0.5;
         var var58: Null<Float> = 0.5;
-        var wrapper3: h2d.Layers = this.wrapper;
+        var wrapper3: h2d.Object<Dynamic> = this.wrapper;
         if (var58 == null) {
             var58 = 0.0;
         }
         if (var46 == null) {
             var46 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "redCross");
+        var zzSmooth1: Null<Bool> = null;
+        var hSprite3: HSprite = new HSprite(Assets.ui, "redCross", 0);
         if (wrapper3 != null) {
             wrapper3.addChild(hSprite3);
         }
@@ -106,7 +108,6 @@ class ReplaceSingleItem extends Process {
         pivot3.centerFactorY = cast(var58, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite3.smooth = zzSmooth1;
         }
@@ -115,14 +116,15 @@ class ReplaceSingleItem extends Process {
         this.wrapper.addChild(this.selection);
         var var167: Null<Float> = 0.5;
         var var67: Null<Float> = 0.5;
-        var wrapper4: h2d.Layers = this.wrapper;
+        var wrapper4: h2d.Object<Dynamic> = this.wrapper;
         if (var67 == null) {
             var67 = 0.0;
         }
         if (var167 == null) {
             var167 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowDown");
+        var zzSmooth2: Null<Bool> = null;
+        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowDown", 0);
         if (wrapper4 != null) {
             wrapper4.addChild(hSprite2);
         }
@@ -131,7 +133,6 @@ class ReplaceSingleItem extends Process {
         pivot4.centerFactorY = cast(var67, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
         if (zzSmooth2 != null) {
             hSprite2.smooth = zzSmooth2;
         }
@@ -139,8 +140,7 @@ class ReplaceSingleItem extends Process {
         var var184: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
         var184[0] = cast { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {
         var arg0NiDesc: NewItemDesc = this.niDesc;
-        var var2: Bool = (arg0NiDesc.scrollableMask == null ? false : arg0NiDesc.scrollableContentHeight > arg0NiDesc.scrollableMask.height);
-        if (!var2) {
+        if (!((arg0NiDesc.scrollableMask == null ? false : arg0NiDesc.scrollableContentHeight > arg0NiDesc.scrollableMask.height))) {
             var arg0OiDesc: NewItemDesc = this.oiDesc;
             if (arg0OiDesc.scrollableMask == null) {
                 return false;
@@ -155,31 +155,28 @@ class ReplaceSingleItem extends Process {
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.onResize();
         var fb2: FlowBox = this.fb;
-        var var249: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var stageHei: Int;
+        stageHei = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb2.posChanged = true;
-        fb2.y -= var249;
+        fb2.y -= stageHei;
         this.fControlLabel.alpha = 0.0;
-        var tw2: Tweenie = this.tw;
         
         
         
         
 
-        var fbY: Float = this.fb.y;
-        var var262: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    }, null, fbY + var262, TType.TBurnIn, 150.0);
+    }, null, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
         
-        var arg0Tw: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
 

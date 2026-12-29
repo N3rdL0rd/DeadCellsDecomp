@@ -160,7 +160,7 @@ class Critter {
             this.label = null;
         }
         if (v != null && this.label == null) {
-            this.label = new Text(null, null, null, null, null, null);
+            this.label = new Text(null, null, null, (null : Null<Float>), null, null);
             this.level.scroller.addChildAt(this.label, Const.DP_CTX_UI);
         }
         if (v != null) {

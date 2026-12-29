@@ -94,6 +94,8 @@ class BreakableWall extends en.Interactive {
         var var72: Null<Int> = 0;
         var var23: Null<Float> = 0.5;
         var var24: Null<Float> = 0.5;
+        var rtSpriteSmooth25: Null<Bool> = null;
+        var rtSpriteParent25: h2d.Object<Dynamic> = null;
         if (var24 == null) {
             var24 = 0.0;
         }
@@ -104,22 +106,20 @@ class BreakableWall extends en.Interactive {
             var72 = 0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, "breakableWallPipe", var72);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (rtSpriteParent25 != null) {
+            rtSpriteParent25.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var23, Float);
         pivot2.centerFactorY = cast(var24, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSpriteSmooth25 != null) {
+            hSprite.smooth = rtSpriteSmooth25;
         }
         this.canister = hSprite;
         this._level.scroller.addChildAt(this.canister, Const.DP_FOREGROUND);
-        var var91: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var91[0] = cast { inner: this.canGlowInner2, outer: mobInfo.glowOuterColor };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var91);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: this.canGlowInner2, outer: mobInfo.glowOuterColor }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         this.canGlow = new GlowKey(colorsData);
         (cast this.canister.addShader(this.canGlow) : GlowKey);
         var root2: h2d.Object<Dynamic> = this.root;
@@ -130,29 +130,23 @@ class BreakableWall extends en.Interactive {
         this.lightSegment = this._level.scroller.lightVisibility.createDynamicWall();
         var midY: Int = (this.cy + (this.chei >> 1)) * 24;
         this.lightSegment.setValues(this.cx * 24 + 0.1, midY, (this.cx + this.cwid) * 24 - 0.1, midY);
-        var chei2: Int = this.chei;
-        for (y in 0...chei2) {
-            var cwid2: Int;
-            cwid2 = this.cwid;
-            for (x in 0...cwid2) {
+        for (y in 0...this.chei) {
+            for (x in 0...this.cwid) {
                 var isSide: Bool;
                 isSide = x == 0 || x == this.cwid - 1;
                 var tile: HSprite;
                 if (isSide) {
                     var slib2: SpriteLib;
                     slib2 = this._level.slib;
+                    var rtSpriteRandom62: ((Int) -> Int) = null;
                     var root3: h2d.Object<Dynamic>;
                     root3 = this.root;
-                    if (0 < 0 || !slib2.groups.exists("stoneWall") || (slib2.groups.get("stoneWall") : LibGroup).frames.length <= 0) {
+                    var rtSpriteZero62: Int = 0;
+                    if (rtSpriteZero62 < 0 || !slib2.groups.exists("stoneWall") || (slib2.groups.get("stoneWall") : LibGroup).frames.length <= rtSpriteZero62) {
                         throw "Unknown group " + "stoneWall";
                     }
-                    var var58: ((Int) -> Int);
-                    var58 = (null == null ? Std.random : null);
-                    var var52: Int;
-                    var52 = (slib2.groups.get("stoneWall") : LibGroup).frames.length;
-                    var52 = var58(var52);
-                    var var148: Null<Int>;
-                    var148 = var52;
+                    var var148: Null<Int> = (rtSpriteRandom62 == null ? Std.random : rtSpriteRandom62)((slib2.groups.get("stoneWall") : LibGroup).frames.length);
+                    var rtSpriteSmooth75: Null<Bool> = null;
                     if (var148 == null) {
                         var148 = 0;
                     }
@@ -166,13 +160,14 @@ class BreakableWall extends en.Interactive {
                     tilePivot.centerFactorY = 0.0;
                     tilePivot.usingFactor = true;
                     tilePivot.isUndefined = false;
-                    if (null != null) {
-                        tile.smooth = null;
+                    if (rtSpriteSmooth75 != null) {
+                        tile.smooth = rtSpriteSmooth75;
                     }
                 } else {
                     var root4: h2d.Object<Dynamic>;
+                    var rtSpriteSmooth91: Null<Bool> = null;
                     root4 = this.root;
-                    tile = new HSprite(this._level.slib, "dirt");
+                    tile = new HSprite(this._level.slib, "dirt", 0);
                     if (root4 != null) {
                         root4.addChild(tile);
                     }
@@ -182,8 +177,8 @@ class BreakableWall extends en.Interactive {
                     tilePivot2.centerFactorY = 0.0;
                     tilePivot2.usingFactor = true;
                     tilePivot2.isUndefined = false;
-                    if (null != null) {
-                        tile.smooth = null;
+                    if (rtSpriteSmooth91 != null) {
+                        tile.smooth = rtSpriteSmooth91;
                     }
                 }
                 var tilePivot3: SpritePivot;
@@ -202,11 +197,7 @@ class BreakableWall extends en.Interactive {
                 tile.y = py;
                 tile.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(tile, "MainFrontWalls");
-                var blocks2: Array<HSprite>;
-                blocks2 = cast this.blocks;
-                var var196: Int;
-                var196 = y * this.cwid + x;
-                blocks2[var196] = tile;
+                this.blocks[y * this.cwid + x] = tile;
             }
         }
     }

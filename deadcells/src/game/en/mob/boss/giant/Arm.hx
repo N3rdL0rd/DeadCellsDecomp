@@ -30,8 +30,6 @@ class Arm {
     public var impulseDir: Int;
 
     public function new(giant: en.mob.boss.Giant, hand: en.mob.boss.giant.HandBase) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         this.giant = giant;
         this.hand = hand;
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
@@ -39,133 +37,145 @@ class Arm {
         var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var17: Null<Float> = 0.5;
         var var18: Null<Float> = 0.1;
-        if (var18 == null) {
+        var smooth1: Null<Bool> = null;
+        var parent1: h2d.Object<Dynamic> = null;
+if (var18 == null) {
             var18 = 0.0;
         }
         if (var17 == null) {
             var17 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get2, (hand.right ? "rightArm" : "leftArm"));
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(get2, (hand.right ? "rightArm" : "leftArm"), 0);
+        if (parent1 != null) {
+            parent1.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var17, Float);
         pivot2.centerFactorY = cast(var18, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
+        if (smooth1 != null) {
+            hSprite.smooth = smooth1;
         }
         this.upper = hSprite;
         var get3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var101: Null<Float> = 0.5;
         var var31: Null<Float> = 0.9;
-        if (var31 == null) {
+        var smooth2: Null<Bool> = null;
+        var parent2: h2d.Object<Dynamic> = null;
+if (var31 == null) {
             var31 = 0.0;
         }
         if (var101 == null) {
             var101 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(get3, (hand.right ? "rightForeArm" : "leftForeArm"));
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite2);
+        var hSprite2: HSprite = new HSprite(get3, (hand.right ? "rightForeArm" : "leftForeArm"), 0);
+        if (parent2 != null) {
+            parent2.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var101, Float);
         pivot3.centerFactorY = cast(var31, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
+        if (smooth2 != null) {
+            hSprite2.smooth = smooth2;
         }
         this.lower = hSprite2;
         var get4: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var119: Null<Float> = 0.5;
         var var38: Null<Float> = 0.66;
-        if (var38 == null) {
+        var smooth3: Null<Bool> = null;
+        var parent3: h2d.Object<Dynamic> = null;
+if (var38 == null) {
             var38 = 0.0;
         }
         if (var119 == null) {
             var119 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(get4, (hand.right ? "rightHandBracelet" : "leftHandBracelet"));
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite3);
+        var hSprite3: HSprite = new HSprite(get4, (hand.right ? "rightHandBracelet" : "leftHandBracelet"), 0);
+        if (parent3 != null) {
+            parent3.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var119, Float);
         pivot4.centerFactorY = cast(var38, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite3.smooth = __dcNs;
+        if (smooth3 != null) {
+            hSprite3.smooth = smooth3;
         }
         this.bracelet = hSprite3;
         var get5: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var137: Null<Float> = 0.5;
         var var45: Null<Float> = 0.1;
-        if (var45 == null) {
+        var smooth4: Null<Bool> = null;
+        var parent4: h2d.Object<Dynamic> = null;
+if (var45 == null) {
             var45 = 0.0;
         }
         if (var137 == null) {
             var137 = 0.0;
         }
-        var hSprite4: HSprite = new HSprite(get5, (hand.right ? "rightArmGlow" : "leftArmGlow"));
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite4);
+        var hSprite4: HSprite = new HSprite(get5, (hand.right ? "rightArmGlow" : "leftArmGlow"), 0);
+        if (parent4 != null) {
+            parent4.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = cast(var137, Float);
         pivot5.centerFactorY = cast(var45, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite4.smooth = __dcNs;
+        if (smooth4 != null) {
+            hSprite4.smooth = smooth4;
         }
         this.upperGlow = hSprite4;
         var get6: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var155: Null<Float> = 0.5;
         var var52: Null<Float> = 0.9;
-        if (var52 == null) {
+        var smooth5: Null<Bool> = null;
+        var parent5: h2d.Object<Dynamic> = null;
+if (var52 == null) {
             var52 = 0.0;
         }
         if (var155 == null) {
             var155 = 0.0;
         }
-        var hSprite5: HSprite = new HSprite(get6, (hand.right ? "rightForeArmGlow" : "leftForeArmGlow"));
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite5);
+        var hSprite5: HSprite = new HSprite(get6, (hand.right ? "rightForeArmGlow" : "leftForeArmGlow"), 0);
+        if (parent5 != null) {
+            parent5.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = cast(var155, Float);
         pivot6.centerFactorY = cast(var52, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite5.smooth = __dcNs;
+        if (smooth5 != null) {
+            hSprite5.smooth = smooth5;
         }
         this.lowerGlow = hSprite5;
         var get7: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var var173: Null<Float> = 0.5;
         var var59: Null<Float> = 0.66;
-        if (var59 == null) {
+        var smooth6: Null<Bool> = null;
+        var parent6: h2d.Object<Dynamic> = null;
+if (var59 == null) {
             var59 = 0.0;
         }
         if (var173 == null) {
             var173 = 0.0;
         }
-        var hSprite6: HSprite = new HSprite(get7, (hand.right ? "rightHandBraceletGlow" : "leftHandBraceletGlow"));
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite6);
+        var hSprite6: HSprite = new HSprite(get7, (hand.right ? "rightHandBraceletGlow" : "leftHandBraceletGlow"), 0);
+        if (parent6 != null) {
+            parent6.addChild(hSprite6);
         }
         var pivot7: SpritePivot = hSprite6.pivot;
         pivot7.centerFactorX = cast(var173, Float);
         pivot7.centerFactorY = cast(var59, Float);
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite6.smooth = __dcNs;
+        if (smooth6 != null) {
+            hSprite6.smooth = smooth6;
         }
         this.braceletGlow = hSprite6;
         (cast this.upperGlow.addShader(this.glowShader) : GlowKey);
@@ -187,11 +197,13 @@ class Arm {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var81 = new h2d.col.IPoint();
-            if (!upper2.pivot.isUndefined && !upper2.pivot.usingFactor) {
+            var owner6639 = upper2.pivot;
+            if (!owner6639.isUndefined && !owner6639.usingFactor) {
                 var81.x = -Std.int(upper2.pivot.coordX + realX2);
                 var81.y = -Std.int(upper2.pivot.coordY + realY2);
             } else {
-                if (!upper2.pivot.isUndefined && upper2.pivot.usingFactor) {
+                var owner6964 = upper2.pivot;
+                if (!owner6964.isUndefined && owner6964.usingFactor) {
                     var81.x = -Std.int(realWid2 * upper2.pivot.centerFactorX + realX2);
                     var81.y = -Std.int(realHei2 * upper2.pivot.centerFactorY + realY2);
                 }
@@ -200,11 +212,13 @@ class Arm {
             var rawTileWidth: Float = upper2.rawTile.width;
             var rawTileHeight: Float = upper2.rawTile.height;
             var81 = new h2d.col.IPoint();
-            if (!upper2.pivot.isUndefined && !upper2.pivot.usingFactor) {
+            var pv1 = upper2.pivot;
+            if (!pv1.isUndefined && !pv1.usingFactor) {
                 var81.x = -Std.int(upper2.pivot.coordX);
                 var81.y = -Std.int(upper2.pivot.coordY);
             } else {
-                if (!upper2.pivot.isUndefined && upper2.pivot.usingFactor) {
+                var pv2 = upper2.pivot;
+                if (!pv2.isUndefined && pv2.usingFactor) {
                     var81.x = -Std.int(rawTileWidth * upper2.pivot.centerFactorX);
                     var81.y = -Std.int(rawTileHeight * upper2.pivot.centerFactorY);
                 }
@@ -229,11 +243,13 @@ class Arm {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var307 = new h2d.col.IPoint();
-            if (!lower2.pivot.isUndefined && !lower2.pivot.usingFactor) {
+            var owner8916 = lower2.pivot;
+            if (!owner8916.isUndefined && !owner8916.usingFactor) {
                 var307.x = -Std.int(lower2.pivot.coordX + realX3);
                 var307.y = -Std.int(lower2.pivot.coordY + realY3);
             } else {
-                if (!lower2.pivot.isUndefined && lower2.pivot.usingFactor) {
+                var owner9367 = lower2.pivot;
+                if (!owner9367.isUndefined && owner9367.usingFactor) {
                     var307.x = -Std.int(realWid3 * lower2.pivot.centerFactorX + realX3);
                     var307.y = -Std.int(realHei3 * lower2.pivot.centerFactorY + realY3);
                 }
@@ -242,11 +258,13 @@ class Arm {
             var rawTileWidth2: Float = lower2.rawTile.width;
             var rawTileHeight2: Float = lower2.rawTile.height;
             var307 = new h2d.col.IPoint();
-            if (!lower2.pivot.isUndefined && !lower2.pivot.usingFactor) {
+            var pv3 = lower2.pivot;
+            if (!pv3.isUndefined && !pv3.usingFactor) {
                 var307.x = -Std.int(lower2.pivot.coordX);
                 var307.y = -Std.int(lower2.pivot.coordY);
             } else {
-                if (!lower2.pivot.isUndefined && lower2.pivot.usingFactor) {
+                var pv4 = lower2.pivot;
+                if (!pv4.isUndefined && pv4.usingFactor) {
                     var307.x = -Std.int(rawTileWidth2 * lower2.pivot.centerFactorX);
                     var307.y = -Std.int(rawTileHeight2 * lower2.pivot.centerFactorY);
                 }
@@ -271,11 +289,13 @@ class Arm {
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
             var408 = new h2d.col.IPoint();
-            if (!bracelet2.pivot.isUndefined && !bracelet2.pivot.usingFactor) {
+            var owner11244 = bracelet2.pivot;
+            if (!owner11244.isUndefined && !owner11244.usingFactor) {
                 var408.x = -Std.int(bracelet2.pivot.coordX + realX4);
                 var408.y = -Std.int(bracelet2.pivot.coordY + realY4);
             } else {
-                if (!bracelet2.pivot.isUndefined && bracelet2.pivot.usingFactor) {
+                var owner11751 = bracelet2.pivot;
+                if (!owner11751.isUndefined && owner11751.usingFactor) {
                     var408.x = -Std.int(realWid4 * bracelet2.pivot.centerFactorX + realX4);
                     var408.y = -Std.int(realHei4 * bracelet2.pivot.centerFactorY + realY4);
                 }
@@ -284,11 +304,13 @@ class Arm {
             var rawTileWidth3: Float = bracelet2.rawTile.width;
             var rawTileHeight3: Float = bracelet2.rawTile.height;
             var408 = new h2d.col.IPoint();
-            if (!bracelet2.pivot.isUndefined && !bracelet2.pivot.usingFactor) {
+            var pv5 = bracelet2.pivot;
+            if (!pv5.isUndefined && !pv5.usingFactor) {
                 var408.x = -Std.int(bracelet2.pivot.coordX);
                 var408.y = -Std.int(bracelet2.pivot.coordY);
             } else {
-                if (!bracelet2.pivot.isUndefined && bracelet2.pivot.usingFactor) {
+                var pv6 = bracelet2.pivot;
+                if (!pv6.isUndefined && pv6.usingFactor) {
                     var408.x = -Std.int(rawTileWidth3 * bracelet2.pivot.centerFactorX);
                     var408.y = -Std.int(rawTileHeight3 * bracelet2.pivot.centerFactorY);
                 }

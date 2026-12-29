@@ -68,206 +68,183 @@ class Cemetery extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
-        var mcx: Int;
-        var mcy: Int;
-        var var17: Null<Float>;
-        var var18: Null<Float>;
-        var hSprite: HSprite;
-        var pivot2: SpritePivot;
-        var var88: Null<Float>;
-        var var90: Null<Float>;
-        var hSprite2: HSprite;
-        var pivot3: SpritePivot;
-        var var137: Int;
-        var var139: Null<Float>;
-        var var141: Null<Float>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var addShader2: hxsl.Shader;
-        var addShader3: hxsl.Shader;
-        var shader2: hxsl.Shader;
-        var var189: Int;
-        var var190: Null<Float>;
-        var var49: Null<Float>;
-        var ePivot2: SpritePivot;
-        var addShader4: hxsl.Shader;
-        var addShader5: hxsl.Shader;
-        var shader3: hxsl.Shader;
-        var var233: Null<Float>;
-        var var56: Null<Float>;
-        var ePivot3: SpritePivot;
-        var var256: Float;
+        var self = this;
         super.decorateRoom(r);
         for (m in r.getMarkersOfType("CustomDeco")) {
-            mcx = r.x + m.cx;
-            mcy = r.y + m.cy;
-            if (m.customId != null && m.customId == "CemBuilding") {
-                var17 = 0.0;
-                var18 = 1.0;
+            var mcx: Int = r.x + m.cx;
+            var mcy: Int = r.y + m.cy;
+            var customId: String = m.customId;
+            if (customId != null && customId == "CemBuilding") {
+                var var17: Null<Float> = 0.0;
+                var var18: Null<Float> = 1.0;
+                var rtSpriteSmooth14: Null<Bool> = null;
+                var rtSpriteParent14: h2d.Object<Dynamic> = null;
                 if (var18 == null) {
                     var18 = 0.0;
                 }
                 if (var17 == null) {
                     var17 = 0.0;
                 }
-                hSprite = new HSprite(this.level.slib, "buildingTop");
-                if (null != null) {
-                    null.addChild(hSprite);
+                var hSprite: HSprite = new HSprite(self.level.slib, "buildingTop", 0);
+                if (rtSpriteParent14 != null) {
+                    rtSpriteParent14.addChild(hSprite);
                 }
-                pivot2 = hSprite.pivot;
+                var pivot2: SpritePivot = hSprite.pivot;
                 pivot2.centerFactorX = cast(var17, Float);
                 pivot2.centerFactorY = cast(var18, Float);
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
-                if (null != null) {
-                    hSprite.smooth = null;
+                if (rtSpriteSmooth14 != null) {
+                    hSprite.smooth = rtSpriteSmooth14;
                 }
                 hSprite.blendMode = h2d.BlendMode.None;
                 hSprite.posChanged = true;
                 hSprite.x = mcx * 24;
                 hSprite.posChanged = true;
                 hSprite.y = mcy * 24;
-                (cast hSprite.addShader(this.normalShader) : NormalMap);
-                (cast hSprite.addShader(this.glowShader) : GlowKey);
-                this.level.lDisp.applyLayerConf(hSprite, "MainBackWalls");
-                this.level.scroller.addChildAt(hSprite, Const.DP_ROOM_WALLS_BG);
-                this.sprites.push(hSprite);
-                var88 = 0.0;
-                var90 = 0.0;
+                (cast hSprite.addShader(self.normalShader) : NormalMap);
+                (cast hSprite.addShader(self.glowShader) : GlowKey);
+                self.level.lDisp.applyLayerConf(hSprite, "MainBackWalls");
+                self.level.scroller.addChildAt(hSprite, Const.DP_ROOM_WALLS_BG);
+                self.sprites.push(hSprite);
+                var var88: Null<Float> = 0.0;
+                var var90: Null<Float> = 0.0;
+                var rtSpriteSmooth44: Null<Bool> = null;
+                var rtSpriteParent44: h2d.Object<Dynamic> = null;
                 if (var90 == null) {
                     var90 = 0.0;
                 }
                 if (var88 == null) {
                     var88 = 0.0;
                 }
-                hSprite2 = new HSprite(this.level.slib, "buildingBot");
-                if (null != null) {
-                    null.addChild(hSprite2);
+                var hSprite2: HSprite = new HSprite(self.level.slib, "buildingBot", 0);
+                if (rtSpriteParent44 != null) {
+                    rtSpriteParent44.addChild(hSprite2);
                 }
-                pivot3 = hSprite2.pivot;
+                var pivot3: SpritePivot = hSprite2.pivot;
                 pivot3.centerFactorX = cast(var88, Float);
                 pivot3.centerFactorY = cast(var90, Float);
                 pivot3.usingFactor = true;
                 pivot3.isUndefined = false;
-                if (null != null) {
-                    hSprite2.smooth = null;
+                if (rtSpriteSmooth44 != null) {
+                    hSprite2.smooth = rtSpriteSmooth44;
                 }
                 hSprite2.blendMode = h2d.BlendMode.None;
                 hSprite2.posChanged = true;
                 hSprite2.x = mcx * 24;
                 hSprite2.posChanged = true;
                 hSprite2.y = mcy * 24;
-                (cast hSprite2.addShader(this.normalShader) : NormalMap);
-                (cast hSprite2.addShader(this.glowShader) : GlowKey);
-                this.level.lDisp.applyLayerConf(hSprite2, "MainBackWalls");
-                this.level.scroller.addChildAt(hSprite2, Const.DP_ROOM_WALLS_BG);
-                this.sprites.push(hSprite2);
-                var137 = Std.int((mcx + m.width - 14.5) * 24.0);
-                var139 = 1.0;
-                var141 = 1.0;
+                (cast hSprite2.addShader(self.normalShader) : NormalMap);
+                (cast hSprite2.addShader(self.glowShader) : GlowKey);
+                self.level.lDisp.applyLayerConf(hSprite2, "MainBackWalls");
+                self.level.scroller.addChildAt(hSprite2, Const.DP_ROOM_WALLS_BG);
+                self.sprites.push(hSprite2);
+                var var137: Int = Std.int((mcx + m.width - 14.5) * 24.0);
+                var var139: Null<Float> = 1.0;
+                var var141: Null<Float> = 1.0;
+                var rtSpriteSmooth75: Null<Bool> = null;
+                var rtSpriteParent75: h2d.Object<Dynamic> = null;
                 if (var141 == null) {
                     var141 = 0.0;
                 }
                 if (var139 == null) {
                     var139 = 0.0;
                 }
-                e = new HSprite(this.level.slib, "buildingTop");
-                if (null != null) {
-                    null.addChild(e);
+                var e: HSprite = new HSprite(self.level.slib, "buildingTop", 0);
+                if (rtSpriteParent75 != null) {
+                    rtSpriteParent75.addChild(e);
                 }
-                ePivot = e.pivot;
+                var ePivot: SpritePivot = e.pivot;
                 ePivot.centerFactorX = cast(var139, Float);
                 ePivot.centerFactorY = cast(var141, Float);
                 ePivot.usingFactor = true;
                 ePivot.isUndefined = false;
-                if (null != null) {
-                    e.smooth = null;
+                if (rtSpriteSmooth75 != null) {
+                    e.smooth = rtSpriteSmooth75;
                 }
                 e.blendMode = h2d.BlendMode.None;
                 e.posChanged = true;
                 e.x = var137;
                 e.posChanged = true;
                 e.y = mcy * 24;
-                addShader2 = e.addShader(this.normalShader);
-                (cast addShader2 : NormalMap);
-                addShader3 = e.addShader(this.glowShader);
-                (cast addShader3 : GlowKey);
-                this.level.lDisp.applyLayerConf(e, "MainBackWalls");
-                this.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG);
-                this.sprites.push(e);
+                (cast e.addShader(self.normalShader) : NormalMap);
+                (cast e.addShader(self.glowShader) : GlowKey);
+                self.level.lDisp.applyLayerConf(e, "MainBackWalls");
+                self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG);
+                self.sprites.push(e);
                 e.posChanged = true;
                 e.scaleX = -1.0;
-                shader2 = e.getShader(NormalMap);
-                (cast shader2 : NormalMap).scale__.x = -1.0;
-                var189 = Std.int((mcx + m.width - 5) * 24);
-                var190 = 1.0;
-                var49 = 0.0;
+                (cast e.getShader(NormalMap) : NormalMap).scale__.x = -1.0;
+                var var189: Int = Std.int((mcx + m.width - 5) * 24);
+                var var190: Null<Float> = 1.0;
+                var var49: Null<Float> = 0.0;
+                var rtSpriteSmooth109: Null<Bool> = null;
+                var rtSpriteParent109: h2d.Object<Dynamic> = null;
                 if (var49 == null) {
                     var49 = 0.0;
                 }
                 if (var190 == null) {
                     var190 = 0.0;
                 }
-                e = new HSprite(this.level.slib, "buildingBot");
-                if (null != null) {
-                    null.addChild(e);
+                e = new HSprite(self.level.slib, "buildingBot", 0);
+                if (rtSpriteParent109 != null) {
+                    rtSpriteParent109.addChild(e);
                 }
-                ePivot2 = e.pivot;
+                var ePivot2: SpritePivot = e.pivot;
                 ePivot2.centerFactorX = cast(var190, Float);
                 ePivot2.centerFactorY = cast(var49, Float);
                 ePivot2.usingFactor = true;
                 ePivot2.isUndefined = false;
-                if (null != null) {
-                    e.smooth = null;
+                if (rtSpriteSmooth109 != null) {
+                    e.smooth = rtSpriteSmooth109;
                 }
                 e.blendMode = h2d.BlendMode.None;
                 e.posChanged = true;
                 e.x = var189;
                 e.posChanged = true;
                 e.y = mcy * 24;
-                addShader4 = e.addShader(this.normalShader);
-                (cast addShader4 : NormalMap);
-                addShader5 = e.addShader(this.glowShader);
-                (cast addShader5 : GlowKey);
-                this.level.lDisp.applyLayerConf(e, "MainBackWalls");
-                this.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG);
-                this.sprites.push(e);
+                (cast e.addShader(self.normalShader) : NormalMap);
+                (cast e.addShader(self.glowShader) : GlowKey);
+                self.level.lDisp.applyLayerConf(e, "MainBackWalls");
+                self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG);
+                self.sprites.push(e);
                 e.posChanged = true;
                 e.scaleX = -1.0;
-                shader3 = e.getShader(NormalMap);
-                (cast shader3 : NormalMap).scale__.x = -1.0;
-                var233 = 0.5;
-                var56 = 1.0;
+                (cast e.getShader(NormalMap) : NormalMap).scale__.x = -1.0;
+                var var233: Null<Float> = 0.5;
+                var var56: Null<Float> = 1.0;
+                var rtSpriteSmooth142: Null<Bool> = null;
+                var rtSpriteParent142: h2d.Object<Dynamic> = null;
                 if (var56 == null) {
                     var56 = 0.0;
                 }
                 if (var233 == null) {
                     var233 = 0.0;
                 }
-                e = new HSprite(this.level.slib, "buildingInterior");
-                if (null != null) {
-                    null.addChild(e);
+                e = new HSprite(this.level.slib, "buildingInterior", 0);
+                if (rtSpriteParent142 != null) {
+                    rtSpriteParent142.addChild(e);
                 }
-                ePivot3 = e.pivot;
+                var ePivot3: SpritePivot = e.pivot;
                 ePivot3.centerFactorX = cast(var233, Float);
                 ePivot3.centerFactorY = cast(var56, Float);
                 ePivot3.usingFactor = true;
                 ePivot3.isUndefined = false;
-                if (null != null) {
-                    e.smooth = null;
+                if (rtSpriteSmooth142 != null) {
+                    e.smooth = rtSpriteSmooth142;
                 }
                 e.blendMode = h2d.BlendMode.None;
-                var256 = Std.int((mcx + m.width * 0.5) * 24.0);
+                var interiorX: Float = Std.int((mcx + m.width * 0.5) * 24.0);
                 e.posChanged = true;
-                e.x = var256;
+                e.x = interiorX;
                 e.posChanged = true;
                 e.y = (mcy + m.height) * 24;
                 (cast e.addShader(new NormalMap(this.level.norm)) : NormalMap);
                 this.level.lDisp.applyLayerConf(e, "MainBackWalls");
                 this.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS);
                 this.sprites.push(e);
-                super.addCauldronBrasero(Std.int((mcx + m.width * 0.5 - 5.0) * 24.0), (mcy + m.height) * 24, true, null);
-                super.addCauldronBrasero(Std.int((mcx + m.width * 0.5 + 5.0) * 24.0), (mcy + m.height) * 24, true, null);
+                self.addCauldronBrasero(Std.int((mcx + m.width * 0.5 - 5.0) * 24.0), (mcy + m.height) * 24);
+                self.addCauldronBrasero(Std.int((mcx + m.width * 0.5 + 5.0) * 24.0), (mcy + m.height) * 24);
             }
         }
     }

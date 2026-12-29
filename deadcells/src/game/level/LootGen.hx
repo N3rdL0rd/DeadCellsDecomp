@@ -93,48 +93,17 @@ class LootGen {
             }
             this.occupiedCells.set(map, new haxe.ds.IntMap<Dynamic>());
         }
-        if (this.lInfos.id == "Bank") {
+        var owner1387 = this.lInfos;
+        if (owner1387.id == "Bank") {
             this.prepareLootGenForBank();
         } else {
             this.isBank = false;
         }
         this.isBankTransition = this.lInfos.id == "T_Bank";
-        if (this.lInfos.id == "PrisonStart" && user.itemMeta.hasUnlockedItem("ArmoryUnlock")) {
-            if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
-                var var107: CustomGameData = (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null);
-                if (var107.itemIsLocked("ArmoryUnlock")) {
-                    if (this.lInfos.id != "TrainingDojo") {
-                        this.armory = false;
-                        this.itemGen = new ItemGen(this.baseSeed, this.lInfos.group == 4);
-                        this.shops = ([] : Array<{ var m: MerchantData; var r: Room; }>);
-                        this.allCells = ([] : Array<{ var n: Null<Int>; var source: String; }>);
-                        this.regLoots = ([] : Array<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>);
-                        this.rseed = new Rand(this.baseSeed);
-                        if (!forceNoGenerate) {
-                            this.generate();
-                        }
-                        return;
-                    }
-                }
-            }
-        } else {
-            if (this.lInfos.id != "TrainingDojo") {
-                this.armory = false;
-                this.itemGen = new ItemGen(this.baseSeed, this.lInfos.group == 4);
-                this.shops = ([] : Array<{ var m: MerchantData; var r: Room; }>);
-                this.allCells = ([] : Array<{ var n: Null<Int>; var source: String; }>);
-                this.regLoots = ([] : Array<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>);
-                this.rseed = new Rand(this.baseSeed);
-                if (!forceNoGenerate) {
-                    this.generate();
-                }
-                return;
-            }
-        }
-        this.armory = true;
+        this.armory = (this.lInfos.id == "PrisonStart" && user.itemMeta.hasUnlockedItem("ArmoryUnlock") && (pr.Game.ME == null || pr.Game.ME.data.cgData == null || !((pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null) : CustomGameData).itemIsLocked("ArmoryUnlock"))) || this.lInfos.id == "TrainingDojo";
         this.itemGen = new ItemGen(this.baseSeed, this.lInfos.group == 4);
         this.shops = ([] : Array<{ var m: MerchantData; var r: Room; }>);
-        this.allCells = ([] : Array<{ var n: Null<Int>; var source: String; }>);
+        this.allCells = cast ([] : Array<{ var n: Int; var source: String; }>);
         this.regLoots = ([] : Array<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>);
         this.rseed = new Rand(this.baseSeed);
         if (!forceNoGenerate) {
@@ -1417,13 +1386,9 @@ class LootGen {
             dataMob = Data.mob;
             var id2: String;
             id2 = (cast Data.mob.byId.get(boss.m.kind) : { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }).id;
-            var byId2: haxe.ds.StringMap<Dynamic>;
-            byId2 = dataMob.byId;
             var data: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
             data = dataMob.byId.get(id2);
-            var dataGenTags: Int;
-            dataGenTags = data.genTags;
-            if (data.genTags & 1 << 2 == 0) {
+            if (data.genTags & 1 << (2 : Int) == 0) {
                 continue;
             }
             var blueprintAddedCount: Int;
@@ -1432,13 +1397,10 @@ class LootGen {
                 var dlc2: String;
                 dlc2 = (cast blueprint : Data.Mob_blueprints).item.dlc;
                 var hasDlc: Bool;
-                var var252: Bool;
                 if (dlc2 != null) {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc2);
-                    var var25: Bool;
-                    var25 = tool.DLC.installMaskCacheDirty;
-                    if (var25) {
+                    if (tool.DLC.installMaskCacheDirty) {
                         var var53: Int;
                         var53 = 0;
                         var var54: Int;
@@ -1450,35 +1412,24 @@ class LootGen {
                             var54 = var54 << 1;
                         }
                         tool.DLC.installMask = var53;
-                        var25 = false;
                         tool.DLC.installMaskCacheDirty = false;
                     }
-                    var var251: Bool;
                     switch (enumFromCdbId) {
                         case RiseOfTheGiant:
                             hasDlc = tool.DLC.installMask & 1 != 0;
-                            var251 = hasDlc;
                         case BadSeed:
                             hasDlc = tool.DLC.installMask & 2 != 0;
-                            var251 = hasDlc;
                         case FatalFalls:
                             hasDlc = tool.DLC.installMask & 4 != 0;
-                            var251 = hasDlc;
                         case TheQueenAndTheSea:
                             hasDlc = tool.DLC.installMask & 8 != 0;
-                            var251 = hasDlc;
                         case Purple:
                             hasDlc = tool.DLC.installMask & 16 != 0;
-                            var251 = hasDlc;
-                        default:
-                            var251 = var25;
                     }
-                    var252 = var251;
                 } else {
                     hasDlc = true;
-                    var252 = hasDlc;
                 }
-                if (var252 && !this.user.itemMeta.hasRevealedItem(blueprint.item) && this.user.br_getDifficulty() >= blueprint.minDifficulty) {
+                if (hasDlc && !this.user.itemMeta.hasRevealedItem(blueprint.item) && this.user.br_getDifficulty() >= blueprint.minDifficulty) {
                     var id3: String;
                     id3 = (cast blueprint : Data.Mob_blueprints).rarity.id;
                     if (id3 == "OverrideLimit") {
@@ -1504,24 +1455,17 @@ class LootGen {
             var kind1: String = kind.next();
             var data: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
             data = Data.mob.byId.get(kind1);
-            if (data.genTags & 1 << 2 != 0) {
+            if (data.genTags & 1 << (2 : Int) != 0) {
                 continue;
             }
             for (blueprint in data.blueprints) {
-                var dlc2: String;
-                dlc2 = (cast blueprint : Data.Mob_blueprints).item.dlc;
+                var dlc2: String = (cast blueprint : Data.Mob_blueprints).item.dlc;
                 var hasDlc: Bool;
-                var var1411: Bool;
                 if (dlc2 != null) {
-                    var enumFromCdbId: tool.DLCId;
-                    enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc2);
-                    var var14: Bool;
-                    var14 = tool.DLC.installMaskCacheDirty;
-                    if (var14) {
-                        var var57: Int;
-                        var57 = 0;
-                        var var58: Int;
-                        var58 = 1;
+                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
+                    if (tool.DLC.installMaskCacheDirty) {
+                        var var57: Int = 0;
+                        var var58: Int = 1;
                         for (var35 in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(var35))) {
                                 var57 = var57 | var58;
@@ -1529,43 +1473,30 @@ class LootGen {
                             var58 = var58 << 1;
                         }
                         tool.DLC.installMask = var57;
-                        var14 = false;
                         tool.DLC.installMaskCacheDirty = false;
                     }
-                    var var1410: Bool;
                     switch (enumFromCdbId) {
                         case RiseOfTheGiant:
                             hasDlc = tool.DLC.installMask & 1 != 0;
-                            var1410 = hasDlc;
                         case BadSeed:
                             hasDlc = tool.DLC.installMask & 2 != 0;
-                            var1410 = hasDlc;
                         case FatalFalls:
                             hasDlc = tool.DLC.installMask & 4 != 0;
-                            var1410 = hasDlc;
                         case TheQueenAndTheSea:
                             hasDlc = tool.DLC.installMask & 8 != 0;
-                            var1410 = hasDlc;
                         case Purple:
                             hasDlc = tool.DLC.installMask & 16 != 0;
-                            var1410 = hasDlc;
-                        default:
-                            var1410 = var14;
                     }
-                    var1411 = var1410;
                 } else {
                     hasDlc = true;
-                    var1411 = hasDlc;
                 }
-                if (var1411 && !this.user.itemMeta.hasRevealedItem(blueprint.item) && this.user.br_getDifficulty() >= blueprint.minDifficulty && canDrop(blueprint.item)) {
-                    if (var1411 && !this.user.itemMeta.hasRevealedItem(blueprint.item) && this.user.br_getDifficulty() >= blueprint.minDifficulty && (cast blueprint : Data.Mob_blueprints).rarity.id == "OverrideLimit") {
+                if (hasDlc && !this.user.itemMeta.hasRevealedItem(blueprint.item) && this.user.br_getDifficulty() >= blueprint.minDifficulty && canDrop(blueprint.item)) {
+                    if (hasDlc && !this.user.itemMeta.hasRevealedItem(blueprint.item) && this.user.br_getDifficulty() >= blueprint.minDifficulty && (cast blueprint : Data.Mob_blueprints).rarity.id == "OverrideLimit") {
                         for (mobEntry in (cast mobByKind.get(kind1) : Array<{ var m: Mob; var r: Room; }>)) {
                             this.pushBlueprintInLists(mobEntry, blueprint.item);
                         }
                     }
-                    var chance2: Float;
-                    var chance: Float;
-                    chance2 = (cast blueprint : Data.Mob_blueprints).rarity.chance;
+                    var chance2: Float = (cast blueprint : Data.Mob_blueprints).rarity.chance;
                     if (chance2 >= 1.0) {
                         if (!hasAlways) {
                             bpRandList.clear();
@@ -1574,7 +1505,7 @@ class LootGen {
                         bpRandList.add({ mobKind: kind1, itemKind: blueprint.item }, 1);
                     } else {
                         if (!hasAlways) {
-                            chance = 1.0 - Math.pow(1.0 - (cast blueprint : Data.Mob_blueprints).rarity.chance, (mobByKind.get(kind1) : Array<Dynamic>).length);
+                            var chance: Float = 1.0 - Math.pow(1.0 - (cast blueprint : Data.Mob_blueprints).rarity.chance, (mobByKind.get(kind1) : Array<{ var m: Mob; var r: Room; }>).length);
                             chanceOfNothing -= chance;
                             bpRandList.add({ mobKind: kind1, itemKind: blueprint.item }, Math.round(chance * 100.0));
                         }
@@ -1587,7 +1518,7 @@ class LootGen {
         }
         var pickedBp: { var itemKind: String; var mobKind: String; } = bpRandList.draw(null);
         if (pickedBp != null) {
-            mobEntry = this.rseed.arraySplice((cast mobByKind.get(pickedBp.mobKind) : Array<Dynamic>));
+            mobEntry = this.rseed.arraySplice((cast mobByKind.get(pickedBp.mobKind) : Array<{ var m: Mob; var r: Room; }>));
             if (mobEntry != null) {
                 this.pushBlueprintInLists(mobEntry, pickedBp.itemKind);
             }
@@ -1603,78 +1534,23 @@ class LootGen {
     }
 
     public function addLevelDesignedLootOnMobs(): Void {
-        var dh: tool.DecisionHelper<Dynamic>;
-        var item3: { var m: Mob; var r: Room; };
-        var var58: Bool;
-        var var76: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var rseed2: Rand;
-        var var88: Float;
-        var var107: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var self = this;
+        var dh: tool.DecisionHelper<{ var m: Mob; var r: Room; }>;
         var mob: { var m: Mob; var r: Room; };
         var item: tool.InventItem;
-        var dh1: tool.DecisionHelper<Dynamic>;
-        var item4: { var m: Mob; var r: Room; };
-        var var158: Bool;
-        var var176: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var rseed3: Rand;
-        var var191: Float;
-        var var213: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var dh1ElementsCount4: Int;
-        var item5: { var m: Mob; var r: Room; };
-        var var280: Bool;
-        var var298: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var rseed4: Rand;
-        var var313: Float;
-        var var335: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var dh11ElementsCount4: Int;
-        var item6: { var m: Mob; var r: Room; };
-        var var403: Bool;
-        var var421: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var rseed5: Rand;
-        var var436: Float;
-        var var458: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var dhElementsCount7: Int;
-        var item7: { var m: Mob; var r: Room; };
-        var var542: Bool;
-        var var560: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var rseed6: Rand;
-        var var575: Float;
-        var var597: tool.DecisionHelper.DecisionElement<Dynamic>;
+        var dh1: tool.DecisionHelper<{ var m: Mob; var r: Room; }>;
         var selectedMob: { var m: Mob; var r: Room; };
-        var dh1ElementsCount8: Int;
         if (this.lInfos.id == "PrisonDepths" || this.lInfos.id == "PrisonCorrupt") {
             this.rseed = new Rand(this.baseSeed + 7);
-            dh = new tool.DecisionHelper((cast this.mobs : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var12 in 0...dhElementsCount) {
-                if (!dh.all[var12].out) {
-                    item3 = dh.all[var12].item;
-                    var58 = item3.r.isInZBranch() || item3.m.kind == "BatKamikaze";
-                } else {
-                    var58 = false;
-                }
-                if (var58) {
-                    dh.all[var12].out = true;
-                }
-            }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var67 in 0...dhElementsCount2) {
-                if (!dh.all[var67].out) {
-                    var76 = dh.all[var67];
-                    dh.all[var67].item;
-                    rseed2 = this.rseed;
-                    var88 = (rseed2.seed * 16807.0) % 2147483647.0;
-                    rseed2.seed = var88;
-                    var76.score += ((Std.int(var88) & 1073741823) : Int) % 10007 / 10007.0;
-                }
-            }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var98 in 0...dhElementsCount3) {
-                if (!dh.all[var98].out) {
-                    var107 = dh.all[var98];
-                    var107.score += ((cast dh.all[var98].item : { var m: Mob; var r: Room; }).r.spawnDistance >= 2 ? 10.0 : 0.0);
-                }
-            }
+            dh = new tool.DecisionHelper(this.mobs);
+            dh.remove(function(e: { var m: Mob; var r: Room; }) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
+            dh.score(function(element1: { var m: Mob; var r: Room; }) {
+                var rseed2: Rand = this.rseed;
+                var var88: Float = (rseed2.seed * 16807.0) % 2147483647.0;
+                rseed2.seed = var88;
+                return ((Std.int(var88) & 1073741823) : Int) % 10007 / 10007.0;
+            });
+            dh.score(function(element2: { var m: Mob; var r: Room; }) return element2.r.spawnDistance >= 2 ? 10.0 : 0.0);
             mob = dh.getBest();
             if (mob != null) {
                 item = tool.InventItem.fromItem("PrisonDepthsKey1", null);
@@ -1683,172 +1559,63 @@ class LootGen {
         }
         if (this.lInfos.id == "SewerDepths") {
             this.rseed = new Rand(this.baseSeed + 7);
-            dh1 = new tool.DecisionHelper((cast this.mobs : Array<Dynamic>));
-            var dh1ElementsCount: Int = dh1.elementsCount;
-            for (var139 in 0...dh1ElementsCount) {
-                if (!dh1.all[var139].out) {
-                    item4 = dh1.all[var139].item;
-                    var158 = item4.r.isInZBranch() || item4.m.kind == "BatKamikaze";
-                } else {
-                    var158 = false;
-                }
-                if (var158) {
-                    dh1.all[var139].out = true;
-                }
-            }
-            var dh1ElementsCount2: Int = dh1.elementsCount;
-            for (var167 in 0...dh1ElementsCount2) {
-                if (!dh1.all[var167].out) {
-                    var176 = dh1.all[var167];
-                    dh1.all[var167].item;
-                    rseed3 = this.rseed;
-                    var191 = (rseed3.seed * 16807.0) % 2147483647.0;
-                    rseed3.seed = var191;
-                    var176.score += ((Std.int(var191) & 1073741823) : Int) % 10007 / 10007.0;
-                }
-            }
-            var dh1ElementsCount3: Int = dh1.elementsCount;
-            for (var204 in 0...dh1ElementsCount3) {
-                if (!dh1.all[var204].out) {
-                    var213 = dh1.all[var204];
-                    var213.score += ((cast dh1.all[var204].item : { var m: Mob; var r: Room; }).r.spawnDistance >= 2 ? 10.0 : 0.0);
-                }
-            }
+            dh1 = new tool.DecisionHelper(this.mobs);
+            dh1.remove(function(e: { var m: Mob; var r: Room; }) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
+            dh1.score(function(element1: { var m: Mob; var r: Room; }) {
+                var rseed3: Rand = this.rseed;
+                var var191: Float = (rseed3.seed * 16807.0) % 2147483647.0;
+                rseed3.seed = var191;
+                return ((Std.int(var191) & 1073741823) : Int) % 10007 / 10007.0;
+            });
+            dh1.score(function(element2: { var m: Mob; var r: Room; }) return element2.r.spawnDistance >= 2 ? 10.0 : 0.0);
             mob = dh1.getBest();
             if (mob != null) {
                 item = tool.InventItem.fromItem("SewerDepthsKey", null);
                 mob.m.loots.push(LootType.InvItem(item));
-                dh1ElementsCount4 = dh1.elementsCount;
-                for (var238 in 0...dh1ElementsCount4) {
-                    if (!dh1.all[var238].out) {
-                        if (dh1.all[var238].item == mob) {
-                            dh1.all[var238].out = true;
-                        }
-                    }
-                }
+                dh1.remove(function(element3) return element3 == mob);
             }
-            var dh11: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast this.mobs : Array<Dynamic>));
-            var dh11ElementsCount: Int = dh11.elementsCount;
-            for (var261 in 0...dh11ElementsCount) {
-                if (!dh11.all[var261].out) {
-                    item5 = dh11.all[var261].item;
-                    var280 = item5.r.isInZBranch() || item5.m.kind == "BatKamikaze";
-                } else {
-                    var280 = false;
-                }
-                if (var280) {
-                    dh11.all[var261].out = true;
-                }
-            }
-            var dh11ElementsCount2: Int = dh11.elementsCount;
-            for (var289 in 0...dh11ElementsCount2) {
-                if (!dh11.all[var289].out) {
-                    var298 = dh11.all[var289];
-                    dh11.all[var289].item;
-                    rseed4 = this.rseed;
-                    var313 = (rseed4.seed * 16807.0) % 2147483647.0;
-                    rseed4.seed = var313;
-                    var298.score += ((Std.int(var313) & 1073741823) : Int) % 10007 / 10007.0;
-                }
-            }
-            var dh11ElementsCount3: Int = dh11.elementsCount;
-            for (var326 in 0...dh11ElementsCount3) {
-                if (!dh11.all[var326].out) {
-                    var335 = dh11.all[var326];
-                    var335.score += ((cast dh11.all[var326].item : { var m: Mob; var r: Room; }).r.spawnDistance >= 2 ? 10.0 : 0.0);
-                }
-            }
+            var dh11: tool.DecisionHelper<{ var m: Mob; var r: Room; }> = new tool.DecisionHelper(this.mobs);
+            dh11.remove(function(e: { var m: Mob; var r: Room; }) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
+            dh11.score(function(element1: { var m: Mob; var r: Room; }) {
+                var rseed4: Rand = this.rseed;
+                var var313: Float = (rseed4.seed * 16807.0) % 2147483647.0;
+                rseed4.seed = var313;
+                return ((Std.int(var313) & 1073741823) : Int) % 10007 / 10007.0;
+            });
+            dh11.score(function(element2: { var m: Mob; var r: Room; }) return element2.r.spawnDistance >= 2 ? 10.0 : 0.0);
             mob = dh11.getBest();
             if (mob != null) {
                 item = tool.InventItem.fromItem("SewerDepthsKey", null);
                 mob.m.loots.push(LootType.InvItem(item));
-                dh11ElementsCount4 = dh11.elementsCount;
-                for (var360 in 0...dh11ElementsCount4) {
-                    if (!dh11.all[var360].out) {
-                        if (dh11.all[var360].item == mob) {
-                            dh11.all[var360].out = true;
-                        }
-                    }
-                }
+                dh11.remove(function(element3) return element3 == mob);
             }
-            dh = new tool.DecisionHelper((cast this.mobs : Array<Dynamic>));
-            var dhElementsCount4: Int = dh.elementsCount;
-            for (var384 in 0...dhElementsCount4) {
-                if (!dh.all[var384].out) {
-                    item6 = dh.all[var384].item;
-                    var403 = item6.r.isInZBranch() || item6.m.kind == "BatKamikaze";
-                } else {
-                    var403 = false;
-                }
-                if (var403) {
-                    dh.all[var384].out = true;
-                }
-            }
-            var dhElementsCount5: Int = dh.elementsCount;
-            for (var412 in 0...dhElementsCount5) {
-                if (!dh.all[var412].out) {
-                    var421 = dh.all[var412];
-                    dh.all[var412].item;
-                    rseed5 = this.rseed;
-                    var436 = (rseed5.seed * 16807.0) % 2147483647.0;
-                    rseed5.seed = var436;
-                    var421.score += ((Std.int(var436) & 1073741823) : Int) % 10007 / 10007.0;
-                }
-            }
-            var dhElementsCount6: Int = dh.elementsCount;
-            for (var449 in 0...dhElementsCount6) {
-                if (!dh.all[var449].out) {
-                    var458 = dh.all[var449];
-                    var458.score += ((cast dh.all[var449].item : { var m: Mob; var r: Room; }).r.spawnDistance >= 2 ? 10.0 : 0.0);
-                }
-            }
+            dh = new tool.DecisionHelper(this.mobs);
+            dh.remove(function(e: { var m: Mob; var r: Room; }) return e.r.isInZBranch() || e.m.kind == "BatKamikaze");
+            dh.score(function(element3: { var m: Mob; var r: Room; }) {
+                var rseed5: Rand = this.rseed;
+                var var436: Float = (rseed5.seed * 16807.0) % 2147483647.0;
+                rseed5.seed = var436;
+                return ((Std.int(var436) & 1073741823) : Int) % 10007 / 10007.0;
+            });
+            dh.score(function(element4: { var m: Mob; var r: Room; }) return element4.r.spawnDistance >= 2 ? 10.0 : 0.0);
             mob = dh.getBest();
             if (mob != null) {
                 item = tool.InventItem.fromItem("SewerDepthsKey", null);
                 mob.m.loots.push(LootType.InvItem(item));
-                dhElementsCount7 = dh.elementsCount;
-                for (var483 in 0...dhElementsCount7) {
-                    if (!dh.all[var483].out) {
-                        if (dh.all[var483].item == mob) {
-                            dh.all[var483].out = true;
-                        }
-                    }
-                }
+                dh.remove(function(element5) return element5 == mob);
             }
         }
         if (this.lInfos.id == "Shipwreck" && !this.user.itemMeta.hasUnlockedItem("Trident")) {
             this.rseed = new Rand(this.baseSeed + 7);
-            dh1 = new tool.DecisionHelper((cast this.mobs : Array<Dynamic>));
-            var dh1ElementsCount5: Int = dh1.elementsCount;
-            for (var516 in 0...dh1ElementsCount5) {
-                if (!dh1.all[var516].out) {
-                    item7 = dh1.all[var516].item;
-                    var542 = item7.m.kind == "BatKamikaze" || item7.m.kind == "Rat" || item7.m.kind == "BoilerRoom" || item7.m.kind == "BlackBoilerRoom";
-                } else {
-                    var542 = false;
-                }
-                if (var542) {
-                    dh1.all[var516].out = true;
-                }
-            }
-            var dh1ElementsCount6: Int = dh1.elementsCount;
-            for (var551 in 0...dh1ElementsCount6) {
-                if (!dh1.all[var551].out) {
-                    var560 = dh1.all[var551];
-                    dh1.all[var551].item;
-                    rseed6 = this.rseed;
-                    var575 = (rseed6.seed * 16807.0) % 2147483647.0;
-                    rseed6.seed = var575;
-                    var560.score += ((Std.int(var575) & 1073741823) : Int) % 10007 / 10007.0;
-                }
-            }
-            var dh1ElementsCount7: Int = dh1.elementsCount;
-            for (var588 in 0...dh1ElementsCount7) {
-                if (!dh1.all[var588].out) {
-                    var597 = dh1.all[var588];
-                    var597.score += ((cast dh1.all[var588].item : { var m: Mob; var r: Room; }).r.spawnDistance >= 2 ? 10.0 : 0.0);
-                }
-            }
+            dh1 = new tool.DecisionHelper(this.mobs);
+            dh1.remove(function(e: { var m: Mob; var r: Room; }) return e.m.kind == "BatKamikaze" || e.m.kind == "Rat" || e.m.kind == "BoilerRoom" || e.m.kind == "BlackBoilerRoom");
+            dh1.score(function(element4: { var m: Mob; var r: Room; }) {
+                var rseed6: Rand = this.rseed;
+                var var575: Float = (rseed6.seed * 16807.0) % 2147483647.0;
+                rseed6.seed = var575;
+                return ((Std.int(var575) & 1073741823) : Int) % 10007 / 10007.0;
+            });
+            dh1.score(function(element5: { var m: Mob; var r: Room; }) return element5.r.spawnDistance >= 2 ? 10.0 : 0.0);
             var i: Int = 0;
             var propsCount: Null<Int> = (cast Data.item.byId.get("TridentMap") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.count;
             var propsBonus: Float = cast((cast Data.item.byId.get("TridentMap") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.bonus, Float);
@@ -1860,14 +1627,7 @@ class LootGen {
                     item = tool.InventItem.fromItem("TridentMapQuarter", null);
                     selectedMob.m.loots.push(LootType.InvItem(item));
                 }
-                dh1ElementsCount8 = dh1.elementsCount;
-                for (var41 in 0...dh1ElementsCount8) {
-                    if (!dh1.all[var41].out) {
-                        if (dh1.all[var41].item == selectedMob) {
-                            dh1.all[var41].out = true;
-                        }
-                    }
-                }
+                dh1.remove(function(element6) return element6 == selectedMob);
             }
         }
     }

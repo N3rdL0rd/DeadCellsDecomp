@@ -51,72 +51,56 @@ class DualBow extends tool.weap.BaseBow {
         }
         var n: Int = (cast(item2._itemData.props.count, Int) : Int) * (this.item.hasAffix("DoubleBullets") ? 2 : 1);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var power3: Dynamic = super.get_curSkillInf().power;
+        var dmgPower: Dynamic = super.get_curSkillInf().power;
+        var dmgRng: libs.Rand = null;
+        var dmgDet: Bool = false;
         var var109: Float;
-        var var40: Float;
-        var var41: Float;
-        if (power3 == null) {
+        if (dmgPower == null) {
             var109 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(power3);
-            switch (typeof2) {
+            switch (Type.typeof(dmgPower)) {
                 case TInt, TFloat:
-                    var109 = cast(power3, Float);
+                    var109 = cast(dmgPower, Float);
                 case TBool:
-                    var109 = (cast(power3, Bool) == true ? 1.0 : 0.0);
-                case TClass(var33):
-                    if (var33 != hl.types.ArrayBase) {
-                        if (var33 != String) {
+                    var109 = (cast(dmgPower, Bool) == true ? 1.0 : 0.0);
+                case TClass(dmgCls):
+                    if (dmgCls != hl.types.ArrayBase) {
+                        if (dmgCls != String) {
                             var109 = 0.0;
                         } else {
-                            var var205: String;
-                            if (power3 == null) {
-                                var205 = null;
-                            } else {
-                                var205 = Std.string(power3);
-                            }
-                            var17 = var205.substr(1, 999);
+                            var17 = ((dmgPower == null ? null : Std.string(dmgPower))).substr(1, 999);
                             var109 = cast(Std.parseInt("0x" + var17), Int);
                         }
                     } else {
-                        var var36: Array<Float>;
-                        var36 = power3;
-                        if (var36.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var var124: Float;
-                                var124 = var36[0];
-                                if (null == null) {
-                                    var40 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var41 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var41;
-                                    var40 = 0.9 + ((Std.int(var41) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var41 = var124 * var40;
-                                var var154: Float;
-                                if (Type.typeof(var36[0]) == Type.ValueType.TInt) {
-                                    var154 = Std.int((var41 > 0.0 ? var41 + 0.5 : (var41 < 0.0 ? var41 - 0.5 : 0.0)));
-                                } else {
-                                    var154 = var41;
-                                }
-                                var109 = var154;
+                        var dmgArr: Array<Float> = dmgPower;
+                        if (dmgArr.length == 1) {
+                            if (dmgDet || Cdb.NO_RANDOM) {
+                                var109 = dmgArr[0];
                             } else {
-                                var109 = var36[0];
+                                var dmgBase: Float = dmgArr[0];
+                                var dmgFactor: Float;
+                                if (dmgRng == null) {
+                                    dmgFactor = 0.9 + Math.random() * 0.20000000000000007;
+                                } else {
+                                    dmgFactor = 0.9 + dmgRng.rand() * 0.20000000000000007;
+                                }
+                                var dmgVal: Float;
+                                dmgVal = dmgBase * dmgFactor;
+                                var109 = ((Type.typeof(dmgArr[0]) == Type.ValueType.TInt ? Std.int((dmgVal > 0.0 ? dmgVal + 0.5 : (dmgVal < 0.0 ? dmgVal - 0.5 : 0.0))) : dmgVal));
                             }
                         } else {
-                            if (false) {
-                                var109 = (var36[0] + var36[1]) * 0.5;
+                            if (dmgDet) {
+                                var109 = (dmgArr[0] + dmgArr[1]) * 0.5;
                             } else {
-                                if (null == null) {
-                                    var var170: Float;
-                                    var170 = var36[0];
-                                    var109 = var170 + Math.random() * (var36[1] - var170);
+                                if (dmgRng == null) {
+                                    var dmgLo: Float;
+                                    dmgLo = dmgArr[0];
+                                    var dmgHi: Float = dmgArr[1];
+                                    var109 = dmgLo + Math.random() * (dmgHi - dmgLo);
                                 } else {
-                                    var var184: Float;
-                                    var184 = var36[0];
-                                    var40 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var40;
-                                    var109 = var184 + ((Std.int(var40) & 1073741823) : Int) % 10007 / 10007.0 * (var36[1] - var184);
+                                    var dmgLow: Float;
+                                    dmgLow = dmgArr[0];
+                                    var109 = dmgLow + dmgRng.rand() * (dmgArr[1] - dmgLow);
                                 }
                             }
                         }
@@ -168,43 +152,33 @@ class DualBow extends tool.weap.BaseBow {
             }
             var owner2: Entity = this.owner;
             var var243: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-            var41 = 0.1 * i / (n - 1);
-            var40 = 1.0 + var41;
-            var41 = Math.random();
-            var41 *= 0.06;
-            var40 += var41;
-            var var48: Null<Float> = var40;
-            if (var48 == null) {
-                var48 = 1.0;
+            var speed: Null<Float> = 1.0 + 0.1 * i / (n - 1) + Math.random() * 0.06;
+            if (speed == null) {
+                speed = 1.0;
             }
-            var b: en.Bullet = new en.Bullet(owner2, atk, var243, var48, "smallArrow");
+            var b: en.Bullet = new en.Bullet(owner2, atk, var243, speed, "smallArrow");
             b.init();
             b.enableHeroFalling(null);
-            var40 = cast 0;
-            var41 = 5.0 - cast(dist, Float) * 0.5;
-            var41 += cast(dist, Float) * i / (n - 1);
-            b.shootFromWeapon(this, var40, var41);
+            b.shootFromWeapon(this, 0, 5.0 - cast(dist, Float) * 0.5 + cast(dist, Float) * i / (n - 1));
             b.maxDist = (cast 11) * 24.0;
             var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = super.get_curSkillInf();
-            var glowColor2: Null<Int> = curSkillInf.glowColor;
             var glowColor3: Int = cast(curSkillInf.glowColor, Int);
             var var54: en.BulletTail = en.BulletTail.Line(glowColor3, 0.3, null);
             b.tail = var54;
             var bSpr: HSprite = b.spr;
+            var rtLib: SpriteLib = null;
             var var272: String = (super.isLastCycle() ? "markArrow" : "smallBolt");
+            var chooser: ((Int) -> Int) = Std.random;
             var lib2: SpriteLib = bSpr.lib;
-            if (var272 == null || 0 < 0 || !lib2.groups.exists(var272) || (lib2.groups.get(var272) : LibGroup).frames.length <= 0) {
+            var first: Int = 0;
+            if (var272 == null || first < 0 || !lib2.groups.exists(var272) || (lib2.groups.get(var272) : LibGroup).frames.length <= first) {
                 throw "Unknown group " + var272;
             }
             var var281: LibGroup;
-            if (var272 == null) {
-                var281 = lib2.currentGroup;
-            } else {
-                var281 = lib2.groups.get(var272);
-            }
-            var var286: Int = (Std.random == null ? Std.random : Std.random)(var281.frames.length);
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
+            var281 = (var272 == null ? lib2.currentGroup : lib2.groups.get(var272));
+            var var286: Int = (chooser == null ? Std.random : chooser)(var281.frames.length);
+                        if (rtLib != null) {
+                if (rtLib.pages == null || rtLib.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (var272 == null) {
@@ -215,7 +189,7 @@ class DualBow extends tool.weap.BaseBow {
                 if (bSpr.allocated && bSpr.lib != null) {
                     bSpr.lib.removeChild(bSpr);
                 }
-                bSpr.lib = null;
+                bSpr.lib = rtLib;
                 if (bSpr.allocated) {
                     bSpr.lib.addChild(bSpr);
                 }
@@ -235,26 +209,14 @@ class DualBow extends tool.weap.BaseBow {
                 var lib4: SpriteLib = bSpr.lib;
                 var groupName2: String = bSpr.groupName;
                 var var310: LibGroup;
-                if (groupName2 == null) {
-                    var310 = lib4.currentGroup;
-                } else {
-                    var310 = lib4.groups.get(groupName2);
-                }
+                var310 = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
                 bSpr.group = var310;
                 var lib3: SpriteLib = bSpr.lib;
                 var groupName3: String = bSpr.groupName;
                 var var314: LibGroup;
-                if (groupName3 == null) {
-                    var314 = lib3.currentGroup;
-                } else {
-                    var314 = lib3.groups.get(groupName3);
-                }
+                var314 = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
                 var var317: FrameData;
-                if (var314 == null) {
-                    var317 = null;
-                } else {
-                    var317 = var314.frames[var286];
-                }
+                var317 = (var314 == null ? null : var314.frames[var286]);
                 bSpr.frameData = var317;
                 if (bSpr.frameData == null) {
                     throw 'Unknown frame: ${bSpr.groupName}($var286)';
@@ -273,7 +235,6 @@ class DualBow extends tool.weap.BaseBow {
                 bSpr.setEmptyTexture();
             }
             var curSkillInf2: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = super.get_curSkillInf();
-            var glowColor4: Null<Int> = curSkillInf2.glowColor;
             var glowColor5: Int = cast(curSkillInf2.glowColor, Int);
             var var358: Null<Float> = cast 2;
             if (var358 == null) {
@@ -285,12 +246,7 @@ class DualBow extends tool.weap.BaseBow {
             if (bulletsOut != null) {
                 bulletsOut.push(b);
             }
-            var fx2: Fx = this.owner._level.fx;
-            var shootX: Float = super.get_shootX();
-            var shootY: Float = super.get_shootY();
-            var var383: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-            var tailColor: Int = b.getTailColor();
-            fx2.shoot(shootX, shootY, var383, tailColor);
+            this.owner._level.fx.shoot(super.get_shootX(), super.get_shootY(), (this.owner.dir == 1 ? 0.0 : 3.14), b.getTailColor());
             i++;
         }
         FlashLight.create(this.owner._level, super.get_shootX(), super.get_shootY(), cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);

@@ -145,6 +145,7 @@ class PressurePlate extends en.Interactive {
     }
 
     public function execute(by: Entity): Void {
+        var self = this;
         var var4: Array<Entity> = ([] : Array<Entity>);
         for (var15 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
             var var52: Int;
@@ -152,22 +153,18 @@ class PressurePlate extends en.Interactive {
                 var52 = -1;
             } else {
                 var var16: LevelMap = (var15._level == null ? null : var15._level.map);
-                var cx2: Int;
-                cx2 = var15.cx;
-                var cy2: Int;
-                cy2 = var15.cy;
+                var cx2: Int = var15.cx;
+                var cy2: Int = var15.cy;
                 var var61: Int = (cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei ? var16.cellToRoom[cx2 + cy2 * var16.wid] : -1);
                 var52 = var61;
             }
             var var66: Int;
-            if (this._level == null) {
+            if (self._level == null) {
                 var66 = -1;
             } else {
-                var var68: LevelMap = (this._level == null ? null : this._level.map);
-                var cx3: Int;
-                cx3 = this.cx;
-                var cy3: Int;
-                cy3 = this.cy;
+                var var68: LevelMap = (self._level == null ? null : self._level.map);
+                var cx3: Int = self.cx;
+                var cy3: Int = self.cy;
                 var var80: Int = (cx3 >= 0 && cx3 < var68.wid && cy3 >= 0 && cy3 < var68.hei ? var68.cellToRoom[cx3 + cy3 * var68.wid] : -1);
                 var66 = var80;
             }
@@ -177,68 +174,34 @@ class PressurePlate extends en.Interactive {
         }
         var targets: Array<Entity> = var4;
         var triggeredSomething: Bool = false;
-        var var34: Bool;
-        var e: Entity;
         if (this.triggerId == null) {
-            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast var4 : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var89 in 0...dhElementsCount) {
-                if (!dh.all[var89].out) {
-                    var var36: Float;
-                    var36 = this.cx - (dh.all[var89].item : Entity).cx;
-                    var var105: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var105 = dh.all[var89];
-                    var105.score += -(var36 < 0.0 ? -var36 : var36);
-                }
-            }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var112 in 0...dhElementsCount2) {
-                if (!dh.all[var112].out) {
-                    var var128: Float;
-                    var128 = this.cy - (dh.all[var112].item : Entity).cy;
-                    var var131: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var131 = dh.all[var112];
-                    var131.score += -(var128 < 0.0 ? -var128 : var128) * 0.05;
-                }
-            }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var143 in 0...dhElementsCount3) {
-                var34 = dh.all[var143].out;
-                if (!var34) {
-                    if (Std.is(dh.all[var143].item, en.ltrap.TriggeredSpikes)) {
-                        dh.all[var143].out = true;
-                    }
-                }
-            }
-            e = dh.getBest();
-            var triggeredSomething1: Bool = this.executeOn(e, by) || triggeredSomething;
+            var dh: tool.DecisionHelper<Entity> = new tool.DecisionHelper<Entity>((cast var4 : Array<Entity>));
+            dh.score(function(element1) {
+                var var36: Float = self.cx - element1.cx;
+                return -(var36 < 0.0 ? -var36 : var36);
+            });
+            dh.score(function(element2) {
+                var var128: Float = self.cy - element2.cy;
+                return -(var128 < 0.0 ? -var128 : var128) * 0.05;
+            });
+            dh.remove(function(element3) {
+                return Std.is(element3, en.ltrap.TriggeredSpikes);
+            });
+            var best: Entity = dh.getBest();
+            triggeredSomething = this.executeOn(best, by) || triggeredSomething;
         } else {
             for (e in targets) {
-                var34 = Std.is(e, en.Interactive);
-                if (var34 && (cast e : en.Interactive).triggerId == this.triggerId) {
-                    var34 = this.executeOn(e, by, true);
-                    var34 = var34 || triggeredSomething;
-                    triggeredSomething = var34;
-                } else {
-                    var var42: Bool;
-                    var42 = Std.is(e, en.ltrap.TriggeredPF);
-                    if (var42 && (cast e : en.ltrap.TriggeredPF).triggerId == this.triggerId) {
-                        var42 = this.executeOn(e, by, true);
-                        var42 = var42 || triggeredSomething;
-                        triggeredSomething = var42;
-                    } else {
-                        var var44: Bool;
-                        var44 = Std.is(e, en.ltrap.TriggeredSpikes);
-                        if (var44 && (cast e : en.ltrap.TriggeredSpikes).triggerId == this.triggerId) {
-                            var44 = this.executeOn(e, by, true);
-                            var44 = var44 || triggeredSomething;
-                            triggeredSomething = var44;
-                        }
-                    }
+                if (Std.is(e, en.Interactive) && (cast e : en.Interactive).triggerId == this.triggerId) {
+                    triggeredSomething = this.executeOn(e, by, true) || triggeredSomething;
+                } else if (Std.is(e, en.ltrap.TriggeredPF) && (cast e : en.ltrap.TriggeredPF).triggerId == this.triggerId) {
+                    triggeredSomething = this.executeOn(e, by, true) || triggeredSomething;
+                } else if (Std.is(e, en.ltrap.TriggeredSpikes) && (cast e : en.ltrap.TriggeredSpikes).triggerId == this.triggerId) {
+                    triggeredSomething = this.executeOn(e, by, true) || triggeredSomething;
                 }
             }
         }
     }
+
 
     public function executeOn(e: Entity, by: Entity, noLoop: Bool = false): Bool {
         if (e == null) {

@@ -1333,12 +1333,10 @@ class LoreManager implements hxbit.Serializable {
 
     public function onCustomEvent(id: String, e: en.inter.Examinable): Void {
         var h: en.Hero = pr.Game.ME.hero;
-        var var59: Int;
         
         var var77: ((Float) -> Void);
         var _tween: Tween;
         var bp: en.loot.Blueprint;
-        var c: Null<Int>;
         var altar: en.deco.HLDAltar;
         switch (id) {
             case "blasphemousDropEvent":
@@ -1380,63 +1378,54 @@ class LoreManager implements hxbit.Serializable {
                 var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
                 var var316: Null<Float> = 0.5;
                 var var318: Null<Float> = 0.5;
+                var rtSpriteSmooth54: Null<Bool> = null;
+                var rtSpriteParent54: h2d.Object<Dynamic> = null;
                 if (var318 == null) {
                     var318 = 0.0;
                 }
                 if (var316 == null) {
                     var316 = 0.0;
                 }
-                var hSprite: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2");
-                if (null != null) {
-                    null.addChild(hSprite);
+                var hSprite: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2", 0);
+                if (rtSpriteParent54 != null) {
+                    rtSpriteParent54.addChild(hSprite);
                 }
                 var pivot2: SpritePivot = hSprite.pivot;
                 pivot2.centerFactorX = cast(var316, Float);
                 pivot2.centerFactorY = cast(var318, Float);
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
-                if (null != null) {
-                    hSprite.smooth = null;
+                if (rtSpriteSmooth54 != null) {
+                    hSprite.smooth = rtSpriteSmooth54;
                 }
                 var var328: Null<Float> = 0.5;
                 var var51: Null<Float> = 0.5;
+                var rtSpriteSmooth74: Null<Bool> = null;
+                var rtSpriteParent74: h2d.Object<Dynamic> = null;
                 if (var51 == null) {
                     var51 = 0.0;
                 }
                 if (var328 == null) {
                     var328 = 0.0;
                 }
-                var hSprite2: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2");
-                if (null != null) {
-                    null.addChild(hSprite2);
+                var hSprite2: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2", 0);
+                if (rtSpriteParent74 != null) {
+                    rtSpriteParent74.addChild(hSprite2);
                 }
                 var pivot3: SpritePivot = hSprite2.pivot;
                 pivot3.centerFactorX = cast(var328, Float);
                 pivot3.centerFactorY = cast(var51, Float);
                 pivot3.usingFactor = true;
                 pivot3.isUndefined = false;
-                if (null != null) {
-                    hSprite2.smooth = null;
+                if (rtSpriteSmooth74 != null) {
+                    hSprite2.smooth = rtSpriteSmooth74;
                 }
                 var glows: Array<HSprite> = [hSprite, hSprite2];
-                var59 = 0;
-                while (true) {
-                    if (var59 >= glows.length) {
-                        break;
-                    }
-                    var glow: HSprite;
-                    glow = glows[var59];
-                    var59++;
-                    var var341: pr.Level;
-                    var341 = h._level;
+                for (glow in glows) {
                     h._level.scroller.addChildAt(glow, Const.DP_ROOM_BACK_FX);
                     glow.blendMode = h2d.BlendMode.Add;
-                    var eCx: Int;
-                    eCx = e.cx;
                     var var347: Float;
                     var347 = e.cx * 24 + 1;
-                    var eCy: Int;
-                    eCy = e.cy;
                     var var353: Float;
                     var353 = e.cy * 24 + 1;
                     glow.posChanged = true;
@@ -1498,22 +1487,15 @@ class LoreManager implements hxbit.Serializable {
                     bp1 = new en.loot.Blueprint(this.level, e.cx + e.dir, e.cy, "SoulKnight");
                     bp1.init();
                 }
-                var59 = 0;
                 var var56: Array<en.inter.npc.SoulKnightBug> = pr.Level.inlineL41(this.level.entitiesByClass, 8961);
-                while (true) {
-                    if (var59 >= var56.length) {
-                        break;
-                    }
-                    var e1: en.inter.npc.SoulKnightBug;
-                    e1 = var56[var59];
-                    var59++;
+                for (e1 in var56) {
                     e1.onBlueprintsDropped();
                 }
             case "dropTrident":
                 pr.Game.ME.user.itemMeta.unlockItem("Trident");
                 var tridentItem: tool.InventItem = tool.InventItem.fromItem("Trident", this.get_lMap().lootLevel);
                 var ig: ItemGen = new ItemGen(Std.random(999999), false);
-                ig.generateStats(tridentItem, pr.Game.ME.user, 0, true, true, false, 0, null);
+                ig.generateStats(tridentItem, pr.Game.ME.user, 0, true, true, (null : Array<String>));
                 ig.finalizeLegendary(tridentItem);
                 var e2: en.inter.ItemDrop = new en.inter.ItemDrop(this.level, e.cx, e.cy, tridentItem, true, false);
                 e2.init();
@@ -1557,11 +1539,7 @@ class LoreManager implements hxbit.Serializable {
                 h.heal(h.maxLife);
                 h._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/magic_cast1.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, 1.0, null);
                 var healSkill: tool.mainSkills.Heal = (cast h.mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Heal) : tool.mainSkills.Heal);
-                if (healSkill != null && healSkill.skillInfos.props.color != null) {
-                    c = healSkill.skillInfos.props.color;
-                } else {
-                    c = 13006047;
-                }
+                var c: Null<Int> = (healSkill != null && healSkill.skillInfos.props.color != null ? healSkill.skillInfos.props.color : 13006047);
                 FlashLight.create(h._level, (h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, cast(c, Int), 288.0, cast 2, 0.5, null);
                 var var779: Int = cast(c, Int);
                 var hue2: { var b: Int; var g: Int; var r: Int; } = Color.hue({ r: var779 >> 16 & 255, g: var779 >> 8 & 255, b: var779 & 255 }, 0.2);
@@ -1571,20 +1549,10 @@ class LoreManager implements hxbit.Serializable {
             case "hldActivateEvent":
                 this.get_fx().attackAnnounce(h);
                 h.bump(-h.dir * 0.1, 0.0, null);
-                var var820: Int = 0;
                 var var825: Array<en.deco.HLDAltar> = pr.Level.inlineL41(this.level.entitiesByClass, 36249);
-                while (true) {
-                    if (var820 >= var825.length) {
-                        break;
-                    }
-                    altar = var825[var820];
-                    var820++;
+                for (altar in var825) {
                     altar.playSound = false;
                     altar.startPulse(1.0, 1.0, 0.0, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 15.0, 1.8);
-                    var gc2: GameCinematic;
-                    gc2 = this.gc;
-                    var gcTw2: Tweenie;
-                    gcTw2 = this.gc.tw;
                     
 
                     
@@ -1592,7 +1560,7 @@ class LoreManager implements hxbit.Serializable {
 
                     
 
-                    _tween = gcTw2.create_(function(): Dynamic { return this.level.scroller.glitchAmount; }, function(_setV: Dynamic): Void { this.level.scroller.glitchAmount = cast(_setV, Float); }, cast 0, 1.0, TType.TLoop, 1500.0);
+                    _tween = this.gc.tw.create_(function(): Dynamic { return this.level.scroller.glitchAmount; }, function(_setV: Dynamic): Void { this.level.scroller.glitchAmount = cast(_setV, Float); }, cast 0, 1.0, TType.TLoop, 1500.0);
                     var var857: Null<Float>;
                     var857 = 0.4;
                     var var859: Null<Float>;
@@ -1603,18 +1571,12 @@ class LoreManager implements hxbit.Serializable {
                     if (var857 == null) {
                         var857 = 0.35;
                     }
-                    var level2: pr.Level;
-                    level2 = this.level;
                     this.get_fx().customMask(16744616, cast(var857, Float), 0.04, cast(var859, Float), cast(var859, Float) * 1.5, null);
                     altar.setGlitch(true);
                     var altarCd: tool.Cooldown;
                     altarCd = altar.cd;
-                    var altarCd2: tool.Cooldown;
-                    altarCd2 = altar.cd;
                     var var882: Float;
                     var882 = Math.ffloor(10.0 * altar.cd.baseFps * 1000.0) / 1000.0;
-                    var fastCheck2: haxe.ds.IntMap<Dynamic>;
-                    fastCheck2 = altarCd.fastCheck;
                     var get2: Dynamic;
                     get2 = altarCd.fastCheck.get(#if deadcells_windows 849346560 #else 847249408 #end);
                     var var113: tool.Cooldown.CdInst;
@@ -1624,8 +1586,6 @@ class LoreManager implements hxbit.Serializable {
                     }
                     if (var882 <= 0.0 && var113 != null) {
                         if (var113 != null) {
-                            var cdList2: Array<tool.Cooldown.CdInst>;
-                            cdList2 = cast altarCd.cdList;
                             altarCd.cdList.remove(var113);
                             var113.frames = 0.0;
                             altarCd.fastCheck.remove(var113.k);
@@ -1636,8 +1596,6 @@ class LoreManager implements hxbit.Serializable {
                         } else {
                             var cdInst: tool.Cooldown.CdInst;
                             cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 849346560 #else 847249408 #end, var882);
-                            var fastCheck3: haxe.ds.IntMap<Dynamic>;
-                            fastCheck3 = altarCd.fastCheck;
                             altarCd.fastCheck.set(#if deadcells_windows 849346560 #else 847249408 #end, cdInst);
                             altarCd.cdList.push(cdInst);
                         }
@@ -1649,14 +1607,8 @@ class LoreManager implements hxbit.Serializable {
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "HardLightSword", e.cx, e.cy - 1);
             case "hldPrepareEvent":
                 this.get_fx().surprise(h, null);
-                var var944: Int = 0;
                 var var949: Array<en.deco.HLDAltar> = pr.Level.inlineL41(this.level.entitiesByClass, 36249);
-                while (true) {
-                    if (var944 >= var949.length) {
-                        break;
-                    }
-                    altar = var949[var944];
-                    var944++;
+                for (altar in var949) {
                     altar.startPulse(0.58325, 0.0, 0.0, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_shielder_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.25, 2.5);
                 }
             case "hotlineCarEvent":
@@ -1675,15 +1627,17 @@ class LoreManager implements hxbit.Serializable {
             case "kzEvent":
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "ThrowableStuff", e.cx, e.cy - 1);
             case "lookLeft":
-                if (h.onDirChange != null && h.dir != -1) {
-                    h.onDirChange(-1);
+                var newDir: Int = -1;
+                if (h.onDirChange != null && h.dir != newDir) {
+                    h.onDirChange(newDir);
                 }
-                h.dir = -1;
+                h.dir = newDir;
             case "lookRight":
-                if (h.onDirChange != null && h.dir != 1) {
-                    h.onDirChange(1);
+                var newDir: Int = 1;
+                if (h.onDirChange != null && h.dir != newDir) {
+                    h.onDirChange(newDir);
                 }
-                h.dir = 1;
+                h.dir = newDir;
             case "saveGame":
                 Main.ME.writeSave();
                 var var1006: Null<Float> = 0.4;

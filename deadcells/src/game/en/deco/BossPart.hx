@@ -37,55 +37,57 @@ class BossPart extends en.deco.Pendulum {
 
     public override function initGfx(): Void {
         var var55: Bool;
-        var get3: SpriteLib;
-        var var76: String;
         var var83: Bool;
-        var hSprite2: HSprite;
-        var pivot3: SpritePivot;
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
         this.dc = null;
-        if (!this.forceDisplay && (this.bossKind == null || !this._level.game.user.userStats.hasSeenMob(this.bossKind))) {
-            var55 = false;
-        } else {
+        if (!(!this.forceDisplay && (this.bossKind == null || !this._level.game.user.userStats.hasSeenMob(this.bossKind)))) {
             var get2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
             var var53: String = "bossRests" + this.bossName;
-            var55 = var53 != null && 0 >= 0 && get2.groups.exists(var53) && (get2.groups.get(var53) : LibGroup).frames.length > 0;
+            var frame: Int = 0;
+            var55 = var53 != null && frame >= 0 && get2.groups.exists(var53) && (get2.groups.get(var53) : LibGroup).frames.length > frame;
+        } else {
+            var55 = false;
         }
         if (var55) {
-            var hSprite: HSprite = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName);
-            if (null != null) {
-                null.addChild(hSprite);
+            var rtSpriteSmooth18: Null<Bool> = null;
+            var rtSpriteParent18: h2d.Object<Dynamic> = null;
+            var hSprite: HSprite = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName, 0);
+            if (rtSpriteParent18 != null) {
+                rtSpriteParent18.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (rtSpriteSmooth18 != null) {
+                hSprite.smooth = rtSpriteSmooth18;
             }
             this.dc = hSprite;
         } else {
             if (this.bossName != null) {
-                get3 = Assets.lib.get("atlas/bossRushZone.atlas");
-                var76 = "bossRests" + this.bossName + "Empty";
-                var83 = var76 != null && 0 >= 0 && get3.groups.exists(var76) && (get3.groups.get(var76) : LibGroup).frames.length > 0;
+                var get3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
+                var var76: String = "bossRests" + this.bossName + "Empty";
+                var frame: Int = 0;
+                var83 = var76 != null && frame >= 0 && get3.groups.exists(var76) && (get3.groups.get(var76) : LibGroup).frames.length > frame;
             } else {
                 var83 = false;
             }
             if (var83) {
-                hSprite2 = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName + "Empty");
-                if (null != null) {
-                    null.addChild(hSprite2);
+                var rtSpriteSmooth40: Null<Bool> = null;
+                var rtSpriteParent40: h2d.Object<Dynamic> = null;
+                var hSprite2: HSprite = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName + "Empty", 0);
+                if (rtSpriteParent40 != null) {
+                    rtSpriteParent40.addChild(hSprite2);
                 }
-                pivot3 = hSprite2.pivot;
+                var pivot3: SpritePivot = hSprite2.pivot;
                 pivot3.centerFactorX = 0.0;
                 pivot3.centerFactorY = 0.0;
                 pivot3.usingFactor = true;
                 pivot3.isUndefined = false;
-                if (null != null) {
-                    hSprite2.smooth = null;
+                if (rtSpriteSmooth40 != null) {
+                    hSprite2.smooth = rtSpriteSmooth40;
                 }
                 this.dc = hSprite2;
             }

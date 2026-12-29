@@ -94,12 +94,7 @@ class MajorItemFound extends GameCinematic {
         icon2.posChanged = true;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, null, 1200.0);
-        _tween.end(function(): Void {
-
-        var var3: String = (null == null ? null : Std.string(null));
-        (this.cm.signal)(var3);
-    
-        });
+        _tween.end(this.cm.signal.bind((null : Dynamic)));
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -173,12 +168,7 @@ class MajorItemFound extends GameCinematic {
         icon2.posChanged = true;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0);
-        _tween.end(function(): Void {
-
-        var var3: String = (null == null ? null : Std.string(null));
-        (this.cm.signal)(var3);
-    
-        });
+        _tween.end(this.cm.signal.bind((null : Dynamic)));
     
         }, 0, null);
         this.cm.__add(function(): Void {

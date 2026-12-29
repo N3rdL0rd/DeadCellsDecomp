@@ -662,27 +662,10 @@ class LevelStruct {
     }
 
     public function addTeleports(): Void {
-        var var2: Null<Int> = 12;
-        var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
-        var var10: Bool;
-        if (var2 != null) {
-            var10 = lInfosFlagsProps.genFlags & 1 << cast(var2, Int) != 0;
-        } else {
-            if (null != null) {
-                var10 = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    var10 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var10 = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        var10 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
-        if (var10) {
+        var genBit: Null<Int> = 12;
+        var noFlag: Null<Int> = null;
+        var flags: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+        if (genBit != null ? flags.genFlags & 1 << genBit != 0 : (noFlag != null ? flags.lootFlags & 1 << noFlag != 0 : (noFlag != null ? flags.gameplayFlags & 1 << noFlag != 0 : (noFlag != null ? flags.metaFlags & 1 << noFlag != 0 : (noFlag != null ? flags.visualFlags & 1 << noFlag != 0 : true))))) {
             return;
         }
         var var15: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -692,53 +675,58 @@ class LevelStruct {
             }
         }
         var sorted: Array<RoomNode> = var15;
-        var var23: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
-        sorted.sort(var23);
-        var n: RoomNode = null;
-        for (n_it in sorted) {
-            n = n_it;
+        sorted.sort(((((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance))));
+        for (n in sorted) {
             if (n.children.length > 1 && n.rType == "Corridor" && n.calcTypeDistance("Teleport", false) > 1) {
                 n.rType = "Teleport";
             }
         }
-        var n: RoomNode = null;
-        for (n_it in sorted) {
-            n = n_it;
+        for (n in sorted) {
             if (n.calcTypeDistance("Teleport", true) > 2) {
-                var nRType: String;
-                nRType = n.rType;
-                switch (nRType) {
-                    case "ATInterRoom", "AncientTempleCells", "AncientTempleSwitch", "BankEntrance", "BossRushTreasure", "BuyableTreasure", "BuyableCellBonus", "CellTreasure", "TimedTreasure", "EliteJail", "EntranceTeleport", "GenericZDoor", "Lore", "NoScrollsParent", "ScoreDoor", "ScoringTreasure", "Special", "SpecialPauseGameTime", "SubTeleport", "Teleport", "TimedDoor", "TubeEntrance", "TwitchDoor":
-                        continue;
+                switch (n.rType) {
+                    case "ATInterRoom":
+                    case "AncientTempleCells":
+                    case "AncientTempleSwitch":
+                    case "BankEntrance":
                     case "BasicKeyDoor", "BreakableGroundGate", "LadderGate", "TeleportGate", "WallJumpGate":
-                        if (n.parent == null) {
-                            continue;
+                        if (n.parent != null) {
+                            this.createTeleportBefore(n, null);
                         }
-                        this.createTeleportBefore(n, null);
                     case "Boss":
-                        if (n.parent == null) {
-                            continue;
+                        if (n.parent != null) {
+                            this.createTeleportBefore(n, null);
                         }
-                        this.createTeleportBefore(n, null);
+                    case "BossRushTreasure":
+                    case "BuyableTreasure":
+                    case "BuyableCellBonus", "CellTreasure", "TimedTreasure":
+                    case "EliteJail":
+                    case "EntranceTeleport":
+                    case "GenericZDoor":
                     case "HealPotion":
                         this.createTeleportAfter(n, null);
+                    case "Lore":
                     case "BlueGate", "ImmortalityShrine", "MetaBreakableGroundKey", "MetaLadderKey", "MetaTeleportKey", "MetaWallJumpKey":
-                        if (n.parent == null) {
-                            continue;
+                        if (n.parent != null) {
+                            this.createTeleportBefore(n, null);
                         }
-                        this.createTeleportBefore(n, null);
+                    case "NoScrollsParent":
+                    case "ScoreDoor":
+                    case "ScoringTreasure":
+                    case "Special":
+                    case "SpecialPauseGameTime":
                     case "Blacksmith", "Collector", "CursedTreasure", "Exit", "Healing", "MultiTreasure", "Shop", "ShopMimic", "SmallBlacksmith", "SubLevelTreasure", "Treasure":
-                        if (n.parent == null) {
-                            continue;
+                        if (n.parent != null) {
+                            this.createTeleportBefore(n, null);
                         }
-                        this.createTeleportBefore(n, null);
+                    case "SubTeleport":
+                    case "Teleport":
+                    case "TimedDoor":
                     case "Combat", "Corridor", "Entrance", "FlaskRoom", "Trap_1", "Trap_2", "Trap_3", "Trap_Chall":
-                        if (n.children.length != 0) {
-                            continue;
+                        if (n.children.length == 0) {
+                            this.createTeleportAfter(n, null);
                         }
-                        this.createTeleportAfter(n, null);
-                    default:
-                        continue;
+                    case "TubeEntrance":
+                    case "TwitchDoor":
                 }
             }
         }

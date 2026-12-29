@@ -786,7 +786,28 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function findTPSpotBehindHero(closeCombatServant: Bool = false): Bool {
-        if (this.aTarget != null && this.aTarget.get_pf() != null) {
+        if (this.aTarget == null || this.aTarget.get_pf() == null) {
+        if (this.aTarget != null && this.inBossRoom()) {
+            var var9: LevelMap;
+            if (this._level == null) {
+                var9 = null;
+            } else {
+                var9 = this._level.map;
+            }
+            var targetGroundCaseY: Int = var9.getGroundY(this.aTarget.cx, this.aTarget.cy);
+            var var54: Int = targetGroundCaseY - this.aTarget.cy;
+            if (var54 < 8) {
+                if (this.teleportTo == null) {
+                    this.teleportTo = new tool.CPoint(0, 0);
+                }
+                var teleportTo2: tool.CPoint = this.teleportTo;
+                teleportTo2.cx = this.aTarget.cx;
+                teleportTo2.cy = targetGroundCaseY;
+                return true;
+            }
+        }
+            return false;
+        }
             var pfCells: Array<Int> = ([] : Array<Int>);
             var pf: Platform = this.aTarget.get_pf();
             var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
@@ -794,16 +815,14 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 if (!x.hasNext()) {
                     break;
                 }
-                var x2: Int;
-                x2 = x.next();
+                var x2: Int = x.next();
                 var var76: LevelMap;
                 if (this._level == null) {
                     var76 = null;
                 } else {
                     var76 = this._level.map;
                 }
-                var var81: Int;
-                var81 = this.aTarget.get_pf().walkY + 1;
+                var var81: Int = this.aTarget.get_pf().walkY + 1;
                 var var115: Bool;
                 if (var76.hasColl(x2, var81)) {
                     var var21: LevelMap;
@@ -812,8 +831,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     } else {
                         var21 = this._level.map;
                     }
-                    var walkY3: Int;
-                    walkY3 = this.aTarget.get_pf().walkY;
+                    var walkY3: Int = this.aTarget.get_pf().walkY;
                     var115 = !(var21.hasColl(x2, walkY3));
                 } else {
                     var115 = false;
@@ -826,14 +844,12 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     } else {
                         var117 = this._level.map;
                     }
-                    var var127: Int;
-                    var127 = x2 + (this.aTarget.get_pf().walkY + 1) * var117.wid;
+                    var var127: Int = x2 + (this.aTarget.get_pf().walkY + 1) * var117.wid;
                     var var27: Bool;
                     if (var127 >= var117.fastSpots.length) {
                         var27 = false;
                     } else {
-                        var var28: SpotFlags;
-                        var28 = var117.fastSpots[var127];
+                        var var28: SpotFlags = var117.fastSpots[var127];
                         var spotK2: Int = 23;
                         if (var28 != null && (spotK2 > 31 ? var28.high : var28.low) & 1 << spotK2 != 0) { var27 = true; } else { var27 = false; }
                     }
@@ -845,56 +861,28 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     pfCells.push(x2);
                 }
             }
-            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
-            for (var142 in 0...(dh.elementsCount)) {
-                if (!dh.all[var142].out) {
-                    var var149: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var149 = dh.all[var142];
-                    var149.score += (cast(dh.all[var142].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
+            var dh: tool.DecisionHelper<Int> = new tool.DecisionHelper<Int>((cast pfCells : Array<Int>));
+            dh.score(function(element1) return element1 == this.aTarget.cx ? -10.0 : 0.0);
+            dh.score(function(element2) {
+                var var178: Int = (element2 : Int) - this.aTarget.cx;
+                return (var178 < 0 ? -var178 : var178) < 3 ? -10.0 : 0.0;
+            });
+            dh.score(function(element3) return this.aTarget.dir == -1 && this.aTarget.cx < element3 || this.aTarget.dir == 1 && element3 < this.aTarget.cx ? 3.0 : 0.0);
+            dh.score(function(element4) {
+                var var244: Float;
+                if (closeCombatServant) {
+                    var var240: Int = element4 - this.aTarget.cx;
+                    var244 = -(var240 < 0 ? -var240 : var240);
+                } else {
+                    var var247: Int = element4 - this.aTarget.cx;
+                    var244 = (var247 < 0 ? -var247 : var247) / 2.0;
                 }
-            }
-            for (var163 in 0...(dh.elementsCount)) {
-                if (!dh.all[var163].out) {
-                    var var178: Int;
-                    var178 = (cast(dh.all[var163].item, Int) : Int) - this.aTarget.cx;
-                    var var181: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var181 = dh.all[var163];
-                    var181.score += ((var178 < 0 ? -var178 : var178) < 3 ? -10.0 : 0.0);
-                }
-            }
-            for (var192 in 0...(dh.elementsCount)) {
-                if (!dh.all[var192].out) {
-                    var item2: Int;
-                    item2 = cast(dh.all[var192].item, Int);
-                    var var207: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var207 = dh.all[var192];
-                    var207.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
-                }
-            }
-            for (var225 in 0...(dh.elementsCount)) {
-                if (!dh.all[var225].out) {
-                    var item3: Int;
-                    item3 = cast(dh.all[var225].item, Int);
-                    var var244: Float;
-                    if (closeCombatServant) {
-                        var var240: Int;
-                        var240 = item3 - this.aTarget.cx;
-                        var244 = -(var240 < 0 ? -var240 : var240);
-                    } else {
-                        var var247: Int;
-                        var247 = item3 - this.aTarget.cx;
-                        var244 = (var247 < 0 ? -var247 : var247) / 2.0;
-                    }
-                    var var254: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var254 = dh.all[var225];
-                    var254.score += var244;
-                }
-            }
+                return var244;
+            });
             this.checkSisters(true);
             for (var261 in 0...(dh.elementsCount)) {
                 if (!dh.all[var261].out && (function(x: Int): Bool {
         var var3: LevelMap;
-        var walkY2: Int;
         var var17: Bool;
         if (this._level == null) {
             var3 = null;
@@ -903,10 +891,9 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         }
         var room: Room = var3.getRoomAt(x, this.aTarget.get_pf().walkY);
         if (room != null && room.hasMarker("CustomEntity", "noChaseBelow")) {
-            var mArray: Array<Dynamic> = room.getMarkerRects("CustomEntity", "noChaseBelow");
-            for (marker in (cast mArray : Array<tool.CRect>)) {
+                for (marker in (cast room.getMarkerRects("CustomEntity", "noChaseBelow") : Array<tool.CRect>)) {
                 if (marker != null) {
-                    walkY2 = this.aTarget.get_pf().walkY;
+                    var walkY2: Int = this.aTarget.get_pf().walkY;
                     var17 = x >= marker.cx && marker.cx + marker.wid - 1 >= x && walkY2 >= marker.cy && marker.cy + marker.hei - 1 >= walkY2;
                 } else {
                     var17 = false;
@@ -923,24 +910,14 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             }
             for (sis in this.manager.activeAmazon) {
                 if (sis != null && sis.amazon != this) {
-                    var dhElementsCount6: Int;
-                    dhElementsCount6 = dh.elementsCount;
-                    for (var290 in 0...dhElementsCount6) {
-                        if (!dh.all[var290].out) {
-                            var item4: Int;
-                            item4 = cast(dh.all[var290].item, Int);
-                            var var305: Int;
-                            var305 = item4 - (sis.amazon.cx : Int);
-                            var var307: Int;
-                            var307 = item4 - (sis.amazon.cx : Int);
-                            var var309: tool.DecisionHelper.DecisionElement<Dynamic>;
-                            var309 = dh.all[var290];
-                            var309.score += 1.0 / ((var305 < 0 ? -var305 : var305) * (var307 < 0 ? -var307 : var307)) * (closeCombatServant ? -20 : -10);
-                        }
-                    }
+                    dh.score(function(element1) {
+                        var var305: Int = element1 - (sis.amazon.cx : Int);
+                        var var307: Int = element1 - (sis.amazon.cx : Int);
+                        return 1.0 / ((var305 < 0 ? -var305 : var305) * (var307 < 0 ? -var307 : var307)) * (closeCombatServant ? -20 : -10);
+                    });
                 }
             }
-            var x1: Null<Int> = dh.getBest();
+            var x1: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
             if (x1 != null) {
                 if (this.teleportTo == null) {
                     this.teleportTo = new tool.CPoint(0, 0);
@@ -953,29 +930,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             teleportTo3.cx = cast(x1, Int);
             teleportTo3.cy = walkY4;
             return true;
-        }
-        if (this.aTarget != null && this.inBossRoom()) {
-            var var9: LevelMap;
-            if (this._level == null) {
-                var9 = null;
-            } else {
-                var9 = this._level.map;
             }
-            var targetGroundCaseY: Int = var9.getGroundY(this.aTarget.cx, this.aTarget.cy);
-            var var54: Int = targetGroundCaseY - this.aTarget.cy;
-            if (var54 < 8) {
-                if (this.teleportTo == null) {
-                    this.teleportTo = new tool.CPoint(0, 0);
-                }
-                var teleportTo2: tool.CPoint;
-                teleportTo2 = this.teleportTo;
-                teleportTo2.cx = this.aTarget.cx;
-                teleportTo2.cy = targetGroundCaseY;
-                return true;
-            }
-        }
-        return false;
-    }
 
     public function teleportCloseToHero(onPos: Bool = false): Void {
         this.findTPSpotBehindHero(onPos);

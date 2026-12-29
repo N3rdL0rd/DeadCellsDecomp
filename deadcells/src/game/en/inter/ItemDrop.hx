@@ -1569,83 +1569,16 @@ class ItemDrop extends en.Interactive {
         var var9: Int;
         var var21: Bool;
         if (!this.pickLocked) {
-            if (this._level != null) {
-                var var8: LevelMap;
-                if (this._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = this._level.map;
-                }
-                if (var8 != null) {
-                    var var68: LevelMap;
-                    if (this._level == null) {
-                        var68 = null;
-                    } else {
-                        var68 = this._level.map;
-                    }
-                    var9 = this.cx;
-                    var var70: Int;
-                    var70 = this.cy + 1;
-                    var var94: LevelMap;
-                    var var96: Int;
-                    var var97: Int;
-                    if (var68.hasColl(var9, var70)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var13: LevelMap;
-                        if (this._level == null) {
-                            var13 = null;
-                        } else {
-                            var13 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var21 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var94 = null;
-                                } else {
-                                    var94 = this._level.map;
-                                }
-                                var96 = this.cx;
-                                var97 = this.cy;
-                                var21 = var96 >= 0 && var96 < var94.wid && var97 >= 0 && var97 < var94.hei && var94.collisions[var96 + var97 * var94.wid] & 512 != 0;
-                            } else {
-                                var21 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var94 = null;
-                            } else {
-                                var94 = this._level.map;
-                            }
-                            var96 = this.cx;
-                            var97 = this.cy;
-                            var21 = var96 >= 0 && var96 < var94.wid && var97 >= 0 && var97 < var94.hei && var94.collisions[var96 + var97 * var94.wid] & 512 != 0;
-                        } else {
-                            var21 = false;
-                        }
-                    }
-                } else {
-                    var21 = false;
-                }
-            } else {
-                var21 = false;
-            }
+            var21 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var21 = false;
         }
         var var20: Float;
         if (var21 && this.floating) {
             var spr3: HSprite = this.spr;
-            var y2: Float = spr3.y;
-            var20 = Math.sin(this.__uid + this.floatCpt * 0.1) * 2.0;
+            var20 = spr3.y + Math.sin(this.__uid + this.floatCpt * 0.1) * 2.0;
             spr3.posChanged = true;
-            spr3.y = y2 + var20;
+            spr3.y = var20;
             this.floatCpt += super.get_tmod();
         }
         var icon2: Icon = this.icon;
@@ -1657,143 +1590,59 @@ class ItemDrop extends en.Interactive {
             this.spawnFx();
         }
         var var30: Bool;
-        if (this._level != null) {
-            var var131: LevelMap;
-            if (this._level == null) {
-                var131 = null;
-            } else {
-                var131 = this._level.map;
+        var30 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        if (var30 || this.inArmory) {
+            var rotationOwner = this;
+            var dr2: Float = rotationOwner.dr;
+            var initialAngle: Float = 0.0;
+            var iconRotation: Float = this.icon.rotation;
+            var var33: Float = initialAngle;
+            while (var33 < -3.141592653589793) {
+                var33 += 6.283185307179586;
             }
-            if (var131 != null) {
-                var var134: LevelMap;
-                if (this._level == null) {
-                    var134 = null;
-                } else {
-                    var134 = this._level.map;
-                }
-                var9 = this.cx;
-                var var138: Int;
-                var138 = this.cy + 1;
-                var var170: LevelMap;
-                var var172: Int;
-                var var173: Int;
-                if (var134.hasColl(var9, var138)) {
-                    var yr3: Float;
-                    yr3 = this.yr;
-                    var var158: LevelMap;
-                    if (this._level == null) {
-                        var158 = null;
-                    } else {
-                        var158 = this._level.map;
-                    }
-                    var20 = var158.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr3 >= var20 && this.dy == 0.0) {
-                        var30 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var170 = null;
-                            } else {
-                                var170 = this._level.map;
-                            }
-                            var172 = this.cx;
-                            var173 = this.cy;
-                            var30 = var172 >= 0 && var172 < var170.wid && var173 >= 0 && var173 < var170.hei && var170.collisions[var172 + var173 * var170.wid] & 512 != 0;
-                        } else {
-                            var30 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var170 = null;
-                        } else {
-                            var170 = this._level.map;
-                        }
-                        var172 = this.cx;
-                        var173 = this.cy;
-                        var30 = var172 >= 0 && var172 < var170.wid && var173 >= 0 && var173 < var170.hei && var170.collisions[var172 + var173 * var170.wid] & 512 != 0;
-                    } else {
-                        var30 = false;
-                    }
-                }
+            while (var33 > 3.141592653589793) {
+                var33 -= 6.283185307179586;
+            }
+            initialAngle = var33;
+            var var197: Float = iconRotation;
+            while (var197 < -3.141592653589793) {
+                var197 += 6.283185307179586;
+            }
+            while (var197 > 3.141592653589793) {
+                var197 -= 6.283185307179586;
+            }
+            var var203: Float = initialAngle - var197;
+            while (var203 < -3.141592653589793) {
+                var203 += 6.283185307179586;
+            }
+            while (var203 > 3.141592653589793) {
+                var203 -= 6.283185307179586;
+            }
+            rotationOwner.dr = dr2 + var203 * 0.05 * super.get_tmod();
+            this.dr *= Math.pow(0.95, super.get_tmod());
+            var icon3: Icon = this.icon;
+            icon3.posChanged = true;
+            icon3.rotation += this.dr;
+            var iconRotation2: Float = this.icon.rotation;
+            var var39: Bool;
+            if ((iconRotation2 < 0.0 ? -iconRotation2 : iconRotation2) <= 0.02) {
+                var dr3: Float;
+                dr3 = this.dr;
+                var39 = (dr3 < 0.0 ? -dr3 : dr3) <= 0.002;
             } else {
-                var30 = false;
+                var39 = false;
+            }
+            if (var39) {
+                var icon4: Icon;
+                icon4 = this.icon;
+                icon4.posChanged = true;
+                icon4.rotation = 0.0;
             }
         } else {
-            var30 = false;
-        }
-        if (!var30 && !this.inArmory) {
             var var299: Bool;
             if (this.landed) {
                 var var298: Bool;
-                if (this._level != null) {
-                    var var237: LevelMap;
-                    if (this._level == null) {
-                        var237 = null;
-                    } else {
-                        var237 = this._level.map;
-                    }
-                    if (var237 != null) {
-                        var var240: LevelMap;
-                        if (this._level == null) {
-                            var240 = null;
-                        } else {
-                            var240 = this._level.map;
-                        }
-                        var9 = this.cx;
-                        var var244: Int;
-                        var244 = this.cy + 1;
-                        var var278: LevelMap;
-                        var var280: Int;
-                        var var281: Int;
-                        if (var240.hasColl(var9, var244)) {
-                            var yr4: Float;
-                            yr4 = this.yr;
-                            var var264: LevelMap;
-                            if (this._level == null) {
-                                var264 = null;
-                            } else {
-                                var264 = this._level.map;
-                            }
-                            var groundYr2: Float;
-                            groundYr2 = var264.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr4 >= groundYr2 && this.dy == 0.0) {
-                                var298 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var278 = null;
-                                    } else {
-                                        var278 = this._level.map;
-                                    }
-                                    var280 = this.cx;
-                                    var281 = this.cy;
-                                    var298 = var280 >= 0 && var280 < var278.wid && var281 >= 0 && var281 < var278.hei && var278.collisions[var280 + var281 * var278.wid] & 512 != 0;
-                                } else {
-                                    var298 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var278 = null;
-                                } else {
-                                    var278 = this._level.map;
-                                }
-                                var280 = this.cx;
-                                var281 = this.cy;
-                                var298 = var280 >= 0 && var280 < var278.wid && var281 >= 0 && var281 < var278.hei && var278.collisions[var280 + var281 * var278.wid] & 512 != 0;
-                            } else {
-                                var298 = false;
-                            }
-                        }
-                    } else {
-                        var298 = false;
-                    }
-                } else {
-                    var298 = false;
-                }
+                var298 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var299 = !var298;
             } else {
                 var299 = false;
@@ -1820,50 +1669,6 @@ class ItemDrop extends en.Interactive {
                 icon7.rotation = var325;
                 this.rspd *= Math.pow(0.9, super.get_tmod());
             }
-        } else {
-            var dr2: Float = this.dr;
-            var iconRotation: Float = this.icon.rotation;
-            var var33: Float = 0.0;
-            while (var33 < -3.141592653589793) {
-                var33 += 6.283185307179586;
-            }
-            while (var33 > 3.141592653589793) {
-                var33 -= 6.283185307179586;
-            }
-            var var197: Float = iconRotation;
-            while (var197 < -3.141592653589793) {
-                var197 += 6.283185307179586;
-            }
-            while (var197 > 3.141592653589793) {
-                var197 -= 6.283185307179586;
-            }
-            var var203: Float = var33 - var197;
-            while (var203 < -3.141592653589793) {
-                var203 += 6.283185307179586;
-            }
-            while (var203 > 3.141592653589793) {
-                var203 -= 6.283185307179586;
-            }
-            this.dr = dr2 + var203 * 0.05 * super.get_tmod();
-            this.dr *= Math.pow(0.95, super.get_tmod());
-            var icon3: Icon = this.icon;
-            icon3.posChanged = true;
-            icon3.rotation += this.dr;
-            var iconRotation2: Float = this.icon.rotation;
-            var var39: Bool;
-            if ((iconRotation2 < 0.0 ? -iconRotation2 : iconRotation2) <= 0.02) {
-                var dr3: Float;
-                dr3 = this.dr;
-                var39 = (dr3 < 0.0 ? -dr3 : dr3) <= 0.002;
-            } else {
-                var39 = false;
-            }
-            if (var39) {
-                var icon4: Icon;
-                icon4 = this.icon;
-                icon4.posChanged = true;
-                icon4.rotation = 0.0;
-            }
         }
         this.icon.alpha = this.sprAlpha;
         var icon8: Icon = this.icon;
@@ -1888,6 +1693,8 @@ class ItemDrop extends en.Interactive {
             var var44: Null<Int> = 0;
             var var45: Null<Float> = 0.5;
             var var46: Null<Float> = 0.5;
+            var rtSpriteSmooth140: Null<Bool> = null;
+            var rtSpriteParent140: h2d.Object<Dynamic> = null;
             if (var46 == null) {
                 var46 = 0.0;
             }
@@ -1898,16 +1705,16 @@ class ItemDrop extends en.Interactive {
                 var44 = 0;
             }
             var hSprite: HSprite = new HSprite(Assets.gameElements, "lock", var44);
-            if (null != null) {
-                null.addChild(hSprite);
+            if (rtSpriteParent140 != null) {
+                rtSpriteParent140.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = cast(var45, Float);
             pivot2.centerFactorY = cast(var46, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (rtSpriteSmooth140 != null) {
+                hSprite.smooth = rtSpriteSmooth140;
             }
             this.lockIcon = hSprite;
             this._level.scroller.addChildAt(this.lockIcon, Const.DP_FOREGROUND);

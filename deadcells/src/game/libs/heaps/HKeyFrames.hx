@@ -15,30 +15,19 @@ class HKeyFrames extends h2d.KeyFrames {
         for (animGroup in file.animation_groups) {
             var spr: h2d.Object<Dynamic>;
             spr = new h2d.Object<Dynamic>(this);
-            var animGroupGroup_id2: Dynamic;
-            animGroupGroup_id2 = (animGroup : Dynamic).group_id;
-            var animGroupGroup_id: Int;
-            animGroupGroup_id = cast((animGroup : Dynamic).group_id, Int);
-            var var10: { var animations: Array<{ var key_values: Array<DynElem>; var property: String; var timing_curves: Array<DynElem>; }>; var from: Int; var id: Int; var name: String; var spr: h2d.Object<Dynamic>; var tiles: Array<DynElem>; var to: Int; };
-            var10 = cast {};
-            var10.id = animGroupGroup_id;
-            var animGroupGroup_name: Dynamic;
-            animGroupGroup_name = (animGroup : Dynamic).group_name;
-            var var12: String = (animGroupGroup_name == null ? null : Std.string(animGroupGroup_name));
-            var10.name = var12;
-            var10.from = 0;
-            var10.to = file.animation_frame_count;
-            var10.tiles = null;
-            var10.spr = spr;
-            var animations: Array<{ var key_values: Array<DynElem>; var property: String; var timing_curves: Array<DynElem>; }>;
-            var10.animations = ([] : Array<{ var key_values: Array<DynElem>; var property: String; var timing_curves: Array<DynElem>; }>);
-            var animGroupAnimations: Dynamic;
-            animGroupAnimations = (animGroup : Dynamic).animations;
+            var var10 = {
+                id: (cast((animGroup : Dynamic).group_id, Int)),
+                name: ((animGroup : Dynamic).group_name : String),
+                from: 0,
+                to: file.animation_frame_count,
+                tiles: (null : Array<h2d.Tile>),
+                spr: spr,
+                animations: ([] : Array<{ var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }>)
+            };
+            var animations: Array<{ var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }>;
             animations = (animGroup : Dynamic).animations;
             for (animation in animations) {
-                var key_valuesLength: Int;
-                key_valuesLength = animation.key_values.length;
-                switch (key_valuesLength) {
+                switch (animation.key_values.length) {
                     case 0:
                     case 1:
                         super.apply(var10, animation);

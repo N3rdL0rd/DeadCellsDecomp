@@ -251,9 +251,12 @@ class MapBuilder {
     }
 
     public function removeCollisionOutOfRooms(dat: LevelMap, drooms: Array<Room>, inRoomCells: Array<Bool>, hasError: Bool): Void {
+        var noLoot: Null<Int> = null;
+        var noPlay: Null<Int> = null;
+        var noMeta: Null<Int> = null;
+        var noVisual: Null<Int> = null;
         var var14: Bool;
         var var23: Bool;
-        var var139: Int;
         var rrX: Int;
         var cy: Int;
         var lrY: Int;
@@ -314,43 +317,11 @@ class MapBuilder {
         var datHei3: Int;
         var var7: Null<Int> = 0;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
-        if (var7 != null) {
-            var14 = infosFlagsProps.genFlags & 1 << cast(var7, Int) != 0;
-        } else {
-            if (null != null) {
-                var14 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    var14 = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var14 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        var14 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var14 = (var7 != null ? infosFlagsProps.genFlags & 1 << var7 != 0 : (noLoot != null ? infosFlagsProps.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps.visualFlags & 1 << noVisual != 0 : true)))));
         if (var14) {
             var var15: Null<Int> = 15;
             var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
-            if (var15 != null) {
-                var23 = infosFlagsProps2.genFlags & 1 << cast(var15, Int) != 0;
-            } else {
-                if (null != null) {
-                    var23 = infosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var23 = infosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var23 = infosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            var23 = null == null || infosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var23 = (var15 != null ? infosFlagsProps2.genFlags & 1 << var15 != 0 : (noLoot != null ? infosFlagsProps2.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps2.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps2.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps2.visualFlags & 1 << noVisual != 0 : true)))));
         } else {
             var23 = true;
         }
@@ -367,7 +338,7 @@ class MapBuilder {
             if (var133 < lrX + lr.wid) {
                 lr = r;
             }
-            var139 = r.x + r.wid;
+            var var139: Int = r.x + r.wid;
             rrX = rr.x;
             if (rrX + rr.wid < var139) {
                 rr = r;
@@ -380,80 +351,23 @@ class MapBuilder {
             }
         }
         if (lr.flags.value & 8 != 0) {
-            var datHei: Int = dat.hei;
-            for (cy in 0...datHei) {
+            for (cy in 0...dat.hei) {
                 lrY = lr.y;
                 var162 = lr.y + lr.hei - 1;
-                datCollisions = dat.collisions;
-                lrX2 = lr.x;
-                if (cy < lrY) {
-                    var40 = lrY;
-                } else {
-                    if (var162 < cy) {
-                        var40 = var162;
-                    } else {
-                        var40 = cy;
-                    }
-                }
-                c1 = datCollisions[lrX2 + var40 * dat.wid];
+                c1 = dat.collisions[lr.x + (cy < lrY ? lrY : (var162 < cy ? var162 : cy)) * dat.wid];
                 var170 = 9;
                 infosFlagsProps4 = this.infos.flagsProps;
-                if (var170 != null) {
-                    var182 = infosFlagsProps4.genFlags & 1 << cast(var170, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var182 = infosFlagsProps4.lootFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var182 = infosFlagsProps4.gameplayFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                var182 = infosFlagsProps4.metaFlags & 1 << cast(null, Int) != 0;
-                            } else {
-                                var182 = null == null || infosFlagsProps4.visualFlags & 1 << cast(null, Int) != 0;
-                            }
-                        }
-                    }
-                }
+                var182 = (var170 != null ? infosFlagsProps4.genFlags & 1 << var170 != 0 : (noLoot != null ? infosFlagsProps4.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps4.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps4.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps4.visualFlags & 1 << noVisual != 0 : true)))));
                 if (var182) {
                     t = ColType.Empty;
                 } else {
                     var24 = 8;
                     infosFlagsProps3 = this.infos.flagsProps;
-                    if (var24 != null) {
-                        var215 = infosFlagsProps3.genFlags & 1 << cast(var24, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var215 = infosFlagsProps3.lootFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                var215 = infosFlagsProps3.gameplayFlags & 1 << cast(null, Int) != 0;
-                            } else {
-                                if (null != null) {
-                                    var215 = infosFlagsProps3.metaFlags & 1 << cast(null, Int) != 0;
-                                } else {
-                                    var215 = null == null || infosFlagsProps3.visualFlags & 1 << cast(null, Int) != 0;
-                                }
-                            }
-                        }
-                    }
-                    if (var215) {
-                        var240 = ColType.Plain;
-                    } else {
-                        if (c1 & 32 != 0) {
-                            var240 = ColType.Invisible;
-                        } else {
-                            if (c1 & 1 != 0) {
-                                var240 = ColType.Plain;
-                            } else {
-                                var240 = ColType.Empty;
-                            }
-                        }
-                    }
+                    var215 = (var24 != null ? infosFlagsProps3.genFlags & 1 << var24 != 0 : (noLoot != null ? infosFlagsProps3.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps3.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps3.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps3.visualFlags & 1 << noVisual != 0 : true)))));
+                    var240 = (var215 ? ColType.Plain : (c1 & 32 != 0 ? ColType.Invisible : (c1 & 1 != 0 ? ColType.Plain : ColType.Empty)));
                     t = var240;
                 }
-                lrX3 = lr.x;
-                for (cx in 0...lrX3) {
+                for (cx in 0...lr.x) {
                     if (inRoomCells[cx + cy * dat.wid]) {
                         break;
                     }
@@ -462,54 +376,14 @@ class MapBuilder {
             }
         }
         if (rr.flags.value & 8 != 0) {
-            var datHei2: Int = dat.hei;
-            for (cy in 0...datHei2) {
+            for (cy in 0...dat.hei) {
                 rrY = rr.y;
                 var265 = rr.y + rr.hei - 1;
-                datCollisions2 = dat.collisions;
-                var271 = rr.x + rr.wid - 1;
-                if (cy < rrY) {
-                    var272 = rrY;
-                } else {
-                    if (var265 < cy) {
-                        var272 = var265;
-                    } else {
-                        var272 = cy;
-                    }
-                }
-                c1 = datCollisions2[var271 + var272 * dat.wid];
+                c1 = dat.collisions[rr.x + rr.wid - 1 + (cy < rrY ? rrY : (var265 < cy ? var265 : cy)) * dat.wid];
                 var281 = 9;
                 infosFlagsProps5 = this.infos.flagsProps;
-                if (var281 != null) {
-                    var294 = infosFlagsProps5.genFlags & 1 << cast(var281, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var294 = infosFlagsProps5.lootFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var294 = infosFlagsProps5.gameplayFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                var294 = infosFlagsProps5.metaFlags & 1 << cast(null, Int) != 0;
-                            } else {
-                                var294 = null == null || infosFlagsProps5.visualFlags & 1 << cast(null, Int) != 0;
-                            }
-                        }
-                    }
-                }
-                if (var294) {
-                    t = ColType.Empty;
-                } else {
-                    if (c1 & 32 != 0) {
-                        t = ColType.Invisible;
-                    } else {
-                        if (c1 & 1 != 0) {
-                            t = ColType.Plain;
-                        } else {
-                            t = ColType.Empty;
-                        }
-                    }
-                }
+                var294 = (var281 != null ? infosFlagsProps5.genFlags & 1 << var281 != 0 : (noLoot != null ? infosFlagsProps5.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps5.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps5.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps5.visualFlags & 1 << noVisual != 0 : true)))));
+                t = (var294 ? ColType.Empty : (c1 & 32 != 0 ? ColType.Invisible : (c1 & 1 != 0 ? ColType.Plain : ColType.Empty)));
                 datWid = dat.wid;
                 for (cx in rr.x + rr.wid...datWid) {
                     if (inRoomCells[cx + cy * dat.wid]) {
@@ -519,8 +393,7 @@ class MapBuilder {
                 }
             }
         }
-        var droomsLength: Int = drooms.length;
-        for (i in 0...droomsLength) {
+        for (i in 0...drooms.length) {
             rd = drooms[i];
             if (rd == null || rd.flags.value & 8 == 0) {
                 continue;
@@ -531,33 +404,13 @@ class MapBuilder {
                     if (rd.flags.value & 64 == 0) {
                         var366 = 2;
                         infosFlagsProps6 = this.infos.flagsProps;
-                        if (var366 != null) {
-                            var53 = infosFlagsProps6.genFlags & 1 << cast(var366, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                var53 = infosFlagsProps6.lootFlags & 1 << cast(null, Int) != 0;
-                            } else {
-                                if (null != null) {
-                                    var53 = infosFlagsProps6.gameplayFlags & 1 << cast(null, Int) != 0;
-                                } else {
-                                    if (null != null) {
-                                        var53 = infosFlagsProps6.metaFlags & 1 << cast(null, Int) != 0;
-                                    } else {
-                                        var53 = null == null || infosFlagsProps6.visualFlags & 1 << cast(null, Int) != 0;
-                                    }
-                                }
-                            }
-                        }
+                        var53 = (var366 != null ? infosFlagsProps6.genFlags & 1 << var366 != 0 : (noLoot != null ? infosFlagsProps6.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps6.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps6.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps6.visualFlags & 1 << noVisual != 0 : true)))));
                     } else {
                         var53 = false;
                     }
                     if (!var53) {
                         rdY = rd.y;
-                        if (cx >= 0 && cx < dat.wid && rdY >= 0 && rdY < dat.hei) {
-                            var54 = dat.collisions[cx + rdY * dat.wid] & 225 == 1;
-                        } else {
-                            var54 = true;
-                        }
+                        var54 = !(cx >= 0 && cx < dat.wid && rdY >= 0 && rdY < dat.hei) || dat.collisions[cx + rdY * dat.wid] & 225 == 1;
                         var420 = !var54;
                     } else {
                         var420 = true;
@@ -566,20 +419,8 @@ class MapBuilder {
                         rdY2 = rd.y;
                         if (cx >= 0 && cx < dat.wid && rdY2 >= 0 && rdY2 < dat.hei) {
                             if (dat.collisions[cx + rdY2 * dat.wid] & 8 != 0) {
-                                if (cx >= 0 && cx < dat.wid && rdY2 + 1 >= 0 && rdY2 + 1 < dat.hei) {
-                                    var456 = dat.collisions[cx + (rdY2 + 1) * dat.wid] & 1 != 0;
-                                } else {
-                                    var456 = true;
-                                }
-                                if (var456) {
-                                    if (cx >= 0 && cx < dat.wid && rdY2 - 1 >= 0 && rdY2 - 1 < dat.hei) {
-                                        var55 = dat.collisions[cx + (rdY2 - 1) * dat.wid] & 512 != 0;
-                                    } else {
-                                        var55 = false;
-                                    }
-                                } else {
-                                    var55 = true;
-                                }
+                                var456 = !(cx >= 0 && cx < dat.wid && rdY2 + 1 >= 0 && rdY2 + 1 < dat.hei) || dat.collisions[cx + (rdY2 + 1) * dat.wid] & 1 != 0;
+                                var55 = !(var456) || ({ var probeY: Int = rdY2 - 1; cx >= 0 && cx < dat.wid && probeY >= 0 && probeY < dat.hei && dat.collisions[cx + probeY * dat.wid] & 512 != 0; });
                             } else {
                                 var55 = false;
                             }
@@ -591,46 +432,20 @@ class MapBuilder {
                     }
                     if (var55) {
                         rdY3 = rd.y;
-                        if (cx >= 0 && cx < dat.wid && rdY3 >= 0 && rdY3 < dat.hei) {
-                            invisible = dat.collisions[cx + rdY3 * dat.wid] & 32 != 0;
-                        } else {
-                            invisible = false;
-                        }
-                        rdY4 = rd.y;
-                        for (dy in 0...rdY4) {
+                        invisible = cx >= 0 && cx < dat.wid && rdY3 >= 0 && rdY3 < dat.hei && dat.collisions[cx + rdY3 * dat.wid] & 32 != 0;
+                        for (dy in 0...rd.y) {
                             cy = rd.y - 1 - dy;
                             if (inRoomCells[cx + cy * dat.wid]) {
                                 break;
                             }
-                            if (invisible) {
-                                var44 = ColType.Invisible;
-                            } else {
-                                var44 = ColType.Empty;
-                            }
+                            var44 = (invisible ? ColType.Invisible : ColType.Empty);
                             dat.setCell(cx, cy, var44);
                         }
                     } else {
                         var502 = 7;
                         infosFlagsProps7 = this.infos.flagsProps;
-                        if (var502 != null) {
-                            plain = infosFlagsProps7.genFlags & 1 << cast(var502, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                plain = infosFlagsProps7.lootFlags & 1 << cast(null, Int) != 0;
-                            } else {
-                                if (null != null) {
-                                    plain = infosFlagsProps7.gameplayFlags & 1 << cast(null, Int) != 0;
-                                } else {
-                                    if (null != null) {
-                                        plain = infosFlagsProps7.metaFlags & 1 << cast(null, Int) != 0;
-                                    } else {
-                                        plain = null == null || infosFlagsProps7.visualFlags & 1 << cast(null, Int) != 0;
-                                    }
-                                }
-                            }
-                        }
-                        rdY5 = rd.y;
-                        for (dy in 0...rdY5) {
+                        plain = (var502 != null ? infosFlagsProps7.genFlags & 1 << var502 != 0 : (noLoot != null ? infosFlagsProps7.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps7.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps7.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps7.visualFlags & 1 << noVisual != 0 : true)))));
+                        for (dy in 0...rd.y) {
                             var544 = rd.y - 1 - dy;
                             if (inRoomCells[cx + var544 * dat.wid]) {
                                 if (dat.hasColl(cx, var544)) {
@@ -652,23 +467,7 @@ class MapBuilder {
                     if (rd.flags.value & 128 == 0) {
                         var593 = 3;
                         infosFlagsProps8 = this.infos.flagsProps;
-                        if (var593 != null) {
-                            var606 = infosFlagsProps8.genFlags & 1 << cast(var593, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                var606 = infosFlagsProps8.lootFlags & 1 << cast(null, Int) != 0;
-                            } else {
-                                if (null != null) {
-                                    var606 = infosFlagsProps8.gameplayFlags & 1 << cast(null, Int) != 0;
-                                } else {
-                                    if (null != null) {
-                                        var606 = infosFlagsProps8.metaFlags & 1 << cast(null, Int) != 0;
-                                    } else {
-                                        var606 = null == null || infosFlagsProps8.visualFlags & 1 << cast(null, Int) != 0;
-                                    }
-                                }
-                            }
-                        }
+                        var606 = (var593 != null ? infosFlagsProps8.genFlags & 1 << var593 != 0 : (noLoot != null ? infosFlagsProps8.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps8.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps8.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps8.visualFlags & 1 << noVisual != 0 : true)))));
                     } else {
                         var606 = false;
                     }

@@ -34,7 +34,7 @@ class HookChainTimeKeeper extends Process {
     public var hooked: Entity;
     public var item: tool.InventItem;
     public var atkData: tool.atk.AttackData;
-    public var targetGetter: (Void -> Array<Dynamic>);
+    public var targetGetter: (Void -> Array<Entity>);
     public var canRetract: Bool;
     public var lastX: Float;
     public var lastY: Float;
@@ -56,9 +56,7 @@ class HookChainTimeKeeper extends Process {
     public dynamic function onHook(e: Entity): Void {
     }
 
-    public function new(e: en.Mob, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Dynamic>), color: Null<Int>) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
+    public function new(e: en.Mob, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Entity>), color: Null<Int>) {
         this.lastWy = 0.0;
         this.lastWx = 0.0;
         this.wy = 0.0;
@@ -79,6 +77,8 @@ class HookChainTimeKeeper extends Process {
         var var25: Null<Int> = 0;
         var var26: Null<Float> = cast 1;
         var var27: Null<Float> = 0.5;
+        var __dcNs: Null<Bool> = null;
+        var __dcNp: h2d.Object<Dynamic> = null;
         if (var27 == null) {
             var27 = 0.0;
         }
@@ -112,11 +112,13 @@ class HookChainTimeKeeper extends Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var48 = new h2d.col.IPoint();
-            if (!grappling2.pivot.isUndefined && !grappling2.pivot.usingFactor) {
+            var owner2194 = grappling2.pivot;
+            if (!owner2194.isUndefined && !owner2194.usingFactor) {
                 var48.x = -Std.int(grappling2.pivot.coordX + realX2);
                 var48.y = -Std.int(grappling2.pivot.coordY + realY2);
             } else {
-                if (!grappling2.pivot.isUndefined && grappling2.pivot.usingFactor) {
+                var owner2473 = grappling2.pivot;
+                if (!owner2473.isUndefined && owner2473.usingFactor) {
                     var48.x = -Std.int(realWid2 * grappling2.pivot.centerFactorX + realX2);
                     var48.y = -Std.int(realHei2 * grappling2.pivot.centerFactorY + realY2);
                 }
@@ -125,11 +127,13 @@ class HookChainTimeKeeper extends Process {
             var rawTileWidth: Float = grappling2.rawTile.width;
             var rawTileHeight: Float = grappling2.rawTile.height;
             var48 = new h2d.col.IPoint();
-            if (!grappling2.pivot.isUndefined && !grappling2.pivot.usingFactor) {
+            var piv3 = grappling2.pivot;
+            if (!piv3.isUndefined && !piv3.usingFactor) {
                 var48.x = -Std.int(grappling2.pivot.coordX);
                 var48.y = -Std.int(grappling2.pivot.coordY);
             } else {
-                if (!grappling2.pivot.isUndefined && grappling2.pivot.usingFactor) {
+                var piv4 = grappling2.pivot;
+                if (!piv4.isUndefined && piv4.usingFactor) {
                     var48.x = -Std.int(rawTileWidth * grappling2.pivot.centerFactorX);
                     var48.y = -Std.int(rawTileHeight * grappling2.pivot.centerFactorY);
                 }
@@ -142,28 +146,29 @@ class HookChainTimeKeeper extends Process {
         var d: Float = this.maxChainLength - this.grapplingWid;
         while (d > 0.0) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            if (k == null || 0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= 0) {
+            var rnd: Int->Int = null;
+            var par: h2d.Object<Dynamic> = null;
+            var frame0: Int = 0;
+            if (k == null || frame0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= frame0) {
                 throw "Unknown group " + k;
             }
             var var154: LibGroup = (k == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(k));
-            var var60: ((Int) -> Int) = (null == null ? Std.random : null);
-            var var44: Int = var154.frames.length;
-            var44 = var60(var154.frames.length);
-            var var158: Null<Int> = var44;
+            var var158: Null<Int> = (rnd == null ? Std.random : rnd)(var154.frames.length);
+            var smooth: Null<Bool> = null;
             if (var158 == null) {
                 var158 = 0;
             }
             var e1: HSprite = new HSprite(assetsGameElements, k, var158);
-            if (__dcNp != null) {
-                __dcNp.addChild(e1);
+            if (par != null) {
+                par.addChild(e1);
             }
             var e1Pivot: SpritePivot = e1.pivot;
             e1Pivot.centerFactorX = 0.0;
             e1Pivot.centerFactorY = 0.0;
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
-            if (__dcNs != null) {
-                e1.smooth = __dcNs;
+            if (smooth != null) {
+                e1.smooth = smooth;
             }
             this.owner._level.scroller.addChildAt(e1, Const.DP_ROOM_BACK);
             var var55: Int;
@@ -197,7 +202,8 @@ class HookChainTimeKeeper extends Process {
                 var realWid3: Float = e1FrameData.realWid;
                 var realHei3: Float = e1FrameData.realHei;
                 var217 = new h2d.col.IPoint();
-                if (!e1.pivot.isUndefined && !e1.pivot.usingFactor) {
+                var owner6231 = e1.pivot;
+                if (!owner6231.isUndefined && !owner6231.usingFactor) {
                     var55 = Std.int(e1.pivot.coordX + realX3);
                     var55 = -var55;
                     var217.x = var55;
@@ -205,7 +211,8 @@ class HookChainTimeKeeper extends Process {
                     var55 = -var55;
                     var217.y = var55;
                 } else {
-                    if (!e1.pivot.isUndefined && e1.pivot.usingFactor) {
+                    var ownerU = e1.pivot;
+                    if (!ownerU.isUndefined && ownerU.usingFactor) {
                         var55 = Std.int(realWid3 * e1.pivot.centerFactorX + realX3);
                         var55 = -var55;
                         var217.x = var55;
@@ -215,10 +222,11 @@ class HookChainTimeKeeper extends Process {
                     }
                 }
             } else {
-                var rawTileWidth2: Float = e1.rawTile.width;
-                var rawTileHeight2: Float = e1.rawTile.height;
+                var rtW: Float = e1.rawTile.width;
+                var rtH: Float = e1.rawTile.height;
                 var217 = new h2d.col.IPoint();
-                if (!e1.pivot.isUndefined && !e1.pivot.usingFactor) {
+                var piv1 = e1.pivot;
+                if (!piv1.isUndefined && !piv1.usingFactor) {
                     var55 = Std.int(e1.pivot.coordX);
                     var55 = -var55;
                     var217.x = var55;
@@ -226,11 +234,12 @@ class HookChainTimeKeeper extends Process {
                     var55 = -var55;
                     var217.y = var55;
                 } else {
-                    if (!e1.pivot.isUndefined && e1.pivot.usingFactor) {
-                        var55 = Std.int(rawTileWidth2 * e1.pivot.centerFactorX);
+                    var piv2 = e1.pivot;
+                    if (!piv2.isUndefined && piv2.usingFactor) {
+                        var55 = Std.int(rtW * e1.pivot.centerFactorX);
                         var55 = -var55;
                         var217.x = var55;
-                        var55 = Std.int(rawTileHeight2 * e1.pivot.centerFactorY);
+                        var55 = Std.int(rtH * e1.pivot.centerFactorY);
                         var55 = -var55;
                         var217.y = var55;
                     }

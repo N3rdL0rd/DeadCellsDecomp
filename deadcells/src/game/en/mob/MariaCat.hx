@@ -161,10 +161,12 @@ class MariaCat extends en.Mob {
     }
 
     public function getFleePosition(): { var x: Int; var y: Int; } {
+        var self = this;
         var maxJumpDistance2: Float = this.maxJumpDistance;
         var fleeCandidatePositions: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
         for (var14 in Bresenham.getDisc(this.cx, this.cy, Std.int(maxJumpDistance2))) {
-            var var16: LevelMap = (this._level == null ? null : this._level.map);
+            var var16: LevelMap = (self._level == null ? null : self._level.map);
+            var spotK: Int = cast 5;
             var var63: Int;
             var63 = var14.x + var14.y * var16.wid;
             var var22: Bool;
@@ -173,12 +175,11 @@ class MariaCat extends en.Mob {
             } else {
                 var var23: SpotFlags;
                 var23 = var16.fastSpots[var63];
-                var spotK: Int = 5;
                 if (var23 != null && (spotK > 31 ? var23.high : var23.low) & 1 << spotK != 0) { var22 = true; } else { var22 = false; }
             }
             var var92: Bool;
             if (!var22) {
-                var var20: LevelMap = (this._level == null ? null : this._level.map);
+                var var20: LevelMap = (self._level == null ? null : self._level.map);
                 var x3: Int;
                 x3 = var14.x;
                 var var79: Int;
@@ -189,7 +190,7 @@ class MariaCat extends en.Mob {
             }
             var var114: Bool;
             if (var92) {
-                var var94: LevelMap = (this._level == null ? null : this._level.map);
+                var var94: LevelMap = (self._level == null ? null : self._level.map);
                 var x4: Int;
                 x4 = var14.x;
                 var y3: Int;
@@ -200,7 +201,7 @@ class MariaCat extends en.Mob {
             }
             var var136: Bool;
             if (var114) {
-                var var116: LevelMap = (this._level == null ? null : this._level.map);
+                var var116: LevelMap = (self._level == null ? null : self._level.map);
                 var x5: Int;
                 x5 = var14.x;
                 var y4: Int;
@@ -211,7 +212,7 @@ class MariaCat extends en.Mob {
             }
             var var32: Bool;
             if (var136) {
-                var var138: LevelMap = (this._level == null ? null : this._level.map);
+                var var138: LevelMap = (self._level == null ? null : self._level.map);
                 var x6: Int;
                 x6 = var14.x;
                 var var143: Int;
@@ -221,7 +222,7 @@ class MariaCat extends en.Mob {
                 var32 = false;
             }
             if (var32) {
-                var var161: LevelMap = (this._level == null ? null : this._level.map);
+                var var161: LevelMap = (self._level == null ? null : self._level.map);
                 if (var161.getRoomAt(var14.x, var14.y) != null) {
                     fleeCandidatePositions.push(var14);
                 }
@@ -229,24 +230,13 @@ class MariaCat extends en.Mob {
         }
         this.positionDecisionHelper.resetWithItems((cast fleeCandidatePositions : Array<Dynamic>));
         if (this.lastJumpPos != null) {
-            var positionDecisionHelper2: tool.DecisionHelper<Dynamic> = this.positionDecisionHelper;
-            for (var169 in 0...(positionDecisionHelper2.elementsCount)) {
-                if (!positionDecisionHelper2.all[var169].out) {
-                    var item2: h2d.col.IPoint;
-                    item2 = positionDecisionHelper2.all[var169].item;
-                    var x2: Float;
-                    x2 = item2.x;
-                    var y2: Float;
-                    y2 = item2.y;
-                    var lastJumpPosCx: Float;
-                    lastJumpPosCx = this.lastJumpPos.cx;
-                    var lastJumpPosCy: Float;
-                    lastJumpPosCy = this.lastJumpPos.cy;
-                    var var189: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var189 = positionDecisionHelper2.all[var169];
-                    var189.score += Math.sqrt((x2 - lastJumpPosCx) * (x2 - lastJumpPosCx) + (y2 - lastJumpPosCy) * (y2 - lastJumpPosCy)) * 1.5;
-                }
-            }
+            (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item2) {
+                var x2: Float = item2.x;
+                var y2: Float = item2.y;
+                var lastJumpPosCx: Float = self.lastJumpPos.cx;
+                var lastJumpPosCy: Float = self.lastJumpPos.cy;
+                return Math.sqrt((x2 - lastJumpPosCx) * (x2 - lastJumpPosCx) + (y2 - lastJumpPosCy) * (y2 - lastJumpPosCy)) * 1.5;
+            });
         }
         if (this.maria == null) {
             for (m in (cast pr.Level.inlineL41(this._level.entitiesByClass, 19054) : Array<en.inter.npc.Maria>)) {
@@ -254,69 +244,31 @@ class MariaCat extends en.Mob {
             }
         }
         if (this.maria != null) {
-            var positionDecisionHelper3: tool.DecisionHelper<Dynamic> = this.positionDecisionHelper;
-            for (var213 in 0...(positionDecisionHelper3.elementsCount)) {
-                if (!positionDecisionHelper3.all[var213].out) {
-                    var var222: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var222 = positionDecisionHelper3.all[var213];
-                    var score2: Float;
-                    score2 = var222.score;
-                    var item3: h2d.col.IPoint;
-                    item3 = positionDecisionHelper3.all[var213].item;
-                    var x7: Float;
-                    x7 = item3.x;
-                    var y5: Float;
-                    y5 = item3.y;
-                    var mariaCx: Float;
-                    mariaCx = this.maria.cx;
-                    var mariaCy: Float;
-                    mariaCy = this.maria.cy;
-                    var var249: Float;
-                    var249 = Math.sqrt((x7 - mariaCx) * (x7 - mariaCx) + (y5 - mariaCy) * (y5 - mariaCy));
-                    var222.score = score2 + (var249 < 20.0 ? var249 * 3.0 : 0.0);
-                }
-            }
+            (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item3) {
+                var x7: Float = item3.x;
+                var y5: Float = item3.y;
+                var mariaCx: Float = self.maria.cx;
+                var mariaCy: Float = self.maria.cy;
+                var var249: Float = Math.sqrt((x7 - mariaCx) * (x7 - mariaCx) + (y5 - mariaCy) * (y5 - mariaCy));
+                return (var249 < 20.0 ? var249 * 3.0 : 0.0);
+            });
         }
-        var positionDecisionHelper4: tool.DecisionHelper<Dynamic> = this.positionDecisionHelper;
-        for (var256 in 0...(positionDecisionHelper4.elementsCount)) {
-            if (!positionDecisionHelper4.all[var256].out) {
-                var item4: h2d.col.IPoint;
-                item4 = positionDecisionHelper4.all[var256].item;
-                var var271: LevelMap = (this._level == null ? null : this._level.map);
-                var var275: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var275 = positionDecisionHelper4.all[var256];
-                var275.score += (var271.platformGrid[item4.x + (item4.y + 1) * var271.wid] != super.get_pf() ? 35.0 : 0.0);
-            }
-        }
-        var positionDecisionHelper5: tool.DecisionHelper<Dynamic> = this.positionDecisionHelper;
-        for (var295 in 0...(positionDecisionHelper5.elementsCount)) {
-            if (!positionDecisionHelper5.all[var295].out) {
-                var item5: h2d.col.IPoint;
-                item5 = positionDecisionHelper5.all[var295].item;
-                var var311: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var311 = positionDecisionHelper5.all[var295];
-                var score3: Float;
-                score3 = var311.score;
-                var var316: LevelMap = (this._level == null ? null : this._level.map);
-                var311.score = score3 + (var316.getRoomAt(item5.x, item5.y).rType == "Lore" ? -10000.0 : 0.0);
-            }
-        }
-        var positionDecisionHelper6: tool.DecisionHelper<Dynamic> = this.positionDecisionHelper;
-        for (var326 in 0...(positionDecisionHelper6.elementsCount)) {
-            if (!positionDecisionHelper6.all[var326].out) {
-                positionDecisionHelper6.all[var326].item;
-                var var342: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var342 = positionDecisionHelper6.all[var326];
-                var342.score += Math.random() * 40.0;
-            }
-        }
-        var pos: h2d.col.IPoint = this.positionDecisionHelper.getBest();
+        (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item4) {
+            var var271: LevelMap = (self._level == null ? null : self._level.map);
+            return (var271.platformGrid[item4.x + (item4.y + 1) * var271.wid] != self.get_pf() ? 35.0 : 0.0);
+        });
+        (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item5) {
+            return ((self._level == null ? null : self._level.map).getRoomAt(item5.x, item5.y).rType == "Lore" ? -10000.0 : 0.0);
+        });
+        (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item6) return Math.random() * 40.0);
+        var pos: h2d.col.IPoint = (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).getBest();
         if (pos != null && this.lastJumpPos != null) {
             var lastJumpPos2: tool.CPoint = this.lastJumpPos;
             lastJumpPos2.cx = pos.x;
             lastJumpPos2.cy = pos.y;
         }
-        return cast this.positionDecisionHelper.getBest();
+        var best: h2d.col.IPoint = (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).getBest();
+        return cast best;
     }
 
     public override function onOutOfGameChange(): Void {

@@ -275,26 +275,16 @@ class Throne extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var spr2: HSprite;
         var var65: Float;
         var var74: Float;
-        var fx2: Fx;
-        var var111: Float;
-        var var123: Float;
         var var28: LevelMap;
-        var xs: Array<Int>;
-        var x: Int;
-        var fx3: Fx;
-        var var421: Float;
-        var var427: Float;
         var var429: LevelMap;
         var infosProps: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; };
-        var wind2: Null<Float>;
         this.hitDistort = 0.0;
         super.postUpdate();
         if (!this.isEndingState) {
             if (this.kingIsDead()) {
-                spr2 = this.spr;
+                var spr2: HSprite = this.spr;
                 spr2.posChanged = true;
                 spr2.x -= 24.0;
             }
@@ -316,22 +306,14 @@ class Throne extends en.Interactive {
                 var74 = (this.cy + this.yr) * 24.0;
             }
             glow2.y = var74;
-            if (this.kingIsDead() && !this.cd._hasSetF(417333248, (this.inBossBattle() ? 1.0 : 0.1) * this.cd.baseFps, false)) {
-                fx2 = this._level.fx;
-                var111 = this.cx + this.xr;
-                var123 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                if (this._level == null) {
-                    var28 = null;
-                } else {
-                    var28 = this._level.map;
-                }
-                fx2.throneSmoke(var111 * 24.0, var123, cast(var28.infos.props.wind, Float), 790036);
+            if (this.kingIsDead() && !this.cd._hasSetF(417333248, ({ var rate: tool.Cooldown = this.cd; (this.inBossBattle() ? 1.0 : 0.1) * rate.baseFps; }), false)) {
+                                this._level.fx.throneSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast((this._level == null ? null : this._level.map).infos.props.wind, Float), 790036);
             }
             if (this.affects[28].length > 0 && !this.cd._hasSetF(1176502272, 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.throneShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 15.0, 50.0, 70.0, 9263335);
             }
             if (this.fireSpots == null && this.kingIsDead()) {
-                xs = ([] : Array<Int>);
+                var xs: Array<Int> = ([] : Array<Int>);
                 xs.push(this.cx + -6);
                 xs.push(this.cx + -5);
                 xs.push(this.cx + -4);
@@ -346,7 +328,7 @@ class Throne extends en.Interactive {
                 xs.push(this.cx + 5);
                 xs.push(this.cx + 6);
                 this.fireSpots = new Array();
-                x = (cast xs.splice(Std.random(xs.length), 1) : Array<Int>)[0];
+                var x: Int = (cast xs.splice(Std.random(xs.length), 1) : Array<Int>)[0];
                 this.fireSpots.push(new tool.CPoint(x, this.cy));
                 x = (cast xs.splice(Std.random(xs.length), 1) : Array<Int>)[0];
                 this.fireSpots.push(new tool.CPoint(x, this.cy));
@@ -365,19 +347,9 @@ class Throne extends en.Interactive {
                 x = (cast xs.splice(Std.random(xs.length), 1) : Array<Int>)[0];
                 this.fireSpots.push(new tool.CPoint(x, this.cy));
             }
-            if (this.fireSpots != null && !this.cd._hasSetF(1178599424, (this.inBossBattle() ? 0.5 : 0.1) * this.cd.baseFps, false)) {
+            if (this.fireSpots != null && !this.cd._hasSetF(1178599424, ({ var rate: tool.Cooldown = this.cd; (this.inBossBattle() ? 0.5 : 0.1) * rate.baseFps; }), false)) {
                 for (pt in this.fireSpots) {
-                    fx3 = this._level.fx;
-                    var421 = (pt.cx + 0.5) * 24.0;
-                    var427 = (pt.cy + 0.5) * 24.0;
-                    if (this._level == null) {
-                        var429 = null;
-                    } else {
-                        var429 = this._level.map;
-                    }
-                    infosProps = var429.infos.props;
-                    wind2 = infosProps.wind;
-                    fx3.throneMinorSmoke(var421, var427, cast(infosProps.wind, Float), 790036);
+                    this._level.fx.throneMinorSmoke((pt.cx + 0.5) * 24.0, (pt.cy + 0.5) * 24.0, cast((this._level == null ? null : this._level.map).infos.props.wind, Float), 790036);
                     this._level.fx.aoeFire((pt.cx + 0.5) * 24.0, (pt.cy + 1) * 24, false);
                 }
             }

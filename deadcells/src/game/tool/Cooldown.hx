@@ -3680,7 +3680,7 @@ class TwitchVote implements hxbit.Serializable {
         var tf: Text;
         if (this.longVoteLabels) {
             for (v in this.votes) {
-                tf = new Text(null, null, null, null, null, null);
+                tf = new Text(null, null, null, (null : Null<Float>), null, null);
                 tf.set_text(v.cmdId);
                 if (longestWidth < tf.get_textWidth()) {
                     longestWidth = tf.get_textWidth();
@@ -3707,15 +3707,15 @@ class TwitchVote implements hxbit.Serializable {
                 if (this.longVoteLabels) {
                     vw.set_isVertical(false);
                     vw.set_horizontalSpacing(Std.int(this.get_pixelScale() * 4.0));
-                    tf1 = new Text(vw, null, null, null, null, null);
+                    tf1 = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf1);
                     tf1.set_textColor(16777215);
                     tf1.set_text(v.cmdId);
                     vw.getProperties(tf1).minWidth = longestWidth;
-                    tf = new Text(vw, null, null, null, null, null);
+                    tf = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf);
                     tf.set_text("{=>@MI}");
-                    tf = new Text(vw, null, null, null, null, null);
+                    tf = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf);
                     tf.set_textColor((this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int)));
                     var vLabel: String = v.label;
@@ -3728,7 +3728,7 @@ class TwitchVote implements hxbit.Serializable {
                     }
                     tf.set_text(vLabel + pctStr);
                 } else {
-                    tf1 = new Text(vw, null, null, null, null, null);
+                    tf1 = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf1);
                     tf1.set_textColor((this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int)));
                     var vLabel2: String = v.label;
@@ -3740,13 +3740,13 @@ class TwitchVote implements hxbit.Serializable {
                         pctStr2 = "";
                     }
                     tf1.set_text(vLabel2 + pctStr2);
-                    tf = new Text(vw, null, null, null, null, null);
+                    tf = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf);
                     tf.set_text(v.cmdId);
                     tf.set_textColor(16777215);
                 }
             } else {
-                tf1 = new Text(vw, null, null, null, null, null);
+                tf1 = new Text(vw, null, null, (null : Null<Float>), null, null);
                 this.voteTexts.push(tf1);
                 var vCmdId: String = v.cmdId;
                 var pctStr3: String;
@@ -3786,7 +3786,7 @@ class TwitchVote implements hxbit.Serializable {
         }
         this.timeFlow.removeChildren();
         this.timeFlow.set_horizontalAlign(h2d.FlowAlign.Right);
-        this.timeText = new Text(this.timeFlow, null, null, null, null, null);
+        this.timeText = new Text(this.timeFlow, null, null, (null : Null<Float>), null, null);
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(159383552);
         var var15: Float = (get2 == null ? 0.0 : get2.frames);
         if (var15 / this.cd.baseFps > 600.0) {
@@ -5101,7 +5101,6 @@ class Weapon {
     public var critFeedback: Bool;
 
     public function new(owner: en.Hero, i: tool.InventItem) {
-        var a: tool.Area = cast null;
         this.critFeedback = false;
         this.owner = owner;
         this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
@@ -5109,8 +5108,7 @@ class Weapon {
         var var14: String;
         if (i._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var iKind: tool.InventItemKind = i.kind;
-            switch (iKind) {
+            switch (i.kind) {
                 case Weapon(enumParam147):
                     var14 = enumParam147;
                 case Active(enumParam148):
@@ -5149,10 +5147,11 @@ class Weapon {
         this.requireRelease = false;
         this.skills = ([] : Array<tool.Weapon.WeaponSkill>);
         var idx: Int = 0;
-        for (cinf in this.wInfos.strikeChain) {
-            var iKind2: tool.InventItemKind;
-            iKind2 = i.kind;
-            switch (iKind2) {
+        var strikeChain = this.wInfos.strikeChain;
+        var cinfIdx: Int = 0;
+        while (strikeChain.length > cinfIdx) {
+            var cinf = strikeChain[cinfIdx++];
+            switch (i.kind) {
                 case Weapon(enumParam159):
                     var14 = enumParam159;
                 case Active(enumParam160):
@@ -5180,59 +5179,36 @@ class Weapon {
                 case BossRushStatueUnlock(enumParam170):
                     var14 = enumParam170;
             }
-            var var87: String;
-            var87 = "w_" + var14 + "_";
-            var var89: String;
-            var89 = Std.string(idx);
-            var var90: String;
-            var90 = var87 + var89;
+            var num: Int = idx;
             var s: tool.Weapon.WeaponSkill;
-            s = new tool.Weapon.WeaponSkill(this, var90, owner, this._executeImpl);
+            s = new tool.Weapon.WeaponSkill(this, ("w_" + var14 + "_" + num), owner, this._executeImpl);
             s.useWeaponSkillInfos(cinf);
             var var33: __ClosureCtx_21758;
             var33 = __ClosureCtx_21758.Ctx(this.dynOnAttackAnim, s, cinf);
-            var var32: (Void -> Void);
-            var32 = () -> (switch (var33) { case __ClosureCtx_21758.Ctx(__param, _, _): __param; })((switch (var33) { case __ClosureCtx_21758.Ctx(_, __param, _): __param; }), (switch (var33) { case __ClosureCtx_21758.Ctx(_, _, __param): __param; }));
-            s.dynOnAttackAnim = var32;
+            s.dynOnAttackAnim = (() -> (switch (var33) { case __ClosureCtx_21758.Ctx(__param, _, _): __param; })((switch (var33) { case __ClosureCtx_21758.Ctx(_, __param, _): __param; }), (switch (var33) { case __ClosureCtx_21758.Ctx(_, _, __param): __param; })));
             var var91: __ClosureCtx_21758;
             var91 = __ClosureCtx_21758.Ctx(this.dynOnFxFrame, s, cinf);
-            var var92: (Void -> Void);
-            var92 = () -> (switch (var91) { case __ClosureCtx_21758.Ctx(__param, _, _): __param; })((switch (var91) { case __ClosureCtx_21758.Ctx(_, __param, _): __param; }), (switch (var91) { case __ClosureCtx_21758.Ctx(_, _, __param): __param; }));
-            s.dynOnFxFrame = var92;
+            s.dynOnFxFrame = (() -> (switch (var91) { case __ClosureCtx_21758.Ctx(__param, _, _): __param; })((switch (var91) { case __ClosureCtx_21758.Ctx(_, __param, _): __param; }), (switch (var91) { case __ClosureCtx_21758.Ctx(_, _, __param): __param; })));
             var var36: __ClosureCtx_21762;
             var36 = __ClosureCtx_21762.Ctx(this.dynOnInterrupt, s);
-            var var93: ((Float) -> Void);
-            var93 = (s) -> (switch (var36) { case __ClosureCtx_21762.Ctx(__param, _): __param; })((switch (var36) { case __ClosureCtx_21762.Ctx(_, __param): __param; }), s);
-            s.dynOnInterrupt = var93;
+            s.dynOnInterrupt = ((s) -> (switch (var36) { case __ClosureCtx_21762.Ctx(__param, _): __param; })((switch (var36) { case __ClosureCtx_21762.Ctx(_, __param): __param; }), s));
             this.skills.push(s);
             this.initSkill(idx, cinf, s);
             idx++;
         }
         this.set_cycle(0);
         this.areas = ([] : Array<tool.Area>);
-        var skillsLength: Int = this.skills.length;
-        for (i1 in 0...skillsLength) {
-            var wInfosStrikeChain: Array<Dynamic>;
-            wInfosStrikeChain = this.wInfos.strikeChain;
-            var var26: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-            if ((i1 : UInt) >= (wInfosStrikeChain.length : UInt)) {
-                var cInfos: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-                cInfos = null;
-                var26 = cInfos;
-            } else {
-                var cInfos1: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-                cInfos1 = wInfosStrikeChain[i1];
-                var26 = cInfos1;
-            }
+        var a: tool.Area;
+        for (i1 in 0...this.skills.length) {
+            var wInfosStrikeChain = this.wInfos.strikeChain;
+            var var26: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = wInfosStrikeChain[i1];
             if (var26.area.width <= 0.0) {
                 continue;
             }
-            var areaShape: Int;
-            areaShape = var26.area.shape;
-            switch (areaShape) {
-                case 0:
+            switch ((var26.area.shape : SwitchCases.ScarfBlendModeCase)) {
+                case Case0:
                     a = new tool.Area(0.5 * var26.area.width * 24.0, null);
-                case 1:
+                case Case1:
                     a = new tool.Area(var26.area.width * 24.0, var26.area.height * 24.0);
             }
             a.setRelativePos(owner, a.widPx * 0.5 + var26.area.offsetCaseX * 24.0, var26.area.offsetCaseY * 24.0);
@@ -11720,17 +11696,17 @@ class ScarfSegment {
         this.parent = p;
         this.depth = depth;
         if (this.infos.extraSprLength != null) {
-            var infosExtraSprLength: Null<Int> = this.infos.extraSprLength;
-            this.extraSprLength = cast(infosExtraSprLength, Int);
+            this.extraSprLength = cast(this.infos.extraSprLength, Int);
         }
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var managerSbBack: HSpriteBatch = this.manager.sbBack;
         var infosSprId: String = this.infos.sprId;
-        if (infosSprId == null || 0 < 0 || !assetsGameElements.groups.exists(infosSprId) || (assetsGameElements.groups.get(infosSprId) : LibGroup).frames.length <= 0) {
+        var rnd: Int->Int = null;
+        var frame0: Int = 0;
+        if (infosSprId == null || frame0 < 0 || !assetsGameElements.groups.exists(infosSprId) || (assetsGameElements.groups.get(infosSprId) : LibGroup).frames.length <= frame0) {
             throw "Unknown group " + infosSprId;
         }
-        var var66: LibGroup = (infosSprId == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(infosSprId));
-        var var72: Null<Int> = (null == null ? Std.random : null)(var66.frames.length);
+        var var72: Null<Int> = (rnd == null ? Std.random : rnd)(((infosSprId == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(infosSprId))).frames.length);
         if (var72 == null) {
             var72 = 0;
         }
@@ -11755,14 +11731,15 @@ class ScarfSegment {
         if (this.infos.color != null) {
             var spr3: HSpriteBE = this.spr;
             var infosColor: Int = cast(this.infos.color, Int);
-            var var38: Float = 16777215 >>> 16;
-            var var39: Float = var38 + ((infosColor >>> 16) - var38) * 1.0;
+            var ratio: Float = 1.0;
+            var var38: Float = cast(16777215, UInt) >>> 16;
+            var var39: Float = var38 + (((infosColor >>> 16 : UInt) : Float) - var38) * ratio;
             spr3.r = Std.int((var39 > 0.0 ? var39 + 0.5 : (var39 < 0.0 ? var39 - 0.5 : 0.0))) / 255.0;
-            var var118: Float = 16777215 >>> 8 & 255;
-            var var125: Float = var118 + ((infosColor >>> 8 & 255) - var118) * 1.0;
+            var var118: Float = ((cast(16777215, Int) >>> 8 & 255) : UInt);
+            var var125: Float = var118 + ((((infosColor >>> 8 & 255) : UInt) : Float) - var118) * ratio;
             spr3.g = Std.int((var125 > 0.0 ? var125 + 0.5 : (var125 < 0.0 ? var125 - 0.5 : 0.0))) / 255.0;
-            var var137: Float = 16777215 & 255;
-            var var142: Float = var137 + ((infosColor & 255) - var137) * 1.0;
+            var var137: Float = ((cast(16777215, Int) & 255) : UInt);
+            var var142: Float = var137 + ((((infosColor & 255) : UInt) : Float) - var137) * ratio;
             spr3.b = Std.int((var142 > 0.0 ? var142 + 0.5 : (var142 < 0.0 ? var142 - 0.5 : 0.0))) / 255.0;
         }
         this.endX = 0.0;

@@ -1692,172 +1692,114 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         tmpPoint.x = pt.x;
         tmpPoint.y = pt.y;
         var tmpPointX: Float = tmpPoint.x;
-        var var18: Float;
-        var var19: Float;
-        var var21: h2d.col.IPoint;
+        var pivotX: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
-            var sprFrameData: FrameData = spr.frameData;
-            spr.rawTile.setPosition(sprFrameData.x, sprFrameData.y);
-            spr.rawTile.setSize(sprFrameData.wid, sprFrameData.hei);
-            var realX2: Float = sprFrameData.realX;
-            var18 = sprFrameData.realY;
-            var19 = sprFrameData.realWid;
-            var realHei2: Float = sprFrameData.realHei;
-            var21 = new h2d.col.IPoint();
-            if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
-                var21.x = -Std.int(spr.pivot.coordX + realX2);
-                var21.y = -Std.int(spr.pivot.coordY + var18);
-            } else {
-                if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
-                    var21.x = -Std.int(var19 * spr.pivot.centerFactorX + realX2);
-                    var21.y = -Std.int(realHei2 * spr.pivot.centerFactorY + var18);
-                }
+            var frameDataX: FrameData = spr.frameData;
+            spr.rawTile.setPosition(frameDataX.x, frameDataX.y);
+            spr.rawTile.setSize(frameDataX.wid, frameDataX.hei);
+            var realX: Float = frameDataX.realX;
+            var realY: Float = frameDataX.realY;
+            var realWid: Float = frameDataX.realWid;
+            var realHei: Float = frameDataX.realHei;
+            pivotX = new h2d.col.IPoint();
+            if (spr.pivot.isUsingCoord()) {
+                pivotX.x = -Std.int(spr.pivot.coordX + realX);
+                pivotX.y = -Std.int(spr.pivot.coordY + realY);
+            } else if (spr.pivot.isUsingFactor()) {
+                pivotX.x = -Std.int(realWid * spr.pivot.centerFactorX + realX);
+                pivotX.y = -Std.int(realHei * spr.pivot.centerFactorY + realY);
             }
         } else {
-            var rawTileWidth: Float = spr.rawTile.width;
-            var18 = spr.rawTile.height;
-            var21 = new h2d.col.IPoint();
-            if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
-                var21.x = -Std.int(spr.pivot.coordX);
-                var21.y = -Std.int(spr.pivot.coordY);
-            } else {
-                if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
-                    var21.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
-                    var21.y = -Std.int(var18 * spr.pivot.centerFactorY);
-                }
+            var tileWid: Float = spr.rawTile.width;
+            var tileHei: Float = spr.rawTile.height;
+            pivotX = new h2d.col.IPoint();
+            if (spr.pivot.isUsingCoord()) {
+                pivotX.x = -Std.int(spr.pivot.coordX);
+                pivotX.y = -Std.int(spr.pivot.coordY);
+            } else if (spr.pivot.isUsingFactor()) {
+                pivotX.x = -Std.int(tileWid * spr.pivot.centerFactorX);
+                pivotX.y = -Std.int(tileHei * spr.pivot.centerFactorY);
             }
         }
-        spr.rawTile.dx = var21.x;
-        spr.rawTile.dy = var21.y;
+        spr.rawTile.dx = pivotX.x;
+        spr.rawTile.dy = pivotX.y;
         tmpPoint.x = tmpPointX + spr.rawTile.dx;
         var tmpPointY: Float = tmpPoint.y;
-        var var144: h2d.col.IPoint;
+        var pivotY: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
-            var sprFrameData2: FrameData = spr.frameData;
-            spr.rawTile.setPosition(sprFrameData2.x, sprFrameData2.y);
-            spr.rawTile.setSize(sprFrameData2.wid, sprFrameData2.hei);
-            var18 = sprFrameData2.realX;
-            var19 = sprFrameData2.realY;
-            var realWid2: Float = sprFrameData2.realWid;
-            var realHei3: Float = sprFrameData2.realHei;
-            var144 = new h2d.col.IPoint();
-            if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
-                var144.x = -Std.int(spr.pivot.coordX + var18);
-                var144.y = -Std.int(spr.pivot.coordY + var19);
-            } else {
-                if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
-                    var144.x = -Std.int(realWid2 * spr.pivot.centerFactorX + var18);
-                    var144.y = -Std.int(realHei3 * spr.pivot.centerFactorY + var19);
-                }
+            var frameDataY: FrameData = spr.frameData;
+            spr.rawTile.setPosition(frameDataY.x, frameDataY.y);
+            spr.rawTile.setSize(frameDataY.wid, frameDataY.hei);
+            var realX: Float = frameDataY.realX;
+            var realY: Float = frameDataY.realY;
+            var realWid: Float = frameDataY.realWid;
+            var realHei: Float = frameDataY.realHei;
+            pivotY = new h2d.col.IPoint();
+            if (spr.pivot.isUsingCoord()) {
+                pivotY.x = -Std.int(spr.pivot.coordX + realX);
+                pivotY.y = -Std.int(spr.pivot.coordY + realY);
+            } else if (spr.pivot.isUsingFactor()) {
+                pivotY.x = -Std.int(realWid * spr.pivot.centerFactorX + realX);
+                pivotY.y = -Std.int(realHei * spr.pivot.centerFactorY + realY);
             }
         } else {
-            var18 = spr.rawTile.width;
-            var19 = spr.rawTile.height;
-            var144 = new h2d.col.IPoint();
-            if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
-                var144.x = -Std.int(spr.pivot.coordX);
-                var144.y = -Std.int(spr.pivot.coordY);
-            } else {
-                if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
-                    var144.x = -Std.int(var18 * spr.pivot.centerFactorX);
-                    var144.y = -Std.int(var19 * spr.pivot.centerFactorY);
-                }
+            var tileWid: Float = spr.rawTile.width;
+            var tileHei: Float = spr.rawTile.height;
+            pivotY = new h2d.col.IPoint();
+            if (spr.pivot.isUsingCoord()) {
+                pivotY.x = -Std.int(spr.pivot.coordX);
+                pivotY.y = -Std.int(spr.pivot.coordY);
+            } else if (spr.pivot.isUsingFactor()) {
+                pivotY.x = -Std.int(tileWid * spr.pivot.centerFactorX);
+                pivotY.y = -Std.int(tileHei * spr.pivot.centerFactorY);
             }
         }
-        spr.rawTile.dx = var144.x;
-        spr.rawTile.dy = var144.y;
+        spr.rawTile.dx = pivotY.x;
+        spr.rawTile.dy = pivotY.y;
         tmpPoint.y = tmpPointY + spr.rawTile.dy;
         pt = spr.localToGlobal(tmpPoint);
         pt = this._level.scroller.globalToLocal(pt);
-        var i: Int = 0;
-        var a: Float;
         var p: HParticle;
-        while (i < nparts) {
-            i++;
-            var18 = Math.random();
-            var18 *= 3.14;
-            a = var18 * (Std.random(2) * 2 - 1);
+        for (i in 0...nparts) {
+            var a: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var particlePool2: ParticlePool = this.particlePool;
-            var sbFxAdd2: h2d.SpriteBatch = this.sbFxAdd;
-            var var42: Array<Dynamic> = assetsFxTile._fxCircleWhite;
-            var var43: Array<Dynamic> = assetsFxTile._fxCircleWhite;
-            var random2: Int = Std.random(assetsFxTile._fxCircleWhite.length);
-            p = particlePool2.alloc(sbFxAdd2, var42[random2], pt.x, pt.y, false, null, null);
-            var var223: Float = 16777215 >>> 16;
-            var var229: Float = ((16753408 >>> 16) - var223) * 1.0;
-            var var230: Float = var223 + var229;
-            p.r = Std.int((var223 + var229 > 0.0 ? var230 + 0.5 : (var230 < 0.0 ? var230 - 0.5 : 0.0))) / 255.0;
-            var var245: Float = 16777215 >>> 8 & 255;
-            var var254: Float = var245 + ((16753408 >>> 8 & 255) - var245) * 1.0;
-            p.g = Std.int((var254 > 0.0 ? var254 + 0.5 : (var254 < 0.0 ? var254 - 0.5 : 0.0))) / 255.0;
-            var var266: Float = 16777215 & 255;
-            var var271: Float = ((16753408 & 255) - var266) * 1.0;
-            var var272: Float = var266 + var271;
-            p.b = Std.int((var266 + var271 > 0.0 ? var272 + 0.5 : (var272 < 0.0 ? var272 - 0.5 : 0.0))) / 255.0;
-            var19 = 5.0 + Math.random() * 7.0;
-            var var284: Float = Math.cos(a);
-            p.dx = var284 * var19;
-            var var286: Float = Math.sin(a);
-            p.dy = var286 * var19;
+            p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile._fxCircleWhite[Std.random(assetsFxTile._fxCircleWhite.length)], pt.x, pt.y, (null : { var __alloc: Int; }), null);
+            p.colorize(16753408);
+            var value1: Float = 5.0 + Math.random() * 7.0;
+            p.dx = Math.cos(a) * value1;
+            p.dy = Math.sin(a) * value1;
             p.setFadeS(0.5 + Math.random() * 0.30000000000000004, 0.0, 0.3);
             p.rotation = a;
             p.set_lifeS(0.2 + Math.random() * 0.6000000000000001);
-            var19 = 0.87 + Math.random() * 0.06000000000000005;
-            p.frictY = var19;
-            p.frictX = var19;
-            var19 = 0.2 + Math.random() * 0.2;
-            p.setScale(var19);
+            var value2: Float = 0.87 + Math.random() * 0.06000000000000005;
+            p.frictY = value2;
+            p.frictX = value2;
+            var value3: Float = 0.2 + Math.random() * 0.2;
+            p.setScale(value3);
             p.gx = 0.02 + Math.random() * 0.039999999999999994;
-            var19 = 0.08 + Math.random() * 0.06999999999999999;
-            p.gy = var19;
+            var value4: Float = 0.08 + Math.random() * 0.06999999999999999;
+            p.gy = value4;
         }
-        i = 0;
-        while (i < nparts) {
-            i++;
-            var18 = Math.random();
-            var18 *= 3.14;
-            a = var18 * (Std.random(2) * 2 - 1);
+        for (i in 0...nparts) {
+            var a: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-            var particlePool3: ParticlePool = this.particlePool;
-            var sbFxAdd3: h2d.SpriteBatch = this.sbFxAdd;
-            p = particlePool3.alloc(sbFxAdd3, assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], pt.x, pt.y, false, null, null);
-            var var336: Float = 16777215 >>> 16;
-            var var342: Float = ((16753408 >>> 16) - var336) * 1.0;
-            var var343: Float = var336 + var342;
-            p.r = Std.int((var336 + var342 > 0.0 ? var343 + 0.5 : (var343 < 0.0 ? var343 - 0.5 : 0.0))) / 255.0;
-            var var358: Float = 16777215 >>> 8 & 255;
-            var var367: Float = var358 + ((16753408 >>> 8 & 255) - var358) * 1.0;
-            p.g = Std.int((var367 > 0.0 ? var367 + 0.5 : (var367 < 0.0 ? var367 - 0.5 : 0.0))) / 255.0;
-            var var380: Float = 16777215 & 255;
-            var var386: Float = ((16753408 & 255) - var380) * 1.0;
-            var var387: Float = var380 + var386;
-            p.b = Std.int((var380 + var386 > 0.0 ? var387 + 0.5 : (var387 < 0.0 ? var387 - 0.5 : 0.0))) / 255.0;
-            var19 = 8.0 + Math.random() * 8.0;
-            var var400: Float = Math.cos(a);
-            p.dx = var400 * var19;
-            var var402: Float = Math.sin(a);
-            p.dy = var402 * var19;
+            p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], pt.x, pt.y, (null : { var __alloc: Int; }), null);
+            p.colorize(16753408);
+            var value5: Float = 8.0 + Math.random() * 8.0;
+            p.dx = Math.cos(a) * value5;
+            p.dy = Math.sin(a) * value5;
             p.setFadeS(0.5 + Math.random() * 0.30000000000000004, 0.0, 0.2);
             p.scaleX = 1.0 + Math.random() * 0.5;
             p.rotation = a;
             p.set_lifeS(0.1 + Math.random() * 0.4);
-            var19 = 0.8 + Math.random() * 0.04999999999999993;
-            p.frictY = var19;
-            p.frictX = var19;
-            var19 = 1.0 + Math.random() * 0.8;
-            p.scaleX = var19;
+            var value6: Float = 0.8 + Math.random() * 0.04999999999999993;
+            p.frictY = value6;
+            p.frictX = value6;
+            var value7: Float = 1.0 + Math.random() * 0.8;
+            p.scaleX = value7;
         }
-        p = this.particlePool.alloc(this.sbFxAdd, this._level.fx.makeFxTile(Assets.fx.getTile("fxGlowYellow", 0, 0.5, 0.5, null), null), pt.x, pt.y, false, null, null);
-        var var443: Float = 16777215 >>> 16;
-        var var450: Float = var443 + ((16753408 >>> 16) - var443) * 1.0;
-        p.r = Std.int((var450 > 0.0 ? var450 + 0.5 : (var450 < 0.0 ? var450 - 0.5 : 0.0))) / 255.0;
-        var var465: Float = 16777215 >>> 8 & 255;
-        var var474: Float = var465 + ((16753408 >>> 8 & 255) - var465) * 1.0;
-        p.g = Std.int((var474 > 0.0 ? var474 + 0.5 : (var474 < 0.0 ? var474 - 0.5 : 0.0))) / 255.0;
-        var var487: Float = 16777215 & 255;
-        var var494: Float = var487 + ((16753408 & 255) - var487) * 1.0;
-        p.b = Std.int((var494 > 0.0 ? var494 + 0.5 : (var494 < 0.0 ? var494 - 0.5 : 0.0))) / 255.0;
+        p = this.particlePool.alloc(this.sbFxAdd, this._level.fx.makeFxTile(Assets.fx.getTile("fxGlowYellow", 0.5, 0.5), null), pt.x, pt.y, (null : { var __alloc: Int; }), null);
+        p.colorize(16753408);
         p.set_lifeS(0.2);
         p.setFadeS(glowAlpha, 0.0, 0.8);
         p.scaleX = p.scaleY = 3.0;

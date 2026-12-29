@@ -2375,26 +2375,30 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var16 = new h2d.col.IPoint();
-            if (!frontSpr2.pivot.isUndefined && !frontSpr2.pivot.usingFactor) {
+            var owner1584 = frontSpr2.pivot;
+            if (!owner1584.isUndefined && !owner1584.usingFactor) {
                 var16.x = -Std.int(frontSpr2.pivot.coordX + realX2);
                 var16.y = -Std.int(frontSpr2.pivot.coordY + realY2);
             } else {
-                if (!frontSpr2.pivot.isUndefined && frontSpr2.pivot.usingFactor) {
+                var piv1: SpritePivot = frontSpr2.pivot;
+                if (!piv1.isUndefined && piv1.usingFactor) {
                     var16.x = -Std.int(realWid2 * frontSpr2.pivot.centerFactorX + realX2);
                     var16.y = -Std.int(realHei2 * frontSpr2.pivot.centerFactorY + realY2);
                 }
             }
         } else {
-            var rawTileWidth: Float = frontSpr2.rawTile.width;
-            var rawTileHeight: Float = frontSpr2.rawTile.height;
+            var tileW2: Float = frontSpr2.rawTile.width;
+            var tileH2: Float = frontSpr2.rawTile.height;
             var16 = new h2d.col.IPoint();
-            if (!frontSpr2.pivot.isUndefined && !frontSpr2.pivot.usingFactor) {
+            var piv2: SpritePivot = frontSpr2.pivot;
+            if (!piv2.isUndefined && !piv2.usingFactor) {
                 var16.x = -Std.int(frontSpr2.pivot.coordX);
                 var16.y = -Std.int(frontSpr2.pivot.coordY);
             } else {
-                if (!frontSpr2.pivot.isUndefined && frontSpr2.pivot.usingFactor) {
-                    var16.x = -Std.int(rawTileWidth * frontSpr2.pivot.centerFactorX);
-                    var16.y = -Std.int(rawTileHeight * frontSpr2.pivot.centerFactorY);
+                var piv3: SpritePivot = frontSpr2.pivot;
+                if (!piv3.isUndefined && piv3.usingFactor) {
+                    var16.x = -Std.int(tileW2 * frontSpr2.pivot.centerFactorX);
+                    var16.y = -Std.int(tileH2 * frontSpr2.pivot.centerFactorY);
                 }
             }
         }
@@ -2412,26 +2416,30 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var195 = new h2d.col.IPoint();
-            if (!frontSpr3.pivot.isUndefined && !frontSpr3.pivot.usingFactor) {
+            var owner3458 = frontSpr3.pivot;
+            if (!owner3458.isUndefined && !owner3458.usingFactor) {
                 var195.x = -Std.int(frontSpr3.pivot.coordX + realX3);
                 var195.y = -Std.int(frontSpr3.pivot.coordY + realY3);
             } else {
-                if (!frontSpr3.pivot.isUndefined && frontSpr3.pivot.usingFactor) {
+                var piv4: SpritePivot = frontSpr3.pivot;
+                if (!piv4.isUndefined && piv4.usingFactor) {
                     var195.x = -Std.int(realWid3 * frontSpr3.pivot.centerFactorX + realX3);
                     var195.y = -Std.int(realHei3 * frontSpr3.pivot.centerFactorY + realY3);
                 }
             }
         } else {
-            var rawTileWidth2: Float = frontSpr3.rawTile.width;
-            var rawTileHeight2: Float = frontSpr3.rawTile.height;
+            var tileW3: Float = frontSpr3.rawTile.width;
+            var tileH3: Float = frontSpr3.rawTile.height;
             var195 = new h2d.col.IPoint();
-            if (!frontSpr3.pivot.isUndefined && !frontSpr3.pivot.usingFactor) {
+            var piv5: SpritePivot = frontSpr3.pivot;
+            if (!piv5.isUndefined && !piv5.usingFactor) {
                 var195.x = -Std.int(frontSpr3.pivot.coordX);
                 var195.y = -Std.int(frontSpr3.pivot.coordY);
             } else {
-                if (!frontSpr3.pivot.isUndefined && frontSpr3.pivot.usingFactor) {
-                    var195.x = -Std.int(rawTileWidth2 * frontSpr3.pivot.centerFactorX);
-                    var195.y = -Std.int(rawTileHeight2 * frontSpr3.pivot.centerFactorY);
+                var piv6: SpritePivot = frontSpr3.pivot;
+                if (!piv6.isUndefined && piv6.usingFactor) {
+                    var195.x = -Std.int(tileW3 * frontSpr3.pivot.centerFactorX);
+                    var195.y = -Std.int(tileH3 * frontSpr3.pivot.centerFactorY);
                 }
             }
         }
@@ -2444,13 +2452,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eyeSB2.posChanged = true;
         eyeSB2.y = baseY;
         for (eye in this.eyes) {
-            var var32: Entity;
-            if (this.cd.fastCheck.exists(1803550720)) {
-                var32 = null;
-            } else {
-                var32 = this.aTarget;
-            }
-            eye.target = var32;
+            eye.target = ((this.cd.fastCheck.exists(1803550720) ? null : this.aTarget));
             eye.postUpdate((this.cx + this.xr) * 24.0 + this.sprOffsetX + baseX * this.dir, (this.cy + this.yr) * 24.0 + this.sprOffsetY + baseY);
         }
         this.leftArm.update();
@@ -2458,23 +2460,16 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (arm in this.furyArms) {
             arm.update();
         }
-        var var306: Bool = !super.isReady() && !this.cd.fastCheck.exists(1803550720);
-        var socketEye2: en.mob.boss.mamaTick.TickEye = this.socketEye;
-        var var308: Entity;
-        if (var306) {
-            var308 = pr.Game.ME.hero;
-        } else {
-            var308 = this.aTarget;
-        }
-        socketEye2.target = var308;
+        this.socketEye.target = (((!super.isReady() && !this.cd.fastCheck.exists(1803550720)) ? pr.Game.ME.hero : this.aTarget));
         this.socketEye.postUpdate((this.cx + this.xr) * 24.0 + this.sprOffsetX + baseX * this.dir, (this.cy + this.yr) * 24.0 + this.sprOffsetY + baseY);
         if (super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0 && !this.cd.fastCheck.exists(1805647872) && !this.cd.fastCheck.exists(1818230784) && !this.cd._hasSetF(1807745024, 0.1 * this.cd.baseFps, false)) {
             var socketEye3: en.mob.boss.mamaTick.TickEye = this.socketEye;
             socketEye3.sprBack.visible = socketEye3.sprIris.visible = false;
             this.eyeSocketSpr.set_visible(false);
             this.blinkSocketSpr.set_visible(true);
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1818230784, (3.0 + Math.random() * 3.0) * this.cd.baseFps, false);
+            var cdA: tool.Cooldown = this.cd;
+            var cdB: tool.Cooldown = this.cd;
+            cdA._setF(1818230784, (3.0 + Math.random() * 3.0) * cdB.baseFps, false);
         }
     }
 

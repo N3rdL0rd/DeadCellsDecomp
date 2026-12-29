@@ -96,7 +96,7 @@ class Text extends h2d.HtmlText {
     public var background: HSprite;
     public var canHaveBackground: Bool;
 
-    public function new(p: h2d.Object<Dynamic>, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Null<Float> = 1.0, imageVerticalAlign: ImageVerticalAlign = ImageVerticalAlign.Bottom, customFont: { var chars: String; var font: String; } = null) {
+    public function new(p: h2d.Object<Dynamic>, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Float = 1.0, imageVerticalAlign: ImageVerticalAlign = ImageVerticalAlign.Bottom, customFont: { var chars: String; var font: String; } = null) {
         this.canHaveBackground = true;
         this.highResFont = false;
         super(null, p);
@@ -104,7 +104,7 @@ class Text extends h2d.HtmlText {
         this.maxWidthWanted = -1.0;
         this.onResize();
         this.isMedieval = cast(isMedieval, Bool);
-        this.customScale = cast(customScale, Float);
+        this.customScale = customScale;
         this.imageVerticalAlign = imageVerticalAlign;
         this.customFont = customFont;
         if (Text.COLORS == null) {
@@ -113,11 +113,9 @@ class Text extends h2d.HtmlText {
         this.onResize();
         this.loadImage = function(url: String): h2d.Tile {
         var size: Int;
-        var var9: Int;
         var imageSizes: Array<Int> = [12, 18, 27];
         var curIndex: Int = imageSizes.length - 1;
-        var imageSizesLength: Int = imageSizes.length;
-        for (i in 0...imageSizesLength) {
+        for (i in 0...imageSizes.length) {
             size = imageSizes[i];
             if (size >= this.font.size) {
                 curIndex = i;
@@ -130,27 +128,24 @@ class Text extends h2d.HtmlText {
         var shouldResize: Bool = false;
         while (true) {
             var assetsUi: SpriteLib = Assets.ui;
-            if (k != null && 0 >= 0 && assetsUi.groups.exists(k) && (assetsUi.groups.get(k) : LibGroup).frames.length > 0 || curIndex < 0) {
+            var frame: Int = cast 0;
+            if (k != null && frame >= 0 && assetsUi.groups.exists(k) && (assetsUi.groups.get(k) : LibGroup).frames.length > frame || curIndex < 0) {
                 break;
             }
             curIndex--;
-            var9 = imageSizes[curIndex];
-            curSize = var9;
-            var var65: hl.Ref<Int> = new hl.Ref(var9);
-            var var66: hl.Bytes = Native.n6267_itos(var9, var65);
-            var var67: String = url + (@:privateAccess String.__alloc__(var66, var9));
-            k = var67;
+            curSize = imageSizes[curIndex];
+            k = url + curSize;
             shouldResize = true;
         }
         var assetsUi2: SpriteLib = Assets.ui;
-        if (k == null || 0 < 0 || !assetsUi2.groups.exists(k) || (assetsUi2.groups.get(k) : LibGroup).frames.length <= 0) {
+        var frame2: Int = cast 0;
+        if (k == null || frame2 < 0 || !assetsUi2.groups.exists(k) || (assetsUi2.groups.get(k) : LibGroup).frames.length <= frame2) {
             return null;
         }
         var tile: h2d.Tile = Assets.ui.getTile(k);
         if (shouldResize) {
             var ratio: Float = targetSize / curSize;
-            var9 = tile.width;
-            var var80: Float = var9;
+            var var80: Float = tile.width;
             var newWidth: Int = Std.int(var80 * ratio);
             var newHeight: Int = Std.int(tile.height * ratio);
             tile.scaleToSize(newWidth, newHeight);

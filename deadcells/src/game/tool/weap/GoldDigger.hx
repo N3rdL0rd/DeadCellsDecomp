@@ -162,158 +162,109 @@ class GoldDigger extends tool.Cooldown.Weapon {
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         var moneyRef: Float;
-        var typeof2: Type.ValueType;
-        var var45: String;
-        var var34: Array<Float>;
-        var var72: Float;
         var var39: Float;
-        var var82: Float;
-        var var94: Float;
-        var var107: Float;
-        var var125: Float;
-        var var141: Float;
-        var var149: Float;
         var var185: Float;
-        var typeof3: Type.ValueType;
-        var var311: String;
-        var var196: Array<Float>;
-        var var209: Float;
         var var218: Float;
-        var var223: Float;
-        var var235: Float;
-        var var250: Float;
-        var var268: Float;
-        var var284: Float;
-        var var292: Float;
-        var var327: Null<Float>;
         super.hitFromWeapon(e, _cycle);
         var critMul: Float = 1.0;
         if (this.item.hasAffix("FilthyRich")) {
             var money: Int = this.owner._level.game.data.money;
             var propsCount: Null<Int> = (cast Data.affix.byId.get("FilthyRich") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.count;
+            var var22: libs.Rand = null;
+            var var58: Bool = false;
             if (propsCount == null) {
                 moneyRef = 0.0;
             } else {
-                typeof2 = Type.typeof(propsCount);
+                var typeof2: Type.ValueType = Type.typeof(propsCount);
                 switch (typeof2) {
                     case TInt, TFloat:
                         moneyRef = cast(propsCount, Float);
                     case TBool:
                         moneyRef = (cast(propsCount, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var31):
-                        if (var31 != hl.types.ArrayBase) {
-                            if (var31 != String) {
-                                moneyRef = 0.0;
-                            } else {
-                                if (propsCount == null) {
-                                    var45 = null;
-                                } else {
-                                    var45 = Std.string(propsCount);
-                                }
-                                moneyRef = cast(Std.parseInt("0x" + var45.substr(1, 999)), Int);
-                            }
-                        } else {
-                            var34 = cast cast propsCount;
+                    case TClass(Array):
+                            var var34: Array<Float> = cast cast propsCount;
                             if (var34.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var72 = var34[0];
-                                    if (null == null) {
+                                if (var58 || Cdb.NO_RANDOM) {
+                                    moneyRef = var34[0];
+                                } else {
+                                    var var72: Float = var34[0];
+                                    if (var22 == null) {
                                         var39 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var82 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var82;
-                                        var39 = 0.9 + ((Std.int(var82) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var39 = 0.9 + var22.rand() * 0.20000000000000007;
                                     }
-                                    var94 = var72 * var39;
-                                    if (Type.typeof(var34[0]) == Type.ValueType.TInt) {
-                                        var107 = Std.int((var94 > 0.0 ? var94 + 0.5 : (var94 < 0.0 ? var94 - 0.5 : 0.0)));
-                                    } else {
-                                        var107 = var94;
-                                    }
+                                    var var94: Float = var72 * var39;
+                                    var var107: Float = (Type.typeof(var34[0]) == Type.ValueType.TInt ? Std.int((var94 > 0.0 ? var94 + 0.5 : (var94 < 0.0 ? var94 - 0.5 : 0.0))) : var94);
                                     moneyRef = var107;
-                                } else {
-                                    moneyRef = var34[0];
                                 }
                             } else {
-                                if (false) {
+                                if (var58) {
                                     moneyRef = (var34[0] + var34[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
-                                        var125 = var34[0];
-                                        moneyRef = var125 + Math.random() * (var34[1] - var125);
+                                    if (var22 == null) {
+                                        var var125: Float = var34[0];
+                                        var var131: Float = var34[1];
+                                        moneyRef = var125 + Math.random() * (var131 - var125);
                                     } else {
-                                        var141 = var34[0];
-                                        var149 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var149;
-                                        moneyRef = var141 + ((Std.int(var149) & 1073741823) : Int) % 10007 / 10007.0 * (var34[1] - var141);
+                                        var var141: Float = var34[0];
+                                        moneyRef = var141 + var22.rand() * (var34[1] - var141);
                                     }
                                 }
                             }
-                        }
+                    case TClass(String):
+                                moneyRef = cast(Std.parseInt("0x" + (propsCount == null ? null : Std.string(propsCount)).substr(1, 999)), Int);
+                    case TClass(_):
+                                moneyRef = 0.0;
                     default:
                         moneyRef = 0.0;
                 }
             }
             var propsPrct: Null<Float> = (cast Data.affix.byId.get("FilthyRich") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct;
+            var var38: libs.Rand = null;
+            var var183: Bool = false;
             if (propsPrct == null) {
                 var185 = 0.0;
             } else {
-                typeof3 = Type.typeof(propsPrct);
+                var typeof3: Type.ValueType = Type.typeof(propsPrct);
                 switch (typeof3) {
                     case TInt, TFloat:
                         var185 = cast(propsPrct, Float);
                     case TBool:
                         var185 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var192):
-                        if (var192 != hl.types.ArrayBase) {
-                            if (var192 != String) {
-                                var185 = 0.0;
-                            } else {
-                                if (propsPrct == null) {
-                                    var311 = null;
-                                } else {
-                                    var311 = Std.string(propsPrct);
-                                }
-                                var185 = cast(Std.parseInt("0x" + var311.substr(1, 999)), Int);
-                            }
-                        } else {
-                            var196 = cast cast propsPrct;
+                    case TClass(Array):
+                            var var196: Array<Float> = cast cast propsPrct;
                             if (var196.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var209 = var196[0];
-                                    if (null == null) {
+                                if (var183 || Cdb.NO_RANDOM) {
+                                    var185 = var196[0];
+                                } else {
+                                    var var209: Float = var196[0];
+                                    if (var38 == null) {
                                         var218 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var223 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var223;
-                                        var218 = 0.9 + ((Std.int(var223) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                        var218 = 0.9 + var38.rand() * 0.20000000000000007;
                                     }
-                                    var235 = var209 * var218;
-                                    if (Type.typeof(var196[0]) == Type.ValueType.TInt) {
-                                        var250 = Std.int((var235 > 0.0 ? var235 + 0.5 : (var235 < 0.0 ? var235 - 0.5 : 0.0)));
-                                    } else {
-                                        var250 = var235;
-                                    }
+                                    var var235: Float = var209 * var218;
+                                    var var250: Float = (Type.typeof(var196[0]) == Type.ValueType.TInt ? Std.int((var235 > 0.0 ? var235 + 0.5 : (var235 < 0.0 ? var235 - 0.5 : 0.0))) : var235);
                                     var185 = var250;
-                                } else {
-                                    var185 = var196[0];
                                 }
                             } else {
-                                if (false) {
+                                if (var183) {
                                     var185 = (var196[0] + var196[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
-                                        var268 = var196[0];
-                                        var185 = var268 + Math.random() * (var196[1] - var268);
+                                    if (var38 == null) {
+                                        var var268: Float = var196[0];
+                                        var var274: Float = var196[1];
+                                        var185 = var268 + Math.random() * (var274 - var268);
                                     } else {
-                                        var284 = var196[0];
-                                        var292 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var292;
-                                        var185 = var284 + ((Std.int(var292) & 1073741823) : Int) % 10007 / 10007.0 * (var196[1] - var284);
+                                        var var284: Float = var196[0];
+                                        var185 = var284 + var38.rand() * (var196[1] - var284);
                                     }
                                 }
                             }
-                        }
+                    case TClass(String):
+                                var185 = cast(Std.parseInt("0x" + (propsPrct == null ? null : Std.string(propsPrct)).substr(1, 999)), Int);
+                    case TClass(_):
+                                var185 = 0.0;
                     default:
                         var185 = 0.0;
                 }
@@ -326,13 +277,7 @@ class GoldDigger extends tool.Cooldown.Weapon {
         atk.setTag(2, this.evolved);
         atk.critMul *= critMul;
         tool.atk.AttackUtils.hit(atk, e);
-        if (super.isLastCycle()) {
-            var327 = this.itemInf.props.bump;
-        } else {
-            var327 = 0.2;
-        }
-        var var339: Float = cast(var327, Float) * this.owner.dir * e.getDiminishingFactor(52, 2, 10, null);
-        e.bump(var339, 0.0, null);
+        e.bump(cast(((super.isLastCycle() ? this.itemInf.props.bump : 0.2) : Null<Float>), Float) * this.owner.dir * e.getDiminishingFactor(52, 2, 10, null), 0.0, null);
         if (atk.inflictedDmg > 0 && Std.is(e, en.Mob) && !(cast e : en.Mob).isTrashMob()) {
             var var352: Float = 1.0 + Math.random() * cast(this.itemInf.props.prct, Float);
             this.dropGold(Std.int(cast(this.itemInf.props.count, Int) * var352), Std.int(cast(this.itemInf.props.size, Float) * var352), e);

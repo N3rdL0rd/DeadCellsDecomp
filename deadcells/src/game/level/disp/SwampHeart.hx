@@ -605,17 +605,17 @@ class SwampHeart extends BiomeDisp {
     public override function updateBiomeFx(): Void {
         super.updateBiomeFx();
         var cd2: Cooldown = this.cd;
-        var var75: Float = (0.5 + Math.random() * 0.4) * this.cd.baseFps;
         var var11: Bool;
+        var cd90: Cooldown = this.cd;
+        var var90: Float = (0.5 + Math.random() * 0.4) * cd90.baseFps;
         if (cd2.fastCheck.exists(683671552)) {
             var11 = true;
         } else {
-            cd2._setCd(683671552, var75, false, null);
+            cd2._setCd(683671552, var90, false, null);
             var11 = false;
         }
         if (!var11) {
-            var var111: Int = this.swampSeq + 1;
-            this.swampSeq = var111;
+            var var111: Int = ++this.swampSeq;
             var z: Float = (var111 % 2 == 0 ? 0.3 + Math.random() * 0.2 : 0.1 + Math.random() * 0.1);
             var levelFx: Fx = this.level.fx;
             var var26: Null<Float> = cast 24;
@@ -656,55 +656,32 @@ class SwampHeart extends BiomeDisp {
             cd3._setCd(687865856, var218, false, null);
             var54 = false;
         }
-        var i: Int;
         if (!var54) {
-            i = 0;
+            var i: Int = 0;
             while (i < 10) {
                 i++;
                 var levelViewport2: Viewport;
                 levelViewport2 = this.level.viewport;
-                var wid2: Int;
-                wid2 = levelViewport2.wid;
                 var var276: Float;
                 var276 = levelViewport2.realX - levelViewport2.wid * 0.5 - 300.0;
                 var levelViewport3: Viewport;
                 levelViewport3 = this.level.viewport;
-                var realX2: Float;
-                realX2 = levelViewport3.realX;
-                var wid3: Int;
-                wid3 = levelViewport3.wid;
-                var wid4: Float;
-                wid4 = levelViewport3.wid;
-                var var289: Float;
-                var289 = Math.random() * (realX2 + wid4 * 0.5 + 300.0 - var276);
-                var x: Float;
-                x = var276 + var289;
-                var levelScroller: LightedLayers;
-                levelScroller = this.level.scroller;
-                var reflectFarY2: Float;
-                reflectFarY2 = levelScroller.reflectFarY;
+                var hiX: Float = levelViewport3.realX + levelViewport3.wid * 0.5 + 300.0;
+                var x: Float = var276 + Math.random() * (hiX - var276);
                 var var293: Float;
-                var293 = levelScroller.reflectFarY - 24.0;
-                var levelScroller2: LightedLayers;
-                levelScroller2 = this.level.scroller;
-                var reflectNearY2: Float;
-                reflectNearY2 = levelScroller2.reflectNearY;
+                var293 = this.level.scroller.reflectFarY - 24.0;
                 var var298: Float;
-                var298 = levelScroller2.reflectNearY - 10.0;
+                var298 = this.level.scroller.reflectNearY - 10.0;
                 var var301: Float;
                 var301 = Math.random() * (var298 - var293);
                 var y: Float;
                 y = var293 + var301;
                 var levelViewport4: Viewport;
                 levelViewport4 = this.level.viewport;
-                var x2: Float;
-                x2 = levelViewport4.x;
                 var var305: Float;
                 var305 = x - levelViewport4.x;
                 var var307: Float;
                 var307 = (var305 < 0.0 ? -var305 : var305);
-                var wid5: Int;
-                wid5 = levelViewport4.wid;
                 var var58: Bool;
                 if ((levelViewport4.wid >> 1) + 240 >= var307) {
                     var var314: Float;
@@ -735,6 +712,7 @@ class SwampHeart extends BiomeDisp {
             var61 = false;
         }
         if (var61) {
+            var k: Int = 0;
             var var397: Float = this.level.viewport.wid / 24.0;
             var var404: Int;
             if (var397 > 0.0) {
@@ -750,34 +728,24 @@ class SwampHeart extends BiomeDisp {
                     var404 = 0;
                 }
             }
-            for (i in 0...var404) {
+            while (k < var404) {
+                var i: Int = k;
+                k++;
                 var levelViewport6: Viewport;
                 levelViewport6 = this.level.viewport;
-                var wid6: Int;
-                wid6 = levelViewport6.wid;
                 var cx: Int;
                 cx = Std.int((levelViewport6.realX - levelViewport6.wid * 0.5) / 24.0) + i;
-                var levelScroller3: LightedLayers;
-                levelScroller3 = this.level.scroller;
-                var reflectFarY3: Float;
-                reflectFarY3 = levelScroller3.reflectFarY;
                 var cy: Int;
-                cy = Std.int(levelScroller3.reflectFarY / 24.0) - 1;
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
+                cy = Std.int(this.level.scroller.reflectFarY / 24.0) - 1;
                 var var461: Bool;
-                if (!(lmap2.hasCollEq(cx, cy, 225, 1))) {
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    var461 = !(lmap3.hasCollEq(cx - 1, cy, 225, 1));
+                if (!(this.lmap.hasCollEq(cx, cy, 225, 1))) {
+                    var461 = !(this.lmap.hasCollEq(cx - 1, cy, 225, 1));
                 } else {
                     var461 = false;
                 }
                 var var481: Bool;
                 if (var461) {
-                    var lmap4: LevelMap;
-                    lmap4 = this.lmap;
-                    var481 = !(lmap4.hasCollEq(cx + 1, cy, 225, 1));
+                    var481 = !(this.lmap.hasCollEq(cx + 1, cy, 225, 1));
                 } else {
                     var481 = false;
                 }

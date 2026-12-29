@@ -660,12 +660,10 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function addCrow(col: Int, x: Float, y: Float, dir: Int, vy: Float, z: Float, progressive: Bool): Void {
-        var __dcNs: Null<Bool> = null;
-        var var10: hl.Bytes = new hl.Bytes(8);
-        var10.setF64(0 << 3, (progressive ? 0.35 : 1.0));
-        var spdMul: Array<Float> = cast hl.types.ArrayBase.allocF64(var10, 1);
+        var spdMul: Float = (progressive ? 0.35 : 1.0);
         var spd: Float = 0.5 + 0.5 * (1.0 - z);
         var crowWrapper2: h2d.Object<Dynamic> = this.crowWrapper;
+        var __dcNs: Null<Bool> = null;
         var e: HSprite = new HSprite(Assets.gameElements, "critterCrowFly", 0, null);
         if (crowWrapper2 != null) {
             crowWrapper2.addChild(e);
@@ -680,9 +678,9 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         }
         e.get_anim().play("critterCrowFly", 99999, null);
         var anim: AnimManager = e.get_anim();
-        var var60: Float = 0.35 + Math.random() * 0.15000000000000002;
+        var animSpeed: Float = 0.35 + Math.random() * 0.15000000000000002;
         if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = var60;
+            anim.stack[anim.stack.length - 1].speed = animSpeed;
         }
         e.get_anim().unsync();
         var ePivot2: SpritePivot = e.pivot;
@@ -712,72 +710,61 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         e.x = x;
         e.posChanged = true;
         e.y = y;
-        var var127: Float = Math.random() * 2.0;
-        var dx: Float = dir * (5.0 + var127) * spd;
+        var dx: Float = dir * (5.0 + (Math.random() * 2.0)) * spd;
         var dy: Float = -(dx < 0.0 ? -dx : dx) * vy * (0.9 + Math.random() * 0.20000000000000007) * spd;
         super.createChildProcess(function(e_p: Process): Void {
 
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
         var var25: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
         var var33: Bool;
         var var2: HSprite = e;
-        var alpha2: Float = var2.alpha;
-        var var36: Float = (1.0 - e.alpha) * 0.04;
-        var2.alpha = alpha2 + var36 * this.tmod;
+        var2.alpha = var2.alpha + ((1.0 - e.alpha) * 0.04) * this.tmod;
         var var40: HSprite = e;
-        var var57: Float = var40.x + spdMul[0] * dx * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
+        var moved2568: Float = (var40.x + spdMul * dx * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod);
         var40.posChanged = true;
-        var40.x = var57;
+        var40.x = moved2568;
         var var58: HSprite = e;
-        var var82: Float = var58.y + spdMul[0] * dy * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
+        var moved2735: Float = (var58.y + spdMul * dy * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod);
         var58.posChanged = true;
-        var58.y = var82;
+        var58.y = moved2735;
         var var84: HSprite = e;
-        var var96: Float = var84.y + 0.5 * Math.cos(this.ftime * 0.2) * this.tmod;
+        var moved2902: Float = (var84.y + 0.5 * Math.cos(this.ftime * 0.2) * this.tmod);
         var84.posChanged = true;
-        var84.y = var96;
-        var var98: Array<Float> = spdMul;
-        var var104: Float = var98[0];
-        var var106: Float = spdMul[0];
-        var var112: ClassicTitleScreenBg = this;
-        var98[0] = var104 + (1.0 - var106) * 0.025 * var112.tmod;
-        var x2: Float = e.x;
-        if (!(-20.0 >= x2)) {
+        var84.y = moved2902;
+                spdMul += (1.0 - spdMul) * 0.025 * this.tmod;
+        if (!(-20.0 >= e.x)) {
             var x3: Float = e.x;
             var bg2: HSprite = this.bg;
             if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
-                frameData2 = bg2.frameData;
+                var frameData2: FrameData = bg2.frameData;
                 bg2.rawTile.setPosition(frameData2.x, frameData2.y);
                 bg2.rawTile.setSize(frameData2.wid, frameData2.hei);
-                realX2 = frameData2.realX;
-                realY2 = frameData2.realY;
-                realWid2 = frameData2.realWid;
-                realHei2 = frameData2.realHei;
+                var realX2: Float = frameData2.realX;
+                var realY2: Float = frameData2.realY;
+                var realWid2: Float = frameData2.realWid;
+                var realHei2: Float = frameData2.realHei;
                 var25 = new h2d.col.IPoint();
-                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                var owner3817 = bg2.pivot;
+                if (!owner3817.isUndefined && !owner3817.usingFactor) {
                     var25.x = -Std.int(bg2.pivot.coordX + realX2);
                     var25.y = -Std.int(bg2.pivot.coordY + realY2);
                 } else {
-                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                    var owner4142 = bg2.pivot;
+                    if (!owner4142.isUndefined && owner4142.usingFactor) {
                         var25.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                         var25.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
-                rawTileWidth = bg2.rawTile.width;
-                rawTileHeight = bg2.rawTile.height;
+                var rawTileWidth: Float = bg2.rawTile.width;
+                var rawTileHeight: Float = bg2.rawTile.height;
                 var25 = new h2d.col.IPoint();
-                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                var owner4720 = bg2.pivot;
+                if (!owner4720.isUndefined && !owner4720.usingFactor) {
                     var25.x = -Std.int(bg2.pivot.coordX);
                     var25.y = -Std.int(bg2.pivot.coordY);
                 } else {
-                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                    var pv1 = bg2.pivot;
+                    if (!pv1.isUndefined && pv1.usingFactor) {
                         var25.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                         var25.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                     }
@@ -1073,9 +1060,10 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function dustFx(): Void {
-        var i: Int = 0;
-        while (i < 3) {
-            i++;
+        {
+            var i: Int = 0;
+            while (i < 3) {
+                i++;
             var z: Float = Math.random() * 0.9;
             var iz: Float = 1.0 - z;
             var bg2: HSprite = this.bg;
@@ -1089,11 +1077,13 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                 var realWid2: Float = frameData2.realWid;
                 var realHei2: Float = frameData2.realHei;
                 var18 = new h2d.col.IPoint();
-                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                var owner741 = bg2.pivot;
+                if (!owner741.isUndefined && !owner741.usingFactor) {
                     var18.x = -Std.int(bg2.pivot.coordX + realX2);
                     var18.y = -Std.int(bg2.pivot.coordY + realY2);
                 } else {
-                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                    var owner1060 = bg2.pivot;
+                    if (!owner1060.isUndefined && owner1060.usingFactor) {
                         var18.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                         var18.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                     }
@@ -1102,21 +1092,20 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileWidth: Float = bg2.rawTile.width;
                 var rawTileHeight: Float = bg2.rawTile.height;
                 var18 = new h2d.col.IPoint();
-                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                var pv1 = bg2.pivot;
+                if (!pv1.isUndefined && !pv1.usingFactor) {
                     var18.x = -Std.int(bg2.pivot.coordX);
                     var18.y = -Std.int(bg2.pivot.coordY);
                 } else {
-                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                    var pv2 = bg2.pivot;
+                    if (!pv2.isUndefined && pv2.usingFactor) {
                         var18.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                         var18.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                     }
                 }
             }
-            var rawTile2: h2d.Tile = bg2.rawTile;
             bg2.rawTile.dx = var18.x;
-            var rawTile3: h2d.Tile = bg2.rawTile;
             bg2.rawTile.dy = var18.y;
-            var rawTile4: h2d.Tile = bg2.rawTile;
             var rawTileWidth2: Float = bg2.rawTile.width;
             var var119: Float = Math.random() * rawTileWidth2;
             var bg3: HSprite = this.bg;
@@ -1130,11 +1119,13 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                 var realWid3: Float = frameData3.realWid;
                 var realHei3: Float = frameData3.realHei;
                 var139 = new h2d.col.IPoint();
-                if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+                var owner2875 = bg3.pivot;
+                if (!owner2875.isUndefined && !owner2875.usingFactor) {
                     var139.x = -Std.int(bg3.pivot.coordX + realX3);
                     var139.y = -Std.int(bg3.pivot.coordY + realY3);
                 } else {
-                    if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                    var owner3293 = bg3.pivot;
+                    if (!owner3293.isUndefined && owner3293.usingFactor) {
                         var139.x = -Std.int(realWid3 * bg3.pivot.centerFactorX + realX3);
                         var139.y = -Std.int(realHei3 * bg3.pivot.centerFactorY + realY3);
                     }
@@ -1143,35 +1134,24 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileWidth3: Float = bg3.rawTile.width;
                 var rawTileHeight2: Float = bg3.rawTile.height;
                 var139 = new h2d.col.IPoint();
-                if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+                var pv3 = bg3.pivot;
+                if (!pv3.isUndefined && !pv3.usingFactor) {
                     var139.x = -Std.int(bg3.pivot.coordX);
                     var139.y = -Std.int(bg3.pivot.coordY);
                 } else {
-                    if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                    var pv4 = bg3.pivot;
+                    if (!pv4.isUndefined && pv4.usingFactor) {
                         var139.x = -Std.int(rawTileWidth3 * bg3.pivot.centerFactorX);
                         var139.y = -Std.int(rawTileHeight2 * bg3.pivot.centerFactorY);
                     }
                 }
             }
-            var rawTile5: h2d.Tile = bg3.rawTile;
             bg3.rawTile.dx = var139.x;
-            var rawTile6: h2d.Tile = bg3.rawTile;
             bg3.rawTile.dy = var139.y;
-            var rawTile7: h2d.Tile = bg3.rawTile;
             var rawTileHeight3: Float = bg3.rawTile.height;
             var var211: Float = 0.6 + Math.random() * 0.35;
-            var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", 0.0, 0.0, null, null)), var119, rawTileHeight3 * var211, false, null, null);
-            var var221: Float = 16777215 >>> 16;
-            var var227: Float = ((9849115 >>> 16) - var221) * 1.0;
-            var var228: Float = var221 + var227;
-            p.r = Std.int((var221 + var227 > 0.0 ? var228 + 0.5 : (var228 < 0.0 ? var228 - 0.5 : 0.0))) / 255.0;
-            var var243: Float = 16777215 >>> 8 & 255;
-            var var251: Float = var243 + ((9849115 >>> 8 & 255) - var243) * 1.0;
-            p.g = Std.int((var251 > 0.0 ? var251 + 0.5 : (var251 < 0.0 ? var251 - 0.5 : 0.0))) / 255.0;
-            var var263: Float = 16777215 & 255;
-            var var268: Float = ((9849115 & 255) - var263) * 1.0;
-            var var269: Float = var263 + var268;
-            p.b = Std.int((var263 + var268 > 0.0 ? var269 + 0.5 : (var269 < 0.0 ? var269 - 0.5 : 0.0))) / 255.0;
+            var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null : ((Int) -> Int)), null)), var119, rawTileHeight3 * var211, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+            p.colorize(9849115);
             var var282: Float = 0.05 + Math.random() * 0.09999999999999999;
             p.scaleX = p.scaleY = var282 * iz;
             p.rotation = Math.random() * 6.28;
@@ -1183,6 +1163,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             p.dy = var318;
             p.gy = Math.random() * 0.005;
             p.set_lifeS(1.2 + Math.random() * 0.30000000000000004);
+        }
         }
     }
 

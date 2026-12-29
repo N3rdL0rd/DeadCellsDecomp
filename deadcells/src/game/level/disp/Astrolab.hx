@@ -356,15 +356,8 @@ class Astrolab extends BiomeDisp {
     public override function renderStructures(): Void {
         super.renderStructures();
         if (this.lmap.id == "Astrolab" || this.lmap.id == "Observatory") {
-            var var6: hl.NativeArray<{ var angleSize: Int; var tileName: String; }> = new hl.NativeArray<{ var angleSize: Int; var tileName: String; }>(3);
-            var6[0] = cast { tileName: "convexTop_big", angleSize: 8 };
-            var6[1] = cast { tileName: "convexTop_medium", angleSize: 5 };
-            var6[2] = cast { tileName: "convexTop_small", angleSize: 2 };
-            var topCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = cast hl.types.ArrayObj.alloc(var6);
-            var var95: hl.NativeArray<{ var angleSize: Int; var tileName: String; }> = new hl.NativeArray<{ var angleSize: Int; var tileName: String; }>(2);
-            var95[0] = cast { tileName: "convexBot_medium", angleSize: 5 };
-            var95[1] = cast { tileName: "convexBot_small", angleSize: 2 };
-            var botCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = cast hl.types.ArrayObj.alloc(var95);
+            var topCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = ([{ tileName: "convexTop_big", angleSize: 8 }, { tileName: "convexTop_medium", angleSize: 5 }, { tileName: "convexTop_small", angleSize: 2 }] : Array<{ var angleSize: Int; var tileName: String; }>);
+            var botCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = ([{ tileName: "convexBot_medium", angleSize: 5 }, { tileName: "convexBot_small", angleSize: 2 }] : Array<{ var angleSize: Int; var tileName: String; }>);
             var innerSel: Selector = new Selector(64, 192, Compare.Equal, 0, null);
             var outerSel: Selector = new Selector(0, 72, Compare.Equal, 0, null);
             var corners: Array<Corner> = this.lmap.parser.getCorners(innerSel, outerSel, true);
@@ -390,29 +383,19 @@ class Astrolab extends BiomeDisp {
                         vdir = -1;
                 }
                 var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }>;
-                if (vdir > 0) {
-                    cornerTiles = topCornerTiles;
-                } else {
-                    cornerTiles = botCornerTiles;
-                }
+                cornerTiles = (vdir > 0 ? topCornerTiles : botCornerTiles);
                 for (ct in cornerTiles) {
                     var levelSlib: SpriteLib;
                     levelSlib = this.level.slib;
-                    if (ct.tileName != null && 0 >= 0 && levelSlib.groups.exists(ct.tileName) && (levelSlib.groups.get(ct.tileName) : LibGroup).frames.length > 0 && c.wid >= ct.angleSize && c.hei >= ct.angleSize) {
+                    var tileName: String = ct.tileName;
+                    var zero: Int = 0;
+                    if (tileName != null && zero >= 0 && levelSlib.groups.exists(tileName) && (levelSlib.groups.get(tileName) : LibGroup).frames.length > zero && c.wid >= ct.angleSize && c.hei >= ct.angleSize) {
                         var t: h2d.Tile;
                         t = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
                         var dx: Int;
-                        if (hdir > 0) {
-                            dx = -ct.angleSize;
-                        } else {
-                            dx = ct.angleSize;
-                        }
+                        dx = (hdir > 0 ? -ct.angleSize : ct.angleSize);
                         var dy: Int;
-                        if (vdir > 0) {
-                            dy = ct.angleSize;
-                        } else {
-                            dy = -ct.angleSize;
-                        }
+                        dy = (vdir > 0 ? ct.angleSize : -ct.angleSize);
                         if (hdir < 0) {
                             t.flipX();
                         }
@@ -429,29 +412,13 @@ class Astrolab extends BiomeDisp {
                         var ymax: Int;
                         ymax = Math.ceil((py + t.dy + t.height) / 24.0);
                         var xminIgnore: Int;
-                        if (hdir > 0) {
-                            xminIgnore = xmin;
-                        } else {
-                            xminIgnore = xmax - ct.angleSize;
-                        }
+                        xminIgnore = (hdir > 0 ? xmin : xmax - ct.angleSize);
                         var xmaxIgnore: Int;
-                        if (hdir > 0) {
-                            xmaxIgnore = xmin + ct.angleSize;
-                        } else {
-                            xmaxIgnore = xmax;
-                        }
+                        xmaxIgnore = (hdir > 0 ? xmin + ct.angleSize : xmax);
                         var yminIgnore: Int;
-                        if (vdir > 0) {
-                            yminIgnore = ymax - ct.angleSize;
-                        } else {
-                            yminIgnore = ymin;
-                        }
+                        yminIgnore = (vdir > 0 ? ymax - ct.angleSize : ymin);
                         var ymaxIgnore: Int;
-                        if (vdir > 0) {
-                            ymaxIgnore = ymax;
-                        } else {
-                            ymaxIgnore = ymin + ct.angleSize;
-                        }
+                        ymaxIgnore = (vdir > 0 ? ymax : ymin + ct.angleSize);
                         var valid: Bool;
                         valid = true;
                         for (cy in ymin...ymax) {
@@ -462,21 +429,13 @@ class Astrolab extends BiomeDisp {
                                 var lmap3: LevelMap;
                                 lmap3 = this.lmap;
                                 var var177: Int;
-                                if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                                    var177 = lmap3.decoGrid[cx + cy * lmap3.wid];
-                                } else {
-                                    var177 = 0;
-                                }
+                                var177 = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                                 var var70: Bool;
                                 if (var177 & 64 == 0) {
                                     var lmap2: LevelMap;
                                     lmap2 = this.lmap;
                                     var var192: Int;
-                                    if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                                        var192 = lmap2.decoGrid[cx + cy * lmap2.wid];
-                                    } else {
-                                        var192 = 0;
-                                    }
+                                    var192 = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                                     var70 = var192 & 2 != 0;
                                 } else {
                                     var70 = true;
@@ -487,11 +446,7 @@ class Astrolab extends BiomeDisp {
                                         var lmap4: LevelMap;
                                         lmap4 = this.lmap;
                                         var var210: Int;
-                                        if (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
-                                            var210 = lmap4.decoGrid[cx + cy * lmap4.wid];
-                                        } else {
-                                            var210 = 0;
-                                        }
+                                        var210 = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
                                         var72 = var210 & 536870912 != 0;
                                     } else {
                                         var72 = false;
@@ -518,8 +473,6 @@ class Astrolab extends BiomeDisp {
                                 }
                                 var lmap5: LevelMap;
                                 lmap5 = this.lmap;
-                                var wid2: Int;
-                                wid2 = lmap5.wid;
                                 var var225: Int;
                                 var225 = cx + cy * lmap5.wid;
                                 var decoGrid2: Array<Int>;

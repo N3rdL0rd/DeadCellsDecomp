@@ -48,20 +48,12 @@ class TeleJump extends tool.skill.OldMobSkill {
     }
 
     public function defaultOnExecute(ratio: Float): Void {
-        var owner6: Entity;
         var var110: Float;
         var var112: Float;
-        var var119: Float;
-        var var132: Float;
         var var32: Bool;
-        var eCd: tool.Cooldown;
-        var var145: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.point != null) {
             var jumpDataJumpTo: tool.FPoint = this.jumpData.jumpTo;
-            var pointX: Int = this.point.x;
-            jumpDataJumpTo.x = (pointX + 0.5) * 24.0;
+            jumpDataJumpTo.x = (this.point.x + 0.5) * 24.0;
             var pointY: Int = this.point.y;
             jumpDataJumpTo.y = (pointY + 0.95) * 24.0;
             var jumpDataJumpFrom: tool.FPoint = this.jumpData.jumpFrom;
@@ -85,15 +77,16 @@ class TeleJump extends tool.skill.OldMobSkill {
             owner4.dir = var100;
             for (e in this.listAlikes()) {
                 if (e != this.owner && e.life > 0 && !e.destroyed) {
-                    owner6 = this.owner;
+                    var owner6: Entity = this.owner;
                     if (e == null) {
                         var110 = 99999.0;
                     } else {
                         if (e == null) {
                             var112 = 99999.0;
                         } else {
-                            var119 = owner6.cx + owner6.xr - (e.cx + e.xr);
-                            var132 = owner6.cy + owner6.yr - 0.020833333333333332 * owner6.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            var heiScale: Float = 0.020833333333333332;
+                            var var119: Float = owner6.cx + owner6.xr - (e.cx + e.xr);
+                            var var132: Float = owner6.cy + owner6.yr - heiScale * owner6.hei - (e.cy + e.yr - heiScale * e.hei);
                             var112 = var119 * var119 + var132 * var132;
                         }
                         var110 = Math.sqrt(var112);
@@ -103,32 +96,14 @@ class TeleJump extends tool.skill.OldMobSkill {
                     var32 = false;
                 }
                 if (var32) {
-                    eCd = e.cd;
-                    var145 = Math.ffloor(cast(this.infos.props.lock, Float) * e.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = eCd.fastCheck.get(492830720);
-                    if (get2 != null && var145 < get2.frames && false) {
-                        continue;
-                    }
-                    if (var145 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var145;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(492830720, var145);
-                            eCd.fastCheck.set(492830720, cdInst);
-                            eCd.cdList.push(cdInst);
-                        }
-                    }
+                    var eCd: tool.Cooldown = e.cd;
+                    eCd._setF(492830720, cast(this.infos.props.lock, Float) * e.cd.baseFps, false);
                 }
             }
             this.owner.setDepth(Const.DP_FOREGROUND);
             this.owner.spr.get_anim().stopWithStateAnims();
-            this.owner.cd._setS(73400320, 99999.0, false);
+            var ownerCd: tool.Cooldown = this.owner.cd;
+            ownerCd._setF(73400320, 99999.0 * this.owner.cd.baseFps, false);
             (cast this.owner : en.Mob).interruptRunningEliteSkills();
             super.playReleaseSfx(null, null);
             this.onExecuteSucceed();

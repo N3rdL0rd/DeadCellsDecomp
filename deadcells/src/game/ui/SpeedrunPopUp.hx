@@ -33,28 +33,26 @@ class SpeedrunScoreLine extends h2d.Flow {
         var levelTime: Null<Float> = pr.Game.ME.user.userStats.speedrunData.getLevelTime(levelId);
         super.set_minHeight(super.set_minHeight(lineHeight));
         var var106: Int = (idx % 2 == 0 ? Cdb.getGUIColor("spp_lineEvenColor") : Cdb.getGUIColor("spp_lineOddColor"));
-        var v02: Null<Float> = (cast Data.gui.byId.get("spp_lineColorAlpha") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey: String = "spp_lineColorAlpha";
+        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "spp_lineColorAlpha";
+            throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         super.set_backgroundTile(h2d.Tile.fromColor(var106, null, null, cast(v02, Float), null));
         super.set_paddingLeft(Std.int(pop.get_pixelScale() * 5.0));
         super.set_paddingRight(Std.int(pop.get_pixelScale() * 5.0));
-        var var127: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var fl_leveltext: LineSection = new LineSection(this, Std.int(var127 * 0.23), null, h2d.FlowAlign.Left, null);
+        var fl_leveltext: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) * 0.23), null, h2d.FlowAlign.Left, null);
         var t: Text = new Text(fl_leveltext, null, null, 1.1, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
         t.set_text(Lang.t.get(lvl.name, null) + "\t\t");
         var var145: Int = (idx % 2 == 0 ? Cdb.getGUIColor("shp_levelColorOdd") : Cdb.getGUIColor("shp_levelColorEven"));
         t.set_textColor(var145);
-        var var152: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var fl_bestLevelTime: LineSection = new LineSection(this, Std.int(var152 * 0.11), null, h2d.FlowAlign.Middle, null);
+        var fl_bestLevelTime: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) * 0.11), null, h2d.FlowAlign.Middle, null);
         var tBestLevelTime: Text = new Text(fl_bestLevelTime, null, null, 1.1, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
         tBestLevelTime.set_text(Lang.sprTime(Math.abs(cast(bestLevelTime, Float)), true, false));
         tBestLevelTime.set_textColor(Cdb.getGUIColor("shp_bestTimeTextColor"));
         fl_bestLevelTime.set_backgroundTile(h2d.Tile.fromColor(0, null, null, 0.2, null));
         tBestLevelTime.set_textAlign(h2d.Align.Left);
-        var var185: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var fl_LevelTime: LineSection = new LineSection(this, Std.int(var185 * 0.11), null, h2d.FlowAlign.Middle, null);
+        var fl_LevelTime: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) * 0.11), null, h2d.FlowAlign.Middle, null);
         var tLevelTime: Text = new Text(fl_LevelTime, null, null, 1.1, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
         tLevelTime.set_text(Lang.sprTime(cast(levelTime, Float), true, false));
         tLevelTime.set_textAlign(h2d.Align.Left);
@@ -63,8 +61,7 @@ class SpeedrunScoreLine extends h2d.Flow {
         } else {
             tLevelTime.set_textColor(Cdb.getGUIColor("shp_badTimeTextColor"));
         }
-        var var217: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var fl_textDelta: LineSection = new LineSection(this, Std.int(var217 * 0.11), null, h2d.FlowAlign.Middle, null);
+        var fl_textDelta: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) * 0.11), null, h2d.FlowAlign.Middle, null);
         var tTimeDelta: Text = new Text(fl_textDelta, null, null, 1.1, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
         tTimeDelta.set_textAlign(h2d.Align.Left);
         if (anchoredDeltaT != null && anchoredDeltaT != (cast 0)) {
@@ -77,12 +74,10 @@ class SpeedrunScoreLine extends h2d.Flow {
         } else {
             tTimeDelta.set_text("---");
         }
-        var var258: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var fl_timeBestText: LineSection = new LineSection(this, Std.int(var258 * 0.12), Lang.sprTime(cast(pr.Game.ME.user.userStats.speedrunData.getAnchoredLevelBestTime(levelId), Float), true, false), h2d.FlowAlign.Middle, 1.1);
+        var fl_timeBestText: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) * 0.12), Lang.sprTime(cast(pr.Game.ME.user.userStats.speedrunData.getAnchoredLevelBestTime(levelId), Float), true, false), h2d.FlowAlign.Middle, 1.1);
         fl_timeBestText.t.set_textColor(Cdb.getGUIColor("shp_bestTimeTextColor"));
         fl_timeBestText.set_backgroundTile(h2d.Tile.fromColor(0, null, null, 0.2, null));
-        var var292: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var fl_timeText: LineSection = new LineSection(this, Std.int(var292 * 0.12), Lang.sprTime(time, true, false), null, 1.1);
+        var fl_timeText: LineSection = new LineSection(this, Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) * 0.12), Lang.sprTime(time, true, false), null, 1.1);
         if (cast(levelTDelta, Float) <= 0.0) {
             fl_timeText.t.set_textColor(Cdb.getGUIColor("shp_bestTimeTextColor"));
         } else {

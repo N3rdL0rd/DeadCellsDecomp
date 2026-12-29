@@ -80,7 +80,7 @@ class RiskOfRainRoom extends LoreManager {
                 this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/loreroom_ror_chest.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
             case "rorStayAlive":
                 if (this.stayAliveText == null) {
-                    this.stayAliveText = new Text(null, false, false, null, null, null);
+                    this.stayAliveText = new Text(null, false, false, 1.0, null, null);
                     this.stayAliveText.set_textColor(16777215);
                     this.stayAliveText.set_textAlign(h2d.Align.Center);
                     this.stayAliveText.set_text(GetText.inlineL113(Lang.t, "U32_ROR_STAY_ALIVE", null));

@@ -124,166 +124,51 @@ class KingsHandBomb extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var lastTimer2: Int = this.lastTimer;
-        var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576);
-        var var8: Float;
-        if (get2 == null) {
-            var8 = 0.0;
-        } else {
-            var8 = get2.frames;
-        }
-        if (lastTimer2 != Std.int(var8 / this.cd.baseFps + 1.0)) {
+        if (this.lastTimer != Std.int(({ var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576); (get2 == null ? 0.0 : get2.frames); }) / this.cd.baseFps + 1.0)) {
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576);
-            var var65: Float;
-            if (get3 == null) {
-                var65 = 0.0;
-            } else {
-                var65 = get3.frames;
-            }
-            this.lastTimer = Std.int(var65 / this.cd.baseFps + 1.0);
+            this.lastTimer = Std.int(((get3 == null ? 0.0 : get3.frames)) / this.cd.baseFps + 1.0);
             this.pText.set_text(Lang.t.untranslated(this.lastTimer + "s"));
         }
         var var33: Bool;
-        if (this._level != null) {
-            var var22: LevelMap;
-            if (this._level == null) {
-                var22 = null;
-            } else {
-                var22 = this._level.map;
-            }
-            if (var22 != null) {
-                var var77: LevelMap;
-                if (this._level == null) {
-                    var77 = null;
+        if ((this._level != null) && (((this._level == null ? null : this._level.map)) != null)) {
+            if (!((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && (this.yr >= (((this._level == null ? null : this._level.map)).getGroundYr(this.cx, this.cy, this.xr, this.yr)) && this.dy == 0.0))) {
+                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var var106: LevelMap = (this._level == null ? null : this._level.map);
+                    var var108: Int = this.cx;
+                    var var109: Int = this.cy;
+                    var33 = var108 >= 0 && var108 < var106.wid && var109 >= 0 && var109 < var106.hei && var106.collisions[var108 + var109 * var106.wid] & 512 != 0;
                 } else {
-                    var77 = this._level.map;
-                }
-                var cx2: Int;
-                cx2 = this.cx;
-                var var81: Int;
-                var81 = this.cy + 1;
-                var var106: LevelMap;
-                var var108: Int;
-                var var109: Int;
-                if (cx2 < 0 || cx2 >= var77.wid || var81 < 0 || var81 >= var77.hei || var77.collisions[cx2 + var81 * var77.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var26: LevelMap;
-                    if (this._level == null) {
-                        var26 = null;
-                    } else {
-                        var26 = this._level.map;
-                    }
-                    var groundYr: Float;
-                    groundYr = var26.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var33 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var106 = null;
-                            } else {
-                                var106 = this._level.map;
-                            }
-                            var108 = this.cx;
-                            var109 = this.cy;
-                            var33 = var108 >= 0 && var108 < var106.wid && var109 >= 0 && var109 < var106.hei && var106.collisions[var108 + var109 * var106.wid] & 512 != 0;
-                        } else {
-                            var33 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var106 = null;
-                        } else {
-                            var106 = this._level.map;
-                        }
-                        var108 = this.cx;
-                        var109 = this.cy;
-                        var33 = var108 >= 0 && var108 < var106.wid && var109 >= 0 && var109 < var106.hei && var106.collisions[var108 + var109 * var106.wid] & 512 != 0;
-                    } else {
-                        var33 = false;
-                    }
+                    var33 = false;
                 }
             } else {
-                var33 = false;
+                var33 = true;
             }
         } else {
             var33 = false;
         }
-        if (var33 && !this.cd._hasSetS(1866465280, 0.03, false)) {
+        if (var33 && !this.cd._hasSetF(1866465280, 0.03 * this.cd.baseFps, false)) {
             var spr2: HSprite = this.spr;
-            var var161: Float = Math.cos(this.__uid * 1.5 + pr.Game.ME.ftime * 0.07);
+            var moved1616: Float = Math.cos(this.__uid * 1.5 + pr.Game.ME.ftime * 0.07) * 0.1;
             spr2.posChanged = true;
-            spr2.rotation = var161 * 0.1;
+            spr2.rotation = moved1616;
         }
-        if (this.cd.fastCheck.exists(914358272) && !this.cd._hasSetS(1868562432, 0.03, false)) {
+        if (this.cd.fastCheck.exists(914358272) && !this.cd._hasSetF(1868562432, 0.03 * this.cd.baseFps, false)) {
             var cy2: Int = this.cy;
-            var fx2: Fx = this._level.fx;
-            var var209: Float = this.cx + this.xr;
-            var var221: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var var223: LevelMap;
-            if (this._level == null) {
-                var223 = null;
-            } else {
-                var223 = this._level.map;
-            }
-            fx2.khBombFallAnnounce(var209 * 24.0, var221, (var223.getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd._getRatio(618659840));
+            this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (((this._level == null ? null : this._level.map)).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd._getRatio(618659840));
         }
         var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576);
-        var var241: Float;
-        if (get6 == null) {
-            var241 = 0.0;
-        } else {
-            var241 = get6.frames;
-        }
-        if (var241 / this.cd.baseFps <= 3.0) {
+        if (((get6 == null ? 0.0 : get6.frames)) / this.cd.baseFps <= 3.0) {
             var spr3: HSprite = this.spr;
-            var y2: Float = spr3.y;
-            var var255: Float = Math.sin(pr.Game.ME.ftime * 0.25) * 6.0;
+            var y3: Float = spr3.y;
+            var bob: Float = Math.sin(pr.Game.ME.ftime * 0.25) * 6.0;
             spr3.posChanged = true;
-            spr3.y = y2 - (var255 < 0.0 ? -var255 : var255);
-            if (!this.cd._hasSetS(975175680, 0.5, false)) {
+            spr3.y = y3 - (bob < 0.0 ? -bob : bob);
+            if (!this.cd._hasSetF(975175680, 0.5 * this.cd.baseFps, false)) {
                 this._level.fx.grenadeWarning((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1.0, 16711680);
             }
-            var cd5: tool.Cooldown = this.cd;
-            var var315: Float = 0.03 * this.cd.baseFps;
-            var var50: Bool;
-            if (cd5.fastCheck.exists(1870659584)) {
-                var50 = true;
-            } else {
-                cd5._setF(1870659584, var315, false);
-                var50 = false;
-            }
+            var var50: Bool = this.cd._hasSetF(1870659584, 0.03 * this.cd.baseFps, false);
             if (!var50 && this._level.fx != null && this.inf != null) {
-                var fx3: Fx;
-                fx3 = this._level.fx;
-                var var350: Float;
-                var350 = this.cx + this.xr;
-                var var361: Float;
-                var361 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var var365: Float;
-                var365 = this.inf.radius * 24.0;
-                var get9: tool.Cooldown.CdInst;
-                get9 = this.cd.fastCheck.get(132120576);
-                var var53: Float;
-                if (get9 == null) {
-                    var53 = 0.0;
-                } else {
-                    var53 = get9.frames;
-                }
-                var var376: Float;
-                var376 = 1.0 - var53 / this.cd.baseFps / 3.0;
-                var get10: tool.Cooldown.CdInst;
-                get10 = this.cd.fastCheck.get(132120576);
-                var var55: Float;
-                if (get10 == null) {
-                    var55 = 0.0;
-                } else {
-                    var55 = get10.frames;
-                }
-                fx3.khBombRadiusAnnounce(var350 * 24.0, var361, var365, var376, (var55 / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
+                this._level.fx.khBombRadiusAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.inf.radius * 24.0), (1.0 - ({ var inst: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps / 3.0), (({ var inst: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
             }
         }
     }

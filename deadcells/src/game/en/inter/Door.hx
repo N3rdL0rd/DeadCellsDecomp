@@ -300,16 +300,14 @@ class Door extends en.Interactive {
         if (lib == null) {
             lib = Assets.common;
         }
-        var var94: SpriteLib = (lib == Assets.common ? this.getLevelAtlas(hingeId) : lib);
-        this.hinge = new HSprite(var94, hingeId);
+        this.hinge = new HSprite(((lib == Assets.common ? this.getLevelAtlas(hingeId) : lib)), hingeId);
         var hingePivot: SpritePivot = this.hinge.pivot;
         hingePivot.centerFactorX = 0.5;
         hingePivot.centerFactorY = 1.0;
         hingePivot.usingFactor = true;
         hingePivot.isUndefined = false;
         this._level.scroller.addChildAt(this.hinge, Const.DP_ROOM_BACK);
-        var var102: SpriteLib = (lib == Assets.common ? this.getLevelAtlas(faceId) : lib);
-        this.face = new HSprite(var102, faceId);
+        this.face = new HSprite(((lib == Assets.common ? this.getLevelAtlas(faceId) : lib)), faceId);
         var facePivot: SpritePivot = this.face.pivot;
         facePivot.centerFactorX = 0.0;
         facePivot.centerFactorY = 1.0;
@@ -320,6 +318,8 @@ class Door extends en.Interactive {
             var var115: Null<Int> = 0;
             var var117: Null<Float> = cast 0;
             var var119: Null<Float> = cast 1;
+            var rtSpriteSmooth32: Null<Bool> = null;
+            var rtSpriteParent32: h2d.Object<Dynamic> = null;
             if (var119 == null) {
                 var119 = 0.0;
             }
@@ -330,16 +330,16 @@ class Door extends en.Interactive {
                 var115 = 0;
             }
             var hSprite: HSprite = new HSprite(Assets.gameElements, "whiteGradient", var115);
-            if (null != null) {
-                null.addChild(hSprite);
+            if (rtSpriteParent32 != null) {
+                rtSpriteParent32.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = cast(var117, Float);
             pivot2.centerFactorY = cast(var119, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (rtSpriteSmooth32 != null) {
+                hSprite.smooth = rtSpriteSmooth32;
             }
             this.gradient = hSprite;
         } else {
@@ -347,6 +347,8 @@ class Door extends en.Interactive {
             var var137: Null<Int> = 0;
             var var139: Null<Float> = cast 0;
             var var141: Null<Float> = cast 1;
+            var rtSpriteSmooth59: Null<Bool> = null;
+            var rtSpriteParent59: h2d.Object<Dynamic> = null;
             if (var141 == null) {
                 var141 = 0.0;
             }
@@ -357,188 +359,195 @@ class Door extends en.Interactive {
                 var137 = 0;
             }
             var hSprite2: HSprite = new HSprite(levelAtlas, gradientId, var137);
-            if (null != null) {
-                null.addChild(hSprite2);
+            if (rtSpriteParent59 != null) {
+                rtSpriteParent59.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
             pivot3.centerFactorX = cast(var139, Float);
             pivot3.centerFactorY = cast(var141, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (null != null) {
-                hSprite2.smooth = null;
+            if (rtSpriteSmooth59 != null) {
+                hSprite2.smooth = rtSpriteSmooth59;
             }
             this.gradient = hSprite2;
         }
-        var gradient2: HSprite = this.gradient;
-        var scrollerAmbientLight: h3d.Vector = this._level.lDisp.level.scroller.ambientLight;
-        var w2: Float = scrollerAmbientLight.w;
-        var var38: Float;
-        if (w2 < 0.0) {
-            var38 = 0.0;
-        } else {
-            if (w2 > 1.0) {
-                var38 = 1.0;
+        {
+            var gradient2: HSprite = this.gradient;
+            var scrollerAmbientLight: h3d.Vector = this._level.lDisp.level.scroller.ambientLight;
+            var w2: Float = scrollerAmbientLight.w;
+            var var38: Float;
+            var rtChannelMin3568: Float = 0.0;
+            var rtChannelMax3568: Float = 1.0;
+            if (w2 < rtChannelMin3568) {
+                var38 = rtChannelMin3568;
             } else {
-                var38 = w2;
-            }
-        }
-        var var165: Int = Std.int(var38 * 255.0 + 0.499) << 24;
-        var x2: Float = scrollerAmbientLight.x;
-        var var44: Float;
-        if (x2 < 0.0) {
-            var44 = 0.0;
-        } else {
-            if (x2 > 1.0) {
-                var44 = 1.0;
-            } else {
-                var44 = x2;
-            }
-        }
-        var var41: Int = var165 | Std.int(var44 * 255.0 + 0.499) << 16;
-        var y2: Float = scrollerAmbientLight.y;
-        var var50: Float;
-        if (y2 < 0.0) {
-            var50 = 0.0;
-        } else {
-            if (y2 > 1.0) {
-                var50 = 1.0;
-            } else {
-                var50 = y2;
-            }
-        }
-        var var177: Int = var41 | Std.int(var50 * 255.0 + 0.499) << 8;
-        var z2: Float = scrollerAmbientLight.z;
-        var var55: Float;
-        if (z2 < 0.0) {
-            var55 = 0.0;
-        } else {
-            if (z2 > 1.0) {
-                var55 = 1.0;
-            } else {
-                var55 = z2;
-            }
-        }
-        var var185: Int = var177 | Std.int(var55 * 255.0 + 0.499) & 16777215;
-        var var194: Float = (var185 >> 16 & 255) / 255.0;
-        var var196: Float = (var185 >> 8 & 255) / 255.0;
-        var var198: Float = (var185 & 255) / 255.0;
-        var var199: Float;
-        if (var196 >= var194 && var198 >= var194) {
-            var199 = var194;
-        } else {
-            if (var198 >= var196) {
-                var199 = var196;
-            } else {
-                var199 = var198;
-            }
-        }
-        var var63: Float;
-        if (var194 >= var196 && var194 >= var198) {
-            var63 = var194;
-        } else {
-            if (var196 >= var198) {
-                var63 = var196;
-            } else {
-                var63 = var198;
-            }
-        }
-        var var64: Float = var63 - var199;
-        var var65: Float = 0.0;
-        var var66: Float = 0.0;
-        if (var64 != 0.0) {
-            var66 = var64 / var63;
-            var var205: Float = ((var63 - var194) / 6.0 + var64 / 2.0) / var64;
-            var var211: Float = ((var63 - var196) / 6.0 + var64 / 2.0) / var64;
-            var var217: Float = ((var63 - var198) / 6.0 + var64 / 2.0) / var64;
-            if (var194 == var63) {
-                var65 = var217 - var211;
-            } else {
-                if (var196 == var63) {
-                    var65 = 0.3333333333333333 + var205 - var217;
+                if (w2 > rtChannelMax3568) {
+                    var38 = rtChannelMax3568;
                 } else {
-                    if (var198 == var63) {
-                        var65 = 0.6666666666666666 + var211 - var205;
+                    var38 = w2;
+                }
+            }
+            var var165: Int = Std.int(var38 * 255.0 + 0.499) << 24;
+            var x2: Float = scrollerAmbientLight.x;
+            var var44: Float;
+            var rtChannelMin3902: Float = 0.0;
+            var rtChannelMax3902: Float = 1.0;
+            if (x2 < rtChannelMin3902) {
+                var44 = rtChannelMin3902;
+            } else {
+                if (x2 > rtChannelMax3902) {
+                    var44 = rtChannelMax3902;
+                } else {
+                    var44 = x2;
+                }
+            }
+            var var41: Int = var165 | Std.int(var44 * 255.0 + 0.499) << 16;
+            var y2: Float = scrollerAmbientLight.y;
+            var var50: Float;
+            var rtChannelMin4244: Float = 0.0;
+            var rtChannelMax4244: Float = 1.0;
+            if (y2 < rtChannelMin4244) {
+                var50 = rtChannelMin4244;
+            } else {
+                if (y2 > rtChannelMax4244) {
+                    var50 = rtChannelMax4244;
+                } else {
+                    var50 = y2;
+                }
+            }
+            var var177: Int = var41 | Std.int(var50 * 255.0 + 0.499) << 8;
+            var z2: Float = scrollerAmbientLight.z;
+            var var55: Float;
+            var rtChannelMin4585: Float = 0.0;
+            var rtChannelMax4585: Float = 1.0;
+            if (z2 < rtChannelMin4585) {
+                var55 = rtChannelMin4585;
+            } else {
+                if (z2 > rtChannelMax4585) {
+                    var55 = rtChannelMax4585;
+                } else {
+                    var55 = z2;
+                }
+            }
+            var var185: Int = var177 | Std.int(var55 * 255.0 + 0.499) & 16777215;
+            var var194: Float = (var185 >> 16 & 255) / 255.0;
+            var var196: Float = (var185 >> 8 & 255) / 255.0;
+            var var198: Float = (var185 & 255) / 255.0;
+            var var199: Float;
+            if (var196 >= var194 && var198 >= var194) {
+                var199 = var194;
+            } else {
+                if (var198 >= var196) {
+                    var199 = var196;
+                } else {
+                    var199 = var198;
+                }
+            }
+            var var63: Float;
+            if (var194 >= var196 && var194 >= var198) {
+                var63 = var194;
+            } else {
+                if (var196 >= var198) {
+                    var63 = var196;
+                } else {
+                    var63 = var198;
+                }
+            }
+            var var64: Float = var63 - var199;
+            var var65: Float = 0.0;
+            var var66: Float = 0.0;
+            if (var64 != 0.0) {
+                var66 = var64 / var63;
+                var var205: Float = ((var63 - var194) / 6.0 + var64 / 2.0) / var64;
+                var var211: Float = ((var63 - var196) / 6.0 + var64 / 2.0) / var64;
+                var var217: Float = ((var63 - var198) / 6.0 + var64 / 2.0) / var64;
+                if (var194 == var63) {
+                    var65 = var217 - var211;
+                } else {
+                    if (var196 == var63) {
+                        var65 = 0.3333333333333333 + var205 - var217;
+                    } else {
+                        if (var198 == var63) {
+                            var65 = 0.6666666666666666 + var211 - var205;
+                        }
                     }
                 }
-            }
-            if (var65 < 0.0) {
-                var65 += 1.0;
-            }
-            if (var65 > 1.0) {
-                var65 -= 1.0;
-            }
-        }
-        var var238: Int;
-        var var239: Int;
-        var var240: Int;
-        if (var66 == 0.0) {
-            var var75: Int = Math.round(0.1 * 255.0);
-            var238 = var75;
-            var239 = var75;
-            var240 = var75;
-        } else {
-            var var242: Float = var65 * 6.0;
-            var var243: Int = Math.floor(var65 * 6.0);
-            var var245: Float = 0.1 * (1.0 - var66);
-            var var247: Float = 0.1 * (1.0 - var66 * (var242 - var243));
-            var var253: Float = 0.1 * (1.0 - var66 * (1.0 - (var242 - var243)));
-            var var255: Float;
-            var var256: Float;
-            var var257: Float;
-            if (var243 != 0 && var243 != 6) {
-                switch (var243) {
-                    case 1:
-                        var255 = var247;
-                        var256 = 0.1;
-                        var257 = var245;
-                    case 2:
-                        var255 = var245;
-                        var256 = 0.1;
-                        var257 = var253;
-                    case 3:
-                        var255 = var245;
-                        var256 = var247;
-                        var257 = 0.1;
-                    case 4:
-                        var255 = var253;
-                        var256 = var245;
-                        var257 = 0.1;
-                    default:
-                        var255 = 0.1;
-                        var256 = var245;
-                        var257 = var247;
+                if (var65 < 0.0) {
+                    var65 += 1.0;
                 }
-            } else {
-                var255 = 0.1;
-                var256 = var253;
-                var257 = var245;
+                if (var65 > 1.0) {
+                    var65 -= 1.0;
+                }
             }
-            var240 = Math.round(var255 * 255.0);
-            var239 = Math.round(var256 * 255.0);
-            var238 = Math.round(var257 * 255.0);
+            var v: Float = 0.1;
+            var var238: Int;
+            var var239: Int;
+            var var240: Int;
+            if (var66 == 0.0) {
+                var var75: Int = Math.round(v * 255.0);
+                var238 = var75;
+                var239 = var75;
+                var240 = var75;
+            } else {
+                var var242: Float = var65 * 6.0;
+                var var243: Int = Math.floor(var65 * 6.0);
+                var var245: Float = v * (1.0 - var66);
+                var var247: Float = v * (1.0 - var66 * (var242 - var243));
+                var var253: Float = v * (1.0 - var66 * (1.0 - (var242 - var243)));
+                var var255: Float;
+                var var256: Float;
+                var var257: Float;
+                if (var243 == 0 || var243 == 6) {
+                    var255 = v;
+                    var256 = var253;
+                    var257 = var245;
+                } else if (var243 == 1) {
+                    var255 = var247;
+                    var256 = v;
+                    var257 = var245;
+                } else if (var243 == 2) {
+                    var255 = var245;
+                    var256 = v;
+                    var257 = var253;
+                } else if (var243 == 3) {
+                    var255 = var245;
+                    var256 = var247;
+                    var257 = v;
+                } else if (var243 == 4) {
+                    var255 = var253;
+                    var256 = var245;
+                    var257 = v;
+                } else {
+                    var255 = v;
+                    var256 = var245;
+                    var257 = var247;
+                }
+                var240 = Math.round(var255 * 255.0);
+                var239 = Math.round(var256 * 255.0);
+                var238 = Math.round(var257 * 255.0);
+            }
+            var color2: h3d.Vector = gradient2.color;
+            var var271: Null<Float> = 1.0;
+            if (var271 == null) {
+                var271 = 1.0;
+            }
+            var var285: Int = Std.int(cast(var271, Float) * 255.0) << 24 | (var240 << 16 | var239 << 8 | var238);
+            color2.x = (var285 >> 16 & 255) / 255.0;
+            color2.y = (var285 >> 8 & 255) / 255.0;
+            color2.z = (var285 & 255) / 255.0;
+            color2.w = (var285 >>> 24) / 255.0;
         }
-        var color2: h3d.Vector = gradient2.color;
-        var var271: Null<Float> = 1.0;
-        if (var271 == null) {
-            var271 = 1.0;
-        }
-        var var285: Int = Std.int(cast(var271, Float) * 255.0) << 24 | var240 << 16 | var239 << 8 | var238;
-        color2.x = (var285 >> 16 & 255) / 255.0;
-        color2.y = (var285 >> 8 & 255) / 255.0;
-        color2.z = (var285 & 255) / 255.0;
-        color2.w = (var285 >>> 24) / 255.0;
         this._level.scroller.addChildAt(this.gradient, Const.DP_ROOM_BACK);
         this.closedSideId = sideId;
-        var var318: SpriteLib = (lib == Assets.common ? this.getLevelAtlas(sideId) : lib);
-        this.side = new HSprite(var318, sideId);
+        this.side = new HSprite(((lib == Assets.common ? this.getLevelAtlas(sideId) : lib)), sideId);
         var sidePivot: SpritePivot = this.side.pivot;
         sidePivot.centerFactorX = 0.5;
         sidePivot.centerFactorY = 1.0;
         sidePivot.usingFactor = true;
         sidePivot.isUndefined = false;
         this._level.scroller.addChildAt(this.side, Const.DP_ROOM_BACK);
-        if (sideWid == null) {
+        this.sideWid = (sideWid == null ? {
             var side2: HSprite = this.side;
             var var88: h2d.col.IPoint;
             if (!side2.destroyed && side2.lib != null && side2.groupName != null && side2.frameData != null) {
@@ -555,14 +564,12 @@ class Door extends en.Interactive {
                 var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var88 = new h2d.col.IPoint();
-                if (!side2.pivot.isUndefined && !side2.pivot.usingFactor) {
+                if (side2.pivot.isUsingCoord()) {
                     var88.x = -Std.int(side2.pivot.coordX + realX2);
                     var88.y = -Std.int(side2.pivot.coordY + realY2);
-                } else {
-                    if (!side2.pivot.isUndefined && side2.pivot.usingFactor) {
-                        var88.x = -Std.int(realWid2 * side2.pivot.centerFactorX + realX2);
-                        var88.y = -Std.int(realHei2 * side2.pivot.centerFactorY + realY2);
-                    }
+                } else if (side2.pivot.isUsingFactor()) {
+                    var88.x = -Std.int(realWid2 * side2.pivot.centerFactorX + realX2);
+                    var88.y = -Std.int(realHei2 * side2.pivot.centerFactorY + realY2);
                 }
             } else {
                 var rawTileWidth: Float;
@@ -570,26 +577,23 @@ class Door extends en.Interactive {
                 var rawTileHeight: Float;
                 rawTileHeight = side2.rawTile.height;
                 var88 = new h2d.col.IPoint();
-                if (!side2.pivot.isUndefined && !side2.pivot.usingFactor) {
+                if (side2.pivot.isUsingCoord()) {
                     var88.x = -Std.int(side2.pivot.coordX);
                     var88.y = -Std.int(side2.pivot.coordY);
-                } else {
-                    if (!side2.pivot.isUndefined && side2.pivot.usingFactor) {
-                        var88.x = -Std.int(rawTileWidth * side2.pivot.centerFactorX);
-                        var88.y = -Std.int(rawTileHeight * side2.pivot.centerFactorY);
-                    }
+                } else if (side2.pivot.isUsingFactor()) {
+                    var88.x = -Std.int(rawTileWidth * side2.pivot.centerFactorX);
+                    var88.y = -Std.int(rawTileHeight * side2.pivot.centerFactorY);
                 }
             }
             side2.rawTile.dx = var88.x;
             side2.rawTile.dy = var88.y;
-            var41 = side2.rawTile.width;
-        } else {
-            var41 = cast(sideWid, Int);
-        }
-        this.sideWid = var41;
+            side2.rawTile.width;
+        } : cast(sideWid, Int));
         var var412: Null<Int> = 0;
         var var414: Null<Float> = cast 0;
         var var416: Null<Float> = cast 1;
+        var rtSpriteSmooth302: Null<Bool> = null;
+        var rtSpriteParent302: h2d.Object<Dynamic> = null;
         if (var416 == null) {
             var416 = 0.0;
         }
@@ -600,16 +604,16 @@ class Door extends en.Interactive {
             var412 = 0;
         }
         var hSprite3: HSprite = new HSprite(Assets.common, "doorOcclusion", var412);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (rtSpriteParent302 != null) {
+            rtSpriteParent302.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var414, Float);
         pivot4.centerFactorY = cast(var416, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (rtSpriteSmooth302 != null) {
+            hSprite3.smooth = rtSpriteSmooth302;
         }
         this.occlusion = hSprite3;
         this._level.scroller.addChildAt(this.occlusion, Const.DP_ROOM_BACK);

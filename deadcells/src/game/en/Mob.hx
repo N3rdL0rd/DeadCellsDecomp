@@ -5148,113 +5148,41 @@ class Mob extends Entity {
     }
 
     public function addThreat(source: Entity, v: Float, max: Float = 999.0): Void {
-        var cd2: tool.Cooldown = cast null;
-        var var67: Float;
-        var get2: Dynamic;
-        var var24: tool.Cooldown.CdInst = cast null;
-        var cdInst: tool.Cooldown.CdInst = cast null;
-        var var97: String;
-        var var29: Null<Int>;
-        var var98: String;
-        var var99: String;
-        var var101: String;
-        var var30: hl.Ref<Int>;
-        var var103: String;
-        var var105: String;
-        var var106: hl.Ref<Int>;
-        var var6: Int = this.life;
-        if (var6 > 0 && !this.destroyed && !(v < 0.0) && source != null) {
-            var sourceAffects: Array<Dynamic> = source.affects;
-            var6 = 76;
-            var var33: Array<Dynamic> = sourceAffects[var6];
-            var6 = var33.length;
-            if (var6 <= 0) {
-                var move2: tool.AutoMove;
-                move2 = this.move;
-                var6 = source.cx;
-                var canGoto2: Bool;
-                canGoto2 = move2.canGoto(var6, source.cy);
-                if (!canGoto2) {
-                    v *= 0.4;
-                }
-                if (this.nemesisTarget != source && (!source._targetable || !super.isOpponent(source) || !source.canBeHit())) {
-                    return;
-                }
-                var o: en.Mob.MobThreat;
-                o = null;
-                var6 = 0;
-                var threatList2: Array<en.Mob.MobThreat>;
-                threatList2 = cast this.threatList;
-                while (true) {
-                    if (var6 >= threatList2.length) {
-                        break;
-                    }
-                    var e: en.Mob.MobThreat;
-                    e = threatList2[var6];
-                    var6++;
-                    if (e.e == source) {
-                        o = e;
-                        break;
-                    }
-                }
-                if (o == null) {
-                    var threatList3: Array<en.Mob.MobThreat>;
-                    threatList3 = cast this.threatList;
-                    o = new en.Mob.MobThreat(source, 0.0, 0.0);
-                    var6 = threatList3.push(o);
-                }
-                if (o.score < max) {
-                    o.score = Math.min(o.score + v, max);
-                    try {
-                        cd2 = this.cd;
-                        var6 = 106954752;
-                        var6 = var6 | (source.__uid & 2097151);
-                        var67 = Math.ffloor(this.threatDecreaseDelayLastIncrement * (!this.move.canGoto(source.cx, source.cy) ? 0.3 : 1.0) * this.cd.baseFps * 1000.0) / 1000.0;
-                        get2 = cd2.fastCheck.get(var6);
-                        var24 = get2;
-                        if (var24 == null || !(var67 < var24.frames) || !false) {
-                            if (var67 <= 0.0 && var24 != null) {
-                                if (var24 != null) {
-                                    cd2.cdList.remove(var24);
-                                    var24.frames = 0.0;
-                                    cd2.fastCheck.remove(var24.k);
-                                }
-                            } else {
-                                if (var24 != null) {
-                                    var24.frames = var67;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(var6, var67);
-                                    cd2.fastCheck.set(var6, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                    } catch (get2:Dynamic) {
-                        var97 = 'addThreat fatal error: cd=${Std.string(this.cd == null)} source=${Std.string(source == null)} destroyed=${Std.string(this.destroyed)} source.id=';
-                        if (source == null) {
-                            var29 = null;
-                        } else {
-                            var6 = source.__uid;
-                            var29 = var6;
-                        }
-                        if (var29 == null) {
-                            var98 = null;
-                        } else {
-                            var98 = Std.string(var29);
-                        }
-                        var99 = var97 + var98;
-                        var101 = var99 + " v=";
-                        var30 = new hl.Ref(var6);
-                        var103 = var101 + (@:privateAccess String.__alloc__(Native.n19131_ftos(v, var30), var6));
-                        var105 = var103 + " max=";
-                        var106 = new hl.Ref(var6);
-                        throw var105 + (@:privateAccess String.__alloc__(Native.n19131_ftos(max, var106), var6));
-                    }
-                    if (o.max < o.score) {
-                        o.max = o.score;
-                    }
-                }
+        if (this.life > 0 && !this.destroyed && !(v < 0.0) && source != null) {
+            if (source.affects[76].length > 0) {
                 return;
+            }
+            if (!this.move.canGoto(source.cx, source.cy)) {
+                v *= 0.4;
+            }
+            if (this.nemesisTarget != source && (!source._targetable || !super.isOpponent(source) || !source.canBeHit())) {
+                return;
+            }
+            var o: en.Mob.MobThreat = null;
+            for (e in (cast this.threatList : Array<en.Mob.MobThreat>)) {
+                if (e.e == source) {
+                    o = e;
+                    break;
+                }
+            }
+            if (o == null) {
+                var list: Array<en.Mob.MobThreat> = cast this.threatList;
+                o = new en.Mob.MobThreat(source, 0.0, 0.0);
+                list.push(o);
+            }
+            if (o.score < max) {
+                o.score = Math.min(o.score + v, max);
+                try {
+                    var cd2: tool.Cooldown = this.cd;
+                    var key: Int = 106954752 | (source.__uid & 2097151);
+                    var cdFps: tool.Cooldown = this.cd;
+                    cd2._setF(key, this.threatDecreaseDelayLastIncrement * (!this.move.canGoto(source.cx, source.cy) ? 0.3 : 1.0) * cdFps.baseFps, false);
+                } catch (err:Dynamic) {
+                    hl.Api.rethrow('addThreat fatal error: cd=${Std.string(this.cd == null)} source=${Std.string(source == null)} destroyed=${Std.string(this.destroyed)} source.id=' + (source == null ? null : (source.__uid : Null<Int>)) + " v=" + v + " max=" + max);
+                }
+                if (o.max < o.score) {
+                    o.max = o.score;
+                }
             }
         }
     }
@@ -9839,62 +9767,15 @@ class Mob extends Entity {
         }
         super.postUpdate();
         this.spr.get_anim().genSpeed = this.getAnimSpeed();
-        var var18: tool.Cooldown;
-        var var172: Float;
-        var var21: Bool;
-        var var196: Bool;
-        if (this.affects[133].length <= 0) {
-            if (this.affects[24].length > 0) {
-                var18 = this.cd;
-                var172 = 0.1 * this.cd.baseFps;
-                if (var18.fastCheck.exists(497025024)) {
-                    var21 = true;
-                } else {
-                    var18._setF(497025024, var172, false);
-                    var21 = false;
-                }
-                var196 = !var21;
-            } else {
-                var196 = false;
-            }
-        } else {
-            var18 = this.cd;
-            var172 = 0.1 * this.cd.baseFps;
-            if (var18.fastCheck.exists(497025024)) {
-                var21 = true;
-            } else {
-                var18._setF(497025024, var172, false);
-                var21 = false;
-            }
-            var196 = !var21;
-        }
-        if (var196) {
+        var slowed: Bool = (this.affects[133].length > 0 || this.affects[24].length > 0) && !this.cd._hasSetS(497025024, 0.1, false);
+        if (slowed) {
             this._level.fx.slowedDown(this, 16511628);
         }
-        if (this.affects[33].length > 0 && !this.cd._hasSetF(499122176, 0.06 * this.cd.baseFps, false)) {
+        var caged: Bool = this.affects[33].length > 0 && !this.cd._hasSetS(499122176, 0.06, false);
+        if (caged) {
             this._level.fx.eliteCage(this, null);
         }
-        var var286: Bool;
-        if (this.elite) {
-            if (this.affects[33].length <= 0) {
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                var var257: Float;
-                var257 = 0.06 * this.cd.baseFps;
-                var var261: Bool;
-                if (cd3.fastCheck.exists(501219328)) {
-                    var261 = true;
-                } else {
-                    cd3._setF(501219328, var257, false);
-                    var261 = false;
-                }
-                var286 = !var261;
-            } else {
-                var286 = false;
-            }
-        } else {
-            var286 = false;
-        }
+        var var286: Bool = this.elite && this.affects[33].length <= 0 && !this.cd._hasSetS(501219328, 0.06, false);
         if (var286) {
             if (this.affects[48].length <= 0) {
                 this._level.fx.elite(this, this.affects[34].length > 0);
@@ -9907,27 +9788,7 @@ class Mob extends Entity {
         } else {
             var30 = false;
         }
-        var var350: Bool;
-        if (var30 && Std.is(this.parent, en.mob.Necromant)) {
-            if (this.affects[79].length > 0) {
-                var cd4: tool.Cooldown;
-                cd4 = this.cd;
-                var var323: Float;
-                var323 = 0.4 * this.cd.baseFps;
-                var var33: Bool;
-                if (cd4.fastCheck.exists(503316480)) {
-                    var33 = true;
-                } else {
-                    cd4._setF(503316480, var323, false);
-                    var33 = false;
-                }
-                var350 = !var33;
-            } else {
-                var350 = false;
-            }
-        } else {
-            var350 = false;
-        }
+        var var350: Bool = var30 && Std.is(this.parent, en.mob.Necromant) && this.affects[79].length > 0 && !this.cd._hasSetS(503316480, 0.4, false);
         if (var350) {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
@@ -9935,10 +9796,11 @@ class Mob extends Entity {
             var signMod: ((Float, Float) -> Float) = MLib.hMod;
             var sign: ((Float) -> Int) = MLib.sign;
             var round: ((Float) -> Int) = MLib.round;
-            var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+            var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
             var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
             var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
             var rad: ((Float) -> Float) = MLib.toRad;
+            var rtParticlePow = Math.pow;
             var mod: ((Float, Float) -> Float) = MLib.sMod;
             var min: ((Float, Float) -> Float) = MLib.fmin;
             var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -9946,7 +9808,7 @@ class Mob extends Entity {
             var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
             var isNaN: ((Float) -> Bool) = Math.isNaN;
             var isEven: ((Int) -> Bool) = MLib.isEven;
-            var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+            var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
             var int: ((Int) -> Int) = (v) -> v;
             var imin: ((Int, Int) -> Int) = MLib.min;
             var floor: ((Float) -> Int) = MLib.floor;
@@ -9985,8 +9847,9 @@ class Mob extends Entity {
             var offset: Int = (necromant.dir > 0 ? 48 : -48);
             var fromX: Float = (necromant.cx + necromant.xr) * 24.0 + offset;
             var fromY: Float = (necromant.cy + necromant.yr) * 24.0 - necromant.hei * 0.5;
-            var targetX: Float = (this.cx + this.xr) * 24.0;
-            var targetY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var target: en.Mob = this;
+            var targetX: Float = (target.cx + target.xr) * 24.0;
+            var targetY: Float = (target.cy + target.yr) * 24.0 - target.hei * 0.5;
             var ConstGRID: Int = 24;
             var a: Float = atan2(targetY - fromY, targetX - fromX);
             fromX += cos(a) * 25.0;
@@ -10000,81 +9863,38 @@ class Mob extends Entity {
             for (i in 0...n) {
                 var offX: Float = (i != 0 && i != n - 1 ? rnd(2.0, 4.0, true) : 0.0);
                 var offY: Float = (i != 0 && i != n - 1 ? rnd(2.0, 4.0, true) : 0.0);
-                var x: Float;
-                x = fromX + cos(a) * d * ((1 + i) / n) + offX;
-                var y: Float;
-                y = fromY + sin(a) * d * ((1 + i) / n) + offY;
+                var x: Float = fromX + cos(a) * d * ((1 + i) / n) + offX;
+                var y: Float = fromY + sin(a) * d * ((1 + i) / n) + offY;
                 for (j in 0...5) {
-                    var ang: Float;
-                    ang = atan2(ly - y, lx - x);
-                    var p: HParticle;
-                    p = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), (null : { var __alloc: Int; }));
-                    var c: Int;
-                    c = lerpColor(cast(colorStart, Int), cast(colorEnd, Int), clamp(i / n + 0.5, 0.0, 1.0));
-                    var var461: Float;
-                    var461 = 16777215 >>> 16;
-                    var var464: Float;
-                    var464 = c >>> 16;
-                    var var467: Float;
-                    var467 = var461 + (var464 - var461) * 1.0;
-                    p.r = Std.int((var461 + (var464 - var461) * 1.0 > 0.0 ? var467 + 0.5 : (var467 < 0.0 ? var467 - 0.5 : 0.0))) / 255.0;
-                    var var481: Float;
-                    var481 = 16777215 >>> 8 & 255;
-                    var var117: Float;
-                    var117 = c >>> 8 & 255;
-                    var var488: Float;
-                    var488 = var481 + (var117 - var481) * 1.0;
-                    p.g = Std.int((var481 + (var117 - var481) * 1.0 > 0.0 ? var488 + 0.5 : (var488 < 0.0 ? var488 - 0.5 : 0.0))) / 255.0;
-                    var var500: Float;
-                    var500 = 16777215 & 255;
-                    var var119: Float;
-                    var119 = c & 255;
-                    var var505: Float;
-                    var505 = var500 + (var119 - var500) * 1.0;
-                    p.b = Std.int((var500 + (var119 - var500) * 1.0 > 0.0 ? var505 + 0.5 : (var505 < 0.0 ? var505 - 0.5 : 0.0))) / 255.0;
+                    var ang: Float = atan2(ly - y, lx - x);
+                    var p: HParticle = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), (null : { var __alloc: Int; }));
+                    var c: Int = lerpColor(cast(colorStart, Int), cast(colorEnd, Int), clamp(i / n + 0.5, 0.0, 1.0));
+                    p.colorize(c);
                     p.setFadeS(rnd(0.6, 0.8) * (1.0 - i / n), 0.1 * j, 0.2 + 0.1 * j);
-                    var pT: h2d.Tile;
-                    pT = p.t;
-                    var width2: Int;
-                    width2 = pT.width;
+                    var pT: h2d.Tile = p.t;
                     pT.dx = -Std.int(0.08 * pT.width);
-                    var height2: Int;
-                    height2 = pT.height;
                     pT.dy = -Std.int(0.5 * pT.height);
                     p.animXr = 0.08;
                     p.animYr = 0.5;
-                    var var557: Float;
-                    var557 = sqrt(dist(x - lx, ly - y)) + step * 0.5 + rnd(0.0, 4.0);
-                    var pT2: h2d.Tile;
-                    pT2 = p.t;
+                    var var557: Float = sqrt(dist(x - lx, ly - y)) + step * 0.5 + rnd(0.0, 4.0);
                     p.scaleX = var557 / p.t.width;
                     p.scaleY = rnd(1.0, 1.5, true);
                     p.rotation = ang + rnd(0.0, 0.02, true);
                     p.set_lifeS(rnd(0.2, 0.3));
-                    var var582: Float;
-                    var582 = j * (0.2 * i / n);
-                    var pFps: Int;
-                    pFps = p.fps;
-                    var pFps2: Float;
-                    pFps2 = p.fps;
-                    var var585: Float;
-                    var585 = var582 * pFps2;
-                    var var587: Float;
-                    var587 = (var582 * pFps2 < 0.0 ? 0.0 : var585);
-                    p.visible = !p.killed && var587 <= 0.0;
-                    p.delayF = var587;
+                    var var582: Float = j * (0.2 * i / n);
+                    p.set_delayS(var582);
                 }
                 lx = x;
                 ly = y;
             }
         }
-        if (this.cd.fastCheck.exists(505413632) && !this.cd._hasSetF(507510784, 0.06 * this.cd.baseFps, false)) {
+        var rising: Bool = this.cd.fastCheck.exists(505413632) && !this.cd._hasSetS(507510784, 0.06, false);
+        if (rising) {
             this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(505413632), null);
         }
         if (this.lifeBar != null && this.lifeBar.visible) {
             if (this.affects[48].length > 0 && !this.invisibilitySuspended() || this.cd != null && this.cd.fastCheck.exists(46137344)) {
-                var lifeBar2: LifeBar;
-                lifeBar2 = this.lifeBar;
+                var lifeBar2: LifeBar = this.lifeBar;
                 lifeBar2.visible = false;
                 lifeBar2.outline.visible = lifeBar2.lastMax.visible = lifeBar2.bar.visible = lifeBar2.bg.visible = lifeBar2.visible;
                 for (var669 in lifeBar2.lines) {
@@ -10082,12 +9902,12 @@ class Mob extends Entity {
                 }
             }
         }
-        if (this.cd != null && this.cd.fastCheck.exists(46137344) && !this.cd._hasSetF(509607936, 0.1 * this.cd.baseFps, false)) {
+        var smoking: Bool = this.cd != null && this.cd.fastCheck.exists(46137344) && !this.cd._hasSetS(509607936, 0.1, false);
+        if (smoking) {
             this._level.fx.smellSmoke(this, 8650752, null);
         }
         if (this.cd.fastCheck.exists(262144000)) {
-            var var723: Float = this.cd._getRatio(262144000);
-            this.preRevealAnim(1.0 - var723);
+            this.preRevealAnim(1.0 - this.cd._getRatio(262144000));
         }
     }
 

@@ -315,3 +315,9 @@ class SwitchCases {}
     var Case2 = 2;
     var Case3 = 3;
 }
+
+@:enum abstract TierCase(String) from String {
+    var Brutality = "Brutality";
+    var Survival = "Survival";
+    var Tactic = "Tactic";
+}

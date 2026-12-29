@@ -808,222 +808,173 @@ class Harpy extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (!super.isUnconscious() && !this.cd.fastCheck.exists(1717567488)) {
-            if (super.hasSkillCharging()) {
-                this.dx *= 0.2;
-                this.dy *= 0.2;
-                return;
-            }
-            var var18: Bool;
-            if (this.aTarget != null && Std.is(this.aTarget, en.Hero)) {
-                var aTarget2: en.Hero;
-                aTarget2 = (cast this.aTarget : en.Hero);
-                if (en.Hero.MAX_NEARBY_DIST < 5) {
-                    throw 'Cannot count nearby mobs at dist ${5} (max=${en.Hero.MAX_NEARBY_DIST})';
-                }
-                var18 = aTarget2.nearbyMobCounts[5] > 2;
-            } else {
-                var18 = false;
-            }
-            if (var18 && !this.cd.fastCheck.exists(648019968)) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                cd2._setF(648019968, (1.0 + Math.random() * 0.5) * this.cd.baseFps, false);
-                if (Std.random(100) < 40) {
-                    this.tryToFlee();
-                }
-            }
-            if (this.aTarget != null) {
-                if (super.lookAtDelayed(this.aTarget)) {
-                    if (this.cd.fastCheck.exists(559939584)) {
-                        var aTarget5: Entity;
-                        aTarget5 = this.aTarget;
-                        var var141: Float = (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-                        var a: Float;
-                        a = 3.14 + var141 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-                        var d: Float;
-                        d = (4.0 + Math.random() * 2.0) * 24.0;
-                        var moveSpeedMul: Float;
-                        moveSpeedMul = super.getMoveSpeedMul();
-                        super.get_mvFly().speed = 0.6 * moveSpeedMul;
-                        var move2: tool.AutoMove;
-                        move2 = this.move;
-                        var aTarget3: Entity;
-                        aTarget3 = this.aTarget;
-                        var var203: Float;
-                        var203 = (aTarget3.cx + aTarget3.xr) * 24.0 + Math.cos(a) * d;
-                        var aTarget4: Entity;
-                        aTarget4 = this.aTarget;
-                        move2.gotoPixel(var203, (aTarget4.cy + aTarget4.yr) * 24.0 - aTarget4.hei * 0.5 + Math.sin(a) * d);
-                    } else {
-                        if (!this.cd.fastCheck.exists(650117120)) {
-                            var cd3: tool.Cooldown;
-                            cd3 = this.cd;
-                            cd3._setF(650117120, (2.0 + Math.random()) * this.cd.baseFps, false);
-                            this.side = Std.random(2) * 2 - 1;
-                        }
-                        super.get_mvFly().speed = super.getMoveSpeedMul();
-                        var aTarget6: Entity;
-                        aTarget6 = this.aTarget;
-                        var aTarget7: Entity;
-                        aTarget7 = this.aTarget;
-                        this.move.gotoPixel((aTarget6.cx + aTarget6.xr) * 24.0 + this.side * 25, (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 - (20.0 + Math.random() * 10.0));
-                    }
-                }
-            } else {
-                if (this.attach == null) {
-                    this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-                    var cd4: tool.Cooldown;
-                    cd4 = this.cd;
-                    cd4._unsetK(645922816);
-                }
-                if (!this.cd.fastCheck.exists(645922816)) {
-                    var cd5: tool.Cooldown;
-                    cd5 = this.cd;
-                    cd5._setF(645922816, (1.2 + Math.random() * 1.3) * this.cd.baseFps, false);
-                    var var359: Int;
-                    var359 = Std.int(this.attach.x / 24.0);
-                    var var363: Float;
-                    var363 = this.attach.y / 24.0;
-                    var cs: Array<h2d.col.IPoint>;
-                    cs = ([] : Array<h2d.col.IPoint>);
-                    for (var43 in Bresenham.getDisc(var359, Std.int(var363), 4)) {
-                        var var44: LevelMap = (this._level == null ? null : this._level.map);
-                        var x2: Int;
-                        x2 = var43.x;
-                        var y2: Int;
-                        y2 = var43.y;
-                        var var407: Bool;
-                        if (!(var44.hasColl(x2, y2))) {
-                            var var48: LevelMap = (this._level == null ? null : this._level.map);
-                            var x3: Int;
-                            x3 = var43.x;
-                            var var392: Int;
-                            var392 = var43.y + 1;
-                            var407 = !(var48.hasColl(x3, var392));
-                        } else {
-                            var407 = false;
-                        }
-                        var var431: Bool;
-                        if (var407) {
-                            var var409: LevelMap = (this._level == null ? null : this._level.map);
-                            var var413: Int;
-                            var413 = var43.x - 1;
-                            var y3: Int;
-                            y3 = var43.y;
-                            var431 = !(var409.hasColl(var413, y3));
-                        } else {
-                            var431 = false;
-                        }
-                        var var455: Bool;
-                        if (var431) {
-                            var var433: LevelMap = (this._level == null ? null : this._level.map);
-                            var var437: Int;
-                            var437 = var43.x + 1;
-                            var y4: Int;
-                            y4 = var43.y;
-                            var455 = !(var433.hasColl(var437, y4));
-                        } else {
-                            var455 = false;
-                        }
-                        var var476: Bool;
-                        if (var455) {
-                            var var457: LevelMap = (this._level == null ? null : this._level.map);
-                            var var464: Int;
-                            var464 = var43.x + var43.y * var457.wid;
-                            var var55: Bool;
-                            if (var464 >= var457.fastSpots.length) {
-                                var55 = false;
-                            } else {
-                                var var56: SpotFlags;
-                                var56 = var457.fastSpots[var464];
-                                var spotK: Int = 17;
-                                if (var56 != null && (spotK > 31 ? var56.high : var56.low) & 1 << spotK != 0) { var55 = true; } else { var55 = false; }
-                            }
-                            var476 = !var55;
-                        } else {
-                            var476 = false;
-                        }
-                        if (var476) {
-                            cs.push(var43);
-                        }
-                    }
-                    var h: tool.DecisionHelper<Dynamic>;
-                    h = new tool.DecisionHelper((cast cs : Array<Dynamic>));
-                    var hElementsCount: Int;
-                    hElementsCount = h.elementsCount;
-                    for (var481 in 0...hElementsCount) {
-                        if (!h.all[var481].out) {
-                            h.all[var481].item;
-                            var var496: tool.DecisionHelper.DecisionElement<Dynamic>;
-                            var496 = h.all[var481];
-                            var496.score += Std.random(51) * (Std.random(2) * 2 - 1);
-                        }
-                    }
-                    for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35335) : Array<en.mob.Harpy>)) {
-                        if (e != this && !e.destroyed && !e.isOutOfGame) {
-                            var hElementsCount2: Int;
-                            hElementsCount2 = h.elementsCount;
-                            for (var525 in 0...hElementsCount2) {
-                                if (!h.all[var525].out) {
-                                    var var533: tool.DecisionHelper.DecisionElement<Dynamic>;
-                                    var533 = h.all[var525];
-                                    var score2: Float;
-                                    score2 = var533.score;
-                                    h.all[var525].item;
-                                    var var544: Float;
-                                    if (e == null) {
-                                        var544 = 99999.0;
-                                    } else {
-                                        var var546: Float;
-                                        if (e == null) {
-                                            var546 = 99999.0;
-                                        } else {
-                                            var var555: Float;
-                                            var555 = this.cx + this.xr - (e.cx + e.xr);
-                                            var var568: Float;
-                                            var568 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                                            var546 = var555 * var555 + var568 * var568;
-                                        }
-                                        var544 = Math.sqrt(var546);
-                                    }
-                                    var533.score = score2 + -var544 / 2.0;
-                                }
-                            }
-                        }
-                    }
-                    var best: h2d.col.IPoint;
-                    best = h.getBest();
-                    if (best != null) {
-                        var wander2: tool.FPoint;
-                        wander2 = this.wander;
-                        var attachX: Float;
-                        attachX = this.attach.x;
-                        var var582: Int;
-                        var582 = best.x * 24;
-                        var attachX2: Float;
-                        attachX2 = this.attach.x;
-                        wander2.x = attachX + (var582 - attachX2);
-                        var attachY: Float;
-                        attachY = this.attach.y;
-                        var var592: Int;
-                        var592 = best.y * 24;
-                        var attachY2: Float;
-                        attachY2 = this.attach.y;
-                        wander2.y = attachY + (var592 - attachY2);
-                        super.setDirDelayed(((this.cx + this.xr) * 24.0 < this.wander.x ? 1 : -1));
-                    }
-                }
-                var moveSpeedMul2: Float;
-                moveSpeedMul2 = super.getMoveSpeedMul();
-                super.get_mvFly().speed = 0.3 * moveSpeedMul2;
-                this.move.gotoPixel(this.wander.x, this.wander.y);
-                this.dx += Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-                this.dy += Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-            }
+        var self = this;
+        if (super.isUnconscious() || this.cd.fastCheck.exists(1717567488)) {
             return;
         }
+        if (super.hasSkillCharging()) {
+            this.dx *= 0.2;
+            this.dy *= 0.2;
+            return;
+        }
+        var var18: Bool;
+        if (this.aTarget != null && Std.is(this.aTarget, en.Hero)) {
+            var aTarget2: en.Hero = (cast this.aTarget : en.Hero);
+            if (5 > en.Hero.MAX_NEARBY_DIST) {
+                throw 'Cannot count nearby mobs at dist ${5} (max=${en.Hero.MAX_NEARBY_DIST})';
+            }
+            var18 = aTarget2.nearbyMobCounts[5] > 2;
+        } else {
+            var18 = false;
+        }
+        if (var18 && !this.cd.fastCheck.exists(648019968)) {
+            var cd2: tool.Cooldown = this.cd;
+            var checkedCooldown3 = this.cd;
+            cd2._setF(648019968, (1.0 + Math.random() * 0.5) * checkedCooldown3.baseFps, false);
+            if (Std.random(100) < 40) {
+                this.tryToFlee();
+            }
+        }
+        if (this.aTarget != null) {
+            if (super.lookAtDelayed(this.aTarget)) {
+                if (this.cd.fastCheck.exists(559939584)) {
+                    var aTarget5: Entity = this.aTarget;
+                    var a: Float = 3.14 + ((aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0))) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+                    var d: Float = (4.0 + Math.random() * 2.0) * 24.0;
+                    var moveSpeedMul: Float = super.getMoveSpeedMul();
+                    super.get_mvFly().speed = 0.6 * moveSpeedMul;
+                    var move2: tool.AutoMove = this.move;
+                    var aTarget3: Entity = this.aTarget;
+                    var var203: Float = (aTarget3.cx + aTarget3.xr) * 24.0 + Math.cos(a) * d;
+                    var aTarget4: Entity = this.aTarget;
+                    move2.gotoPixel(var203, (aTarget4.cy + aTarget4.yr) * 24.0 - aTarget4.hei * 0.5 + Math.sin(a) * d);
+                } else {
+                    if (!this.cd.fastCheck.exists(650117120)) {
+                        var cd3: tool.Cooldown = this.cd;
+                        var checkedCooldown2 = this.cd;
+                        cd3._setF(650117120, (2.0 + Math.random()) * checkedCooldown2.baseFps, false);
+                        this.side = Std.random(2) * 2 - 1;
+                    }
+                    super.get_mvFly().speed = super.getMoveSpeedMul();
+                    var aTarget6: Entity = this.aTarget;
+                    var aTarget7: Entity = this.aTarget;
+                    this.move.gotoPixel((aTarget6.cx + aTarget6.xr) * 24.0 + this.side * 25, (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 - (20.0 + Math.random() * 10.0));
+                }
+            }
+        } else {
+            if (this.attach == null) {
+                this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                var cd4: tool.Cooldown = this.cd;
+                cd4._unsetK(645922816);
+            }
+            if (!this.cd.fastCheck.exists(645922816)) {
+                var cd5: tool.Cooldown = this.cd;
+                var checkedCooldown = this.cd;
+                cd5._setF(645922816, (1.2 + Math.random() * 1.3) * checkedCooldown.baseFps, false);
+                var var359: Int = Std.int(this.attach.x / 24.0);
+                var var363: Float = this.attach.y / 24.0;
+                var cs: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
+                for (var43 in Bresenham.getDisc(var359, Std.int(var363), 4)) {
+                    var var44: LevelMap = (self._level == null ? null : self._level.map);
+                    var x2: Int = var43.x;
+                    var y2: Int = var43.y;
+                    var var407: Bool;
+                    if (!(var44.hasColl(x2, y2))) {
+                        var var48: LevelMap = (self._level == null ? null : self._level.map);
+                        var x3: Int = var43.x;
+                        var var392: Int = var43.y + 1;
+                        var407 = !(var48.hasColl(x3, var392));
+                    } else {
+                        var407 = false;
+                    }
+                    var var431: Bool;
+                    if (var407) {
+                        var var409: LevelMap = (self._level == null ? null : self._level.map);
+                        var var413: Int = var43.x - 1;
+                        var y3: Int = var43.y;
+                        var431 = !(var409.hasColl(var413, y3));
+                    } else {
+                        var431 = false;
+                    }
+                    var var455: Bool;
+                    if (var431) {
+                        var var433: LevelMap = (self._level == null ? null : self._level.map);
+                        var var437: Int = var43.x + 1;
+                        var y4: Int = var43.y;
+                        var455 = !(var433.hasColl(var437, y4));
+                    } else {
+                        var455 = false;
+                    }
+                    var var476: Bool;
+                    if (var455) {
+                        var var457: LevelMap = (self._level == null ? null : self._level.map);
+                        var spotK: Int = 17;
+                        var var464: Int = var43.x + var43.y * var457.wid;
+                        var var55: Bool;
+                        if (var464 >= var457.fastSpots.length) {
+                            var55 = false;
+                        } else {
+                            var var56: SpotFlags = var457.fastSpots[var464];
+                            if (var56 != null && (spotK > 31 ? var56.high : var56.low) & 1 << spotK != 0) { var55 = true; } else { var55 = false; }
+                        }
+                        var476 = !var55;
+                    } else {
+                        var476 = false;
+                    }
+                    if (var476) {
+                        cs.push(var43);
+                    }
+                }
+                var h: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast cs : Array<h2d.col.IPoint>));
+                h.score(function(element1) {
+                    element1;
+                    return Std.random(51) * (Std.random(2) * 2 - 1);
+                });
+                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35335) : Array<en.mob.Harpy>)) {
+                    if (e != this && !e.destroyed && !e.isOutOfGame) {
+                        h.score(function(element2) {
+                            element2;
+                            var var544: Float;
+                            if (e == null) {
+                                var544 = 99999.0;
+                            } else {
+                                var var546: Float;
+                                if (e == null) {
+                                    var546 = 99999.0;
+                                } else {
+                                    var var555: Float = self.cx + self.xr - (e.cx + e.xr);
+                                    var var568: Float = self.cy + self.yr - 0.020833333333333332 * self.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                                    var546 = var555 * var555 + var568 * var568;
+                                }
+                                var544 = Math.sqrt(var546);
+                            }
+                            return -var544 / 2.0;
+                        });
+                    }
+                }
+                var best: h2d.col.IPoint = h.getBest();
+                if (best != null) {
+                    var wander2: tool.FPoint = this.wander;
+                    var attachX: Float = this.attach.x;
+                    var var582: Int = best.x * 24;
+                    var attachX2: Float = this.attach.x;
+                    wander2.x = attachX + (var582 - attachX2);
+                    var attachY: Float = this.attach.y;
+                    var var592: Int = best.y * 24;
+                    var attachY2: Float = this.attach.y;
+                    wander2.y = attachY + (var592 - attachY2);
+                    super.setDirDelayed(((this.cx + this.xr) * 24.0 < this.wander.x ? 1 : -1));
+                }
+            }
+            var moveSpeedMul2: Float = super.getMoveSpeedMul();
+            super.get_mvFly().speed = 0.3 * moveSpeedMul2;
+            this.move.gotoPixel(this.wander.x, this.wander.y);
+            this.dx += Math.random() * 0.02 * (Std.random(2) * 2 - 1);
+            this.dy += Math.random() * 0.02 * (Std.random(2) * 2 - 1);
+        }
+        return;
     }
+
 
     public function stopCharge(): Void {
         if (!this.charging) {

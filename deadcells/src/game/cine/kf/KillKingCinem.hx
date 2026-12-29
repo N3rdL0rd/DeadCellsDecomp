@@ -461,14 +461,13 @@ class KillKingCinem extends KeyframesCinematic {
             var76 = (var74 < var71 ? var74 + 1 : var74);
         } else {
             if (var71 < 0.0) {
-                var var80: Int;
-                var80 = Std.int(var71 - 0.5);
+                var var80: Int = Std.int(var71 - 0.5);
                 var76 = (var80 < var71 ? var80 + 1 : var80);
             } else {
                 var76 = 0;
             }
         }
-        var var87: Float = var76 + padding;
+        var var87: Float = (var76 : Float) + padding;
         var var89: Float = var65 + Math.random() * (var87 - var65);
         var var91: Float = -padding;
         var var96: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -479,25 +478,25 @@ class KillKingCinem extends KeyframesCinematic {
             var106 = (var103 < var100 ? var103 + 1 : var103);
         } else {
             if (var100 < 0.0) {
-                var var110: Int;
-                var110 = Std.int(var100 - 0.5);
+                var var110: Int = Std.int(var100 - 0.5);
                 var106 = (var110 < var100 ? var110 + 1 : var110);
             } else {
                 var106 = 0;
             }
         }
-        var var117: Float = var106 + padding;
+        var var117: Float = (var106 : Float) + padding;
         var var119: Float = var91 + Math.random() * (var117 - var91);
-        var p: HParticle = this.fxPool.alloc(this.fxSbAdd, var16, var89, var119, false, null, null);
-        var var125: Float = 16777215 >>> 16;
-        var var33: Float = var125 + ((((c >>> 16 : UInt))) - var125) * 1.0;
-        p.r = Std.int((var33 > 0.0 ? var33 + 0.5 : (var33 < 0.0 ? var33 - 0.5 : 0.0))) / 255.0;
-        var var143: Float = 16777215 >>> 8 & 255;
-        var var150: Float = var143 + ((((c >>> 8 & 255 : UInt))) - var143) * 1.0;
-        p.g = Std.int((var150 > 0.0 ? var150 + 0.5 : (var150 < 0.0 ? var150 - 0.5 : 0.0))) / 255.0;
-        var var162: Float = 16777215 & 255;
-        var var167: Float = var162 + (((c & 255 : UInt)) - var162) * 1.0;
-        p.b = Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0))) / 255.0;
+        var p: HParticle = this.fxPool.alloc(this.fxSbAdd, var16, var89, var119, (null : { var __alloc: Int; }), null);
+        var ratio1: Float = 1.0;
+        var rBase1: Float = cast(16777215, UInt) >>> 16;
+        var rMix1: Float = rBase1 + (((c >>> 16 : UInt) : Float) - rBase1) * ratio1;
+        p.r = Std.int((rMix1 > 0.0 ? rMix1 + 0.5 : (rMix1 < 0.0 ? rMix1 - 0.5 : 0.0))) / 255.0;
+        var gBase1: Float = ((cast(16777215, Int) >>> 8 & 255) : UInt);
+        var gMix1: Float = gBase1 + ((((c >>> 8 & 255) : UInt) : Float) - gBase1) * ratio1;
+        p.g = Std.int((gMix1 > 0.0 ? gMix1 + 0.5 : (gMix1 < 0.0 ? gMix1 - 0.5 : 0.0))) / 255.0;
+        var bBase1: Float = ((cast(16777215, Int) & 255) : UInt);
+        var bMix1: Float = bBase1 + ((((c & 255) : UInt) : Float) - bBase1) * ratio1;
+        p.b = Std.int((bMix1 > 0.0 ? bMix1 + 0.5 : (bMix1 < 0.0 ? bMix1 - 0.5 : 0.0))) / 255.0;
         p.setFadeS((0.5 + Math.random() * 0.25) * (0.2 + 0.8 * (1.0 - z)) * a, 0.0, 1.0);
         var var198: Float = 0.4 + z * (0.5 + Math.random() * 0.5);
         var var199: Float = cast(scale, Float);
@@ -505,11 +504,11 @@ class KillKingCinem extends KeyframesCinematic {
         p.dx = (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * z);
         p.dy = (0.06 + Math.random() * 0.24) * (0.3 + 0.7 * z);
         p.set_lifeS(1.0 + Math.random() * 2.0);
-        padding = 300;
-        z = Math.random() * 0.9;
+        var rtParticleValue50: Int = 300;
+        var rtParticleValue51: Float = Math.random() * 0.9;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var var36: tool.FxTileCache.FxTile = assetsFxTile2._fxParallaxDust[Std.random(assetsFxTile2._fxParallaxDust.length)];
-        var var238: Float = -padding;
+        var var238: Float = -rtParticleValue50;
         var var243: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var248: Float = var243 / this.fxSbAdd.scaleX;
         var var254: Int;
@@ -518,16 +517,15 @@ class KillKingCinem extends KeyframesCinematic {
             var254 = (var252 < var248 ? var252 + 1 : var252);
         } else {
             if (var248 < 0.0) {
-                var var258: Int;
-                var258 = Std.int(var248 - 0.5);
+                var var258: Int = Std.int(var248 - 0.5);
                 var254 = (var258 < var248 ? var258 + 1 : var258);
             } else {
                 var254 = 0;
             }
         }
-        var var265: Float = var254 + padding;
+        var var265: Float = (var254 : Float) + rtParticleValue50;
         var var269: Float = var238 + Math.random() * (var265 - var238);
-        var var271: Float = -padding;
+        var var271: Float = -rtParticleValue50;
         var var276: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var281: Float = var276 / this.fxSbAdd.scaleY;
         var var288: Int;
@@ -536,38 +534,38 @@ class KillKingCinem extends KeyframesCinematic {
             var288 = (var285 < var281 ? var285 + 1 : var285);
         } else {
             if (var281 < 0.0) {
-                var var292: Int;
-                var292 = Std.int(var281 - 0.5);
+                var var292: Int = Std.int(var281 - 0.5);
                 var288 = (var292 < var281 ? var292 + 1 : var292);
             } else {
                 var288 = 0;
             }
         }
-        var var299: Float = var288 + padding;
+        var var299: Float = (var288 : Float) + rtParticleValue50;
         var var301: Float = var271 + Math.random() * (var299 - var271);
-        p = this.fxPool.alloc(this.fxSbAdd, var36, var269, var301, false, null, null);
-        var var312: Float = 16777215 >>> 16;
-        var var54: Float = var312 + ((((c >>> 16 : UInt))) - var312) * 1.0;
-        p.r = Std.int((var54 > 0.0 ? var54 + 0.5 : (var54 < 0.0 ? var54 - 0.5 : 0.0))) / 255.0;
-        var var330: Float = 16777215 >>> 8 & 255;
-        var var337: Float = var330 + ((((c >>> 8 & 255 : UInt))) - var330) * 1.0;
-        p.g = Std.int((var337 > 0.0 ? var337 + 0.5 : (var337 < 0.0 ? var337 - 0.5 : 0.0))) / 255.0;
-        var var349: Float = 16777215 & 255;
-        var var354: Float = var349 + (((c & 255 : UInt)) - var349) * 1.0;
-        p.b = Std.int((var354 > 0.0 ? var354 + 0.5 : (var354 < 0.0 ? var354 - 0.5 : 0.0))) / 255.0;
-        p.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - z)) * a, 0.0, 1.0);
-        var var385: Float = 0.4 + z * (0.2 + Math.random() * 0.2);
+        var rtParticleValue88: HParticle = this.fxPool.alloc(this.fxSbAdd, var36, var269, var301, (null : { var __alloc: Int; }), null);
+        var ratio2: Float = 1.0;
+        var rBase2: Float = cast(16777215, UInt) >>> 16;
+        var rMix2: Float = rBase2 + (((c >>> 16 : UInt) : Float) - rBase2) * ratio2;
+        rtParticleValue88.r = Std.int((rMix2 > 0.0 ? rMix2 + 0.5 : (rMix2 < 0.0 ? rMix2 - 0.5 : 0.0))) / 255.0;
+        var gBase2: Float = ((cast(16777215, Int) >>> 8 & 255) : UInt);
+        var gMix2: Float = gBase2 + ((((c >>> 8 & 255) : UInt) : Float) - gBase2) * ratio2;
+        rtParticleValue88.g = Std.int((gMix2 > 0.0 ? gMix2 + 0.5 : (gMix2 < 0.0 ? gMix2 - 0.5 : 0.0))) / 255.0;
+        var bBase2: Float = ((cast(16777215, Int) & 255) : UInt);
+        var bMix2: Float = bBase2 + ((((c & 255) : UInt) : Float) - bBase2) * ratio2;
+        rtParticleValue88.b = Std.int((bMix2 > 0.0 ? bMix2 + 0.5 : (bMix2 < 0.0 ? bMix2 - 0.5 : 0.0))) / 255.0;
+        rtParticleValue88.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - rtParticleValue51)) * a, 0.0, 1.0);
+        var var385: Float = 0.4 + rtParticleValue51 * (0.2 + Math.random() * 0.2);
         var var386: Float = cast(scale, Float);
-        p.scaleX = p.scaleY = var385 * var386;
-        p.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
-        p.dx = 0.7 + 3.0 * (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * z);
-        p.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * z);
-        p.set_lifeS(1.0 + Math.random() * 2.0);
-        padding = 300;
-        z = Math.random() * 0.9;
+        rtParticleValue88.scaleX = rtParticleValue88.scaleY = var385 * var386;
+        rtParticleValue88.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
+        rtParticleValue88.dx = 0.7 + 3.0 * (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * rtParticleValue51);
+        rtParticleValue88.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * rtParticleValue51);
+        rtParticleValue88.set_lifeS(1.0 + Math.random() * 2.0);
+        var rtParticleValue98: Int = 300;
+        var rtParticleValue99: Float = Math.random() * 0.9;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         var var440: tool.FxTileCache.FxTile = assetsFxTile3._fxParallaxDust[Std.random(assetsFxTile3._fxParallaxDust.length)];
-        var var444: Float = -padding;
+        var var444: Float = -rtParticleValue98;
         var var449: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var454: Float = var449 / this.fxSbAdd.scaleX;
         var var462: Int;
@@ -576,16 +574,15 @@ class KillKingCinem extends KeyframesCinematic {
             var462 = (var458 < var454 ? var458 + 1 : var458);
         } else {
             if (var454 < 0.0) {
-                var var466: Int;
-                var466 = Std.int(var454 - 0.5);
+                var var466: Int = Std.int(var454 - 0.5);
                 var462 = (var466 < var454 ? var466 + 1 : var466);
             } else {
                 var462 = 0;
             }
         }
-        var var473: Float = var462 + padding;
+        var var473: Float = (var462 : Float) + rtParticleValue98;
         var var477: Float = var444 + Math.random() * (var473 - var444);
-        var var479: Float = -padding;
+        var var479: Float = -rtParticleValue98;
         var var484: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var489: Float = var484 / this.fxSbAdd.scaleY;
         var var497: Int;
@@ -594,33 +591,33 @@ class KillKingCinem extends KeyframesCinematic {
             var497 = (var493 < var489 ? var493 + 1 : var493);
         } else {
             if (var489 < 0.0) {
-                var var501: Int;
-                var501 = Std.int(var489 - 0.5);
+                var var501: Int = Std.int(var489 - 0.5);
                 var497 = (var501 < var489 ? var501 + 1 : var501);
             } else {
                 var497 = 0;
             }
         }
-        var var508: Float = var497 + padding;
+        var var508: Float = (var497 : Float) + rtParticleValue98;
         var var512: Float = var479 + Math.random() * (var508 - var479);
-        p = this.fxPool.alloc(this.fxSbAdd, var440, var477, var512, false, null, null);
-        var var524: Float = 16777215 >>> 16;
-        var var530: Float = var524 + ((((c >>> 16 : UInt))) - var524) * 1.0;
-        p.r = Std.int((var530 > 0.0 ? var530 + 0.5 : (var530 < 0.0 ? var530 - 0.5 : 0.0))) / 255.0;
-        var var545: Float = 16777215 >>> 8 & 255;
-        var var553: Float = var545 + ((((c >>> 8 & 255 : UInt))) - var545) * 1.0;
-        p.g = Std.int((var553 > 0.0 ? var553 + 0.5 : (var553 < 0.0 ? var553 - 0.5 : 0.0))) / 255.0;
-        var var566: Float = 16777215 & 255;
-        var var572: Float = var566 + (((c & 255 : UInt)) - var566) * 1.0;
-        p.b = Std.int((var572 > 0.0 ? var572 + 0.5 : (var572 < 0.0 ? var572 - 0.5 : 0.0))) / 255.0;
-        p.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - z)) * a, 0.0, 1.0);
-        var var604: Float = 0.4 + z * (0.2 + Math.random() * 0.2);
+        var rtParticleValue136: HParticle = this.fxPool.alloc(this.fxSbAdd, var440, var477, var512, (null : { var __alloc: Int; }), null);
+        var ratio3: Float = 1.0;
+        var rBase3: Float = cast(16777215, UInt) >>> 16;
+        var rMix3: Float = rBase3 + (((c >>> 16 : UInt) : Float) - rBase3) * ratio3;
+        rtParticleValue136.r = Std.int((rMix3 > 0.0 ? rMix3 + 0.5 : (rMix3 < 0.0 ? rMix3 - 0.5 : 0.0))) / 255.0;
+        var gBase3: Float = ((cast(16777215, Int) >>> 8 & 255) : UInt);
+        var gMix3: Float = gBase3 + ((((c >>> 8 & 255) : UInt) : Float) - gBase3) * ratio3;
+        rtParticleValue136.g = Std.int((gMix3 > 0.0 ? gMix3 + 0.5 : (gMix3 < 0.0 ? gMix3 - 0.5 : 0.0))) / 255.0;
+        var bBase3: Float = ((cast(16777215, Int) & 255) : UInt);
+        var bMix3: Float = bBase3 + ((((c & 255) : UInt) : Float) - bBase3) * ratio3;
+        rtParticleValue136.b = Std.int((bMix3 > 0.0 ? bMix3 + 0.5 : (bMix3 < 0.0 ? bMix3 - 0.5 : 0.0))) / 255.0;
+        rtParticleValue136.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - rtParticleValue99)) * a, 0.0, 1.0);
+        var var604: Float = 0.4 + rtParticleValue99 * (0.2 + Math.random() * 0.2);
         var var605: Float = cast(scale, Float);
-        p.scaleX = p.scaleY = var604 * var605;
-        p.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
-        p.dx = 0.7 + 3.0 * (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * z);
-        p.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * z);
-        p.set_lifeS(1.0 + Math.random() * 2.0);
+        rtParticleValue136.scaleX = rtParticleValue136.scaleY = var604 * var605;
+        rtParticleValue136.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
+        rtParticleValue136.dx = 0.7 + 3.0 * (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * rtParticleValue99);
+        rtParticleValue136.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * rtParticleValue99);
+        rtParticleValue136.set_lifeS(1.0 + Math.random() * 2.0);
     }
 
 }

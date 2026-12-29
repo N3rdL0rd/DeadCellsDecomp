@@ -176,133 +176,25 @@ class BossRushStatue extends Entity {
             loop2.stack[loop2.stack.length - 1].speed = 0.1;
         }
         this.capTop.setFrame(statueState.cap);
-        var pant2: HSprite = this.pant;
-        var pantSpriteName: String = statueState.getPantSpriteName();
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (pantSpriteName == null) {
-                pant2.groupName = null;
-                pant2.group = null;
-                pant2.frameData = null;
-            }
-            if (pant2.allocated && pant2.lib != null) {
-                pant2.lib.removeChild(pant2);
-            }
-            pant2.lib = null;
-            if (pant2.allocated) {
-                pant2.lib.addChild(pant2);
-            }
-            if (pant2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = pant2.pivot;
-                pivot2.centerFactorX = pant2.lib.defaultCenterX;
-                pivot2.centerFactorY = pant2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (pantSpriteName != null && pantSpriteName != pant2.groupName) {
-            pant2.groupName = pantSpriteName;
-        }
-        if (!pant2.destroyed && pant2.lib != null && pant2.groupName != null) {
-            var lib3: SpriteLib = pant2.lib;
-            var groupName2: String = pant2.groupName;
-            var var92: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            pant2.group = var92;
-            var lib2: SpriteLib = pant2.lib;
-            var groupName3: String = pant2.groupName;
-            var var95: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var98: FrameData = (var95 == null ? null : var95.frames[0]);
-            pant2.frameData = var98;
-            if (pant2.frameData == null) {
-                throw 'Unknown frame: ${pant2.groupName}(${0})';
-            }
-            if (pant2.rawTile == null) {
-                pant2.rawTile = pant2.lib.pages[pant2.frameData.page].clone();
-            } else {
-                pant2.rawTile.setTexture(pant2.lib.pages[pant2.frameData.page].innerTex);
-            }
-            if (pant2.lastPage != pant2.frameData.page && pant2.onPageChange != null) {
-                pant2.onPageChange();
-            }
-            pant2.lastPage = pant2.frameData.page;
-            pant2.setFrame(0);
-        } else {
-            pant2.setEmptyTexture();
-        }
+        this.pant.set(null, statueState.getPantSpriteName());
         var loop3: AnimManager = this.skirt.get_anim().play("statueBRSkirt" + statueState.skirt, null, null).loop(null);
         if (!loop3.destroyed && loop3.stack.length > 0) {
             loop3.stack[loop3.stack.length - 1].speed = 0.1;
         }
-        var skullFrame: Int = statueState.skull - 1;
-        if (skullFrame < 0) {
-            skullFrame = 0;
-            this.skull.set_visible(false);
-            this.skullBack.set_visible(false);
-        } else {
-            this.skull.set_visible(true);
-            this.skullBack.set_visible(true);
-        }
-        this.skull.setFrame(skullFrame);
-        this.skullBack.setFrame(skullFrame);
-        var top2: HSprite = this.top;
-        var topSpriteName: String = statueState.getTopSpriteName();
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (topSpriteName == null) {
-                top2.groupName = null;
-                top2.group = null;
-                top2.frameData = null;
-            }
-            if (top2.allocated && top2.lib != null) {
-                top2.lib.removeChild(top2);
-            }
-            top2.lib = null;
-            if (top2.allocated) {
-                top2.lib.addChild(top2);
-            }
-            if (top2.pivot.isUndefined) {
-                var pivot3: SpritePivot;
-                pivot3 = top2.pivot;
-                pivot3.centerFactorX = top2.lib.defaultCenterX;
-                pivot3.centerFactorY = top2.lib.defaultCenterY;
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-            }
-        }
-        if (topSpriteName != null && topSpriteName != top2.groupName) {
-            top2.groupName = topSpriteName;
-        }
-        if (!top2.destroyed && top2.lib != null && top2.groupName != null) {
-            var lib4: SpriteLib = top2.lib;
-            var groupName4: String = top2.groupName;
-            var var215: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
-            top2.group = var215;
-            var lib5: SpriteLib = top2.lib;
-            var groupName5: String = top2.groupName;
-            var var220: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-            var var223: FrameData = (var220 == null ? null : var220.frames[0]);
-            top2.frameData = var223;
-            if (top2.frameData == null) {
-                throw 'Unknown frame: ${top2.groupName}(${0})';
-            }
-            if (top2.rawTile == null) {
-                top2.rawTile = top2.lib.pages[top2.frameData.page].clone();
+        {
+            var skullFrame: Int = statueState.skull - 1;
+            if (skullFrame < 0) {
+                skullFrame = 0;
+                this.skull.set_visible(false);
+                this.skullBack.set_visible(false);
             } else {
-                top2.rawTile.setTexture(top2.lib.pages[top2.frameData.page].innerTex);
+                this.skull.set_visible(true);
+                this.skullBack.set_visible(true);
             }
-            if (top2.lastPage != top2.frameData.page && top2.onPageChange != null) {
-                top2.onPageChange();
-            }
-            top2.lastPage = top2.frameData.page;
-            top2.setFrame(0);
-        } else {
-            top2.setEmptyTexture();
+            this.skull.setFrame(skullFrame);
+            this.skullBack.setFrame(skullFrame);
         }
+        this.top.set(null, statueState.getTopSpriteName());
         this.weapon.setFrame(statueState.weapon);
     }
 

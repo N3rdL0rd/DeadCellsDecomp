@@ -401,15 +401,12 @@ class CureMachine extends en.Interactive {
         for (c in this.cells) {
             var cScale: Float;
             cScale = c.scale;
-            var var85: Float;
-            var85 = Math.sin(Std.int(this._level.ftime) / c.speedX);
-            c.c.cellScale = cScale + var85 * 0.1;
+            c.c.cellScale = cScale + (Math.sin(Std.int(this._level.ftime) / c.speedX)) * 0.1;
             var cC: UpgradeCell;
             cC = c.c;
-            var var97: Float;
-            var97 = Math.cos(Std.int(this._level.ftime) / c.speedX) * c.rangeX;
+            var moved569: Float = 56.0 + (Math.cos(Std.int(this._level.ftime) / c.speedX) * c.rangeX) * 24.0 * 3.5;
             cC.posChanged = true;
-            cC.x = 56.0 + var97 * 24.0 * 3.5;
+            cC.x = moved569;
             if (this.state == en.inter.CMState.EmptyBigTank) {
                 var cC2: UpgradeCell;
                 cC2 = c.c;
@@ -417,7 +414,7 @@ class CureMachine extends en.Interactive {
                 var109 = cC2.y + super.get_tmod() * 2.0;
                 cC2.posChanged = true;
                 cC2.y = var109;
-                if (this.cellsContainer.height + 24 < c.c.y) {
+                if (c.c.y > this.cellsContainer.height + 24) {
                     var cC3: UpgradeCell;
                     cC3 = c.c;
                     if (cC3 != null && cC3.parent != null) {
@@ -442,12 +439,15 @@ class CureMachine extends en.Interactive {
             smallTankFill2.posChanged = true;
             smallTankFill2.scaleY = 61.0 * (1.0 - this.cells.length / this.maxCells);
         }
-        if (this.state == en.inter.CMState.EmptyLittleTank && this.cd.fastCheck.exists(536870912) && !this.cd._hasSetF(547356672, (0.01 + Math.random() * 0.019999999999999997) * this.cd.baseFps, false)) {
+        if (this.state == en.inter.CMState.EmptyLittleTank && this.cd.fastCheck.exists(536870912) && !this.cd._hasSetF(547356672, ({ var rate: tool.Cooldown = this.cd; (0.01 + Math.random() * 0.019999999999999997) * rate.baseFps; }), false)) {
             this.dropFall();
         }
-        if (!this.cd._hasSetF(549453824, (5.0 + Math.random() * 5.0) * this.cd.baseFps, false)) {
+        var rtClock = this.cd;
+        var rtRate = this.cd;
+        if (!rtClock._hasSetF(549453824, (5.0 + Math.random() * 5.0) * rtRate.baseFps, false)) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(551550976, (1.0 + Math.random() * 2.0) * this.cd.baseFps, false);
+            var checkedCooldown = this.cd;
+            cd3._setF(551550976, (1.0 + Math.random() * 2.0) * checkedCooldown.baseFps, false);
         }
         if (this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.EmptyLittleTank || this.cd.fastCheck.exists(551550976)) {
             if (!this.cd._hasSetF(553648128, 0.01 * this.cd.baseFps, false)) {

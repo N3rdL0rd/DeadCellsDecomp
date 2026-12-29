@@ -79,41 +79,31 @@ class Knight extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var h2: en.Hero;
+        var h2: Entity;
         if (this.cd.fastCheck.exists(878706688)) {
             if (this.gotKilled()) {
                 h2 = this.h;
-                var var39: String;
-                var39 = GetText.inlineL113(Lang.t, "Elle est morte.", null);
+                var text: String = GetText.inlineL113(Lang.t, "Elle est morte.", null);
                 if (h2.life > 0 && !h2.destroyed) {
-                    h2.say(var39, null, null, null);
+                    h2.say(text, null, null, null);
                     if (h2.lastSay != null) {
-                        var cd5: tool.Cooldown;
-                        cd5 = h2.cd;
-                        var cd4: tool.Cooldown;
-                        cd4 = h2.cd;
-                        var get4: tool.Cooldown.CdInst;
-                        get4 = h2.cd.fastCheck.get(226492416);
-                        var var21: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd5._setF(226492416, var21 / h2.cd.baseFps * 0.7 * cd4.baseFps, false);
+                        var cd2: tool.Cooldown = h2.cd;
+                        var cd3: tool.Cooldown = h2.cd;
+                        var get4: tool.Cooldown.CdInst = h2.cd.fastCheck.get(226492416);
+                        cd2._setF(226492416, (get4 == null ? 0.0 : get4.frames) / h2.cd.baseFps * 0.7 * cd3.baseFps, false);
                         h2.lastSay.hideBg();
                         h2.lastSay.tf.set_textColor(16777215);
                     }
                 }
             } else {
-                var var80: String;
-                var80 = GetText.inlineL113(Lang.t, "Vous avez mieux à faire...", null);
+                var text: String = GetText.inlineL113(Lang.t, "Vous avez mieux à faire...", null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(var80, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
-                        var cd6: tool.Cooldown;
-                        cd6 = this.cd;
-                        var cd7: tool.Cooldown;
-                        cd7 = this.cd;
-                        var get6: tool.Cooldown.CdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
-                        var var95: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, var95 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var cd2: tool.Cooldown = this.cd;
+                        var cd3: tool.Cooldown = this.cd;
+                        var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                        cd2._setF(226492416, (get6 == null ? 0.0 : get6.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -122,374 +112,330 @@ class Knight extends en.inter.Npc {
             return;
         }
         var onComplete: (Void -> Void) = function() {
-        var var6: User;
-        this.h.spr.get_anim().stopWithStateAnims();
-        if (this._level == null) {
-            var6 = null;
-        } else {
-            var6 = this._level.game.user;
-        }
-        var6.story.incNpcProgress(this.npcId);
-        this.closeAllSays();
-        this.stopTalking();
-        this._level.viewport.track(this.h, null);
-    };
+            this.h.spr.get_anim().stopWithStateAnims();
+            (this._level == null ? null : this._level.game.user).story.incNpcProgress(this.npcId);
+            this.closeAllSays();
+            this.stopTalking();
+            this._level.viewport.track(this.h, null);
+        };
         this.setHeadFlip(false);
-        var progress2: Int = this.progress;
-        var var35: User;
-        switch (progress2) {
+        switch (this.progress) {
             case 0:
-                var gc: GameCinematic = new GameCinematic();
-                gc.cm.__beginNewQueue();
-                gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, 2.0, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(function() {}, 100, null);
-                gc.cm.__add(() -> this.h.lookAt(this), 0, null);
-                gc.cm.__add(function() {}, 300, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne seriez pas le prisonnier décapité, vous ?", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.closeSay(), 0, null);
-                gc.cm.__add(function() {}, 150, null);
-                gc.cm.__add(function() { this.h.spr.get_anim().play("me", null, null); }, 0, null);
-                gc.cm.__add(function() {}, 1000, null);
-                gc.cm.__add(function() { this.h.spr.get_anim().play("yes", null, null); }, 0, null);
-                gc.cm.__add(function() {}, 1250, null);
-                gc.cm.__add(() -> this.say("...", null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez perdu votre langue ?", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Oh. Oui, pardon. Vous N'AVEZ PLUS de langue.", null), 12589080, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(function() {}, 400, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Cela doit être étrange de revenir d'entre les morts.", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(function() {
-        var play2: AnimManager = this.h.spr.get_anim().play("what", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.5;
-        }
-    }, 0, null);
-                gc.cm.__add(function() {}, 600, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez sûrement remarqué non ?", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(function() {}, 200, null);
-                gc.cm.__add(() -> this.setHeadFlip(true), 0, null);
-                gc.cm.__add(function() {}, 600, null);
-                gc.cm.__add(() -> this.setHeadFlip(false), 0, null);
-                gc.cm.__add(function() {}, 200, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne pouvez plus mourir.", null), 12589080, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ignore pourquoi...", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question...", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(() -> __anon_25801(__ClosureCtx_11316.Ctx(this, gc)), 0, null);
-                gc.cm.__add(function() {}, 0, "anim");
-                gc.cm.__add(() -> onComplete(), 0, null);
-                gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
-                gc.onSkip = onComplete;
+            var gc: GameCinematic = new GameCinematic();
+            gc.cm.__beginNewQueue();
+            gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
+            gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void))), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(function() {}, 100, null);
+            gc.cm.__add(() -> this.h.lookAt(this), 0, null);
+            gc.cm.__add(function() {}, 300, null);
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne seriez pas le prisonnier décapité, vous ?", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.closeSay(), 0, null);
+            gc.cm.__add(function() {}, 150, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("me", null, null); }, 0, null);
+            gc.cm.__add(function() {}, 1000, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("yes", null, null); }, 0, null);
+            gc.cm.__add(function() {}, 1250, null);
+            gc.cm.__add(() -> this.say("...", null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez perdu votre langue ?", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Oh. Oui, pardon. Vous N'AVEZ PLUS de langue.", null), 12589080, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc.cm.__add(function() {}, 400, null);
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Cela doit être étrange de revenir d'entre les morts.", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc.cm.__add(function() {
+                var play2: AnimManager = this.h.spr.get_anim().play("what", null, null);
+                if (!play2.destroyed && play2.stack.length > 0) {
+                    play2.stack[play2.stack.length - 1].speed = 1.5;
+                }
+            }, 0, null);
+            gc.cm.__add(function() {}, 600, null);
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez sûrement remarqué non ?", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc.cm.__add(function() {}, 200, null);
+            gc.cm.__add(() -> this.setHeadFlip(true), 0, null);
+            gc.cm.__add(function() {}, 600, null);
+            gc.cm.__add(() -> this.setHeadFlip(false), 0, null);
+            gc.cm.__add(function() {}, 200, null);
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne pouvez plus mourir.", null), 12589080, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ignore pourquoi...", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question...", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc.cm.__add(function(): Void {
+                var play2: AnimManager = this.h.spr.get_anim().play("travolta", null, null);
+                if (!play2.destroyed && play2.stack.length > 0) {
+                    play2.stack[play2.stack.length - 1].speed = 0.75;
+                }
+                play2.onEnd(() -> gc.cm.signal("anim"));
+            }, 0, null);
+            gc.cm.__add(function() {}, 0, "anim");
+            gc.cm.__add(() -> onComplete(), 0, null);
+            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+            gc.onSkip = onComplete;
             case 1:
-                var gc1: GameCinematic = new GameCinematic();
-                gc1.cm.__beginNewQueue();
-                gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                gc1.cm.__add(() -> gc1.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, 2.0, null), 0, null);
-                gc1.cm.__add(function() {}, 0, "");
-                gc1.cm.__add(function() {}, 100, null);
-                gc1.cm.__add(() -> this.h.lookAt(this), 0, null);
-                gc1.cm.__add(function() {}, 200, null);
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Déjà de retour ?", null), null, null, null), 0, null);
-                gc1.cm.__add(function() {}, 0, "");
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ca n'a pas l'air de s'être très bien passé pour vous on dirait.", null), null, null, null), 0, null);
-                gc1.cm.__add(function() {}, 0, "");
-                gc1.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc1.cm.__add(function() {}, 100, null);
-                gc1.cm.__add(function() { this.h.spr.get_anim().play("no", null, null); }, 0, null);
-                gc1.cm.__add(function() {}, 1500, null);
-                gc1.cm.__add(() -> this.setHeadFlip(true), 0, null);
-                gc1.cm.__add(function() {}, 1200, null);
-                gc1.cm.__add(() -> this.setHeadFlip(false), 0, null);
-                gc1.cm.__add(function() {}, 600, null);
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez remarqué que tout semble différent à chaque fois ?", null), null, null, null), 0, null);
-                gc1.cm.__add(function() {}, 0, "");
-                gc1.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc1.cm.__add(function() {
-        var arg0H: en.Hero = this.h;
-        var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
-        if (arg0H.onDirChange != null && arg0H.dir != var8) {
-            arg0H.onDirChange(var8);
-        }
-        arg0H.dir = var8;
-    }, 0, null);
-                gc1.cm.__add(function() {}, 700, null);
-                gc1.cm.__add(function() {
-        var arg0H: en.Hero = this.h;
-        var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
-        if (arg0H.onDirChange != null && arg0H.dir != var8) {
-            arg0H.onDirChange(var8);
-        }
-        arg0H.dir = var8;
-    }, 0, null);
-                gc1.cm.__add(function() {}, 500, null);
-                gc1.cm.__add(function() {
-        var play2: AnimManager = this.h.spr.get_anim().play("what", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 1.5;
-        }
-    }, 0, null);
-                gc1.cm.__add(function() {}, 600, null);
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "On croirait presque que cette île est vivante.", null), 12589080, null, null), 0, null);
-                gc1.cm.__add(function() {}, 0, "");
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "C'est ridicule, n'est-ce pas ?", null), null, null, null), 0, null);
-                gc1.cm.__add(function() {}, 0, "");
-                gc1.cm.__add(() -> onComplete(), 0, null);
-                gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
-                gc1.onSkip = onComplete;
+            var gc1: GameCinematic = new GameCinematic();
+            gc1.cm.__beginNewQueue();
+            gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
+            gc1.cm.__add(() -> gc1.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void))), 0, null);
+            gc1.cm.__add(function() {}, 0, "");
+            gc1.cm.__add(function() {}, 100, null);
+            gc1.cm.__add(() -> this.h.lookAt(this), 0, null);
+            gc1.cm.__add(function() {}, 200, null);
+            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Déjà de retour ?", null), null, null, null), 0, null);
+            gc1.cm.__add(function() {}, 0, "");
+            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ca n'a pas l'air de s'être très bien passé pour vous on dirait.", null), null, null, null), 0, null);
+            gc1.cm.__add(function() {}, 0, "");
+            gc1.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc1.cm.__add(function() {}, 100, null);
+            gc1.cm.__add(function() { this.h.spr.get_anim().play("no", null, null); }, 0, null);
+            gc1.cm.__add(function() {}, 1500, null);
+            gc1.cm.__add(() -> this.setHeadFlip(true), 0, null);
+            gc1.cm.__add(function() {}, 1200, null);
+            gc1.cm.__add(() -> this.setHeadFlip(false), 0, null);
+            gc1.cm.__add(function() {}, 600, null);
+            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez remarqué que tout semble différent à chaque fois ?", null), null, null, null), 0, null);
+            gc1.cm.__add(function() {}, 0, "");
+            gc1.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc1.cm.__add(function() {
+                var arg0H: Entity = this.h;
+                var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
+                if (arg0H.onDirChange != null && arg0H.dir != var8) {
+                    arg0H.onDirChange(var8);
+                }
+                arg0H.dir = var8;
+            }, 0, null);
+            gc1.cm.__add(function() {}, 700, null);
+            gc1.cm.__add(function() {
+                var arg0H: Entity = this.h;
+                var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
+                if (arg0H.onDirChange != null && arg0H.dir != var8) {
+                    arg0H.onDirChange(var8);
+                }
+                arg0H.dir = var8;
+            }, 0, null);
+            gc1.cm.__add(function() {}, 500, null);
+            gc1.cm.__add(function() {
+                var play2: AnimManager = this.h.spr.get_anim().play("what", null, null);
+                if (!play2.destroyed && play2.stack.length > 0) {
+                    play2.stack[play2.stack.length - 1].speed = 1.5;
+                }
+            }, 0, null);
+            gc1.cm.__add(function() {}, 600, null);
+            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "On croirait presque que cette île est vivante.", null), 12589080, null, null), 0, null);
+            gc1.cm.__add(function() {}, 0, "");
+            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "C'est ridicule, n'est-ce pas ?", null), null, null, null), 0, null);
+            gc1.cm.__add(function() {}, 0, "");
+            gc1.cm.__add(() -> onComplete(), 0, null);
+            gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
+            gc1.onSkip = onComplete;
             case 2:
-                var gc2: GameCinematic = new GameCinematic();
-                gc2.cm.__beginNewQueue();
-                gc2.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                gc2.cm.__add(() -> gc2.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 - this.dir * 24 * 2.4, this.dir, 2.0, null), 0, null);
-                gc2.cm.__add(function() {}, 0, "");
-                gc2.cm.__add(function() {}, 100, null);
-                gc2.cm.__add(() -> this.h.lookAt(this), 0, null);
-                gc2.cm.__add(function() {}, 100, null);
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Drôle d'endroit, tout de même.", null), null, null, null), 0, null);
-                gc2.cm.__add(function() {}, 0, "");
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ca sera sûrement très joli, quand toutes ces flasques seront remplies avec l'aide du Collecteur.", null), null, null, null), 0, null);
-                gc2.cm.__add(function() {}, 0, "");
-                gc2.cm.__add(function() {}, 100, null);
-                gc2.cm.__add(() -> this.setHeadFlip(true), 0, null);
-                gc2.cm.__add(function() {}, 200, null);
-                gc2.cm.__add(function() { this.h.spr.get_anim().play("yes", null, null); }, 0, null);
-                gc2.cm.__add(function() {}, 1200, null);
-                gc2.cm.__add(() -> this.setHeadFlip(false), 0, null);
-                gc2.cm.__add(function() {}, 300, null);
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous y travaillez, n'est-ce pas ?", null), null, null, null), 0, null);
-                gc2.cm.__add(function() {}, 0, "");
-                gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc2.cm.__add(function() {}, 100, null);
-                gc2.cm.__add(() -> this.setHeadFlip(true), 0, null);
-                gc2.cm.__add(function() {}, 700, null);
-                gc2.cm.__add(() -> this.setHeadFlip(false), 0, null);
-                gc2.cm.__add(function() {}, 100, null);
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ah ah, oui... Evidemment que vous y travaillez.", null), null, null, null), 0, null);
-                gc2.cm.__add(function() {}, 0, "");
-                gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc2.cm.__add(function() {}, 500, null);
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Comme tous les autres.", null), null, null, null), 0, null);
-                gc2.cm.__add(function() {}, 0, "");
-                gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc2.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
-                gc2.cm.__add(function() {}, 1000, null);
-                gc2.cm.__add(() -> onComplete(), 0, null);
-                gc2.cm.__add(function() { gc2.destroyed = true; }, 0, null);
-                gc2.onSkip = onComplete;
+            var gc2: GameCinematic = new GameCinematic();
+            gc2.cm.__beginNewQueue();
+            gc2.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
+            gc2.cm.__add(() -> gc2.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 - this.dir * 24 * 2.4, this.dir, (null : (Void -> Void))), 0, null);
+            gc2.cm.__add(function() {}, 0, "");
+            gc2.cm.__add(function() {}, 100, null);
+            gc2.cm.__add(() -> this.h.lookAt(this), 0, null);
+            gc2.cm.__add(function() {}, 100, null);
+            gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Drôle d'endroit, tout de même.", null), null, null, null), 0, null);
+            gc2.cm.__add(function() {}, 0, "");
+            gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ca sera sûrement très joli, quand toutes ces flasques seront remplies avec l'aide du Collecteur.", null), null, null, null), 0, null);
+            gc2.cm.__add(function() {}, 0, "");
+            gc2.cm.__add(function() {}, 100, null);
+            gc2.cm.__add(() -> this.setHeadFlip(true), 0, null);
+            gc2.cm.__add(function() {}, 200, null);
+            gc2.cm.__add(function() { this.h.spr.get_anim().play("yes", null, null); }, 0, null);
+            gc2.cm.__add(function() {}, 1200, null);
+            gc2.cm.__add(() -> this.setHeadFlip(false), 0, null);
+            gc2.cm.__add(function() {}, 300, null);
+            gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous y travaillez, n'est-ce pas ?", null), null, null, null), 0, null);
+            gc2.cm.__add(function() {}, 0, "");
+            gc2.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc2.cm.__add(function() {}, 100, null);
+            gc2.cm.__add(() -> this.setHeadFlip(true), 0, null);
+            gc2.cm.__add(function() {}, 700, null);
+            gc2.cm.__add(() -> this.setHeadFlip(false), 0, null);
+            gc2.cm.__add(function() {}, 100, null);
+            gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ah ah, oui... Evidemment que vous y travaillez.", null), null, null, null), 0, null);
+            gc2.cm.__add(function() {}, 0, "");
+            gc2.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc2.cm.__add(function() {}, 500, null);
+            gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Comme tous les autres.", null), null, null, null), 0, null);
+            gc2.cm.__add(function() {}, 0, "");
+            gc2.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc2.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
+            gc2.cm.__add(function() {}, 1000, null);
+            gc2.cm.__add(() -> onComplete(), 0, null);
+            gc2.cm.__add(function() { gc2.destroyed = true; }, 0, null);
+            gc2.onSkip = onComplete;
             case 3:
-                var gc3: GameCinematic = new GameCinematic();
-                gc3.cm.__beginNewQueue();
-                gc3.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                gc3.cm.__add(() -> gc3.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, 2.0, null), 0, null);
-                gc3.cm.__add(function() {}, 0, "");
-                gc3.cm.__add(function() {}, 100, null);
-                gc3.cm.__add(() -> this.h.setAffectS(0, 99999.0), 0, null);
-                gc3.cm.__add(function() {}, 500, null);
-                gc3.cm.__add(function() {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var arg0H: en.Hero = this.h;
-        var var26: String = GetText.inlineL113(Lang.t, "Elle est MORTE.", null);
-        if (arg0H.life > 0 && !arg0H.destroyed) {
-            arg0H.say(var26, null, null, null);
-            if (arg0H.lastSay != null) {
-                cd2 = arg0H.cd;
-                cd3 = arg0H.cd;
-                get2 = arg0H.cd.fastCheck.get(226492416);
-                if (get2 == null) {
-                    var19 = 0.0;
-                } else {
-                    var19 = get2.frames;
+            var gc3: GameCinematic = new GameCinematic();
+            gc3.cm.__beginNewQueue();
+            gc3.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
+            gc3.cm.__add(() -> gc3.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, (null : (Void -> Void))), 0, null);
+            gc3.cm.__add(function() {}, 0, "");
+            gc3.cm.__add(function() {}, 100, null);
+            gc3.cm.__add(() -> this.h.setAffectS(0, 99999.0), 0, null);
+            gc3.cm.__add(function() {}, 500, null);
+            gc3.cm.__add(function() {
+                var var38: Float;
+                var get3: tool.Cooldown.CdInst;
+                var cdInst: tool.Cooldown.CdInst;
+                var arg0H: Entity = this.h;
+                var text: String = GetText.inlineL113(Lang.t, "Elle est MORTE.", null);
+                if (arg0H.life > 0 && !arg0H.destroyed) {
+                    arg0H.say(text, null, null, null);
+                    if (arg0H.lastSay != null) {
+                        var cd2: tool.Cooldown = arg0H.cd;
+                        var cd3: tool.Cooldown = arg0H.cd;
+                        var get2: tool.Cooldown.CdInst = arg0H.cd.fastCheck.get(226492416);
+                        cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        arg0H.lastSay.hideBg();
+                        arg0H.lastSay.tf.set_textColor(16777215);
+                    }
                 }
-                cd2._setF(226492416, var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
-                arg0H.lastSay.hideBg();
-                arg0H.lastSay.tf.set_textColor(16777215);
-            }
-        }
-    }, 0, null);
-                gc3.cm.__add(function() {}, 0, "");
-                gc3.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc3.cm.__add(() -> this.h.removeAllAffects(0), 0, null);
-                gc3.cm.__add(function() {}, 600, null);
-                gc3.cm.__add(function() {
-        var arg0H: en.Hero = this.h;
-        var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
-        if (arg0H.onDirChange != null && arg0H.dir != var8) {
-            arg0H.onDirChange(var8);
-        }
-        arg0H.dir = var8;
-    }, 0, null);
-                gc3.cm.__add(function() {}, 500, null);
-                gc3.cm.__add(function() {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var arg0H: en.Hero = this.h;
-        var var26: String = GetText.inlineL113(Lang.t, "Et c'est récent...", null);
-        if (arg0H.life > 0 && !arg0H.destroyed) {
-            arg0H.say(var26, null, null, null);
-            if (arg0H.lastSay != null) {
-                cd2 = arg0H.cd;
-                cd3 = arg0H.cd;
-                get2 = arg0H.cd.fastCheck.get(226492416);
-                if (get2 == null) {
-                    var19 = 0.0;
-                } else {
-                    var19 = get2.frames;
+            }, 0, null);
+            gc3.cm.__add(function() {}, 0, "");
+            gc3.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc3.cm.__add(() -> this.h.removeAllAffects(0), 0, null);
+            gc3.cm.__add(function() {}, 600, null);
+            gc3.cm.__add(function() {
+                var arg0H: Entity = this.h;
+                var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
+                if (arg0H.onDirChange != null && arg0H.dir != var8) {
+                    arg0H.onDirChange(var8);
                 }
-                cd2._setF(226492416, var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
-                arg0H.lastSay.hideBg();
-                arg0H.lastSay.tf.set_textColor(16777215);
-            }
-        }
-    }, 0, null);
-                gc3.cm.__add(function() {}, 0, "");
-                gc3.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc3.cm.__add(function() {
-        var arg0H: en.Hero = this.h;
-        var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
-        if (arg0H.onDirChange != null && arg0H.dir != var8) {
-            arg0H.onDirChange(var8);
-        }
-        arg0H.dir = var8;
-    }, 0, null);
-                gc3.cm.__add(function() {}, 700, null);
-                gc3.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
-                gc3.cm.__add(function() {}, 1500, null);
-                gc3.cm.__add(() -> gc3.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24, -this.dir, 2.0, null), 0, null);
-                gc3.cm.__add(function() {}, 0, "");
-                gc3.cm.__add(function() { this.h.spr.get_anim().play("kickChest", null, null); }, 0, null);
-                gc3.cm.__add(function() {}, 600, null);
-                var audioRecv = this._level.lAudio;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                gc3.cm.__add(() -> audioRecv.playEventAt((cast loader.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null), 0, null);
-                gc3.cm.__add(() -> this._level.fx.footKick(this.h), 0, null);
-                gc3.cm.__add(() -> this.h.bump(this.dir * 0.1, 0.0, null), 0, null);
-                gc3.cm.__add(() -> this.bump(-this.dir * 0.1, 0.0, null), 0, null);
-                gc3.cm.__add(() -> this.shake(), 0, null);
-                gc3.cm.__add(function() {
-        var var2: Null<Float> = 0.2;
-        var h2: Null<Float> = 0.2;
-        if (h2 == null) {
-            h2 = 0.1;
-        }
-        if (var2 == null) {
-            var2 = 0.35;
-        }
-        this._level.fx.customMask(7628340, cast(var2, Float), 0.04, cast(h2, Float), cast(h2, Float) * 1.5, null);
-    }, 0, null);
-                gc3.cm.__add(() -> this.dropLoot(), 0, null);
-                gc3.cm.__add(function() {}, 800, null);
-                gc3.cm.__add(function() {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var arg0H: en.Hero = this.h;
-        var var26: String = GetText.inlineL113(Lang.t, "Oh... Intéressant !", null);
-        if (arg0H.life > 0 && !arg0H.destroyed) {
-            arg0H.say(var26, null, null, null);
-            if (arg0H.lastSay != null) {
-                cd2 = arg0H.cd;
-                cd3 = arg0H.cd;
-                get2 = arg0H.cd.fastCheck.get(226492416);
-                if (get2 == null) {
-                    var19 = 0.0;
-                } else {
-                    var19 = get2.frames;
+                arg0H.dir = var8;
+            }, 0, null);
+            gc3.cm.__add(function() {}, 500, null);
+            gc3.cm.__add(function() {
+                var var38: Float;
+                var get3: tool.Cooldown.CdInst;
+                var cdInst: tool.Cooldown.CdInst;
+                var arg0H: Entity = this.h;
+                var text: String = GetText.inlineL113(Lang.t, "Et c'est récent...", null);
+                if (arg0H.life > 0 && !arg0H.destroyed) {
+                    arg0H.say(text, null, null, null);
+                    if (arg0H.lastSay != null) {
+                        var cd2: tool.Cooldown = arg0H.cd;
+                        var cd3: tool.Cooldown = arg0H.cd;
+                        var get2: tool.Cooldown.CdInst = arg0H.cd.fastCheck.get(226492416);
+                        cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        arg0H.lastSay.hideBg();
+                        arg0H.lastSay.tf.set_textColor(16777215);
+                    }
                 }
-                cd2._setF(226492416, var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
-                arg0H.lastSay.hideBg();
-                arg0H.lastSay.tf.set_textColor(16777215);
-            }
-        }
-    }, 0, null);
-                gc3.cm.__add(function() {}, 0, "");
-                gc3.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc3.cm.__add(() -> onComplete(), 0, null);
-                gc3.cm.__add(function() { gc3.destroyed = true; }, 0, null);
-                gc3.onSkip = () -> {
-        this.dropLoot();
-        onComplete();
-        return;
-    };
+            }, 0, null);
+            gc3.cm.__add(function() {}, 0, "");
+            gc3.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc3.cm.__add(function() {
+                var arg0H: Entity = this.h;
+                var var8: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
+                if (arg0H.onDirChange != null && arg0H.dir != var8) {
+                    arg0H.onDirChange(var8);
+                }
+                arg0H.dir = var8;
+            }, 0, null);
+            gc3.cm.__add(function() {}, 700, null);
+            gc3.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
+            gc3.cm.__add(function() {}, 1500, null);
+            gc3.cm.__add(() -> gc3.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24, -this.dir, (null : (Void -> Void))), 0, null);
+            gc3.cm.__add(function() {}, 0, "");
+            gc3.cm.__add(function() { this.h.spr.get_anim().play("kickChest", null, null); }, 0, null);
+            gc3.cm.__add(function() {}, 600, null);
+            gc3.cm.__add(function(): Void { var audioRecv = this._level.lAudio; var loader: hxd.res.Loader = hxd.Res.get_loader(); audioRecv.playEventAt((cast loader.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null); }, 0, null);
+            gc3.cm.__add(() -> this._level.fx.footKick(this.h), 0, null);
+            gc3.cm.__add(() -> this.h.bump(this.dir * 0.1, 0.0, null), 0, null);
+            gc3.cm.__add(() -> this.bump(-this.dir * 0.1, 0.0, null), 0, null);
+            gc3.cm.__add(() -> this.shake(), 0, null);
+            gc3.cm.__add(function() {
+                var var2: Null<Float> = 0.2;
+                var h2: Null<Float> = 0.2;
+                if (h2 == null) {
+                    h2 = 0.1;
+                }
+                if (var2 == null) {
+                    var2 = 0.35;
+                }
+                this._level.fx.customMask(7628340, cast(var2, Float), 0.04, cast(h2, Float), cast(h2, Float) * 1.5, null);
+            }, 0, null);
+            gc3.cm.__add(() -> this.dropLoot(), 0, null);
+            gc3.cm.__add(function() {}, 800, null);
+            gc3.cm.__add(function() {
+                var var38: Float;
+                var get3: tool.Cooldown.CdInst;
+                var cdInst: tool.Cooldown.CdInst;
+                var arg0H: Entity = this.h;
+                var text: String = GetText.inlineL113(Lang.t, "Oh... Intéressant !", null);
+                if (arg0H.life > 0 && !arg0H.destroyed) {
+                    arg0H.say(text, null, null, null);
+                    if (arg0H.lastSay != null) {
+                        var cd2: tool.Cooldown = arg0H.cd;
+                        var cd3: tool.Cooldown = arg0H.cd;
+                        var get2: tool.Cooldown.CdInst = arg0H.cd.fastCheck.get(226492416);
+                        cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        arg0H.lastSay.hideBg();
+                        arg0H.lastSay.tf.set_textColor(16777215);
+                    }
+                }
+            }, 0, null);
+            gc3.cm.__add(function() {}, 0, "");
+            gc3.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc3.cm.__add(() -> onComplete(), 0, null);
+            gc3.cm.__add(function() { gc3.destroyed = true; }, 0, null);
+            var self = this;
+            gc3.onSkip = () -> {
+                self.dropLoot();
+                onComplete();
+                return;
+            };
             case 4:
-                var gc4: GameCinematic = new GameCinematic();
-                gc4.cm.__beginNewQueue();
-                gc4.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                gc4.cm.__add(() -> gc4.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.6, -this.dir, 2.0, null), 0, null);
-                gc4.cm.__add(function() {}, 0, "");
-                gc4.cm.__add(function() {}, 100, null);
-                gc4.cm.__add(() -> this.h.setAffectS(0, 99999.0), 0, null);
-                gc4.cm.__add(function() {}, 500, null);
-                gc4.cm.__add(function() {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var arg0H: en.Hero = this.h;
-        var var26: String = GetText.inlineL113(Lang.t, "Morte depuis un moment.", null);
-        if (arg0H.life > 0 && !arg0H.destroyed) {
-            arg0H.say(var26, null, null, null);
-            if (arg0H.lastSay != null) {
-                cd2 = arg0H.cd;
-                cd3 = arg0H.cd;
-                get2 = arg0H.cd.fastCheck.get(226492416);
-                if (get2 == null) {
-                    var19 = 0.0;
-                } else {
-                    var19 = get2.frames;
+            var gc4: GameCinematic = new GameCinematic();
+            gc4.cm.__beginNewQueue();
+            gc4.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
+            gc4.cm.__add(() -> gc4.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.6, -this.dir, (null : (Void -> Void))), 0, null);
+            gc4.cm.__add(function() {}, 0, "");
+            gc4.cm.__add(function() {}, 100, null);
+            gc4.cm.__add(() -> this.h.setAffectS(0, 99999.0), 0, null);
+            gc4.cm.__add(function() {}, 500, null);
+            gc4.cm.__add(function() {
+                var var38: Float;
+                var get3: tool.Cooldown.CdInst;
+                var cdInst: tool.Cooldown.CdInst;
+                var arg0H: Entity = this.h;
+                var text: String = GetText.inlineL113(Lang.t, "Morte depuis un moment.", null);
+                if (arg0H.life > 0 && !arg0H.destroyed) {
+                    arg0H.say(text, null, null, null);
+                    if (arg0H.lastSay != null) {
+                        var cd2: tool.Cooldown = arg0H.cd;
+                        var cd3: tool.Cooldown = arg0H.cd;
+                        var get2: tool.Cooldown.CdInst = arg0H.cd.fastCheck.get(226492416);
+                        cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        arg0H.lastSay.hideBg();
+                        arg0H.lastSay.tf.set_textColor(16777215);
+                    }
                 }
-                cd2._setF(226492416, var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
-                arg0H.lastSay.hideBg();
-                arg0H.lastSay.tf.set_textColor(16777215);
+            }, 0, null);
+            gc4.cm.__add(function() {}, 0, "");
+            gc4.cm.__add(() -> this.closeAllSays(), 0, null);
+            if (!(this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem("BroadSword")) {
+                gc4.cm.__add(() -> (new en.loot.Blueprint(this._level, this.cx, this.cy, "BroadSword")).init(), 0, null);
             }
+            gc4.cm.__add(() -> this.h.removeAllAffects(0), 0, null);
+            gc4.cm.__add(function() {}, 600, null);
+            gc4.cm.__add(() -> this._level.viewport.track(this.h, null), 0, null);
+            gc4.cm.__add(function() { gc4.destroyed = true; }, 0, null);
         }
-    }, 0, null);
-                gc4.cm.__add(function() {}, 0, "");
-                gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-                if (this._level == null) {
-                    var35 = null;
-                } else {
-                    var35 = this._level.game.user;
-                }
-                if (!var35.itemMeta.hasRevealedItem("BroadSword")) {
-                    gc4.cm.__add(() -> (new en.loot.Blueprint(this._level, this.cx, this.cy, "BroadSword")).init(), 0, null);
-                }
-                gc4.cm.__add(() -> this.h.removeAllAffects(0), 0, null);
-                gc4.cm.__add(function() {}, 600, null);
-                gc4.cm.__add(() -> this._level.viewport.track(this.h, null), 0, null);
-                gc4.cm.__add(function() { gc4.destroyed = true; }, 0, null);
-        }
-        this.cd._setS(878706688, 99999.0, false);
+        this.cd._setF(878706688, 99999.0 * this.cd.baseFps, false);
     }
 
     public function dropLoot(): Void {

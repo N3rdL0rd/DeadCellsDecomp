@@ -476,77 +476,55 @@ class DeathArena extends BiomeDisp {
     }
 
     public override function postUpdate(): Void {
+        var self = this;
         super.postUpdate();
         this.skyAnimation.update(this.tmod / 60.0);
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
-        var yMin2: Float;
+        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         for (pfx in this.parallaxFx) {
             var parallax_: Parallax;
             parallax_ = pfx.parallax;
             var parallax_Bounds: h2d.col.Bounds;
             parallax_Bounds = parallax_.bounds;
-            var xMin2: Float;
-            xMin2 = parallax_Bounds.xMin;
             var var64: Float;
             var64 = parallax_.x / (parallax_Bounds.xMax - parallax_Bounds.xMin);
-            var parallax_Vwid: Float;
-            parallax_Vwid = parallax_.vwid;
             var var66: Float;
             var66 = var64 * parallax_.vwid;
-            var parallax_View: Viewport;
-            parallax_View = parallax_.view;
             var var68: Float;
             var68 = var66 + parallax_.view.x;
-            var parallax_Vwid2: Float;
-            parallax_Vwid2 = parallax_.vwid;
             var x0: Float;
             x0 = var68 - parallax_.vwid * 0.5;
             var x1: Float;
             x1 = parallax_.x;
             var parallax_Bounds2: h2d.col.Bounds;
             parallax_Bounds2 = parallax_.bounds;
-            yMin2 = parallax_Bounds2.yMin;
             var var74: Float;
             var74 = parallax_.y / (parallax_Bounds2.yMax - parallax_Bounds2.yMin);
-            var parallax_Vhei: Float;
-            parallax_Vhei = parallax_.vhei;
             var var76: Float;
             var76 = var74 * parallax_.vhei;
-            var parallax_View2: Viewport;
-            parallax_View2 = parallax_.view;
             var var79: Float;
             var79 = var76 + parallax_.view.y;
-            var parallax_Vhei2: Float;
-            parallax_Vhei2 = parallax_.vhei;
             var y0: Float;
             y0 = var79 - parallax_.vhei * 0.5;
             var y1: Float;
             y1 = parallax_.y;
-            var parallax_ScrollX: Float;
-            parallax_ScrollX = parallax_.scrollX;
             var posX: Int;
             posX = Math.round((x1 - x0) * parallax_.scrollX + x0);
-            var parallax_ScrollY: Float;
-            parallax_ScrollY = parallax_.scrollY;
             var posY: Int;
             posY = Math.round((y1 - y0) * parallax_.scrollY + y0);
             for (spr in (cast pfx.sprites : Array<HSprite>)) {
                 spr.posChanged = true;
                 var infPosition: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; };
                 infPosition = pfx.inf.position;
-                var offsetX2: Null<Int>;
-                offsetX2 = infPosition.offsetX;
                 spr.x = posX + cast(infPosition.offsetX, Int);
                 spr.posChanged = true;
                 var infPosition2: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; };
                 infPosition2 = pfx.inf.position;
-                var offsetY2: Null<Int>;
-                offsetY2 = infPosition2.offsetY;
                 spr.y = posY + cast(infPosition2.offsetY, Int);
             }
         }
         var cd2: Cooldown = this.cd;
-        var var106: Float = rnd(4.0, 6.0) * this.cd.baseFps;
+        var cdA: Cooldown = this.cd;
+        var var106: Float = rnd(4.0, 6.0) * cdA.baseFps;
         var var37: Bool;
         if (cd2.fastCheck.exists(394264576)) {
             var37 = true;
@@ -566,67 +544,24 @@ class DeathArena extends BiomeDisp {
             var170 = var52;
             play3.onEnd(var170);
             var cd3: Cooldown = this.cd;
-            var var176: Float = rnd(0.0, 1.5) * this.cd.baseFps;
-            var var55: (Void -> AnimManager) = function(): AnimManager {
+            var cdB: Cooldown = this.cd;
+            var var176: Float = rnd(0.0, 1.5) * cdB.baseFps;
+            cd3._setCd(398458880, var176, false, function(): AnimManager {
         var yMin2: (Void -> Void);
-        var fogFxSpr2: HSprite = this.fogFx.sprites[1];
+        var fogFxSpr2: HSprite = self.fogFx.sprites[1];
         fogFxSpr2.set_visible(true);
         var play2: AnimManager = fogFxSpr2.get_anim().play("fx_fog2", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(this.fogFx.inf.props.prct, Float);
+            play2.stack[play2.stack.length - 1].speed = cast(self.fogFx.inf.props.prct, Float);
         }
         var var20: (Void -> Bool) = () -> fogFxSpr2.set_visible(false);
         yMin2 = var20;
         return play2.onEnd(yMin2);
-    };
-            var var177: (Void -> Void);
-            var177 = var55;
-            var var182: Float = Math.ffloor(var176 * 1000.0) / 1000.0;
-            var var185: CdInst = cd3._getCdObject(398458880);
-            if (var185 == null || !(var182 < var185.frames) || !false) {
-                if (var182 <= 0.0) {
-                    if (var185 != null) {
-                        cd3.cdList.remove(var185);
-                        var185.frames = 0.0;
-                        var185.cb = null;
-                        cd3.fastCheck.remove(var185.k);
-                    }
-                } else {
-                    cd3.fastCheck.set(398458880, true);
-                    if (var185 != null) {
-                        var185.frames = var182;
-                    } else {
-                        cd3.cdList.push(new CdInst(398458880, var182));
-                    }
-                }
-                if (var177 != null) {
-                    if (var182 <= 0.0) {
-                        var var27: HSprite;
-                        var27 = this.fogFx.sprites[1];
-                        var27.set_visible(true);
-                        var play4: AnimManager;
-                        play4 = var27.get_anim().play("fx_fog2", null, null);
-                        if (!play4.destroyed && play4.stack.length > 0) {
-                            play4.stack[play4.stack.length - 1].speed = cast(this.fogFx.inf.props.prct, Float);
-                        }
-                        var var236: (Void -> Bool);
-                        var236 = () -> var27.set_visible(false);
-                        var var237: (Void -> Void);
-                        var237 = var236;
-                        play4.onEnd(var237);
-                    } else {
-                        var var239: CdInst;
-                        var239 = cd3._getCdObject(398458880);
-                        if (var239 == null) {
-                            throw 'cannot bind onComplete(${398458880}): cooldown ${398458880} isn\'t running';
-                        }
-                        var239.cb = var177;
-                    }
-                }
-            }
+            });
         }
         var cd5: Cooldown = this.cd;
-        var var262: Float = rnd(1.0, 1.5) * this.cd.baseFps;
+        var cdC: Cooldown = this.cd;
+        var var262: Float = rnd(1.0, 1.5) * cdC.baseFps;
         var var57: Bool;
         if (cd5.fastCheck.exists(402653184)) {
             var57 = true;
@@ -646,64 +581,20 @@ class DeathArena extends BiomeDisp {
             var343 = var342;
             play5.onEnd(var343);
             var cd4: Cooldown = this.cd;
-            var var350: Float = rnd(0.0, 0.5) * this.cd.baseFps;
-            var var351: (Void -> AnimManager) = function(): AnimManager {
+            var cdD: Cooldown = this.cd;
+            var var350: Float = rnd(0.0, 0.5) * cdD.baseFps;
+            cd4._setCd(406847488, var350, false, function(): AnimManager {
         var yMin2: (Void -> Void);
-        var spectreFxSpr2: HSprite = this.spectreFx.sprites[1];
+        var spectreFxSpr2: HSprite = self.spectreFx.sprites[1];
         spectreFxSpr2.set_visible(true);
         var play2: AnimManager = spectreFxSpr2.get_anim().play("fx_spectre2", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(this.spectreFx.inf.props.prct, Float);
+            play2.stack[play2.stack.length - 1].speed = cast(self.spectreFx.inf.props.prct, Float);
         }
         var var20: (Void -> Bool) = () -> spectreFxSpr2.set_visible(false);
         yMin2 = var20;
         return play2.onEnd(yMin2);
-    };
-            var var352: (Void -> Void);
-            var352 = var351;
-            var var357: Float = Math.ffloor(var350 * 1000.0) / 1000.0;
-            var var360: CdInst = cd4._getCdObject(406847488);
-            if (var360 == null || !(var357 < var360.frames) || !false) {
-                if (var357 <= 0.0) {
-                    if (var360 != null) {
-                        cd4.cdList.remove(var360);
-                        var360.frames = 0.0;
-                        var360.cb = null;
-                        cd4.fastCheck.remove(var360.k);
-                    }
-                } else {
-                    cd4.fastCheck.set(406847488, true);
-                    if (var360 != null) {
-                        var360.frames = var357;
-                    } else {
-                        cd4.cdList.push(new CdInst(406847488, var357));
-                    }
-                }
-                if (var352 != null) {
-                    if (var357 <= 0.0) {
-                        var var384: HSprite;
-                        var384 = this.spectreFx.sprites[1];
-                        var384.set_visible(true);
-                        var play6: AnimManager;
-                        play6 = var384.get_anim().play("fx_spectre2", null, null);
-                        if (!play6.destroyed && play6.stack.length > 0) {
-                            play6.stack[play6.stack.length - 1].speed = cast(this.spectreFx.inf.props.prct, Float);
-                        }
-                        var var412: (Void -> Bool);
-                        var412 = () -> var384.set_visible(false);
-                        var var413: (Void -> Void);
-                        var413 = var412;
-                        play6.onEnd(var413);
-                    } else {
-                        var var416: CdInst;
-                        var416 = cd4._getCdObject(406847488);
-                        if (var416 == null) {
-                            throw 'cannot bind onComplete(${406847488}): cooldown ${406847488} isn\'t running';
-                        }
-                        var416.cb = var352;
-                    }
-                }
-            }
+            });
         }
     }
 

@@ -510,7 +510,9 @@ class TmxXmlParser {
             if (tsi != null) {
                 tmxObj.type = tsi.type;
                 for (k1 in tsi.properties.keys()) {
-                    tmxObj.properties.set(k1, tsi.properties.get(k1));
+                    var props: haxe.Constraints.IMap<String, String> = tmxObj.properties;
+                    var propValue: String = tsi.properties.get(k1);
+                    (cast props : haxe.ds.StringMap<String>).set(k1, propValue);
                 }
             }
         }
@@ -518,18 +520,24 @@ class TmxXmlParser {
             tmxObj.name = (cast ((cast xml : haxe.xml.Access).att.resolve("name")) : String);
         }
         if ((cast xml : haxe.xml.Access).has.resolve("id")) {
-            tmxObj.id = cast(Std.parseInt((cast ((cast xml : haxe.xml.Access).att.resolve("id")) : String)), Int);
+            var s_id: String = (cast ((cast xml : haxe.xml.Access).att.resolve("id")) : String);
+            tmxObj.id = cast(Std.parseInt(s_id), Int);
         }
-        tmxObj.x = Std.parseFloat((cast ((cast xml : haxe.xml.Access).att.resolve("x")) : String));
-        tmxObj.y = Std.parseFloat((cast ((cast xml : haxe.xml.Access).att.resolve("y")) : String));
+        var s_x: String = (cast ((cast xml : haxe.xml.Access).att.resolve("x")) : String);
+            tmxObj.x = Std.parseFloat(s_x);
+        var s_y: String = (cast ((cast xml : haxe.xml.Access).att.resolve("y")) : String);
+            tmxObj.y = Std.parseFloat(s_y);
         if ((cast xml : haxe.xml.Access).has.resolve("width")) {
-            tmxObj.width = Std.parseFloat((cast ((cast xml : haxe.xml.Access).att.resolve("width")) : String));
+            var s_width: String = (cast ((cast xml : haxe.xml.Access).att.resolve("width")) : String);
+            tmxObj.width = Std.parseFloat(s_width);
         }
         if ((cast xml : haxe.xml.Access).has.resolve("height")) {
-            tmxObj.height = Std.parseFloat((cast ((cast xml : haxe.xml.Access).att.resolve("height")) : String));
+            var s_height: String = (cast ((cast xml : haxe.xml.Access).att.resolve("height")) : String);
+            tmxObj.height = Std.parseFloat(s_height);
         }
         if ((cast xml : haxe.xml.Access).has.resolve("rotation")) {
-            tmxObj.rotationDegrees = Std.parseFloat((cast ((cast xml : haxe.xml.Access).att.resolve("rotation")) : String));
+            var s_rotationDegrees: String = (cast ((cast xml : haxe.xml.Access).att.resolve("rotation")) : String);
+            tmxObj.rotationDegrees = Std.parseFloat(s_rotationDegrees);
         }
         var assertObjectHasDefaultShape: (Void -> Void) = function() {
         if (tmxObj.shape != tiled.TmxShape.Rectangle) {

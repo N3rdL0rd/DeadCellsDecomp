@@ -133,10 +133,7 @@ class TierItemFoundScoring extends GameCinematic {
     }, 0, null);
             this.cm.__add(function() {
         var var28: Float;
-        var var32: Float;
         var var34: Int;
-        var pf: Platform;
-        var var41: Float;
         var var16: Float = hero.dir * 0.1;
         if (hero.life > 0 && !hero.destroyed) {
             var var18: Int = (var16 > 0.0 ? 1 : -1);
@@ -144,14 +141,14 @@ class TierItemFoundScoring extends GameCinematic {
             if (hero.get_pf() == null) {
                 var28 = 0.0;
             } else {
-                var32 = hero.cx + hero.xr;
+                var var32: Float = hero.cx + hero.xr;
                 if (var18 == -1) {
                     var34 = hero.get_pf().left;
                 } else {
-                    pf = hero.get_pf();
+                    var pf: Platform = hero.get_pf();
                     var34 = pf.left + pf.wid - 1 + 1;
                 }
-                var41 = var32 - var34;
+                var var41: Float = var32 - var34;
                 var28 = (var41 < 0.0 ? -var41 : var41);
             }
             if (var26 < var28) {
@@ -306,7 +303,9 @@ class TierItemFoundScoring extends GameCinematic {
     
         }, 0, null);
             this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_shield_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null), 400, null);
+        this.cm.__addParallel(function(): Void {
+            pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_shield_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
+        }, 400, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
@@ -315,10 +314,7 @@ class TierItemFoundScoring extends GameCinematic {
         }
         this.cm.__add(function() {
         var var28: Float;
-        var var32: Float;
         var var34: Int;
-        var pf: Platform;
-        var var41: Float;
         var var16: Float = hero.dir * 0.1;
         if (hero.life > 0 && !hero.destroyed) {
             var var18: Int = (var16 > 0.0 ? 1 : -1);
@@ -326,14 +322,14 @@ class TierItemFoundScoring extends GameCinematic {
             if (hero.get_pf() == null) {
                 var28 = 0.0;
             } else {
-                var32 = hero.cx + hero.xr;
+                var var32: Float = hero.cx + hero.xr;
                 if (var18 == -1) {
                     var34 = hero.get_pf().left;
                 } else {
-                    pf = hero.get_pf();
+                    var pf: Platform = hero.get_pf();
                     var34 = pf.left + pf.wid - 1 + 1;
                 }
-                var41 = var32 - var34;
+                var var41: Float = var32 - var34;
                 var28 = (var41 < 0.0 ? -var41 : var41);
             }
             if (var26 < var28) {
@@ -345,10 +341,7 @@ class TierItemFoundScoring extends GameCinematic {
 
         this.cm.__addParallel(function() {
         var var35: Float;
-        var var41: Float;
         var var44: Int;
-        var pf: Platform;
-        var var52: Float;
         var var18: Float = -hero.dir * 0.05;
         var life2: Int = hero.life;
         if (life2 > 0 && !hero.destroyed) {
@@ -357,14 +350,14 @@ class TierItemFoundScoring extends GameCinematic {
             if (hero.get_pf() == null) {
                 var35 = 0.0;
             } else {
-                var41 = hero.cx + hero.xr;
+                var var41: Float = hero.cx + hero.xr;
                 if (var22 == -1) {
                     var44 = hero.get_pf().left;
                 } else {
-                    pf = hero.get_pf();
+                    var pf: Platform = hero.get_pf();
                     var44 = pf.left + pf.wid - 1 + 1;
                 }
-                var52 = var41 - var44;
+                var var52: Float = var41 - var44;
                 var35 = (var52 < 0.0 ? -var52 : var52);
             }
             if (var32 < var35) {
@@ -481,11 +474,7 @@ class TierItemFoundScoring extends GameCinematic {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 2.0;
         }
-        var var21: (Void -> Void) = function(): Void {
-
-        (this.cm.signal)("anim");
-    
-        };
+        var var21: (Void -> Void) = this.cm.signal.bind("anim");
         play2.reverse().onEnd(var21);
         return;
     }, 0, null);

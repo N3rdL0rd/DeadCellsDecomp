@@ -1181,6 +1181,9 @@ class ThunderShield extends tool.weap.BaseShield {
     }
 
     public override function onShieldHolding(ratio: Float): Void {
+        var omitted: Null<Int> = null;
+        var pickFlag0: Bool = false;
+        var pickLimit: Null<Int> = null;
         super.onShieldHolding(ratio);
         if (ratio <= 0.66) {
             return;
@@ -1225,7 +1228,7 @@ class ThunderShield extends tool.weap.BaseShield {
             item3._itemData = dataItem.byId.get(var29);
         }
         var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = item3._itemData;
-        if (!this.owner.cd._hasSetS(1476395008, cast(inf.props.tick, Float), false)) {
+        if (!this.owner.cd._hasSetF(1476395008, cast(inf.props.tick, Float) * this.owner.cd.baseFps, false)) {
             var lastHit: Entity = null;
             var owner4: en.Hero = this.owner;
             var e: tool.Team.TeamIterator;
@@ -1945,7 +1948,7 @@ class ThunderShield extends tool.weap.BaseShield {
                         var836 = e1.cx - 1;
                         var e1Cy16: Int;
                         e1Cy16 = e1.cy;
-                        var847 = owner5.sightCheckCase(var836, e1.cy, false, null) || owner5.sightCheckCase(e1.cx + 1, e1.cy, false, null);
+                        var847 = owner5.sightCheckCase(var836, e1.cy, (null : Null<Int>)) || owner5.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                     } else {
                         var cx16: Int;
                         cx16 = owner5.cx;
@@ -1987,7 +1990,7 @@ class ThunderShield extends tool.weap.BaseShield {
                         e1Hei12 = e1.hei;
                         var var891: Int;
                         var891 = Std.int((var884 - e1.hei * 0.5) / 24.0);
-                        if (null != null) {
+                        if (pickLimit != null) {
                             var var892: Int;
                             var892 = var856;
                             var var76: Int;
@@ -2016,7 +2019,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     var wid5: Int;
                                     wid5 = var894.wid;
                                     if (var894.collisions[var856 + var869 * var894.wid] & 4 == 0) {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             if (owner5._level == null) {
                                                 var70 = null;
                                             } else {
@@ -2049,7 +2052,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     var84 = true;
                                 }
                             } else {
-                                if (false) {
+                                if (pickFlag0) {
                                     if (owner5._level == null) {
                                         var70 = null;
                                     } else {
@@ -2080,7 +2083,7 @@ class ThunderShield extends tool.weap.BaseShield {
                             if (!var84) {
                                 var var980: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                 var var982: Int;
-                                var982 = cast(null, Int);
+                                var982 = cast(pickLimit, Int);
                                 var wid6: Int;
                                 wid6 = var980.wid;
                                 var var985: Int;
@@ -2119,7 +2122,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         var wid8: Int;
                                         wid8 = var999.wid;
                                         if (var999.collisions[var878 + var891 * var999.wid] & 4 == 0) {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (owner5._level == null) {
                                                     var82 = null;
                                                 } else {
@@ -2152,7 +2155,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         var88 = true;
                                     }
                                 } else {
-                                    if (false) {
+                                    if (pickFlag0) {
                                         if (owner5._level == null) {
                                             var82 = null;
                                         } else {
@@ -2183,7 +2186,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                 if (!var88) {
                                     var var1090: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                     var var1092: Int;
-                                    var1092 = cast(null, Int);
+                                    var1092 = cast(pickLimit, Int);
                                     var wid9: Int;
                                     wid9 = var1090.wid;
                                     var var1095: Int;
@@ -2217,7 +2220,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                 var1117 = (var1113 < 0 ? -var1113 : var1113);
                                 var var1118: Bool;
                                 var1118 = var1115 > var1117;
-                                if (var1115 > var1117) {
+                                if (var1118) {
                                     var892 = var869;
                                     var76 = var856;
                                     var77 = var891;
@@ -2272,7 +2275,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 var wid10: Int;
                                                 wid10 = var1132.wid;
                                                 if (var1132.collisions[var93 + var1130 * var1132.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (owner5._level == null) {
                                                             var1165 = null;
                                                         } else {
@@ -2305,7 +2308,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 var102 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (owner5._level == null) {
                                                     var1165 = null;
                                                 } else {
@@ -2336,7 +2339,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         if (!var102) {
                                             var var1219: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                             var var1221: Int;
-                                            var1221 = cast(null, Int);
+                                            var1221 = cast(pickLimit, Int);
                                             var wid11: Int;
                                             wid11 = var1219.wid;
                                             var var1224: Int;
@@ -2389,7 +2392,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 var wid13: Int;
                                                 wid13 = var1248.wid;
                                                 if (var1248.collisions[var1246 + var93 * var1248.wid] & 4 == 0) {
-                                                    if (false) {
+                                                    if (pickFlag0) {
                                                         if (owner5._level == null) {
                                                             var1284 = null;
                                                         } else {
@@ -2422,7 +2425,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 var1339 = true;
                                             }
                                         } else {
-                                            if (false) {
+                                            if (pickFlag0) {
                                                 if (owner5._level == null) {
                                                     var1284 = null;
                                                 } else {
@@ -2453,7 +2456,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         if (!var1339) {
                                             var var1341: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                             var var1343: Int;
-                                            var1343 = cast(null, Int);
+                                            var1343 = cast(pickLimit, Int);
                                             var wid14: Int;
                                             wid14 = var1341.wid;
                                             var var1346: Int;
@@ -2494,7 +2497,7 @@ class ThunderShield extends tool.weap.BaseShield {
                             var1368 = var878;
                             var var1369: Int;
                             var1369 = var891;
-                            var var105: ((Int, Int) -> Bool) = (false ? owner5.isPositionEmptyWithoutOneWay : owner5.isPositionEmpty);
+                            var var105: ((Int, Int) -> Bool) = (pickFlag0 ? owner5.isPositionEmptyWithoutOneWay : owner5.isPositionEmpty);
                             if (var105(var856, var869) && var105(var878, var891)) {
                                 var var1373: Int;
                                 var1373 = var891 - var869;
@@ -2506,7 +2509,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                 var1378 = (var1374 < 0 ? -var1374 : var1374);
                                 var var1379: Bool;
                                 var1379 = var1376 > var1378;
-                                if (var1376 > var1378) {
+                                if (var1379) {
                                     var1366 = var869;
                                     var1367 = var856;
                                     var1368 = var891;
@@ -2614,11 +2617,13 @@ class ThunderShield extends tool.weap.BaseShield {
                                     var var115: Array<Float>;
                                     var115 = propsDps;
                                     if (var115.length == 1) {
-                                        if (!false && !Cdb.NO_RANDOM) {
+                                        if (pickFlag0 || Cdb.NO_RANDOM) {
+                                            var1420 = var115[0];
+                                        } else {
                                             var var1439: Float;
                                             var1439 = var115[0];
                                             var var1448: Float;
-                                            if (null == null) {
+                                            if (omitted == null) {
                                                 var1448 = 0.9 + Math.random() * 0.20000000000000007;
                                             } else {
                                                 var seed2: Float;
@@ -2636,17 +2641,15 @@ class ThunderShield extends tool.weap.BaseShield {
                                             var117 = Type.ValueType.TInt;
                                             var var1479: Float = (typeof3 == var117 ? Std.int((var1466 > 0.0 ? var1466 + 0.5 : (var1466 < 0.0 ? var1466 - 0.5 : 0.0))) : var1466);
                                             var1420 = var1479;
-                                        } else {
-                                            var1420 = var115[0];
                                         }
                                     } else {
-                                        if (false) {
+                                        if (pickFlag0) {
                                             var1420 = (var115[0] + var115[1]) * 0.5;
                                         } else {
-                                            if (null == null) {
-                                                var var1497: Float;
-                                                var1497 = var115[0];
-                                                var1420 = var1497 + Math.random() * (var115[1] - var1497);
+                                            if (omitted == null) {
+                                                var var1497: Float = var115[0];
+                                                var var1497b: Float = var115[1];
+                                                var1420 = var1497 + Math.random() * (var1497b - var1497);
                                             } else {
                                                 var var1513: Float;
                                                 var1513 = var115[0];
@@ -2664,8 +2667,6 @@ class ThunderShield extends tool.weap.BaseShield {
                                 var1420 = 0.0;
                         }
                     }
-                    var infProps2: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-                    infProps2 = inf.props;
                     a.overrideBaseDamage(var1420 * cast(inf.props.tick, Float));
                     a.removeTag(1);
                     a.addTag(14);

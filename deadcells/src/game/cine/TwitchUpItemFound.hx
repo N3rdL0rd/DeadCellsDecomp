@@ -19,8 +19,7 @@ class TwitchUpItemFound extends GameCinematic {
         var var11: String;
         super();
         hero.cancelVelocities();
-        var itemKind3: tool.InventItemKind = item.kind;
-        switch (itemKind3) {
+        switch (item.kind) {
             case Weapon(enumParam155):
                 var11 = enumParam155;
             case Active(enumParam156):
@@ -64,7 +63,7 @@ class TwitchUpItemFound extends GameCinematic {
         }
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
+        this.heroWalkUntilEntity(hero, e, 26.400000000000002, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -127,124 +126,123 @@ class TwitchUpItemFound extends GameCinematic {
     
         }, 100, null);
         this.cm.__add(function() {
-        var var15: String;
-        var var14: String = "";
-        var var42: String;
-        var var52: String;
-        var var62: String;
-        var var73: String;
-        var var83: String;
-        var var93: String;
-        var var103: String;
-        var var113: String;
-        var var123: String;
-        var var133: String;
-        var var143: String;
-        var var30: h2d.Tile = cast null;
+        var var14: String;
+        var var30: h2d.Tile;
         var log2: LogManager = pr.Game.ME.log;
-        var itemKind: tool.InventItemKind = item.kind;
-        switch (itemKind) {
+        var noColor: Bool = false;
+        switch (item.kind) {
             case Weapon(_):
-                var onlyName: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var15 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var15 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName : LocaleString).add(var15);
+                var14 = (onlyName : LocaleString).add(suffix);
             case Active(_):
-                var onlyName2: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var42 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var42 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName2 : LocaleString).add(var42);
+                var14 = (onlyName : LocaleString).add(suffix);
             case Talisman(_):
-                var onlyName3: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var52 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var52 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName3 : LocaleString).add(var52);
+                var14 = (onlyName : LocaleString).add(suffix);
             case BagItem(_):
-                var onlyName4: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var62 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var62 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName4 : LocaleString).add(var62);
+                var14 = (onlyName : LocaleString).add(suffix);
             case __D_Passive:
                 var14 = "";
             case Consumable(_):
-                var onlyName5: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var73 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var73 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName5 : LocaleString).add(var73);
+                var14 = (onlyName : LocaleString).add(suffix);
             case PreciousLoot(_):
-                var onlyName6: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var83 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var83 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName6 : LocaleString).add(var83);
+                var14 = (onlyName : LocaleString).add(suffix);
             case Meta(_):
-                var onlyName7: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var93 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var93 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName7 : LocaleString).add(var93);
+                var14 = (onlyName : LocaleString).add(suffix);
             case Perk(_):
-                var onlyName8: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var103 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var103 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName8 : LocaleString).add(var103);
+                var14 = (onlyName : LocaleString).add(suffix);
             case Skin(_):
-                var onlyName9: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var113 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var113 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName9 : LocaleString).add(var113);
+                var14 = (onlyName : LocaleString).add(suffix);
             case Head(_):
-                var onlyName10: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var123 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var123 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName10 : LocaleString).add(var123);
+                var14 = (onlyName : LocaleString).add(suffix);
             case Aspect(_):
-                var onlyName11: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var133 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var133 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName11 : LocaleString).add(var133);
+                var14 = (onlyName : LocaleString).add(suffix);
             case BossRushStatueUnlock(_):
-                var onlyName12: String = item.getOnlyName(false);
+                var onlyName: String = item.getOnlyName(noColor);
+                var suffix: String;
                 if (item.hasLevels()) {
-                    var143 = (" " : LocaleString).add(item.getNameSuffix());
+                    suffix = (" " : LocaleString).add(item.getNameSuffix());
                 } else {
-                    var143 = "";
+                    suffix = "";
                 }
-                var14 = (onlyName12 : LocaleString).add(var143);
+                var14 = (onlyName : LocaleString).add(suffix);
         }
-        var itemKind2: tool.InventItemKind = item.kind;
-        switch (itemKind2) {
+        switch (item.kind) {
             case Weapon(enumParam173):
                 var30 = Assets.getItem(enumParam173);
             case Active(enumParam174):
@@ -275,9 +273,9 @@ class TwitchUpItemFound extends GameCinematic {
         log2.twitch(var14, null, null, var30);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/pick_power.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        var audioTmp = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp = hxd.Res.get_loader();
+        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/inter/pick_power.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);

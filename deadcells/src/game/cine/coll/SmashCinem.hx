@@ -421,10 +421,7 @@ class SmashCinem extends KeyframesCinematic {
     public override function postUpdate(): Void {
         var var9: Bool;
         var var71: CdInst;
-        var var93: Int;
-        var var99: Int;
         var var101: Int;
-        var var105: Int;
         super.postUpdate();
         var cd2: Cooldown = this.cd;
         var var49: Float = 0.06 * this.cd.baseFps;
@@ -438,39 +435,26 @@ class SmashCinem extends KeyframesCinematic {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var var26: tool.FxTileCache.FxTile = assetsFxTile._fxWhiteRay[Std.random(assetsFxTile._fxWhiteRay.length)];
             var var89: Float = Math.random() * 17.0;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var93 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var93 = hxd.Window.getInstance().get_width();
-            }
-            var var96: Float = var93 / this.fxSbAdd.scaleX;
+            var var96: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) / this.fxSbAdd.scaleX;
             if (var96 > 0.0) {
-                var99 = Std.int(var96 + 0.5);
+                var var99: Int = Std.int(var96 + 0.5);
                 var101 = (var99 < var96 ? var99 + 1 : var99);
             } else {
                 if (var96 < 0.0) {
-                    var105 = Std.int(var96 - 0.5);
+                    var var105: Int = Std.int(var96 - 0.5);
                     var101 = (var105 < var96 ? var105 + 1 : var105);
                 } else {
                     var101 = 0;
                 }
             }
             var var113: Float = -67.0 + Math.random() * 234.0;
-            var p: HParticle = this.fxPool.alloc(this.fxSbAdd, var26, var89 + var101, var113, false, null, null);
+            var p: HParticle = this.fxPool.alloc(this.fxSbAdd, var26, var89 + var101, var113, (null : { var __alloc: Int; }), null);
             p.setFadeS(0.2 + Math.random() * 0.04999999999999999, 0.6, 0.6);
             p.scaleX = (15.0 + Math.random() * 25.0) / 2.0;
             p.scaleY = (4.0 + Math.random() * 2.0) / 2.0;
             p.scaleMul = 0.97 + Math.random() * 0.040000000000000036;
             p.rotation = 3.14 - 0.35 * (0.8 + Math.random() * 0.3999999999999999);
-            var var153: Float = 16777215 >>> 16;
-            var var160: Float = var153 + ((4443621 >>> 16) - var153) * 1.0;
-            p.r = Std.int((var160 > 0.0 ? var160 + 0.5 : (var160 < 0.0 ? var160 - 0.5 : 0.0))) / 255.0;
-            var var175: Float = 16777215 >>> 8 & 255;
-            var var183: Float = var175 + ((4443621 >>> 8 & 255) - var175) * 1.0;
-            p.g = Std.int((var183 > 0.0 ? var183 + 0.5 : (var183 < 0.0 ? var183 - 0.5 : 0.0))) / 255.0;
-            var var195: Float = 16777215 & 255;
-            var var201: Float = var195 + ((4443621 & 255) - var195) * 1.0;
-            p.b = Std.int((var201 > 0.0 ? var201 + 0.5 : (var201 < 0.0 ? var201 - 0.5 : 0.0))) / 255.0;
+            p.colorize(4443621);
             p.set_lifeS(0.6 + Math.random() * 0.4);
         }
     }

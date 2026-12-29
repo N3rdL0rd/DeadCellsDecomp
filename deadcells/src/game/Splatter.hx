@@ -448,25 +448,27 @@ class Splatter {
         this.level.splatters.push(this);
         this.cd = new Cooldown(30.0);
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (k == null || 0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= 0) {
+        var zero: Int = 0;
+        if (k == null || zero < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= zero) {
             throw "Unknown group " + k;
         }
         var var69: LibGroup = (k == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(k));
-        var tFrame: Int = (null == null ? Std.random : null)(var69.frames.length);
+        var rndFunc: (Int -> Int) = cast null;
+        var tFrame: Int = (rndFunc == null ? Std.random : rndFunc)(var69.frames.length);
         this.spr = null;
         var var81: Bool;
-        if (Main.ME != null && Main.ME.options.noBlood == false) {
-            var81 = false;
-        } else {
+        if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
             var assetsGameElements2: SpriteLib = Assets.gameElements;
             var var78: String = k + "_noblood";
-            if (var78 != null && tFrame >= 0 && assetsGameElements2.groups.exists(var78)) {
+            if (!(var78 != null && tFrame >= 0 && assetsGameElements2.groups.exists(var78))) {
+                var81 = false;
+            } else {
                 var get2: LibGroup;
                 get2 = assetsGameElements2.groups.get(var78);
                 var81 = tFrame < get2.frames.length && get2.frames[tFrame] != null;
-            } else {
-                var81 = false;
             }
+        } else {
+            var81 = false;
         }
         if (var81) {
             var assetsGameElements3: SpriteLib = Assets.gameElements;
@@ -514,19 +516,15 @@ class Splatter {
         spr2.updateTile();
         var spr3: HSpriteBE = this.spr;
         var var147: Int = cast(col, Int);
-        var var47: Float = 16777215 >>> 16;
-        var var48: Float = var47 + ((((var147 >>> 16 : UInt))) - var47) * 1.0;
-        spr3.r = Std.int((var48 > 0.0 ? var48 + 0.5 : (var48 < 0.0 ? var48 - 0.5 : 0.0))) / 255.0;
-        var var167: Float = 16777215 >>> 8 & 255;
-        var var174: Float = var167 + ((((var147 >>> 8 & 255 : UInt))) - var167) * 1.0;
-        spr3.g = Std.int((var174 > 0.0 ? var174 + 0.5 : (var174 < 0.0 ? var174 - 0.5 : 0.0))) / 255.0;
-        var var186: Float = 16777215 & 255;
-        var var191: Float = var186 + (((var147 & 255 : UInt)) - var186) * 1.0;
-        spr3.b = Std.int((var191 > 0.0 ? var191 + 0.5 : (var191 < 0.0 ? var191 - 0.5 : 0.0))) / 255.0;
-        var var204: Float = 0.8 + Math.random() * 0.3999999999999999;
-        this.spr.scaleX = var204;
-        var var210: Float = 0.8 + Math.random() * 0.3999999999999999;
-        this.spr.scaleY = var210;
+        var rtChannelWeight72: Float = 1.0;
+        var var47: Float = (((16777215 : UInt) >>> 16) : UInt);
+        spr3.r = libs.MLib.round(var47 + (((var147 >>> 16) : UInt) - var47) * rtChannelWeight72) / 255.0;
+        var var167: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        spr3.g = libs.MLib.round(var167 + (((var147 >>> 8 & 255) : UInt) - var167) * rtChannelWeight72) / 255.0;
+        var var186: Float = (((16777215 : UInt) & 255) : UInt);
+        spr3.b = libs.MLib.round(var186 + (((var147 & 255) : UInt) - var186) * rtChannelWeight72) / 255.0;
+        this.spr.scaleX = 0.8 + Math.random() * 0.3999999999999999;
+        this.spr.scaleY = 0.8 + Math.random() * 0.3999999999999999;
         var spr4: HSpriteBE = this.spr;
         spr4.x = x;
         spr4.y = y;
@@ -534,7 +532,7 @@ class Splatter {
         this.dsX = 0.9985 + Math.random() * 0.0014999999999999458;
         this.dsY = 0.9985 + Math.random() * 0.0014999999999999458;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(4194304, (2.0 + Math.random() * 2.0) * this.cd.baseFps, false, null);
+        cd2._setCd(4194304, (2.0 + Math.random() * 2.0) * cd2.baseFps, false, null);
     }
 
 

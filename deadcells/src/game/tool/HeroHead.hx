@@ -886,13 +886,14 @@ class HeroHead implements hxbit.Serializable {
 
     public function updateHeadFx(ftime: Float): Void {
         var headNormalSb2: HSpriteBatch = this.headNormalSb;
-        var var4: Float = (this.forcedPos != null ? this.forcedPos.x : this.hero.get_headX());
+        var posX: Float = ((this.forcedPos != null ? this.forcedPos.x : this.hero.get_headX()));
         headNormalSb2.posChanged = true;
-        headNormalSb2.x = var4;
+        headNormalSb2.x = posX;
         var headNormalSb3: HSpriteBatch = this.headNormalSb;
-        var var52: Float = (this.forcedPos != null ? this.forcedPos.y : this.hero.get_headY() - 3.0);
+        var moved348: Float = ((this.forcedPos != null ? this.forcedPos.y : this.hero.get_headY() - 3.0));
+        var posY: Float = moved348;
         headNormalSb3.posChanged = true;
-        headNormalSb3.y = var52;
+        headNormalSb3.y = posY;
         var headAddSb2: HSpriteBatch = this.headAddSb;
         headAddSb2.posChanged = true;
         headAddSb2.x = this.headNormalSb.x;
@@ -909,63 +910,51 @@ class HeroHead implements hxbit.Serializable {
             var13 = true;
         }
         this.isMoving = var13;
-        var eyeDir2: Float = this.eyeDir;
-        var var15: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
-        var var85: Float = var15 * (this.isMoving ? 0.75 : 0.5) - this.eyeDir;
-        this.eyeDir = eyeDir2 + var85 * 0.5;
+        this.eyeDir += (((this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1))) * (this.isMoving ? 0.75 : 0.5) - this.eyeDir) * 0.5;
         if (this.eye != null) {
             var eye2: HSprite = this.eye;
-            var var99: Int = Std.int(this.headNormalSb.x + 1.0 + this.eyeDir * 5.0);
             var var108: Int;
-            if (this.customHead) {
-                var customEyeInfOffsetX: Int;
-                customEyeInfOffsetX = this.customEyeInf.offsetX;
-                var var19: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
-                var108 = customEyeInfOffsetX * var19;
-            } else {
-                var108 = 0;
-            }
+            var baseX: Int = Std.int(this.headNormalSb.x + 1.0 + this.eyeDir * 5.0);
+            var108 = (this.customHead ? this.customEyeInf.offsetX * ((this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1))) : 0);
             eye2.posChanged = true;
-            eye2.x = var99 + var108;
+            eye2.x = baseX + var108;
             var eye3: HSprite = this.eye;
-            var var118: Int = (this.hero.dy + this.hero.bdy < 0.0 ? -1 : (this.hero.dy + this.hero.bdy > 0.0 ? 1 : 0));
-            var var126: Float = this.headNormalSb.y - 1.0;
-            var var127: Float = var118;
-            var var129: Int = Std.int(var126 + var127);
+            var h1: en.Hero = this.hero;
+            var sgnY: Int;
+            if (h1.dy + h1.bdy < 0.0) {
+                sgnY = -1;
+            } else {
+                var h2: en.Hero = this.hero;
+                sgnY = (h2.dy + h2.bdy > 0.0 ? 1 : 0);
+            }
+            var baseY: Int = Std.int(this.headNormalSb.y - 1.0 + sgnY);
             eye3.posChanged = true;
-            var var133: Int = (this.customHead ? this.customEyeInf.offsetY : 0);
-            eye3.y = var129 + var133;
+            eye3.y = baseY + (this.customHead ? this.customEyeInf.offsetY : 0);
             this.eye.alpha = this.hero.sprAlpha;
-            var eye4: HSprite = this.eye;
-            var var142: h2d.BlendMode = (this.hero.spr.blendMode == h2d.BlendMode.Add ? h2d.BlendMode.Add : h2d.BlendMode.Alpha);
-            eye4.blendMode = var142;
+            this.eye.blendMode = ((this.hero.spr.blendMode == h2d.BlendMode.Add ? h2d.BlendMode.Add : h2d.BlendMode.Alpha));
         }
         if (this.customHeadSpr != null) {
             var customHeadSpr2: HSprite = this.customHeadSpr;
-            var var153: Int = Std.int(this.headNormalSb.x + 1.0 + this.eyeDir * 5.0);
-            var customHeadInfOffsetX: Int = this.customHeadInf.offsetX;
-            var var157: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
+            var headX: Int = Std.int(this.headNormalSb.x + 1.0 + this.eyeDir * 5.0);
+            var headOffX: Int = this.customHeadInf.offsetX;
+            var headDir: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
             customHeadSpr2.posChanged = true;
-            customHeadSpr2.x = var153 + customHeadInfOffsetX * var157;
+            customHeadSpr2.x = headX + headOffX * headDir;
             var customHeadSpr3: HSprite = this.customHeadSpr;
-            var var173: Int = Std.int(this.headNormalSb.y - 1.0);
-            var customHeadInfOffsetY: Int = this.customHeadInf.offsetY;
+            var headY: Float = Std.int(this.headNormalSb.y - 1.0) + this.customHeadInf.offsetY;
             customHeadSpr3.posChanged = true;
-            customHeadSpr3.y = var173 + customHeadInfOffsetY;
+            customHeadSpr3.y = headY;
             var customHeadSpr4: HSprite = this.customHeadSpr;
-            var var181: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
+            var headSign: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
             customHeadSpr4.posChanged = true;
-            customHeadSpr4.scaleX = var181 * this.customHeadInf.scale;
+            customHeadSpr4.scaleX = headSign * this.customHeadInf.scale;
             var customHeadSpr5: HSprite = this.customHeadSpr;
             customHeadSpr5.posChanged = true;
             customHeadSpr5.scaleY = this.customHeadInf.scale;
             this.customHeadSpr.set_visible(this.hero.visible && this.heroHasHead && (this.get_headMode() != tool.HeadMode.None || this.alwaysShowHead));
             this.customHeadSpr.alpha = this.hero.sprAlpha;
             if (this.forcedPos == null) {
-                var customHeadSpr6: HSprite;
-                customHeadSpr6 = this.customHeadSpr;
-                var var214: h2d.BlendMode = (this.hero.spr.blendMode == h2d.BlendMode.Add ? h2d.BlendMode.Add : h2d.BlendMode.Alpha);
-                customHeadSpr6.blendMode = var214;
+                this.customHeadSpr.blendMode = ((this.hero.spr.blendMode == h2d.BlendMode.Add ? h2d.BlendMode.Add : h2d.BlendMode.Alpha));
             }
         }
         if (this.eye != null) {
@@ -973,13 +962,14 @@ class HeroHead implements hxbit.Serializable {
                 var eye5: HSprite;
                 eye5 = this.eye;
                 var var242: Float;
-                if (this.hero.dy + this.hero.bdy != 0.0) {
-                    var var224: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
+                var h3: en.Hero = this.hero;
+                if (h3.dy + h3.bdy != 0.0) {
+                    var rotDir: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
                     var hero4: en.Hero;
                     hero4 = this.hero;
                     var var235: Float;
                     var235 = hero4.dy + hero4.bdy;
-                    var242 = var224 * (var235 > 0.0 ? 1 : (var235 < 0.0 ? -1 : 0)) * 0.2;
+                    var242 = rotDir * (var235 > 0.0 ? 1 : (var235 < 0.0 ? -1 : 0)) * 0.2;
                 } else {
                     var242 = 0.0;
                 }
@@ -989,18 +979,12 @@ class HeroHead implements hxbit.Serializable {
             this.eye.set_visible(this.hero.visible && this.heroHasHead && (this.get_headMode() != tool.HeadMode.None && this.get_headMode() != tool.HeadMode.NormalNoEye || this.alwaysShowEye));
             var eye6: HSprite = this.eye;
             var var272: Float;
-            if (this.customHead) {
-                var var261: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
-                var272 = var261 * this.customEyeInf.scale;
-            } else {
-                var272 = 1.0;
-            }
+            var272 = (this.customHead ? ((this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1))) * this.customEyeInf.scale : 1.0);
             eye6.posChanged = true;
             eye6.scaleX = var272;
             var eye7: HSprite = this.eye;
             eye7.posChanged = true;
-            var var278: Float = (this.customHead ? this.customEyeInf.scale : 1.0);
-            eye7.scaleY = var278;
+            eye7.scaleY = ((this.customHead ? this.customEyeInf.scale : 1.0));
             if (!this.customHead) {
                 var anim: AnimManager;
                 anim = this.hero.spr.get_anim();
@@ -1008,45 +992,27 @@ class HeroHead implements hxbit.Serializable {
                     if (anim.stack[0].group == "no") {
                         var eye8: HSprite;
                         eye8 = this.eye;
-                        var var295: Float;
-                        var295 = eye8.x + Math.sin(ftime * 0.35) * 2.0;
+                        var eyeX: Float = eye8.x + Math.sin(ftime * 0.35) * 2.0;
                         eye8.posChanged = true;
-                        eye8.x = var295;
+                        eye8.x = eyeX;
                     }
                 }
                 var anim2: AnimManager;
                 anim2 = this.hero.spr.get_anim();
-                var var36: AnimManager;
-                var var324: Bool;
-                if (!anim2.destroyed && anim2.stack.length > 0) {
-                    if (anim2.stack[0].group != "yes") {
-                        var36 = this.hero.spr.get_anim();
-                        var324 = !var36.destroyed && var36.stack.length > 0 && var36.stack[0].group == "ohYes";
-                    } else {
-                        var324 = true;
-                    }
-                } else {
-                    var36 = this.hero.spr.get_anim();
-                    var324 = !var36.destroyed && var36.stack.length > 0 && var36.stack[0].group == "ohYes";
-                }
-                if (var324) {
+                if ((!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "yes") || {
+                    var var36: AnimManager = this.hero.spr.get_anim();
+                    !var36.destroyed && var36.stack.length > 0 && var36.stack[0].group == "ohYes";
+                }) {
                     var eye9: HSprite;
                     eye9 = this.eye;
-                    var rotation2: Float;
-                    rotation2 = eye9.rotation;
-                    var var328: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
-                    var var341: Float;
-                    var341 = Math.sin(ftime * 0.35) * 0.4;
-                    var var344: Float;
-                    var344 = rotation2 + var328 * (-0.2 + var341);
+                    var rot9: Float = eye9.rotation + (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1)) * (-0.2 + (Math.sin(ftime * 0.35) * 0.4));
                     eye9.posChanged = true;
-                    eye9.rotation = var344;
+                    eye9.rotation = rot9;
                     var eye10: HSprite;
                     eye10 = this.eye;
-                    var var353: Float;
-                    var353 = eye10.y + Math.sin(ftime * 0.35) * 2.0;
+                    var y10: Float = eye10.y + Math.sin(ftime * 0.35) * 2.0;
                     eye10.posChanged = true;
-                    eye10.y = var353;
+                    eye10.y = y10;
                 }
                 var anim3: AnimManager;
                 anim3 = this.hero.spr.get_anim();
@@ -1054,11 +1020,10 @@ class HeroHead implements hxbit.Serializable {
                     if (anim3.stack[0].group == "carryItem") {
                         var eye11: HSprite;
                         eye11 = this.eye;
-                        var rotation3: Float;
-                        rotation3 = eye11.rotation;
-                        var var373: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
+                        var rot11: Float = eye11.rotation;
+                        var dir11: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
                         eye11.posChanged = true;
-                        eye11.rotation = rotation3 + -0.2 * var373;
+                        eye11.rotation = rot11 + -0.2 * dir11;
                         var eye12: HSprite;
                         eye12 = this.eye;
                         eye12.posChanged = true;
@@ -1068,8 +1033,7 @@ class HeroHead implements hxbit.Serializable {
             }
         }
         if (this.lastLookingBackward != Assets.checkBackFrames(this.hero.spr, 0)) {
-            var lastLookingBackward2: Bool = this.lastLookingBackward;
-            this.lastLookingBackward = !lastLookingBackward2;
+            this.lastLookingBackward = !this.lastLookingBackward;
             if (this.lastLookingBackward) {
                 this.setHeadBackward(ftime);
             } else {
@@ -1088,9 +1052,9 @@ class HeroHead implements hxbit.Serializable {
                 customBackSpr3.y = this.customHeadSpr.y;
                 var customBackSpr4: HSprite;
                 customBackSpr4 = this.customBackSpr;
-                var var410: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
+                var backSign: Int = (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1));
                 customBackSpr4.posChanged = true;
-                customBackSpr4.scaleX = var410 * this.customBackInf.scale;
+                customBackSpr4.scaleX = backSign * this.customBackInf.scale;
                 var customBackSpr5: HSprite;
                 customBackSpr5 = this.customBackSpr;
                 customBackSpr5.posChanged = true;
@@ -1107,8 +1071,7 @@ class HeroHead implements hxbit.Serializable {
             }
         }
         if (this.lastHeadBehind != Assets.checkBackFrames(this.hero.spr, 3)) {
-            var lastHeadBehind2: Bool = this.lastHeadBehind;
-            this.lastHeadBehind = !lastHeadBehind2;
+            this.lastHeadBehind = !this.lastHeadBehind;
             if (this.lastHeadBehind) {
                 this.setHeadBehind(ftime);
             } else {
@@ -1123,11 +1086,11 @@ class HeroHead implements hxbit.Serializable {
         var c1: Int;
         var c0: Int;
         if (!this.cd._hasSetF(1023410176, 0.04 * this.cd.baseFps, false)) {
-            var headMode: tool.HeadMode = this.get_headMode();
-            switch (headMode) {
-                case None, EyeOnly:
+            switch (this.get_headMode()) {
+                case None:
                 case Normal, NormalNoEye:
-                    this.mainNormalFx();
+                this.mainNormalFx();
+                case EyeOnly:
                 case Fire(enumParam551, enumParam550):
                     c1 = enumParam550;
                     c0 = enumParam551;
@@ -1141,9 +1104,7 @@ class HeroHead implements hxbit.Serializable {
         if (!this.cd._hasSetF(1029701632, 0.02 * this.cd.baseFps, false)) {
             var heroLastHeadPos: tool.FPoint = this.hero.lastHeadPos;
             if (heroLastHeadPos.x != 0.0 || heroLastHeadPos.y != 0.0) {
-                var headMode2: tool.HeadMode;
-                headMode2 = this.get_headMode();
-                switch (headMode2) {
+                switch (this.get_headMode()) {
                     case None:
                     case Normal, EyeOnly:
                         this.tailEyeFx(0);
@@ -1372,11 +1333,7 @@ class HeroHead implements hxbit.Serializable {
             if (this._customHeadInfoCache == null) {
                 this._customHeadInfoCache = Main.ME.user.getHeroHeadSkinInfos();
             }
-            if (this.forcedCustomHead == null) {
-                var7 = this._customHeadInfoCache;
-            } else {
-                var7 = this.forcedCustomHead;
-            }
+            var7 = (this.forcedCustomHead == null ? this._customHeadInfoCache : this.forcedCustomHead);
         }
         if (var7 == null) {
             return;
@@ -1389,103 +1346,55 @@ class HeroHead implements hxbit.Serializable {
             if (this._customHeadInfoCache == null) {
                 this._customHeadInfoCache = Main.ME.user.getHeroHeadSkinInfos();
             }
-            if (this.forcedCustomHead == null) {
-                var10 = this._customHeadInfoCache;
-            } else {
-                var10 = this.forcedCustomHead;
-            }
+            var10 = (this.forcedCustomHead == null ? this._customHeadInfoCache : this.forcedCustomHead);
         }
-        for (particleEffect in var10.particleEffects) {
-            if (particleEffect.fxFlags & 1 << 3 != 0 && (this.eye == null || !this.eye.visible)) {
+        var effects = var10.particleEffects;
+        for (particleEffect in effects) {
+            if (particleEffect.fxFlags & 1 << (3 : Int) != 0 && (this.eye == null || !this.eye.visible)) {
                 continue;
             }
-            var homuncSkill: tool.mainSkills.Homunculus;
-            homuncSkill = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Homunculus) : tool.mainSkills.Homunculus);
-            if (particleEffect.fxFlags & 1 << 4 != 0 && homuncSkill != null && homuncSkill.isEnabled() && !homuncSkill.canUse()) {
+            var homuncSkill: tool.mainSkills.Homunculus = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Homunculus) : tool.mainSkills.Homunculus);
+            if (particleEffect.fxFlags & 1 << (4 : Int) != 0 && homuncSkill != null && homuncSkill.isEnabled() && !homuncSkill.canUse()) {
                 continue;
             }
-            var cd2: tool.Cooldown;
-            cd2 = this.cd;
-            var var100: Int;
-            var100 = 1025507328 | (i & 2097151);
-            var var101: Float;
-            var101 = particleEffect.tickRate * this.cd.baseFps;
-            var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-            fastCheck2 = cd2.fastCheck;
-            var exists2: Bool;
-            exists2 = cd2.fastCheck.exists(var100);
+            var cd2: tool.Cooldown = this.cd;
+            var var100: Int = 1025507328 | (i & 2097151);
+            var frames: Float = particleEffect.tickRate * this.cd.baseFps;
             var var31: Bool;
-            if (exists2) {
+            if (cd2.fastCheck.exists(var100)) {
                 var31 = true;
             } else {
-                cd2._setF(var100, var101, false);
+                cd2._setF(var100, frames, false);
                 var31 = false;
             }
             if (!var31) {
-                var sb: HSpriteBatch;
-                if (particleEffect.blendMode == 1) {
-                    sb = this.headAddSb;
-                } else {
-                    sb = this.headNormalSb;
-                }
-                var j: Int;
-                j = 0;
-                var var116: Int;
-                if (this.isMoving) {
-                    var116 = particleEffect.movingCount;
-                } else {
-                    var116 = particleEffect.staticCount;
-                }
-                while (j < var116) {
-                    j++;
-                    var dirMul: Int;
-                    if (particleEffect.fxFlags & 1 << 0 != 0) {
-                        if (this.forcedPos != null) {
-                            dirMul = 1;
-                        } else {
-                            dirMul = this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1);
+                var sb: HSpriteBatch = (particleEffect.blendMode == 1 ? this.headAddSb : this.headNormalSb);
+                for (j in 0...(this.isMoving ? particleEffect.movingCount : particleEffect.staticCount)) {
+                    var dirMul: Int = (particleEffect.fxFlags & 1 << (0 : Int) != 0 ? (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1)) : 1);
+                    var p: HParticle = this.level.fx.generateParticleFromConf(((cast particleEffect : Data.CustomHead_particleEffects).particleConf), this.pool, sb, 0.0, 0.0, dirMul, this.hero.spr.alpha);
+                    if (particleEffect.fxFlags & 1 << (2 : Int) != 0) {
+                        var headBlack2: Int = this.headBlack;
+                        {
+                        var ratio: Float = 1.0;
+                        var rBase: Float = (cast(16777215, UInt)) >>> 16;
+                        var r: Float = rBase + ((cast(headBlack2, UInt) >>> 16) - rBase) * ratio;
+                        p.r = Std.int((r > 0.0 ? r + 0.5 : (r < 0.0 ? r - 0.5 : 0.0))) / 255.0;
+                        var gBase: Float = (cast(16777215, UInt)) >>> 8 & 255;
+                        var g: Float = gBase + ((cast(headBlack2, UInt) >>> 8 & 255) - gBase) * ratio;
+                        p.g = Std.int((g > 0.0 ? g + 0.5 : (g < 0.0 ? g - 0.5 : 0.0))) / 255.0;
+                        var bBase: Float = (cast(16777215, UInt)) & 255;
+                        var b: Float = bBase + ((cast(headBlack2, UInt) & 255) - bBase) * ratio;
+                        p.b = Std.int((b > 0.0 ? b + 0.5 : (b < 0.0 ? b - 0.5 : 0.0))) / 255.0;
                         }
-                    } else {
-                        dirMul = 1;
                     }
-                    var levelFx: Fx;
-                    levelFx = this.level.fx;
-                    var particleConf2: { var alphaProps: { var alphaMax: Float; var alphaMin: Float; var fadeInDuration: Float; var fadeOutDuration: Float; }; var animProps: { @:optional var animSpeedMax: Null<Float>; @:optional var animSpeedMin: Null<Float>; var animated: Bool; @:optional var loop: Null<Bool>; }; var colorProps: { @:optional var colorAnimDurationMax: Null<Float>; @:optional var colorAnimDurationMin: Null<Float>; @:optional var colorEnd: Null<Int>; @:optional var colorStart: Null<Int>; }; var id: String; var lifeProps: { var lifeDurationMax: Float; var lifeDurationMin: Float; }; var physicsProps: { @:optional var awayFromMax: { var x: Float; var y: Float; }; @:optional var awayFromMin: { var x: Float; var y: Float; }; @:optional var awayFromXMirror: Null<Bool>; @:optional var awayFromYMirror: Null<Bool>; @:optional var destMax: { var x: Float; var y: Float; }; @:optional var destMin: { var x: Float; var y: Float; }; @:optional var destXMirror: Null<Bool>; @:optional var destYMirror: Null<Bool>; var frictMax: Float; var frictMin: Float; @:optional var frictMirror: Null<Bool>; @:optional var gravityMax: { var x: Float; var y: Float; }; @:optional var gravityMin: { var x: Float; var y: Float; }; @:optional var gravityXMirror: Null<Bool>; @:optional var gravityYMirror: Null<Bool>; @:optional var speedMax: { var x: Float; var y: Float; }; @:optional var speedMin: { var x: Float; var y: Float; }; @:optional var speedXMirror: Null<Bool>; @:optional var speedYMirror: Null<Bool>; }; var posProps: { @:optional var posMax: { var x: Float; var y: Float; }; @:optional var posMin: { var x: Float; var y: Float; }; @:optional var xMirror: Null<Bool>; @:optional var yMirror: Null<Bool>; }; var rotProps: { var rotMax: Float; var rotMin: Float; var rotSpeedMax: Float; var rotSpeedMin: Float; @:optional var rotSpeedMirror: Null<Bool>; }; var scaleProps: { @:optional var scaleAddSpeedMax: Null<Float>; @:optional var scaleAddSpeedMin: Null<Float>; @:optional var scaleMax: { var x: Float; var y: Float; }; @:optional var scaleMin: { var x: Float; var y: Float; }; @:optional var scaleMulSpeedMax: Null<Float>; @:optional var scaleMulSpeedMin: Null<Float>; @:optional var scaleXMirror: Null<Bool>; @:optional var scaleYMirror: Null<Bool>; var uniformScale: Bool; }; var sprName: String; };
-                    particleConf2 = (cast particleEffect : Data.CustomHead_particleEffects).particleConf;
-                    var heroSpr: HSprite;
-                    heroSpr = this.hero.spr;
-                    var alpha2: Float;
-                    alpha2 = heroSpr.alpha;
-                    var p: HParticle;
-                    p = levelFx.generateParticleFromConf(particleConf2, this.pool, sb, 0.0, 0.0, dirMul, heroSpr.alpha);
-                    if (particleEffect.fxFlags & 1 << 2 != 0) {
-                        var headBlack2: Int;
-                        headBlack2 = this.headBlack;
-                        var var53: Float;
-                        var53 = 16777215 >>> 16;
-                        var var54: Float;
-                        var54 = var53 + (((headBlack2 >>> 16)) - var53) * 1.0;
-                        p.r = Std.int((var54 > 0.0 ? var54 + 0.5 : (var54 < 0.0 ? var54 - 0.5 : 0.0))) / 255.0;
-                        var var155: Float;
-                        var155 = 16777215 >>> 8 & 255;
-                        var var162: Float;
-                        var162 = var155 + (((headBlack2 >>> 8 & 255)) - var155) * 1.0;
-                        p.g = Std.int((var162 > 0.0 ? var162 + 0.5 : (var162 < 0.0 ? var162 - 0.5 : 0.0))) / 255.0;
-                        var var174: Float;
-                        var174 = 16777215 & 255;
-                        var var179: Float;
-                        var179 = var174 + (((headBlack2 & 255 : UInt)) - var174) * 1.0;
-                        p.b = Std.int((var179 > 0.0 ? var179 + 0.5 : (var179 < 0.0 ? var179 - 0.5 : 0.0))) / 255.0;
-                    }
-                    if (particleEffect.fxFlags & 1 << 1 != 0) {
+                    if (particleEffect.fxFlags & 1 << (1 : Int) != 0) {
                         p.onUpdate = this._headPartUpdate;
                     }
-                    if (particleEffect.fxFlags & 1 << 5 != 0) {
+                    if (particleEffect.fxFlags & 1 << (5 : Int) != 0) {
                         if (particleEffect.particleConf == "BaseHeadEyeCore") {
                             p.x += this.eyeDir * 4.0;
                             if (this.isMoving) {
-                                var var209: Float;
-                                var209 = p.maxAlpha * 0.75;
+                                var var209: Float = p.maxAlpha * 0.75;
                                 if (var209 < p.a) {
                                     p.a = var209;
                                 }

@@ -150,7 +150,7 @@ class DecisionHelper<T> {
         return cast null;
     }
 
-    public function getScoredRandom(rnd: ((Float, Float, ?Null<Bool>) -> Float)): T {
+    public function getScoredRandom<T>(rnd: ((Float, Float, ?Bool) -> Float)): T {
         var totalScore: Float = 0.0;
         for (i in 0...this.elementsCount) {
             if (this.all[i].out) {

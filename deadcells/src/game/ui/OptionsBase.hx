@@ -1213,15 +1213,8 @@ class OptionsBase extends Process {
         fIcon.set_paddingLeft(Std.int(this.get_pixelScale() * 40.0));
         var controller4: tool.Controller = Boot.ME.controller;
         var var26: tool.Controller.BindingProfiles;
-        if (null == null) {
-            var26 = controller4.get_bindings();
-        } else {
-            if (cast(null, Bool)) {
-                var26 = controller4.normalBindings;
-            } else {
-                var26 = controller4.customBindings;
-            }
-        }
+        var primary: Null<Bool> = null;
+        var26 = (primary == null ? controller4.get_bindings() : (primary ? controller4.normalBindings : controller4.customBindings));
         var var86: Int = var26.padA[action];
         var cur: Null<Int> = (var86 < 0 ? null : var86);
         var icon: ControlIcon = new ControlIcon(0.5, cast 0, fIcon);
@@ -1229,7 +1222,7 @@ class OptionsBase extends Process {
         ow.getGlobalX = () -> this.selection.parent.globalToLocal(icon.localToGlobal(null)).x;
         ow.getGlobalY = () -> this.selection.parent.globalToLocal(icon.localToGlobal(null)).y + icon.height * 0.5;
         ow.refreshIcon = () -> {
-        var key: Array<Dynamic> = Main.ME.options.getKeyFromPadMapping(action);
+        var key: Array<Null<Int>> = Main.ME.options.getKeyFromPadMapping(action);
         if (key != null) {
             icon.setKey(tool.MainKey.MK_Gamepad(key[0]));
         }
@@ -1262,7 +1255,6 @@ class OptionsBase extends Process {
         var controller2: tool.Controller.ControllerAccess;
         var cd2: Cooldown;
         var parent2: tool.Controller;
-        var var151: Int;
         var var159: Bool;
         var var163: Int;
         var var37: Bool;
@@ -1285,42 +1277,7 @@ class OptionsBase extends Process {
                 }
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                parent2 = controller3.parent;
-                if (!parent2.padIsPressed(parent2.get_bindings().padA[16]) && !parent2.padIsPressed(parent2.get_bindings().padB[16]) && !parent2.padIsPressed(parent2.get_bindings().padC[16])) {
-                    var151 = parent2.get_bindings().primary[16];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var151 >= 0) {
-                        var159 = hxd.Key.isPressed(var151);
-                    } else {
-                        var159 = false;
-                    }
-                    if (!var159) {
-                        var163 = parent2.get_bindings().secondary[16];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var163 >= 0) {
-                            var37 = hxd.Key.isPressed(var163);
-                        } else {
-                            var37 = false;
-                        }
-                    } else {
-                        var37 = true;
-                    }
-                    if (!var37) {
-                        var175 = parent2.get_bindings().third[16];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var175 >= 0) {
-                            var39 = hxd.Key.isPressed(var175);
-                        } else {
-                            var39 = false;
-                        }
-                        var185 = var39;
-                    } else {
-                        var185 = true;
-                    }
-                } else {
-                    var185 = true;
-                }
-            } else {
-                var185 = false;
-            }
+            var185 = controller3.isPressed(16);
             if (var185) {
                 cd3 = this.cd;
                 cd3._setCd(285212672, 5.0, false, null);

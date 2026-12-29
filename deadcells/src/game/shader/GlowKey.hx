@@ -194,182 +194,62 @@ class GlowKey extends hxsl.Shader {
 
     public function getGlowDatas(): Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> {
         var glowDatas: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
-        var colorsCount__2: Int = this.colorsCount__;
-        for (i in 0...colorsCount__2) {
-            var var11: h3d.Vector;
-            var11 = this.colorKeys__[i];
-            var w2: Float;
-            w2 = var11.w;
-            var var17: Float;
-            if (w2 < 0.0) {
-                var17 = 0.0;
-            } else {
-                if (w2 > 1.0) {
-                    var17 = 1.0;
-                } else {
-                    var17 = w2;
-                }
-            }
-            var var8: Int;
-            var8 = Std.int(var17 * 255.0 + 0.499);
-            var x2: Float;
-            x2 = var11.x;
-            var var21: Float;
-            if (x2 < 0.0) {
-                var21 = 0.0;
-            } else {
-                if (x2 > 1.0) {
-                    var21 = 1.0;
-                } else {
-                    var21 = x2;
-                }
-            }
-            var var100: Int;
-            var100 = var8 << 24 | Std.int(var21 * 255.0 + 0.499) << 16;
-            var y2: Float;
-            y2 = var11.y;
-            var var27: Float;
-            if (y2 < 0.0) {
-                var27 = 0.0;
-            } else {
-                if (y2 > 1.0) {
-                    var27 = 1.0;
-                } else {
-                    var27 = y2;
-                }
-            }
-            var var105: Int;
-            var105 = Std.int(var27 * 255.0 + 0.499);
-            var z2: Float;
-            z2 = var11.z;
-            var var32: Float;
-            if (z2 < 0.0) {
-                var32 = 0.0;
-            } else {
-                if (z2 > 1.0) {
-                    var32 = 1.0;
-                } else {
-                    var32 = z2;
-                }
-            }
-            var var35: Null<Int>;
-            var35 = -16777216 ^ (var100 | var105 << 8 | Std.int(var32 * 255.0 + 0.499));
-            var var14: h3d.Vector;
-            var14 = this.innerColors__[i];
-            var w3: Float;
-            w3 = var14.w;
-            var var39: Float;
-            if (w3 < 0.0) {
-                var39 = 0.0;
-            } else {
-                if (w3 > 1.0) {
-                    var39 = 1.0;
-                } else {
-                    var39 = w3;
-                }
-            }
-            var var123: Int;
-            var123 = Std.int(var39 * 255.0 + 0.499);
-            var x3: Float;
-            x3 = var14.x;
-            var var43: Float;
-            if (x3 < 0.0) {
-                var43 = 0.0;
-            } else {
-                if (x3 > 1.0) {
-                    var43 = 1.0;
-                } else {
-                    var43 = x3;
-                }
-            }
-            var var132: Int;
-            var132 = var123 << 24 | Std.int(var43 * 255.0 + 0.499) << 16;
-            var y3: Float;
-            y3 = var14.y;
-            var var48: Float;
-            if (y3 < 0.0) {
-                var48 = 0.0;
-            } else {
-                if (y3 > 1.0) {
-                    var48 = 1.0;
-                } else {
-                    var48 = y3;
-                }
-            }
-            var var139: Int;
-            var139 = var132 | Std.int(var48 * 255.0 + 0.499) << 8;
-            var z3: Float;
-            z3 = var14.z;
-            var var53: Float;
-            if (z3 < 0.0) {
-                var53 = 0.0;
-            } else {
-                if (z3 > 1.0) {
-                    var53 = 1.0;
-                } else {
-                    var53 = z3;
-                }
-            }
-            var var146: Int;
-            var146 = -16777216 ^ (var139 | Std.int(var53 * 255.0 + 0.499));
-            var var36: h3d.Vector;
-            var36 = this.outerColors__[i];
-            var w4: Float;
-            w4 = var36.w;
-            var var59: Float;
-            if (w4 < 0.0) {
-                var59 = 0.0;
-            } else {
-                if (w4 > 1.0) {
-                    var59 = 1.0;
-                } else {
-                    var59 = w4;
-                }
-            }
-            var var155: Int;
-            var155 = Std.int(var59 * 255.0 + 0.499);
-            var x4: Float;
-            x4 = var36.x;
-            var var63: Float;
-            if (x4 < 0.0) {
-                var63 = 0.0;
-            } else {
-                if (x4 > 1.0) {
-                    var63 = 1.0;
-                } else {
-                    var63 = x4;
-                }
-            }
-            var var163: Int;
-            var163 = var155 << 24 | Std.int(var63 * 255.0 + 0.499) << 16;
-            var y4: Float;
-            y4 = var36.y;
-            var var69: Float;
-            if (y4 < 0.0) {
-                var69 = 0.0;
-            } else {
-                if (y4 > 1.0) {
-                    var69 = 1.0;
-                } else {
-                    var69 = y4;
-                }
-            }
-            var var168: Int;
-            var168 = Std.int(var69 * 255.0 + 0.499);
-            var z4: Float;
-            z4 = var36.z;
-            var var74: Float;
-            if (z4 < 0.0) {
-                var74 = 0.0;
-            } else {
-                if (z4 > 1.0) {
-                    var74 = 1.0;
-                } else {
-                    var74 = z4;
-                }
-            }
-            var var80: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; };
-            var80 = cast { key: var35, inner: var146, outer: -16777216 ^ (var163 | var168 << 8 | Std.int(var74 * 255.0 + 0.499)), power: this.power__[i].x };
+        for (i in 0...this.colorsCount__) {
+            var kv: h3d.Vector = this.colorKeys__[i];
+            var kw: Float = kv.w;
+            var kwMin: Float = 0.0;
+            var kwMax: Float = 1.0;
+            var ka: Int = Std.int((kw < kwMin ? kwMin : (kw > kwMax ? kwMax : kw)) * 255.0 + 0.499) << 24;
+            var kx: Float = kv.x;
+            var kxMin: Float = 0.0;
+            var kxMax: Float = 1.0;
+            var kb: Int = ka | Std.int((kx < kxMin ? kxMin : (kx > kxMax ? kxMax : kx)) * 255.0 + 0.499) << 16;
+            var ky: Float = kv.y;
+            var kyMin: Float = 0.0;
+            var kyMax: Float = 1.0;
+            var kc: Int = kb | Std.int((ky < kyMin ? kyMin : (ky > kyMax ? kyMax : ky)) * 255.0 + 0.499) << 8;
+            var kz: Float = kv.z;
+            var kzMin: Float = 0.0;
+            var kzMax: Float = 1.0;
+            var kd: Float = (kz < kzMin ? kzMin : (kz > kzMax ? kzMax : kz)) * 255.0 + 0.499;
+            var key: Null<Int> = -16777216 ^ (kc | Std.int(kd));
+            var nv: h3d.Vector = this.innerColors__[i];
+            var nw: Float = nv.w;
+            var nwMin: Float = 0.0;
+            var nwMax: Float = 1.0;
+            var na: Int = Std.int((nw < nwMin ? nwMin : (nw > nwMax ? nwMax : nw)) * 255.0 + 0.499) << 24;
+            var nx: Float = nv.x;
+            var nxMin: Float = 0.0;
+            var nxMax: Float = 1.0;
+            var nb: Int = na | Std.int((nx < nxMin ? nxMin : (nx > nxMax ? nxMax : nx)) * 255.0 + 0.499) << 16;
+            var ny: Float = nv.y;
+            var nyMin: Float = 0.0;
+            var nyMax: Float = 1.0;
+            var nc: Int = nb | Std.int((ny < nyMin ? nyMin : (ny > nyMax ? nyMax : ny)) * 255.0 + 0.499) << 8;
+            var nz: Float = nv.z;
+            var nzMin: Float = 0.0;
+            var nzMax: Float = 1.0;
+            var nd: Float = (nz < nzMin ? nzMin : (nz > nzMax ? nzMax : nz)) * 255.0 + 0.499;
+            var inner: Int = -16777216 ^ (nc | Std.int(nd));
+            var ov: h3d.Vector = this.outerColors__[i];
+            var ow: Float = ov.w;
+            var owMin: Float = 0.0;
+            var owMax: Float = 1.0;
+            var oa: Int = Std.int((ow < owMin ? owMin : (ow > owMax ? owMax : ow)) * 255.0 + 0.499) << 24;
+            var ox: Float = ov.x;
+            var oxMin: Float = 0.0;
+            var oxMax: Float = 1.0;
+            var ob: Int = oa | Std.int((ox < oxMin ? oxMin : (ox > oxMax ? oxMax : ox)) * 255.0 + 0.499) << 16;
+            var oy: Float = ov.y;
+            var oyMin: Float = 0.0;
+            var oyMax: Float = 1.0;
+            var oc: Int = ob | Std.int((oy < oyMin ? oyMin : (oy > oyMax ? oyMax : oy)) * 255.0 + 0.499) << 8;
+            var oz: Float = ov.z;
+            var ozMin: Float = 0.0;
+            var ozMax: Float = 1.0;
+            var od: Float = (oz < ozMin ? ozMin : (oz > ozMax ? ozMax : oz)) * 255.0 + 0.499;
+            var data = { key: key, inner: inner, outer: ((-16777216 ^ (oc | Std.int(od))) : Null<Int>), power: (this.power__[i].x : Null<Float>) };
+            var var80: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = data;
             if (this.animationParams__[i].w > 0.0) {
                 var80.animationTextureMask = this.animationMap__;
                 var80.animationSpeed = this.animationParams__[i].z;

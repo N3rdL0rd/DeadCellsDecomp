@@ -14,31 +14,19 @@ class KillDookuBeastCinem extends KeyframesCinematic {
     public var sfx: hxd.snd.Channel;
 
     public function new() {
-        var var4: hl.NativeArray<String> = new hl.NativeArray<String>(5);
-        var4[0] = "cinefinal.aep.comp-1-Composition 1";
-        var4[1] = "cinefinal.aep.comp-54-Composition 2";
-        var4[2] = "cinefinal.aep.comp-138-Composition 4";
-        var4[3] = "cinefinal.aep.comp-217-Composition 5";
-        var4[4] = (cast(pr.Game.ME.user.story.getNpcProgress(NpcId.RichterNpc), Int) >= 2 ? "cinefinal.aep.comp-266-Composition 6" : "cinefinal.aep.comp-266-Composition 6-noRichter");
-        super("cinematics/purple_end/", cast hl.types.ArrayObj.alloc(var4));
+        super("cinematics/purple_end/", ["cinefinal.aep.comp-1-Composition 1", "cinefinal.aep.comp-54-Composition 2", "cinefinal.aep.comp-138-Composition 4", "cinefinal.aep.comp-217-Composition 5", (cast(pr.Game.ME.user.story.getNpcProgress(NpcId.RichterNpc), Int) >= 2 ? "cinefinal.aep.comp-266-Composition 6" : "cinefinal.aep.comp-266-Composition 6-noRichter")]);
         this.endMask = new h2d.Graphics(null);
         this.root.addChildAt(this.endMask, 999);
         Audio.ME.keyFrameCineMute = true;
         this.onResize();
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1000.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1000.0);
         _tween.end(function() {
-        var var6: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.endMask.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 1, 0.0, 500.0);
+        this.tw.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 1, 0.0, null, 500.0);
         this.music = Audio.ME.playUIEvent(tool.MusicManager.get("Purple_Ending", null), null);
-        var audioTmp1 = Audio.ME;
-        var loaderTmp1 = hxd.Res.get_loader();
-        this.sfx = audioTmp1.playUIEvent((cast loaderTmp1.loadCache("sfx/env/purpleDLC_endingCine.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        var audio: Audio = Audio.ME;
+        var loader = hxd.Res.get_loader();
+        var snd: hxd.res.Sound = (cast loader.loadCache("sfx/env/purpleDLC_endingCine.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.sfx = audio.playUIEvent(snd, null);
         this.next();
     });
     }

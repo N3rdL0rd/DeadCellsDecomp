@@ -707,16 +707,11 @@ class DookuCastle extends BiomeDisp {
             n = 1;
         }
         var dx: Float = (z.xmax - z.xmin) * 24 / (n + 1);
-        var ymax: Int;
         var dy: Float = (z.ymax - z.ymin - 1) * 24 / (n + 1);
         var var9: Array<Int> = ([] : Array<Int>);
         for (i in 0...n) {
-            var rng2: Rand;
-            rng2 = this.rng;
-            var seed2: Float;
-            seed2 = rng2.seed;
-            var var90: Float;
-            var90 = (rng2.seed * 16807.0) % 2147483647.0;
+            var rng2: Rand = this.rng;
+            var var90: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var90;
             var9.push(Std.int((i + 1) * dy + ((Std.int(var90) & 1073741823) : Int) % 10007 / 10007.0 * 24.0));
         }
@@ -724,65 +719,13 @@ class DookuCastle extends BiomeDisp {
         Lib.shuffleArray((cast heights : Array<Dynamic>), this.rng.random);
         var hasLight: Bool = false;
         for (i in 0...n) {
-            var px: Int;
-            px = Std.int(z.xmin * 24 + dx * (i + 1));
-            ymax = z.ymin * 24 + cast(heights.pop(), Int);
-            var cx: Int;
-            cx = Std.int(px / 24);
-            var cymax: Int;
-            cymax = Std.int(ymax / 24);
-            var dy1: Int;
-            dy1 = 0;
-            var var34: Bool;
-            var var27: Bool;
+            var px: Int = Std.int(z.xmin * 24 + dx * (i + 1));
+            var ymax: Int = z.ymin * 24 + cast(heights.pop(), Int);
+            var cx: Int = Std.int(px / 24);
+            var cymax: Int = Std.int(ymax / 24);
+            var dy1: Int = 0;
             while (true) {
-                var var211: Bool;
-                if (z.ymin < cymax + dy1) {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
-                    if (!(cx < 0 || cx >= lmap2.wid || cymax + dy1 < 0 || cymax + dy1 >= lmap2.hei || lmap2.collisions[cx + (cymax + dy1) * lmap2.wid] & 1 != 0)) {
-                        var lmap3: LevelMap;
-                        lmap3 = this.lmap;
-                        var var135: Int;
-                        var135 = cymax + dy1 + 1;
-                        var34 = cx < 0 || cx >= lmap3.wid || cymax + dy1 + 1 < 0 || cymax + dy1 + 1 >= lmap3.hei || lmap3.collisions[cx + var135 * lmap3.wid] & 1 != 0;
-                    } else {
-                        var34 = true;
-                    }
-                    var var36: Bool;
-                    if (!var34) {
-                        var lmap4: LevelMap;
-                        lmap4 = this.lmap;
-                        var var154: Int;
-                        var154 = cymax + dy1 + 2;
-                        var36 = cx < 0 || cx >= lmap4.wid || cymax + dy1 + 2 < 0 || cymax + dy1 + 2 >= lmap4.hei || lmap4.collisions[cx + var154 * lmap4.wid] & 1 != 0;
-                    } else {
-                        var36 = true;
-                    }
-                    var var37: Bool;
-                    if (!var36) {
-                        var lmap5: LevelMap;
-                        lmap5 = this.lmap;
-                        var var174: Int;
-                        var174 = cymax + dy1 + 3;
-                        var37 = cx < 0 || cx >= lmap5.wid || cymax + dy1 + 3 < 0 || cymax + dy1 + 3 >= lmap5.hei || lmap5.collisions[cx + var174 * lmap5.wid] & 1 != 0;
-                    } else {
-                        var37 = true;
-                    }
-                    if (!var37) {
-                        var lmap6: LevelMap;
-                        lmap6 = this.lmap;
-                        var var194: Int;
-                        var194 = cymax + dy1 + 4;
-                        var211 = cx < 0 || cx >= lmap6.wid || cymax + dy1 + 4 < 0 || cymax + dy1 + 4 >= lmap6.hei || lmap6.collisions[cx + var194 * lmap6.wid] & 1 != 0;
-                    } else {
-                        var211 = true;
-                    }
-                } else {
-                    var27 = false;
-                    var211 = false;
-                }
-                if (!var211) {
+                if (!(z.ymin < cymax + dy1 && (this.lmap.hasColl(cx, cymax + dy1) || this.lmap.hasColl(cx, cymax + dy1 + 1) || this.lmap.hasColl(cx, cymax + dy1 + 2) || this.lmap.hasColl(cx, cymax + dy1 + 3) || this.lmap.hasColl(cx, cymax + dy1 + 4)))) {
                     break;
                 }
                 dy1--;
@@ -791,25 +734,15 @@ class DookuCastle extends BiomeDisp {
                 continue;
             }
             ymax += dy1 * 24;
-            var lightConf: String;
-            lightConf = null;
-            var levelSlib: SpriteLib;
-            levelSlib = this.level.slib;
-            var rngRandom: ((Int) -> Int);
-            rngRandom = this.rng.random;
+            var lightConf: String = null;
+            var levelSlib: SpriteLib = this.level.slib;
+            var rngRandom: ((Int) -> Int) = this.rng.random;
             if (0 < 0 || !levelSlib.groups.exists("chainBot") || (levelSlib.groups.get("chainBot") : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + "chainBot";
             }
-            var var48: ((Int) -> Int);
-            var48 = (rngRandom == null ? Std.random : rngRandom);
-            var groups2: haxe.ds.StringMap<LibGroup>;
-            groups2 = levelSlib.groups;
-            var get2: LibGroup;
-            get2 = levelSlib.groups.get("chainBot");
-            var frames2: Array<Dynamic>;
-            frames2 = get2.frames;
-            var frame: Int;
-            frame = var48(get2.frames.length);
+            var var48: ((Int) -> Int) = (rngRandom == null ? Std.random : rngRandom);
+            var get2: LibGroup = levelSlib.groups.get("chainBot");
+            var frame: Int = var48(get2.frames.length);
             if (!hasLight) {
                 for (suspendedLightInf in this.suspendedLightsInf) {
                     if (frame == suspendedLightInf.frame) {
@@ -819,34 +752,21 @@ class DookuCastle extends BiomeDisp {
                 }
             }
             if (lightConf != null) {
-                var rng3: Rand;
-                rng3 = this.rng;
-                var var245: Float;
-                var245 = (rng3.seed * 16807.0) % 2147483647.0;
+                var rng3: Rand = this.rng;
+                var var245: Float = (rng3.seed * 16807.0) % 2147483647.0;
                 rng3.seed = var245;
-                var level2: pr.Level;
-                level2 = this.level;
-                var var258: Float;
-                var258 = px + (-12.0 + ((Std.int(var245) & 1073741823) : Int) % 10007 / 10007.0 * 24.0);
-                var var259: Float;
-                var259 = ymax;
-                var27 = false;
+                var level2: pr.Level = this.level;
+                var var258: Float = px + (-12.0 + ((Std.int(var245) & 1073741823) : Int) % 10007 / 10007.0 * 24.0);
+                var var259: Float = ymax;
                 (new en.deco.SuspendedLight(level2, var258, var259, lightConf, "fxCandleChandelierDookuCastle", "chainTile", "chainBot", false, frame)).init();
-                var34 = true;
                 hasLight = true;
             } else {
-                var rng4: Rand;
-                rng4 = this.rng;
-                var var267: Float;
-                var267 = (rng4.seed * 16807.0) % 2147483647.0;
+                var rng4: Rand = this.rng;
+                var var267: Float = (rng4.seed * 16807.0) % 2147483647.0;
                 rng4.seed = var267;
-                var level3: pr.Level;
-                level3 = this.level;
-                var var282: Float;
-                var282 = px + (-12.0 + ((Std.int(var267) & 1073741823) : Int) % 10007 / 10007.0 * 24.0);
-                var var283: Float;
-                var283 = ymax;
-                var34 = false;
+                var level3: pr.Level = this.level;
+                var var282: Float = px + (-12.0 + ((Std.int(var267) & 1073741823) : Int) % 10007 / 10007.0 * 24.0);
+                var var283: Float = ymax;
                 (new en.deco.SuspendedCage(level3, var282, var283, "chainTile", "chainBot", false, frame)).init();
             }
         }

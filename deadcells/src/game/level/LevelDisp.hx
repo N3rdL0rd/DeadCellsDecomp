@@ -2740,6 +2740,7 @@ class LevelDisp extends Process {
     }
 
     public function createLightWalls(): Void {
+        var self = this;
         var vl: Visibility = this.level.scroller.lightVisibility;
         for (p in this.lmap.getCollisionPolygons()) {
             for (s in p.getEdges()) {
@@ -2748,30 +2749,19 @@ class LevelDisp extends Process {
         }
         var opaque: Bool = this.lmap.biome.oneWayOpaque;
         var mask: Int = -3;
-        var lmapHei: Int = this.lmap.hei;
-        for (cy in 0...lmapHei) {
+        for (cy in 0...this.lmap.hei) {
             var py: Float;
             py = (cy + this.oneWayLightWallOffset) * 24.0;
-            var lmapWid: Int;
-            lmapWid = this.lmap.wid;
-            for (cx in 0...lmapWid) {
+            for (cx in 0...this.lmap.wid) {
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
-                var var28: Int;
                 var var36: Bool;
                 if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                    var28 = cx + cy * lmap3.wid;
-                    var28 = lmap3.collisions[var28];
-                    var28 = var28 & 8;
-                    if (var28 != 0) {
+                    if (lmap3.collisions[cx + cy * lmap3.wid] & 8 != 0) {
                         if (lmap3.hasColl(cx, cy + 1)) {
                             var var126: Int;
                             var126 = cy - 1;
-                            if (cx >= 0 && cx < lmap3.wid && var126 >= 0 && var126 < lmap3.hei) {
-                                var36 = lmap3.collisions[cx + var126 * lmap3.wid] & 512 != 0;
-                            } else {
-                                var36 = false;
-                            }
+                            var36 = (cx >= 0 && cx < lmap3.wid && var126 >= 0 && var126 < lmap3.hei ? lmap3.collisions[cx + var126 * lmap3.wid] & 512 != 0 : false);
                         } else {
                             var36 = true;
                         }
@@ -2787,163 +2777,16 @@ class LevelDisp extends Process {
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
                 if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                    var28 = cx + cy * lmap2.wid;
-                    var28 = lmap2.collisions[var28];
-                    var28 = var28 & 32;
-                    if (var28 != 0) {
+                    if (lmap2.collisions[cx + cy * lmap2.wid] & 32 != 0) {
                         continue;
                     }
                 }
                 if (opaque) {
                     vl.addStaticWall(cx * 24, py, (cx + 1) * 24, py, mask);
                 } else {
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var40: Null<Bool>;
-                    var40 = true;
-                    if (var40 == null) {
-                        var40 = false;
-                    }
-                    var var157: Float;
-                    var157 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var157;
-                    var var167: Float;
-                    var167 = ((Std.int(var157) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var178: Int;
-                    if (cast(var40, Bool)) {
-                        var var172: Float;
-                        var172 = (rng2.seed * 16807.0) % 2147483647.0;
-                        rng2.seed = var172;
-                        var178 = ((Std.int(var172) & 1073741823) : Int) % 2 * 2 - 1;
-                    } else {
-                        var178 = 1;
-                    }
-                    var rng3: Rand;
-                    rng3 = this.rng;
-                    var var181: Null<Bool>;
-                    var181 = true;
-                    if (var181 == null) {
-                        var181 = false;
-                    }
-                    var var187: Float;
-                    var187 = (rng3.seed * 16807.0) % 2147483647.0;
-                    rng3.seed = var187;
-                    var var194: Float;
-                    var194 = ((Std.int(var187) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var204: Int;
-                    if (cast(var181, Bool)) {
-                        var var199: Float;
-                        var199 = (rng3.seed * 16807.0) % 2147483647.0;
-                        rng3.seed = var199;
-                        var var35: Int;
-                        var35 = Std.int(var199);
-                        var35 = var35 & 1073741823;
-                        var35 = var35 % 2;
-                        var35 *= 2;
-                        var35 -= 1;
-                        var204 = var35;
-                    } else {
-                        var204 = 1;
-                    }
-                    vl.addStaticWall((cx + 0.0 + var167 * var178) * 24.0, py, (cx + 0.16666666666666666 + var194 * var204) * 24.0, py, mask);
-                    var rng4: Rand;
-                    rng4 = this.rng;
-                    var var220: Null<Bool>;
-                    var220 = true;
-                    if (var220 == null) {
-                        var220 = false;
-                    }
-                    var var226: Float;
-                    var226 = (rng4.seed * 16807.0) % 2147483647.0;
-                    rng4.seed = var226;
-                    var var235: Float;
-                    var235 = ((Std.int(var226) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var247: Int;
-                    if (cast(var220, Bool)) {
-                        var var241: Float;
-                        var241 = (rng4.seed * 16807.0) % 2147483647.0;
-                        rng4.seed = var241;
-                        var247 = ((Std.int(var241) & 1073741823) : Int) % 2 * 2 - 1;
-                    } else {
-                        var247 = 1;
-                    }
-                    var rng5: Rand;
-                    rng5 = this.rng;
-                    var var250: Null<Bool>;
-                    var250 = true;
-                    if (var250 == null) {
-                        var250 = false;
-                    }
-                    var var256: Float;
-                    var256 = (rng5.seed * 16807.0) % 2147483647.0;
-                    rng5.seed = var256;
-                    var var264: Float;
-                    var264 = ((Std.int(var256) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var273: Int;
-                    if (cast(var250, Bool)) {
-                        var var269: Float;
-                        var269 = (rng5.seed * 16807.0) % 2147483647.0;
-                        rng5.seed = var269;
-                        var var54: Int;
-                        var54 = Std.int(var269);
-                        var54 = var54 & 1073741823;
-                        var54 = var54 % 2;
-                        var54 *= 2;
-                        var54 -= 1;
-                        var273 = var54;
-                    } else {
-                        var273 = 1;
-                    }
-                    vl.addStaticWall((cx + 0.3333333333333333 + var235 * var247) * 24.0, py, (cx + 0.5 + var264 * var273) * 24.0, py, mask);
-                    var rng6: Rand;
-                    rng6 = this.rng;
-                    var var289: Null<Bool>;
-                    var289 = true;
-                    if (var289 == null) {
-                        var289 = false;
-                    }
-                    var var295: Float;
-                    var295 = (rng6.seed * 16807.0) % 2147483647.0;
-                    rng6.seed = var295;
-                    var var304: Float;
-                    var304 = ((Std.int(var295) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var316: Int;
-                    if (cast(var289, Bool)) {
-                        var var310: Float;
-                        var310 = (rng6.seed * 16807.0) % 2147483647.0;
-                        rng6.seed = var310;
-                        var316 = ((Std.int(var310) & 1073741823) : Int) % 2 * 2 - 1;
-                    } else {
-                        var316 = 1;
-                    }
-                    var rng7: Rand;
-                    rng7 = this.rng;
-                    var var319: Null<Bool>;
-                    var319 = true;
-                    if (var319 == null) {
-                        var319 = false;
-                    }
-                    var var325: Float;
-                    var325 = (rng7.seed * 16807.0) % 2147483647.0;
-                    rng7.seed = var325;
-                    var var333: Float;
-                    var333 = ((Std.int(var325) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var342: Int;
-                    if (cast(var319, Bool)) {
-                        var var338: Float;
-                        var338 = (rng7.seed * 16807.0) % 2147483647.0;
-                        rng7.seed = var338;
-                        var var64: Int;
-                        var64 = Std.int(var338);
-                        var64 = var64 & 1073741823;
-                        var64 = var64 % 2;
-                        var64 *= 2;
-                        var64 -= 1;
-                        var342 = var64;
-                    } else {
-                        var342 = 1;
-                    }
-                    vl.addStaticWall((cx + 0.6666666666666666 + var304 * var316) * 24.0, py, (cx + 0.8333333333333334 + var333 * var342) * 24.0, py, mask);
+                    vl.addStaticWall((cx + 0.0 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, (cx + 0.16666666666666666 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, mask);
+                    vl.addStaticWall((cx + 0.3333333333333333 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, (cx + 0.5 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, mask);
+                    vl.addStaticWall((cx + 0.6666666666666666 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, (cx + 0.8333333333333334 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, mask);
                 }
             }
         }

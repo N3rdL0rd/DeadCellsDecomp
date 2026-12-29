@@ -193,7 +193,6 @@ class BossRushTierHotel extends Entity {
     }
 
     public function setActivated(tier: String, onInit: Bool = false): Void {
-        var var11: Int = 0;
         var pivot2: SpritePivot;
         var var22: LibGroup;
         var var85: LibGroup;
@@ -222,21 +221,23 @@ class BossRushTierHotel extends Entity {
         if (!onInit) {
             this.activationFx(tier);
         }
-        var var1110: Int = switch (tier) {
-            case "Brutality": 0;
-            case "Survival": 2;
-            case "Tactic": 1;
-            default: var11;
+        var tierCase: SwitchCases.TierCase = tier;
+        var var1110: Int;
+        switch (tierCase) {
+            case Brutality: var1110 = 0;
+            case Survival: var1110 = 2;
+            case Tactic: var1110 = 1;
         }
         var spr2: HSprite = this.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var rtVisualLibrary37:SpriteLib = null;
+        if (rtVisualLibrary37 != null) {
+            if (rtVisualLibrary37.pages == null || rtVisualLibrary37.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (spr2.allocated && spr2.lib != null) {
                 spr2.lib.removeChild(spr2);
             }
-            spr2.lib = null;
+            spr2.lib = rtVisualLibrary37;
             if (spr2.allocated) {
                 spr2.lib.addChild(spr2);
             }
@@ -248,7 +249,7 @@ class BossRushTierHotel extends Entity {
                 pivot2.isUndefined = false;
             }
         }
-        if (spr2.groupName != "scrollerHotelActive") {
+        if ("scrollerHotelActive" != spr2.groupName) {
             spr2.groupName = "scrollerHotelActive";
         }
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {

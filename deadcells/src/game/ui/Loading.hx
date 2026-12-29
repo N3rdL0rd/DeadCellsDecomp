@@ -120,7 +120,10 @@ class Loading extends h2d.Layers {
         this.lines = ([] : Array<h2d.Graphics>);
         this.lvlTexts = ([] : Array<Text>);
         this.lvlName = new Text(this.lvlFlow, false, true);
-        this.lvlName.set_text(Lang.t.get(level_.name, null).toUpperCase());
+        var lvlName2: Text = this.lvlName;
+        var caption: String;
+        caption = Lang.t.get(level_.name, null).toUpperCase();
+        lvlName2.set_text(caption);
         this.lvlName.set_textAlign(h2d.Align.Center);
         this.addLine();
         var descText: String = null;
@@ -134,9 +137,7 @@ class Loading extends h2d.Layers {
         if (descText != null) {
             this.lvlDesc = new Text(this.lvlFlow, true, false);
             this.lvlDesc.set_text(Lang.t.get(descText, null));
-            var lvlDesc2: Text = this.lvlDesc;
-            var var193: Int = (level_.props.loadingDescColor == null ? Color.brightnessInt(cast(color, Int), 0.65) : cast(level_.props.loadingDescColor, Int));
-            lvlDesc2.set_textColor(var193);
+            this.lvlDesc.set_textColor((level_.props.loadingDescColor == null ? Color.brightnessInt(cast(color, Int), 0.65) : cast(level_.props.loadingDescColor, Int)));
         }
         this.subFlow = new h2d.Flow(this.lvlFlow);
         if (data.gameTimeS != null) {
@@ -144,9 +145,9 @@ class Loading extends h2d.Layers {
             timeText.set_text(GetText.inlineL113(Lang.t, "Temps actuel : ::time::", { _time: Lang.ftime(cast(data.gameTimeS, Float), false, Main.ME.options.displayMilliseconds) }));
             this.lvlTexts.push(timeText);
         }
-        if (data.bossRuneActivated != null && cast(data.bossRuneActivated, Int) > 0 && cast(data.bossRuneActivated, Int) < (cast (Data.difficulty.all)).length) {
+        if (data.bossRuneActivated != null && cast(data.bossRuneActivated, Int) > 0 && cast(data.bossRuneActivated, Int) < (cast Data.difficulty.all : Array<{ var aggressiveMobs: Bool; var approxUpMobTierRatio: Float; var bossExtraLife: Float; var carriedInfection: Bool; var cellDropMultiplier: Int; var difficultyLevel: Int; var eliteExtraLife: Float; var exitsLocked: Bool; var extraElitesPerLevel: Int; var extraLootLevel: Int; var extraMobDensity: Float; @:optional var forgeCaps: Dynamic; var fountainLockLevel: Int; var goldRatio: Float; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; @:optional var levelSettings: Array<{ @:optional var extraAtkTiers: Null<Int>; @:optional var extraLifeTier: Null<Int>; var level: String; var mobAtkTier: Int; @:optional var mobLifeTier: Null<Int>; }>; var levelsWithCursedMobsCap: Int; var maxUpLevelForStartItems: Int; @:optional var minAmuletLevel: Null<Int>; @:optional var name: String; }>).length) {
             var runeText: Text = new Text(this.subFlow, true, false);
-            runeText.set_text(Lang.t.get((cast (Data.difficulty.all))[cast(data.bossRuneActivated, Int)].name, null));
+            runeText.set_text(Lang.t.get((cast Data.difficulty.all : Array<{ var aggressiveMobs: Bool; var approxUpMobTierRatio: Float; var bossExtraLife: Float; var carriedInfection: Bool; var cellDropMultiplier: Int; var difficultyLevel: Int; var eliteExtraLife: Float; var exitsLocked: Bool; var extraElitesPerLevel: Int; var extraLootLevel: Int; var extraMobDensity: Float; @:optional var forgeCaps: Dynamic; var fountainLockLevel: Int; var goldRatio: Float; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; @:optional var levelSettings: Array<{ @:optional var extraAtkTiers: Null<Int>; @:optional var extraLifeTier: Null<Int>; var level: String; var mobAtkTier: Int; @:optional var mobLifeTier: Null<Int>; }>; var levelsWithCursedMobsCap: Int; var maxUpLevelForStartItems: Int; @:optional var minAmuletLevel: Null<Int>; @:optional var name: String; }>)[cast(data.bossRuneActivated, Int)].name, null));
             this.subFlow.getProperties(runeText).horizontalAlign = h2d.FlowAlign.Right;
             this.lvlTexts.push(runeText);
         }

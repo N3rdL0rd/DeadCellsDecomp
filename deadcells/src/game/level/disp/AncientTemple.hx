@@ -84,102 +84,37 @@ class AncientTemple extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         super.decorateLevel();
+        {
         var perlin: hxd.Perlin = new hxd.Perlin();
         var scale: Float = 0.8;
         var threshold: Float = 0.66;
         var flags: Int = 16777216;
-        var var7: Int = this.lmap.hei >> 1;
-        var cx: Int;
-        var cy: Int;
-        for (y in 0...var7) {
-            var var66: Int;
-            var66 = this.lmap.wid >> 1;
-            for (x in 0...var66) {
-                cx = x << 1;
-                cy = y << 1;
-                var v: Float;
-                v = 1.0 - Math.pow((this.lmap.blurredCols[cx + cy * this.lmap.wid] - 0.5) * 2.0, 1.5);
+        inline function isFlagged(lm: LevelMap, px: Int, py: Int): Bool {
+            return px >= 0 && px < lm.wid && py >= 0 && py < lm.hei && lm.collisions[px + py * lm.wid] & 64 != 0;
+        }
+        for (y in 0...this.lmap.hei >> 1) {
+            for (x in 0...this.lmap.wid >> 1) {
+                var cx: Int = x << 1;
+                var cy: Int = y << 1;
+                var v: Float = 1.0 - Math.pow((this.lmap.blurredCols[cx + cy * this.lmap.wid] - 0.5) * 2.0, 1.5);
                 if (v <= 0.1) {
                     continue;
                 }
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
-                var var108: Bool;
-                if (cx < 0 || cx >= lmap3.wid || cy < 0 || cy >= lmap3.hei || lmap3.collisions[cx + cy * lmap3.wid] & 225 == 1) {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
-                    var108 = !(cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei && lmap2.collisions[cx + cy * lmap2.wid] & 64 != 0);
-                } else {
-                    var108 = false;
-                }
-                var var27: Bool;
-                if (var108) {
-                    var lmap4: LevelMap;
-                    lmap4 = this.lmap;
-                    var27 = cx + 1 < 0 || cx + 1 >= lmap4.wid || cy < 0 || cy >= lmap4.hei || lmap4.collisions[cx + 1 + cy * lmap4.wid] & 225 == 1;
-                } else {
-                    var27 = false;
-                }
-                var var146: Bool;
-                if (var27) {
-                    var lmap5: LevelMap;
-                    lmap5 = this.lmap;
-                    var146 = !(cx + 1 >= 0 && cx + 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei && lmap5.collisions[cx + 1 + cy * lmap5.wid] & 64 != 0);
-                } else {
-                    var146 = false;
-                }
-                var var30: Bool;
-                if (var146) {
-                    var lmap6: LevelMap;
-                    lmap6 = this.lmap;
-                    var30 = cx < 0 || cx >= lmap6.wid || cy + 1 < 0 || cy + 1 >= lmap6.hei || lmap6.collisions[cx + (cy + 1) * lmap6.wid] & 225 == 1;
-                } else {
-                    var30 = false;
-                }
-                var var185: Bool;
-                if (var30) {
-                    var lmap7: LevelMap;
-                    lmap7 = this.lmap;
-                    var185 = !(cx >= 0 && cx < lmap7.wid && cy + 1 >= 0 && cy + 1 < lmap7.hei && lmap7.collisions[cx + (cy + 1) * lmap7.wid] & 64 != 0);
-                } else {
-                    var185 = false;
-                }
-                var var32: Bool;
-                if (var185) {
-                    var lmap8: LevelMap;
-                    lmap8 = this.lmap;
-                    var var188: Int;
-                    var188 = cx + 1;
-                    var32 = var188 < 0 || var188 >= lmap8.wid || cy + 1 < 0 || cy + 1 >= lmap8.hei || lmap8.collisions[var188 + (cy + 1) * lmap8.wid] & 225 == 1;
-                } else {
-                    var32 = false;
-                }
-                var var227: Bool;
-                if (var32) {
-                    var lmap9: LevelMap;
-                    lmap9 = this.lmap;
-                    var var208: Int;
-                    var208 = cx + 1;
-                    var227 = !(var208 >= 0 && var208 < lmap9.wid && cy + 1 >= 0 && cy + 1 < lmap9.hei && lmap9.collisions[var208 + (cy + 1) * lmap9.wid] & 64 != 0);
-                } else {
-                    var227 = false;
-                }
-                if (var227 && threshold < (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5) {
-                    var t: h2d.Tile;
-                    t = this.level.slib.getTileRandom("stampWallFront", cast 0, cast 0, this.rng.random, null);
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var243: Float;
-                    var243 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var243;
-                    if (((Std.int(var243) & 1073741823) : Int) % 2 == 0) {
+                if (this.lmap.hasCollEq(cx, cy, 225, 1) && !isFlagged(this.lmap, cx, cy) && this.lmap.hasCollEq(cx + 1, cy, 225, 1) && !isFlagged(this.lmap, cx + 1, cy) && this.lmap.hasCollEq(cx, cy + 1, 225, 1) && !isFlagged(this.lmap, cx, cy + 1) && this.lmap.hasCollEq(cx + 1, cy + 1, 225, 1) && !isFlagged(this.lmap, cx + 1, cy + 1)) {
+                    var noise: Float = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5;
+                    if (threshold < noise) {
+                    var t: h2d.Tile = this.level.slib.getTileRandom("stampWallFront", cast 0, cast 0, this.rng.random, null);
+                    var rng2: Rand = this.rng;
+                    if (rng2.random(2) == 0) {
                         t.flipX();
                         t.dx = -Std.int(0.0 * t.width);
                         t.dy = -Std.int(0.0 * t.height);
                     }
                     super.addPixelTile(this.groupFrontWallProps, t, cx * 24, cy * 24, flags, flags, null, null, null, null);
                 }
+                }
             }
+        }
         }
         for (dp in this.lmap.listDecoPlatforms(4, 512, 2263042)) {
             super.hfill(this.groupFrontWalls, this.groundFoliageDeck, dp.cx, dp.cy, dp.wid, 0.7);

@@ -268,166 +268,175 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var assetsUi: SpriteLib = Assets.ui;
         var boxName: String = this.getBoxName();
         this.border.tile = assetsUi.getTile(boxName);
-        var beLeft2: HSpriteBE = this.beLeft;
-        var startEndName: String = this.getStartEndName();
-        var var16: Bool = false;
-        var zzLib0: Dynamic = null;
-        if (zzLib0 != null && beLeft2.lib != null) {
-            var16 = true;
-            if (startEndName == null) {
-                beLeft2.groupName = null;
-                beLeft2.group = null;
-                beLeft2.frameData = null;
+        {
+            var beLeft2: HSpriteBE = this.beLeft;
+            var zzLib0: SpriteLib = null;
+            var startEndName: String = this.getStartEndName();
+            var f0: Int = cast 0;
+            var var16: Bool = false;
+            if (zzLib0 != null && zzLib0 != beLeft2.lib) {
+                var16 = true;
+                if (startEndName == null) {
+                    beLeft2.groupName = null;
+                    beLeft2.group = null;
+                    beLeft2.frameData = null;
+                }
+                if (beLeft2.allocated && beLeft2.lib != null) {
+                    beLeft2.lib.removeChild(beLeft2);
+                }
+                beLeft2.lib = zzLib0;
+                if (beLeft2.allocated) {
+                    beLeft2.lib.addChild(beLeft2);
+                }
+                if (beLeft2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
+                    pivot2 = beLeft2.pivot;
+                    pivot2.centerFactorX = beLeft2.lib.defaultCenterX;
+                    pivot2.centerFactorY = beLeft2.lib.defaultCenterY;
+                    pivot2.usingFactor = true;
+                    pivot2.isUndefined = false;
+                    beLeft2.updateTile();
+                }
             }
-            if (beLeft2.allocated && beLeft2.lib != null) {
-                beLeft2.lib.removeChild(beLeft2);
+            if (startEndName != null && startEndName != beLeft2.groupName) {
+                var16 = true;
+                beLeft2.groupName = startEndName;
             }
-            beLeft2.lib = zzLib0;
-            if (beLeft2.allocated) {
-                beLeft2.lib.addChild(beLeft2);
+            if (f0 != beLeft2.frame) {
+                var16 = true;
+                beLeft2.frame = f0;
             }
-            if (beLeft2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = beLeft2.pivot;
-                pivot2.centerFactorX = beLeft2.lib.defaultCenterX;
-                pivot2.centerFactorY = beLeft2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
+            if (!beLeft2.destroyed && beLeft2.groupName != null && var16) {
+                var lib3: SpriteLib = beLeft2.lib;
+                var groupName2: String = beLeft2.groupName;
+                var var56: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                beLeft2.group = var56;
+                var lib2: SpriteLib = beLeft2.lib;
+                var groupName3: String = beLeft2.groupName;
+                var var58: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var61: FrameData = (var58 == null ? null : var58.frames[f0]);
+                beLeft2.frameData = var61;
+                if (beLeft2.frameData == null) {
+                    throw 'Unknown frame: ${beLeft2.groupName}(${f0})';
+                }
                 beLeft2.updateTile();
+                if (beLeft2.onFrameChange != null) {
+                    beLeft2.onFrameChange();
+                }
             }
         }
-        if (startEndName != null && startEndName != beLeft2.groupName) {
-            var16 = true;
-            beLeft2.groupName = startEndName;
-        }
-        if (beLeft2.frame != 0) {
-            var16 = true;
-            beLeft2.frame = 0;
-        }
-        if (!beLeft2.destroyed && beLeft2.groupName != null && var16) {
-            var lib3: SpriteLib = beLeft2.lib;
-            var groupName2: String = beLeft2.groupName;
-            var var56: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            beLeft2.group = var56;
-            var lib2: SpriteLib = beLeft2.lib;
-            var groupName3: String = beLeft2.groupName;
-            var var58: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var61: FrameData = (var58 == null ? null : var58.frames[0]);
-            beLeft2.frameData = var61;
-            if (beLeft2.frameData == null) {
-                throw 'Unknown frame: ${beLeft2.groupName}(${0})';
+        {
+            var beRight2: HSpriteBE = this.beRight;
+            var zzLib1: SpriteLib = null;
+            var startEndName2: String = this.getStartEndName();
+            var f1: Int = cast 0;
+            var var78: Bool = false;
+            if (zzLib1 != null && zzLib1 != beRight2.lib) {
+                var78 = true;
+                if (startEndName2 == null) {
+                    beRight2.groupName = null;
+                    beRight2.group = null;
+                    beRight2.frameData = null;
+                }
+                if (beRight2.allocated && beRight2.lib != null) {
+                    beRight2.lib.removeChild(beRight2);
+                }
+                beRight2.lib = zzLib1;
+                if (beRight2.allocated) {
+                    beRight2.lib.addChild(beRight2);
+                }
+                if (beRight2.pivot.isUndefined) {
+                    var pivot3: SpritePivot;
+                    pivot3 = beRight2.pivot;
+                    pivot3.centerFactorX = beRight2.lib.defaultCenterX;
+                    pivot3.centerFactorY = beRight2.lib.defaultCenterY;
+                    pivot3.usingFactor = true;
+                    pivot3.isUndefined = false;
+                    beRight2.updateTile();
+                }
             }
-            beLeft2.updateTile();
-            if (beLeft2.onFrameChange != null) {
-                beLeft2.onFrameChange();
+            if (startEndName2 != null && startEndName2 != beRight2.groupName) {
+                var78 = true;
+                beRight2.groupName = startEndName2;
             }
-        }
-        var beRight2: HSpriteBE = this.beRight;
-        var startEndName2: String = this.getStartEndName();
-        var var78: Bool = false;
-        var zzLib1: Dynamic = null;
-        if (zzLib1 != null && beRight2.lib != null) {
-            var78 = true;
-            if (startEndName2 == null) {
-                beRight2.groupName = null;
-                beRight2.group = null;
-                beRight2.frameData = null;
+            if (f1 != beRight2.frame) {
+                var78 = true;
+                beRight2.frame = f1;
             }
-            if (beRight2.allocated && beRight2.lib != null) {
-                beRight2.lib.removeChild(beRight2);
-            }
-            beRight2.lib = zzLib1;
-            if (beRight2.allocated) {
-                beRight2.lib.addChild(beRight2);
-            }
-            if (beRight2.pivot.isUndefined) {
-                var pivot3: SpritePivot;
-                pivot3 = beRight2.pivot;
-                pivot3.centerFactorX = beRight2.lib.defaultCenterX;
-                pivot3.centerFactorY = beRight2.lib.defaultCenterY;
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
+            if (!beRight2.destroyed && beRight2.groupName != null && var78) {
+                var lib4: SpriteLib = beRight2.lib;
+                var groupName4: String = beRight2.groupName;
+                var var108: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
+                beRight2.group = var108;
+                var lib5: SpriteLib = beRight2.lib;
+                var groupName5: String = beRight2.groupName;
+                var var113: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                var var116: FrameData = (var113 == null ? null : var113.frames[f1]);
+                beRight2.frameData = var116;
+                if (beRight2.frameData == null) {
+                    throw 'Unknown frame: ${beRight2.groupName}(${f1})';
+                }
                 beRight2.updateTile();
+                if (beRight2.onFrameChange != null) {
+                    beRight2.onFrameChange();
+                }
             }
         }
-        if (startEndName2 != null && startEndName2 != beRight2.groupName) {
-            var78 = true;
-            beRight2.groupName = startEndName2;
-        }
-        if (beRight2.frame != 0) {
-            var78 = true;
-            beRight2.frame = 0;
-        }
-        if (!beRight2.destroyed && beRight2.groupName != null && var78) {
-            var lib4: SpriteLib = beRight2.lib;
-            var groupName4: String = beRight2.groupName;
-            var var108: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
-            beRight2.group = var108;
-            var lib5: SpriteLib = beRight2.lib;
-            var groupName5: String = beRight2.groupName;
-            var var113: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-            var var116: FrameData = (var113 == null ? null : var113.frames[0]);
-            beRight2.frameData = var116;
-            if (beRight2.frameData == null) {
-                throw 'Unknown frame: ${beRight2.groupName}(${0})';
+        {
+            var beFull2: HSpriteBE = this.beFull;
+            var zzLib2: SpriteLib = null;
+            var fullName: String = this.getFullName();
+            var f2: Int = cast 0;
+            var var139: Bool = false;
+            if (zzLib2 != null && zzLib2 != beFull2.lib) {
+                var139 = true;
+                if (fullName == null) {
+                    beFull2.groupName = null;
+                    beFull2.group = null;
+                    beFull2.frameData = null;
+                }
+                if (beFull2.allocated && beFull2.lib != null) {
+                    beFull2.lib.removeChild(beFull2);
+                }
+                beFull2.lib = zzLib2;
+                if (beFull2.allocated) {
+                    beFull2.lib.addChild(beFull2);
+                }
+                if (beFull2.pivot.isUndefined) {
+                    var pivot4: SpritePivot;
+                    pivot4 = beFull2.pivot;
+                    pivot4.centerFactorX = beFull2.lib.defaultCenterX;
+                    pivot4.centerFactorY = beFull2.lib.defaultCenterY;
+                    pivot4.usingFactor = true;
+                    pivot4.isUndefined = false;
+                    beFull2.updateTile();
+                }
             }
-            beRight2.updateTile();
-            if (beRight2.onFrameChange != null) {
-                beRight2.onFrameChange();
+            if (fullName != null && fullName != beFull2.groupName) {
+                var139 = true;
+                beFull2.groupName = fullName;
             }
-        }
-        var beFull2: HSpriteBE = this.beFull;
-        var fullName: String = this.getFullName();
-        var var139: Bool = false;
-        var zzLib2: Dynamic = null;
-        if (zzLib2 != null && beFull2.lib != null) {
-            var139 = true;
-            if (fullName == null) {
-                beFull2.groupName = null;
-                beFull2.group = null;
-                beFull2.frameData = null;
+            if (f2 != beFull2.frame) {
+                var139 = true;
+                beFull2.frame = f2;
             }
-            if (beFull2.allocated && beFull2.lib != null) {
-                beFull2.lib.removeChild(beFull2);
-            }
-            beFull2.lib = zzLib2;
-            if (beFull2.allocated) {
-                beFull2.lib.addChild(beFull2);
-            }
-            if (beFull2.pivot.isUndefined) {
-                var pivot4: SpritePivot;
-                pivot4 = beFull2.pivot;
-                pivot4.centerFactorX = beFull2.lib.defaultCenterX;
-                pivot4.centerFactorY = beFull2.lib.defaultCenterY;
-                pivot4.usingFactor = true;
-                pivot4.isUndefined = false;
+            if (!beFull2.destroyed && beFull2.groupName != null && var139) {
+                var lib6: SpriteLib = beFull2.lib;
+                var groupName6: String = beFull2.groupName;
+                var var169: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
+                beFull2.group = var169;
+                var lib7: SpriteLib = beFull2.lib;
+                var groupName7: String = beFull2.groupName;
+                var var174: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+                var var177: FrameData = (var174 == null ? null : var174.frames[f2]);
+                beFull2.frameData = var177;
+                if (beFull2.frameData == null) {
+                    throw 'Unknown frame: ${beFull2.groupName}(${f2})';
+                }
                 beFull2.updateTile();
-            }
-        }
-        if (fullName != null && fullName != beFull2.groupName) {
-            var139 = true;
-            beFull2.groupName = fullName;
-        }
-        if (beFull2.frame != 0) {
-            var139 = true;
-            beFull2.frame = 0;
-        }
-        if (!beFull2.destroyed && beFull2.groupName != null && var139) {
-            var lib6: SpriteLib = beFull2.lib;
-            var groupName6: String = beFull2.groupName;
-            var var169: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
-            beFull2.group = var169;
-            var lib7: SpriteLib = beFull2.lib;
-            var groupName7: String = beFull2.groupName;
-            var var174: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
-            var var177: FrameData = (var174 == null ? null : var174.frames[0]);
-            beFull2.frameData = var177;
-            if (beFull2.frameData == null) {
-                throw 'Unknown frame: ${beFull2.groupName}(${0})';
-            }
-            beFull2.updateTile();
-            if (beFull2.onFrameChange != null) {
-                beFull2.onFrameChange();
+                if (beFull2.onFrameChange != null) {
+                    beFull2.onFrameChange();
+                }
             }
         }
     }
@@ -922,7 +931,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             iconTacticLimit2.scaleX = pixelScale;
             var iconTacticLimit3: HSprite = this.iconTacticLimit;
             var oldStateOuterHei: Float = this.oldState.outerHei;
-            var var273: Int = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale());
+            var var273: Float = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale());
             iconTacticLimit3.posChanged = true;
             iconTacticLimit3.scaleY = var273;
             var iconTacticLimit4: HSprite = this.iconTacticLimit;
@@ -930,12 +939,13 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var oldStateOuterWid5: Float = this.oldState.outerWid;
             var var298: Int = Std.int((this.curState.outerWid - oldStateOuterWid5) * this.stateFade + oldStateOuterWid5) - 2 * Std.int(3.0 * this.get_pixelScale());
             var oldStateOuterWid6: Float = this.oldState.outerWid;
-            var var314: Float = (Std.int((this.curState.outerWid - oldStateOuterWid6) * this.stateFade + oldStateOuterWid6) - 2 * Std.int(3.0 * this.get_pixelScale())) / 2.0;
-            var var316: Float = var281 + (var298 - var314);
+            var totalvar314: Int = Std.int((this.curState.outerWid - oldStateOuterWid6) * this.stateFade + oldStateOuterWid6);
+            var padvar314: Float = 3.0 * this.get_pixelScale();
+            var var316: Float = var281 + (var298 - (totalvar314 - 2 * Std.int(padvar314)) / 2.0);
             iconTacticLimit4.posChanged = true;
             iconTacticLimit4.x = var316;
             var iconTacticLimit5: HSprite = this.iconTacticLimit;
-            var var323: Int = Std.int(2.0 * this.get_pixelScale());
+            var var323: Float = Std.int(2.0 * this.get_pixelScale());
             iconTacticLimit5.posChanged = true;
             iconTacticLimit5.y = var323;
         }
@@ -946,7 +956,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             iconSurvivalLimit2.scaleX = pixelScale2;
             var iconSurvivalLimit3: HSprite = this.iconSurvivalLimit;
             var oldStateOuterHei2: Float = this.oldState.outerHei;
-            var var350: Int = Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2) - 2 * Std.int(2.0 * this.get_pixelScale());
+            var var350: Float = Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2) - 2 * Std.int(2.0 * this.get_pixelScale());
             iconSurvivalLimit3.posChanged = true;
             iconSurvivalLimit3.scaleY = var350;
             var iconSurvivalLimit4: HSprite = this.iconSurvivalLimit;
@@ -954,12 +964,13 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var oldStateOuterWid7: Float = this.oldState.outerWid;
             var var377: Int = Std.int((this.curState.outerWid - oldStateOuterWid7) * this.stateFade + oldStateOuterWid7) - 2 * Std.int(3.0 * this.get_pixelScale());
             var oldStateOuterWid8: Float = this.oldState.outerWid;
-            var var401: Float = (Std.int((this.curState.outerWid - oldStateOuterWid8) * this.stateFade + oldStateOuterWid8) - 2 * Std.int(3.0 * this.get_pixelScale())) / 3.0;
-            var var403: Float = var358 + (var377 - var401);
+            var totalvar401: Int = Std.int((this.curState.outerWid - oldStateOuterWid8) * this.stateFade + oldStateOuterWid8);
+            var padvar401: Float = 3.0 * this.get_pixelScale();
+            var var403: Float = var358 + (var377 - (totalvar401 - 2 * Std.int(padvar401)) / 3.0);
             iconSurvivalLimit4.posChanged = true;
             iconSurvivalLimit4.x = var403;
             var iconSurvivalLimit5: HSprite = this.iconSurvivalLimit;
-            var var410: Int = Std.int(2.0 * this.get_pixelScale());
+            var var410: Float = Std.int(2.0 * this.get_pixelScale());
             iconSurvivalLimit5.posChanged = true;
             iconSurvivalLimit5.y = var410;
         }
@@ -972,8 +983,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             this.label.onResize();
             var oldStateLife6: Float = this.oldState.life;
             var var447: Float = (this.curState.life - oldStateLife6) * this.stateFade + oldStateLife6;
-            var var451: Float = (var447 > 0.0 ? var447 + 0.5 : (var447 < 0.0 ? var447 - 0.5 : 0.0));
-            this.label.set_text(Std.int(var451) + "");
+            this.label.set_text(Std.int((var447 > 0.0 ? var447 + 0.5 : (var447 < 0.0 ? var447 - 0.5 : 0.0))) + "");
             var oldStateBonusLife5: Float = this.oldState.bonusLife;
             if ((this.curState.bonusLife - oldStateBonusLife5) * this.stateFade + oldStateBonusLife5 > 0.0) {
                 var label2: Text;
@@ -982,15 +992,12 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 oldStateBonusLife6 = this.oldState.bonusLife;
                 var var474: Float;
                 var474 = (this.curState.bonusLife - oldStateBonusLife6) * this.stateFade + oldStateBonusLife6;
-                var var479: Float;
-                var479 = (var474 > 0.0 ? var474 + 0.5 : (var474 < 0.0 ? var474 - 0.5 : 0.0));
-                label2.set_text(label2.text + " (+" + Std.int(var479) + ")");
+                label2.set_text(label2.text + (" (+" + Std.int((var474 > 0.0 ? var474 + 0.5 : (var474 < 0.0 ? var474 - 0.5 : 0.0))) + ")"));
             }
             var label3: Text = this.label;
             var oldStateMaxLife4: Float = this.oldState.maxLife;
             var var498: Float = (this.curState.maxLife - oldStateMaxLife4) * this.stateFade + oldStateMaxLife4;
-            var var503: Float = (var498 > 0.0 ? var498 + 0.5 : (var498 < 0.0 ? var498 - 0.5 : 0.0));
-            label3.set_text(label3.text + " / " + Std.int(var503));
+            label3.set_text(label3.text + (" / " + Std.int((var498 > 0.0 ? var498 + 0.5 : (var498 < 0.0 ? var498 - 0.5 : 0.0)))));
             if (Main.ME.options.showLifeAsPct) {
                 var label4: Text;
                 label4 = this.label;
@@ -1000,9 +1007,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 oldStateMaxLife5 = this.oldState.maxLife;
                 var var533: Float;
                 var533 = ((this.curState.life - oldStateLife7) * this.stateFade + oldStateLife7) / ((this.curState.maxLife - oldStateMaxLife5) * this.stateFade + oldStateMaxLife5) * 100.0;
-                var var538: Float;
-                var538 = (var533 > 0.0 ? var533 + 0.5 : (var533 < 0.0 ? var533 - 0.5 : 0.0));
-                label4.set_text(label4.text + " (" + Std.int(var538) + "%)");
+                label4.set_text(label4.text + (" (" + Std.int((var533 > 0.0 ? var533 + 0.5 : (var533 < 0.0 ? var533 - 0.5 : 0.0))) + "%)"));
             }
             var label5: Text = this.label;
             var oldStateOuterWid9: Float = this.oldState.outerWid;

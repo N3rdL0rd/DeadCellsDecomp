@@ -1757,7 +1757,9 @@ class AmazonManager extends Entity {
                     var var140: LevelMap = (gameHero8._level == null ? null : gameHero8._level.map);
                     var138 = var140.getRoomAt(gameHero8.cx, gameHero8.cy);
                 }
-                delayer2.addS(null, () -> __anon_18400(__ClosureCtx_7437.Ctx(dropSanicBlueprint2, var138.x + marker.cx + 12, this.hero.cy)), 0.5);
+                var dropX: Int = var138.x + marker.cx + 12;
+                var dropY: Int = this.hero.cy;
+                delayer2.addS(null, function(): Void dropSanicBlueprint2(dropX, dropY), 0.5);
                 this.shouldDropSanicBlueprint = false;
                 var c: Int;
                 c = 17663;

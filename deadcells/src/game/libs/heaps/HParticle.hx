@@ -329,14 +329,14 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
     }
 
     public inline function colorize(c: Int, ratio: Float = 1.0): Void {
-        var var6: Float = (16777215 >>> 16 : UInt);
-        var var8: Float = var6 + ((c >>> 16 : UInt) - var6) * ratio;
+        var var6: Float = cast(16777215, UInt) >>> 16;
+        var var8: Float = var6 + ((cast(c, UInt) >>> 16) - var6) * ratio;
         this.r = Std.int((var8 > 0.0 ? var8 + 0.5 : (var8 < 0.0 ? var8 - 0.5 : 0.0))) / 255.0;
-        var var33: Float = (16777215 >>> 8 & 255 : UInt);
-        var var40: Float = var33 + ((c >>> 8 & 255 : UInt) - var33) * ratio;
+        var var33: Float = cast(16777215, UInt) >>> 8 & 255;
+        var var40: Float = var33 + ((cast(c, UInt) >>> 8 & 255) - var33) * ratio;
         this.g = Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0))) / 255.0;
-        var var52: Float = (16777215 & 255 : UInt);
-        var var57: Float = var52 + ((c & 255 : UInt) - var52) * ratio;
+        var var52: Float = cast(16777215, UInt) & 255;
+        var var57: Float = var52 + ((cast(c, UInt) & 255) - var52) * ratio;
         this.b = Std.int((var57 > 0.0 ? var57 + 0.5 : (var57 < 0.0 ? var57 - 0.5 : 0.0))) / 255.0;
     }
 

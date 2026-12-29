@@ -221,26 +221,26 @@ class Lava extends en.LevelTrap {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var17 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+            if (spr3.pivot.isUsingCoord()) {
                 var17.x = -Std.int(spr3.pivot.coordX + realX2);
                 var17.y = -Std.int(spr3.pivot.coordY + realY2);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                if (spr3.pivot.isUsingFactor()) {
                     var17.x = -Std.int(realWid2 * spr3.pivot.centerFactorX + realX2);
                     var17.y = -Std.int(realHei2 * spr3.pivot.centerFactorY + realY2);
                 }
             }
         } else {
-            var rawTileWidth: Float = spr3.rawTile.width;
-            var rawTileHeight: Float = spr3.rawTile.height;
+            var rawW3: Float = spr3.rawTile.width;
+            var rawH3: Float = spr3.rawTile.height;
             var17 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+            if (spr3.pivot.isUsingCoord()) {
                 var17.x = -Std.int(spr3.pivot.coordX);
                 var17.y = -Std.int(spr3.pivot.coordY);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
-                    var17.x = -Std.int(rawTileWidth * spr3.pivot.centerFactorX);
-                    var17.y = -Std.int(rawTileHeight * spr3.pivot.centerFactorY);
+                if (spr3.pivot.isUsingFactor()) {
+                    var17.x = -Std.int(rawW3 * spr3.pivot.centerFactorX);
+                    var17.y = -Std.int(rawH3 * spr3.pivot.centerFactorY);
                 }
             }
         }
@@ -261,26 +261,26 @@ class Lava extends en.LevelTrap {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var139 = new h2d.col.IPoint();
-            if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {
+            if (spr5.pivot.isUsingCoord()) {
                 var139.x = -Std.int(spr5.pivot.coordX + realX3);
                 var139.y = -Std.int(spr5.pivot.coordY + realY3);
             } else {
-                if (!spr5.pivot.isUndefined && spr5.pivot.usingFactor) {
+                if (spr5.pivot.isUsingFactor()) {
                     var139.x = -Std.int(realWid3 * spr5.pivot.centerFactorX + realX3);
                     var139.y = -Std.int(realHei3 * spr5.pivot.centerFactorY + realY3);
                 }
             }
         } else {
-            var rawTileWidth2: Float = spr5.rawTile.width;
-            var rawTileHeight2: Float = spr5.rawTile.height;
+            var rawW5: Float = spr5.rawTile.width;
+            var rawH5: Float = spr5.rawTile.height;
             var139 = new h2d.col.IPoint();
-            if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {
+            if (spr5.pivot.isUsingCoord()) {
                 var139.x = -Std.int(spr5.pivot.coordX);
                 var139.y = -Std.int(spr5.pivot.coordY);
             } else {
-                if (!spr5.pivot.isUndefined && spr5.pivot.usingFactor) {
-                    var139.x = -Std.int(rawTileWidth2 * spr5.pivot.centerFactorX);
-                    var139.y = -Std.int(rawTileHeight2 * spr5.pivot.centerFactorY);
+                if (spr5.pivot.isUsingFactor()) {
+                    var139.x = -Std.int(rawW5 * spr5.pivot.centerFactorX);
+                    var139.y = -Std.int(rawH5 * spr5.pivot.centerFactorY);
                 }
             }
         }
@@ -290,11 +290,9 @@ class Lava extends en.LevelTrap {
         spr4.scaleY = var118 / spr5.rawTile.height;
         var surface2: HSprite = this.surface;
         surface2.posChanged = true;
-        var var215: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        surface2.x = var215;
+        surface2.x = ((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0));
         surface2.posChanged = true;
-        var var224: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        surface2.y = var224;
+        surface2.y = ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0));
         var surface3: HSprite = this.surface;
         var var233: Int = this.cwid * 24;
         var surface4: HSprite = this.surface;
@@ -308,26 +306,26 @@ class Lava extends en.LevelTrap {
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
             var254 = new h2d.col.IPoint();
-            if (!surface4.pivot.isUndefined && !surface4.pivot.usingFactor) {
+            if (surface4.pivot.isUsingCoord()) {
                 var254.x = -Std.int(surface4.pivot.coordX + realX4);
                 var254.y = -Std.int(surface4.pivot.coordY + realY4);
             } else {
-                if (!surface4.pivot.isUndefined && surface4.pivot.usingFactor) {
+                if (surface4.pivot.isUsingFactor()) {
                     var254.x = -Std.int(realWid4 * surface4.pivot.centerFactorX + realX4);
                     var254.y = -Std.int(realHei4 * surface4.pivot.centerFactorY + realY4);
                 }
             }
         } else {
-            var rawTileWidth3: Float = surface4.rawTile.width;
-            var rawTileHeight3: Float = surface4.rawTile.height;
+            var rawW4: Float = surface4.rawTile.width;
+            var rawH4: Float = surface4.rawTile.height;
             var254 = new h2d.col.IPoint();
-            if (!surface4.pivot.isUndefined && !surface4.pivot.usingFactor) {
+            if (surface4.pivot.isUsingCoord()) {
                 var254.x = -Std.int(surface4.pivot.coordX);
                 var254.y = -Std.int(surface4.pivot.coordY);
             } else {
-                if (!surface4.pivot.isUndefined && surface4.pivot.usingFactor) {
-                    var254.x = -Std.int(rawTileWidth3 * surface4.pivot.centerFactorX);
-                    var254.y = -Std.int(rawTileHeight3 * surface4.pivot.centerFactorY);
+                if (surface4.pivot.isUsingFactor()) {
+                    var254.x = -Std.int(rawW4 * surface4.pivot.centerFactorX);
+                    var254.y = -Std.int(rawH4 * surface4.pivot.centerFactorY);
                 }
             }
         }
@@ -336,49 +334,7 @@ class Lava extends en.LevelTrap {
         surface3.posChanged = true;
         surface3.scaleX = var233 / surface4.rawTile.width;
         if (!this.cd._hasSetF(968884224, 0.1 * this.cd.baseFps, false)) {
-            var fx2: Fx = this._level.fx;
-            var var354: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var var362: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var var371: Float = this.cwid * 24;
-            var var375: Float = this.chei * 24;
-            var var37: LevelMap = (this._level == null ? null : this._level.map);
-            var var386: Null<Int>;
-            if (var37 != null) {
-                var var379: LevelMap = (this._level == null ? null : this._level.map);
-                if (var379.biome != null) {
-                    var var382: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var382.biome.lavaBg == null) {
-                        var386 = 16567075;
-                    } else {
-                        var var388: LevelMap = (this._level == null ? null : this._level.map);
-                        var386 = var388.biome.lavaSurface;
-                    }
-                } else {
-                    var386 = 16567075;
-                }
-            } else {
-                var386 = 16567075;
-            }
-            var var391: Int = cast(var386, Int);
-            var var393: LevelMap = (this._level == null ? null : this._level.map);
-            var var405: Null<Int>;
-            if (var393 != null) {
-                var var396: LevelMap = (this._level == null ? null : this._level.map);
-                if (var396.biome != null) {
-                    var var400: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var400.biome.lavaBg == null) {
-                        var405 = 9115141;
-                    } else {
-                        var var407: LevelMap = (this._level == null ? null : this._level.map);
-                        var405 = var407.biome.lavaBg;
-                    }
-                } else {
-                    var405 = 9115141;
-                }
-            } else {
-                var405 = 9115141;
-            }
-            fx2.lava(var354, var362, var371, var375, var391, cast(var405, Int));
+            this._level.fx.lava(((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), (this.cwid * 24), (this.chei * 24), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 16567075 : ((this._level == null ? null : this._level.map)).biome.lavaSurface) : 16567075) : 16567075)), Int), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 9115141 : ((this._level == null ? null : this._level.map)).biome.lavaBg) : 9115141) : 9115141)), Int));
         }
     }
 

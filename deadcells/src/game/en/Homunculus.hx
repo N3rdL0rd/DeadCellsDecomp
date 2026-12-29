@@ -717,82 +717,9 @@ class Homunculus extends Entity {
     }
 
     public function isUsingAirJumpInputs(): Bool {
-        var controller2: tool.Controller.ControllerAccess = this.controller;
-        var var86: Bool;
-        if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-            var parent2: tool.Controller = controller2.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[0]) && !parent2.padIsPressed(parent2.get_bindings().padB[0]) && !parent2.padIsPressed(parent2.get_bindings().padC[0])) {
-                var var52: Int;
-                var52 = parent2.get_bindings().primary[0];
-                var var60: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var52 >= 0 ? hxd.Key.isPressed(var52) : false);
-                var var17: Bool;
-                if (!var60) {
-                    var var64: Int;
-                    var64 = parent2.get_bindings().secondary[0];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var64 >= 0) {
-                        var17 = hxd.Key.isPressed(var64);
-                    } else {
-                        var17 = false;
-                    }
-                } else {
-                    var17 = true;
-                }
-                if (!var17) {
-                    var var76: Int;
-                    var76 = parent2.get_bindings().third[0];
-                    var var19: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var76 >= 0 ? hxd.Key.isPressed(var76) : false);
-                    var86 = var19;
-                } else {
-                    var86 = true;
-                }
-            } else {
-                var86 = true;
-            }
-        } else {
-            var86 = false;
-        }
-        if (!var86) {
+        if (!this.controller.isPressed(0)) {
             if (Main.ME.options.holdToJump) {
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
-                var parent3: tool.Controller;
-                var var107: Int;
-                if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                    parent3 = controller3.parent;
-                    var107 = parent3.get_bindings().padA[0];
-                } else {
-                    return false;
-                }
-                var padIsDown2: Bool;
-                padIsDown2 = parent3.padIsDown(var107);
-                if (!padIsDown2 && !parent3.padIsDown(parent3.get_bindings().padB[0]) && !parent3.padIsDown(parent3.get_bindings().padC[0])) {
-                    var var131: Int;
-                    var131 = parent3.get_bindings().primary[0];
-                    var var141: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var131 >= 0 ? hxd.Key.isDown(var131) : false);
-                    var var154: Bool;
-                    if (!var141) {
-                        var var145: Int;
-                        var145 = parent3.get_bindings().secondary[0];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var145 >= 0) {
-                            var154 = hxd.Key.isDown(var145);
-                        } else {
-                            var154 = false;
-                        }
-                    } else {
-                        var154 = true;
-                    }
-                    var var158: Int;
-                    if (!var154) {
-                        var158 = parent3.get_bindings().third[0];
-                    } else {
-                        return true;
-                    }
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var158 >= 0) {
-                        return hxd.Key.isDown(var158);
-                    }
-                    return false;
-                }
-                return true;
+                return this.controller.isDown(0);
             }
             return false;
         }

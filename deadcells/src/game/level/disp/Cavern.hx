@@ -835,92 +835,37 @@ class Cavern extends BiomeDisp {
     }
 
     public override function renderStructures(): Void {
-        var r: Room = null;
-        var cx: Int;
-        var cy: Int;
         var t: h2d.Tile;
-        for (r_it in this.level.map.rooms) {
-            r = r_it;
+        for (r in this.level.map.rooms) {
             for (m in r.getMarkersOfType("UnderStructure")) {
-                var rng2: Rand;
-                rng2 = this.rng;
-                var var71: Int;
-                var71 = m.width - 4;
-                var var18: Float;
-                var18 = rng2.seed;
-                var18 = rng2.seed * 16807.0;
-                var18 %= 2147483647.0;
+                var rng2: Rand = this.rng;
+                var var71: Int = m.width - 4;
+                var var18: Float = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var18;
-                cx = r.x + m.cx + ((Std.int(var18) & 1073741823) : Int) % ((var71 + 1) : Int);
-                cy = r.y + m.cy - 1;
-                var hei: Int;
-                hei = 1;
+                var cx: Int = r.x + m.cx + ((Std.int(var18) & 1073741823) : Int) % ((var71 + 1) : Int);
+                var cy: Int = r.y + m.cy - 1;
+                var hei: Int = 1;
                 while (true) {
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    var var95: Bool = (cx >= 0 && cx < lmap3.wid && cy + hei >= 0 && cy + hei < lmap3.hei ? lmap3.collisions[cx + (cy + hei) * lmap3.wid] & 1 != 0 : true);
-                    var var30: Bool;
-                    if (var95) {
-                        var lmap2: LevelMap;
-                        lmap2 = this.lmap;
-                        var var97: Int;
-                        var97 = cx + 1;
-                        var30 = var97 < 0 || var97 >= lmap2.wid || cy + hei < 0 || cy + hei >= lmap2.hei || lmap2.collisions[var97 + (cy + hei) * lmap2.wid] & 1 != 0;
-                    } else {
-                        var30 = false;
-                    }
-                    var var33: Bool;
-                    if (var30) {
-                        var lmap4: LevelMap;
-                        lmap4 = this.lmap;
-                        var var115: Int;
-                        var115 = cx + 2;
-                        var33 = var115 < 0 || var115 >= lmap4.wid || cy + hei < 0 || cy + hei >= lmap4.hei || lmap4.collisions[var115 + (cy + hei) * lmap4.wid] & 1 != 0;
-                    } else {
-                        var33 = false;
-                    }
-                    var var34: Bool;
-                    if (var33) {
-                        var lmap5: LevelMap;
-                        lmap5 = this.lmap;
-                        var var135: Int;
-                        var135 = cx + 3;
-                        var34 = var135 < 0 || var135 >= lmap5.wid || cy + hei < 0 || cy + hei >= lmap5.hei || lmap5.collisions[var135 + (cy + hei) * lmap5.wid] & 1 != 0;
-                    } else {
-                        var34 = false;
-                    }
-                    if (var34 || this.lmap.hasMarker("BgWall", cx, cy + hei) && this.lmap.hasMarker("BgWall", cx + 1, cy + hei) && this.lmap.hasMarker("BgWall", cx + 2, cy + hei) && this.lmap.hasMarker("BgWall", cx + 3, cy + hei)) {
+                    if (this.lmap.hasColl(cx, cy + hei) && this.lmap.hasColl(cx + 1, cy + hei) && this.lmap.hasColl(cx + 2, cy + hei) && this.lmap.hasColl(cx + 3, cy + hei) || this.lmap.hasMarker("BgWall", cx, cy + hei) && this.lmap.hasMarker("BgWall", cx + 1, cy + hei) && this.lmap.hasMarker("BgWall", cx + 2, cy + hei) && this.lmap.hasMarker("BgWall", cx + 3, cy + hei)) {
                         break;
                     }
                     hei++;
                 }
-                var remainingHei: Int;
-                remainingHei = hei;
+                var remainingHei: Int = hei;
                 var th: Int;
                 if (hei > 0) {
                     t = this.level.slib.getTileRandom("woodenBeamBot", 0.0, 1.0, this.rng.random, null);
-                    var tHeight: Int;
-                    tHeight = t.height;
-                    var var42: Float;
-                    var42 = t.height;
-                    var42 /= 24.0;
-                    th = Std.int(var42);
+                    th = Std.int(t.height / 24.0);
                     if (hei < th) {
                         break;
                     }
                     this.groupBackWalls.add(cx * 24, (cy + hei) * 24, t);
                     remainingHei = hei - th;
                 }
-                var levelSlib: SpriteLib;
-                levelSlib = this.level.slib;
+                var levelSlib: SpriteLib = this.level.slib;
                 if (0 >= 0 && levelSlib.groups.exists("woodenBeamTop") && (levelSlib.groups.get("woodenBeamTop") : LibGroup).frames.length > 0) {
                     t = this.level.slib.getTileRandom("woodenBeamTop", 0.0, 0.0, this.rng.random, null);
-                    var tHeight2: Int;
-                    tHeight2 = t.height;
-                    var var49: Float;
-                    var49 = t.height;
-                    var49 /= 24.0;
-                    th = Std.int(var49);
+                    th = Std.int(t.height / 24.0);
                     if (remainingHei >= th) {
                         this.groupBackWalls.add(cx * 24, cy * 24, t);
                         cy += th;
@@ -929,12 +874,7 @@ class Cavern extends BiomeDisp {
                 }
                 while (remainingHei > 0) {
                     t = this.level.slib.getTileRandom("woodenBeam", 0.0, 0.0, this.rng.random, null);
-                    var tHeight3: Int;
-                    tHeight3 = t.height;
-                    var var51: Float;
-                    var51 = t.height;
-                    var51 /= 24.0;
-                    th = Std.int(var51);
+                    th = Std.int(t.height / 24.0);
                     if (remainingHei < th) {
                         break;
                     }
@@ -944,12 +884,7 @@ class Cavern extends BiomeDisp {
                 }
                 while (remainingHei > 0) {
                     t = this.level.slib.getTileRandom("woodenBeamMid", 0.0, 0.0, this.rng.random, null);
-                    var tHeight4: Int;
-                    tHeight4 = t.height;
-                    var var53: Float;
-                    var53 = t.height;
-                    var53 /= 24.0;
-                    th = Std.int(var53);
+                    th = Std.int(t.height / 24.0);
                     if (remainingHei < th) {
                         break;
                     }
@@ -959,12 +894,7 @@ class Cavern extends BiomeDisp {
                 }
                 while (remainingHei > 0) {
                     t = this.level.slib.getTileRandom("woodenBeamSmall", 0.0, 0.0, this.rng.random, null);
-                    var tHeight5: Int;
-                    tHeight5 = t.height;
-                    var var55: Float;
-                    var55 = t.height;
-                    var55 /= 24.0;
-                    th = Std.int(var55);
+                    th = Std.int(t.height / 24.0);
                     if (remainingHei < th) {
                         break;
                     }
@@ -976,15 +906,11 @@ class Cavern extends BiomeDisp {
         }
         for (r in this.level.map.rooms) {
             for (m in r.getMarkersOfType("HorizontalStructure")) {
-                var remainingWid: Int;
-                remainingWid = m.width * 24;
-                var var280: Int;
-                var280 = r.x + m.cx;
+                var remainingWid: Int = m.width * 24;
+                var var280: Int = r.x + m.cx;
                 var280 *= 24;
-                var var286: Int;
-                var286 = (r.y + m.cy) * 24;
-                var curSize: Int;
-                curSize = 3;
+                var var286: Int = (r.y + m.cy) * 24;
+                var curSize: Int = 3;
                 while (this.lmap.wid * 24 > 0) {
                     if (curSize <= 0) {
                         break;
@@ -993,8 +919,7 @@ class Cavern extends BiomeDisp {
                         t = this.level.slib.getTileRandom("columnHorizTile" + curSize, cast 0, cast 0, this.rng.random, null);
                         super.addPixelTile(this.groupBackWallProps, t, var280, var286, 262144, null, null, null, null, null);
                         remainingWid -= t.width;
-                        var px: Int;
-                        px = var280 + t.width;
+                        var280 += t.width;
                     }
                     curSize--;
                 }

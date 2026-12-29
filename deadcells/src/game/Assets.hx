@@ -673,14 +673,14 @@ class Assets {
     }
 
     public static function makeText(str: String, col: Null<Int> = 16777215, big: Null<Bool> = false, p: h2d.Object<Dynamic>): Text {
-        var t: Text = new Text(p, big, null, null, null, null);
+        var t: Text = new Text(p, big, null, (null : Null<Float>), null, null);
         t.set_textColor(cast(col, Int));
         t.set_text((str != null ? str : Lang.t.untranslated("")));
         return t;
     }
 
     public static function makeMedievalText(str: String, big: Null<Bool> = false, parent: h2d.Object<Dynamic>, customFont: { var chars: String; var font: String; }): Text {
-        var t: Text = new Text(parent, big, true, null, null, customFont);
+        var t: Text = new Text(parent, big, true, (null : Null<Float>), null, customFont);
         t.setLangCharset(Lang.getCurrentCharset());
         if (str != null) {
             t.set_text(str);

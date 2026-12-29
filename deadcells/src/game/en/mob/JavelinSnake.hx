@@ -175,25 +175,7 @@ class JavelinSnake extends en.Mob {
                     var var106: Int = (eCx >= 0 && eCx < var94.wid && eCy >= 0 && eCy < var94.hei ? var94.cellToRoom[eCx + eCy * var94.wid] : -1);
                     var92 = var106;
                 }
-                if (var77 != var92) {
-                    var var111: Room;
-                    if (this._level == null) {
-                        var111 = null;
-                    } else {
-                        var var113: LevelMap = (this._level == null ? null : this._level.map);
-                        var111 = var113.getRoomAt(this.cx, this.cy);
-                    }
-                    var var17: Room;
-                    if (e._level == null) {
-                        var17 = null;
-                    } else {
-                        var var119: LevelMap = (e._level == null ? null : e._level.map);
-                        var17 = var119.getRoomAt(e.cx, e.cy);
-                    }
-                    var123 = var111.isConnected(var17);
-                } else {
-                    var123 = true;
-                }
+                var123 = var77 == var92 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected(e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy));
             } else {
                 var123 = false;
             }
@@ -218,7 +200,8 @@ class JavelinSnake extends en.Mob {
                 }
                 var18 = Math.sqrt(var124);
             }
-            var26 = var18 <= (cast 15) * (this.affects[33].length > 0 ? 1 : 2);
+            var distanceMax: Float = cast 15;
+            var26 = var18 <= distanceMax * ((this.affects[33].length > 0 ? 1 : 2) : Int);
         } else {
             var26 = false;
         }
@@ -231,30 +214,24 @@ class JavelinSnake extends en.Mob {
         } else {
             var180 = false;
         }
-        var var181: Bool;
-        var var31: Null<Int>;
-        var var7: Entity;
         var var35: Bool;
         if (var180) {
-            var181 = false;
-            var31 = null;
-            var7 = this;
-            if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                var35 = false;
-            } else {
+            var var181: Bool = false;
+            var var31: Null<Int> = null;
+            var var7: Entity = this;
+            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var var184: LevelMap = (this._level == null ? null : this._level.map);
                 var eCx3: Int;
                 eCx3 = e.cx;
                 var eCy3: Int;
                 eCy3 = e.cy;
                 var35 = var184.hasColl(eCx3, eCy3);
+            } else {
+                var35 = false;
             }
-        } else {
-            return false;
-        }
         if (var35) {
-            if (!super.sightCheckCase(e.cx - 1, e.cy, false, null)) {
-                return super.sightCheckCase(e.cx + 1, e.cy, false, null);
+            if (!super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
+                return super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             }
             return true;
         }
@@ -267,63 +244,23 @@ class JavelinSnake extends en.Mob {
             var var262: Int = var238;
             var var263: Int = var247;
             var var38: Int = var260;
-            var var265: LevelMap = (this._level == null ? null : this._level.map);
+            var var265: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
             var var11: LevelMap;
             var var44: Bool;
-            if (var225 >= 0 && var225 < var265.wid && var238 >= 0 && var238 < var265.hei) {
-                if (var265.hasColl(var225, var238) && var265.collisions[var225 + var238 * var265.wid] & 4 == 0) {
-                    if (var181) {
-                        if (this._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = this._level.map;
-                        }
-                        if (var225 >= 0 && var225 < var11.wid && var238 >= 0 && var238 < var11.hei) {
-                            if (var11.collisions[var225 + var238 * var11.wid] & 8 != 0) {
-                                if (var225 < 0 || var225 >= var11.wid || var238 + 1 < 0 || var238 + 1 >= var11.hei || var11.collisions[var225 + (var238 + 1) * var11.wid] & 1 != 0) {
-                                    var44 = var225 >= 0 && var225 < var11.wid && var238 - 1 >= 0 && var238 - 1 < var11.hei && var11.collisions[var225 + (var238 - 1) * var11.wid] & 512 != 0;
-                                } else {
-                                    var44 = true;
-                                }
-                            } else {
-                                var44 = false;
-                            }
-                        } else {
-                            var44 = false;
-                        }
-                    } else {
-                        var44 = false;
-                    }
-                } else {
-                    var44 = true;
-                }
-            } else {
+            if (!(var225 >= 0 && var225 < var265.wid && var238 >= 0 && var238 < var265.hei) || var265.hasColl(var225, var238) && var265.collisions[var225 + var238 * var265.wid] & 4 == 0) {
                 if (var181) {
-                    if (this._level == null) {
-                        var11 = null;
-                    } else {
-                        var11 = this._level.map;
-                    }
-                    if (var225 >= 0 && var225 < var11.wid && var238 >= 0 && var238 < var11.hei) {
-                        if (var11.collisions[var225 + var238 * var11.wid] & 8 != 0) {
-                            if (var225 < 0 || var225 >= var11.wid || var238 + 1 < 0 || var238 + 1 >= var11.hei || var11.collisions[var225 + (var238 + 1) * var11.wid] & 1 != 0) {
-                                var44 = var225 >= 0 && var225 < var11.wid && var238 - 1 >= 0 && var238 - 1 < var11.hei && var11.collisions[var225 + (var238 - 1) * var11.wid] & 512 != 0;
-                            } else {
-                                var44 = true;
-                            }
-                        } else {
-                            var44 = false;
-                        }
-                    } else {
-                        var44 = false;
-                    }
+                    var11 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                    var rtIndex = var238 - 1;
+                    var44 = var225 >= 0 && var225 < var11.wid && var238 >= 0 && var238 < var11.hei && (var11.collisions[var225 + var238 * var11.wid] & 8 != 0 && (!(var11.hasColl(var225, var238 + 1)) || var225 >= 0 && var225 < var11.wid && rtIndex >= 0 && rtIndex < var11.hei && var11.collisions[var225 + (rtIndex) * var11.wid] & 512 != 0));
                 } else {
                     var44 = false;
                 }
+            } else {
+                var44 = true;
             }
             var var46: Bool;
             if (!var44) {
-                var var351: LevelMap = (this._level == null ? null : this._level.map);
+                var var351: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                 var var353: Int;
                 var353 = cast(var31, Int);
                 var var356: Int;
@@ -340,63 +277,23 @@ class JavelinSnake extends en.Mob {
             }
             var var480: Bool;
             if (var46) {
-                var var370: LevelMap = (this._level == null ? null : this._level.map);
+                var var370: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                 var var42: LevelMap;
                 var var48: Bool;
-                if (var247 >= 0 && var247 < var370.wid && var260 >= 0 && var260 < var370.hei) {
-                    if (var370.hasColl(var247, var260) && var370.collisions[var247 + var260 * var370.wid] & 4 == 0) {
-                        if (var181) {
-                            if (this._level == null) {
-                                var42 = null;
-                            } else {
-                                var42 = this._level.map;
-                            }
-                            if (var247 >= 0 && var247 < var42.wid && var260 >= 0 && var260 < var42.hei) {
-                                if (var42.collisions[var247 + var260 * var42.wid] & 8 != 0) {
-                                    if (var247 < 0 || var247 >= var42.wid || var260 + 1 < 0 || var260 + 1 >= var42.hei || var42.collisions[var247 + (var260 + 1) * var42.wid] & 1 != 0) {
-                                        var48 = var247 >= 0 && var247 < var42.wid && var260 - 1 >= 0 && var260 - 1 < var42.hei && var42.collisions[var247 + (var260 - 1) * var42.wid] & 512 != 0;
-                                    } else {
-                                        var48 = true;
-                                    }
-                                } else {
-                                    var48 = false;
-                                }
-                            } else {
-                                var48 = false;
-                            }
-                        } else {
-                            var48 = false;
-                        }
-                    } else {
-                        var48 = true;
-                    }
-                } else {
+                if (!(var247 >= 0 && var247 < var370.wid && var260 >= 0 && var260 < var370.hei) || var370.hasColl(var247, var260) && var370.collisions[var247 + var260 * var370.wid] & 4 == 0) {
                     if (var181) {
-                        if (this._level == null) {
-                            var42 = null;
-                        } else {
-                            var42 = this._level.map;
-                        }
-                        if (var247 >= 0 && var247 < var42.wid && var260 >= 0 && var260 < var42.hei) {
-                            if (var42.collisions[var247 + var260 * var42.wid] & 8 != 0) {
-                                if (var247 < 0 || var247 >= var42.wid || var260 + 1 < 0 || var260 + 1 >= var42.hei || var42.collisions[var247 + (var260 + 1) * var42.wid] & 1 != 0) {
-                                    var48 = var247 >= 0 && var247 < var42.wid && var260 - 1 >= 0 && var260 - 1 < var42.hei && var42.collisions[var247 + (var260 - 1) * var42.wid] & 512 != 0;
-                                } else {
-                                    var48 = true;
-                                }
-                            } else {
-                                var48 = false;
-                            }
-                        } else {
-                            var48 = false;
-                        }
+                        var42 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
+                        var rtIndex = var260 - 1;
+                        var48 = var247 >= 0 && var247 < var42.wid && var260 >= 0 && var260 < var42.hei && (var42.collisions[var247 + var260 * var42.wid] & 8 != 0 && (!(var42.hasColl(var247, var260 + 1)) || var247 >= 0 && var247 < var42.wid && rtIndex >= 0 && rtIndex < var42.hei && var42.collisions[var247 + (rtIndex) * var42.wid] & 512 != 0));
                     } else {
                         var48 = false;
                     }
+                } else {
+                    var48 = true;
                 }
                 var var49: Bool;
                 if (!var48) {
-                    var var461: LevelMap = (this._level == null ? null : this._level.map);
+                    var var461: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var var463: Int;
                     var463 = cast(var31, Int);
                     var var466: Int;
@@ -423,7 +320,7 @@ class JavelinSnake extends en.Mob {
             var var486: Int = (var483 < 0 ? -var483 : var483);
             var var488: Int = (var484 < 0 ? -var484 : var484);
             var var489: Bool = var486 > var488;
-            if (var486 > var488) {
+            if (var489) {
                 var261 = var238;
                 var262 = var225;
                 var263 = var260;
@@ -448,76 +345,20 @@ class JavelinSnake extends en.Mob {
             var var54: Int = (var262 < var38 ? 1 : -1);
             var var500: Bool = true;
             if (var489) {
-                var var56: Int;
-                var56 = var263 + 1;
-                for (var501 in var261...var56) {
+                for (var501 in var261...var263 + 1) {
                     var var503: LevelMap = (var7._level == null ? null : var7._level.map);
                     var var536: LevelMap;
                     var var62: Bool;
-                    if (var53 >= 0 && var53 < var503.wid && var501 >= 0 && var501 < var503.hei) {
-                        var var522: Bool;
-                        if (var53 >= 0 && var53 < var503.wid && var501 >= 0 && var501 < var503.hei) {
-                            var wid2: Int;
-                            wid2 = var503.wid;
-                            var522 = var503.collisions[var53 + var501 * var503.wid] & 1 != 0;
-                        } else {
-                            var522 = true;
-                        }
-                        if (var522) {
-                            var wid3: Int;
-                            wid3 = var503.wid;
-                            if (var503.collisions[var53 + var501 * var503.wid] & 4 == 0) {
-                                if (var181) {
-                                    if (var7._level == null) {
-                                        var536 = null;
-                                    } else {
-                                        var536 = var7._level.map;
-                                    }
-                                    if (var53 >= 0 && var53 < var536.wid && var501 >= 0 && var501 < var536.hei) {
-                                        if (var536.collisions[var53 + var501 * var536.wid] & 8 != 0) {
-                                            if (var53 < 0 || var53 >= var536.wid || var501 + 1 < 0 || var501 + 1 >= var536.hei || var536.collisions[var53 + (var501 + 1) * var536.wid] & 1 != 0) {
-                                                var62 = var53 >= 0 && var53 < var536.wid && var501 - 1 >= 0 && var501 - 1 < var536.hei && var536.collisions[var53 + (var501 - 1) * var536.wid] & 512 != 0;
-                                            } else {
-                                                var62 = true;
-                                            }
-                                        } else {
-                                            var62 = false;
-                                        }
-                                    } else {
-                                        var62 = false;
-                                    }
-                                } else {
-                                    var62 = false;
-                                }
-                            } else {
-                                var62 = true;
-                            }
-                        } else {
-                            var62 = true;
-                        }
-                    } else {
+                    if (!(var53 >= 0 && var53 < var503.wid && var501 >= 0 && var501 < var503.hei) || (var53 >= 0 && var53 < var503.wid && var501 >= 0 && var501 < var503.hei ? var503.collisions[var53 + var501 * var503.wid] & 1 != 0 : true) && var503.collisions[var53 + var501 * var503.wid] & 4 == 0) {
                         if (var181) {
-                            if (var7._level == null) {
-                                var536 = null;
-                            } else {
-                                var536 = var7._level.map;
-                            }
-                            if (var53 >= 0 && var53 < var536.wid && var501 >= 0 && var501 < var536.hei) {
-                                if (var536.collisions[var53 + var501 * var536.wid] & 8 != 0) {
-                                    if (var53 < 0 || var53 >= var536.wid || var501 + 1 < 0 || var501 + 1 >= var536.hei || var536.collisions[var53 + (var501 + 1) * var536.wid] & 1 != 0) {
-                                        var62 = var53 >= 0 && var53 < var536.wid && var501 - 1 >= 0 && var501 - 1 < var536.hei && var536.collisions[var53 + (var501 - 1) * var536.wid] & 512 != 0;
-                                    } else {
-                                        var62 = true;
-                                    }
-                                } else {
-                                    var62 = false;
-                                }
-                            } else {
-                                var62 = false;
-                            }
+                            var536 = (var7._level == null ? null : var7._level.map);
+                            var rtIndex = var501 - 1;
+                            var62 = var53 >= 0 && var53 < var536.wid && var501 >= 0 && var501 < var536.hei && (var536.collisions[var53 + var501 * var536.wid] & 8 != 0 && (!(var536.hasColl(var53, var501 + 1)) || var53 >= 0 && var53 < var536.wid && rtIndex >= 0 && rtIndex < var536.hei && var536.collisions[var53 + (rtIndex) * var536.wid] & 512 != 0));
                         } else {
                             var62 = false;
                         }
+                    } else {
+                        var62 = true;
                     }
                     var var64: Bool;
                     if (!var62) {
@@ -525,7 +366,6 @@ class JavelinSnake extends en.Mob {
                         var var592: Int;
                         var592 = cast(var31, Int);
                         var wid4: Int;
-                        wid4 = var590.wid;
                         var var595: Int;
                         var595 = var53 + var501 * var590.wid;
                         if (var595 >= var590.fastSpots.length) {
@@ -551,76 +391,20 @@ class JavelinSnake extends en.Mob {
                     }
                 }
             } else {
-                var var616: Int;
-                var616 = var263 + 1;
-                for (var617 in var261...var616) {
+                for (var617 in var261...var263 + 1) {
                     var var619: LevelMap = (var7._level == null ? null : var7._level.map);
                     var var655: LevelMap;
                     var var710: Bool;
-                    if (var617 >= 0 && var617 < var619.wid && var53 >= 0 && var53 < var619.hei) {
-                        var var641: Bool;
-                        if (var617 >= 0 && var617 < var619.wid && var53 >= 0 && var53 < var619.hei) {
-                            var wid5: Int;
-                            wid5 = var619.wid;
-                            var641 = var619.collisions[var617 + var53 * var619.wid] & 1 != 0;
-                        } else {
-                            var641 = true;
-                        }
-                        if (var641) {
-                            var wid6: Int;
-                            wid6 = var619.wid;
-                            if (var619.collisions[var617 + var53 * var619.wid] & 4 == 0) {
-                                if (var181) {
-                                    if (var7._level == null) {
-                                        var655 = null;
-                                    } else {
-                                        var655 = var7._level.map;
-                                    }
-                                    if (var617 >= 0 && var617 < var655.wid && var53 >= 0 && var53 < var655.hei) {
-                                        if (var655.collisions[var617 + var53 * var655.wid] & 8 != 0) {
-                                            if (var617 < 0 || var617 >= var655.wid || var53 + 1 < 0 || var53 + 1 >= var655.hei || var655.collisions[var617 + (var53 + 1) * var655.wid] & 1 != 0) {
-                                                var710 = var617 >= 0 && var617 < var655.wid && var53 - 1 >= 0 && var53 - 1 < var655.hei && var655.collisions[var617 + (var53 - 1) * var655.wid] & 512 != 0;
-                                            } else {
-                                                var710 = true;
-                                            }
-                                        } else {
-                                            var710 = false;
-                                        }
-                                    } else {
-                                        var710 = false;
-                                    }
-                                } else {
-                                    var710 = false;
-                                }
-                            } else {
-                                var710 = true;
-                            }
-                        } else {
-                            var710 = true;
-                        }
-                    } else {
+                    if (!(var617 >= 0 && var617 < var619.wid && var53 >= 0 && var53 < var619.hei) || (var617 >= 0 && var617 < var619.wid && var53 >= 0 && var53 < var619.hei ? var619.collisions[var617 + var53 * var619.wid] & 1 != 0 : true) && var619.collisions[var617 + var53 * var619.wid] & 4 == 0) {
                         if (var181) {
-                            if (var7._level == null) {
-                                var655 = null;
-                            } else {
-                                var655 = var7._level.map;
-                            }
-                            if (var617 >= 0 && var617 < var655.wid && var53 >= 0 && var53 < var655.hei) {
-                                if (var655.collisions[var617 + var53 * var655.wid] & 8 != 0) {
-                                    if (var617 < 0 || var617 >= var655.wid || var53 + 1 < 0 || var53 + 1 >= var655.hei || var655.collisions[var617 + (var53 + 1) * var655.wid] & 1 != 0) {
-                                        var710 = var617 >= 0 && var617 < var655.wid && var53 - 1 >= 0 && var53 - 1 < var655.hei && var655.collisions[var617 + (var53 - 1) * var655.wid] & 512 != 0;
-                                    } else {
-                                        var710 = true;
-                                    }
-                                } else {
-                                    var710 = false;
-                                }
-                            } else {
-                                var710 = false;
-                            }
+                            var655 = (var7._level == null ? null : var7._level.map);
+                            var rtIndex = var53 - 1;
+                            var710 = var617 >= 0 && var617 < var655.wid && var53 >= 0 && var53 < var655.hei && (var655.collisions[var617 + var53 * var655.wid] & 8 != 0 && (!(var655.hasColl(var617, var53 + 1)) || var617 >= 0 && var617 < var655.wid && rtIndex >= 0 && rtIndex < var655.hei && var655.collisions[var617 + (rtIndex) * var655.wid] & 512 != 0));
                         } else {
                             var710 = false;
                         }
+                    } else {
+                        var710 = true;
                     }
                     var var720: Bool;
                     if (!var710) {
@@ -628,7 +412,6 @@ class JavelinSnake extends en.Mob {
                         var var714: Int;
                         var714 = cast(var31, Int);
                         var wid7: Int;
-                        wid7 = var712.wid;
                         var var717: Int;
                         var717 = var617 + var53 * var712.wid;
                         if (var717 >= var712.fastSpots.length) {
@@ -663,16 +446,16 @@ class JavelinSnake extends en.Mob {
         var var65: ((Int, Int) -> Bool) = (var181 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
         var var745: Int;
         var var747: Int;
-        if (var65(var225, var238) && var65(var247, var260)) {
+        if (!(var65(var225, var238) && var65(var247, var260))) {
+            return false;
+        } else {
             var var744: Int = var260 - var238;
             var745 = var247 - var225;
             var747 = (var744 < 0 ? -var744 : var744);
-        } else {
-            return false;
         }
         var var749: Int = (var745 < 0 ? -var745 : var745);
         var var750: Bool = var747 > var749;
-        if (var747 > var749) {
+        if (var750) {
             var737 = var238;
             var738 = var225;
             var739 = var260;
@@ -695,8 +478,7 @@ class JavelinSnake extends en.Mob {
         var var764: Int = (var738 < var740 ? 1 : -1);
         var var765: Bool = true;
         if (var750) {
-            var var768: Int = var739 + 1;
-            for (var769 in var737...var768) {
+            for (var769 in var737...var739 + 1) {
                 if (!var65(var763, var769)) {
                     var765 = false;
                     break;
@@ -710,8 +492,7 @@ class JavelinSnake extends en.Mob {
                 }
             }
         } else {
-            var var778: Int = var739 + 1;
-            for (var779 in var737...var778) {
+            for (var779 in var737...var739 + 1) {
                 if (!var65(var779, var763)) {
                     var765 = false;
                     break;
@@ -726,7 +507,9 @@ class JavelinSnake extends en.Mob {
             }
         }
         return var765;
-    }
+            }
+        return false;
+}
 
     public override function behaviourAi(): Void {
         if (this.javelinAndTeleportPhase) {

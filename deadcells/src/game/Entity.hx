@@ -1295,72 +1295,23 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function sightCheckCase(tx: Int, ty: Int, ignoreOneWay: Bool = false, ignoreSpotType: Null<Int>): Bool {
+        var self = this;
         var var7: Int = this.cx;
         var var8: Int = this.cy;
         var var9: Int = tx;
         var var10: Int = ty;
-        var var11: LevelMap = (this._level == null ? null : this._level.map);
+        var var11: LevelMap = (self._level == null ? null : self._level.map);
         var var13: Bool;
         if (var11 == null) {
             var13 = true;
         } else {
-            var var48: LevelMap = (this._level == null ? null : this._level.map);
+            var var48: LevelMap = (self._level == null ? null : self._level.map);
             var var17: LevelMap;
             var var22: Bool;
-            if (var7 >= 0 && var7 < var48.wid && var8 >= 0 && var8 < var48.hei) {
-                if (var48.hasColl(var7, var8) && var48.collisions[var7 + var8 * var48.wid] & 4 == 0) {
-                    if (ignoreOneWay) {
-                        if (this._level == null) {
-                            var17 = null;
-                        } else {
-                            var17 = this._level.map;
-                        }
-                        if (var7 >= 0 && var7 < var17.wid && var8 >= 0 && var8 < var17.hei) {
-                            if (var17.collisions[var7 + var8 * var17.wid] & 8 != 0) {
-                                if (var17.hasColl(var7, var8 + 1)) {
-                                    var22 = var7 >= 0 && var7 < var17.wid && var8 - 1 >= 0 && var8 - 1 < var17.hei && var17.collisions[var7 + (var8 - 1) * var17.wid] & 512 != 0;
-                                } else {
-                                    var22 = true;
-                                }
-                            } else {
-                                var22 = false;
-                            }
-                        } else {
-                            var22 = false;
-                        }
-                    } else {
-                        var22 = false;
-                    }
-                } else {
-                    var22 = true;
-                }
-            } else {
-                if (ignoreOneWay) {
-                    if (this._level == null) {
-                        var17 = null;
-                    } else {
-                        var17 = this._level.map;
-                    }
-                    if (var7 >= 0 && var7 < var17.wid && var8 >= 0 && var8 < var17.hei) {
-                        if (var17.collisions[var7 + var8 * var17.wid] & 8 != 0) {
-                            if (var17.hasColl(var7, var8 + 1)) {
-                                var22 = var7 >= 0 && var7 < var17.wid && var8 - 1 >= 0 && var8 - 1 < var17.hei && var17.collisions[var7 + (var8 - 1) * var17.wid] & 512 != 0;
-                            } else {
-                                var22 = true;
-                            }
-                        } else {
-                            var22 = false;
-                        }
-                    } else {
-                        var22 = false;
-                    }
-                } else {
-                    var22 = false;
-                }
-            }
+            var22 = (var7 >= 0 && var7 < var48.wid && var8 >= 0 && var8 < var48.hei) && (!(var48.hasColl(var7, var8) && var48.collisions[var7 + var8 * var48.wid] & 4 == 0)) || (ignoreOneWay && ({ var17 = (self._level == null ? null : self._level.map); var7 >= 0 && var7 < var17.wid && var8 >= 0 && var8 < var17.hei && (var17.collisions[var7 + var8 * var17.wid] & 8 != 0 && (!(var17.hasColl(var7, var8 + 1)) || ({ var probeY: Int = var8 - 1; var7 >= 0 && var7 < var17.wid && probeY >= 0 && probeY < var17.hei && var17.collisions[var7 + probeY * var17.wid] & 512 != 0; }))); }));
             if (!var22) {
                 if (ignoreSpotType != null) {
-                    var var132: LevelMap = (this._level == null ? null : this._level.map);
+                    var var132: LevelMap = (self._level == null ? null : self._level.map);
                     var var134: Int;
                     var134 = cast(ignoreSpotType, Int);
                     var var137: Int;
@@ -1383,68 +1334,18 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         var var273: Bool;
         if (var13) {
-            var var152: LevelMap = (this._level == null ? null : this._level.map);
+            var var152: LevelMap = (self._level == null ? null : self._level.map);
             var var155: Bool;
             if (var152 == null) {
                 var155 = true;
             } else {
-                var var157: LevelMap = (this._level == null ? null : this._level.map);
+                var var157: LevelMap = (self._level == null ? null : self._level.map);
                 var var193: LevelMap;
                 var var28: Bool;
-                if (tx >= 0 && tx < var157.wid && ty >= 0 && ty < var157.hei) {
-                    if (var157.hasColl(tx, ty) && var157.collisions[tx + ty * var157.wid] & 4 == 0) {
-                        if (ignoreOneWay) {
-                            if (this._level == null) {
-                                var193 = null;
-                            } else {
-                                var193 = this._level.map;
-                            }
-                            if (tx >= 0 && tx < var193.wid && ty >= 0 && ty < var193.hei) {
-                                if (var193.collisions[tx + ty * var193.wid] & 8 != 0) {
-                                    if (var193.hasColl(tx, ty + 1)) {
-                                        var28 = tx >= 0 && tx < var193.wid && ty - 1 >= 0 && ty - 1 < var193.hei && var193.collisions[tx + (ty - 1) * var193.wid] & 512 != 0;
-                                    } else {
-                                        var28 = true;
-                                    }
-                                } else {
-                                    var28 = false;
-                                }
-                            } else {
-                                var28 = false;
-                            }
-                        } else {
-                            var28 = false;
-                        }
-                    } else {
-                        var28 = true;
-                    }
-                } else {
-                    if (ignoreOneWay) {
-                        if (this._level == null) {
-                            var193 = null;
-                        } else {
-                            var193 = this._level.map;
-                        }
-                        if (tx >= 0 && tx < var193.wid && ty >= 0 && ty < var193.hei) {
-                            if (var193.collisions[tx + ty * var193.wid] & 8 != 0) {
-                                if (var193.hasColl(tx, ty + 1)) {
-                                    var28 = tx >= 0 && tx < var193.wid && ty - 1 >= 0 && ty - 1 < var193.hei && var193.collisions[tx + (ty - 1) * var193.wid] & 512 != 0;
-                                } else {
-                                    var28 = true;
-                                }
-                            } else {
-                                var28 = false;
-                            }
-                        } else {
-                            var28 = false;
-                        }
-                    } else {
-                        var28 = false;
-                    }
-                }
+                var28 = (tx >= 0 && tx < var157.wid && ty >= 0 && ty < var157.hei) && (!(var157.hasColl(tx, ty) && var157.collisions[tx + ty * var157.wid] & 4 == 0)) || (ignoreOneWay && ({ var193 = (self._level == null ? null : self._level.map); tx >= 0 && tx < var193.wid && ty >= 0 && ty < var193.hei && (var193.collisions[tx + ty * var193.wid] & 8 != 0 && (!(var193.hasColl(tx, ty + 1)) || ({ var probeY: Int = ty - 1; tx >= 0 && tx < var193.wid && probeY >= 0 && probeY < var193.hei && var193.collisions[tx + probeY * var193.wid] & 512 != 0; }))); }));
                 if (!var28) {
                     if (ignoreSpotType != null) {
-                        var var249: LevelMap = (this._level == null ? null : this._level.map);
+                        var var249: LevelMap = (self._level == null ? null : self._level.map);
                         var var251: Int;
                         var251 = cast(ignoreSpotType, Int);
                         var var254: Int;
@@ -1477,7 +1378,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var var279: Int = (var276 < 0 ? -var276 : var276);
         var var281: Int = (var277 < 0 ? -var277 : var277);
         var var282: Bool = var279 > var281;
-        if (var279 > var281) {
+        if (var282) {
             var var283: Int = var7;
             var7 = var8;
             var8 = var283;
@@ -1494,76 +1395,26 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         var var286: Int = var9 - var7;
         var var287: Int = var10 - var8;
-        var var288: Int = Math.floor((var10 - var8 < 0 ? -var287 : var287));
+        var var288T: Int = (var287 < 0 ? -var287 : var287);
+        var var288: Int = Math.floor(var288T);
         var var291: Int = Math.floor(var286 / 2.0);
         var var33: Int = var8;
         var var34: Int = (var8 < var10 ? 1 : -1);
         var var292: Bool = true;
         if (var282) {
-            var var37: Int = var9 + 1;
-            for (var293 in var7...var37) {
-                var var295: LevelMap = (this._level == null ? null : this._level.map);
+            for (var293 in var7...var9 + 1) {
+                var var295: LevelMap = (self._level == null ? null : self._level.map);
                 var var36: Bool;
                 if (var295 == null) {
                     var36 = true;
                 } else {
-                    var var298: LevelMap = (this._level == null ? null : this._level.map);
+                    var var298: LevelMap = (self._level == null ? null : self._level.map);
                     var var331: LevelMap;
                     var var44: Bool;
-                    if (var33 >= 0 && var33 < var298.wid && var293 >= 0 && var293 < var298.hei) {
-                        if (var298.hasColl(var33, var293) && var298.collisions[var33 + var293 * var298.wid] & 4 == 0) {
-                            if (ignoreOneWay) {
-                                if (this._level == null) {
-                                    var331 = null;
-                                } else {
-                                    var331 = this._level.map;
-                                }
-                                if (var33 >= 0 && var33 < var331.wid && var293 >= 0 && var293 < var331.hei) {
-                                    if (var331.collisions[var33 + var293 * var331.wid] & 8 != 0) {
-                                        if (var331.hasColl(var33, var293 + 1)) {
-                                            var44 = var33 >= 0 && var33 < var331.wid && var293 - 1 >= 0 && var293 - 1 < var331.hei && var331.collisions[var33 + (var293 - 1) * var331.wid] & 512 != 0;
-                                        } else {
-                                            var44 = true;
-                                        }
-                                    } else {
-                                        var44 = false;
-                                    }
-                                } else {
-                                    var44 = false;
-                                }
-                            } else {
-                                var44 = false;
-                            }
-                        } else {
-                            var44 = true;
-                        }
-                    } else {
-                        if (ignoreOneWay) {
-                            if (this._level == null) {
-                                var331 = null;
-                            } else {
-                                var331 = this._level.map;
-                            }
-                            if (var33 >= 0 && var33 < var331.wid && var293 >= 0 && var293 < var331.hei) {
-                                if (var331.collisions[var33 + var293 * var331.wid] & 8 != 0) {
-                                    if (var331.hasColl(var33, var293 + 1)) {
-                                        var44 = var33 >= 0 && var33 < var331.wid && var293 - 1 >= 0 && var293 - 1 < var331.hei && var331.collisions[var33 + (var293 - 1) * var331.wid] & 512 != 0;
-                                    } else {
-                                        var44 = true;
-                                    }
-                                } else {
-                                    var44 = false;
-                                }
-                            } else {
-                                var44 = false;
-                            }
-                        } else {
-                            var44 = false;
-                        }
-                    }
+                    var44 = (var33 >= 0 && var33 < var298.wid && var293 >= 0 && var293 < var298.hei) && (!(var298.hasColl(var33, var293) && var298.collisions[var33 + var293 * var298.wid] & 4 == 0)) || (ignoreOneWay && ({ var331 = (self._level == null ? null : self._level.map); var33 >= 0 && var33 < var331.wid && var293 >= 0 && var293 < var331.hei && (var331.collisions[var33 + var293 * var331.wid] & 8 != 0 && (!(var331.hasColl(var33, var293 + 1)) || ({ var probeY: Int = var293 - 1; var33 >= 0 && var33 < var331.wid && probeY >= 0 && probeY < var331.hei && var331.collisions[var33 + probeY * var331.wid] & 512 != 0; }))); }));
                     if (!var44) {
                         if (ignoreSpotType != null) {
-                            var var385: LevelMap = (this._level == null ? null : this._level.map);
+                            var var385: LevelMap = (self._level == null ? null : self._level.map);
                             var var387: Int;
                             var387 = cast(ignoreSpotType, Int);
                             var var390: Int;
@@ -1597,70 +1448,19 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
             }
         } else {
-            var var415: Int = var9 + 1;
-            for (var416 in var7...var415) {
-                var var418: LevelMap = (this._level == null ? null : this._level.map);
+            for (var416 in var7...var9 + 1) {
+                var var418: LevelMap = (self._level == null ? null : self._level.map);
                 var var421: Bool;
                 if (var418 == null) {
                     var421 = true;
                 } else {
-                    var var423: LevelMap = (this._level == null ? null : this._level.map);
+                    var var423: LevelMap = (self._level == null ? null : self._level.map);
                     var var459: LevelMap;
                     var var514: Bool;
-                    if (var416 >= 0 && var416 < var423.wid && var33 >= 0 && var33 < var423.hei) {
-                        if (var423.hasColl(var416, var33) && var423.collisions[var416 + var33 * var423.wid] & 4 == 0) {
-                            if (ignoreOneWay) {
-                                if (this._level == null) {
-                                    var459 = null;
-                                } else {
-                                    var459 = this._level.map;
-                                }
-                                if (var416 >= 0 && var416 < var459.wid && var33 >= 0 && var33 < var459.hei) {
-                                    if (var459.collisions[var416 + var33 * var459.wid] & 8 != 0) {
-                                        if (var459.hasColl(var416, var33 + 1)) {
-                                            var514 = var416 >= 0 && var416 < var459.wid && var33 - 1 >= 0 && var33 - 1 < var459.hei && var459.collisions[var416 + (var33 - 1) * var459.wid] & 512 != 0;
-                                        } else {
-                                            var514 = true;
-                                        }
-                                    } else {
-                                        var514 = false;
-                                    }
-                                } else {
-                                    var514 = false;
-                                }
-                            } else {
-                                var514 = false;
-                            }
-                        } else {
-                            var514 = true;
-                        }
-                    } else {
-                        if (ignoreOneWay) {
-                            if (this._level == null) {
-                                var459 = null;
-                            } else {
-                                var459 = this._level.map;
-                            }
-                            if (var416 >= 0 && var416 < var459.wid && var33 >= 0 && var33 < var459.hei) {
-                                if (var459.collisions[var416 + var33 * var459.wid] & 8 != 0) {
-                                    if (var459.hasColl(var416, var33 + 1)) {
-                                        var514 = var416 >= 0 && var416 < var459.wid && var33 - 1 >= 0 && var33 - 1 < var459.hei && var459.collisions[var416 + (var33 - 1) * var459.wid] & 512 != 0;
-                                    } else {
-                                        var514 = true;
-                                    }
-                                } else {
-                                    var514 = false;
-                                }
-                            } else {
-                                var514 = false;
-                            }
-                        } else {
-                            var514 = false;
-                        }
-                    }
+                    var514 = (var416 >= 0 && var416 < var423.wid && var33 >= 0 && var33 < var423.hei) && (!(var423.hasColl(var416, var33) && var423.collisions[var416 + var33 * var423.wid] & 4 == 0)) || (ignoreOneWay && ({ var459 = (self._level == null ? null : self._level.map); var416 >= 0 && var416 < var459.wid && var33 >= 0 && var33 < var459.hei && (var459.collisions[var416 + var33 * var459.wid] & 8 != 0 && (!(var459.hasColl(var416, var33 + 1)) || ({ var probeY: Int = var33 - 1; var416 >= 0 && var416 < var459.wid && probeY >= 0 && probeY < var459.hei && var459.collisions[var416 + probeY * var459.wid] & 512 != 0; }))); }));
                     if (!var514) {
                         if (ignoreSpotType != null) {
-                            var var516: LevelMap = (this._level == null ? null : this._level.map);
+                            var var516: LevelMap = (self._level == null ? null : self._level.map);
                             var var518: Int;
                             var518 = cast(ignoreSpotType, Int);
                             var var521: Int;
@@ -2749,7 +2549,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function setGameplayLabel(value: Dynamic, color: Int = 16777215): Void {
         if (this.gameplayLabel == null) {
-            this.gameplayLabel = new Text(null, true, null, null, null, null);
+            this.gameplayLabel = new Text(null, true, null, (null : Null<Float>), null, null);
             this.gameplayLabel.set_textAlign(h2d.Align.Center);
             this._level.root.addChildAt(this.gameplayLabel, Const.ROOT_DP_CTX_UI);
         }
@@ -3859,12 +3659,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         for (i in 0...nbClones) {
             var var17: Null<Int>;
             var17 = this.spr.frame;
+            var rtSpriteSmooth19: Null<Bool> = null;
+            var rtSpriteParent19: h2d.Object<Dynamic> = null;
             if (var17 == null) {
                 var17 = 0;
             }
             e = new HSprite(this.spr.lib, this.spr.groupName, var17);
-            if (null != null) {
-                null.addChild(e);
+            if (rtSpriteParent19 != null) {
+                rtSpriteParent19.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -3872,77 +3674,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             ePivot.centerFactorY = 0.0;
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (rtSpriteSmooth19 != null) {
+                e.smooth = rtSpriteSmooth19;
             }
             this._level.scroller.addChildAt(e, this.curLayer);
             this._level.scroller.under(e);
-            var ePivot2: SpritePivot;
-            ePivot2 = e.pivot;
             e.pivot.copyFrom(this.spr.pivot);
             var var33: Null<Float>;
-            var33 = cast 1;
+            var33 = 1;
             var var34: Null<Float>;
             var34 = null;
             if (var33 == null) {
                 var33 = 1.0;
             }
-            if (null == null) {
+            if (var34 == null) {
                 var34 = 1.0 - cast(var33, Float);
             }
             var var92: Float;
-            var92 = cast(var33, Float) * (color >> 16 & 255) / 255.0;
-            var var96: Float;
-            var96 = cast(var33, Float) * (color >> 8 & 255) / 255.0;
-            var var100: Float;
-            var100 = cast(var33, Float) * (color & 255) / 255.0;
-            var var43: hl.Bytes;
-            var43 = new hl.Bytes(128);
-            var43.setF64(0 << 3, cast(var34, Float) + var92);
-            var var106: Int;
-            var106 = 0 + 1;
-            var43.setF64(var106 << 3, var96);
-            var var109: Int;
-            var109 = var106 + 1;
-            var43.setF64(var109 << 3, var100);
-            var var112: Int;
-            var112 = var109 + 1;
-            var43.setF64(var112 << 3, 0.0);
-            var var116: Int;
-            var116 = var112 + 1;
-            var43.setF64(var116 << 3, var92);
-            var var119: Int;
-            var119 = var116 + 1;
-            var43.setF64(var119 << 3, cast(var34, Float) + var96);
-            var var124: Int;
-            var124 = var119 + 1;
-            var43.setF64(var124 << 3, var100);
-            var var127: Int;
-            var127 = var124 + 1;
-            var43.setF64(var127 << 3, 0.0);
-            var var131: Int;
-            var131 = var127 + 1;
-            var43.setF64(var131 << 3, var92);
-            var var134: Int;
-            var134 = var131 + 1;
-            var43.setF64(var134 << 3, var96);
-            var var137: Int;
-            var137 = var134 + 1;
-            var43.setF64(var137 << 3, cast(var34, Float) + var100);
-            var var142: Int;
-            var142 = var137 + 1;
-            var43.setF64(var142 << 3, 0.0);
-            var var146: Int;
-            var146 = var142 + 1;
-            var43.setF64(var146 << 3, 0.0);
-            var var150: Int;
-            var150 = var146 + 1;
-            var43.setF64(var150 << 3, 0.0);
-            var var154: Int;
-            var154 = var150 + 1;
-            var43.setF64(var154 << 3, 0.0);
-            var43.setF64(var154 + 1 << 3, 1.0);
-            e.set_colorMatrix(h3d.Matrix.L(cast hl.types.ArrayBase.allocF64(var43, 16)));
+            var colorR: Int = color >> 16 & 255;
+            var colorG: Int = color >> 8 & 255;
+            var colorB: Int = color & 255;
+            var var92: Float = cast(var33, Float) * colorR / 255.0;
+            var var96: Float = cast(var33, Float) * colorG / 255.0;
+            var var100: Float = cast(var33, Float) * colorB / 255.0;
+            e.set_colorMatrix(h3d.Matrix.L([cast(var34, Float) + var92, var96, var100, 0.0, var92, cast(var34, Float) + var96, var100, 0.0, var92, var96, cast(var34, Float) + var100, 0.0, 0.0, 0.0, 0.0, 1.0]));
             e.blendMode = h2d.BlendMode.Add;
             e.alpha = 0.1;
             e.set_visible(this.affects[79].length > 0);
@@ -3959,43 +3714,25 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var necromancyClones2: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
             necromancyClones2 = cast this.necromancyClones;
             var var182: Int;
-            var182 = i % 4;
-            var var188: Int;
-            var var190: Int;
-            switch (var182) {
-                case 0, 1:
-                case 2, 3:
-                    var188 = i % 4;
-                    var190 = switch (var188) {
-                        case 0, 3: -1;
-                        case 1, 2: 1;
-                        default: 0;
-                    }
-                    necromancyClones2[i] = { e: e, offX: distPixel * -1, offY: distPixel * var190, scaleBonus: cast 0, notActualClone: false, followHead: false };
-                    continue;
-                default:
-                    var188 = i % 4;
-                    var190 = switch (var188) {
-                        case 0, 3: -1;
-                        case 1, 2: 1;
-                        default: 0;
-                    }
-                    necromancyClones2[i] = { e: e, offX: distPixel * 0, offY: distPixel * var190, scaleBonus: cast 0, notActualClone: false, followHead: false };
-                    continue;
-            }
-            var188 = i % 4;
-            var190 = switch (var188) {
+            var signX: Int = switch (i % 4) {
+                case 0, 1: 1;
+                case 2, 3: -1;
+                default: 0;
+            };
+            var signY: Int = switch (i % 4) {
                 case 0, 3: -1;
                 case 1, 2: 1;
                 default: 0;
-            }
-            necromancyClones2[i] = { e: e, offX: distPixel * 1, offY: distPixel * var190, scaleBonus: cast 0, notActualClone: false, followHead: false };
+            };
+            necromancyClones2[i] = { e: e, offX: distPixel * signX, offY: distPixel * signY, scaleBonus: cast 0, notActualClone: false, followHead: false };
         }
         var distHalo: Float = -(cast 1) * this.sprScaleY * 24.0;
         var colorHalo: Int = -3505411;
         var var209: Null<Int> = 0;
         var var211: Null<Float> = 0.5;
         var var213: Null<Float> = 0.0;
+        var rtSpriteSmooth161: Null<Bool> = null;
+        var rtSpriteParent161: h2d.Object<Dynamic> = null;
         if (var213 == null) {
             var213 = 0.0;
         }
@@ -4006,22 +3743,20 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var209 = 0;
         }
         var e1: HSprite = new HSprite(Assets.fx, "fxRaisedHalo", var209);
-        if (null != null) {
-            null.addChild(e1);
+        if (rtSpriteParent161 != null) {
+            rtSpriteParent161.addChild(e1);
         }
         var e1Pivot: SpritePivot = e1.pivot;
         e1Pivot.centerFactorX = cast(var211, Float);
         e1Pivot.centerFactorY = cast(var213, Float);
         e1Pivot.usingFactor = true;
         e1Pivot.isUndefined = false;
-        if (null != null) {
-            e1.smooth = null;
+        if (rtSpriteSmooth161 != null) {
+            e1.smooth = rtSpriteSmooth161;
         }
         this._level.scroller.addChildAt(e1, this.curLayer);
         this._level.scroller.under(e1);
-        var var235: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var235[0] = cast { inner: colorHalo };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var235);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: colorHalo }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast e1.addShader(glowShader) : GlowKey);
         e1.set_visible(this.affects[79].length > 0);
@@ -4029,6 +3764,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var var253: Null<Int> = 0;
         var var255: Null<Float> = 0.5;
         var var257: Null<Float> = 0.0;
+        var rtSpriteSmooth194: Null<Bool> = null;
+        var rtSpriteParent194: h2d.Object<Dynamic> = null;
         if (var257 == null) {
             var257 = 0.0;
         }
@@ -4039,16 +3776,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var253 = 0;
         }
         var e11: HSprite = new HSprite(Assets.fx, "fxRaisedHaloGlow", var253);
-        if (null != null) {
-            null.addChild(e11);
+        if (rtSpriteParent194 != null) {
+            rtSpriteParent194.addChild(e11);
         }
         var e11Pivot: SpritePivot = e11.pivot;
         e11Pivot.centerFactorX = cast(var255, Float);
         e11Pivot.centerFactorY = cast(var257, Float);
         e11Pivot.usingFactor = true;
         e11Pivot.isUndefined = false;
-        if (null != null) {
-            e11.smooth = null;
+        if (rtSpriteSmooth194 != null) {
+            e11.smooth = rtSpriteSmooth194;
         }
         this._level.scroller.addChildAt(e11, this.curLayer);
         this._level.scroller.under(e11);

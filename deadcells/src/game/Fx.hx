@@ -38263,6 +38263,7 @@ class Fx extends Process {
     }
 
     public function biomeCliff(rainLayer: HSpriteBatch, waterColor: Int, bgWaterColor: Null<Int>, nearBorderRatio: Float, spriteBatchNormal: HSpriteBatch): Void {
+        var self = this;
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
         var sin: ((Float) -> Float) = Math.sin;
@@ -38295,6 +38296,8 @@ class Fx extends Process {
         var level2: pr.Level = this.level;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var var46: tool.FxTileCache.FxTile = assetsFxTile2._waterDrop[Std.random(assetsFxTile2._waterDrop.length)];
+        var _isSkyHidden: ((Float, Float) -> Bool) = this._isSkyHidden;
+        var _onDropletUpdate: ((HParticle) -> Void) = this._onDropletUpdate;
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
         var ceil: ((Float) -> Int) = MLib.ceil;
         var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
@@ -38305,46 +38308,38 @@ class Fx extends Process {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var rainDensity: Int = 15;
-        var fx: Fx = this;
+        var fx: Fx = self;
         var fxLineWhite: tool.FxTileCache.FxTile = var41;
-        var _isSkyHidden: ((Float, Float) -> Bool) = this._isSkyHidden;
         var tileCliffDrop: tool.FxTileCache.FxTile = var46;
         var ConstGRID: Int = 24;
-        var _onDropletUpdate: ((HParticle) -> Void) = this._onDropletUpdate;
-        var i: Int = 0;
         var z: Float;
         var px: Float;
         var py: Float;
         var p: HParticle;
-        while (i < rainDensity) {
-            i++;
+        for (i in 0...rainDensity) {
             z = rnd(0.0, 0.9);
             var var75: Null<Float> = cast 200;
             if (var75 == null) {
                 var75 = 200.0;
             }
             var fxViewport: Viewport = fx.viewport;
-            var wid2: Int = fxViewport.wid;
             var var149: Float = fxViewport.realX - fxViewport.wid * 0.5 - cast(var75, Float);
             var fxViewport2: Viewport = fx.viewport;
-            var wid3: Int = fxViewport2.wid;
             var var154: Float = fxViewport2.realX + fxViewport2.wid * 0.5;
             var var155: Float = cast(var75, Float);
-            var var158: Float = Math.random() * (var154 + var155 - var149);
-            px = var149 + var158 + fx.viewport.dx * 65.0;
+            var maxvar158: Float = var154 + var155;
+            px = var149 + Math.random() * (maxvar158 - var149) + fx.viewport.dx * 65.0;
             var var165: Null<Float> = cast 100;
             if (var165 == null) {
                 var165 = 200.0;
             }
             var fxViewport4: Viewport = fx.viewport;
-            var hei2: Int = fxViewport4.hei;
             var var174: Float = fxViewport4.realY - fxViewport4.hei * 0.5 - cast(var165, Float);
             var fxViewport3: Viewport = fx.viewport;
-            var hei3: Int = fxViewport3.hei;
             var var179: Float = fxViewport3.realY + fxViewport3.hei * 0.5;
             var var180: Float = cast(var165, Float);
-            var var183: Float = Math.random() * (var179 + var180 - var174);
-            py = var174 + var183 + fx.viewport.dy * 65.0;
+            var maxvar183: Float = var179 + var180;
+            py = var174 + Math.random() * (maxvar183 - var174) + fx.viewport.dy * 65.0;
             var var91: Bool = _isSkyHidden(px, py);
             if (var91) {
                 continue;
@@ -38353,16 +38348,14 @@ class Fx extends Process {
             p.rotation = 1.884;
             var rwaterColorRatio432: Float = 1.0;
             var var193: Float = (cast(16777215, UInt)) >>> 16;
-            var var197: Float = ((cast(waterColor, UInt) >>> 16) - var193) * rwaterColorRatio432;
-            var var90: Float = var193 + var197;
-            p.r = Std.int((var193 + var197 > 0.0 ? var90 + 0.5 : (var90 < 0.0 ? var90 - 0.5 : 0.0))) / 255.0;
+            var var90: Float = var193 + ((cast(waterColor, UInt) >>> 16) - var193) * rwaterColorRatio432;
+            p.r = Std.int((var90 > 0.0 ? var90 + 0.5 : (var90 < 0.0 ? var90 - 0.5 : 0.0))) / 255.0;
             var var211: Float = (cast(16777215, UInt)) >>> 8 & 255;
             var var218: Float = var211 + ((cast(waterColor, UInt) >>> 8 & 255) - var211) * rwaterColorRatio432;
             p.g = Std.int((var218 > 0.0 ? var218 + 0.5 : (var218 < 0.0 ? var218 - 0.5 : 0.0))) / 255.0;
             var var230: Float = (cast(16777215, UInt)) & 255;
-            var var234: Float = ((cast(waterColor, UInt) & 255) - var230) * rwaterColorRatio432;
-            var var235: Float = var230 + var234;
-            p.b = Std.int((var230 + var234 > 0.0 ? var235 + 0.5 : (var235 < 0.0 ? var235 - 0.5 : 0.0))) / 255.0;
+            var var235: Float = var230 + ((cast(waterColor, UInt) & 255) - var230) * rwaterColorRatio432;
+            p.b = Std.int((var235 > 0.0 ? var235 + 0.5 : (var235 < 0.0 ? var235 - 0.5 : 0.0))) / 255.0;
             p.a = rnd(0.3, 0.9);
             p.gy = 0.0;
             p.dx = -10.0;
@@ -38375,54 +38368,48 @@ class Fx extends Process {
             p.onUpdate = fx._updateCliffRain(waterColor);
         }
         var bgColor: Int = waterColor;
-        i = 0;
-        while (i < rainDensity) {
-            i++;
+        for (i in 0...rainDensity) {
             z = rnd(0.0, 0.9);
             var var264: Null<Float> = cast 200;
             if (var264 == null) {
                 var264 = 200.0;
             }
             var fxViewport5: Viewport = fx.viewport;
-            var wid4: Int = fxViewport5.wid;
             var var275: Float = fxViewport5.realX - fxViewport5.wid * 0.5 - cast(var264, Float);
             var fxViewport6: Viewport = fx.viewport;
-            var wid5: Int = fxViewport6.wid;
             var var282: Float = fxViewport6.realX + fxViewport6.wid * 0.5;
             var var283: Float = cast(var264, Float);
-            var var287: Float = Math.random() * (var282 + var283 - var275);
+            var mxvar287: Float = var282 + var283;
+            var var287: Float = Math.random() * (mxvar287 - var275);
             px = var275 + var287 + fx.viewport.dx * 65.0;
             var var295: Null<Float> = cast 100;
             if (var295 == null) {
                 var295 = 200.0;
             }
             var fxViewport7: Viewport = fx.viewport;
-            var hei4: Int = fxViewport7.hei;
             var var306: Float = fxViewport7.realY - fxViewport7.hei * 0.5 - cast(var295, Float);
             var fxViewport8: Viewport = fx.viewport;
-            var hei5: Int = fxViewport8.hei;
             var var313: Float = fxViewport8.realY + fxViewport8.hei * 0.5;
             var var314: Float = cast(var295, Float);
-            var var318: Float = Math.random() * (var313 + var314 - var306);
+            var mxvar318: Float = var313 + var314;
+            var var318: Float = Math.random() * (mxvar318 - var306);
             py = var306 + var318 + fx.viewport.dy * 65.0;
             var var324: Bool = _isSkyHidden(px, py);
             if (var324) {
                 continue;
             }
-            p = fx.pool.alloc(rainLayer, fxLineWhite, px, py, (null : Null<Bool>), null, null);
+            p = fx.pool.alloc(rainLayer, fxLineWhite, px, py, (null : { var __alloc: Int; }), null);
             p.rotation = 1.884;
             var rbgColorRatio433: Float = 1.0;
             var var332: Float = (cast(16777215, UInt)) >>> 16;
-            var var337: Float = ((cast(bgColor, UInt) >>> 16) - var332) * rbgColorRatio433;
-            var var338: Float = var332 + var337;
-            p.r = Std.int((var332 + var337 > 0.0 ? var338 + 0.5 : (var338 < 0.0 ? var338 - 0.5 : 0.0))) / 255.0;
+            var var338: Float = var332 + ((cast(bgColor, UInt) >>> 16) - var332) * rbgColorRatio433;
+            p.r = Std.int((var338 > 0.0 ? var338 + 0.5 : (var338 < 0.0 ? var338 - 0.5 : 0.0))) / 255.0;
             var var353: Float = (cast(16777215, UInt)) >>> 8 & 255;
             var var361: Float = var353 + ((cast(bgColor, UInt) >>> 8 & 255) - var353) * rbgColorRatio433;
             p.g = Std.int((var361 > 0.0 ? var361 + 0.5 : (var361 < 0.0 ? var361 - 0.5 : 0.0))) / 255.0;
             var var374: Float = (cast(16777215, UInt)) & 255;
-            var var379: Float = ((cast(bgColor, UInt) & 255) - var374) * rbgColorRatio433;
-            var var380: Float = var374 + var379;
-            p.b = Std.int((var374 + var379 > 0.0 ? var380 + 0.5 : (var380 < 0.0 ? var380 - 0.5 : 0.0))) / 255.0;
+            var var380: Float = var374 + ((cast(bgColor, UInt) & 255) - var374) * rbgColorRatio433;
+            p.b = Std.int((var380 > 0.0 ? var380 + 0.5 : (var380 < 0.0 ? var380 - 0.5 : 0.0))) / 255.0;
             p.a = rnd(0.3, 0.9);
             p.gy = 0.0;
             p.dx = -10.0;
@@ -38438,23 +38425,19 @@ class Fx extends Process {
         var startBlend: Float = 0.5;
         var dropletsBlend: Float = max(0.0, (nearBorderRatio - startBlend) / (1.0 - startBlend));
         var nbGoutte: Int = floor(lerp(minGoutte, maxGoutte, dropletsBlend));
-        i = 0;
-        while (i < nbGoutte) {
-            i++;
+        for (i in 0...nbGoutte) {
             var var420: Null<Float> = cast 0;
             if (var420 == null) {
                 var420 = 200.0;
             }
             var fxViewport9: Viewport = fx.viewport;
-            var wid6: Int = fxViewport9.wid;
             var var431: Float = fxViewport9.realX - fxViewport9.wid * 0.5 - cast(var420, Float);
             var fxViewport10: Viewport = fx.viewport;
-            var wid7: Int = fxViewport10.wid;
             var var438: Float = fxViewport10.realX + fxViewport10.wid * 0.5;
             var var439: Float = cast(var420, Float);
-            var var443: Float = Math.random() * (var438 + var439 - var431);
+            var mxvar443: Float = var438 + var439;
             var fpCx: Int;
-            fpCx = floor((var431 + var443 + fx.viewport.dx * 65.0) / 24.0);
+            fpCx = floor((var431 + Math.random() * (mxvar443 - var431) + fx.viewport.dx * 65.0) / 24.0);
             var cx: Int = fpCx;
             cx = fpCx;
             var var453: Null<Float> = cast 0;
@@ -38462,15 +38445,13 @@ class Fx extends Process {
                 var453 = 200.0;
             }
             var fxViewport11: Viewport = fx.viewport;
-            var hei6: Int = fxViewport11.hei;
             var var464: Float = fxViewport11.realY - fxViewport11.hei * 0.5 - cast(var453, Float);
             var fxViewport12: Viewport = fx.viewport;
-            var hei7: Int = fxViewport12.hei;
             var var471: Float = fxViewport12.realY + fxViewport12.hei * 0.5;
             var var472: Float = cast(var453, Float);
-            var var476: Float = Math.random() * (var471 + var472 - var464);
+            var mxvar476: Float = var471 + var472;
             var fpCy: Int;
-            fpCy = floor((var464 + var476 + fx.viewport.dy * 65.0) / 24.0);
+            fpCy = floor((var464 + Math.random() * (mxvar476 - var464) + fx.viewport.dy * 65.0) / 24.0);
             var map2: LevelMap;
             map2 = level2.map;
             var var496: Bool = (fpCx >= 0 && fpCx < map2.wid && fpCy >= 0 && fpCy < map2.hei ? map2.collisions[fpCx + fpCy * map2.wid] & 1 != 0 : true);
@@ -38486,11 +38467,11 @@ class Fx extends Process {
                 var map4: LevelMap = level2.map;
                 var var536: Int = cy - 1;
                 var var129: Bool;
-                if (fpCx >= 0 && fpCx < map4.wid && cy - 1 >= 0 && cy - 1 < map4.hei) {
+                if (fpCx >= 0 && fpCx < map4.wid && var536 >= 0 && var536 < map4.hei) {
                     if (fpCx >= 0 && fpCx < map4.wid && var536 >= 0 && var536 < map4.hei) {
                         if (map4.collisions[fpCx + var536 * map4.wid] & 8 != 0) {
                             if (map4.hasColl(fpCx, var536 + 1)) {
-                                var129 = fpCx >= 0 && fpCx < map4.wid && var536 - 1 >= 0 && var536 - 1 < map4.hei && map4.collisions[fpCx + (var536 - 1) * map4.wid] & 512 != 0;
+                                var129 = ({ var probeY: Int = var536 - 1; fpCx >= 0 && fpCx < map4.wid && probeY >= 0 && probeY < map4.hei && map4.collisions[fpCx + probeY * map4.wid] & 512 != 0; });
                             } else {
                                 var129 = true;
                             }
@@ -38509,11 +38490,11 @@ class Fx extends Process {
                 var map5: LevelMap = level2.map;
                 var var598: Int = cy - 1;
                 var var131: Bool;
-                if (fpCx >= 0 && fpCx < map5.wid && cy - 1 >= 0 && cy - 1 < map5.hei) {
+                if (fpCx >= 0 && fpCx < map5.wid && var598 >= 0 && var598 < map5.hei) {
                     if (fpCx >= 0 && fpCx < map5.wid && var598 >= 0 && var598 < map5.hei) {
                         if (map5.collisions[fpCx + var598 * map5.wid] & 8 != 0) {
                             if (map5.hasColl(fpCx, var598 + 1)) {
-                                var131 = fpCx >= 0 && fpCx < map5.wid && var598 - 1 >= 0 && var598 - 1 < map5.hei && map5.collisions[fpCx + (var598 - 1) * map5.wid] & 512 != 0;
+                                var131 = ({ var probeY: Int = var598 - 1; fpCx >= 0 && fpCx < map5.wid && probeY >= 0 && probeY < map5.hei && map5.collisions[fpCx + probeY * map5.wid] & 512 != 0; });
                             } else {
                                 var131 = true;
                             }
@@ -38527,7 +38508,7 @@ class Fx extends Process {
                     var131 = false;
                 }
                 if (var131) {
-                    p = fx.pool.alloc(spriteBatchNormal, tileCliffDrop, (fpCx + offsetX) * ConstGRID, (cy + offsetY) * ConstGRID, (null : Null<Bool>), null, null);
+                    p = fx.pool.alloc(spriteBatchNormal, tileCliffDrop, (fpCx + offsetX) * ConstGRID, (cy + offsetY) * ConstGRID, (null : { var __alloc: Int; }), null);
                 } else {
                     p = fx.allocBg(tileCliffDrop, (fpCx + offsetX) * ConstGRID, (cy + offsetY) * ConstGRID);
                 }

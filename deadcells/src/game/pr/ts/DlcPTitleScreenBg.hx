@@ -2008,11 +2008,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realWid2: Float = frameData2.realWid;
                 var realHei2: Float = frameData2.realHei;
                 var18 = new h2d.col.IPoint();
-                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                var owner741 = bg2.pivot;
+                if (!owner741.isUndefined && !owner741.usingFactor) {
                     var18.x = -Std.int(bg2.pivot.coordX + realX2);
                     var18.y = -Std.int(bg2.pivot.coordY + realY2);
                 } else {
-                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                    var owner1060 = bg2.pivot;
+                    if (!owner1060.isUndefined && owner1060.usingFactor) {
                         var18.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                         var18.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                     }
@@ -2021,21 +2023,20 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileWidth: Float = bg2.rawTile.width;
                 var rawTileHeight: Float = bg2.rawTile.height;
                 var18 = new h2d.col.IPoint();
-                if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                var pv1 = bg2.pivot;
+                if (!pv1.isUndefined && !pv1.usingFactor) {
                     var18.x = -Std.int(bg2.pivot.coordX);
                     var18.y = -Std.int(bg2.pivot.coordY);
                 } else {
-                    if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                    var pv2 = bg2.pivot;
+                    if (!pv2.isUndefined && pv2.usingFactor) {
                         var18.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                         var18.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                     }
                 }
             }
-            var rawTile2: h2d.Tile = bg2.rawTile;
             bg2.rawTile.dx = var18.x;
-            var rawTile3: h2d.Tile = bg2.rawTile;
             bg2.rawTile.dy = var18.y;
-            var rawTile4: h2d.Tile = bg2.rawTile;
             var rawTileWidth2: Float = bg2.rawTile.width;
             var var120: Float = Math.random() * rawTileWidth2;
             var bg3: HSprite = this.bg;
@@ -2049,11 +2050,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realWid3: Float = frameData3.realWid;
                 var realHei3: Float = frameData3.realHei;
                 var140 = new h2d.col.IPoint();
-                if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+                var owner2875 = bg3.pivot;
+                if (!owner2875.isUndefined && !owner2875.usingFactor) {
                     var140.x = -Std.int(bg3.pivot.coordX + realX3);
                     var140.y = -Std.int(bg3.pivot.coordY + realY3);
                 } else {
-                    if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                    var owner3293 = bg3.pivot;
+                    if (!owner3293.isUndefined && owner3293.usingFactor) {
                         var140.x = -Std.int(realWid3 * bg3.pivot.centerFactorX + realX3);
                         var140.y = -Std.int(realHei3 * bg3.pivot.centerFactorY + realY3);
                     }
@@ -2062,36 +2065,25 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileWidth3: Float = bg3.rawTile.width;
                 var rawTileHeight2: Float = bg3.rawTile.height;
                 var140 = new h2d.col.IPoint();
-                if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+                var pv3 = bg3.pivot;
+                if (!pv3.isUndefined && !pv3.usingFactor) {
                     var140.x = -Std.int(bg3.pivot.coordX);
                     var140.y = -Std.int(bg3.pivot.coordY);
                 } else {
-                    if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                    var pv4 = bg3.pivot;
+                    if (!pv4.isUndefined && pv4.usingFactor) {
                         var140.x = -Std.int(rawTileWidth3 * bg3.pivot.centerFactorX);
                         var140.y = -Std.int(rawTileHeight2 * bg3.pivot.centerFactorY);
                     }
                 }
             }
-            var rawTile5: h2d.Tile = bg3.rawTile;
             bg3.rawTile.dx = var140.x;
-            var rawTile6: h2d.Tile = bg3.rawTile;
             bg3.rawTile.dy = var140.y;
-            var rawTile7: h2d.Tile = bg3.rawTile;
             var rawTileHeight3: Float = bg3.rawTile.height;
             var var212: Float = 0.6 + Math.random() * 0.35;
-            var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", 0.0, 0.0, null, null)), var120, rawTileHeight3 * var212, false, null, null);
+            var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null : ((Int) -> Int)), null)), var120, rawTileHeight3 * var212, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
             var var219: Int = (this.gameOverVersion ? 0 : 9849115);
-            var var223: Float = 16777215 >>> 16;
-            var var228: Float = ((((var219 >>> 16 : UInt))) - var223) * 1.0;
-            var var229: Float = var223 + var228;
-            p.r = Std.int((var223 + var228 > 0.0 ? var229 + 0.5 : (var229 < 0.0 ? var229 - 0.5 : 0.0))) / 255.0;
-            var var244: Float = 16777215 >>> 8 & 255;
-            var var251: Float = var244 + ((((var219 >>> 8 & 255 : UInt))) - var244) * 1.0;
-            p.g = Std.int((var251 > 0.0 ? var251 + 0.5 : (var251 < 0.0 ? var251 - 0.5 : 0.0))) / 255.0;
-            var var263: Float = 16777215 & 255;
-            var var267: Float = (((var219 & 255 : UInt)) - var263) * 1.0;
-            var var268: Float = var263 + var267;
-            p.b = Std.int((var263 + var267 > 0.0 ? var268 + 0.5 : (var268 < 0.0 ? var268 - 0.5 : 0.0))) / 255.0;
+            p.colorize(var219);
             var var281: Float = 0.05 + Math.random() * 0.09999999999999999;
             p.scaleX = p.scaleY = var281 * iz;
             p.rotation = Math.random() * 6.28;

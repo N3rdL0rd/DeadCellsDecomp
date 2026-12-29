@@ -535,69 +535,12 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     }
 
     public function updateSkills(): Void {
-        var activeSkillsLength: Int = this.activeSkills.length;
-        for (slot in 0...activeSkillsLength) {
+        for (slot in 0...this.activeSkills.length) {
             var as: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
             as = this.activeSkills[slot];
             var heroController: tool.Controller.ControllerAccess;
             heroController = this.hero.controller;
-            var asKey: Int;
-            asKey = as.key;
-            var var104: Bool;
-            if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
-                var parent2: tool.Controller;
-                parent2 = heroController.parent;
-                var padA2: Array<Int>;
-                padA2 = parent2.get_bindings().padA;
-                var var21: Int;
-                var21 = padA2.length;
-                var padIsPressed2: Bool;
-                padIsPressed2 = parent2.padIsPressed(padA2[asKey]);
-                if (!padIsPressed2) {
-                    var padB2: Array<Int>;
-                    padB2 = parent2.get_bindings().padB;
-                    var21 = padB2.length;
-                    var padIsPressed3: Bool;
-                    padIsPressed3 = parent2.padIsPressed(padB2[asKey]);
-                    if (!padIsPressed3) {
-                        var padC2: Array<Int>;
-                        padC2 = parent2.get_bindings().padC;
-                        var21 = padC2.length;
-                        if (!parent2.padIsPressed(padC2[asKey])) {
-                            var var76: Int;
-                            var76 = parent2.get_bindings().primary[asKey];
-                            var21 = parent2.mode;
-                            var var80: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var76 >= 0 ? hxd.Key.isPressed(var76) : false);
-                            var var25: Bool;
-                            if (!var80) {
-                                var21 = parent2.get_bindings().secondary[asKey];
-                                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var21 >= 0) {
-                                    var25 = hxd.Key.isPressed(var21);
-                                } else {
-                                    var25 = false;
-                                }
-                            } else {
-                                var25 = true;
-                            }
-                            if (!var25) {
-                                var21 = parent2.get_bindings().third[asKey];
-                                var var27: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var21 >= 0 ? hxd.Key.isPressed(var21) : false);
-                                var104 = var27;
-                            } else {
-                                var104 = true;
-                            }
-                        } else {
-                            var104 = true;
-                        }
-                    } else {
-                        var104 = true;
-                    }
-                } else {
-                    var104 = true;
-                }
-            } else {
-                var104 = false;
-            }
+            var var104: Bool = heroController.isPressed(as.key);
             if (var104 && this.canUseActiveSkill(slot)) {
                 var var126: Bool;
                 if (!this.hero.cd.fastCheck.exists(-1851785216) && as.skill.isReady()) {
@@ -612,59 +555,16 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                     var126 = false;
                 }
                 if (var126) {
-                    var heroCd: tool.Cooldown;
-                    heroCd = this.hero.cd;
-                    var var131: Int;
-                    var131 = -1849688064 | (slot & 2097151);
-                    heroCd._setF(var131, this.hero.cd.baseFps, false);
+                    this.hero.cd._setF(-1849688064 | (slot & 2097151), this.hero.cd.baseFps, false);
                     as.skill.prepare(null);
                     var hero2: en.Hero;
                     hero2 = this.hero;
                     if (hero2.collisionMode == CollisionMode.Ladder || hero2.collisionMode == CollisionMode.WallGrab) {
                         this.hero.stopClimbing();
                     }
-                    var heroCd2: tool.Cooldown;
-                    heroCd2 = this.hero.cd;
-                    var var159: Int;
-                    var159 = -1847590912 | (slot & 2097151);
-                    var var167: Float;
-                    var167 = Math.ffloor(this.hero.cd.baseFps * 1000.0) / 1000.0;
-                    var get3: tool.Cooldown.CdInst;
-                    get3 = heroCd2.fastCheck.get(var159);
-                    if (get3 != null && var167 < get3.frames && false) {
-                        continue;
-                    }
-                    if (var167 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            heroCd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            heroCd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var167;
-                        } else {
-                            var cdInst2: tool.Cooldown.CdInst;
-                            cdInst2 = new tool.Cooldown.CdInst(var159, var167);
-                            heroCd2.fastCheck.set(var159, cdInst2);
-                            heroCd2.cdList.push(cdInst2);
-                        }
-                    }
+                    this.hero.cd._setF(-1847590912 | (slot & 2097151), this.hero.cd.baseFps, false);
                 } else {
-                    var heroCd3: tool.Cooldown;
-                    heroCd3 = this.hero.cd;
-                    var var186: Int;
-                    var186 = -1849688064 | (slot & 2097151);
-                    var var191: Float;
-                    var191 = 0.3 * this.hero.cd.baseFps;
-                    var var45: Bool;
-                    if (heroCd3.fastCheck.exists(var186)) {
-                        var45 = true;
-                    } else {
-                        heroCd3._setF(var186, var191, false);
-                        var45 = false;
-                    }
-                    if (!var45) {
+                    if (!this.hero.cd._hasSetF(-1849688064 | (slot & 2097151), 0.3 * this.hero.cd.baseFps, false)) {
                         this.hudGetSkillPower(slot).highlight(16711680, 0.3);
                         Audio.ME.playUIEvent(as.uiSnd, null);
                     }

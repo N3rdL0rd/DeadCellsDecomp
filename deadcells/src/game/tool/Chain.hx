@@ -331,13 +331,13 @@ class ChainSegment {
         }
         this.offsetX = _offsetX;
         var managerChainSpriteBatch: HSpriteBatch = this.manager.chainSpriteBatch;
-        if (group == null || 0 < 0 || !lib.groups.exists(group) || (lib.groups.get(group) : LibGroup).frames.length <= 0) {
+        var rnd: Int->Int = null;
+        var frame0: Int = 0;
+        if (group == null || frame0 < 0 || !lib.groups.exists(group) || (lib.groups.get(group) : LibGroup).frames.length <= frame0) {
             throw "Unknown group " + group;
         }
         var var39: LibGroup = (group == null ? lib.currentGroup : lib.groups.get(group));
-        var var22: ((Int) -> Int) = (null == null ? Std.random : null);
-        var var15: Int = var39.frames.length;
-        var15 = var22(var15);
+        var var15: Int = (rnd == null ? Std.random : rnd)(var39.frames.length);
         var var23: Null<Int> = var15;
         if (var23 == null) {
             var15 = 0;
@@ -345,17 +345,9 @@ class ChainSegment {
             var23 = var24;
         }
         if (managerChainSpriteBatch.tile.isDisposed() && lib.pages.length == 1) {
-            var tile2: h2d.Tile = managerChainSpriteBatch.tile;
-            var libPages: Array<h2d.Tile> = cast lib.pages;
-            var15 = 0;
-            var var27: h2d.Tile = libPages[var15];
-            tile2.setTexture(var27.innerTex);
+            managerChainSpriteBatch.tile.setTexture(lib.pages[0].innerTex);
         }
-        if (var23 != null) {
-            var15 = cast(var23, Int);
-            new hl.Ref(var15);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(managerChainSpriteBatch, lib, group);
+        var hSpriteBE: HSpriteBE = new HSpriteBE(managerChainSpriteBatch, lib, group, var23);
         var pivot2: SpritePivot = hSpriteBE.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;

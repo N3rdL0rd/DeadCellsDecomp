@@ -1141,12 +1141,28 @@ class Lang {
 
     public static function getTexts(lg: String): GetText {
         var t: GetText = new GetText();
-        var __get: Array<((String) -> Void)> = [null];
-        var var27: ((String) -> Void) = (__lam0: String) -> __anon_8338(__ClosureCtx_5521.Ctx(t, __get), __lam0);
-        __get[0] = var27;
-        var get2: Dynamic;
+        var __get: ((String) -> Void) = null;
+        __get = (function(__lam0: String): Void {
+            var inf: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.get(__lam0);
+            var data: haxe.io.Bytes;
+            if (inf.mo == null) {
+                data = hxd.Res.load("lang/main." + __lam0 + ".mo").entry.getBytes();
+            } else {
+                data = sys.io.File.getBytes(inf.mo);
+            }
+            if (inf != null && inf.src != null) {
+                __get(inf.src);
+                if (data != null) {
+                    t.readNextMo(data);
+                }
+            } else {
+                if (data != null) {
+                    t.readMo(data);
+                }
+            }
+        });
         try {
-            __get[0](lg);
+            __get(lg);
         } catch (var10:Dynamic) {
             if (t.texts == null) {
                 t.emptyDictionary();
@@ -1154,7 +1170,7 @@ class Lang {
             if (lg != null && lg != "_debug") {
                 try {
                     tool.ErrorHandler.reportError('Failed to load lang "$lg": ${Std.string(var10)}', false);
-                } catch (get2:Dynamic) {
+                } catch (e2:Dynamic) {
                 }
             }
         }
@@ -1163,9 +1179,8 @@ class Lang {
             while (k.hasNext()) {
                 var k1: String;
                 k1 = k.next();
-                get2 = t.texts.get(k1);
                 var str: String;
-                str = get2;
+                str = t.texts.get(k1);
                 var str2: String;
                 str2 = (new EReg("(?:^|[^:\n]?)\\*(.+?[^:])\\*", "g")).map(str, (r) -> r.matched(1));
                 t.texts.set(k1, str2);

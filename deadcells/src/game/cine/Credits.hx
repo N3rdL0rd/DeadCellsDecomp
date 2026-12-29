@@ -51,7 +51,7 @@ class Section extends h2d.Flow {
 
     public function addTitle(str: String): Void {
         this.removeRole();
-        var t: Text = new Text(null, true, true, null, null, null);
+        var t: Text = new Text(null, true, true, (null : Null<Float>), null, null);
         this.texts.push(t);
         t.charset = "latin";
         t.set_text(str);
@@ -65,7 +65,7 @@ class Section extends h2d.Flow {
 
     public function addRole(str: String, big: Bool): Void {
         this.removeRole();
-        var title: Text = new Text(null, true, false, null, null, null);
+        var title: Text = new Text(null, true, false, (null : Null<Float>), null, null);
         this.texts.push(title);
         title.set_text(str);
         if (big || this.lastWasBig) {
@@ -129,7 +129,7 @@ class Section extends h2d.Flow {
     }
 
     public function addName(str: String, validateStr: String): Void {
-        var t: Text = new Text(null, true, false, null, null, null);
+        var t: Text = new Text(null, true, false, (null : Null<Float>), null, null);
         this.texts.push(t);
         t.set_text(str == null ? validateStr : str);
         var tColor: h3d.Vector = t.color;
@@ -570,11 +570,7 @@ class Credits extends GameCinematic {
     }
 
     public function createEE(fadeSections: Array<Pkg_cine_Credits_Section>): Void {
-        var allNames: Array<String> = ["Valentin \"Valeze\" Betrancourt --- Gameplay Programmer", "Joan \"Noja\" Blachère --- Creative Director", "Maxime \"Mante\" Bonin --- Artist", "Marcus \"Solecenso\" Bourguet --- Level Designer", "Sébastien \"Kelda\" Butor --- Gameplay Programmer", "Kévin \"MrTitoo\" Cadars --- Artist", "Marine \"CatLady\" Cario --- Associate Producer", "Alexandre \"RedFox\" Chamoy --- Producer", "Damien \"clerg0\" Clergeaud --- Gameplay Programmer", "Suzanne \"Niwuka\" Dang --- Artist", "Arthur \"Tapmol\" Décamp --- Game Designer", "Marc \"Teddy Beer\" Descourtis --- Engine Programmer", "Guillaume \"Bibu\" Dor --- Tools Programmer", "Yoann \"TurboPleutre\" D’Orlandi --- Artist", "Sophie \"Dabbing Unicorn\" Dosiere --- HR Manager", "Bérenger \"Monsieur Mit\" Dupré --- Brand Manager", "Dylan \"Zeug\" Eurlings --- Artist", "Steve \"Buzzard\" Filby --- CEO", "Adrien \"MadEwink\" Floriant --- Gameplay Programmer", "Sébastien \"Gatlink\" Gatty --- Gameplay Programmer", "Matt \"matt_ee\" Houghton --- Marketing", "Corentin \"Amae\" Jacolot --- QA", "Iliyas \"poppij\" Jorio --- Tools Programmer", "Jérémie \"Early Melon\" Klemke --- Gameplay Programmer", "Uriel \"Fog Ryû\" Lacroix --- Artist", "Benjamin \"indie_Ben\" Laulan --- COO", "Théophile \"LapinLambda\" Lecroart --- Artist", "Steve \"Annecy\" Lejeune --- Video Marketing Specialist", "Léandre \"Youkool\" Le Polles--Potin --- Gameplay Programmer", "Autumn \"Bugsy\" Mackey --- QA & Release Manager", "Dyn \"Midnight\" Mordache --- Artist", "Aurélien \"Nucreum\" Nicoleau --- Game Designer", "Madeline \"VoLo\" Panak --- Assistant QA", "Nolwenn \"BAFRATOR\" Petereau --- Artist", "Thomas \"Kiroukou\" Pfeiffer --- CTO", "Orso \"Orsopidou\" Philipponnat --- Gameplay Programmer", "Guillaume \"Oriik\" Quiniou --- Tools Programmer", "Aurore \"Goupil\" Solé --- Artist", "Maxime \"Maxime Taisant\" Taisant --- Gameplay Programmer", "Dylan \"DxW\" Walker --- Artist", "Xin \"XYZ\" Yang --- Junior Marketing Specialist"];
-        var var8: Array<String> = allNames;
-        var createEESection2: ((Array<Dynamic>, Array<Dynamic>) -> Void) = cast this.createEESection;
-        var var10: ((Array<Dynamic>, Array<Dynamic>) -> Void) = (createEESection2 == null ? null : (var1, var2) -> createEESection2(cast var1, (cast (var2))));
-        this.createPagedSections(fadeSections, var8, var10, 18);
+        this.createPagedSections(fadeSections, ((["Valentin \"Valeze\" Betrancourt --- Gameplay Programmer", "Joan \"Noja\" Blachère --- Creative Director", "Maxime \"Mante\" Bonin --- Artist", "Marcus \"Solecenso\" Bourguet --- Level Designer", "Sébastien \"Kelda\" Butor --- Gameplay Programmer", "Kévin \"MrTitoo\" Cadars --- Artist", "Marine \"CatLady\" Cario --- Associate Producer", "Alexandre \"RedFox\" Chamoy --- Producer", "Damien \"clerg0\" Clergeaud --- Gameplay Programmer", "Suzanne \"Niwuka\" Dang --- Artist", "Arthur \"Tapmol\" Décamp --- Game Designer", "Marc \"Teddy Beer\" Descourtis --- Engine Programmer", "Guillaume \"Bibu\" Dor --- Tools Programmer", "Yoann \"TurboPleutre\" D’Orlandi --- Artist", "Sophie \"Dabbing Unicorn\" Dosiere --- HR Manager", "Bérenger \"Monsieur Mit\" Dupré --- Brand Manager", "Dylan \"Zeug\" Eurlings --- Artist", "Steve \"Buzzard\" Filby --- CEO", "Adrien \"MadEwink\" Floriant --- Gameplay Programmer", "Sébastien \"Gatlink\" Gatty --- Gameplay Programmer", "Matt \"matt_ee\" Houghton --- Marketing", "Corentin \"Amae\" Jacolot --- QA", "Iliyas \"poppij\" Jorio --- Tools Programmer", "Jérémie \"Early Melon\" Klemke --- Gameplay Programmer", "Uriel \"Fog Ryû\" Lacroix --- Artist", "Benjamin \"indie_Ben\" Laulan --- COO", "Théophile \"LapinLambda\" Lecroart --- Artist", "Steve \"Annecy\" Lejeune --- Video Marketing Specialist", "Léandre \"Youkool\" Le Polles--Potin --- Gameplay Programmer", "Autumn \"Bugsy\" Mackey --- QA & Release Manager", "Dyn \"Midnight\" Mordache --- Artist", "Aurélien \"Nucreum\" Nicoleau --- Game Designer", "Madeline \"VoLo\" Panak --- Assistant QA", "Nolwenn \"BAFRATOR\" Petereau --- Artist", "Thomas \"Kiroukou\" Pfeiffer --- CTO", "Orso \"Orsopidou\" Philipponnat --- Gameplay Programmer", "Guillaume \"Oriik\" Quiniou --- Tools Programmer", "Aurore \"Goupil\" Solé --- Artist", "Maxime \"Maxime Taisant\" Taisant --- Gameplay Programmer", "Dylan \"DxW\" Walker --- Artist", "Xin \"XYZ\" Yang --- Junior Marketing Specialist"])), this.createEESection, 18);
         this.addEECustomHead(fadeSections[fadeSections.length - 1]);
     }
 
@@ -656,11 +652,7 @@ class Credits extends GameCinematic {
         var3[10] = cast { gameName: "Hotline Miami", characterName: "Jacket", companyName: "Dennaton Games" };
         var3[11] = cast { gameName: "Risk of Rain", characterName: "Commando", companyName: "Hopoo Games" };
         var3[12] = cast { gameName: "Slay the Spire", characterName: "Ironclad", companyName: "Mega Crit Games" };
-        var allMentions: Array<{ var characterName: String; var companyName: String; var gameName: String; }> = cast hl.types.ArrayObj.alloc(var3);
-        var var9: Array<{ var characterName: String; var companyName: String; var gameName: String; }> = allMentions;
-        var createLegalMentionSection2: ((Array<Dynamic>, Array<Dynamic>) -> Void) = cast this.createLegalMentionSection;
-        var var11: ((Array<Dynamic>, Array<Dynamic>) -> Void) = (createLegalMentionSection2 == null ? null : (var1, var2) -> createLegalMentionSection2(cast var1, (cast (var2))));
-        this.createPagedSections(fadeSections, var9, var11, 5);
+        this.createPagedSections(fadeSections, ((cast hl.types.ArrayObj.alloc(var3))), this.createLegalMentionSection, 5);
     }
 
     public function createPurpleBullshit(fadeSections: Array<Pkg_cine_Credits_Section>): Void {

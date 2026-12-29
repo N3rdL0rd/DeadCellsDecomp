@@ -101,12 +101,15 @@ class BreakableTile extends en.Interactive {
             name = "breakableVertical";
         }
         var slib2: SpriteLib = this._level.slib;
+        var rtSpriteRandom18: ((Int) -> Int) = null;
         var root3: h2d.Object<Dynamic> = this.root;
-        if (name == null || 0 < 0 || !slib2.groups.exists(name) || (slib2.groups.get(name) : LibGroup).frames.length <= 0) {
+        var rtSpriteZero18: Int = 0;
+        if (name == null || rtSpriteZero18 < 0 || !slib2.groups.exists(name) || rtSpriteZero18 >= (slib2.groups.get(name) : LibGroup).frames.length) {
             throw "Unknown group " + name;
         }
         var var93: LibGroup = (name == null ? slib2.currentGroup : slib2.groups.get(name));
-        var var31: Null<Int> = (null == null ? Std.random : null)(var93.frames.length);
+        var var31: Null<Int> = (rtSpriteRandom18 == null ? Std.random : rtSpriteRandom18)(var93.frames.length);
+        var rtSpriteSmooth26: Null<Bool> = null;
         if (var31 == null) {
             var31 = 0;
         }
@@ -119,8 +122,8 @@ class BreakableTile extends en.Interactive {
         tilePivot.centerFactorY = 0.0;
         tilePivot.usingFactor = true;
         tilePivot.isUndefined = false;
-        if (null != null) {
-            tile.smooth = null;
+        if (rtSpriteSmooth26 != null) {
+            tile.smooth = rtSpriteSmooth26;
         }
         var tilePivot2: SpritePivot = tile.pivot;
         tilePivot2.centerFactorX = 0.25;
@@ -135,14 +138,14 @@ class BreakableTile extends en.Interactive {
         this._level.lDisp.applyLayerConf(tile, "MainFrontWalls");
         if (this.horizontal) {
             var slib3: SpriteLib = this._level.slib;
+            var rtSpriteRandom52: ((Int) -> Int) = null;
             var root4: h2d.Object<Dynamic> = this.root;
-            if (0 < 0 || !slib3.groups.exists("breakableStampRight") || (slib3.groups.get("breakableStampRight") : LibGroup).frames.length <= 0) {
+            var rtSpriteZero52: Int = 0;
+            if (rtSpriteZero52 < 0 || !slib3.groups.exists("breakableStampRight") || rtSpriteZero52 >= (slib3.groups.get("breakableStampRight") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampRight";
             }
-            var var45: ((Int) -> Int) = (null == null ? Std.random : null);
-            var var42: Int = (slib3.groups.get("breakableStampRight") : LibGroup).frames.length;
-            var42 = var45(var42);
-            var var133: Null<Int> = var42;
+            var var133: Null<Int> = (rtSpriteRandom52 == null ? Std.random : rtSpriteRandom52)((slib3.groups.get("breakableStampRight") : LibGroup).frames.length);
+            var rtSpriteSmooth62: Null<Bool> = null;
             if (var133 == null) {
                 var133 = 0;
             }
@@ -155,19 +158,19 @@ class BreakableTile extends en.Interactive {
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (rtSpriteSmooth62 != null) {
+                hSprite.smooth = rtSpriteSmooth62;
             }
             this.tileRight = hSprite;
             var slib4: SpriteLib = this._level.slib;
+            var rtSpriteRandom77: ((Int) -> Int) = null;
             var root5: h2d.Object<Dynamic> = this.root;
-            if (0 < 0 || !slib4.groups.exists("breakableStampLeft") || (slib4.groups.get("breakableStampLeft") : LibGroup).frames.length <= 0) {
+            var rtSpriteZero77: Int = 0;
+            if (rtSpriteZero77 < 0 || !slib4.groups.exists("breakableStampLeft") || rtSpriteZero77 >= (slib4.groups.get("breakableStampLeft") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampLeft";
             }
-            var var52: ((Int) -> Int) = (null == null ? Std.random : null);
-            var var50: Int = (slib4.groups.get("breakableStampLeft") : LibGroup).frames.length;
-            var50 = var52(var50);
-            var var160: Null<Int> = var50;
+            var var160: Null<Int> = (rtSpriteRandom77 == null ? Std.random : rtSpriteRandom77)((slib4.groups.get("breakableStampLeft") : LibGroup).frames.length);
+            var rtSpriteSmooth87: Null<Bool> = null;
             if (var160 == null) {
                 var160 = 0;
             }
@@ -180,8 +183,8 @@ class BreakableTile extends en.Interactive {
             pivot3.centerFactorY = 0.0;
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (null != null) {
-                hSprite2.smooth = null;
+            if (rtSpriteSmooth87 != null) {
+                hSprite2.smooth = rtSpriteSmooth87;
             }
             this.tileLeft = hSprite2;
             var tileLeft2: HSprite = this.tileLeft;
@@ -213,13 +216,13 @@ class BreakableTile extends en.Interactive {
         } else {
             var slib5: SpriteLib = this._level.slib;
             var root6: h2d.Object<Dynamic> = this.root;
-            if (0 < 0 || !slib5.groups.exists("breakableStampUp") || (slib5.groups.get("breakableStampUp") : LibGroup).frames.length <= 0) {
+            var rtSpriteRandom129: ((Int) -> Int) = null;
+            var rtSpriteZero129: Int = 0;
+            if (rtSpriteZero129 < 0 || !slib5.groups.exists("breakableStampUp") || rtSpriteZero129 >= (slib5.groups.get("breakableStampUp") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampUp";
             }
-            var var228: ((Int) -> Int) = (null == null ? Std.random : null);
-            var var43: Int = (slib5.groups.get("breakableStampUp") : LibGroup).frames.length;
-            var43 = var228(var43);
-            var var234: Null<Int> = var43;
+            var var234: Null<Int> = (rtSpriteRandom129 == null ? Std.random : rtSpriteRandom129)((slib5.groups.get("breakableStampUp") : LibGroup).frames.length);
+            var rtSpriteSmooth139: Null<Bool> = null;
             if (var234 == null) {
                 var234 = 0;
             }
@@ -232,19 +235,19 @@ class BreakableTile extends en.Interactive {
             pivot4.centerFactorY = 0.0;
             pivot4.usingFactor = true;
             pivot4.isUndefined = false;
-            if (null != null) {
-                hSprite3.smooth = null;
+            if (rtSpriteSmooth139 != null) {
+                hSprite3.smooth = rtSpriteSmooth139;
             }
             this.tileUp = hSprite3;
             var slib6: SpriteLib = this._level.slib;
             var root7: h2d.Object<Dynamic> = this.root;
-            if (0 < 0 || !slib6.groups.exists("breakableStampDown") || (slib6.groups.get("breakableStampDown") : LibGroup).frames.length <= 0) {
+            var rtSpriteRandom154: ((Int) -> Int) = null;
+            var rtSpriteZero154: Int = 0;
+            if (rtSpriteZero154 < 0 || !slib6.groups.exists("breakableStampDown") || rtSpriteZero154 >= (slib6.groups.get("breakableStampDown") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampDown";
             }
-            var var262: ((Int) -> Int) = (null == null ? Std.random : null);
-            var var56: Int = (slib6.groups.get("breakableStampDown") : LibGroup).frames.length;
-            var56 = var262(var56);
-            var var268: Null<Int> = var56;
+            var var268: Null<Int> = (rtSpriteRandom154 == null ? Std.random : rtSpriteRandom154)((slib6.groups.get("breakableStampDown") : LibGroup).frames.length);
+            var rtSpriteSmooth164: Null<Bool> = null;
             if (var268 == null) {
                 var268 = 0;
             }
@@ -257,8 +260,8 @@ class BreakableTile extends en.Interactive {
             pivot5.centerFactorY = 0.0;
             pivot5.usingFactor = true;
             pivot5.isUndefined = false;
-            if (null != null) {
-                hSprite4.smooth = null;
+            if (rtSpriteSmooth164 != null) {
+                hSprite4.smooth = rtSpriteSmooth164;
             }
             this.tileDown = hSprite4;
             var tileUp2: HSprite = this.tileUp;

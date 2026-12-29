@@ -141,12 +141,13 @@ class CrossBow extends tool.weap.BaseBow {
         var n: Int = this.angs.length;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var power2: Dynamic = super.get_curSkillInf().power;
+        var var14: libs.Rand = null;
+        var var15: Bool = false;
         var initialDmg: Float;
         if (power2 == null) {
             initialDmg = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(power2);
-            switch (typeof2) {
+            switch (Type.typeof(power2)) {
                 case TInt, TFloat:
                     initialDmg = cast(power2, Float);
                 case TBool:
@@ -156,47 +157,39 @@ class CrossBow extends tool.weap.BaseBow {
                         if (var22 != String) {
                             initialDmg = 0.0;
                         } else {
-                            var var36: String = (power2 == null ? null : Std.string(power2));
-                            initialDmg = cast(Std.parseInt("0x" + var36.substr(1, 999)), Int);
+                            initialDmg = cast(Std.parseInt("0x" + ((power2 == null ? null : Std.string(power2))).substr(1, 999)), Int);
                         }
                     } else {
                         var var87: Array<Float>;
                         var87 = power2;
                         if (var87.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var var97: Float;
-                                var97 = var87[0];
+                            if (var15 || Cdb.NO_RANDOM) {
+                                initialDmg = var87[0];
+                            } else {
+                                var base: Float = var87[0];
                                 var var28: Float;
-                                if (null == null) {
+                                if (var14 == null) {
                                     var28 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var var107: Float;
-                                    var107 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var107;
-                                    var28 = 0.9 + ((Std.int(var107) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    var28 = 0.9 + var14.rand() * 0.20000000000000007;
                                 }
                                 var var119: Float;
-                                var119 = var97 * var28;
-                                var var132: Float = (Type.typeof(var87[0]) == Type.ValueType.TInt ? Std.int((var119 > 0.0 ? var119 + 0.5 : (var119 < 0.0 ? var119 - 0.5 : 0.0))) : var119);
-                                initialDmg = var132;
-                            } else {
-                                initialDmg = var87[0];
+                                var119 = base * var28;
+                                initialDmg = ((Type.typeof(var87[0]) == Type.ValueType.TInt ? Std.int((var119 > 0.0 ? var119 + 0.5 : (var119 < 0.0 ? var119 - 0.5 : 0.0))) : var119));
                             }
                         } else {
-                            if (false) {
+                            if (var15) {
                                 initialDmg = (var87[0] + var87[1]) * 0.5;
                             } else {
-                                if (null == null) {
+                                if (var14 == null) {
                                     var var150: Float;
                                     var150 = var87[0];
-                                    initialDmg = var150 + Math.random() * (var87[1] - var150);
+                                    var var156: Float = var87[1];
+                                    initialDmg = var150 + Math.random() * (var156 - var150);
                                 } else {
                                     var var166: Float;
                                     var166 = var87[0];
-                                    var var174: Float;
-                                    var174 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var174;
-                                    initialDmg = var166 + ((Std.int(var174) & 1073741823) : Int) % 10007 / 10007.0 * (var87[1] - var166);
+                                    initialDmg = var166 + var14.rand() * (var87[1] - var166);
                                 }
                             }
                         }
@@ -207,11 +200,10 @@ class CrossBow extends tool.weap.BaseBow {
         }
         atk.overrideBaseDamage(initialDmg / n);
         atk.setTag(2, this.owner.cd.fastCheck.exists(1530920960));
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._unsetK(1530920960);
+        this.owner.cd._unsetK(1530920960);
         super.stopCritFeedback();
         var i: Int = 0;
-        var volleyDmg: haxe.ds.ObjectMap<Dynamic,Dynamic> = new haxe.ds.ObjectMap<Dynamic,Dynamic>();
+        var volleyDmg: haxe.ds.ObjectMap<Dynamic,Null<Int>> = new haxe.ds.ObjectMap<Dynamic,Null<Int>>();
         while (i < n) {
             if (!super.consumeAmmo()) {
                 break;
@@ -227,17 +219,14 @@ class CrossBow extends tool.weap.BaseBow {
             b.maxDist = (cast 11) * 0.8 * 24.0;
             b.tail = en.BulletTail.Line(16744448, 0.3, null);
             var bSpr: HSprite = b.spr;
+            var rtLib:SpriteLib = null;
+            var rtRandom = Std.random;
             var lib2: SpriteLib = bSpr.lib;
-            if (0 < 0 || !lib2.groups.exists("smallBolt") || (lib2.groups.get("smallBolt") : LibGroup).frames.length <= 0) {
+            var rtFrame = 0;
+            if (rtFrame < 0 || !lib2.groups.exists("smallBolt") || (lib2.groups.get("smallBolt") : LibGroup).frames.length <= rtFrame) {
                 throw "Unknown group " + "smallBolt";
             }
-            var var57: ((Int) -> Int) = (Std.random == null ? Std.random : Std.random);
-            var groups2: haxe.ds.StringMap<LibGroup> = lib2.groups;
-            var get3: Dynamic = lib2.groups.get("smallBolt");
-            var var259: LibGroup = get3;
-            var frames2: Array<FrameData> = cast var259.frames;
-            var var262: Int = var57(var259.frames.length);
-                        bSpr.set(null, "smallBolt", var262);
+                        bSpr.set(rtLib, "smallBolt", (((rtRandom == null ? Std.random : rtRandom))(lib2.groups.get("smallBolt").frames.length)));
             var var332: Null<Float> = cast 2;
             if (var332 == null) {
                 var332 = 1.0;
@@ -245,11 +234,7 @@ class CrossBow extends tool.weap.BaseBow {
             b.removeAllLights(true);
             b.createLight(16719904, 1.2 * cast(var332, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             b.hitLightIntensity = 1.0 / n;
-            var fx2: Fx = this.owner._level.fx;
-            var shootX: Float = super.get_shootX();
-            var shootY: Float = this.get_shootY();
-            var tailColor: Int = b.getTailColor();
-            fx2.shoot(shootX, shootY, ang, tailColor);
+            this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
             b.beforeHit = function(e: Entity, atk: tool.atk.AttackData) {
         if (volleyDmg.exists(e)) {
             atk.volleyDmg = cast(volleyDmg.get(e), Int);

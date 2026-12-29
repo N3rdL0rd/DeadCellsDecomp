@@ -679,8 +679,121 @@ class FlyingSword extends en.Pet {
         this.dir = var65;
         return;
     };
-        attack.dynOnCharging = function(__lam0: Float): Void { __anon_30363(__ClosureCtx_15583.Ctx(attack, newX, newY, this), __lam0); };
-        attack.dynOnExecute = function(__lam0: Float): Void { __anon_30364(__ClosureCtx_15585.Ctx(info, indexStrike, attack, attackLengthS, this), __lam0); };
+        attack.dynOnCharging = function(__lam0: Float): Void {
+            var var19: String;
+            var var21: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+            var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
+            var kind3: tool.InventItemKind;
+            var var30: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+            if (this.target == null) {
+                attack.interrupt();
+                return;
+            }
+            var var38: Float = (this.cx + this.xr) * 24.0;
+            var target3: Entity = this.target;
+            var var43: Float = target3.cx + target3.xr;
+            var dir2: Int = this.dir;
+            if (this._baseInfCache == null) {
+                var item3: tool.InventItem = this.item;
+                if (item3._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
+                    dataItem = Data.item;
+                    var kind2: tool.InventItemKind;
+                    kind2 = item3.kind;
+                    switch (kind2) {
+                        case Weapon(enumParam153):
+                            var19 = enumParam153;
+                        case Active(enumParam154):
+                            var19 = enumParam154;
+                        case Talisman(enumParam155):
+                            var19 = enumParam155;
+                        case BagItem(enumParam156):
+                            var19 = enumParam156;
+                        case __D_Passive:
+                            var19 = null;
+                        case Consumable(enumParam157):
+                            var19 = enumParam157;
+                        case PreciousLoot(enumParam158):
+                            var19 = enumParam158;
+                        case Meta(enumParam159):
+                            var19 = enumParam159;
+                        case Perk(enumParam160):
+                            var19 = enumParam160;
+                        case Skin(enumParam161):
+                            var19 = enumParam161;
+                        case Head(enumParam162):
+                            var19 = enumParam162;
+                        case Aspect(enumParam163):
+                            var19 = enumParam163;
+                        case BossRushStatueUnlock(enumParam164):
+                            var19 = enumParam164;
+                    }
+                    item3._itemData = dataItem.byId.get(var19);
+                }
+                var var64: en.pet.FlyingSword = this;
+                var21 = (cast item3._itemData);
+                var64._baseInfCache = var21;
+            } else {
+                var21 = this._baseInfCache;
+            }
+            var var22: Array<Float> = newX;
+            var22[0] = var38 + (var43 * 24.0 + dir2 * cast(var21.props.offsetX, Float) * 24.0 - var38) * __lam0;
+            var var82: Float = (this.cy + this.yr) * 24.0;
+            var target2: Entity = this.target;
+            var var93: Float = (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5;
+            var dir3: Int = this.dir;
+            if (this._baseInfCache == null) {
+                var item4: tool.InventItem = this.item;
+                if (item4._itemData == null) {
+                    dataItem2 = Data.item;
+                    kind3 = item4.kind;
+                    switch (kind3) {
+                        case Weapon(enumParam165):
+                            var19 = enumParam165;
+                        case Active(enumParam166):
+                            var19 = enumParam166;
+                        case Talisman(enumParam167):
+                            var19 = enumParam167;
+                        case BagItem(enumParam168):
+                            var19 = enumParam168;
+                        case __D_Passive:
+                            var19 = null;
+                        case Consumable(enumParam169):
+                            var19 = enumParam169;
+                        case PreciousLoot(enumParam170):
+                            var19 = enumParam170;
+                        case Meta(enumParam171):
+                            var19 = enumParam171;
+                        case Perk(enumParam172):
+                            var19 = enumParam172;
+                        case Skin(enumParam173):
+                            var19 = enumParam173;
+                        case Head(enumParam174):
+                            var19 = enumParam174;
+                        case Aspect(enumParam175):
+                            var19 = enumParam175;
+                        case BossRushStatueUnlock(enumParam176):
+                            var19 = enumParam176;
+                    }
+                    item4._itemData = dataItem2.byId.get(var19);
+                }
+                var var121: en.pet.FlyingSword = this;
+                var30 = (cast item4._itemData);
+                var121._baseInfCache = var30;
+            } else {
+                var30 = this._baseInfCache;
+            }
+            var var123: Array<Float> = newY;
+            var123[0] = var82 + (var93 + dir3 * cast(var30.props.offsetY, Float) * 24.0 - var82) * __lam0;
+            this.setPosPixel(newX[0], newY[0]);
+        };
+        attack.dynOnExecute = function(__lam0: Float): Void {
+            this.hitCurrentTarget(attackLengthS[0], (cast this.compositeAreas : Array<Array<tool.Area>>)[indexStrike]);
+            attack.playReleaseSfx(0.3, null);
+            this._level.fx.playWeaponAnim(this, info, 1.0, null, null, null);
+            this.currentAttackId = this.nextAttackId;
+            this.nextAttackId = -1;
+        };
         attack.dynOnInterrupt = function(_arg: Float) {
         this.spr.get_anim().stopWithStateAnims();
         this.unlockAi();

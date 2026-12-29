@@ -103,22 +103,11 @@ class ToolTipBossRune extends Pkg_ui_Process {
 
                 
 
-                var var15: Float;
-                var15 = this.oldFb.x;
-                var var16: Int;
-                var16 = Process.CUSTOM_STAGE_WIDTH;
-                if (var16 > 0) {
-                    var16 = Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    var16 = hxd.Window.getInstance().get_width();
-                }
-                var16 *= (cast(add, Bool) ? 1 : -1);
-                var15 += var16;
-                _tween = Tweenie.inlineL357(sbrTw, function(): Dynamic { return this.oldFb.x; }, function(_setV: Dynamic) {
+                _tween = sbrTw.create_(function(): Dynamic { return this.oldFb.x; }, function(_setV: Dynamic) {
         var arg0OldFb: FlowBox = this.oldFb;
         arg0OldFb.posChanged = true;
         arg0OldFb.x = cast(_setV, Float);
-    }, null, var15, 200.0);
+    }, null, this.oldFb.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (cast(add, Bool) ? 1 : -1), null, 200.0);
                 _tween.onEnd = this.oldFb.remove;
             } else {
                 var oldFb3: FlowBox;
@@ -145,7 +134,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
         var var42: Null<Int> = 0;
         var var130: Null<Float> = cast 0;
         var var132: Null<Float> = cast 0;
-        var fb2: FlowBox = this.fb;
+        var rtSpriteSmooth74: Null<Bool> = null;
+        var fb2: h2d.Object<Dynamic> = this.fb;
         if (var132 == null) {
             var132 = 0.0;
         }
@@ -164,12 +154,13 @@ class ToolTipBossRune extends Pkg_ui_Process {
         linePivot.centerFactorY = cast(var132, Float);
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        if (null != null) {
-            line.smooth = null;
+        if (rtSpriteSmooth74 != null) {
+            line.smooth = rtSpriteSmooth74;
         }
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey: String = "co_alphaLine";
+        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         line.alpha = cast(v02, Float);
         var pixelScale: Float = this.get_pixelScale();
@@ -188,7 +179,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
             flow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             var bitmap: h2d.Bitmap = new h2d.Bitmap(t, flow);
             var makeText2: Text = Assets.makeText(difficultyName, 16777215, false, flow);
-            makeText2.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+            var w2: Float = Std.int(this.get_pixelScale() * 150.0);
+            makeText2.maxWidthWanted = w2;
             makeText2.onResize();
             var pixelScale2: Float = this.get_pixelScale();
             bitmap.posChanged = true;
@@ -209,7 +201,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap3: h2d.Bitmap = new h2d.Bitmap(sub3, flow3);
                 var makeText4: Text = Assets.makeText(var271, 16777215, false, flow3);
-                makeText4.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+                var w4: Float = Std.int(this.get_pixelScale() * 150.0);
+                makeText4.maxWidthWanted = w4;
                 makeText4.onResize();
                 var pixelScale4: Float = this.get_pixelScale();
                 bitmap3.posChanged = true;
@@ -225,7 +218,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 flow4.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap4: h2d.Bitmap = new h2d.Bitmap(item, flow4);
                 var makeText5: Text = Assets.makeText(var304, 16777215, false, flow4);
-                makeText5.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+                var w5: Float = Std.int(this.get_pixelScale() * 150.0);
+                makeText5.maxWidthWanted = w5;
                 makeText5.onResize();
                 var pixelScale5: Float = this.get_pixelScale();
                 bitmap4.posChanged = true;
@@ -242,7 +236,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 flow5.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap5: h2d.Bitmap = new h2d.Bitmap(sub4, flow5);
                 var makeText6: Text = Assets.makeText(var360, 16777215, false, flow5);
-                makeText6.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+                var w6: Float = Std.int(this.get_pixelScale() * 150.0);
+                makeText6.maxWidthWanted = w6;
                 makeText6.onResize();
                 var pixelScale6: Float = this.get_pixelScale();
                 bitmap5.posChanged = true;
@@ -259,7 +254,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 flow2.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap2: h2d.Bitmap = new h2d.Bitmap(sub2, flow2);
                 var makeText3: Text = Assets.makeText(var215, 16777215, false, flow2);
-                makeText3.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+                var w3: Float = Std.int(this.get_pixelScale() * 150.0);
+                makeText3.maxWidthWanted = w3;
                 makeText3.onResize();
                 var pixelScale3: Float = this.get_pixelScale();
                 bitmap2.posChanged = true;
@@ -280,7 +276,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 flow7.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap7: h2d.Bitmap = new h2d.Bitmap(sub6, flow7);
                 var makeText8: Text = Assets.makeText(var473, 16777215, false, flow7);
-                makeText8.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+                var w8: Float = Std.int(this.get_pixelScale() * 150.0);
+                makeText8.maxWidthWanted = w8;
                 makeText8.onResize();
                 var pixelScale8: Float = this.get_pixelScale();
                 bitmap7.posChanged = true;
@@ -297,7 +294,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 flow6.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
                 var bitmap6: h2d.Bitmap = new h2d.Bitmap(sub5, flow6);
                 var makeText7: Text = Assets.makeText(var417, 16777215, false, flow6);
-                makeText7.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+                var w7: Float = Std.int(this.get_pixelScale() * 150.0);
+                makeText7.maxWidthWanted = w7;
                 makeText7.onResize();
                 var pixelScale7: Float = this.get_pixelScale();
                 bitmap6.posChanged = true;
@@ -325,7 +323,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 bitmap8 = new h2d.Bitmap(sub7, flow8);
                 var makeText9: Text;
                 makeText9 = Assets.makeText(var545, 16777215, false, flow8);
-                makeText9.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+                var w9: Float = Std.int(this.get_pixelScale() * 150.0);
+                makeText9.maxWidthWanted = w9;
                 makeText9.onResize();
                 var pixelScale9: Float;
                 pixelScale9 = this.get_pixelScale();
@@ -349,7 +348,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 bitmap9 = new h2d.Bitmap(sub8, flow9);
                 var makeText10: Text;
                 makeText10 = Assets.makeText(var605, 16777215, false, flow9);
-                makeText10.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+                var w10: Float = Std.int(this.get_pixelScale() * 150.0);
+                makeText10.maxWidthWanted = w10;
                 makeText10.onResize();
                 var pixelScale10: Float;
                 pixelScale10 = this.get_pixelScale();
@@ -369,7 +369,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
             flow10.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             var bitmap10: h2d.Bitmap = new h2d.Bitmap(sub9, flow10);
             var makeText11: Text = Assets.makeText(var662, 16777215, false, flow10);
-            makeText11.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+            var w11: Float = Std.int(this.get_pixelScale() * 150.0);
+            makeText11.maxWidthWanted = w11;
             makeText11.onResize();
             var pixelScale11: Float = this.get_pixelScale();
             bitmap10.posChanged = true;
@@ -387,7 +388,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
             flow11.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             var bitmap11: h2d.Bitmap = new h2d.Bitmap(sub10, flow11);
             var makeText12: Text = Assets.makeText(var719, 16777215, false, flow11);
-            makeText12.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+            var w12: Float = Std.int(this.get_pixelScale() * 150.0);
+            makeText12.maxWidthWanted = w12;
             makeText12.onResize();
             var pixelScale12: Float = this.get_pixelScale();
             bitmap11.posChanged = true;
@@ -406,7 +408,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
             flow12.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             var bitmap12: h2d.Bitmap = new h2d.Bitmap(sub11, flow12);
             var makeText13: Text = Assets.makeText(var774, 16777215, false, flow12);
-            makeText13.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+            var w13: Float = Std.int(this.get_pixelScale() * 150.0);
+            makeText13.maxWidthWanted = w13;
             makeText13.onResize();
             var pixelScale13: Float = this.get_pixelScale();
             bitmap12.posChanged = true;
@@ -424,7 +427,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
             flow13.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             var bitmap13: h2d.Bitmap = new h2d.Bitmap(sub12, flow13);
             var makeText14: Text = Assets.makeText(var835, 16777215, false, flow13);
-            makeText14.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
+            var w14: Float = Std.int(this.get_pixelScale() * 150.0);
+            makeText14.maxWidthWanted = w14;
             makeText14.onResize();
             var pixelScale14: Float = this.get_pixelScale();
             bitmap13.posChanged = true;
@@ -437,15 +441,17 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (line != null) {
             var innerWidth: Int = flowDetail.get_innerWidth();
             var var867: Int = Std.int(this.get_pixelScale() * 6.0);
+            var lineScale: Float = innerWidth - var867;
             line.posChanged = true;
-            line.scaleX = innerWidth - var867;
+            line.scaleX = lineScale;
         }
         this.fb.reflow();
         var fb3: FlowBox = this.fb;
         var var877: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var880: Int = var877 - this.fb.get_outerWidth();
+        var fbLeft: Float = var880 >> 1;
         fb3.posChanged = true;
-        fb3.x = var880 >> 1;
+        fb3.x = fbLeft;
         var fb4: FlowBox = this.fb;
         var var891: Float = this.sbr.get_globalSprY() - this.fb.get_outerHeight();
         var sbrHei: Float = this.sbr.hei;
@@ -464,13 +470,11 @@ class ToolTipBossRune extends Pkg_ui_Process {
             
             
 
-            var fbX: Float = this.fb.x;
-            var var927: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            _tween = Tweenie.inlineL357(sbrTw2, function(): Dynamic { return this.fb.x; }, function(_setV: Dynamic) {
+            _tween = sbrTw2.create_(function(): Dynamic { return this.fb.x; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.x = cast(_setV, Float);
-    }, null, fbX + var927 * (cast(add, Bool) ? 1 : -1), 200.0);
+    }, null, this.fb.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (cast(add, Bool) ? 1 : -1), null, 200.0);
         }
     }
 
@@ -548,10 +552,8 @@ class SwitchBossRune extends en.Interactive {
         this.cellsContainer = new h2d.Object<Dynamic>(null);
         this._level.scroller.addChildAt(this.cellsContainer, Const.DP_ROOM_BACK);
         this.cells = ([] : Array<BossCell>);
-        var i: Int = 0;
-        var length2: Int = (cast (Data.difficulty.all)).length;
-        while (i < length2) {
-            i++;
+        var length2: Int = (cast Data.difficulty.all : hl.types.ArrayObj<Dynamic>).length;
+        for (n in 0...length2) {
             var cell: BossCell = new BossCell(this._level);
             var cellRoot: h2d.Layers = cell.root;
             var var76: Float = 0.64 + Math.random() * 0.05999999999999994;
@@ -566,6 +568,8 @@ class SwitchBossRune extends en.Interactive {
         var var83: Null<Int> = 0;
         var var85: Null<Float> = 0.5;
         var var87: Null<Float> = 0.5;
+        var rtSpriteSmooth37: Null<Bool> = null;
+        var rtSpriteParent37: h2d.Object<Dynamic> = null;
         if (var87 == null) {
             var87 = 0.0;
         }
@@ -576,23 +580,23 @@ class SwitchBossRune extends en.Interactive {
             var83 = 0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, "alchemyAlcoveMask", var83);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (rtSpriteParent37 != null) {
+            rtSpriteParent37.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var85, Float);
         pivot2.centerFactorY = cast(var87, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSpriteSmooth37 != null) {
+            hSprite.smooth = rtSpriteSmooth37;
         }
         this.mask = hSprite;
         super.setNormal(this.mask, this._level.norm, 0.76, "MainBackWalls");
         this._level.scroller.addChildAt(this.mask, Const.DP_ROOM_BACK_FX);
         var var41: User = (this._level == null ? null : this._level.game.user);
         var max: Int = var41.br_numActivated();
-        i = 0;
+        var i: Int = 0;
         for (c in this.cells) {
             if (i < max) {
                 var cRoot: h2d.Layers;

@@ -206,104 +206,59 @@ class ChickenGrenade extends en.Grenade {
             var65 = power;
             var var27: Float;
             var var41: Float;
-            if (var65 == null) {
-                var27 = 0.0;
-            } else {
-                var typeof2: Type.ValueType;
-                typeof2 = Type.typeof(var65);
-                switch (typeof2) {
-                    case TInt, TFloat:
-                        var27 = cast(var65, Float);
-                    case TBool:
-                        var27 = (cast(var65, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var35):
-                        if (var35 != hl.types.ArrayBase) {
-                            if (var35 != String) {
-                                var27 = 0.0;
-                            } else {
-                                var var48: String = (var65 == null ? null : Std.string(var65));
-                                var27 = cast(Std.parseInt("0x" + var48.substr(1, 999)), Int);
-                            }
+            var rng: libs.Rand = null;
+        var avg: Bool = false;
+        if (var65 == null) {
+            var27 = 0.0;
+        } else {
+            switch (Type.typeof(var65)) {
+                case TInt, TFloat:
+                    var27 = cast(var65, Float);
+                case TBool:
+                    var27 = (cast(var65, Bool) == true ? 1.0 : 0.0);
+                case TClass(Array):
+                    var values: Array<Float> = var65;
+                    if (values.length == 1) {
+                        if (avg || Cdb.NO_RANDOM) {
+                            var27 = values[0];
                         } else {
-                            var var38: Array<Float>;
-                            var38 = var65;
-                            if (var38.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var var82: Float;
-                                    var82 = var38[0];
-                                    if (null == null) {
-                                        var41 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var var92: Float;
-                                        var92 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var92;
-                                        var41 = 0.9 + ((Std.int(var92) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var var104: Float;
-                                    var104 = var82 * var41;
-                                    var var117: Float = (Type.typeof(var38[0]) == Type.ValueType.TInt ? Std.int((var104 > 0.0 ? var104 + 0.5 : (var104 < 0.0 ? var104 - 0.5 : 0.0))) : var104);
-                                    var27 = var117;
-                                } else {
-                                    var27 = var38[0];
-                                }
+                            var base: Float = values[0];
+                            var rolled: Float = base * ((rng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rng.rand() * 0.20000000000000007) : Float);
+                            var27 = ((Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled) : Float);
+                        }
+                    } else {
+                        if (avg) {
+                            var27 = (values[0] + values[1]) * 0.5;
+                        } else {
+                            if (rng == null) {
+                                var low: Float = values[0];
+                                var high: Float = values[1];
+                                var27 = low + Math.random() * (high - low);
                             } else {
-                                if (false) {
-                                    var41 = var38[1];
-                                    var var129: Float;
-                                    var129 = var38[0] + var41;
-                                    var41 = 0.5;
-                                    var27 = var129 * 0.5;
-                                } else {
-                                    if (null == null) {
-                                        var var133: Float;
-                                        var133 = var38[0];
-                                        var27 = var133 + Math.random() * (var38[1] - var133);
-                                    } else {
-                                        var var148: Float;
-                                        var148 = var38[0];
-                                        var41 = null.seed;
-                                        var41 = null.seed * 16807.0;
-                                        var41 %= 2147483647.0;
-                                        null.seed = var41;
-                                        var27 = var148 + ((Std.int(var41) & 1073741823) : Int) % 10007 / 10007.0 * (var38[1] - var148);
-                                    }
-                                }
+                                var low: Float = values[0];
+                                var27 = low + rng.rand() * (values[1] - low);
                             }
                         }
-                    default:
-                        var27 = 0.0;
-                }
+                    }
+                case TClass(String):
+                    var27 = cast(Std.parseInt("0x" + (var65 == null ? null : Std.string(var65)).substr(1, 999)), Int);
+                default:
+                    var27 = 0.0;
             }
+        }
             var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromHeroItem(parentHero2, parentItem2, var27 * ratio);
-            var eAffects: Array<Dynamic>;
-            eAffects = e.affects;
             if (e.affects[129].length > 0) {
-                var41 = e.countAffect(129);
-                atk.critMul = Math.pow(1.0 + bonus, var41);
+                                atk.critMul = Math.pow(1.0 + bonus, e.countAffect(129));
                 atk.setTag(2, true);
             } else {
                 atk.critMul = 1.0;
             }
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
-                var var197: Int;
-                if (e == null) {
-                    var197 = g.dir;
-                } else {
-                    var gCx: Float;
-                    gCx = g.cx;
-                    var41 = g.xr;
-                    var var200: Float;
-                    var200 = gCx + var41;
-                    var41 = e.cx;
-                    var41 += e.xr;
-                    var41 *= 24.0;
-                    var197 = (var41 < var200 * 24.0 ? -1 : 1);
-                }
+                var var197: Int = (e == null ? g.dir : ((g.cx + g.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
                 e.bump(var197 * 0.07, -0.1, null);
-                var41 = 0.0;
-                e.setAffectS(129, stackTime);
+                e.setAffectS(129, stackTime, 0.0);
             }
         }
         this._level.fx.playAnimOld("FxEgg", (this.cx + this.xr - 0.35) * 24.0, (this.cy + this.yr - 2.4) * 24.0, 1, null, null, null);
