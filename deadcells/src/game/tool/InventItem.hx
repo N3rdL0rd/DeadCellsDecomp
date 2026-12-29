@@ -587,84 +587,60 @@ class InventItem implements hxbit.Serializable {
             switch (niKind) {
                 case Weapon(enumParam180):
                     dataKind = enumParam180;
-                    var11 = enumParam180;
                 case Active(enumParam181):
                     dataKind = enumParam181;
-                    var11 = enumParam181;
                 case Talisman(enumParam182):
                     dataKind = enumParam182;
-                    var11 = enumParam182;
                 case BagItem(enumParam183):
                     dataKind = enumParam183;
-                    var11 = enumParam183;
                 case __D_Passive:
                     dataKind = null;
                 case Consumable(enumParam184):
                     dataKind = enumParam184;
-                    var11 = enumParam184;
                 case PreciousLoot(enumParam185):
                     dataKind = enumParam185;
-                    var11 = enumParam185;
                 case Meta(enumParam186):
                     dataKind = enumParam186;
-                    var11 = enumParam186;
                 case Perk(enumParam187):
                     dataKind = enumParam187;
-                    var11 = enumParam187;
                 case Skin(enumParam188):
                     dataKind = enumParam188;
-                    var11 = enumParam188;
                 case Head(enumParam189):
                     dataKind = enumParam189;
-                    var11 = enumParam189;
                 case Aspect(enumParam190):
                     dataKind = enumParam190;
-                    var11 = enumParam190;
                 case BossRushStatueUnlock(enumParam191):
                     dataKind = enumParam191;
-                    var11 = enumParam191;
             }
         } else {
             var kind2: tool.InventItemKind = this.kind;
             switch (kind2) {
                 case Weapon(enumParam192):
                     dataKind = enumParam192;
-                    var11 = enumParam192;
                 case Active(enumParam193):
                     dataKind = enumParam193;
-                    var11 = enumParam193;
                 case Talisman(enumParam194):
                     dataKind = enumParam194;
-                    var11 = enumParam194;
                 case BagItem(enumParam195):
                     dataKind = enumParam195;
-                    var11 = enumParam195;
                 case __D_Passive:
                     dataKind = null;
                 case Consumable(enumParam196):
                     dataKind = enumParam196;
-                    var11 = enumParam196;
                 case PreciousLoot(enumParam197):
                     dataKind = enumParam197;
-                    var11 = enumParam197;
                 case Meta(enumParam198):
                     dataKind = enumParam198;
-                    var11 = enumParam198;
                 case Perk(enumParam199):
                     dataKind = enumParam199;
-                    var11 = enumParam199;
                 case Skin(enumParam200):
                     dataKind = enumParam200;
-                    var11 = enumParam200;
                 case Head(enumParam201):
                     dataKind = enumParam201;
-                    var11 = enumParam201;
                 case Aspect(enumParam202):
                     dataKind = enumParam202;
-                    var11 = enumParam202;
                 case BossRushStatueUnlock(enumParam203):
                     dataKind = enumParam203;
-                    var11 = enumParam203;
             }
         }
         var i: tool.InventItem = new tool.InventItem(k);
@@ -675,9 +651,7 @@ class InventItem implements hxbit.Serializable {
         i.setItemLevel(this._itemLevel);
         var ammo2: Int = this.ammo;
         var var20: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            var20 = false;
-        } else {
+        if (!(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)) {
             var iKind: tool.InventItemKind = i.kind;
             switch (iKind) {
                 case Weapon(enumParam204):
@@ -708,6 +682,8 @@ class InventItem implements hxbit.Serializable {
                     var11 = enumParam215;
             }
             var20 = var11 != null;
+        } else {
+            var20 = false;
         }
         var var19: String;
         var var26: Bool;
@@ -767,15 +743,7 @@ class InventItem implements hxbit.Serializable {
         if (var26) {
             var maxAmmo: Int = i.getMaxAmmo();
             var var30: Int;
-            if (ammo2 < 0) {
-                var30 = 0;
-            } else {
-                if (maxAmmo < ammo2) {
-                    var30 = maxAmmo;
-                } else {
-                    var30 = ammo2;
-                }
-            }
+            var30 = (ammo2 < 0 ? 0 : (maxAmmo < ammo2 ? maxAmmo : ammo2));
             var29 = var30;
         } else {
             var29 = ammo2;

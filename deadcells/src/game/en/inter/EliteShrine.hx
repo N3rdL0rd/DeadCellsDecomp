@@ -172,35 +172,7 @@ class EliteShrine extends en.Interactive {
         
         
         this.used = true;
-        if (this._level.game.isScoring()) {
-            if (this._level == null) {
-                var7 = null;
-            } else {
-                if (this._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = this._level.map;
-                }
-                var7 = var8.getRoomAt(this.cx, this.cy);
-            }
-            if (var7.rType != "Boss") {
-                var audioRecv1 = Audio.ME;
-                var loader1: hxd.res.Loader = hxd.Res.get_loader();
-                popJingle = audioRecv1.playJingle((cast loader1.loadCache("sfx/gpfeedback/jingle_elite_pop.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 0.25, 1.0);
-                r = this._level.lDisp.lmap.getRoomAt(this.cx, this.cy);
-                var66 = r.rType;
-                overrideMusic = switch (var66) {
-                    case "MetaBreakableGroundKey": true;
-                    case "MetaLadderKey": true;
-                    case "MetaTeleportKey": true;
-                    case "MetaWallJumpKey": true;
-                    default: false;
-                }
-                if (overrideMusic) {
-                    Audio.ME.overrideMusic(tool.MusicManager.get("dc_eliteloops", null), null, popJingle.duration);
-                }
-            }
-        } else {
+        if (!this._level.game.isScoring() || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType != "Boss") {
             var audioRecv = Audio.ME;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             popJingle = audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/jingle_elite_pop.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 0.25, 1.0);
@@ -214,7 +186,7 @@ class EliteShrine extends en.Interactive {
                 default: false;
             }
             if (overrideMusic) {
-                Audio.ME.overrideMusic(tool.MusicManager.get("dc_eliteloops", null), null, popJingle.duration);
+        Audio.ME.overrideMusic(tool.MusicManager.get("dc_eliteloops", null), null, popJingle.duration);
             }
         }
         this._level.fx.eliteShrineSpawn((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 13132599, 1.6);
@@ -244,7 +216,7 @@ class EliteShrine extends en.Interactive {
             this.glowAdd = null;
         }
     };
-        _tween.onUpdate = () -> this.glowAdd.alpha = this.sprAdd.alpha * 0.5;
+        _tween.onUpdate = function(): Void { this.glowAdd.alpha = this.sprAdd.alpha * 0.5; };
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {

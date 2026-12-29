@@ -316,74 +316,15 @@ class Minimoth extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var20: Float;
         if (this.cd.fastCheck.exists(595591168)) {
             var var21: Bool;
-            if (this._level != null) {
-                var var7: LevelMap;
-                if (this._level == null) {
-                    var7 = null;
-                } else {
-                    var7 = this._level.map;
-                }
-                if (var7 != null) {
-                    var var47: LevelMap;
-                    if (this._level == null) {
-                        var47 = null;
-                    } else {
-                        var47 = this._level.map;
-                    }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var50: Int;
-                    var50 = this.cy + 1;
-                    var var73: LevelMap;
-                    var var75: Int;
-                    var var76: Int;
-                    if (var47.hasColl(cx2, var50)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var11: LevelMap;
-                        if (this._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var21 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var73 = null;
-                                } else {
-                                    var73 = this._level.map;
-                                }
-                                var75 = this.cx;
-                                var76 = this.cy;
-                                var21 = var75 >= 0 && var75 < var73.wid && var76 >= 0 && var76 < var73.hei && var73.collisions[var75 + var76 * var73.wid] & 512 != 0;
-                            } else {
-                                var21 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var73 = null;
-                            } else {
-                                var73 = this._level.map;
-                            }
-                            var75 = this.cx;
-                            var76 = this.cy;
-                            var21 = var75 >= 0 && var75 < var73.wid && var76 >= 0 && var76 < var73.hei && var73.collisions[var75 + var76 * var73.wid] & 512 != 0;
-                        } else {
-                            var21 = false;
-                        }
-                    }
-                } else {
-                    var21 = false;
-                }
+            if ((this._level != null) && (((this._level == null ? null : this._level.map)) != null)) {
+                var21 = ((this._level == null ? null : this._level.map)).hasColl(this.cx, (this.cy + 1)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+                    var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var slopeX: Int = this.cx;
+                    var slopeY: Int = this.cy;
+                    slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+                });
             } else {
                 var21 = false;
             }
@@ -392,41 +333,16 @@ class Minimoth extends en.Mob {
             }
             var var146: Bool;
             if (super.get_pf() != null) {
-                var pf: Platform;
-                pf = super.get_pf();
+                var pf: Platform = super.get_pf();
                 if (this.dir == -1) {
-                    var lMap2: LevelMap;
-                    lMap2 = pf.lMap;
-                    var var104: Int;
-                    var104 = pf.left - 1;
-                    var walkY2: Int;
-                    walkY2 = pf.walkY;
-                    if (!(lMap2.hasColl(var104, walkY2))) {
-                        var lMap3: LevelMap;
-                        lMap3 = pf.lMap;
-                        var var126: Int;
-                        var126 = pf.left - 1;
-                        var var129: Int;
-                        var129 = pf.walkY + 1;
-                        var146 = !(lMap3.hasColl(var126, var129));
+                    if (!(pf.lMap.hasColl((pf.left - 1), pf.walkY))) {
+                        var146 = !(pf.lMap.hasColl((pf.left - 1), (pf.walkY + 1)));
                     } else {
                         var146 = false;
                     }
                 } else {
-                    var lMap4: LevelMap;
-                    lMap4 = pf.lMap;
-                    var var154: Int;
-                    var154 = pf.left + pf.wid - 1 + 1;
-                    var walkY3: Int;
-                    walkY3 = pf.walkY;
-                    if (!(lMap4.hasColl(var154, walkY3))) {
-                        var lMap5: LevelMap;
-                        lMap5 = pf.lMap;
-                        var var180: Int;
-                        var180 = pf.left + pf.wid - 1 + 1;
-                        var var183: Int;
-                        var183 = pf.walkY + 1;
-                        var146 = !(lMap5.hasColl(var180, var183));
+                    if (!(pf.lMap.hasColl((pf.left + pf.wid - 1 + 1), pf.walkY))) {
+                        var146 = !(pf.lMap.hasColl((pf.left + pf.wid - 1 + 1), (pf.walkY + 1)));
                     } else {
                         var146 = false;
                     }
@@ -436,23 +352,20 @@ class Minimoth extends en.Mob {
             }
             var var30: Bool;
             if (var146) {
-                var dir2: Int;
-                dir2 = this.dir;
                 var var203: Float;
+                var dir0: Int = this.dir;
                 if (super.get_pf() == null) {
                     var203 = 0.0;
                 } else {
-                    var20 = this.cx + this.xr;
+                    var var20: Float = this.cx + this.xr;
                     var var208: Int;
-                    if (dir2 == -1) {
+                    if (dir0 == -1) {
                         var208 = super.get_pf().left;
                     } else {
-                        var pf2: Platform;
-                        pf2 = super.get_pf();
+                        var pf2: Platform = super.get_pf();
                         var208 = pf2.left + pf2.wid - 1 + 1;
                     }
-                    var var216: Float;
-                    var216 = var20 - var208;
+                    var var216: Float = var20 - var208;
                     var203 = (var216 < 0.0 ? -var216 : var216);
                 }
                 var30 = var203 <= 2.0;
@@ -465,85 +378,27 @@ class Minimoth extends en.Mob {
             return;
         }
         var var283: Bool;
-        if (this._level != null) {
-            var var221: LevelMap;
-            if (this._level == null) {
-                var221 = null;
-            } else {
-                var221 = this._level.map;
-            }
-            if (var221 != null) {
-                var var224: LevelMap;
-                if (this._level == null) {
-                    var224 = null;
-                } else {
-                    var224 = this._level.map;
-                }
-                var cx3: Int;
-                cx3 = this.cx;
-                var var229: Int;
-                var229 = this.cy + 1;
-                var var263: LevelMap;
-                var var265: Int;
-                var var266: Int;
-                if (var224.hasColl(cx3, var229)) {
-                    var yr3: Float;
-                    yr3 = this.yr;
-                    var var249: LevelMap;
-                    if (this._level == null) {
-                        var249 = null;
-                    } else {
-                        var249 = this._level.map;
-                    }
-                    var20 = var249.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr3 >= var20 && this.dy == 0.0) {
-                        var283 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var263 = null;
-                            } else {
-                                var263 = this._level.map;
-                            }
-                            var265 = this.cx;
-                            var266 = this.cy;
-                            var283 = var265 >= 0 && var265 < var263.wid && var266 >= 0 && var266 < var263.hei && var263.collisions[var265 + var266 * var263.wid] & 512 != 0;
-                        } else {
-                            var283 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var263 = null;
-                        } else {
-                            var263 = this._level.map;
-                        }
-                        var265 = this.cx;
-                        var266 = this.cy;
-                        var283 = var265 >= 0 && var265 < var263.wid && var266 >= 0 && var266 < var263.hei && var263.collisions[var265 + var266 * var263.wid] & 512 != 0;
-                    } else {
-                        var283 = false;
-                    }
-                }
-            } else {
-                var283 = false;
-            }
+        if ((this._level != null) && (((this._level == null ? null : this._level.map)) != null)) {
+            var var263: LevelMap;
+            var var265: Int;
+            var var266: Int;
+            var283 = ((this._level == null ? null : this._level.map)).hasColl(this.cx, (this.cy + 1)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
+                var slopeMap: LevelMap = (this._level == null ? null : this._level.map);
+                var slopeX: Int = this.cx;
+                var slopeY: Int = this.cy;
+                slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
+            });
         } else {
             var283 = false;
         }
-        if (var283 && super.get_pf() != null) {
+        if (!var283 || super.get_pf() == null) return;
+        {
             if (this.aTarget == null) {
                 super.behaviour_platformPatrol();
                 return;
             }
             var aTarget3: Entity = this.aTarget;
-            var dirTo: Int;
-            if (aTarget3 == null) {
-                dirTo = this.dir;
-            } else {
-                dirTo = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var dirTo: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
             var aTarget2: Entity = this.aTarget;
             var distTo: Float;
             if (aTarget2 == null) {
@@ -553,10 +408,9 @@ class Minimoth extends en.Mob {
                 if (aTarget2 == null) {
                     var300 = 99999.0;
                 } else {
-                    var var307: Float;
-                    var307 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
-                    var var320: Float;
-                    var320 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
+                    var roundtripScale:Float = 0.020833333333333332;
+                    var var307: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                    var var320: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget2.cy + aTarget2.yr - roundtripScale * aTarget2.hei);
                     var300 = var307 * var307 + var320 * var320;
                 }
                 distTo = Math.sqrt(var300);
@@ -568,25 +422,22 @@ class Minimoth extends en.Mob {
                     if (super.get_pf() == null) {
                         dirToEnd = 0.0;
                     } else {
-                        var var337: Float;
-                        var337 = this.cx + this.xr;
+                        var posX1: Float = this.cx + this.xr;
                         var var341: Int;
                         if (-dirTo == -1) {
                             var341 = super.get_pf().left;
                         } else {
-                            var pf3: Platform;
-                            pf3 = super.get_pf();
+                            var pf3: Platform = super.get_pf();
                             var341 = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var var350: Float;
-                        var350 = var337 - var341;
+                        var var350: Float = posX1 - var341;
                         dirToEnd = (var350 < 0.0 ? -var350 : var350);
                     }
-                    if (!(0.0 < this.roll.coolDownF) && dirToEnd > 2.0) {
+                    if (!(this.roll.coolDownF > 0.0) && dirToEnd > 2.0) {
                         this.move.stop();
                         super.queueAttack(this.roll, false, null);
                     } else {
-                        if (!(0.0 < this.wave.coolDownF)) {
+                        if (!(this.wave.coolDownF > 0.0)) {
                             super.queueAttack(this.wave, false, null);
                         }
                     }
@@ -605,37 +456,22 @@ class Minimoth extends en.Mob {
                     if (super.get_pf() == null) {
                         var383 = 0.0;
                     } else {
-                        var var387: Float;
-                        var387 = this.cx + this.xr;
+                        var posX2: Float = this.cx + this.xr;
                         var var390: Int;
                         if (dirTo == -1) {
                             var390 = super.get_pf().left;
                         } else {
-                            var pf4: Platform;
-                            pf4 = super.get_pf();
+                            var pf4: Platform = super.get_pf();
                             var390 = pf4.left + pf4.wid - 1 + 1;
                         }
-                        var var399: Float;
-                        var399 = var387 - var390;
+                        var var399: Float = posX2 - var390;
                         var383 = (var399 < 0.0 ? -var399 : var399);
                     }
                     if (var383 <= 1.0) {
                         super.lookAtDelayed(this.aTarget);
                         super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                     } else {
-                        var move2: tool.AutoMove;
-                        move2 = this.move;
-                        var pf5: Platform;
-                        pf5 = super.get_pf();
-                        var var415: Int;
-                        if (dirTo == -1) {
-                            var415 = pf5.left;
-                        } else {
-                            var415 = pf5.left + pf5.wid - 1;
-                        }
-                        var pf6: Platform;
-                        pf6 = super.get_pf();
-                        move2.goto(var415, pf6.walkY);
+                        this.move.goto(({ var pf5: Platform = super.get_pf(); dirTo == -1 ? pf5.left : pf5.left + pf5.wid - 1; }), super.get_pf().walkY);
                     }
                 }
             }

@@ -635,14 +635,8 @@ class Skill extends h2d.Layers {
 
     public function setBgColors(i: tool.InventItem, isInit: Bool = true): Void {
         var var25: String;
-        var byId2: haxe.ds.StringMap<Dynamic>;
         var var78: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var tier12: String;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var byId3: haxe.ds.StringMap<Dynamic>;
         var var101: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var tier22: String;
         var var29: Bool;
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
@@ -659,9 +653,6 @@ class Skill extends h2d.Layers {
         var lib5: SpriteLib;
         var var222: LibGroup;
         var var225: FrameData;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind: tool.InventItemKind;
-        var iconFg3: HSprite;
         var pivot4: SpritePivot;
         var lib6: SpriteLib;
         var groupName5: String;
@@ -670,18 +661,13 @@ class Skill extends h2d.Layers {
         var groupName6: String;
         var var350: LibGroup;
         var var353: FrameData;
-        var iconBg3: HSprite;
         var pivot5: SpritePivot;
-        var var423: String;
         var lib8: SpriteLib;
         var groupName7: String;
         var var430: LibGroup;
         var lib9: SpriteLib;
         var var434: LibGroup;
         var var437: FrameData;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind2: tool.InventItemKind;
-        var iconBg4: HSprite;
         var pivot6: SpritePivot;
         var lib10: SpriteLib;
         var groupName8: String;
@@ -690,7 +676,6 @@ class Skill extends h2d.Layers {
         var groupName9: String;
         var var564: LibGroup;
         var var567: FrameData;
-        var iconBg5: HSprite;
         var pivot7: SpritePivot;
         var lib12: SpriteLib;
         var groupName10: String;
@@ -699,8 +684,6 @@ class Skill extends h2d.Layers {
         var groupName11: String;
         var var691: LibGroup;
         var var694: FrameData;
-        var iconBg6: HSprite;
-        var var752: String;
         var pivot8: SpritePivot;
         var lib14: SpriteLib;
         var groupName12: String;
@@ -709,20 +692,17 @@ class Skill extends h2d.Layers {
         var groupName13: String;
         var var789: LibGroup;
         var var792: FrameData;
-        var var850: String;
         var newActiveTiers: Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }> = ([] : Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }>);
-        for (t in (cast (cast (Data.tier.all)) : Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }>)) {
+        var rtIterator8916Rows = (cast (cast (Data.tier.all)) : Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }>);
+        var rtIterator8916Index: Int = 0;
+        while (rtIterator8916Index < rtIterator8916Rows.length) {
+            var t = rtIterator8916Rows[rtIterator8916Index++];
             if (pr.Game.ME == null) {
-                var ii2: tool.InventItem;
-                ii2 = this.ii;
-                var tId: String;
-                tId = t.id;
+                var ii2: tool.InventItem = this.ii;
+                var tId: String = t.id;
                 if (ii2._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var kind2: tool.InventItemKind;
-                    kind2 = ii2.kind;
-                    switch (kind2) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    switch (ii2.kind) {
                         case Weapon(enumParam910):
                             var25 = enumParam910;
                         case Active(enumParam911):
@@ -750,17 +730,13 @@ class Skill extends h2d.Layers {
                         case BossRushStatueUnlock(enumParam921):
                             var25 = enumParam921;
                     }
-                    byId2 = dataItem.byId;
                     ii2._itemData = dataItem.byId.get(var25);
                 }
-                var78 = (cast ii2._itemData);
-                tier12 = ii2._itemData.tier1;
                 var25 = tId;
-                if (tier12 != tId) {
+                if (ii2._itemData.tier1 != tId) {
                     if (ii2._itemData == null) {
-                        dataItem2 = Data.item;
-                        kind3 = ii2.kind;
-                        switch (kind3) {
+                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        switch (ii2.kind) {
                             case Weapon(enumParam922):
                                 var25 = enumParam922;
                             case Active(enumParam923):
@@ -788,36 +764,30 @@ class Skill extends h2d.Layers {
                             case BossRushStatueUnlock(enumParam933):
                                 var25 = enumParam933;
                         }
-                        byId3 = dataItem2.byId;
                         ii2._itemData = dataItem2.byId.get(var25);
                     }
-                    var101 = (cast ii2._itemData);
-                    tier22 = ii2._itemData.tier2;
                     var25 = tId;
-                    var29 = tier22 == tId;
+                    var29 = ii2._itemData.tier2 == tId;
                 } else {
                     var29 = true;
                 }
             } else {
                 var29 = false;
             }
-            if (!var29 && (pr.Game.ME == null || !this.ii.isAffectedByTier(pr.Game.ME.hero, t.id))) {
-                continue;
+            if (var29 || pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, t.id)) {
+                newActiveTiers.push(t);
             }
-            newActiveTiers.push(t);
         }
         this.iconFg.set_visible(false);
         if (i.hasAffix("Legendary")) {
             this.iconFg.set_visible(this.mainBg != null);
-            var iconFg2: HSprite = this.iconFg;
-                        iconFg2.set(null, "skillSlotLegendary");
+                        this.iconFg.set(null, "skillSlotLegendary");
             var iconBg2: HSprite = this.iconBg;
-                        var var211: String = iconBg2.groupName;
+                        var var211: String;
             iconBg2.set(null, "skillSlotFull");
             if (i._itemData == null) {
-                dataItem3 = Data.item;
-                iKind = i.kind;
-                switch (iKind) {
+                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                switch (i.kind) {
                     case Weapon(enumParam934):
                         var211 = enumParam934;
                     case Active(enumParam935):
@@ -847,23 +817,21 @@ class Skill extends h2d.Layers {
                 }
                 i._itemData = dataItem3.byId.get(var211);
             }
-            if (i._itemData.group != 7 && newActiveTiers.length != 0) {
-                this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id), 16046925);
-            } else {
+            if (i._itemData.group == 7 || newActiveTiers.length == 0) {
                 this.setIconBgColors(16046925, null);
+            } else {
+                this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id), 16046925);
             }
         } else {
             if (i.hasAffix("Colorless")) {
                 this.iconFg.set_visible(this.mainBg != null);
-                iconFg3 = this.iconFg;
-                                iconFg3.set(null, "skillSlotColorless");
-                iconBg3 = this.iconBg;
-                                var423 = iconBg3.groupName;
+                                this.iconFg.set(null, "skillSlotColorless");
+                var iconBg3: HSprite = this.iconBg;
+                                var var423: String;
                 iconBg3.set(null, "skillSlotFull");
                 if (i._itemData == null) {
-                    dataItem4 = Data.item;
-                    iKind2 = i.kind;
-                    switch (iKind2) {
+                    var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    switch (i.kind) {
                         case Weapon(enumParam946):
                             var423 = enumParam946;
                         case Active(enumParam947):
@@ -893,15 +861,14 @@ class Skill extends h2d.Layers {
                     }
                     i._itemData = dataItem4.byId.get(var423);
                 }
-                if (i._itemData.group != 7 && newActiveTiers.length != 0) {
-                    this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id), 11714781);
-                } else {
+                if (i._itemData.group == 7 || newActiveTiers.length == 0) {
                     this.setIconBgColors(11714781, null);
+                } else {
+                    this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id), 11714781);
                 }
             } else {
                 if (this.availableTiers.length == 1) {
-                    iconBg4 = this.iconBg;
-                                        iconBg4.set(null, "skillSlotFull");
+                                        this.iconBg.set(null, "skillSlotFull");
                     this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id), null);
                 } else {
                     if (this.availableTiers.length >= 2) {
@@ -911,17 +878,13 @@ class Skill extends h2d.Layers {
                         }
                         if (isInit) {
                             if (newActiveTiers.length == 2) {
-                                iconBg5 = this.iconBg;
-                                                                iconBg5.set(null, "skillSlotBi");
+                                                                this.iconBg.set(null, "skillSlotBi");
                             } else {
-                                iconBg6 = this.iconBg;
-                                var752 = (this.activeTiers[0] == this.availableTiers[0] ? "skillSlotBot" : "skillSlotTop");
-                                                                iconBg6.set(null, var752);
+                                                                this.iconBg.set(null, ((this.activeTiers[0] == this.availableTiers[0] ? "skillSlotBot" : "skillSlotTop")));
                             }
                         } else {
                             if (this.activeTiers.length == 2) {
-                                var850 = (newActiveTiers[0] == this.availableTiers[0] ? "skillSlotAnimeBot" : "skillSlotAnimeTop");
-                                this.iconBg.get_anim().play(var850, null, null);
+                                this.iconBg.get_anim().play(((newActiveTiers[0] == this.availableTiers[0] ? "skillSlotAnimeBot" : "skillSlotAnimeTop")), null, null);
                             } else {
                                 if (this.activeTiers[0] == this.availableTiers[0]) {
                                     if (newActiveTiers.length == 2) {

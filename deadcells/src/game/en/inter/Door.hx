@@ -2010,10 +2010,10 @@ class Door extends en.Interactive {
         super.postUpdate();
         var hinge2: HSprite = this.hinge;
         hinge2.posChanged = true;
-        hinge2.x = (this.cx + this.xr) * 24.0;
+        hinge2.x = ((this.cx + this.xr) * 24.0);
         var hinge3: HSprite = this.hinge;
         hinge3.posChanged = true;
-        hinge3.y = (this.cy + this.yr) * 24.0;
+        hinge3.y = ((this.cy + this.yr) * 24.0);
         var spr2: HSprite = this.spr;
         var var69: Float = spr2.x - Std.int(this.dir * this.sideWid * 0.5);
         spr2.posChanged = true;
@@ -2037,11 +2037,13 @@ class Door extends en.Interactive {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var21 = new h2d.col.IPoint();
-            if (!face2.pivot.isUndefined && !face2.pivot.usingFactor) {
+            var owner1505 = face2.pivot;
+            if (!owner1505.isUndefined && !owner1505.usingFactor) {
                 var21.x = -Std.int(face2.pivot.coordX + realX2);
                 var21.y = -Std.int(face2.pivot.coordY + realY2);
             } else {
-                if (!face2.pivot.isUndefined && face2.pivot.usingFactor) {
+                var pv1 = face2.pivot;
+                if (!pv1.isUndefined && pv1.usingFactor) {
                     var21.x = -Std.int(realWid2 * face2.pivot.centerFactorX + realX2);
                     var21.y = -Std.int(realHei2 * face2.pivot.centerFactorY + realY2);
                 }
@@ -2050,11 +2052,13 @@ class Door extends en.Interactive {
             var rawTileWidth: Float = face2.rawTile.width;
             var rawTileHeight: Float = face2.rawTile.height;
             var21 = new h2d.col.IPoint();
-            if (!face2.pivot.isUndefined && !face2.pivot.usingFactor) {
+            var pv2 = face2.pivot;
+            if (!pv2.isUndefined && !pv2.usingFactor) {
                 var21.x = -Std.int(face2.pivot.coordX);
                 var21.y = -Std.int(face2.pivot.coordY);
             } else {
-                if (!face2.pivot.isUndefined && face2.pivot.usingFactor) {
+                var pv3 = face2.pivot;
+                if (!pv3.isUndefined && pv3.usingFactor) {
                     var21.x = -Std.int(rawTileWidth * face2.pivot.centerFactorX);
                     var21.y = -Std.int(rawTileHeight * face2.pivot.centerFactorY);
                 }
@@ -2077,11 +2081,13 @@ class Door extends en.Interactive {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var184 = new h2d.col.IPoint();
-            if (!side3.pivot.isUndefined && !side3.pivot.usingFactor) {
+            var owner3570 = side3.pivot;
+            if (!owner3570.isUndefined && !owner3570.usingFactor) {
                 var184.x = -Std.int(side3.pivot.coordX + realX3);
                 var184.y = -Std.int(side3.pivot.coordY + realY3);
             } else {
-                if (!side3.pivot.isUndefined && side3.pivot.usingFactor) {
+                var pv4 = side3.pivot;
+                if (!pv4.isUndefined && pv4.usingFactor) {
                     var184.x = -Std.int(realWid3 * side3.pivot.centerFactorX + realX3);
                     var184.y = -Std.int(realHei3 * side3.pivot.centerFactorY + realY3);
                 }
@@ -2090,11 +2096,13 @@ class Door extends en.Interactive {
             var rawTileWidth2: Float = side3.rawTile.width;
             var rawTileHeight2: Float = side3.rawTile.height;
             var184 = new h2d.col.IPoint();
-            if (!side3.pivot.isUndefined && !side3.pivot.usingFactor) {
+            var pv5 = side3.pivot;
+            if (!pv5.isUndefined && !pv5.usingFactor) {
                 var184.x = -Std.int(side3.pivot.coordX);
                 var184.y = -Std.int(side3.pivot.coordY);
             } else {
-                if (!side3.pivot.isUndefined && side3.pivot.usingFactor) {
+                var pv6 = side3.pivot;
+                if (!pv6.isUndefined && pv6.usingFactor) {
                     var184.x = -Std.int(rawTileWidth2 * side3.pivot.centerFactorX);
                     var184.y = -Std.int(rawTileHeight2 * side3.pivot.centerFactorY);
                 }
@@ -2126,11 +2134,13 @@ class Door extends en.Interactive {
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
             var290 = new h2d.col.IPoint();
-            if (!face7.pivot.isUndefined && !face7.pivot.usingFactor) {
+            var owner5986 = face7.pivot;
+            if (!owner5986.isUndefined && !owner5986.usingFactor) {
                 var290.x = -Std.int(face7.pivot.coordX + realX4);
                 var290.y = -Std.int(face7.pivot.coordY + realY4);
             } else {
-                if (!face7.pivot.isUndefined && face7.pivot.usingFactor) {
+                var pv7 = face7.pivot;
+                if (!pv7.isUndefined && pv7.usingFactor) {
                     var290.x = -Std.int(realWid4 * face7.pivot.centerFactorX + realX4);
                     var290.y = -Std.int(realHei4 * face7.pivot.centerFactorY + realY4);
                 }
@@ -2139,11 +2149,13 @@ class Door extends en.Interactive {
             var rawTileWidth3: Float = face7.rawTile.width;
             var rawTileHeight3: Float = face7.rawTile.height;
             var290 = new h2d.col.IPoint();
-            if (!face7.pivot.isUndefined && !face7.pivot.usingFactor) {
+            var pv8 = face7.pivot;
+            if (!pv8.isUndefined && !pv8.usingFactor) {
                 var290.x = -Std.int(face7.pivot.coordX);
                 var290.y = -Std.int(face7.pivot.coordY);
             } else {
-                if (!face7.pivot.isUndefined && face7.pivot.usingFactor) {
+                var pv9 = face7.pivot;
+                if (!pv9.isUndefined && pv9.usingFactor) {
                     var290.x = -Std.int(rawTileWidth3 * face7.pivot.centerFactorX);
                     var290.y = -Std.int(rawTileHeight3 * face7.pivot.centerFactorY);
                 }
@@ -2167,18 +2179,10 @@ class Door extends en.Interactive {
             var var393: Float = (this.fxOpenFactor < r ? this.dir * (1.0 - this.fxOpenFactor) : this.dir * (1.0 - (this.fxOpenFactor - r) / (1.0 - r)));
             side7.scaleX = var393;
             if (this.fxOpenFactor >= r && this.side.groupName != this.openSideId) {
-                var side8: HSprite;
-                side8 = this.side;
-                var openSideId2: String;
-                openSideId2 = this.openSideId;
-                                side8.set(null, openSideId2, 0);
+                                this.side.set(null, this.openSideId);
             }
             if (this.fxOpenFactor < r && this.side.groupName != this.closedSideId) {
-                var side9: HSprite;
-                side9 = this.side;
-                var closedSideId2: String;
-                closedSideId2 = this.closedSideId;
-                                side9.set(null, closedSideId2, 0);
+                                this.side.set(null, this.closedSideId);
             }
         }
         var gradient2: HSprite = this.gradient;
@@ -2198,11 +2202,13 @@ class Door extends en.Interactive {
             var realWid5: Float = frameData5.realWid;
             var realHei5: Float = frameData5.realHei;
             var581 = new h2d.col.IPoint();
-            if (!face8.pivot.isUndefined && !face8.pivot.usingFactor) {
+            var owner9554 = face8.pivot;
+            if (!owner9554.isUndefined && !owner9554.usingFactor) {
                 var581.x = -Std.int(face8.pivot.coordX + realX5);
                 var581.y = -Std.int(face8.pivot.coordY + realY5);
             } else {
-                if (!face8.pivot.isUndefined && face8.pivot.usingFactor) {
+                var pv10 = face8.pivot;
+                if (!pv10.isUndefined && pv10.usingFactor) {
                     var581.x = -Std.int(realWid5 * face8.pivot.centerFactorX + realX5);
                     var581.y = -Std.int(realHei5 * face8.pivot.centerFactorY + realY5);
                 }
@@ -2211,11 +2217,13 @@ class Door extends en.Interactive {
             var rawTileWidth4: Float = face8.rawTile.width;
             var rawTileHeight4: Float = face8.rawTile.height;
             var581 = new h2d.col.IPoint();
-            if (!face8.pivot.isUndefined && !face8.pivot.usingFactor) {
+            var pv11 = face8.pivot;
+            if (!pv11.isUndefined && !pv11.usingFactor) {
                 var581.x = -Std.int(face8.pivot.coordX);
                 var581.y = -Std.int(face8.pivot.coordY);
             } else {
-                if (!face8.pivot.isUndefined && face8.pivot.usingFactor) {
+                var pv12 = face8.pivot;
+                if (!pv12.isUndefined && pv12.usingFactor) {
                     var581.x = -Std.int(rawTileWidth4 * face8.pivot.centerFactorX);
                     var581.y = -Std.int(rawTileHeight4 * face8.pivot.centerFactorY);
                 }
@@ -2235,11 +2243,13 @@ class Door extends en.Interactive {
             var realWid6: Float = frameData6.realWid;
             var realHei6: Float = frameData6.realHei;
             var672 = new h2d.col.IPoint();
-            if (!gradient4.pivot.isUndefined && !gradient4.pivot.usingFactor) {
+            var owner11577 = gradient4.pivot;
+            if (!owner11577.isUndefined && !owner11577.usingFactor) {
                 var672.x = -Std.int(gradient4.pivot.coordX + realX6);
                 var672.y = -Std.int(gradient4.pivot.coordY + realY6);
             } else {
-                if (!gradient4.pivot.isUndefined && gradient4.pivot.usingFactor) {
+                var pv13 = gradient4.pivot;
+                if (!pv13.isUndefined && pv13.usingFactor) {
                     var672.x = -Std.int(realWid6 * gradient4.pivot.centerFactorX + realX6);
                     var672.y = -Std.int(realHei6 * gradient4.pivot.centerFactorY + realY6);
                 }
@@ -2248,11 +2258,13 @@ class Door extends en.Interactive {
             var rawTileWidth5: Float = gradient4.rawTile.width;
             var rawTileHeight5: Float = gradient4.rawTile.height;
             var672 = new h2d.col.IPoint();
-            if (!gradient4.pivot.isUndefined && !gradient4.pivot.usingFactor) {
+            var pv14 = gradient4.pivot;
+            if (!pv14.isUndefined && !pv14.usingFactor) {
                 var672.x = -Std.int(gradient4.pivot.coordX);
                 var672.y = -Std.int(gradient4.pivot.coordY);
             } else {
-                if (!gradient4.pivot.isUndefined && gradient4.pivot.usingFactor) {
+                var pv15 = gradient4.pivot;
+                if (!pv15.isUndefined && pv15.usingFactor) {
                     var672.x = -Std.int(rawTileWidth5 * gradient4.pivot.centerFactorX);
                     var672.y = -Std.int(rawTileHeight5 * gradient4.pivot.centerFactorY);
                 }
@@ -2274,11 +2286,13 @@ class Door extends en.Interactive {
             var realWid7: Float = frameData7.realWid;
             var realHei7: Float = frameData7.realHei;
             var763 = new h2d.col.IPoint();
-            if (!face9.pivot.isUndefined && !face9.pivot.usingFactor) {
+            var owner13721 = face9.pivot;
+            if (!owner13721.isUndefined && !owner13721.usingFactor) {
                 var763.x = -Std.int(face9.pivot.coordX + realX7);
                 var763.y = -Std.int(face9.pivot.coordY + realY7);
             } else {
-                if (!face9.pivot.isUndefined && face9.pivot.usingFactor) {
+                var pv16 = face9.pivot;
+                if (!pv16.isUndefined && pv16.usingFactor) {
                     var763.x = -Std.int(realWid7 * face9.pivot.centerFactorX + realX7);
                     var763.y = -Std.int(realHei7 * face9.pivot.centerFactorY + realY7);
                 }
@@ -2287,11 +2301,13 @@ class Door extends en.Interactive {
             var rawTileWidth6: Float = face9.rawTile.width;
             var rawTileHeight6: Float = face9.rawTile.height;
             var763 = new h2d.col.IPoint();
-            if (!face9.pivot.isUndefined && !face9.pivot.usingFactor) {
+            var pv17 = face9.pivot;
+            if (!pv17.isUndefined && !pv17.usingFactor) {
                 var763.x = -Std.int(face9.pivot.coordX);
                 var763.y = -Std.int(face9.pivot.coordY);
             } else {
-                if (!face9.pivot.isUndefined && face9.pivot.usingFactor) {
+                var pv18 = face9.pivot;
+                if (!pv18.isUndefined && pv18.usingFactor) {
                     var763.x = -Std.int(rawTileWidth6 * face9.pivot.centerFactorX);
                     var763.y = -Std.int(rawTileHeight6 * face9.pivot.centerFactorY);
                 }
@@ -2311,11 +2327,13 @@ class Door extends en.Interactive {
             var realWid8: Float = frameData8.realWid;
             var realHei8: Float = frameData8.realHei;
             var854 = new h2d.col.IPoint();
-            if (!gradient6.pivot.isUndefined && !gradient6.pivot.usingFactor) {
+            var owner15748 = gradient6.pivot;
+            if (!owner15748.isUndefined && !owner15748.usingFactor) {
                 var854.x = -Std.int(gradient6.pivot.coordX + realX8);
                 var854.y = -Std.int(gradient6.pivot.coordY + realY8);
             } else {
-                if (!gradient6.pivot.isUndefined && gradient6.pivot.usingFactor) {
+                var pv19 = gradient6.pivot;
+                if (!pv19.isUndefined && pv19.usingFactor) {
                     var854.x = -Std.int(realWid8 * gradient6.pivot.centerFactorX + realX8);
                     var854.y = -Std.int(realHei8 * gradient6.pivot.centerFactorY + realY8);
                 }
@@ -2324,11 +2342,13 @@ class Door extends en.Interactive {
             var rawTileWidth7: Float = gradient6.rawTile.width;
             var rawTileHeight7: Float = gradient6.rawTile.height;
             var854 = new h2d.col.IPoint();
-            if (!gradient6.pivot.isUndefined && !gradient6.pivot.usingFactor) {
+            var pv20 = gradient6.pivot;
+            if (!pv20.isUndefined && !pv20.usingFactor) {
                 var854.x = -Std.int(gradient6.pivot.coordX);
                 var854.y = -Std.int(gradient6.pivot.coordY);
             } else {
-                if (!gradient6.pivot.isUndefined && gradient6.pivot.usingFactor) {
+                var pv21 = gradient6.pivot;
+                if (!pv21.isUndefined && pv21.usingFactor) {
                     var854.x = -Std.int(rawTileWidth7 * gradient6.pivot.centerFactorX);
                     var854.y = -Std.int(rawTileHeight7 * gradient6.pivot.centerFactorY);
                 }
@@ -2361,11 +2381,13 @@ class Door extends en.Interactive {
                 var realHei9: Float;
                 realHei9 = frameData9.realHei;
                 var957 = new h2d.col.IPoint();
-                if (!side10.pivot.isUndefined && !side10.pivot.usingFactor) {
+                var owner18393 = side10.pivot;
+                if (!owner18393.isUndefined && !owner18393.usingFactor) {
                     var957.x = -Std.int(side10.pivot.coordX + realX9);
                     var957.y = -Std.int(side10.pivot.coordY + realY9);
                 } else {
-                    if (!side10.pivot.isUndefined && side10.pivot.usingFactor) {
+                    var pv22 = side10.pivot;
+                    if (!pv22.isUndefined && pv22.usingFactor) {
                         var957.x = -Std.int(realWid9 * side10.pivot.centerFactorX + realX9);
                         var957.y = -Std.int(realHei9 * side10.pivot.centerFactorY + realY9);
                     }
@@ -2376,11 +2398,13 @@ class Door extends en.Interactive {
                 var rawTileHeight8: Float;
                 rawTileHeight8 = side10.rawTile.height;
                 var957 = new h2d.col.IPoint();
-                if (!side10.pivot.isUndefined && !side10.pivot.usingFactor) {
+                var pv23 = side10.pivot;
+                if (!pv23.isUndefined && !pv23.usingFactor) {
                     var957.x = -Std.int(side10.pivot.coordX);
                     var957.y = -Std.int(side10.pivot.coordY);
                 } else {
-                    if (!side10.pivot.isUndefined && side10.pivot.usingFactor) {
+                    var pv24 = side10.pivot;
+                    if (!pv24.isUndefined && pv24.usingFactor) {
                         var957.x = -Std.int(rawTileWidth8 * side10.pivot.centerFactorX);
                         var957.y = -Std.int(rawTileHeight8 * side10.pivot.centerFactorY);
                     }

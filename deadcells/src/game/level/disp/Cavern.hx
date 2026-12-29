@@ -43,9 +43,7 @@ class Cavern extends BiomeDisp {
         this.groundFoliageDeck = new RandDeck(this.rng.random);
         this.rockDeck = new RandDeck(this.rng.random);
         this.rockCeilingDeck = new RandDeck(this.rng.random);
-        var var12: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var12[0] = cast { inner: 65526, outer: 1490149, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var12);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 65526, outer: 1490149, animationTextureMask: hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image).toTexture() }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         this.glowShader = new GlowKey(colorsData);
         this.groupMainProps.addShader(this.glowShader);
         this.groupGameplayProps.addShader(this.glowShader);
@@ -56,28 +54,24 @@ class Cavern extends BiomeDisp {
         while (k.hasNext()) {
             var k1: String;
             k1 = k.next();
-            var frames: Array<Dynamic> = (groups.get(k1) : LibGroup).frames;
+            var frames = (groups.get(k1) : LibGroup).frames;
             if (k1.indexOf("foliageGround", null) == 0) {
-                var framesLength: Int = frames.length;
-                for (i in 0...framesLength) {
+                for (i in 0...frames.length) {
                     if (frames[i] != null) {
                         this.groundFoliageDeck.push(this.level.slib.getTile(k1, i, 0.0, 1.0, null));
                     }
                 }
             } else {
                 if (k1 == "rockCeiling") {
-                    var framesLength2: Int;
-                    framesLength2 = frames.length;
-                    for (i in 0...framesLength2) {
+                    for (i in 0...frames.length) {
                         if (frames[i] != null) {
-                            this.rockCeilingDeck.push(this.level.slib.getTile(k1, i));
+                            this.rockCeilingDeck.push(this.level.slib.getTile(k1, i, 0.0, 0.0, null));
                         }
                     }
                 } else {
                     if (k1 == "rockRuby") {
                         var framesLength3: Int;
-                        framesLength3 = frames.length;
-                        for (i in 0...framesLength3) {
+                        for (i in 0...frames.length) {
                             if (frames[i] != null) {
                                 rubyRocks.push(this.level.slib.getTile(k1, i, 0.0, 1.0, null));
                             }
@@ -85,8 +79,7 @@ class Cavern extends BiomeDisp {
                     } else {
                         if (k1 == "rock") {
                             var framesLength4: Int;
-                            framesLength4 = frames.length;
-                            for (i in 0...framesLength4) {
+                            for (i in 0...frames.length) {
                                 if (frames[i] != null) {
                                     blueRocks.push(this.level.slib.getTile(k1, i, 0.0, 1.0, null));
                                 }
@@ -108,14 +101,15 @@ class Cavern extends BiomeDisp {
         this.rockDeck.shuffle();
         var toTile2: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cavern/archeSmallBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var var168: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(2);
+        var shared2: Int = 2;
+        var var168: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(shared2);
         var168[0] = toTile2;
         var loadCache2: hxd.res.Image = (cast loader.loadCache("scroller/cavern/archeSmallBg_1.png", hxd.res.Image) : hxd.res.Image);
         var168[1] = loadCache2.toTile();
         this.scrollerBgs = cast hl.types.ArrayObj.alloc(var168);
         var toTile3: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cavern/archeSmallFg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
         var loader2: hxd.res.Loader = hxd.Res.get_loader();
-        var var182: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(2);
+        var var182: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(shared2);
         var182[0] = toTile3;
         var loadCache3: hxd.res.Image = (cast loader2.loadCache("scroller/cavern/archeSmallFg_1.png", hxd.res.Image) : hxd.res.Image);
         var182[1] = loadCache3.toTile();

@@ -117,58 +117,19 @@ class CustomGameData implements hxbit.Serializable {
     }
 
     public static function load(forceNew: Bool = false, slot: Null<Int>): CustomGameData {
-        var var5: Null<Int>;
-        var var12: String;
         var var40: String;
-        var var42: String;
-        var var45: String;
-        var var46: String;
-        var var47: String;
         var var10: Bool;
-        var var53: Null<Int>;
-        var var58: String;
         var var61: String;
-        var var63: String;
-        var var66: String;
-        var var67: String;
-        var var68: String;
-        var d: Dynamic = null;
         var var17: Dynamic;
         var var13: Dynamic;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId3: haxe.ds.StringMap<Dynamic>;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId4: haxe.ds.StringMap<Dynamic>;
         var cgdata: CustomGameData = new CustomGameData();
+        var d: Dynamic;
         if (!forceNew) {
-            if (Main.ME.options == null) {
-                var5 = 0;
-            } else {
-                var5 = Main.ME.options.curSlot;
-            }
+            var var5: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
             if (slot == null) {
-                if (var5 == null) {
-                    var12 = null;
-                } else {
-                    var12 = Std.string(var5);
-                }
-                var40 = "customGameData_" + var12 + ".json";
+                var40 = "customGameData_" + ((var5 == null ? null : Std.string(var5))) + ".json";
             } else {
-                if (var5 == null) {
-                    var42 = null;
-                } else {
-                    var42 = Std.string(var5);
-                }
-                var45 = "customGameData_" + var42 + "_customPreset_";
-                if (slot == null) {
-                    var46 = null;
-                } else {
-                    var46 = Std.string(slot);
-                }
-                var47 = var45 + var46;
-                var40 = var47 + ".json";
+                var40 = (("customGameData_" + ((var5 == null ? null : Std.string(var5))) + "_customPreset_") + ((slot == null ? null : Std.string(slot)))) + ".json";
             }
             var10 = tool.File.exists(var40);
         } else {
@@ -176,45 +137,20 @@ class CustomGameData implements hxbit.Serializable {
         }
         if (var10) {
             try {
-                if (Main.ME.options == null) {
-                    var53 = 0;
-                } else {
-                    var53 = Main.ME.options.curSlot;
-                }
-                if (slot == null) {
-                    if (var53 == null) {
-                        var58 = null;
-                    } else {
-                        var58 = Std.string(var53);
-                    }
-                    var61 = "customGameData_" + var58 + ".json";
-                } else {
-                    if (var53 == null) {
-                        var63 = null;
-                    } else {
-                        var63 = Std.string(var53);
-                    }
-                    var66 = "customGameData_" + var63 + "_customPreset_";
-                    if (slot == null) {
-                        var67 = null;
-                    } else {
-                        var67 = Std.string(slot);
-                    }
-                    var68 = var66 + var67;
-                    var61 = var68 + ".json";
-                }
-                d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(tool.File.getBytes(var61).toString())).doParse());
+                var var53: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
+                d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(tool.File.getBytes(slot == null ? "customGameData_" + ((var53 == null ? null : Std.string(var53))) + ".json" : (("customGameData_" + ((var53 == null ? null : Std.string(var53))) + "_customPreset_") + ((slot == null ? null : Std.string(slot)))) + ".json").toString())).doParse());
             } catch (var13:Dynamic) {
-                var17 = null;
                 d = null;
             }
             if (d != null) {
                 for (f in Reflect.fields(d)) {
-                    if (f != "__uid" && f != "" && Reflect.hasField(cgdata, f)) {
+                    if (f == "__uid" || f == "") {
+                        continue;
+                    }
+                    if (Reflect.hasField(cgdata, f)) {
                         try {
                             var17 = Reflect.field(d, f);
                             Reflect.setField(cgdata, f, var17);
-                            continue;
                         } catch (var17:Dynamic) {
                         }
                     }
@@ -342,9 +278,7 @@ class CustomGameData implements hxbit.Serializable {
             cgdata.itemsLocked = ([] : Array<String>);
         } else {
             for (i in cgdata.itemsLocked.copy()) {
-                dataItem = Data.item;
-                byId2 = dataItem.byId;
-                if (dataItem.byId.get(i) == null) {
+                if ((Data.item.byId.get(i) : Data.Item) == null) {
                     cgdata.itemsLocked.remove(i);
                 }
             }
@@ -361,15 +295,13 @@ class CustomGameData implements hxbit.Serializable {
             cgdata.skinsLocked = ([] : Array<String>);
         } else {
             for (i in cgdata.skinsLocked.copy()) {
-                dataItem2 = Data.item;
-                byId3 = dataItem2.byId;
-                if (dataItem2.byId.get(i) == null) {
+                if ((Data.item.byId.get(i) : Data.Item) == null) {
                     cgdata.skinsLocked.remove(i);
                 }
             }
         }
         if (cgdata.gpEnabled == null) {
-            cgdata.gpEnabled = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
+            cgdata.gpEnabled = [];
         }
         var13 = cgdata.preset;
         if (var13 == null) {
@@ -379,16 +311,16 @@ class CustomGameData implements hxbit.Serializable {
         if (var13 == null) {
             cgdata.fixedSeed = -1;
         }
-        if (cgdata.forcedLeftWeapon == null || Data.item.byId.get(cgdata.forcedLeftWeapon.id) == null) {
+        if (cgdata.forcedLeftWeapon == null || (Data.item.byId.get(cgdata.forcedLeftWeapon.id) : Data.Item) == null) {
             cgdata.forcedLeftWeapon = null;
         }
-        if (cgdata.forcedRightWeapon == null || Data.item.byId.get(cgdata.forcedRightWeapon.id) == null) {
+        if (cgdata.forcedRightWeapon == null || (Data.item.byId.get(cgdata.forcedRightWeapon.id) : Data.Item) == null) {
             cgdata.forcedRightWeapon = null;
         }
-        if (cgdata.forcedLeftSkill == null || Data.item.byId.get(cgdata.forcedLeftSkill.id) == null) {
+        if (cgdata.forcedLeftSkill == null || (Data.item.byId.get(cgdata.forcedLeftSkill.id) : Data.Item) == null) {
             cgdata.forcedLeftSkill = null;
         }
-        if (cgdata.forcedRightSkill == null || Data.item.byId.get(cgdata.forcedRightSkill.id) == null) {
+        if (cgdata.forcedRightSkill == null || (Data.item.byId.get(cgdata.forcedRightSkill.id) : Data.Item) == null) {
             cgdata.forcedRightSkill = null;
         }
         var13 = cgdata.useCustomBindings;
@@ -411,9 +343,7 @@ class CustomGameData implements hxbit.Serializable {
             cgdata.headsLocked = ([] : Array<String>);
         } else {
             for (i in cgdata.headsLocked.copy()) {
-                dataItem3 = Data.item;
-                byId4 = dataItem3.byId;
-                if (dataItem3.byId.get(i) == null) {
+                if ((Data.item.byId.get(i) : Data.Item) == null) {
                     cgdata.headsLocked.remove(i);
                 }
             }

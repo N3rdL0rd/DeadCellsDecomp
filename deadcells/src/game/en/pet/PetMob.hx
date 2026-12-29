@@ -159,8 +159,6 @@ class PetMob extends en.Mob {
         this.teleJump.dynOnChargeStart = function() {
         var var4: Float;
         var var15: Float;
-        var var21: Float;
-        var var34: Float;
         var arg0Parent: Entity = this.parent;
         if (arg0Parent == null) {
             var4 = 99999.0;
@@ -168,8 +166,9 @@ class PetMob extends en.Mob {
             if (arg0Parent == null) {
                 var15 = 99999.0;
             } else {
-                var21 = this.cx + this.xr - (arg0Parent.cx + arg0Parent.xr);
-                var34 = this.cy + this.yr - 0.020833333333333332 * this.hei - (arg0Parent.cy + arg0Parent.yr - 0.020833333333333332 * arg0Parent.hei);
+                var hk0: Float = 0.020833333333333332;
+                var var21: Float = this.cx + this.xr - (arg0Parent.cx + arg0Parent.xr);
+                var var34: Float = this.cy + this.yr - hk0 * this.hei - (arg0Parent.cy + arg0Parent.yr - hk0 * arg0Parent.hei);
                 var15 = var21 * var21 + var34 * var34;
             }
             var4 = Math.sqrt(var15);
@@ -184,9 +183,6 @@ class PetMob extends en.Mob {
         this.teleJump.dynOnExecute = function(ratio: Float) {
         var var5: Float;
         var var36: Float;
-        var var42: Float;
-        var var55: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var arg0Parent: Entity = this.parent;
         if (arg0Parent == null) {
             var5 = 99999.0;
@@ -194,8 +190,9 @@ class PetMob extends en.Mob {
             if (arg0Parent == null) {
                 var36 = 99999.0;
             } else {
-                var42 = this.cx + this.xr - (arg0Parent.cx + arg0Parent.xr);
-                var55 = this.cy + this.yr - 0.020833333333333332 * this.hei - (arg0Parent.cy + arg0Parent.yr - 0.020833333333333332 * arg0Parent.hei);
+                var hk1: Float = 0.020833333333333332;
+                var var42: Float = this.cx + this.xr - (arg0Parent.cx + arg0Parent.xr);
+                var var55: Float = this.cy + this.yr - hk1 * this.hei - (arg0Parent.cy + arg0Parent.yr - hk1 * arg0Parent.hei);
                 var36 = var42 * var42 + var55 * var55;
             }
             var5 = Math.sqrt(var36);
@@ -210,33 +207,15 @@ class PetMob extends en.Mob {
                 this._infos = Data.mob.byId.get(this.type);
             }
             var flesh12: Int = cast(this._infos.flesh1, Int);
-            var arg0Cd: tool.Cooldown = this.cd;
-            var var72: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(377487360);
-            if (get2 == null || var72 >= get2.frames) {
-                if (var72 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var72;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(377487360, var72);
-                        arg0Cd.fastCheck.set(377487360, cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            this.cd._setF(377487360, 99999.0 * this.cd.baseFps, true);
             var arg0Cd2: tool.Cooldown = this.cd;
             arg0Cd2._unsetK(494927872);
+            var self = this;
             this.tailUpdate = () -> {
-        if (this.cd.fastCheck.exists(377487360) && !this.cd.fastCheck.exists(494927872)) {
-            var fx2: Fx = this._level.fx;
-            var var25: Float = 0.1 + 0.9 * this.cd._getRatio(377487360);
-            fx2.tailLine(this, flesh12, var25, 0.5, null);
+        if (self.cd.fastCheck.exists(377487360) && !self.cd.fastCheck.exists(494927872)) {
+            var fx2: Fx = self._level.fx;
+            var var25: Float = 0.1 + 0.9 * self.cd._getRatio(377487360);
+            fx2.tailLine(self, flesh12, var25, 0.5, null);
             return;
         }
         return;

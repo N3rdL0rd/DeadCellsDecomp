@@ -44,20 +44,19 @@ class Pan extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
+        {
         var owner2: en.Hero = this.owner;
-        var var7: Float = cast(super.get_curSkillInf().props.bump, Float);
-        var7 *= this.owner.dir;
+        var var7: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
-            var var43: Int = (var7 > 0.0 ? 1 : -1);
+            var bumpSign: Int = (var7 > 0.0 ? 1 : -1);
             var var51: Float = 0.5 + (owner2.dx + owner2.bdx + (var7 < 0.0 ? -var7 : var7)) * 5.0;
             var var53: Float;
             if (owner2.get_pf() == null) {
                 var53 = 0.0;
             } else {
-                var var57: Float;
-                var57 = owner2.cx + owner2.xr;
+                var pfX: Float = owner2.cx + owner2.xr;
                 var var59: Int;
-                if (var43 == -1) {
+                if (bumpSign == -1) {
                     var59 = owner2.get_pf().left;
                 } else {
                     var pf: Platform;
@@ -65,12 +64,13 @@ class Pan extends tool.Cooldown.Weapon {
                     var59 = pf.left + pf.wid - 1 + 1;
                 }
                 var var66: Float;
-                var66 = var57 - var59;
+                var66 = pfX - var59;
                 var53 = (var66 < 0.0 ? -var66 : var66);
             }
             if (var51 < var53) {
                 (cast owner2 : Entity).bump(var7, 0.0, true);
             }
+        }
         }
         var anyHit: Bool = false;
         this.oneCrit = false;
@@ -85,18 +85,13 @@ class Pan extends tool.Cooldown.Weapon {
         while (e.hasNext()) {
             var e1: Entity;
             e1 = e.next();
-            if (super.canHit(e1, null)) {
+            if (this.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
                 anyHit = true;
             }
         }
         if (anyHit) {
-            var fx2: Fx = this.owner._level.fx;
-            var owner4: en.Hero = this.owner;
-            var propsHitFx: String = super.get_curSkillInf().props.hitFx;
-            var var35: Null<Int> = (!this.oneCrit ? super.get_curSkillInf().props.color : null);
-            var var36: Null<Int> = (!this.oneCrit ? super.get_curSkillInf().props.color2 : null);
-            fx2.playWeaponFx(owner4, propsHitFx, 1.0, null, var35, var36);
+            this.owner._level.fx.playWeaponFx(this.owner, super.get_curSkillInf().props.hitFx, 1.0, null, ((!this.oneCrit ? super.get_curSkillInf().props.color : null)), ((!this.oneCrit ? super.get_curSkillInf().props.color2 : null)));
         }
         return anyHit;
     }

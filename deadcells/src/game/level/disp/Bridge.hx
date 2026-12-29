@@ -309,40 +309,20 @@ class Bridge extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         super.decorateLevel();
-        var var37: Int;
-        var cx: Int;
         for (pf in this.lmap.listDecoPlatforms(15, 8192, 10)) {
-            var count: Int;
-            count = Std.int(pf.wid / 3.0);
+            var count: Int = Std.int(pf.wid / 3.0);
             if (count >= 2) {
                 super.addTile(this.groupBackWalls, "bridgeRampL", pf.cx, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
-                var var94: Int;
-                var94 = count - 1;
-                for (x in 1...var94) {
+                for (x in 1...count - 1) {
                     super.addTile(this.groupBackWalls, "bridgeRamp", pf.cx + x * 3, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
                 }
                 super.addTile(this.groupBackWalls, "bridgeRampR", pf.cx + (count - 1) * 3, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
             }
-            var var147: Int;
-            var147 = Math.round((pf.wid - 10) / 10.0);
-            for (x in 0...var147) {
-                var rng2: Rand;
-                rng2 = this.rng;
-                var seed2: Float;
-                seed2 = rng2.seed;
-                var var152: Float;
-                var152 = (rng2.seed * 16807.0) % 2147483647.0;
+            for (x in 0...Math.round((pf.wid - 10) / 10.0)) {
+                var rng2: Rand = this.rng;
+                var var152: Float = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var152;
-                var var154: Int;
-                var154 = pf.cx + 8;
-                var var36: Int;
-                var36 = pf.cy;
-                var36 = pf.cy + 1;
-                var36 *= 24;
-                var37 = Std.int(var152);
-                var37 = var37 & 1073741823;
-                var37 = var37 % 3;
-                super.addCauldronBrasero((var154 + x * 10) * 24, var36, var37 > 0, null);
+                super.addCauldronBrasero((pf.cx + 8 + x * 10) * 24, (pf.cy + 1) * 24, ((Std.int(var152) & 1073741823) : Int) % 3 > 0, null);
             }
         }
         var var160: Float = 1e+20;
@@ -350,13 +330,15 @@ class Bridge extends BiomeDisp {
         var var162: Float = -1e+20;
         var var43: Float = -1e+20;
         var var44: Bool = true;
-        for (var46 in this.level.map.rooms) {
+        var roomIndex: Int = 0;
+        var rooms = this.level.map.rooms;
+        while (roomIndex < rooms.length) {
+            var var46 = rooms[roomIndex];
+            ++roomIndex;
             for (var48 in (cast var46.markers : Array<Marker>)) {
                 if (var48.kind == "CustomDeco" && var48.customId == "bridge") {
-                    var var181: Int;
-                    var181 = var46.x + var48.cx;
-                    var var184: Int;
-                    var184 = var46.y + var48.cy;
+                    var var181: Int = var46.x + var48.cx;
+                    var var184: Int = var46.y + var48.cy;
                     if (var44 || var181 < var160) {
                         var160 = var181;
                     }
@@ -374,77 +356,55 @@ class Bridge extends BiomeDisp {
             }
         }
         var cy: Int = Std.int(var161);
-        var var202: Int = Math.ceil((var162 - var160) / 6.0);
-        for (x in 0...var202) {
-            cx = Std.int(var160 + x * 6);
+        for (x in 0...Math.ceil((var162 - var160) / 6.0)) {
+            var cx: Int = Std.int(var160 + x * 6);
             super.addTile(this.groupGameplayProps, "bridgeTile", cx, cy, cast 0, cast 0, cast 0, cast 0, null, null, null, null, null, null);
-            var var227: Float;
-            var227 = (cx + 3) * 24;
+            var var227: Float = (cx + 3) * 24;
             super.addDecoLight(var227, (var161 + 1.0) * 24.0, "BridgeArch");
-            var levelFx: Fx;
-            levelFx = this.level.fx;
-            var e: Emitter;
-            e = new Emitter("waterPool", 60);
-            if (null != null) {
-                e.x = cast(null, Float);
+            var levelFx: Fx = this.level.fx;
+            var ex: Null<Float> = null;
+            var ey: Null<Float> = null;
+            var etick: Null<Float> = null;
+            var e: Emitter = new Emitter("waterPool", 60);
+            if (ex != null) {
+                e.x = ex;
             }
-            if (null != null) {
-                e.y = cast(null, Float);
+            if (ey != null) {
+                e.y = ey;
             }
-            if (null != null) {
-                e.tickS = cast(null, Float);
+            if (etick != null) {
+                e.tickS = etick;
             }
             e.padding = 100;
-            var emitters2: Array<Emitter>;
-            emitters2 = cast levelFx.emitters;
             levelFx.emitters.push(e);
-            var var59: (Void -> Bool);
-            var59 = () -> {
-        var var44: Float;
-        var hei2: Float;
+            var var59: (Void -> Bool) = () -> {
         var viewport2: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) {
+            return false;
         }
-        return false;
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) {
+            return false;
+        }
+        return true;
     };
             e.activeCond = var59;
             e.x = (cx - 1.5) * 24.0;
             e.y = (var161 + 3.0) * 24.0 + 2.0;
             e.setSize(72.0, 5.0);
             e.tickS = 0.25;
-            var var61: (Void -> Void);
-            var61 = () -> this.level.fx.waterShore(this.sbWaterFx, e);
+            var var61: (Void -> Void) = () -> this.level.fx.waterShore(this.sbWaterFx, e);
             e.onUpdate = var61;
-            var levelSlib: SpriteLib;
-            levelSlib = this.level.slib;
-            var sbCaustics2: HSpriteBatch;
-            sbCaustics2 = this.sbCaustics;
-            var tile2: h2d.Tile;
-            tile2 = sbCaustics2.tile;
-            var isDisposed2: Bool;
-            isDisposed2 = sbCaustics2.tile.isDisposed();
+            var levelSlib: SpriteLib = this.level.slib;
+            var sbCaustics2: HSpriteBatch = this.sbCaustics;
+            var isDisposed2: Bool = sbCaustics2.tile.isDisposed();
             if (isDisposed2 && levelSlib.pages.length == 1) {
                 sbCaustics2.tile.setTexture(levelSlib.pages[0].innerTex);
             }
-            var caustic: HSpriteBE;
-            caustic = new HSpriteBE(sbCaustics2, levelSlib, "fxCaustic", 0);
-            var causticPivot: SpritePivot;
-            causticPivot = caustic.pivot;
+            var caustic: HSpriteBE = new HSpriteBE(sbCaustics2, levelSlib, "fxCaustic", 0);
+            var causticPivot: SpritePivot = caustic.pivot;
             causticPivot.centerFactorX = 0.0;
             causticPivot.centerFactorY = 0.0;
             causticPivot.usingFactor = true;
@@ -461,26 +421,10 @@ class Bridge extends BiomeDisp {
                     caustic.onAnimManAlloc(caustic._animManager);
                 }
             }
-            var var277: AnimManager;
-            var277 = caustic._animManager;
-            var rng3: Rand;
-            rng3 = this.rng;
-            var seed3: Float;
-            seed3 = rng3.seed;
-            var var283: Float;
-            var283 = (rng3.seed * 16807.0) % 2147483647.0;
-            rng3.seed = var283;
-            var37 = Std.int(var283);
-            var37 = var37 & 1073741823;
-            var37 = var37 % 10007;
-            var var291: Float;
-            var291 = 0.8 + var37 / 10007.0 * 0.19999999999999996;
+            var var277: AnimManager = caustic._animManager;
+            var var291: Float = 0.8 + this.rng.rand() * 0.19999999999999996;
             if (!var277.destroyed && var277.stack.length > 0) {
-                var stack2: Array<AnimInstance>;
-                stack2 = cast var277.stack;
-                var37 = var277.stack.length;
-                var37 = var277.stack.length - 1;
-                stack2[var37].speed = var291;
+                var277.stack[var277.stack.length - 1].speed = var291;
             }
             if (caustic._animManager == null) {
                 caustic._animManager = new AnimManager(caustic);
@@ -491,30 +435,20 @@ class Bridge extends BiomeDisp {
                     caustic.onAnimManAlloc(caustic._animManager);
                 }
             }
-            var var309: AnimManager;
-            var309 = caustic._animManager;
-            var play2: AnimManager;
-            play2 = caustic._animManager.play("fxCaustic", null, null);
+            var play2: AnimManager = caustic._animManager.play("fxCaustic", null, null);
             play2.loop(null);
-            var levelSlib2: SpriteLib;
-            levelSlib2 = this.level.slib;
-            var sbCaustics3: HSpriteBatch;
-            sbCaustics3 = this.sbCaustics;
-            var var318: Null<Float>;
-            var318 = 0.5;
+            var levelSlib2: SpriteLib = this.level.slib;
+            var sbCaustics3: HSpriteBatch = this.sbCaustics;
+            var var318: Null<Float> = 0.5;
             if (var318 == null) {
                 var318 = 0.0;
             }
-            var tile3: h2d.Tile;
-            tile3 = sbCaustics3.tile;
-            var isDisposed3: Bool;
-            isDisposed3 = sbCaustics3.tile.isDisposed();
+            var isDisposed3: Bool = sbCaustics3.tile.isDisposed();
             if (isDisposed3 && levelSlib2.pages.length == 1) {
                 sbCaustics3.tile.setTexture(levelSlib2.pages[0].innerTex);
             }
             caustic = new HSpriteBE(sbCaustics3, levelSlib2, "fxPillarCaustic", 0);
-            var causticPivot2: SpritePivot;
-            causticPivot2 = caustic.pivot;
+            var causticPivot2: SpritePivot = caustic.pivot;
             causticPivot2.centerFactorX = cast(var318, Float);
             causticPivot2.centerFactorY = 0.0;
             causticPivot2.usingFactor = true;
@@ -531,17 +465,9 @@ class Bridge extends BiomeDisp {
                     caustic.onAnimManAlloc(caustic._animManager);
                 }
             }
-            var var351: AnimManager;
-            var351 = caustic._animManager;
-            var rng4: Rand;
-            rng4 = this.rng;
-            var seed4: Float;
-            seed4 = rng4.seed;
-            var var357: Float;
-            var357 = (rng4.seed * 16807.0) % 2147483647.0;
-            rng4.seed = var357;
+            var var351: AnimManager = caustic._animManager;
             var var369: Float;
-            var369 = 0.8 + ((Std.int(var357) & 1073741823) : Int) % 10007 / 10007.0 * 0.19999999999999996;
+            var369 = 0.8 + this.rng.rand() * 0.19999999999999996;
             if (!var351.destroyed && var351.stack.length > 0) {
                 var351.stack[var351.stack.length - 1].speed = var369;
             }
@@ -554,8 +480,6 @@ class Bridge extends BiomeDisp {
                     caustic.onAnimManAlloc(caustic._animManager);
                 }
             }
-            var var392: AnimManager;
-            var392 = caustic._animManager;
             caustic._animManager.play("fxPillarCaustic", null, null).loop(null);
         }
     }

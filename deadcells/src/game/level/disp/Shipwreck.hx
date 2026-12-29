@@ -754,12 +754,14 @@ class Shipwreck extends DynamicBiomeDisp {
         ncolSelector = new Selector(768, 776, Compare.Equal, 0, null);
         var iterator2: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
         while (iterator2.hasNext()) {
-            rects.push(iterator2.next());
+            var sequenceValue: Rectangle = iterator2.next();
+            rects.push(sequenceValue);
         }
         var ncolSelector1: Selector = new Selector(4194560, 4194568, Compare.Equal, 0, null);
         var iterator3: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
         while (iterator3.hasNext()) {
-            rects.push(iterator3.next());
+            var sequenceValue: Rectangle = iterator3.next();
+            rects.push(sequenceValue);
         }
         var outlineBoatSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSizeByHeight(spriteName);
         var maxWidth: Int = this.getMaxWidth(outlineBoatSpriteSizes);
@@ -786,7 +788,8 @@ class Shipwreck extends DynamicBiomeDisp {
                             minSpace = this.getMinWidthSpaceInLevelMap(rect, maxWidth);
                             if (minWidth < minSpace) {
                                 id = this.getRandomSpriteThatFit(rect.hei, outlineBoatSpriteSizes);
-                                frame = outlineBoatSpriteSizes[id].frames[Std.random(outlineBoatSpriteSizes[id].frames.length - 1 + 1)];
+                                var last: Int = outlineBoatSpriteSizes[id].frames.length - 1;
+                                frame = outlineBoatSpriteSizes[id].frames[Std.random(last + 1)];
                                 offsetY = Std.random(Std.int(Math.max(0.0, rect.hei - this.getHeightForFrame(spriteName, frame, outlineBoatSpriteSizes))) + 1);
                                 super.addTileAtFrame(this.groupFrontWalls, spriteName, rect.x, rect.y + offsetY, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, null, flipMode, null, null);
                             }
@@ -794,7 +797,8 @@ class Shipwreck extends DynamicBiomeDisp {
                             minSpace = this.getMinWidthSpaceInLevelMap(rect, maxWidth, true);
                             if (minWidth < minSpace) {
                                 id = this.getRandomSpriteThatFit(rect.hei, outlineBoatSpriteSizes);
-                                frame = outlineBoatSpriteSizes[id].frames[Std.random(outlineBoatSpriteSizes[id].frames.length - 1 + 1)];
+                                var last: Int = outlineBoatSpriteSizes[id].frames.length - 1;
+                                frame = outlineBoatSpriteSizes[id].frames[Std.random(last + 1)];
                                 offsetX = 1 - this.getWidthForFrame(spriteName, frame, outlineBoatSpriteSizes);
                                 offsetY = Std.random(Std.int(Math.max(0.0, rect.hei - this.getHeightForFrame(spriteName, frame, outlineBoatSpriteSizes))) + 1);
                                 super.addTileAtFrame(this.groupFrontWalls, spriteName, rect.x + offsetX, rect.y + offsetY, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, null, flipMode, null, null);
@@ -813,7 +817,8 @@ class Shipwreck extends DynamicBiomeDisp {
                                 minSpace = this.getMinHeightSpaceInLevelMap(rect, maxWidth);
                                 if (minWidth < minSpace) {
                                     id = this.getRandomSpriteThatFit(rect.wid, outlineBoatSpriteSizes);
-                                    frame = outlineBoatSpriteSizes[id].frames[Std.random(outlineBoatSpriteSizes[id].frames.length - 1 + 1)];
+                                    var last: Int = outlineBoatSpriteSizes[id].frames.length - 1;
+                                    frame = outlineBoatSpriteSizes[id].frames[Std.random(last + 1)];
                                     offsetX = Std.random(Std.int(Math.max(0.0, rect.wid - this.getHeightForFrame(spriteName, frame, outlineBoatSpriteSizes))) + 1);
                                     super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, rect.x + offsetX, rect.y + 1, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, flipMode, -Math.PI / 2.0, null);
                                 }
@@ -821,7 +826,8 @@ class Shipwreck extends DynamicBiomeDisp {
                                 minSpace = this.getMinHeightSpaceInLevelMap(rect, maxWidth, true);
                                 if (minWidth < minSpace) {
                                     id = this.getRandomSpriteThatFit(rect.wid, outlineBoatSpriteSizes);
-                                    frame = outlineBoatSpriteSizes[id].frames[Std.random(outlineBoatSpriteSizes[id].frames.length - 1 + 1)];
+                                    var last: Int = outlineBoatSpriteSizes[id].frames.length - 1;
+                                    frame = outlineBoatSpriteSizes[id].frames[Std.random(last + 1)];
                                     offsetX = Std.random(Std.int(Math.max(0.0, rect.wid - this.getHeightForFrame(spriteName, frame, outlineBoatSpriteSizes))) + 1);
                                     offsetY = this.getWidthForFrame(spriteName, frame, outlineBoatSpriteSizes);
                                     super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, rect.x + offsetX, rect.y + offsetY, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, flipMode, -Math.PI / 2.0, null);
@@ -2082,6 +2088,7 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public override function createLightWalls(): Void {
+        var self = this;
         var vl: Visibility = this.level.scroller.lightVisibility;
         for (p in this.lmap.getCollisionPolygons()) {
             for (s in p.getEdges()) {
@@ -2090,212 +2097,32 @@ class Shipwreck extends DynamicBiomeDisp {
         }
         var opaque: Bool = this.lmap.biome.oneWayOpaque;
         var mask: Int = -3;
-        var lmapHei: Int = this.lmap.hei;
-        for (cy in 0...lmapHei) {
+        for (cy in 0...this.lmap.hei) {
             var py: Float;
             py = (cy + this.oneWayLightWallOffset) * 24.0;
-            var lmapWid: Int;
-            lmapWid = this.lmap.wid;
-            for (cx in 0...lmapWid) {
-                var lmap4: LevelMap;
-                lmap4 = this.lmap;
-                var var28: Int;
-                var var36: Bool;
-                if (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
-                    var28 = cx + cy * lmap4.wid;
-                    var28 = lmap4.collisions[var28];
-                    var28 = var28 & 8;
-                    if (var28 != 0) {
-                        if (lmap4.hasColl(cx, cy + 1)) {
-                            var var127: Int;
-                            var127 = cy - 1;
-                            if (cx >= 0 && cx < lmap4.wid && var127 >= 0 && var127 < lmap4.hei) {
-                                var36 = lmap4.collisions[cx + var127 * lmap4.wid] & 512 != 0;
-                            } else {
-                                var36 = false;
-                            }
-                        } else {
-                            var36 = true;
-                        }
-                    } else {
-                        var36 = false;
-                    }
-                } else {
-                    var36 = false;
-                }
+            for (cx in 0...this.lmap.wid) {
+                var lmap4: LevelMap = this.lmap;
+                var var36: Bool = cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei && (lmap4.collisions[cx + cy * lmap4.wid] & 8 != 0 && (!lmap4.hasColl(cx, cy + 1) || ({
+                    var var127: Int = cy - 1;
+                    cx >= 0 && cx < lmap4.wid && var127 >= 0 && var127 < lmap4.hei && lmap4.collisions[cx + var127 * lmap4.wid] & 512 != 0;
+                })));
                 if (!var36) {
                     continue;
                 }
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                    var28 = cx + cy * lmap2.wid;
-                    var28 = lmap2.collisions[var28];
-                    var28 = var28 & 32;
-                    if (var28 != 0) {
-                        continue;
-                    }
+                var lmap2: LevelMap = this.lmap;
+                if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei && lmap2.collisions[cx + cy * lmap2.wid] & 32 != 0) {
+                    continue;
                 }
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
-                if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                    var28 = cx + cy * lmap3.wid;
-                    var28 = lmap3.collisions[var28];
-                    var28 = var28 & 128;
-                    if (var28 != 0) {
-                        continue;
-                    }
+                var lmap3: LevelMap = this.lmap;
+                if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei && lmap3.collisions[cx + cy * lmap3.wid] & 128 != 0) {
+                    continue;
                 }
                 if (opaque) {
                     vl.addStaticWall(cx * 24, py, (cx + 1) * 24, py, mask);
                 } else {
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var41: Null<Bool>;
-                    var41 = true;
-                    if (var41 == null) {
-                        var41 = false;
-                    }
-                    var var171: Float;
-                    var171 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var171;
-                    var var181: Float;
-                    var181 = ((Std.int(var171) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var192: Int;
-                    if (cast(var41, Bool)) {
-                        var var186: Float;
-                        var186 = (rng2.seed * 16807.0) % 2147483647.0;
-                        rng2.seed = var186;
-                        var192 = ((Std.int(var186) & 1073741823) : Int) % 2 * 2 - 1;
-                    } else {
-                        var192 = 1;
-                    }
-                    var rng3: Rand;
-                    rng3 = this.rng;
-                    var var195: Null<Bool>;
-                    var195 = true;
-                    if (var195 == null) {
-                        var195 = false;
-                    }
-                    var var201: Float;
-                    var201 = (rng3.seed * 16807.0) % 2147483647.0;
-                    rng3.seed = var201;
-                    var var208: Float;
-                    var208 = ((Std.int(var201) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var218: Int;
-                    if (cast(var195, Bool)) {
-                        var var213: Float;
-                        var213 = (rng3.seed * 16807.0) % 2147483647.0;
-                        rng3.seed = var213;
-                        var var35: Int;
-                        var35 = Std.int(var213);
-                        var35 = var35 & 1073741823;
-                        var35 = var35 % 2;
-                        var35 *= 2;
-                        var35 -= 1;
-                        var218 = var35;
-                    } else {
-                        var218 = 1;
-                    }
-                    vl.addStaticWall((cx + 0.0 + var181 * var192) * 24.0, py, (cx + 0.16666666666666666 + var208 * var218) * 24.0, py, mask);
-                    var rng4: Rand;
-                    rng4 = this.rng;
-                    var var234: Null<Bool>;
-                    var234 = true;
-                    if (var234 == null) {
-                        var234 = false;
-                    }
-                    var var240: Float;
-                    var240 = (rng4.seed * 16807.0) % 2147483647.0;
-                    rng4.seed = var240;
-                    var var249: Float;
-                    var249 = ((Std.int(var240) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var261: Int;
-                    if (cast(var234, Bool)) {
-                        var var255: Float;
-                        var255 = (rng4.seed * 16807.0) % 2147483647.0;
-                        rng4.seed = var255;
-                        var261 = ((Std.int(var255) & 1073741823) : Int) % 2 * 2 - 1;
-                    } else {
-                        var261 = 1;
-                    }
-                    var rng5: Rand;
-                    rng5 = this.rng;
-                    var var264: Null<Bool>;
-                    var264 = true;
-                    if (var264 == null) {
-                        var264 = false;
-                    }
-                    var var270: Float;
-                    var270 = (rng5.seed * 16807.0) % 2147483647.0;
-                    rng5.seed = var270;
-                    var var278: Float;
-                    var278 = ((Std.int(var270) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var287: Int;
-                    if (cast(var264, Bool)) {
-                        var var283: Float;
-                        var283 = (rng5.seed * 16807.0) % 2147483647.0;
-                        rng5.seed = var283;
-                        var var55: Int;
-                        var55 = Std.int(var283);
-                        var55 = var55 & 1073741823;
-                        var55 = var55 % 2;
-                        var55 *= 2;
-                        var55 -= 1;
-                        var287 = var55;
-                    } else {
-                        var287 = 1;
-                    }
-                    vl.addStaticWall((cx + 0.3333333333333333 + var249 * var261) * 24.0, py, (cx + 0.5 + var278 * var287) * 24.0, py, mask);
-                    var rng6: Rand;
-                    rng6 = this.rng;
-                    var var303: Null<Bool>;
-                    var303 = true;
-                    if (var303 == null) {
-                        var303 = false;
-                    }
-                    var var309: Float;
-                    var309 = (rng6.seed * 16807.0) % 2147483647.0;
-                    rng6.seed = var309;
-                    var var318: Float;
-                    var318 = ((Std.int(var309) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var330: Int;
-                    if (cast(var303, Bool)) {
-                        var var324: Float;
-                        var324 = (rng6.seed * 16807.0) % 2147483647.0;
-                        rng6.seed = var324;
-                        var330 = ((Std.int(var324) & 1073741823) : Int) % 2 * 2 - 1;
-                    } else {
-                        var330 = 1;
-                    }
-                    var rng7: Rand;
-                    rng7 = this.rng;
-                    var var333: Null<Bool>;
-                    var333 = true;
-                    if (var333 == null) {
-                        var333 = false;
-                    }
-                    var var339: Float;
-                    var339 = (rng7.seed * 16807.0) % 2147483647.0;
-                    rng7.seed = var339;
-                    var var347: Float;
-                    var347 = ((Std.int(var339) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
-                    var var356: Int;
-                    if (cast(var333, Bool)) {
-                        var var352: Float;
-                        var352 = (rng7.seed * 16807.0) % 2147483647.0;
-                        rng7.seed = var352;
-                        var var65: Int;
-                        var65 = Std.int(var352);
-                        var65 = var65 & 1073741823;
-                        var65 = var65 % 2;
-                        var65 *= 2;
-                        var65 -= 1;
-                        var356 = var65;
-                    } else {
-                        var356 = 1;
-                    }
-                    vl.addStaticWall((cx + 0.6666666666666666 + var318 * var330) * 24.0, py, (cx + 0.8333333333333334 + var347 * var356) * 24.0, py, mask);
+                    vl.addStaticWall((cx + 0.0 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, (cx + 0.16666666666666666 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, mask);
+                    vl.addStaticWall((cx + 0.3333333333333333 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, (cx + 0.5 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, mask);
+                    vl.addStaticWall((cx + 0.6666666666666666 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, (cx + 0.8333333333333334 + self.rng.range(0.0, 0.06666666666666667, true)) * 24.0, py, mask);
                 }
             }
         }

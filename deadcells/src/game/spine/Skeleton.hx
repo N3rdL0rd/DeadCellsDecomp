@@ -34,13 +34,12 @@ class Skeleton {
         var bonesLength: Int = data.bones.length;
         this.bones = ([] : Array<spine.Bone>);
         var bone: spine.Bone;
-        var parent: spine.Bone;
         for (boneData in data.bones) {
             bone = null;
             if (boneData.parent == null) {
                 bone = new spine.Bone(boneData, this, null);
             } else {
-                parent = this.bones[boneData.parent.index];
+                var parent: spine.Bone = this.bones[boneData.parent.index];
                 bone = new spine.Bone(boneData, this, parent);
                 parent.children.push(bone);
             }
@@ -52,8 +51,7 @@ class Skeleton {
         this.drawOrder = ([] : Array<spine.Slot>);
         for (slotData in data.slots) {
             bone = this.bones[slotData.boneData.index];
-            var slot: spine.Slot;
-            slot = new spine.Slot(slotData, bone);
+            var slot: spine.Slot = new spine.Slot(slotData, bone);
             this.slots.push(slot);
             this.drawOrder.push(slot);
         }
@@ -93,22 +91,18 @@ class Skeleton {
         var length2: Int = pathConstraints2.length;
         var var190: Int = length4 + length5 + length2;
         while (true) {
-            var var58: Int;
-            var58 = 0;
+            var var58: Int = 0;
             var var192: Int = 0;
             while (var192 < var190) {
                 var var60: Int = 0;
                 while (var60 < length4) {
-                    var var193: spine.IkConstraint;
-                    var193 = ikConstraints2[var60];
+                    var var193: spine.IkConstraint = ikConstraints2[var60];
                     if (var193.data.order == var192) {
                         var target3: spine.Bone = var193.target;
                         if (!target3.sorted) {
-                            var parent3: spine.Bone;
-                            parent3 = target3.parent;
+                            var parent3: spine.Bone = target3.parent;
                             if (parent3 != null && !parent3.sorted) {
-                                var parent4: spine.Bone;
-                                parent4 = parent3.parent;
+                                var parent4: spine.Bone = parent3.parent;
                                 if (parent4 != null) {
                                     this.sortBone(parent4);
                                 }
@@ -121,11 +115,9 @@ class Skeleton {
                         var bones4: Array<spine.Bone> = cast var193.bones;
                         var var211: spine.Bone = (bones4.length > 0 ? bones4[0] : null);
                         if (!var211.sorted) {
-                            var parent5: spine.Bone;
-                            parent5 = var211.parent;
+                            var parent5: spine.Bone = var211.parent;
                             if (parent5 != null && !parent5.sorted) {
-                                var parent2: spine.Bone;
-                                parent2 = parent5.parent;
+                                var parent2: spine.Bone = parent5.parent;
                                 if (parent2 != null) {
                                     this.sortBone(parent2);
                                 }
@@ -146,18 +138,13 @@ class Skeleton {
                         var var241: Int = 0;
                         var length6: Int = children3.length;
                         while (var241 < length6) {
-                            var var243: spine.Bone;
-                            var243 = children3[var241];
+                            var var243: spine.Bone = children3[var241];
                             if (var243.sorted) {
-                                var children2: Array<spine.Bone>;
-                                children2 = cast var243.children;
-                                var var66: Int;
-                                var66 = 0;
-                                var length7: Int;
-                                length7 = children2.length;
+                                var children2: Array<spine.Bone> = cast var243.children;
+                                var var66: Int = 0;
+                                var length7: Int = children2.length;
                                 while (var66 < length7) {
-                                    var var248: spine.Bone;
-                                    var248 = children2[var66];
+                                    var var248: spine.Bone = children2[var66];
                                     if (var248.sorted) {
                                         this.sortReset(var248.children);
                                     }
@@ -170,6 +157,7 @@ class Skeleton {
                         }
                         var var256: spine.Bone = (bones4.length == 0 ? null : bones4[bones4.length - 1]);
                         var256.sorted = true;
+                        var60++;
                         var58 = 2;
                         break;
                     }
@@ -184,17 +172,13 @@ class Skeleton {
                     }
                     var var269: Int = 0;
                     while (var269 < length5) {
-                        var var271: spine.TransformConstraint;
-                        var271 = transformConstraints2[var269];
+                        var var271: spine.TransformConstraint = transformConstraints2[var269];
                         if (var271.data.order == var192) {
-                            var target4: spine.Bone;
-                            target4 = var271.target;
+                            var target4: spine.Bone = var271.target;
                             if (!target4.sorted) {
-                                var parent6: spine.Bone;
-                                parent6 = target4.parent;
+                                var parent6: spine.Bone = target4.parent;
                                 if (parent6 != null && !parent6.sorted) {
-                                    var parent7: spine.Bone;
-                                    parent7 = parent6.parent;
+                                    var parent7: spine.Bone = parent6.parent;
                                     if (parent7 != null) {
                                         this.sortBone(parent7);
                                     }
@@ -204,24 +188,17 @@ class Skeleton {
                                 target4.sorted = true;
                                 this.cache.push(target4);
                             }
-                            var bones5: Array<spine.Bone>;
-                            bones5 = cast var271.bones;
-                            var length8: Int;
-                            length8 = bones5.length;
+                            var bones5: Array<spine.Bone> = cast var271.bones;
+                            var length8: Int = bones5.length;
                             if (var271.data.local) {
-                                var var290: Int;
-                                var290 = 0;
+                                var var290: Int = 0;
                                 while (var290 < length8) {
-                                    var var291: spine.Bone;
-                                    var291 = bones5[var290];
-                                    var parent8: spine.Bone;
-                                    parent8 = var291.parent;
+                                    var var291: spine.Bone = bones5[var290];
+                                    var parent8: spine.Bone = var291.parent;
                                     if (!parent8.sorted) {
-                                        var parent9: spine.Bone;
-                                        parent9 = parent8.parent;
+                                        var parent9: spine.Bone = parent8.parent;
                                         if (parent9 != null && !parent9.sorted) {
-                                            var parent10: spine.Bone;
-                                            parent10 = parent9.parent;
+                                            var parent10: spine.Bone = parent9.parent;
                                             if (parent10 != null) {
                                                 this.sortBone(parent10);
                                             }
@@ -237,17 +214,13 @@ class Skeleton {
                                     var290++;
                                 }
                             } else {
-                                var var311: Int;
-                                var311 = 0;
+                                var var311: Int = 0;
                                 while (var311 < length8) {
-                                    var var313: spine.Bone;
-                                    var313 = bones5[var311];
+                                    var var313: spine.Bone = bones5[var311];
                                     if (!var313.sorted) {
-                                        var parent11: spine.Bone;
-                                        parent11 = var313.parent;
+                                        var parent11: spine.Bone = var313.parent;
                                         if (parent11 != null && !parent11.sorted) {
-                                            var parent12: spine.Bone;
-                                            parent12 = parent11.parent;
+                                            var parent12: spine.Bone = parent11.parent;
                                             if (parent12 != null) {
                                                 this.sortBone(parent12);
                                             }
@@ -261,28 +234,19 @@ class Skeleton {
                                 }
                             }
                             this.cache.push(var271);
-                            var var328: Int;
-                            var328 = 0;
+                            var var328: Int = 0;
                             while (var328 < length8) {
-                                var children4: Array<spine.Bone>;
-                                children4 = cast bones5[var328].children;
-                                var var334: Int;
-                                var334 = 0;
-                                var length9: Int;
-                                length9 = children4.length;
+                                var children4: Array<spine.Bone> = cast bones5[var328].children;
+                                var var334: Int = 0;
+                                var length9: Int = children4.length;
                                 while (var334 < length9) {
-                                    var var336: spine.Bone;
-                                    var336 = children4[var334];
+                                    var var336: spine.Bone = children4[var334];
                                     if (var336.sorted) {
-                                        var children5: Array<spine.Bone>;
-                                        children5 = cast var336.children;
-                                        var var341: Int;
-                                        var341 = 0;
-                                        var length10: Int;
-                                        length10 = children5.length;
+                                        var children5: Array<spine.Bone> = cast var336.children;
+                                        var var341: Int = 0;
+                                        var length10: Int = children5.length;
                                         while (var341 < length10) {
-                                            var var343: spine.Bone;
-                                            var343 = children5[var341];
+                                            var var343: spine.Bone = children5[var341];
                                             if (var343.sorted) {
                                                 this.sortReset(var343.children);
                                             }
@@ -295,15 +259,14 @@ class Skeleton {
                                 }
                                 var328++;
                             }
-                            var var350: Int;
-                            var350 = 0;
+                            var var350: Int = 0;
                             while (var350 < length8) {
-                                var var352: spine.Bone;
-                                var352 = bones5[var350];
+                                var var352: spine.Bone = bones5[var350];
                                 var352.sorted = true;
                                 var350++;
                             }
-                            var58 = 2;
+                            var269++;
+ var58 = 2;
                             break;
                         }
                         var269++;
@@ -315,8 +278,7 @@ class Skeleton {
                         if (var58 >= 1) {
                             break;
                         }
-                        var var361: Int;
-                        var361 = 0;
+                        var var361: Int = 0;
                         while (var361 < length2) {
                             var var363: spine.PathConstraint;
                             var363 = pathConstraints2[var361];
@@ -359,14 +321,11 @@ class Skeleton {
                                                     var length11: Int;
                                                     length11 = bones2.length;
                                                     while (var391 < length11) {
-                                                        var var393: Int;
-                                                        var393 = var391;
-                                                        var391++;
-                                                        var var398: Int;
-                                                        var398 = bones2[var393] + var391;
-                                                        for (var399 in var391...var398) {
+                                                        var var398: Int = bones2[var391++];
+var398 += var391;
+while (var391 < var398) {
                                                             var var406: spine.Bone;
-                                                            var406 = bones6[bones2[var399]];
+                                                            var406 = bones6[bones2[var391++]];
                                                             if (!var406.sorted) {
                                                                 var parent15: spine.Bone;
                                                                 parent15 = var406.parent;
@@ -421,14 +380,11 @@ class Skeleton {
                                                     var length12: Int;
                                                     length12 = bones7.length;
                                                     while (var452 < length12) {
-                                                        var var454: Int;
-                                                        var454 = var452;
-                                                        var452++;
-                                                        var var461: Int;
-                                                        var461 = bones7[var454] + var452;
-                                                        for (var462 in var452...var461) {
+                                                        var var461: Int = bones7[var452++];
+var461 += var452;
+while (var452 < var461) {
                                                             var var469: spine.Bone;
-                                                            var469 = bones8[bones7[var462]];
+                                                            var469 = bones8[bones7[var452++]];
                                                             if (!var469.sorted) {
                                                                 var parent19: spine.Bone;
                                                                 parent19 = var469.parent;
@@ -489,14 +445,11 @@ class Skeleton {
                                                     var length13: Int;
                                                     length13 = bones9.length;
                                                     while (var520 < length13) {
-                                                        var var522: Int;
-                                                        var522 = var520;
-                                                        var520++;
-                                                        var var528: Int;
-                                                        var528 = bones9[var522] + var520;
-                                                        for (var529 in var520...var528) {
+                                                        var var528: Int = bones9[var520++];
+var528 += var520;
+while (var520 < var528) {
                                                             var var535: spine.Bone;
-                                                            var535 = bones10[bones9[var529]];
+                                                            var535 = bones10[bones9[var520++]];
                                                             if (!var535.sorted) {
                                                                 var parent23: spine.Bone;
                                                                 parent23 = var535.parent;
@@ -549,14 +502,11 @@ class Skeleton {
                                         var length14: Int;
                                         length14 = bones11.length;
                                         while (var566 < length14) {
-                                            var var568: Int;
-                                            var568 = var566;
-                                            var566++;
-                                            var var575: Int;
-                                            var575 = bones11[var568] + var566;
-                                            for (var576 in var566...var575) {
+                                            var var575: Int = bones11[var566++];
+var575 += var566;
+while (var566 < var575) {
                                                 var var583: spine.Bone;
-                                                var583 = bones12[bones11[var576]];
+                                                var583 = bones12[bones11[var566++]];
                                                 if (!var583.sorted) {
                                                     var parent27: spine.Bone;
                                                     parent27 = var583.parent;

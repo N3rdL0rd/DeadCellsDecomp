@@ -753,16 +753,15 @@ import ui.hud.MiniMap;
     }
 
     public function attachDeadCultistToPlatform(platform: Platform): Void {
-        var cx: Int;
-        var cy: Int;
+        var self = this;
+        var cx: Int = 0;
+        var cy: Int = 0;
         var dir: Int = 1;
         var deadCultistID: Int = 1;
-        var map2: LevelMap = this.map;
-        var var39: Int = platform.left - 1;
-        var platformWalkY: Int = platform.walkY;
         var var68: Bool;
-        if (map2.hasColl(var39, platformWalkY)) {
+        if (this.map.hasColl((platform.left - 1), platform.walkY)) {
             var map3: LevelMap = this.map;
+            var spotK2: Int = 4;
             var var58: Int = platform.left - 1 + platform.walkY * map3.wid;
             var var21: Bool;
             if (var58 >= map3.fastSpots.length) {
@@ -770,7 +769,6 @@ import ui.hud.MiniMap;
             } else {
                 var var22: SpotFlags;
                 var22 = map3.fastSpots[var58];
-                var spotK2: Int = 4;
                 if (var22 != null && (spotK2 > 31 ? var22.high : var22.low) & 1 << spotK2 != 0) { var21 = true; } else { var21 = false; }
             }
             var68 = !var21;
@@ -781,13 +779,11 @@ import ui.hud.MiniMap;
             cx = platform.left;
             cy = platform.walkY;
         } else {
-            var map5: LevelMap = this.map;
-            var var75: Int = platform.left + platform.wid;
-            var platformWalkY2: Int = platform.walkY;
             var var114: Bool;
-            if (map5.hasColl(var75, platformWalkY2)) {
+            if (this.map.hasColl((platform.left + platform.wid), platform.walkY)) {
                 var map4: LevelMap;
                 map4 = this.map;
+                var spotK3: Int = 4;
                 var var99: Int;
                 var99 = platform.left + platform.wid + platform.walkY * map4.wid;
                 var var102: Bool;
@@ -796,7 +792,6 @@ import ui.hud.MiniMap;
                 } else {
                     var var105: SpotFlags;
                     var105 = map4.fastSpots[var99];
-                    var spotK3: Int = 4;
                     if (var105 != null && (spotK3 > 31 ? var105.high : var105.low) & 1 << spotK3 != 0) { var102 = true; } else { var102 = false; }
                 }
                 var114 = !var102;
@@ -810,28 +805,24 @@ import ui.hud.MiniMap;
             } else {
                 var var125: Array<Int>;
                 var125 = ([] : Array<Int>);
-                var var133: Int;
-                var133 = platform.left + platform.wid - 1;
-                for (x in platform.left + 1...var133) {
+                for (x in platform.left + 1...(platform.left + platform.wid - 1)) {
                     var125.push(x);
                 }
-                var dh: tool.DecisionHelper<Dynamic>;
-                dh = new tool.DecisionHelper((cast var125 : Array<Dynamic>));
-                var dhElementsCount: Int;
-                dhElementsCount = dh.elementsCount;
-                for (var137 in 0...dhElementsCount) {
+                var dh: tool.DecisionHelper<Int>;
+                dh = new tool.DecisionHelper<Int>(cast var125);
+                for (var137 in 0...dh.elementsCount) {
                     var var155: Bool;
                     if (!dh.all[var137].out) {
                         var map6: LevelMap;
-                        map6 = this.map;
+                        map6 = self.map;
+                        var spotK4: Int = 22;
                         var var152: Int;
-                        var152 = cast(dh.all[var137].item, Int) + platform.collY * map6.wid;
+                        var152 = dh.all[var137].item + platform.collY * map6.wid;
                         if (var152 >= map6.fastSpots.length) {
                             var155 = false;
                         } else {
                             var var158: SpotFlags;
                             var158 = map6.fastSpots[var152];
-                            var spotK4: Int = 22;
                             if (var158 != null && (spotK4 > 31 ? var158.high : var158.low) & 1 << spotK4 != 0) { var155 = true; } else { var155 = false; }
                         }
                     } else {
@@ -841,21 +832,19 @@ import ui.hud.MiniMap;
                         dh.all[var137].out = true;
                     }
                 }
-                var dhElementsCount2: Int;
-                dhElementsCount2 = dh.elementsCount;
-                for (var175 in 0...dhElementsCount2) {
+                for (var175 in 0...dh.elementsCount) {
                     var var197: Bool;
                     if (!dh.all[var175].out) {
                         var map7: LevelMap;
-                        map7 = this.map;
+                        map7 = self.map;
+                        var spotK5: Int = 23;
                         var var194: Int;
-                        var194 = cast(dh.all[var175].item, Int) + platform.collY * map7.wid;
+                        var194 = dh.all[var175].item + platform.collY * map7.wid;
                         if (var194 >= map7.fastSpots.length) {
                             var197 = false;
                         } else {
                             var var200: SpotFlags;
                             var200 = map7.fastSpots[var194];
-                            var spotK5: Int = 23;
                             if (var200 != null && (spotK5 > 31 ? var200.high : var200.low) & 1 << spotK5 != 0) { var197 = true; } else { var197 = false; }
                         }
                     } else {
@@ -865,17 +854,13 @@ import ui.hud.MiniMap;
                         dh.all[var175].out = true;
                     }
                 }
-                var dhElementsCount3: Int;
-                dhElementsCount3 = dh.elementsCount;
-                for (var217 in 0...dhElementsCount3) {
+                for (var217 in 0...dh.elementsCount) {
                     if (!dh.all[var217].out) {
-                        cast(dh.all[var217].item, Int);
-                        var var233: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var233 = dh.all[var217];
-                        var233.score += Std.random(4);
+                        var scored: Int = dh.all[var217].item;
+                        dh.all[var217].score += Std.random(4);
                     }
                 }
-                cx = cast(dh.getBest(), Int);
+                cx = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
                 cy = platform.walkY;
                 dir = Std.random(2) * 2 - 1;
                 deadCultistID = 2;

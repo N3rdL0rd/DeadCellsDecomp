@@ -37,8 +37,9 @@ class RewardPopup extends Process {
         var ii: tool.InventItem = tool.InventItem.fromItem(item.id, null);
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
         this.controller = Boot.ME.controller.createAccess("RewardPopup", true);
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth0: Null<Bool> = null;
         var zzParent0: h2d.Object<Dynamic> = null;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -47,7 +48,6 @@ class RewardPopup extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -73,8 +73,9 @@ class RewardPopup extends Process {
         } else {
             this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "NOUVEL OBJET DÉBLOQUÉ !", null), null, this.wrapper, null);
         }
+        var zzSmooth1: Null<Bool> = null;
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (wrapper2 != null) {
             wrapper2.addChild(hSprite2);
         }
@@ -83,18 +84,19 @@ class RewardPopup extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite2.smooth = zzSmooth1;
         }
         this.topLine = hSprite2;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey: String = "co_alphaLine";
+        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         this.topLine.alpha = cast(v02, Float);
+        var zzSmooth2: Null<Bool> = null;
         var wrapper3: h2d.Object<Dynamic> = this.wrapper;
-        var hSprite3: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var hSprite3: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (wrapper3 != null) {
             wrapper3.addChild(hSprite3);
         }
@@ -103,14 +105,14 @@ class RewardPopup extends Process {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
         if (zzSmooth2 != null) {
             hSprite3.smooth = zzSmooth2;
         }
         this.botLine = hSprite3;
-        var v03: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey2: String = "co_alphaLine";
+        var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + layoutKey2;
         }
         this.botLine.alpha = cast(v03, Float);
         this.fItem = new h2d.Flow(this.wrapper);
@@ -124,35 +126,32 @@ class RewardPopup extends Process {
         fText.onBeforeReflow = () -> {
         var var17: Int = Std.int(this.box.wid * 0.85);
         var var20: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 2);
-        var var24: Int = var17 - Std.int(icon.get_pixelScale() * var20);
+        var var24: Int = var17 - Std.int(var20 * icon.get_pixelScale());
         var fItemHorizontalSpacing: Int = this.fItem.horizontalSpacing;
-        textItem.maxWidthWanted = var24 - fItemHorizontalSpacing;
+        var itemWid: Float = var24 - fItemHorizontalSpacing;
+        textItem.maxWidthWanted = itemWid;
         textItem.onResize();
         var var35: Int = Std.int(this.box.wid * 0.85);
         var var42: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 2);
-        var var48: Int = var35 - Std.int(icon.get_pixelScale() * var42);
+        var var48: Int = var35 - Std.int(var42 * icon.get_pixelScale());
         var fItemHorizontalSpacing2: Int = this.fItem.horizontalSpacing;
-        textDesc.maxWidthWanted = var48 - fItemHorizontalSpacing2;
+        var descWid: Float = var48 - fItemHorizontalSpacing2;
+        textDesc.maxWidthWanted = descWid;
         textDesc.onResize();
         var var61: Int = Std.int(this.get_pixelScale() * 3.0);
         fText.set_verticalSpacing(var61);
         return;
     };
         this.fItem.onBeforeReflow = () -> {
-        var var16: h2d.FlowAlign;
-        this.fItem.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
+                this.fItem.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
         icon.onResize();
         fText.reflow();
         var fItem2: h2d.Flow = this.fItem;
         var outerHeight: Int = fText.get_outerHeight();
         var var11: Int = Skill.ICONBG_SIZE;
         var var13: Int = (icon.mainBg == null ? 0 : 2);
-        if (Std.int(icon.get_pixelScale() * (var11 + var13)) < outerHeight) {
-            var16 = h2d.FlowAlign.Top;
-        } else {
-            var16 = h2d.FlowAlign.Middle;
-        }
-        fItem2.set_verticalAlign(var16);
+var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
+        fItem2.set_verticalAlign(Std.int(iconHei) < outerHeight ? h2d.FlowAlign.Top : h2d.FlowAlign.Middle);
         return;
     };
         if (item.group == 13) {
@@ -193,45 +192,39 @@ class RewardPopup extends Process {
         var x2: Float = this.root.globalToLocal(icon.localToGlobal(null)).x;
         var var7: Int = Skill.ICONBG_SIZE;
         var var9: Int = (icon.mainBg == null ? 0 : 2);
-        var var14: Float = x2 + (Std.int(icon.get_pixelScale() * (var7 + var9)) >> 1);
+        var var14: Float = x2 + (Std.int((var7 + var9) * icon.get_pixelScale()) >> 1);
         var y2: Float = this.root.globalToLocal(icon.localToGlobal(null)).y;
         var var65: Int = Skill.ICONBG_SIZE;
         var var68: Int = (icon.mainBg == null ? 0 : 12);
-        var var18: Float = y2 + (Std.int(icon.get_pixelScale() * (var65 + var68)) >> 1);
+        var var18: Float = y2 + (Std.int((var65 + var68) * icon.get_pixelScale()) >> 1);
         var var76: Int = 0;
         var var79: Int = 50 + Std.random(11);
         while (var76 < var79) {
             var76++;
-            var tileRandom: h2d.Tile = Assets.fx.getTileRandom("fxDotLarge", 0.0, 0.0, null, null);
+            var tileRandom: h2d.Tile = Assets.fx.getTileRandom("fxDotLarge", (null : Int->Int), null);
             var var80: RewardPopup = this;
-            var pixelScale: (Void -> Float) = var80.get_pixelScale;
             var pixelScale2: Float = var80.get_pixelScale();
-            var var84: Float = Math.random() * (pixelScale2 * 10.0);
+            var amp_pixelScale2: Float = pixelScale2 * 10.0;
+            var var84: Float = Math.random() * amp_pixelScale2;
             var var90: Float = var14 + var84 * (Std.random(2) * 2 - 1);
             var var91: RewardPopup = this;
-            var pixelScale3: (Void -> Float) = var91.get_pixelScale;
             var pixelScale4: Float = var91.get_pixelScale();
-            var var96: Float = Math.random() * (pixelScale4 * 10.0);
+            var amp_pixelScale4: Float = pixelScale4 * 10.0;
+            var var96: Float = Math.random() * amp_pixelScale4;
             var var35: Float = Std.random(2) * 2 - 1;
-            var fxPool2: ParticlePool = this.fxPool;
-            var fxSb2: h2d.SpriteBatch = this.fxSb;
-            var fxTile: tool.FxTileCache.FxTile = new tool.FxTileCache.FxTile(null, tileRandom);
-            var alloc2: HParticle = fxPool2.alloc(fxSb2, fxTile, var90, var18 + var96 * var35, false, null, null);
+                                    var py: Float = var18 + var96 * var35;
+            var alloc2: HParticle = this.fxPool.alloc(this.fxSb, new tool.FxTileCache.FxTile(null, tileRandom), var90, py, false, null, null);
             var var111: Float = 2.0 + Math.random() * 4.0;
-            var y3: Float = alloc2.y;
             var var113: Float = var18 - alloc2.y;
-            var x3: Float = alloc2.x;
             var var115: Float = Math.atan2(var113, var14 - alloc2.x);
             var var116: Float = Math.cos(var115);
             alloc2.dx = -var116 * var111;
             var var119: Float = Math.sin(var115);
             alloc2.dy = -var119 * var111;
             alloc2.setFadeS(0.3 + Math.random() * 0.10000000000000003, 0.0, 0.2 + Math.random() * 0.09999999999999998);
-            var var135: Float = Math.random() * 0.020000000000000018;
-            alloc2.frictX = alloc2.frictY = 0.97 + var135;
+            alloc2.frictX = alloc2.frictY = 0.97 + Math.random() * 0.020000000000000018;
             alloc2.set_lifeS(0.4 + Math.random() * 0.4);
             var var143: RewardPopup = this;
-            var pixelScale5: (Void -> Float) = var143.get_pixelScale;
             var pixelScale6: Float = var143.get_pixelScale();
             var var150: Float = 1.0 + Math.random() * 3.0;
             alloc2.scaleX = alloc2.scaleY = pixelScale6 * var150;
@@ -239,7 +232,7 @@ class RewardPopup extends Process {
             alloc2.colorAnimS(12701214, 13391904, 0.3 + Math.random() * 0.3);
             alloc2.gy = Math.random() * 0.2;
         }
-        var tileRandom2: h2d.Tile = Assets.fx.getTileRandom("circleReward", 0.0, 0.0, null, null);
+        var tileRandom2: h2d.Tile = Assets.fx.getTileRandom("circleReward", (null : Int->Int), null);
         var alloc3: HParticle = this.fxPool.alloc(this.fxSb, new tool.FxTileCache.FxTile(null, tileRandom2), var14, var18, false, null, null);
         alloc3.a = 0.5;
         alloc3.ds = 0.15;

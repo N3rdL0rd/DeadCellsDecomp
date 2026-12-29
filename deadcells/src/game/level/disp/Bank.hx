@@ -428,50 +428,43 @@ class Bank extends BiomeDisp {
         var tWidth: Int = _size;
         var tHeight: Int = _size;
         var outside: Bool = false;
-        while (zone.xmax >= posX + _size) {
+        while (zone.xmax >= posX + tWidth) {
             var px: Int = posX * 24;
-            var var24: Bool;
-            var24 = this.lmap.hasZoneDecoFlag(DecoFlag.WallUsed, posX - 1, zone.ymin, _size + 2, _size);
-            if (!var24 && !this.lmap.hasZoneDecoFlag(DecoFlag.Collision, posX - 1, zone.ymin, tWidth + 2, tHeight) && !this.lmap.hasZoneDecoFlag(DecoFlag.Door, posX - 1, zone.ymin, tWidth + 2, tHeight) && !this.lmap.hasZoneDecoFlag(DecoFlag.Water, posX - 1, zone.ymin, tWidth + 2, tHeight) && !this.lmap.hasZoneDecoFlag(DecoFlag.NoDeco, posX - 1, zone.ymin, tWidth + 2, tHeight)) {
-                var24 = this.lmap.hasZoneDecoFlag(DecoFlag.BgWall, posX - 1, zone.ymin, tWidth + 2, tHeight, true);
-                if (!var24) {
+            if (this.lmap.hasZoneDecoFlag(DecoFlag.WallUsed, posX - 1, zone.ymin, tWidth + 2, tHeight) || this.lmap.hasZoneDecoFlag(DecoFlag.Collision, posX - 1, zone.ymin, tWidth + 2, tHeight) || this.lmap.hasZoneDecoFlag(DecoFlag.Door, posX - 1, zone.ymin, tWidth + 2, tHeight) || this.lmap.hasZoneDecoFlag(DecoFlag.Water, posX - 1, zone.ymin, tWidth + 2, tHeight) || this.lmap.hasZoneDecoFlag(DecoFlag.NoDeco, posX - 1, zone.ymin, tWidth + 2, tHeight)) {
+                posX += tWidth;
+                continue;
+            }
+                if (!this.lmap.hasZoneDecoFlag(DecoFlag.BgWall, posX - 1, zone.ymin, tWidth + 2, tHeight, true)) {
                     outside = true;
                 }
                 var t: h2d.Tile = null;
-                var rng2: Rand = this.rng;
-                var var102: Float = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var102;
-                var var36: Float = ((Std.int(var102) & 1073741823) : Int) % 10007;
+                var var36: Float = this.rng.random(10007);
                 var36 /= 10007.0;
-                var frame: Int;
                 if (var36 < 0.8 && !outside) {
                     var levelSlib: SpriteLib;
                     levelSlib = this.level.slib;
                     var rngRandom: ((Int) -> Int);
                     rngRandom = this.rng.random;
-                    if (0 < 0 || !levelSlib.groups.exists("alcoveInside") || (levelSlib.groups.get("alcoveInside") : LibGroup).frames.length <= 0) {
+                    var zero: Int = 0;
+                    if (zero < 0 || !levelSlib.groups.exists("alcoveInside") || (levelSlib.groups.get("alcoveInside") : LibGroup).frames.length <= zero) {
                         throw "Unknown group " + "alcoveInside";
                     }
-                    frame = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("alcoveInside") : LibGroup).frames.length);
+                                        var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("alcoveInside") : LibGroup).frames.length);
                     t = this.level.slib.getTile("alcoveInside", frame, 0.0, 1.0, null);
                 } else {
-                    var rng3: Rand;
-                    rng3 = this.rng;
-                    var var132: Float;
-                    var132 = (rng3.seed * 16807.0) % 2147483647.0;
-                    rng3.seed = var132;
                     var var47: Float;
-                    var47 = ((Std.int(var132) & 1073741823) : Int) % 10007;
+                    var47 = this.rng.random(10007);
                     var47 /= 10007.0;
                     if (var47 < 0.5 && outside) {
                         var levelSlib2: SpriteLib;
                         levelSlib2 = this.level.slib;
                         var rngRandom2: ((Int) -> Int);
                         rngRandom2 = this.rng.random;
-                        if (0 < 0 || !levelSlib2.groups.exists("alcove") || (levelSlib2.groups.get("alcove") : LibGroup).frames.length <= 0) {
+                        var zero: Int = 0;
+                        if (zero < 0 || !levelSlib2.groups.exists("alcove") || (levelSlib2.groups.get("alcove") : LibGroup).frames.length <= zero) {
                             throw "Unknown group " + "alcove";
                         }
-                        frame = (rngRandom2 == null ? Std.random : rngRandom2)((levelSlib2.groups.get("alcove") : LibGroup).frames.length);
+                                            var frame: Int = (rngRandom2 == null ? Std.random : rngRandom2)((levelSlib2.groups.get("alcove") : LibGroup).frames.length);
                         t = this.level.slib.getTile("alcove", frame, 0.0, 1.0, null);
                     }
                 }
@@ -499,9 +492,6 @@ class Bank extends BiomeDisp {
                 }
                 outside = false;
                 posX += tWidth;
-            } else {
-                posX += tWidth;
-            }
         }
     }
 

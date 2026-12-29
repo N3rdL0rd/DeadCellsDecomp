@@ -50,17 +50,17 @@ class LifeBar {
         pivot2.isUndefined = false;
         hSpriteBE.updateTile();
         this.outline = hSpriteBE;
+        {
         var outline2: HSpriteBE = this.outline;
         var lineCol2: Int = this.lineCol;
-        var var28: Float = 16777215 >>> 16;
-        var var29: Float = var28 + ((((lineCol2 >>> 16 : UInt))) - var28) * 1.0;
-        outline2.r = Std.int((var29 > 0.0 ? var29 + 0.5 : (var29 < 0.0 ? var29 - 0.5 : 0.0))) / 255.0;
-        var var100: Float = 16777215 >>> 8 & 255;
-        var var107: Float = var100 + ((((lineCol2 >>> 8 & 255 : UInt))) - var100) * 1.0;
-        outline2.g = Std.int((var107 > 0.0 ? var107 + 0.5 : (var107 < 0.0 ? var107 - 0.5 : 0.0))) / 255.0;
-        var var119: Float = 16777215 & 255;
-        var var124: Float = var119 + (((lineCol2 & 255 : UInt)) - var119) * 1.0;
-        outline2.b = Std.int((var124 > 0.0 ? var124 + 0.5 : (var124 < 0.0 ? var124 - 0.5 : 0.0))) / 255.0;
+        var rtChannelWeight26: Float = 1.0;
+        var var28: Float = (((16777215 : UInt) >>> 16) : UInt);
+        outline2.r = libs.MLib.round(var28 + (((lineCol2 >>> 16) : UInt) - var28) * rtChannelWeight26) / 255.0;
+        var var100: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        outline2.g = libs.MLib.round(var100 + (((lineCol2 >>> 8 & 255) : UInt) - var100) * rtChannelWeight26) / 255.0;
+        var var119: Float = (((16777215 : UInt) & 255) : UInt);
+        outline2.b = libs.MLib.round(var119 + (((lineCol2 & 255) : UInt) - var119) * rtChannelWeight26) / 255.0;
+        }
         this.outline.a = this.lineAlpha;
         this.outline.scaleX = wid / this.outline.t.width;
         this.outline.scaleY = hei / this.outline.t.height;
@@ -76,10 +76,14 @@ class LifeBar {
         pivot3.isUndefined = false;
         hSpriteBE2.updateTile();
         this.bg = hSpriteBE2;
+        {
         var bg2: HSpriteBE = this.bg;
-        var var181: Float = (col >> 16 & 255) / 255.0;
-        var var184: Float = (col >> 8 & 255) / 255.0;
-        var var187: Float = (col & 255) / 255.0;
+        var colR: Int = col >> 16 & 255;
+        var colG: Int = col >> 8 & 255;
+        var colB: Int = col & 255;
+        var var181: Float = colR / 255.0;
+        var var184: Float = colG / 255.0;
+        var var187: Float = colB / 255.0;
         var var188: Float;
         if (var184 >= var181 && var187 >= var181) {
             var188 = var181;
@@ -126,65 +130,60 @@ class LifeBar {
                 var191 -= 1.0;
             }
         }
-        var var232: Int;
-        var var233: Int;
-        var var234: Int;
+        var bright: Float = 0.0;
+        bright = 0.3;
+        var var234: Int = 0;
+        var var233: Int = 0;
+        var var232: Int = 0;
         if (var192 == 0.0) {
-            var var48: Int = Math.round(0.3 * 255.0);
-            var232 = var48;
-            var233 = var48;
-            var234 = var48;
+            var234 = var233 = var232 = Math.round(bright * 255.0);
         } else {
             var var236: Float = var191 * 6.0;
-            var var237: Int = Math.floor(var191 * 6.0);
-            var var239: Float = 0.3 * (1.0 - var192);
-            var var241: Float = 0.3 * (1.0 - var192 * (var236 - var237));
-            var var247: Float = 0.3 * (1.0 - var192 * (1.0 - (var236 - var237)));
-            var var249: Float;
-            var var250: Float;
-            var var251: Float;
-            if (var237 != 0 && var237 != 6) {
-                switch (var237) {
-                    case 1:
-                        var249 = var241;
-                        var250 = 0.3;
-                        var251 = var239;
-                    case 2:
-                        var249 = var239;
-                        var250 = 0.3;
-                        var251 = var247;
-                    case 3:
-                        var249 = var239;
-                        var250 = var241;
-                        var251 = 0.3;
-                    case 4:
-                        var249 = var247;
-                        var250 = var239;
-                        var251 = 0.3;
-                    default:
-                        var249 = 0.3;
-                        var250 = var239;
-                        var251 = var241;
-                }
-            } else {
-                var249 = 0.3;
+            var var237: Int = Math.floor(var236);
+            var var239: Float = bright * (1.0 - var192);
+            var var241: Float = bright * (1.0 - var192 * (var236 - var237));
+            var var247: Float = bright * (1.0 - var192 * (1.0 - (var236 - var237)));
+            var var249: Float = 0.0;
+            var var250: Float = 0.0;
+            var var251: Float = 0.0;
+            if (var237 == 0 || var237 == 6) {
+                var249 = bright;
                 var250 = var247;
                 var251 = var239;
+            } else if (var237 == 1) {
+                var249 = var241;
+                var250 = bright;
+                var251 = var239;
+            } else if (var237 == 2) {
+                var249 = var239;
+                var250 = bright;
+                var251 = var247;
+            } else if (var237 == 3) {
+                var249 = var239;
+                var250 = var241;
+                var251 = bright;
+            } else if (var237 == 4) {
+                var249 = var247;
+                var250 = var239;
+                var251 = bright;
+            } else {
+                var249 = bright;
+                var250 = var239;
+                var251 = var241;
             }
             var234 = Math.round(var249 * 255.0);
             var233 = Math.round(var250 * 255.0);
             var232 = Math.round(var251 * 255.0);
         }
         var var269: Int = var234 << 16 | var233 << 8 | var232;
-        var var274: Float = 16777215 >>> 16;
-        var var280: Float = var274 + ((((var269 >>> 16 : UInt))) - var274) * 1.0;
-        bg2.r = Std.int((var280 > 0.0 ? var280 + 0.5 : (var280 < 0.0 ? var280 - 0.5 : 0.0))) / 255.0;
-        var var295: Float = 16777215 >>> 8 & 255;
-        var var303: Float = var295 + ((((var269 >>> 8 & 255 : UInt))) - var295) * 1.0;
-        bg2.g = Std.int((var303 > 0.0 ? var303 + 0.5 : (var303 < 0.0 ? var303 - 0.5 : 0.0))) / 255.0;
-        var var316: Float = 16777215 & 255;
-        var var322: Float = var316 + (((var269 & 255 : UInt)) - var316) * 1.0;
-        bg2.b = Std.int((var322 > 0.0 ? var322 + 0.5 : (var322 < 0.0 ? var322 - 0.5 : 0.0))) / 255.0;
+        var rtChannelWeight150: Float = 1.0;
+        var var274: Float = (((16777215 : UInt) >>> 16) : UInt);
+        bg2.r = libs.MLib.round(var274 + (((var269 >>> 16) : UInt) - var274) * rtChannelWeight150) / 255.0;
+        var var295: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        bg2.g = libs.MLib.round(var295 + (((var269 >>> 8 & 255) : UInt) - var295) * rtChannelWeight150) / 255.0;
+        var var316: Float = (((16777215 : UInt) & 255) : UInt);
+        bg2.b = libs.MLib.round(var316 + (((var269 & 255) : UInt) - var316) * rtChannelWeight150) / 255.0;
+        }
         this.bg.scaleX = (wid - this.padding * 2) / this.bg.t.width;
         this.bg.scaleY = (hei - this.padding * 2) / this.bg.t.height;
         var assetsGameElements3: SpriteLib = Assets.gameElements;
@@ -199,16 +198,16 @@ class LifeBar {
         pivot4.isUndefined = false;
         hSpriteBE3.updateTile();
         this.lastMax = hSpriteBE3;
+        {
         var lastMax2: HSpriteBE = this.lastMax;
-        var var380: Float = 16777215 >>> 16;
-        var var387: Float = var380 + ((16777215 >>> 16) - var380) * 1.0;
-        lastMax2.r = Std.int((var387 > 0.0 ? var387 + 0.5 : (var387 < 0.0 ? var387 - 0.5 : 0.0))) / 255.0;
-        var var402: Float = 16777215 >>> 8 & 255;
-        var var411: Float = var402 + ((16777215 >>> 8 & 255) - var402) * 1.0;
-        lastMax2.g = Std.int((var411 > 0.0 ? var411 + 0.5 : (var411 < 0.0 ? var411 - 0.5 : 0.0))) / 255.0;
-        var var424: Float = 16777215 & 255;
-        var var431: Float = var424 + ((16777215 & 255) - var424) * 1.0;
-        lastMax2.b = Std.int((var431 > 0.0 ? var431 + 0.5 : (var431 < 0.0 ? var431 - 0.5 : 0.0))) / 255.0;
+        var rtChannelWeight174: Float = 1.0;
+        var var380: Float = (((16777215 : UInt) >>> 16) : UInt);
+        lastMax2.r = libs.MLib.round(var380 + ((((16777215 : UInt) >>> 16) : UInt) - var380) * rtChannelWeight174) / 255.0;
+        var var402: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        lastMax2.g = libs.MLib.round(var402 + ((((16777215 : UInt) >>> 8 & 255) : UInt) - var402) * rtChannelWeight174) / 255.0;
+        var var424: Float = (((16777215 : UInt) & 255) : UInt);
+        lastMax2.b = libs.MLib.round(var424 + ((((16777215 : UInt) & 255) : UInt) - var424) * rtChannelWeight174) / 255.0;
+        }
         this.lastMax.a = 0.75;
         this.lastMax.scaleX = 0.0;
         var assetsGameElements4: SpriteLib = Assets.gameElements;
@@ -223,16 +222,16 @@ class LifeBar {
         pivot5.isUndefined = false;
         hSpriteBE4.updateTile();
         this.bar = hSpriteBE4;
+        {
         var bar2: HSpriteBE = this.bar;
-        var var471: Float = 16777215 >>> 16;
-        var var477: Float = var471 + ((((col >>> 16 : UInt))) - var471) * 1.0;
-        bar2.r = Std.int((var477 > 0.0 ? var477 + 0.5 : (var477 < 0.0 ? var477 - 0.5 : 0.0))) / 255.0;
-        var var492: Float = 16777215 >>> 8 & 255;
-        var var500: Float = var492 + ((((col >>> 8 & 255 : UInt))) - var492) * 1.0;
-        bar2.g = Std.int((var500 > 0.0 ? var500 + 0.5 : (var500 < 0.0 ? var500 - 0.5 : 0.0))) / 255.0;
-        var var513: Float = 16777215 & 255;
-        var var519: Float = var513 + (((col & 255 : UInt)) - var513) * 1.0;
-        bar2.b = Std.int((var519 > 0.0 ? var519 + 0.5 : (var519 < 0.0 ? var519 - 0.5 : 0.0))) / 255.0;
+        var rtChannelWeight198: Float = 1.0;
+        var var471: Float = (((16777215 : UInt) >>> 16) : UInt);
+        bar2.r = libs.MLib.round(var471 + (((col >>> 16) : UInt) - var471) * rtChannelWeight198) / 255.0;
+        var var492: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        bar2.g = libs.MLib.round(var492 + (((col >>> 8 & 255) : UInt) - var492) * rtChannelWeight198) / 255.0;
+        var var513: Float = (((16777215 : UInt) & 255) : UInt);
+        bar2.b = libs.MLib.round(var513 + (((col & 255) : UInt) - var513) * rtChannelWeight198) / 255.0;
+        }
         var outline3: HSpriteBE = this.outline;
         outline3.x = this.x;
         outline3.y = this.y;

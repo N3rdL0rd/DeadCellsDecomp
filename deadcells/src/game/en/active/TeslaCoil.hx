@@ -1045,54 +1045,14 @@ class TeslaCoil extends en.active.Turret {
     }
 
     public override function postUpdate(): Void {
-        var spr2: HSprite;
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
         var var19: LibGroup;
-        var lib2: SpriteLib;
         var var93: LibGroup;
         var var24: FrameData;
-        var var33: pr.Level;
-        var var132: Float;
-        var var142: Float;
         var var38: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var item3: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var propsColor: Null<Int>;
         var var44: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var item4: tool.InventItem;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var232: Int;
-        var randomX: Float;
-        var var249: Int;
-        var randomY: Float;
-        var fx2: Fx;
-        var headX: Float;
-        var headY: Float;
-        var var278: Float;
-        var var284: Float;
         var var289: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var item5: tool.InventItem;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
-        var propsColor2: Null<Int>;
         var var315: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var item6: tool.InventItem;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind5: tool.InventItemKind;
-        var fx3: Fx;
-        var var377: Int;
         var var379: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var item7: tool.InventItem;
-        var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind6: tool.InventItemKind;
-        var spr4: HSprite;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName3: String;
         var var441: LibGroup;
         var lib5: SpriteLib;
         var groupName4: String;
@@ -1100,57 +1060,56 @@ class TeslaCoil extends en.active.Turret {
         var var449: FrameData;
         super.postUpdate();
         if (this.cd.fastCheck.exists(-1900019712)) {
-            var sprGroupName: String = this.spr.groupName;
-            var var9: String = "turretCoil";
-            if (sprGroupName == "turretCoil") {
-                spr2 = this.spr;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
+            if (this.spr.groupName == "turretCoil") {
+                var spr2: HSprite = this.spr;
+                var rtVisualLibrary60:SpriteLib = null;
+                var rtVisualFrame60:Int = 0;
+                if (rtVisualLibrary60 != null) {
+                    if (rtVisualLibrary60.pages == null || rtVisualLibrary60.pages.length == 0) {
                         throw "sprite sheet has no backing texture, please generate one";
                     }
                     if (spr2.allocated && spr2.lib != null) {
                         spr2.lib.removeChild(spr2);
                     }
-                    spr2.lib = null;
+                    spr2.lib = rtVisualLibrary60;
                     if (spr2.allocated) {
                         spr2.lib.addChild(spr2);
                     }
                     if (spr2.pivot.isUndefined) {
-                        pivot2 = spr2.pivot;
+                        var pivot2: SpritePivot = spr2.pivot;
                         pivot2.centerFactorX = spr2.lib.defaultCenterX;
                         pivot2.centerFactorY = spr2.lib.defaultCenterY;
                         pivot2.usingFactor = true;
                         pivot2.isUndefined = false;
                     }
                 }
-                var9 = spr2.groupName;
-                if (var9 != "turretCoilOn") {
+                if ("turretCoilOn" != spr2.groupName) {
                     spr2.groupName = "turretCoilOn";
                 }
                 if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                    lib3 = spr2.lib;
-                    groupName2 = spr2.groupName;
+                    var lib3: SpriteLib = spr2.lib;
+                    var groupName2: String = spr2.groupName;
                     if (groupName2 == null) {
                         var19 = lib3.currentGroup;
                     } else {
                         var19 = lib3.groups.get(groupName2);
                     }
                     spr2.group = var19;
-                    lib2 = spr2.lib;
-                    var9 = spr2.groupName;
-                    if (var9 == null) {
+                    var lib2: SpriteLib = spr2.lib;
+                    var groupName5: String = spr2.groupName;
+                    if (groupName5 == null) {
                         var93 = lib2.currentGroup;
                     } else {
-                        var93 = lib2.groups.get(var9);
+                        var93 = lib2.groups.get(groupName5);
                     }
                     if (var93 == null) {
                         var24 = null;
                     } else {
-                        var24 = var93.frames[0];
+                        var24 = var93.frames[rtVisualFrame60];
                     }
                     spr2.frameData = var24;
                     if (spr2.frameData == null) {
-                        throw 'Unknown frame: ${spr2.groupName}(${0})';
+                        throw 'Unknown frame: ${spr2.groupName}(${rtVisualFrame60})';
                     }
                     if (spr2.rawTile == null) {
                         spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
@@ -1161,20 +1120,21 @@ class TeslaCoil extends en.active.Turret {
                         spr2.onPageChange();
                     }
                     spr2.lastPage = spr2.frameData.page;
-                    spr2.setFrame(0);
+                    spr2.setFrame(rtVisualFrame60);
                 } else {
                     spr2.setEmptyTexture();
                 }
-                var33 = this._level;
-                var132 = this.cx + this.xr;
-                var142 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var var33: pr.Level = this._level;
+                var var132: Float = (this.cx + this.xr) * 24.0;
+                var var142: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 if (this.item == null) {
                     var38 = null;
                 } else {
-                    item3 = this.item;
+                    var item3: tool.InventItem = this.item;
                     if (item3._itemData == null) {
-                        dataItem = Data.item;
-                        kind2 = item3.kind;
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var var9: String;
+                        var kind2: tool.InventItemKind = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam497):
                                 var9 = enumParam497;
@@ -1207,14 +1167,15 @@ class TeslaCoil extends en.active.Turret {
                     }
                     var38 = (cast item3._itemData);
                 }
-                propsColor = var38.props.color;
+                var propsColor: Null<Int> = var38.props.color;
                 if (this.item == null) {
                     var44 = null;
                 } else {
-                    item4 = this.item;
+                    var item4: tool.InventItem = this.item;
                     if (item4._itemData == null) {
-                        dataItem2 = Data.item;
-                        kind3 = item4.kind;
+                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var var9: String;
+                        var kind3: tool.InventItemKind = item4.kind;
                         switch (kind3) {
                             case Weapon(enumParam509):
                                 var9 = enumParam509;
@@ -1247,30 +1208,31 @@ class TeslaCoil extends en.active.Turret {
                     }
                     var44 = (cast item4._itemData);
                 }
-                FlashLight.create(var33, var132 * 24.0, var142, cast(propsColor, Int), 120.0, cast 2, var44.props.effectCD, null);
+                FlashLight.create(var33, var132, var142, cast(propsColor, Int), 120.0, cast 2, var44.props.effectCD, null);
             }
             var spr3: HSprite = this.spr;
             var var200: Float = spr3.x + Std.random(2) * (Std.random(2) * 2 - 1);
             spr3.posChanged = true;
             spr3.x = var200;
-            if (!this.cd._hasSetF(-1895825408, Math.random() * 0.2 * this.cd.baseFps, false)) {
-                var232 = this.rangeCase * 24;
-                randomX = (24.0 + Math.random() * (var232 - 24.0)) * (Std.random(2) * 2 - 1);
-                var249 = this.rangeCase * 24;
-                randomY = 24.0 + Math.random() * (var249 - 24.0);
+            if (!this.cd._hasSetF(-1895825408, ({ var rate: tool.Cooldown = this.cd; Math.random() * 0.2 * rate.baseFps; }), false)) {
+                var var232: Int = this.rangeCase * 24;
+                var randomX: Float = (24.0 + Math.random() * (var232 - 24.0)) * (Std.random(2) * 2 - 1);
+                var var249: Int = this.rangeCase * 24;
+                var randomY: Float = 24.0 + Math.random() * (var249 - 24.0);
                 if (super.sightCheckCase(Std.int(((this.cx + this.xr) * 24.0 + randomX) / 24.0), Std.int(((this.cy + this.yr) * 24.0 - randomY) / 24.0), false, null)) {
-                    fx2 = this._level.fx;
-                    headX = super.get_headX();
-                    headY = super.get_headY();
-                    var278 = this.cx + this.xr;
-                    var284 = this.cy + this.yr;
+                    var fx2: Fx = this._level.fx;
+                    var headX: Float = super.get_headX();
+                    var headY: Float = super.get_headY();
+                    var var278: Float = (this.cx + this.xr) * 24.0;
+                    var var284: Float = (this.cy + this.yr) * 24.0;
                     if (this.item == null) {
                         var289 = null;
                     } else {
-                        item5 = this.item;
+                        var item5: tool.InventItem = this.item;
                         if (item5._itemData == null) {
-                            dataItem3 = Data.item;
-                            kind4 = item5.kind;
+                            var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var var9: String;
+                            var kind4: tool.InventItemKind = item5.kind;
                             switch (kind4) {
                                 case Weapon(enumParam521):
                                     var9 = enumParam521;
@@ -1303,14 +1265,15 @@ class TeslaCoil extends en.active.Turret {
                         }
                         var289 = (cast item5._itemData);
                     }
-                    propsColor2 = var289.props.color2;
+                    var propsColor2: Null<Int> = var289.props.color2;
                     if (this.item == null) {
                         var315 = null;
                     } else {
-                        item6 = this.item;
+                        var item6: tool.InventItem = this.item;
                         if (item6._itemData == null) {
-                            dataItem4 = Data.item;
-                            kind5 = item6.kind;
+                            var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var var9: String;
+                            var kind5: tool.InventItemKind = item6.kind;
                             switch (kind5) {
                                 case Weapon(enumParam533):
                                     var9 = enumParam533;
@@ -1343,19 +1306,20 @@ class TeslaCoil extends en.active.Turret {
                         }
                         var315 = (cast item6._itemData);
                     }
-                    fx2.lightningBolt(headX, headY, var278 * 24.0 + randomX, var284 * 24.0 - randomY, 0.2, cast(propsColor2, Int), cast(var315.props.color, Int), null, false, false);
+                    fx2.lightningBolt(headX, headY, var278 + randomX, var284 - randomY, 0.2, cast(propsColor2, Int), cast(var315.props.color, Int), null, false, false);
                 }
             }
             if (!this.cd._hasSetF(-1893728256, 0.4 * this.cd.baseFps, false)) {
-                fx3 = this._level.fx;
-                var377 = this.rangeCase * 24;
+                var fx3: Fx = this._level.fx;
+                var var377: Int = this.rangeCase * 24;
                 if (this.item == null) {
                     var379 = null;
                 } else {
-                    item7 = this.item;
+                    var item7: tool.InventItem = this.item;
                     if (item7._itemData == null) {
-                        dataItem5 = Data.item;
-                        kind6 = item7.kind;
+                        var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var var9: String;
+                        var kind6: tool.InventItemKind = item7.kind;
                         switch (kind6) {
                             case Weapon(enumParam545):
                                 var9 = enumParam545;
@@ -1392,32 +1356,34 @@ class TeslaCoil extends en.active.Turret {
             }
         } else {
             if (this.spr.groupName == "turretCoilOn") {
-                spr4 = this.spr;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
+                var spr4: HSprite = this.spr;
+                var rtVisualLibrary349:SpriteLib = null;
+                var rtVisualFrame349:Int = 0;
+                if (rtVisualLibrary349 != null) {
+                    if (rtVisualLibrary349.pages == null || rtVisualLibrary349.pages.length == 0) {
                         throw "sprite sheet has no backing texture, please generate one";
                     }
                     if (spr4.allocated && spr4.lib != null) {
                         spr4.lib.removeChild(spr4);
                     }
-                    spr4.lib = null;
+                    spr4.lib = rtVisualLibrary349;
                     if (spr4.allocated) {
                         spr4.lib.addChild(spr4);
                     }
                     if (spr4.pivot.isUndefined) {
-                        pivot3 = spr4.pivot;
+                        var pivot3: SpritePivot = spr4.pivot;
                         pivot3.centerFactorX = spr4.lib.defaultCenterX;
                         pivot3.centerFactorY = spr4.lib.defaultCenterY;
                         pivot3.usingFactor = true;
                         pivot3.isUndefined = false;
                     }
                 }
-                if (spr4.groupName != "turretCoil") {
+                if ("turretCoil" != spr4.groupName) {
                     spr4.groupName = "turretCoil";
                 }
                 if (!spr4.destroyed && spr4.lib != null && spr4.groupName != null) {
-                    lib4 = spr4.lib;
-                    groupName3 = spr4.groupName;
+                    var lib4: SpriteLib = spr4.lib;
+                    var groupName3: String = spr4.groupName;
                     if (groupName3 == null) {
                         var441 = lib4.currentGroup;
                     } else {
@@ -1434,11 +1400,11 @@ class TeslaCoil extends en.active.Turret {
                     if (var446 == null) {
                         var449 = null;
                     } else {
-                        var449 = var446.frames[0];
+                        var449 = var446.frames[rtVisualFrame349];
                     }
                     spr4.frameData = var449;
                     if (spr4.frameData == null) {
-                        throw 'Unknown frame: ${spr4.groupName}(${0})';
+                        throw 'Unknown frame: ${spr4.groupName}(${rtVisualFrame349})';
                     }
                     if (spr4.rawTile == null) {
                         spr4.rawTile = spr4.lib.pages[spr4.frameData.page].clone();
@@ -1449,7 +1415,7 @@ class TeslaCoil extends en.active.Turret {
                         spr4.onPageChange();
                     }
                     spr4.lastPage = spr4.frameData.page;
-                    spr4.setFrame(0);
+                    spr4.setFrame(rtVisualFrame349);
                 } else {
                     spr4.setEmptyTexture();
                 }

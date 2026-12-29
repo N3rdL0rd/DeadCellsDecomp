@@ -584,7 +584,6 @@ class UserStats implements hxbit.Serializable {
     }
 
     public function reachBiome(id: String, lastid: String): Void {
-        var heroCd: tool.Cooldown;
         var var315: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
@@ -598,7 +597,8 @@ class UserStats implements hxbit.Serializable {
                 Achievements.setAchievement(EAchievement.BIOME_REACHED_BANK);
             case "BeholderPit":
                 Achievements.setAchievement(EAchievement.BIOME_REACHED_BEHOLDERPIT);
-            case "BoatDock", "PrisonStart":
+            case "BoatDock":
+            case "PrisonStart":
             case "Bridge":
                 Achievements.setAchievement(EAchievement.BIOME_REACHED_BRIDGE);
             case "Castle":
@@ -618,7 +618,7 @@ class UserStats implements hxbit.Serializable {
             case "Distillery":
                 Achievements.setAchievement(EAchievement.BIOME_REACHED_DISTILLERY);
                 if (pr.Game.ME.hero != null && !pr.Game.ME.hero.weaponsManager.hasItemKindInMain("BarrelLauncher")) {
-                    heroCd = pr.Game.ME.hero.cd;
+                    var heroCd: tool.Cooldown = pr.Game.ME.hero.cd;
                     heroCd._setF(775946240, 99999.0 * pr.Game.ME.hero.cd.baseFps, false);
                 }
             case "DookuArena":
@@ -683,11 +683,17 @@ class UserStats implements hxbit.Serializable {
             if (!done) {
                 lDat = Data.level.byId.get(lastid);
                 if (lDat.nextLevels != null) {
-                    for (transition in lDat.nextLevels) {
-                        if ((cast transition : Data.Level_nextLevels).level.nextLevels == null) {
+                    var levels: Array<{ var gates: Int; var level: String; }> = cast lDat.nextLevels;
+                    var i: Int = 0;
+                    while (i < levels.length) {
+                        var transition: Data.Level_nextLevels = levels[i++];
+                        if (transition.level.nextLevels == null) {
                             continue;
                         }
-                        for (next in (cast transition : Data.Level_nextLevels).level.nextLevels) {
+                        var nexts: Array<{ var gates: Int; var level: String; }> = cast transition.level.nextLevels;
+                        var j: Int = 0;
+                        while (j < nexts.length) {
+                            var next = nexts[j++];
                             if (id == next.level) {
                                 this.biomesTransitions.push({ from: lastid, to: id });
                                 break;
@@ -2367,11 +2373,13 @@ class UserStats implements hxbit.Serializable {
             __ctx.inPos += 4;
         }
         var var21: String;
-        if (var221 == 0) {
+        var len1: Int = var221;
+        if (len1 == 0) {
             var21 = null;
         } else {
-            var21 = __ctx.input.getString(__ctx.inPos, var221 - 1, null);
-            __ctx.inPos += var221 - 1;
+            len1--;
+            var21 = __ctx.input.getString(__ctx.inPos, len1, null);
+            __ctx.inPos += len1;
         }
         this.lastDailyRunWon = var21;
         var input16: haxe.io.Bytes = __ctx.input;
@@ -2436,19 +2444,17 @@ class UserStats implements hxbit.Serializable {
             var326 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var34: Array<BiomeStat>;
-        if (var326 == 0) {
-            var34 = null;
-        } else {
-            var34 = ([] : Array<BiomeStat>);
-            var var337: Int = var326 - 1;
-            for (var37 in 0...var337) {
+        var len5: Int = var326;
+        this.biomes = if (len5 == 0) null else {
+            len5--;
+            var a: Array<BiomeStat> = [];
+            for (var37 in 0...len5) {
                 var e0: BiomeStat;
                 e0 = (cast __ctx.getRef(BiomeStat, BiomeStat.__clid) : BiomeStat);
-                var34[var37] = e0;
+                a[var37] = e0;
             }
-        }
-        this.biomes = var34;
+            a;
+        };
         var input25: haxe.io.Bytes = __ctx.input;
         var var343: Int = input25.get(__ctx.inPos++);
         if (var343 == 128) {
@@ -2483,19 +2489,17 @@ class UserStats implements hxbit.Serializable {
             var391 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var400: Array<MonsterStat>;
-        if (var391 == 0) {
-            var400 = null;
-        } else {
-            var400 = ([] : Array<MonsterStat>);
-            var var406: Int = var391 - 1;
-            for (var45 in 0...var406) {
+        var len6: Int = var391;
+        this.monsters = if (len6 == 0) null else {
+            len6--;
+            var a: Array<MonsterStat> = [];
+            for (var45 in 0...len6) {
                 var e01: MonsterStat;
                 e01 = (cast __ctx.getRef(MonsterStat, MonsterStat.__clid) : MonsterStat);
-                var400[var45] = e01;
+                a[var45] = e01;
             }
-        }
-        this.monsters = var400;
+            a;
+        };
         var input30: haxe.io.Bytes = __ctx.input;
         var var413: Int = input30.get(__ctx.inPos++);
         if (var413 == 128) {
@@ -2546,13 +2550,11 @@ class UserStats implements hxbit.Serializable {
             var490 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var498: Array<{ var from: String; var to: String; }>;
-        if (var490 == 0) {
-            var498 = null;
-        } else {
-            var498 = ([] : Array<{ var from: String; var to: String; }>);
-            var var504: Int = var490 - 1;
-            for (var55 in 0...var504) {
+        var len7: Int = var490;
+        this.biomesTransitions = if (len7 == 0) null else {
+            len7--;
+            var a: Array<{ var from: String; var to: String; }> = [];
+            for (var55 in 0...len7) {
                 var input38: haxe.io.Bytes;
                 input38 = __ctx.input;
                 var var507: Int;
@@ -2566,7 +2568,8 @@ class UserStats implements hxbit.Serializable {
                     e02 = null;
                 } else {
                     var var515: Int;
-                    var515 = var507 - 1;
+                    var515 = var507;
+                    var515--;
                     var var516: String;
                     var516 = null;
                     var var23: String;
@@ -2581,11 +2584,13 @@ class UserStats implements hxbit.Serializable {
                             __ctx.inPos += 4;
                         }
                         var var63: String;
-                        if (var524 == 0) {
+                        var len2: Int = var524;
+                        if (len2 == 0) {
                             var63 = null;
                         } else {
-                            var63 = __ctx.input.getString(__ctx.inPos, var524 - 1, null);
-                            __ctx.inPos += var524 - 1;
+                            len2--;
+                            var63 = __ctx.input.getString(__ctx.inPos, len2, null);
+                            __ctx.inPos += len2;
                         }
                         var23 = var63;
                     }
@@ -2599,20 +2604,22 @@ class UserStats implements hxbit.Serializable {
                             __ctx.inPos += 4;
                         }
                         var var555: String;
-                        if (var545 == 0) {
+                        var len3: Int = var545;
+                        if (len3 == 0) {
                             var555 = null;
                         } else {
-                            var555 = __ctx.input.getString(__ctx.inPos, var545 - 1, null);
-                            __ctx.inPos += var545 - 1;
+                            len3--;
+                            var555 = __ctx.input.getString(__ctx.inPos, len3, null);
+                            __ctx.inPos += len3;
                         }
                         var516 = var555;
                     }
                     e02 = { from: var23, to: var516 };
                 }
-                var498[var55] = e02;
+                a[var55] = e02;
             }
-        }
-        this.biomesTransitions = var498;
+            a;
+        };
         this.bossRushData = (cast __ctx.getRef(tool.bossRush.BossRushData, tool.bossRush.BossRushData.__clid) : tool.bossRush.BossRushData);
         this.speedrunData = (cast __ctx.getRef(tool.SpeedrunData, tool.SpeedrunData.__clid) : tool.SpeedrunData);
         var input41: haxe.io.Bytes = __ctx.input;
@@ -2622,16 +2629,9 @@ class UserStats implements hxbit.Serializable {
             __ctx.inPos += 4;
         }
         var var580: Int = var572;
-        var var70: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        if (var572 == 0) {
-            var70 = null;
-        } else {
-            var70 = new haxe.ds.StringMap<Dynamic>();
-            while (true) {
-                var580--;
-                if (var580 <= 0) {
-                    break;
-                }
+        this.incentivizedBiomesStats = if (var572 == 0) null else {
+            var var70: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
+            while (--var580 > 0) {
                 var input42: haxe.io.Bytes;
                 input42 = __ctx.input;
                 var var587: Int;
@@ -2641,19 +2641,21 @@ class UserStats implements hxbit.Serializable {
                     __ctx.inPos += 4;
                 }
                 var k0: String;
-                if (var587 == 0) {
+                var len4: Int = var587;
+                if (len4 == 0) {
                     k0 = null;
                 } else {
-                    k0 = __ctx.input.getString(__ctx.inPos, var587 - 1, null);
-                    __ctx.inPos += var587 - 1;
+                    len4--;
+                    k0 = __ctx.input.getString(__ctx.inPos, len4, null);
+                    __ctx.inPos += len4;
                 }
                 var v0: Float;
                 v0 = __ctx.input.getFloat(__ctx.inPos);
                 __ctx.inPos += 4;
                 var70.set(k0, v0);
             }
-        }
-        this.incentivizedBiomesStats = var70;
+            var70;
+        };
         var input43: haxe.io.Bytes = __ctx.input;
         var var612: Int = input43.get(__ctx.inPos++);
         if (var612 == 128) {

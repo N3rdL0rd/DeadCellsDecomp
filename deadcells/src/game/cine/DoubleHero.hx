@@ -30,8 +30,6 @@ class DoubleHero extends GameCinematic {
     public var fxPool: ParticlePool;
 
     public function new() {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         super();
         this.root = new h2d.Layers(null);
         pr.Game.ME.root.addChildAt(this.root, Const.ROOT_DP_MENU);
@@ -46,24 +44,22 @@ class DoubleHero extends GameCinematic {
         kingSkin.init();
         this.king = kingSkin;
         var king3: en.KingSkin = this.king;
-        if (king3.onDirChange != null && king3.dir != -1) {
-            king3.onDirChange(-1);
+        var kingDir: Int = -1;
+        if (king3.onDirChange != null && king3.dir != kingDir) {
+            king3.onDirChange(kingDir);
         }
-        king3.dir = -1;
+        king3.dir = kingDir;
         this.king.collisionMode = CollisionMode.None;
         this.king.hasGravity = false;
-        var king4: en.KingSkin = this.king;
-        var var28: Float = (throne.spr != null ? throne.spr.x : (throne.cx + throne.xr) * 24.0);
-        var var105: Float = (throne.spr != null ? throne.spr.y : (throne.cy + throne.yr) * 24.0);
-        king4.setPosPixel(var28 - 12.0 + 10.0, var105 - 24.0 - 6.0);
+        this.king.setPosPixel(((throne.spr != null ? throne.spr.x : (throne.cx + throne.xr) * 24.0)) - 12.0 + 10.0, ((throne.spr != null ? throne.spr.y : (throne.cy + throne.yr) * 24.0)) - 24.0 - 6.0);
         this.king.spr.get_anim().play("winePose", null, null).loop(null);
         this.hero.applySkin("PrisonerDefault");
         this.hero.setPosCase(throne.cx - 35, throne.cy, null, null);
         this.hero.setGlitch(true);
         this.hero.isAlwaysUpdated = true;
         var spit: Array<HSprite> = ([] : Array<HSprite>);
-        var previousVX: Array<Float> = [0.0];
-        var previousVY: Array<Float> = [0.0];
+        var previousVX: Float = 0.0;
+        var previousVY: Float = 0.0;
         this.whiteFlash = new h2d.Graphics(null);
         this.whiteFlash.alpha = 0.0;
         Main.ME.root.addChildAt(this.whiteFlash, Const.ROOT_DP_MAX);
@@ -93,14 +89,8 @@ class DoubleHero extends GameCinematic {
         this.fxPool = new ParticlePool(assetsFx3.pages[0], 2048, 30);
         var jumpSkill: tool.mainSkills.Jump = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Jump) : tool.mainSkills.Jump);
         this.cm.__beginNewQueue();
-        this.cm.__add(function() {
-        var var6: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.blackMask.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.blackMask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 1, 0.0, cast 2000);
+        this.cm.__add(function(): Void {
+        this.tw.create_(function(): Dynamic { return this.blackMask.alpha; }, function(_setV: Dynamic): Void { this.blackMask.alpha = cast(_setV, Float); }, cast 1, 0.0, null, cast 2000);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.stopTracking();
@@ -115,8 +105,7 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function() {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var var17: Float = (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0;
-        var var21: Float = throne.cx + throne.xr;
-        curLevelViewport.x = curLevelViewport.tx = var21 * 24.0 + 384.0;
+        curLevelViewport.x = curLevelViewport.tx = (throne.cx + throne.xr) * 24.0 + 384.0;
         curLevelViewport.ty = var17;
         curLevelViewport.y = var17;
         curLevelViewport.dx = curLevelViewport.dy = 0.0;
@@ -133,8 +122,7 @@ class DoubleHero extends GameCinematic {
             var6 = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -158,7 +146,7 @@ class DoubleHero extends GameCinematic {
         this.king.spr.get_anim().play("wineDrink", null, null).play("winePose", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_drink.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null), 500, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_drink.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null); }, 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -203,8 +191,7 @@ class DoubleHero extends GameCinematic {
             var6 = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 2.0 * curLevelViewport.cd.baseFps, false, null);
+        curLevelViewport.cd._setCd(159383552, 2.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -234,13 +221,15 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function() {
         var var2: Null<Int> = 1;
         var var5: Null<Bool> = true;
+        var __dcNs: Null<Bool> = null;
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
         if (var5 == null) {
             var5 = false;
         }
         if (var2 == null) {
             var2 = 99999;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "spit");
+        var hSprite: HSprite = new HSprite(Assets.fx, "spit", 0);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -258,21 +247,20 @@ class DoubleHero extends GameCinematic {
         }
         spit[0] = hSprite;
     }, 0, null);
-        this.cm.__add(() -> {
-        var var15: Float = throne.cx + throne.xr;
-        var var30: Float = (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5;
+        this.cm.__add(function(): Void {
+        var spitX: Float = (throne.cx + throne.xr) * 24.0 - 62.400000000000006;
+        var spitY: Float = ((throne.cy + throne.yr) * 24.0 - throne.hei * 0.5) - 38.400000000000006;
         spit[0].posChanged = true;
-        spit[0].x = var15 * 24.0 - 62.400000000000006;
+        spit[0].x = spitX;
         spit[0].posChanged = true;
-        spit[0].y = var30 - 38.400000000000006;
-        return;
+        spit[0].y = spitY;
     }, 0, null);
-        this.cm.__add(function() {
-        var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_spit_wine.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.cm.__add(function(): Void {
+        var lAudio = pr.Game.ME.curLevel.lAudio;
+        var snd: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_spit_wine.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var arg0King: en.KingSkin = this.king;
         var arg0King2: en.KingSkin = this.king;
-        curLevelLAudio.playEventAt(loadCache2, (arg0King.cx + arg0King.xr) * 24.0, (arg0King2.cy + arg0King2.yr) * 24.0 - arg0King2.hei * 0.5, null, null, null);
+        lAudio.playEventAt(snd, (arg0King.cx + arg0King.xr) * 24.0, (arg0King2.cy + arg0King2.yr) * 24.0 - arg0King2.hei * 0.5, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.scroller.addChildAt(spit[0], Const.DP_ROOM_FRONT_HERO);
@@ -310,11 +298,11 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
 
-        var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
-        var var17: Float = (this).king.get_headX() + (this).king.dir * 7;
-        var var20: Float = (this).king.get_headY() - 7.0;
+        var levelFx = pr.Game.ME.curLevel.fx;
+        var glassX: Float = (this).king.get_headX() + (this).king.dir * 7;
+        var glassY: Float = (this).king.get_headY() - 7.0;
         var arg0King: en.KingSkin = (this).king;
-        curLevelFx.throwWineGlass(var17, var20, (arg0King.cy + arg0King.yr) * 24.0, -(this).king.dir);
+        levelFx.throwWineGlass(glassX, glassY, (arg0King.cy + arg0King.yr) * 24.0, -(this).king.dir);
     
         }, 100, null);
     }, 0, null);
@@ -354,9 +342,9 @@ class DoubleHero extends GameCinematic {
         this.king.spr.get_anim().play("crouch", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/hero/duck.wav", hxd.res.Sound), 0.5, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -377,8 +365,7 @@ class DoubleHero extends GameCinematic {
         jumpSkill.normalJump();
     }, 0, null);
             this.cm.__add(() -> {
-        var king2: en.KingSkin = this.king;
-        king2.dy -= cast(jumpSkill.skillInfos.props.power, Float) + cast(jumpSkill.skillInfos.props.buff, Float);
+        this.king.dy -= cast(jumpSkill.skillInfos.props.power, Float) + cast(jumpSkill.skillInfos.props.buff, Float);
         return;
     }, 0, null);
         }
@@ -393,9 +380,9 @@ class DoubleHero extends GameCinematic {
         this.king.spr.get_anim().play("crouch", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/hero/duck.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -408,9 +395,9 @@ class DoubleHero extends GameCinematic {
         this.king.spr.get_anim().play("crouch", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/hero/duck.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/hero/duck.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -421,8 +408,7 @@ class DoubleHero extends GameCinematic {
         jumpSkill.normalJump();
     }, 0, null);
             this.cm.__add(() -> {
-        var king2: en.KingSkin = this.king;
-        king2.dy -= cast(jumpSkill.skillInfos.props.power, Float) + cast(jumpSkill.skillInfos.props.buff, Float);
+        this.king.dy -= cast(jumpSkill.skillInfos.props.power, Float) + cast(jumpSkill.skillInfos.props.buff, Float);
         return;
     }, 0, null);
         }
@@ -501,8 +487,7 @@ class DoubleHero extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var var40: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(826277888, 3.8 * this.cd.baseFps, false, null);
+        this.cd._setCd(826277888, 3.8 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         Audio.ME.playMusic(tool.MusicManager.get("ending_king_throne_glitch", null), null);
@@ -512,10 +497,10 @@ class DoubleHero extends GameCinematic {
     
         }, 500, null);
         this.cm.__add(function(): Void {
-        previousVX[0] = pr.Game.ME.curLevel.viewport.x;
+        previousVX = pr.Game.ME.curLevel.viewport.x;
     }, 0, null);
         this.cm.__add(function(): Void {
-        previousVY[0] = pr.Game.ME.curLevel.viewport.y;
+        previousVY = pr.Game.ME.curLevel.viewport.y;
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -547,11 +532,8 @@ class DoubleHero extends GameCinematic {
         }, 0, null);
         this.cm.__add(() -> {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var var9: Float = previousVX[0];
-        curLevelViewport.tx = var9;
-        curLevelViewport.x = var9;
-        var var17: Float = previousVY[0];
-        curLevelViewport.y = curLevelViewport.ty = var17 + 48.0;
+        curLevelViewport.x = curLevelViewport.tx = previousVX;
+        curLevelViewport.y = curLevelViewport.ty = previousVY + 48.0;
         curLevelViewport.dx = curLevelViewport.dy = 0.0;
         curLevelViewport.updateRealPos();
         curLevelViewport.oldRealX = curLevelViewport.realX;
@@ -565,40 +547,8 @@ class DoubleHero extends GameCinematic {
 
     
         }, 1000, null);
-        this.cm.__add(function() {
-        var var40: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        var king3: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(830472192);
-        if (var8 != null && king3 < var8.frames && false) {
-        } else {
-            if (king3 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(830472192, true);
-                if (var8 != null) {
-                    var8.frames = king3;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(830472192, king3));
-                }
-            }
-            if (null != null) {
-                if (king3 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(830472192);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${830472192}): cooldown ${830472192} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        this.cm.__add(function(): Void {
+        this.cd._setCd(830472192, 99999.0 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("dash", null, null).loop(null);
@@ -616,14 +566,8 @@ class DoubleHero extends GameCinematic {
 
     
         }, 300, null);
-        this.cm.__add(function() {
-        var var6: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.whiteFlash.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.whiteFlash.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 0, 1.0, 40.0);
+        this.cm.__add(function(): Void {
+        this.tw.create_(function(): Dynamic { return this.whiteFlash.alpha; }, function(_setV: Dynamic): Void { this.whiteFlash.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 40.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();
@@ -795,8 +739,7 @@ class DoubleHero extends GameCinematic {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.fxPool.update(this.tmod * 0.5, null);
-        var var20: Float;
-        if (this.cd.fastCheck.exists(826277888)) {
+                if (this.cd.fastCheck.exists(826277888)) {
             var offX: Int = 20;
             var hero2: en.Hero = this.hero;
             var hero3: en.Hero = this.hero;
@@ -816,116 +759,37 @@ class DoubleHero extends GameCinematic {
             if (cd2.fastCheck.exists(838860800)) {
                 var33 = true;
             } else {
-                var20 = Math.ffloor(var156 * 1000.0);
-                var20 /= 1000.0;
-                var var35: CdInst;
-                var35 = cd2._getCdObject(838860800);
-                if (var35 != null && var20 < var35.frames && false) {
-                } else {
-                    if (var20 <= 0.0) {
-                        if (var35 != null) {
-                            cd2.cdList.remove(var35);
-                            var35.frames = 0.0;
-                            var35.cb = null;
-                            cd2.fastCheck.remove(var35.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(838860800, true);
-                        if (var35 != null) {
-                            var35.frames = var20;
-                        } else {
-                            cd2.cdList.push(new CdInst(838860800, var20));
-                        }
-                    }
-                    if (null != null) {
-                        if (var20 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var178: CdInst;
-                            var178 = cd2._getCdObject(838860800);
-                            if (var178 == null) {
-                                throw 'cannot bind onComplete(${838860800}): cooldown ${838860800} isn\'t running';
-                            }
-                            var178.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(838860800, var156, false, null);
                 var33 = false;
             }
             if (!var33) {
-                var curLevelFx2: Fx;
-                curLevelFx2 = pr.Game.ME.curLevel.fx;
-                var hero6: en.Hero;
-                hero6 = this.hero;
-                var var5: Float;
-                var5 = (hero6.cx + hero6.xr) * 24.0 - offX;
-                var20 = Math.random() * 50.0;
-                var20 *= Std.random(2) * 2 - 1;
-                var5 += var20;
-                var hero7: en.Hero;
-                hero7 = this.hero;
-                var hero8: en.Hero;
-                hero8 = this.hero;
-                var hero9: en.Hero;
-                hero9 = this.hero;
+                var curLevelFx2: Fx = pr.Game.ME.curLevel.fx;
+                var hero6: en.Hero = this.hero;
+                var var5: Float = (hero6.cx + hero6.xr) * 24.0 - offX;
+                var5 += Math.random() * 50.0 * (Std.random(2) * 2 - 1);
+                var hero7: en.Hero = this.hero;
+                var hero8: en.Hero = this.hero;
+                var hero9: en.Hero = this.hero;
                 curLevelFx2.lightningBolt(var5, (hero7.cy + hero7.yr) * 24.0, (hero8.cx + hero8.xr) * 24.0 - offX, (hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5, 5.0, 16777215, 16711680, cast 1, true, false);
-                var curLevelFx: Fx;
-                curLevelFx = pr.Game.ME.curLevel.fx;
-                var king6: en.KingSkin;
-                king6 = this.king;
-                var20 = (king6.cx + king6.xr) * 24.0 + offX + Math.random() * 50.0 * (Std.random(2) * 2 - 1);
-                var king7: en.KingSkin;
-                king7 = this.king;
-                var king8: en.KingSkin;
-                king8 = this.king;
-                var king9: en.KingSkin;
-                king9 = this.king;
-                curLevelFx.lightningBolt(var20, (king7.cy + king7.yr) * 24.0, (king8.cx + king8.xr) * 24.0 + offX, (king9.cy + king9.yr) * 24.0 - king9.hei * 0.5, 5.0, 16777215, 16711680, cast 1, true, false);
+                var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
+                var king6: en.KingSkin = this.king;
+                var kingBoltX: Float = (king6.cx + king6.xr) * 24.0 + offX + Math.random() * 50.0 * (Std.random(2) * 2 - 1);
+                var king7: en.KingSkin = this.king;
+                var king8: en.KingSkin = this.king;
+                var king9: en.KingSkin = this.king;
+                curLevelFx.lightningBolt(kingBoltX, (king7.cy + king7.yr) * 24.0, (king8.cx + king8.xr) * 24.0 + offX, (king9.cy + king9.yr) * 24.0 - king9.hei * 0.5, 5.0, 16777215, 16711680, cast 1, true, false);
             }
         }
         if (this.cd.fastCheck.exists(830472192)) {
             pr.Game.ME.curLevel.fx.tailLineDots(this.hero, 16711680, 1.0, 2.0, cast 1);
             pr.Game.ME.curLevel.fx.tailLineDots(this.king, 16711680, 1.0, 2.0, cast 1);
             var cd3: Cooldown = this.cd;
-            var var308: Float = 0.06 * this.cd.baseFps;
             var var312: Bool;
+            var frames2: Float = 0.06 * this.cd.baseFps;
             if (cd3.fastCheck.exists(#if deadcells_windows 845152256 #else 843055104 #end)) {
                 var312 = true;
             } else {
-                var20 = Math.ffloor(var308 * 1000.0);
-                var20 /= 1000.0;
-                var var317: CdInst;
-                var317 = cd3._getCdObject(#if deadcells_windows 845152256 #else 843055104 #end);
-                if (var317 != null && var20 < var317.frames && false) {
-                } else {
-                    if (var20 <= 0.0) {
-                        if (var317 != null) {
-                            cd3.cdList.remove(var317);
-                            var317.frames = 0.0;
-                            var317.cb = null;
-                            cd3.fastCheck.remove(var317.k);
-                        }
-                    } else {
-                        cd3.fastCheck.set(#if deadcells_windows 845152256 #else 843055104 #end, true);
-                        if (var317 != null) {
-                            var317.frames = var20;
-                        } else {
-                            cd3.cdList.push(new CdInst(#if deadcells_windows 845152256 #else 843055104 #end, var20));
-                        }
-                    }
-                    if (null != null) {
-                        if (var20 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var337: CdInst;
-                            var337 = cd3._getCdObject(#if deadcells_windows 845152256 #else 843055104 #end);
-                            if (var337 == null) {
-                                throw 'cannot bind onComplete(${#if deadcells_windows 845152256 #else 843055104 #end}): cooldown ${#if deadcells_windows 845152256 #else 843055104 #end} isn\'t running';
-                            }
-                            var337.cb = null;
-                        }
-                    }
-                }
+                cd3._setCd(#if deadcells_windows 845152256 #else 843055104 #end, frames2, false, null);
                 var312 = false;
             }
             if (var312) {
@@ -939,86 +803,29 @@ class DoubleHero extends GameCinematic {
             var i: Int = 0;
             while (i < 3) {
                 i++;
-                var z: Float;
-                z = Math.random() * 0.9;
-                var assetsFxTile: tool.FxTileCache;
-                assetsFxTile = Assets.fxTile;
-                var var373: Array<tool.FxTileCache.FxTile>;
-                var373 = cast assetsFxTile._fxDotLarge;
-                var var70: Array<tool.FxTileCache.FxTile>;
-                var70 = cast assetsFxTile._fxDotLarge;
-                var random2: Int;
-                random2 = Std.random(assetsFxTile._fxDotLarge.length);
-                var var72: tool.FxTileCache.FxTile;
-                var72 = var373[random2];
+                var z: Float = Math.random() * 0.9;
+                var assetsFxTile: tool.FxTileCache = Assets.fxTile;
+                var var72: tool.FxTileCache.FxTile = assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)];
                 var var380: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                var random3: Float;
-                random3 = Std.random(var380);
+                var random3: Float = Std.random(var380);
                 var var387: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                var var393: Float;
-                var393 = 0.9 + Math.random() * 0.4999999999999999;
-                var p: HParticle;
-                p = this.fxPool.alloc(this.fxSbAdd, var72, random3, var387 * var393, false, null, null);
+                var var393: Float = 0.9 + Math.random() * 0.4999999999999999;
+                var p: HParticle = this.fxPool.alloc(this.fxSbAdd, var72, random3, var387 * var393, (null : { var __alloc: Int; }), null);
                 var var402: Int = (Std.random(2) == 0 ? c1 : c2);
-                var var406: Float;
-                var406 = 16777215 >>> 16;
-                var var411: Float;
-                var411 = (((var402 >>> 16)) - var406) * 1.0;
-                var var412: Float;
-                var412 = var406 + var411;
-                p.r = Std.int((var406 + var411 > 0.0 ? var412 + 0.5 : (var412 < 0.0 ? var412 - 0.5 : 0.0))) / 255.0;
-                var var426: Float;
-                var426 = 16777215 >>> 8 & 255;
-                var var433: Float;
-                var433 = var426 + (((var402 >>> 8 & 255)) - var426) * 1.0;
-                p.g = Std.int((var433 > 0.0 ? var433 + 0.5 : (var433 < 0.0 ? var433 - 0.5 : 0.0))) / 255.0;
-                var var445: Float;
-                var445 = 16777215 & 255;
-                var var449: Float;
-                var449 = (((var402 & 255 : UInt)) - var445) * 1.0;
-                var var450: Float;
-                var450 = var445 + var449;
-                p.b = Std.int((var445 + var449 > 0.0 ? var450 + 0.5 : (var450 < 0.0 ? var450 - 0.5 : 0.0))) / 255.0;
+                p.colorize(var402);
                 p.setFadeS((0.6 + Math.random() * 0.4) * (0.2 + 0.8 * (1.0 - z)), 0.9, 1.0);
                 p.alphaFlicker = 0.1;
-                var var87: Main;
-                var87 = Main.ME;
-                var pixelScale2: Float;
-                pixelScale2 = var87.pixelScale;
-                p.scaleX = p.scaleY = (1.0 + z) * var87.pixelScale;
-                var var486: Float;
-                var486 = Math.random() * (Std.random(2) * 2 - 1);
-                var var488: Main;
-                var488 = Main.ME;
-                var pixelScale3: Float;
-                pixelScale3 = var488.pixelScale;
-                p.dx = var486 * var488.pixelScale;
-                var var495: Float;
-                var495 = 3.0 + Math.random() * 4.0;
-                var var498: Main;
-                var498 = Main.ME;
-                var pixelScale4: Float;
-                pixelScale4 = var498.pixelScale;
-                p.dy = -var495 * var498.pixelScale;
-                var var511: Float;
-                var511 = Math.random() * 0.04 * (Std.random(2) * 2 - 1);
-                var var513: Main;
-                var513 = Main.ME;
-                var pixelScale5: Float;
-                pixelScale5 = var513.pixelScale;
-                p.gx = var511 * var513.pixelScale;
-                var var520: Float;
-                var520 = 0.03 + Math.random() * 0.04000000000000001;
-                var var523: Main;
-                var523 = Main.ME;
-                var pixelScale6: Float;
-                pixelScale6 = var523.pixelScale;
-                p.gy = -var520 * var523.pixelScale;
+                                p.scaleX = p.scaleY = (1.0 + z) * Main.ME.pixelScale;
+                var var486: Float = Math.random() * (Std.random(2) * 2 - 1);
+                                p.dx = var486 * Main.ME.pixelScale;
+                var var495: Float = 3.0 + Math.random() * 4.0;
+                                p.dy = -var495 * Main.ME.pixelScale;
+                var var511: Float = Math.random() * 0.04 * (Std.random(2) * 2 - 1);
+                                p.gx = var511 * Main.ME.pixelScale;
+                var var520: Float = 0.03 + Math.random() * 0.04000000000000001;
+                                p.gy = -var520 * Main.ME.pixelScale;
                 p.frictX = p.frictY = 0.94;
-                var pDx: Float;
-                pDx = p.dx;
-                var var529: Float;
-                var529 = Math.atan2(p.dy, p.dx);
+                var var529: Float = Math.atan2(p.dy, p.dx);
                 p.rotation = var529;
                 p.set_lifeS(1.0 + Math.random() * 2.0);
                 p.onUpdate = function(p: HParticle) {

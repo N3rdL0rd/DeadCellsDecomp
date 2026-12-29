@@ -727,11 +727,13 @@ class Lighthouse extends DynamicBiomeDisp {
     }
 
     public function addFire(cx: Int, cy: Int): Void {
+        inline function rnd(min: Float, max: Float): Float {
+            return min + Math.random() * (max - min);
+        }
         var fxLevelFire: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelFire);
         var _tween: Tween;
-        if (this.fireMaxEntities >= this.flameFxArray.length) {
-            var random2: Int = Std.random(3);
-            var randomPick1: String = switch (random2) {
+        if (this.flameFxArray.length <= this.fireMaxEntities) {
+            var randomPick1: String = switch (Std.random(3)) {
                 case 0: "fxLHFireSmall/fxLHFireSmall";
                 case 1: "fxLHFire1/fxLHFire1";
                 case 2: "fxLHFire2/fxLHFire2";
@@ -764,10 +766,9 @@ class Lighthouse extends DynamicBiomeDisp {
             fx1Pivot2.usingFactor = true;
             fx1Pivot2.isUndefined = false;
             fx1.updateTile();
-            fx1.scaleX = 0.7 + Math.random() * 0.20000000000000007;
-            fx1.scaleY = 0.7 + Math.random() * 0.20000000000000007;
-            var var111: Float = -12.0 + Math.random() * 24.0;
-            fx1.x = cx * 24 + var111;
+            fx1.scaleX = rnd(0.7, 0.9);
+            fx1.scaleY = rnd(0.7, 0.9);
+            fx1.x = cx * 24 + rnd(-12.0, 12.0);
             fx1.y = cy * 24 - 12.0;
             if (fx1._animManager == null) {
                 fx1._animManager = new AnimManager(fx1);
@@ -779,16 +780,14 @@ class Lighthouse extends DynamicBiomeDisp {
                 }
             }
             var var129: AnimManager = fx1._animManager;
-            var var134: Float = 0.4 + Math.random() * 0.19999999999999996;
+            var var134: Float = rnd(0.4, 0.6);
             if (!var129.destroyed && var129.stack.length > 0) {
                 var129.stack[var129.stack.length - 1].speed = var134;
             }
             fx1.a = 0.0;
-            var tw3: Tweenie = this.tw;
-            _tween = tw3.create_(function(): Dynamic { return fx1.a; }, function(_setV: Dynamic): Void { fx1.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
+            _tween = this.tw.create_(function(): Dynamic { return fx1.a; }, function(_setV: Dynamic): Void { fx1.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
             this.flameFxArray.push({ hbe: fx1, baseScale: fx1.scaleY });
-            var random3: Int = Std.random(3);
-            var randomPick3: String = switch (random3) {
+            var randomPick3: String = switch (Std.random(3)) {
                 case 0: "fxLHFireSmall/fxLHFireSmall";
                 case 1: "fxLHFire1/fxLHFire1";
                 case 2: "fxLHFire2/fxLHFire2";
@@ -821,10 +820,9 @@ class Lighthouse extends DynamicBiomeDisp {
             fx3Pivot2.usingFactor = true;
             fx3Pivot2.isUndefined = false;
             fx3.updateTile();
-            fx3.scaleX = 0.7 + Math.random() * 0.20000000000000007;
-            fx3.scaleY = 0.7 + Math.random() * 0.20000000000000007;
-            var var205: Float = -12.0 + Math.random() * 24.0;
-            fx3.x = cx * 24 + var205;
+            fx3.scaleX = rnd(0.7, 0.9);
+            fx3.scaleY = rnd(0.7, 0.9);
+            fx3.x = cx * 24 + rnd(-12.0, 12.0);
             fx3.y = cy * 24;
             if (fx3._animManager == null) {
                 fx3._animManager = new AnimManager(fx3);
@@ -836,16 +834,14 @@ class Lighthouse extends DynamicBiomeDisp {
                 }
             }
             var var221: AnimManager = fx3._animManager;
-            var var226: Float = 0.4 + Math.random() * 0.19999999999999996;
+            var var226: Float = rnd(0.4, 0.6);
             if (!var221.destroyed && var221.stack.length > 0) {
                 var221.stack[var221.stack.length - 1].speed = var226;
             }
             fx3.a = 0.0;
-            var tw4: Tweenie = this.tw;
-            _tween = tw4.create_(function(): Dynamic { return fx3.a; }, function(_setV: Dynamic): Void { fx3.a = cast(_setV, Float); }, null, 0.3 + Math.random() * 0.3, TType.TEaseIn, 250.0);
+            _tween = this.tw.create_(function(): Dynamic { return fx3.a; }, function(_setV: Dynamic): Void { fx3.a = cast(_setV, Float); }, null, rnd(0.3, 0.6), TType.TEaseIn, 250.0);
             this.flameFxArray2.push({ hbe: fx3, baseScale: fx1.scaleY });
-            var random4: Int = Std.random(3);
-            var randomPick2: String = switch (random4) {
+            var randomPick2: String = switch (Std.random(3)) {
                 case 0: "fxLHFireSmall/fxLHFireSmall";
                 case 1: "fxLHFire1/fxLHFire1";
                 case 2: "fxLHFire2/fxLHFire2";
@@ -878,10 +874,9 @@ class Lighthouse extends DynamicBiomeDisp {
             fx2Pivot2.usingFactor = true;
             fx2Pivot2.isUndefined = false;
             fx2.updateTile();
-            fx2.scaleX = 0.7 + Math.random() * 0.20000000000000007;
-            fx2.scaleY = 0.7 + Math.random() * 0.20000000000000007;
-            var var313: Float = -12.0 + Math.random() * 24.0;
-            fx2.x = cx * 24 + var313;
+            fx2.scaleX = rnd(0.7, 0.9);
+            fx2.scaleY = rnd(0.7, 0.9);
+            fx2.x = cx * 24 + rnd(-12.0, 12.0);
             fx2.y = cy * 24 - 120;
             if (fx2._animManager == null) {
                 fx2._animManager = new AnimManager(fx2);
@@ -893,40 +888,33 @@ class Lighthouse extends DynamicBiomeDisp {
                 }
             }
             var var331: AnimManager = fx2._animManager;
-            var var336: Float = 0.4 + Math.random() * 0.19999999999999996;
+            var var336: Float = rnd(0.4, 0.6);
             if (!var331.destroyed && var331.stack.length > 0) {
                 var331.stack[var331.stack.length - 1].speed = var336;
             }
             fx2.a = 0.0;
-            var tw22: Tweenie = this.tw2;
-            _tween = tw22.create_(function(): Dynamic { return fx2.a; }, function(_setV: Dynamic): Void { fx2.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
+            _tween = this.tw2.create_(function(): Dynamic { return fx2.a; }, function(_setV: Dynamic): Void { fx2.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
             this.flameFxBackArray.push({ hbe: fx2, baseScale: fx2.scaleY });
         } else {
             this.incFlamePool++;
             var fireFx: { var baseScale: Float; var hbe: HSpriteBE; } = this.flameFxArray[this.incFlamePool];
             var fireFxHbe: HSpriteBE = fireFx.hbe;
-            var var379: Float = Math.random() * 24.0;
-            fireFxHbe.x = cx * 24 + (-12.0 + var379);
+            fireFxHbe.x = cx * 24 + rnd(-12.0, 12.0);
             fireFxHbe.y = cy * 24 - 12.0;
             fireFx.hbe.a = 0.0;
-            var tw5: Tweenie = this.tw;
-            _tween = tw5.create_(function(): Dynamic { return fireFx.hbe.a; }, function(_setV: Dynamic): Void { fireFx.hbe.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
+            _tween = this.tw.create_(function(): Dynamic { return fireFx.hbe.a; }, function(_setV: Dynamic): Void { fireFx.hbe.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
             var fireFx2: { var baseScale: Float; var hbe: HSpriteBE; } = this.flameFxArray2[this.incFlamePool];
             var fireFx2Hbe: HSpriteBE = fireFx2.hbe;
-            var var412: Float = Math.random() * 24.0;
-            fireFx2Hbe.x = cx * 24 + (-12.0 + var412);
+            fireFx2Hbe.x = cx * 24 + rnd(-12.0, 12.0);
             fireFx2Hbe.y = cy * 24 - 12.0;
             fireFx2.hbe.a = 0.0;
-            var tw6: Tweenie = this.tw;
-            _tween = tw6.create_(function(): Dynamic { return fireFx2.hbe.a; }, function(_setV: Dynamic): Void { fireFx2.hbe.a = cast(_setV, Float); }, null, 0.3 + Math.random() * 0.3, TType.TEaseIn, 250.0);
+            _tween = this.tw.create_(function(): Dynamic { return fireFx2.hbe.a; }, function(_setV: Dynamic): Void { fireFx2.hbe.a = cast(_setV, Float); }, null, rnd(0.3, 0.6), TType.TEaseIn, 250.0);
             var fireFxBack: { var baseScale: Float; var hbe: HSpriteBE; } = this.flameFxBackArray[this.incFlamePool];
             var fireFxBackHbe: HSpriteBE = fireFxBack.hbe;
-            var var449: Float = Math.random() * 24.0;
-            fireFxBackHbe.x = cx * 24 + (-12.0 + var449);
+            fireFxBackHbe.x = cx * 24 + rnd(-12.0, 12.0);
             fireFxBackHbe.y = cy * 24 - 120;
             fireFxBack.hbe.a = 0.0;
-            var tw23: Tweenie = this.tw2;
-            _tween = tw23.create_(function(): Dynamic { return fireFxBack.hbe.a; }, function(_setV: Dynamic): Void { fireFxBack.hbe.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
+            _tween = this.tw2.create_(function(): Dynamic { return fireFxBack.hbe.a; }, function(_setV: Dynamic): Void { fireFxBack.hbe.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
             if (this.incFlamePool >= this.flameFxArray.length - 1) {
                 this.incFlamePool = 0;
             }
@@ -935,32 +923,9 @@ class Lighthouse extends DynamicBiomeDisp {
         var i: Int;
         var p: HParticle;
         for (i in 0...n) {
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var levelFx: Fx;
-            levelFx = this.level.fx;
-            var var478: Array<Dynamic>;
-            var478 = assetsFxTile._fxDotLarge;
-            p = levelFx.allocTop(assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)], cx * 24 + Math.random() * 15.0 * (Std.random(2) * 2 - 1), cy * 24 - (40.0 + Math.random() * 30.0), (null : { var __alloc: Int; }));
-            var var511: Float;
-            var511 = 16777215 >>> 16;
-            var var517: Float;
-            var517 = ((65509 >>> 16) - var511) * 1.0;
-            var var518: Float;
-            var518 = var511 + var517;
-            p.r = Std.int((var511 + var517 > 0.0 ? var518 + 0.5 : (var518 < 0.0 ? var518 - 0.5 : 0.0))) / 255.0;
-            var var533: Float;
-            var533 = 16777215 >>> 8 & 255;
-            var var542: Float;
-            var542 = var533 + ((65509 >>> 8 & 255) - var533) * 1.0;
-            p.g = Std.int((var542 > 0.0 ? var542 + 0.5 : (var542 < 0.0 ? var542 - 0.5 : 0.0))) / 255.0;
-            var var555: Float;
-            var555 = 16777215 & 255;
-            var var561: Float;
-            var561 = ((65509 & 255) - var555) * 1.0;
-            var var562: Float;
-            var562 = var555 + var561;
-            p.b = Std.int((var555 + var561 > 0.0 ? var562 + 0.5 : (var562 < 0.0 ? var562 - 0.5 : 0.0))) / 255.0;
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
+            p = this.level.fx.allocTop(assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)], cx * 24 + Math.random() * 15.0 * (Std.random(2) * 2 - 1), cy * 24 - (40.0 + Math.random() * 30.0), (null : { var __alloc: Int; }));
+            p.colorize(65509);
             p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 1.0);
             p.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             p.dy = -(1.0 + Math.random() * 2.0);
@@ -968,30 +933,19 @@ class Lighthouse extends DynamicBiomeDisp {
             p.alphaFlicker = 0.6;
             p.frictX = 0.97;
             p.frictY = 0.999;
-            var var610: Float;
-            var610 = Math.random() * 0.05 + 0.2 * i / n;
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var613: Float;
-            var613 = var610 * pFps2;
-            var var615: Float;
-            var615 = (var610 * pFps2 < 0.0 ? 0.0 : var613);
-            p.visible = !p.killed && var615 <= 0.0;
-            p.delayF = var615;
+            p.set_delayS((Math.random() * 0.05 + 0.2 * i / n : Float));
             p.set_lifeS(0.3 + Math.random() * 0.7);
         }
         i = 0;
         while (i < n) {
             i++;
-            var t: tool.FxTileCache.FxTile = this.level.fx.getDisplaceTile("dispFire");
-            p = this.level.fx.allocExternal(this.level.fx.topDisplaceSb, t, cx * 24 + Math.random() * 4.0 * (Std.random(2) * 2 - 1), cy * 24 - (80.0 + Math.random() * 40.0), (null : { var __alloc: Int; }));
+            var dispTile = this.level.fx.getDisplaceTile("dispFire");
+            var owner10643 = this.level.fx;
+            p = owner10643.allocExternal(this.level.fx.topDisplaceSb, dispTile, cx * 24 + Math.random() * 4.0 * (Std.random(2) * 2 - 1), cy * 24 - (80.0 + Math.random() * 40.0), (null : { var __alloc: Int; }));
             p.setFadeS(0.07 + Math.random() * 0.01999999999999999, 0.5, 0.5);
             p.rotation = Math.random() * 6.28;
             p.dr = (0.02 + Math.random() * 0.009999999999999998) * (Std.random(2) * 2 - 1);
-            var var685: Float = Math.random() * 0.30000000000000004;
-            p.scaleX = p.scaleY = 0.6 + var685;
+            p.scaleX = p.scaleY = 0.6 + (Math.random() * 0.30000000000000004 : Float);
             p.scaleMul = 0.985;
             p.dx = 0.1 + Math.random() * 0.19999999999999998;
             p.dy = -(0.4 + Math.random() * 0.7000000000000001);

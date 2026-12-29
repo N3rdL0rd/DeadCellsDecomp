@@ -975,11 +975,7 @@ class Options extends OptionsBase {
     public function showMusic(): Void {
         var var79: Int;
         var var113: Int;
-        var packDlc: String;
-        var enumFromCdbId: tool.DLCId;
         var var36: Bool;
-        var var133: Int;
-        var var134: Int;
         var get2: String;
         var get3: String;
         var var53: (Void -> Void);
@@ -991,9 +987,10 @@ class Options extends OptionsBase {
             text.set_text(GetText.inlineL113(Lang.t, "Le changement de bande-son n'est possible qu'à l'écran titre.", null));
             text.set_textColor(cast(Text.COLORS.get("MI"), Int));
             this.mainFlow.addChild(text);
-            var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var layoutKey_1: String = "op_paddingLeftSub";
+            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey_1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
+                throw "Castle - GUI : there is no float value for " + layoutKey_1;
             }
             var var76: Float = cast(v02, Float) * 0.01;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -1007,9 +1004,10 @@ class Options extends OptionsBase {
             return;
         }
         var t: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Choisissez le style musical de la bande-son.", null), Text.COLORS.get("ST"), true, this.mainFlow);
-        var v03: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey_2: String = "op_paddingLeftSub";
+        var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey_2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
+            throw "Castle - GUI : there is no float value for " + layoutKey_2;
         }
         var var108: Float = cast(v03, Float) * 0.01;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -1020,19 +1018,30 @@ class Options extends OptionsBase {
         var var115: Float = var113;
         var var117: Int = Std.int(var108 * var115);
         this.mainFlow.getProperties(t).paddingLeft = var117;
-        var changeMusic: ((String) -> Void) = __anon_37247;
-        var needScroller: Bool = (cast (Data.musicPack.all)).length > 5;
+        var changeMusic: ((String) -> Void) = function(k: String): Void {
+            var refresh: Bool = Main.ME.options.get_musicKind() != k;
+            Main.ME.options.set_musicKind(k);
+            if (TitleScreen.ME != null && TitleScreen.ME.titleScreenBg != null) {
+                TitleScreen.ME.refreshMusic(k);
+            }
+            if (refresh) {
+                tool.MusicManager.refreshMusic();
+            }
+        };
+        var needScroller: Bool = (cast Data.musicPack.all : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>).length > 5;
         if (needScroller) {
             super.createScroller(1.0);
         }
-        for (pack in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>)) {
-            packDlc = pack.dlc;
+        var rtIterator2813Rows: Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }> = cast Data.musicPack.all;
+        var rtIterator2813Index: Int = 0;
+        while (rtIterator2813Index < rtIterator2813Rows.length) {
+            var pack = rtIterator2813Rows[rtIterator2813Index++];
+            var packDlc: String = pack.dlc;
             if (packDlc != null) {
-                enumFromCdbId = tool.DLC.getEnumFromCdbId(packDlc);
-                var36 = tool.DLC.installMaskCacheDirty;
-                if (var36) {
-                    var133 = 0;
-                    var134 = 1;
+                var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(packDlc);
+                if (tool.DLC.installMaskCacheDirty) {
+                    var var133: Int = 0;
+                    var var134: Int = 1;
                     for (var48 in Type.allEnums(tool.DLCId)) {
                         if (Api.isDlcInstalled(tool.DLC.getSteamId(var48))) {
                             var133 = var133 | var134;
@@ -1040,7 +1049,6 @@ class Options extends OptionsBase {
                         var134 = var134 << 1;
                     }
                     tool.DLC.installMask = var133;
-                    var36 = false;
                     tool.DLC.installMaskCacheDirty = false;
                 }
                 switch (enumFromCdbId) {
@@ -1059,16 +1067,7 @@ class Options extends OptionsBase {
                 var36 = true;
             }
             if (var36) {
-                get2 = Lang.t.get(pack.name, null);
-                get3 = Lang.t.get(pack.description, null);
-                var53 = changeMusic.bind(pack.id);
-                var49 = Main.ME.options.get_musicKind() == pack.id;
-                if (needScroller) {
-                    var179 = this.scrollerFlow;
-                } else {
-                    var179 = null;
-                }
-                super.addRadioWidget(get2, get3, var53, var49, var179);
+                super.addRadioWidget(Lang.t.get(pack.name, null), Lang.t.get(pack.description, null), changeMusic.bind(pack.id), Main.ME.options.get_musicKind() == pack.id, (needScroller ? this.scrollerFlow : null));
             }
         }
     }

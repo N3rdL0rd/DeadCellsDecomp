@@ -12,15 +12,11 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
         super.onExecute();
         var bump: Null<Float>;
         var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
-        if (props2.bump != null) {
-            bump = super.get_curSkillInf().props.bump;
-        } else {
-            bump = cast 0;
-        }
+        bump = (props2.bump != null ? super.get_curSkillInf().props.bump : cast 0);
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
+        {
         var owner2: en.Hero = this.owner;
         var var58: Float = (super.isLastCycle() ? 0.5 : 0.75) * cast(bump, Float) * this.owner.dir;
-        var var16: Float;
         if (owner2.life > 0 && !owner2.destroyed) {
             var var62: Int = (var58 > 0.0 ? 1 : -1);
             var var68: Float = 0.5 + (owner2.dx + owner2.bdx + (var58 < 0.0 ? -var58 : var58)) * 5.0;
@@ -28,7 +24,7 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
             if (owner2.get_pf() == null) {
                 var69 = 0.0;
             } else {
-                var16 = owner2.cx + owner2.xr;
+                var var16: Float = owner2.cx + owner2.xr;
                 var var73: Int;
                 if (var62 == -1) {
                     var73 = owner2.get_pf().left;
@@ -44,6 +40,7 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
             if (var68 < var69) {
                 (cast owner2 : Entity).bump(var58, 0.0, true);
             }
+        }
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
@@ -88,8 +85,7 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
                     var118 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + var36.y;
                 }
             }
-            var var37: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-            fx2.kickShockWave(var98, var118, var37.widPx / 24.0 * 24.0 * 0.5, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
+            fx2.kickShockWave(var98, var118, ((this.areas != null ? this.areas[super.get_cycle()] : null)).widPx / 24.0 * 24.0 * 0.5, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
             var owner4: en.Hero = this.owner;
             if (owner4._team == null) {
                 e = null;
@@ -102,22 +98,18 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
                 e1 = e.next();
                 if (super.canHit(e1, null)) {
                     e1.setAffectS(17, 3.0);
-                    var16 = Const.scaleHeroValueToTier(this.itemInf.props.power2, this.owner.getRelevantTierFor(this.item));
-                    var16 *= 1.0 + this.item.getDamageBonus();
-                    e1.setAffectS(104, 0.66, var16, null);
+                    e1.setAffectS(104, 0.66, Const.scaleHeroValueToTier(this.itemInf.props.power2, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
                     var owner5: en.Hero;
                     owner5 = this.owner;
                     var var184: Float;
                     var184 = cast(bump, Float);
-                    var var185: Int = (e1 == null ? owner5.dir : ((e1.cx + e1.xr) * 24.0 < (owner5.cx + owner5.xr) * 24.0 ? -1 : 1));
+                    var var185: Int = (e1 == null ? owner5.dir : ((owner5.cx + owner5.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1));
                     var var205: Float;
                     var205 = var184 * var185 * e1.getDiminishingFactor(42, 5, 40, null);
                     e1.bump(var205, 0.0, null);
                 }
             }
-            var owner6: en.Hero = this.owner;
-            var var213: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-            owner6.tryToKickGrenades(var213, this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(bump, Float), this.owner.getRelevantTierFor(this.item), null, null);
+            this.owner.tryToKickGrenades((this.areas != null ? this.areas[super.get_cycle()] : null), this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(bump, Float), this.owner.getRelevantTierFor(this.item), null, null);
         }
         return anyHit;
     }

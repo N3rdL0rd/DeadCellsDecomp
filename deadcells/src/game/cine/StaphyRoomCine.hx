@@ -15,13 +15,13 @@ class StaphyRoomCine extends GameCinematic {
     public var lilStaphy: en.mob.S_LilStaphy;
 
     public function new(h: en.Hero, manager: en.StaphyRoomManager) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         super();
         this.hero = h;
         var x: Float = (manager.cx + manager.xr) * 24.0;
         var y: Float = (manager.cy + manager.yr) * 24.0 - manager.hei * 0.5;
-        var heart: HSprite = new HSprite(Assets.gameElements, "littleheart");
+        var __dcNs: Null<Bool> = null;
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var heart: HSprite = new HSprite(Assets.gameElements, "littleheart", 0);
         if (__dcNp != null) {
             __dcNp.addChild(heart);
         }
@@ -83,9 +83,9 @@ class StaphyRoomCine extends GameCinematic {
         pr.Game.ME.curLevel.fx.bloodHitFree(x, y, 1);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEventAt(rtMotion19Loader.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound), x, y, cast 1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -98,9 +98,9 @@ class StaphyRoomCine extends GameCinematic {
         pr.Game.ME.curLevel.fx.bloodHitFree(x, y, -1);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/env/hit_blood.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEventAt(rtMotion19Loader.loadCache("sfx/env/hit_blood.wav", hxd.res.Sound), x, y, cast 1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -113,9 +113,9 @@ class StaphyRoomCine extends GameCinematic {
         pr.Game.ME.curLevel.fx.bloodHitFree(x, y, 1);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEventAt((cast loaderTmp3.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEventAt(rtMotion19Loader.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound), x, y, cast 1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -128,9 +128,9 @@ class StaphyRoomCine extends GameCinematic {
         pr.Game.ME.curLevel.fx.gibExplosion(x, y);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp4 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/env/hit_blood_stack.wav", hxd.res.Sound) : hxd.res.Sound), x, y, cast 1, null, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEventAt(rtMotion19Loader.loadCache("sfx/env/hit_blood_stack.wav", hxd.res.Sound), x, y, cast 1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.dropKey(manager.cx, manager.cy);
@@ -144,15 +144,13 @@ class StaphyRoomCine extends GameCinematic {
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.lilStaphy, null);
     }, 0, null);
-        this.cm.__add(function() {
+        this.cm.__add(function(): Void {
         var cdInst: tool.Cooldown.CdInst;
-        var lilStaphyCd: tool.Cooldown = this.lilStaphy.cd;
-        lilStaphyCd._setF(517996544, 99999.0 * this.lilStaphy.cd.baseFps, false);
+        this.lilStaphy.cd._setF(517996544, 99999.0 * this.lilStaphy.cd.baseFps, false);
     }, 0, null);
-        this.cm.__add(function() {
+        this.cm.__add(function(): Void {
         var cdInst: tool.Cooldown.CdInst;
-        var lilStaphyCd: tool.Cooldown = this.lilStaphy.cd;
-        lilStaphyCd._setF(490733568, 99999.0 * this.lilStaphy.cd.baseFps, false);
+        this.lilStaphy.cd._setF(490733568, 99999.0 * this.lilStaphy.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.lilStaphy.setAffectS(15, 99999.0);
@@ -161,8 +159,7 @@ class StaphyRoomCine extends GameCinematic {
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
         var arg0Hero: en.Hero = this.hero;
         var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        var var5: Int = (arg0LilStaphy2 == null ? arg0Hero.dir : ((arg0LilStaphy2.cx + arg0LilStaphy2.xr) * 24.0 < (arg0Hero.cx + arg0Hero.xr) * 24.0 ? -1 : 1));
-        var var20: Int = (var5 >= 0 ? 1 : -1);
+        var var20: Int = (((arg0LilStaphy2 == null ? arg0Hero.dir : ((arg0Hero.cx + arg0Hero.xr) * 24.0 > (arg0LilStaphy2.cx + arg0LilStaphy2.xr) * 24.0 ? -1 : 1))) >= 0 ? 1 : -1);
         if (arg0LilStaphy.onDirChange != null && arg0LilStaphy.dir != var20) {
             arg0LilStaphy.onDirChange(var20);
         }
@@ -222,12 +219,12 @@ class StaphyRoomCine extends GameCinematic {
         this.cm.__add(function(): Void {
         this.lilStaphy.lookAt(this.hero);
     }, 0, null);
-        this.cm.__add(function() {
-        var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_land.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.cm.__add(function(): Void {
+        var lAudio = pr.Game.ME.curLevel.lAudio;
+        var snd: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_land.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
         var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        curLevelLAudio.playEventAt(loadCache2, (arg0LilStaphy.cx + arg0LilStaphy.xr) * 24.0, (arg0LilStaphy2.cy + arg0LilStaphy2.yr) * 24.0 - arg0LilStaphy2.hei * 0.5, null, null, null);
+        lAudio.playEventAt(snd, (arg0LilStaphy.cx + arg0LilStaphy.xr) * 24.0, (arg0LilStaphy2.cy + arg0LilStaphy2.yr) * 24.0 - arg0LilStaphy2.hei * 0.5, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -255,12 +252,12 @@ class StaphyRoomCine extends GameCinematic {
 
     
         }, 250, null);
-        this.cm.__add(function() {
-        var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_jump.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.cm.__add(function(): Void {
+        var lAudio = pr.Game.ME.curLevel.lAudio;
+        var snd: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_jump.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
         var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        curLevelLAudio.playEventAt(loadCache2, (arg0LilStaphy.cx + arg0LilStaphy.xr) * 24.0, (arg0LilStaphy2.cy + arg0LilStaphy2.yr) * 24.0 - arg0LilStaphy2.hei * 0.5, null, null, null);
+        lAudio.playEventAt(snd, (arg0LilStaphy.cx + arg0LilStaphy.xr) * 24.0, (arg0LilStaphy2.cy + arg0LilStaphy2.yr) * 24.0 - arg0LilStaphy2.hei * 0.5, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.surprise(this.lilStaphy, null);
@@ -270,54 +267,27 @@ class StaphyRoomCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(() -> {
         var lilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        var var20: Float = (lilStaphy2.cx + lilStaphy2.xr) * 24.0 + 20 * this.lilStaphy.dir;
+        var moved10875: Float = ((lilStaphy2.cx + lilStaphy2.xr) * 24.0 + 20 * this.lilStaphy.dir);
         var lilStaphy3: en.mob.S_LilStaphy = this.lilStaphy;
         heart.posChanged = true;
-        heart.x = var20;
+        heart.x = moved10875;
         heart.posChanged = true;
         heart.y = (lilStaphy3.cy + lilStaphy3.yr) * 24.0 - lilStaphy3.hei * 0.5 - 20.0;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> heart.scaleX;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
-        heart.posChanged = true;
-        heart.scaleX = cast(this_, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, TType.TEaseOut, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleX; }, function(_setV: Dynamic): Void { heart.posChanged = true; heart.scaleX = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 100.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> heart.scaleY;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
-        heart.posChanged = true;
-        heart.scaleY = cast(this_, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, TType.TEaseOut, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleY; }, function(_setV: Dynamic): Void { heart.posChanged = true; heart.scaleY = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 100.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> heart.y;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
-        heart.posChanged = true;
-        heart.y = cast(this_, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, heart.y, heart.y - 20.0, TType.TEaseOut, 800.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.y; }, function(_setV: Dynamic): Void { heart.posChanged = true; heart.y = cast(_setV, Float); }, heart.y, heart.y - 20.0, TType.TEaseOut, 800.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -326,30 +296,12 @@ class StaphyRoomCine extends GameCinematic {
         }, 700, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> heart.scaleX;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
-        heart.posChanged = true;
-        heart.scaleX = cast(this_, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, 1.0, 0.0, TType.TEaseIn, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleX; }, function(_setV: Dynamic): Void { heart.posChanged = true; heart.scaleX = cast(_setV, Float); }, 1.0, 0.0, TType.TEaseIn, 100.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> heart.scaleY;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
-        heart.posChanged = true;
-        heart.scaleY = cast(this_, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, 1.0, 0.0, TType.TEaseIn, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleY; }, function(_setV: Dynamic): Void { heart.posChanged = true; heart.scaleY = cast(_setV, Float); }, 1.0, 0.0, TType.TEaseIn, 100.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {

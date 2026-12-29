@@ -14335,11 +14335,13 @@ class Mob extends Entity {
             __ctx.inPos += 4;
         }
         var v0: String;
-        if (var39 == 0) {
+        var len39: Int = var39;
+        if (len39 == 0) {
             v0 = null;
         } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var39 - 1, null);
-            __ctx.inPos += var39 - 1;
+            len39--;
+            v0 = __ctx.input.getString(__ctx.inPos, len39, null);
+            __ctx.inPos += len39;
         }
         this.type = v0;
         var var56: Int = __ctx.input.get(__ctx.inPos++);
@@ -14347,11 +14349,13 @@ class Mob extends Entity {
             var56 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        if (var56 == 0) {
+        var len56: Int = var56;
+        if (len56 == 0) {
             v0 = null;
         } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var56 - 1, null);
-            __ctx.inPos += var56 - 1;
+            len56--;
+            v0 = __ctx.input.getString(__ctx.inPos, len56, null);
+            __ctx.inPos += len56;
         }
         this.forcedBlueprint = v0;
         var var76: Int = __ctx.input.get(__ctx.inPos++);
@@ -14360,7 +14364,7 @@ class Mob extends Entity {
             __ctx.inPos += 4;
         }
         var fbits: Int = var76;
-        if (var76 == 0) {
+        if (fbits == 0) {
             this.delayedVolte = null;
         } else {
             fbits--;
@@ -14383,25 +14387,22 @@ class Mob extends Entity {
             __ctx.inPos += 4;
         }
         var var123: Int = var115;
-        var var15: haxe.ds.IntMap<Bool>;
-        if (var115 == 0) {
-            var15 = null;
+        var var15: haxe.ds.IntMap<Bool> = if (var123 == 0) {
+            null;
         } else {
-            var15 = new haxe.ds.IntMap<Bool>();
-            while (true) {
-                var123--;
-                if (var123 <= 0) {
-                    break;
-                }
+            var map = new haxe.ds.IntMap<Bool>();
+            while (--var123 > 0) {
                 var k0: Int;
                 k0 = __ctx.input.get(__ctx.inPos++);
                 if (k0 == 128) {
                     k0 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                var15.set(k0, __ctx.input.get(__ctx.inPos++) != 0);
+                var v1: Bool = __ctx.input.get(__ctx.inPos++) != 0;
+                map.set(k0, v1);
             }
-        }
+            map;
+        };
         this.attackeds = var15;
         this.move = (cast __ctx.getRef(tool.AutoMove, tool.AutoMove.__clid) : tool.AutoMove);
         var var149: Int = __ctx.input.get(__ctx.inPos++);
@@ -14415,19 +14416,19 @@ class Mob extends Entity {
             var161 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var21: Array<en.Mob.MobThreat>;
-        if (var161 == 0) {
-            var21 = null;
+        var var174: Int = var161;
+        this.threatList = if (var174 == 0) {
+            null;
         } else {
-            var21 = ([] : Array<en.Mob.MobThreat>);
-            var var174: Int = var161 - 1;
+            var174--;
+            var arr = ([] : Array<en.Mob.MobThreat>);
             for (var175 in 0...var174) {
                 var e0: en.Mob.MobThreat;
                 e0 = (cast __ctx.getRef(en.Mob.MobThreat, en.Mob.MobThreat.__clid) : en.Mob.MobThreat);
-                var21[var175] = e0;
+                arr[var175] = e0;
             }
-        }
-        this.threatList = var21;
+            arr;
+        };
         this.aTarget = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
         this.nemesisTarget = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
         this.elite = __ctx.input.get(__ctx.inPos++) != 0;
@@ -14436,22 +14437,22 @@ class Mob extends Entity {
             var197 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var207: Array<LootType>;
         var e01: LootType;
-        if (var197 == 0) {
-            var207 = null;
+        var var213: Int = var197;
+        this.loots = if (var213 == 0) {
+            null;
         } else {
-            var207 = ([] : Array<LootType>);
-            var var213: Int = var197 - 1;
+            var213--;
+            var arr = ([] : Array<LootType>);
             for (var214 in 0...var213) {
                 e01 = hxbit.enumSer.Macros.LootType.doUnserialize(__ctx);
-                var207[var214] = e01;
+                arr[var214] = e01;
             }
-        }
-        this.loots = var207;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
+            arr;
+        };
+        var float1: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
-        this.lootDropDelay = float;
+        this.lootDropDelay = float1;
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.multGlobalCD = float2;
@@ -14467,11 +14468,13 @@ class Mob extends Entity {
             __ctx.inPos += 4;
         }
         var var8: String;
-        if (var243 == 0) {
+        var len243: Int = var243;
+        if (len243 == 0) {
             var8 = null;
         } else {
-            var8 = __ctx.input.getString(__ctx.inPos, var243 - 1, null);
-            __ctx.inPos += var243 - 1;
+            len243--;
+            var8 = __ctx.input.getString(__ctx.inPos, len243, null);
+            __ctx.inPos += len243;
         }
         this.eliteSkillId = var8;
         var var263: Int = __ctx.input.get(__ctx.inPos++);
@@ -14490,18 +14493,18 @@ class Mob extends Entity {
             var292 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var301: Array<LootType>;
-        if (var292 == 0) {
-            var301 = null;
+        var var307: Int = var292;
+        this.flawlessLoots = if (var307 == 0) {
+            null;
         } else {
-            var301 = ([] : Array<LootType>);
-            var var307: Int = var292 - 1;
+            var307--;
+            var arr = ([] : Array<LootType>);
             for (var36 in 0...var307) {
                 e01 = hxbit.enumSer.Macros.LootType.doUnserialize(__ctx);
-                var301[var36] = e01;
+                arr[var36] = e01;
             }
-        }
-        this.flawlessLoots = var301;
+            arr;
+        };
         this.disableSplatter = __ctx.input.get(__ctx.inPos++) != 0;
         var var320: Int = __ctx.input.get(__ctx.inPos++);
         if (var320 == 128) {
@@ -14510,6 +14513,7 @@ class Mob extends Entity {
         }
         this.minPfSize = var320;
     }
+
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.Mob.__eclids;

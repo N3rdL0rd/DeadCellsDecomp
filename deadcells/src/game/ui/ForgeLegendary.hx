@@ -62,44 +62,11 @@ class ForgeLegendary extends Process {
         pr.Game.ME.modalPause(false);
         pr.Game.ME.hud.hide(null);
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
-        var controller2: tool.Controller = Boot.ME.controller;
-        this.controller = controller2.createAccess("forge", true);
+        this.controller = Boot.ME.controller.createAccess("forge", true);
         this.choices = ([] : Array<{ var bar: Bar; var cb: (Void -> Bool); var f: FlowBox; var previousPrct: Int; var upLevel: Int; }>);
         this.currentIdx = 0;
         var cd2: Cooldown = this.cd;
-        var var34: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0);
-        var34 /= 1000.0;
-        var var38: CdInst = cd2._getCdObject(33554432);
-        if (var38 == null || !(var34 < var38.frames) || !false) {
-            if (var34 <= 0.0) {
-                if (var38 != null) {
-                    cd2.cdList.remove(var38);
-                    var38.frames = 0.0;
-                    var38.cb = null;
-                    cd2.fastCheck.remove(var38.k);
-                }
-            } else {
-                cd2.fastCheck.set(33554432, true);
-                if (var38 != null) {
-                    var38.frames = var34;
-                } else {
-                    cd2.cdList.push(new CdInst(33554432, var34));
-                }
-            }
-            var zzCb0: (Void -> Dynamic) = null;
-            if (zzCb0 != null) {
-                if (var34 <= 0.0) {
-                    (zzCb0 : () -> Dynamic)();
-                } else {
-                    var var125: CdInst;
-                    var125 = cd2._getCdObject(33554432);
-                    if (var125 == null) {
-                        throw 'cannot bind onComplete(${33554432}): cooldown ${33554432} isn\'t running';
-                    }
-                    var125.cb = null;
-                }
-            }
-        }
+        cd2._setCd(33554432, 0.15 * this.cd.baseFps, false, null);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 10, cast 10);
         this.root.addChildAt(this.fb, 1);
         this.fb.set_isVertical(true);
@@ -107,8 +74,9 @@ class ForgeLegendary extends Process {
         this.fb.padBot = cast 10;
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "FORGE LÉGENDAIRE", null), null, this.fb, null);
         this.title.set_textAlign(h2d.Align.MultilineCenter);
-        var fb2: FlowBox = this.fb;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth0: Null<Bool> = null;
+        var fb2: h2d.Object<Dynamic> = this.fb;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fb2 != null) {
             fb2.addChild(hSprite);
         }
@@ -117,22 +85,19 @@ class ForgeLegendary extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var layoutKey: String = "co_alphaLine";
+        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         this.line.alpha = cast(v02, Float);
         this.subText = Assets.makeText(null, null, true, this.fb);
         this.cursor = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
-        var var177: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var177[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
-        var177[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var177));
+        super.createControlLabel(cast ([{ acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.fCount = new h2d.Flow(null);
         this.fCount.set_horizontalAlign(h2d.FlowAlign.Right);
         this.root.addChildAt(this.fCount, 1);
@@ -141,13 +106,13 @@ class ForgeLegendary extends Process {
         this.fBars = new h2d.Flow(this.fb);
         this.fBars.set_isVertical(true);
         this.fBars.set_horizontalAlign(h2d.FlowAlign.Left);
-        this.fBars.onBeforeReflow = () -> this.fBars.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        this.fBars.onBeforeReflow = function(): Void { this.fBars.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)); };
         this.count.setValue(pr.Game.ME.hero.cells, false);
         this.title.set_text(GetText.inlineL113(Lang.t, "FORGE LÉGENDAIRE", null));
         this.subText.set_text(GetText.inlineL113(Lang.t, "Investir des cellules augmente de façon {permanente@PE} la fréquence des objets de qualité.", null));
-        var count2: Count = this.count;
-        var get2: Int = cast(Text.COLORS.get("CE"), Int);
-        count2.text.set_textColor(get2);
+        var countW: Count = this.count;
+        var cellColor: Int = cast(Text.COLORS.get("CE"), Int);
+        countW.text.set_textColor(cellColor);
         this.initLegendaryForge();
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {
@@ -167,39 +132,34 @@ class ForgeLegendary extends Process {
         this.currentIdx = 0;
         this.onResize();
         var fb3: FlowBox = this.fb;
-        var var307: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var screenHei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb3.posChanged = true;
-        fb3.y -= var307;
+        fb3.y -= screenHei;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
-        var tw2: Tweenie = this.tw;
         
         
         
         
 
-        var fbY: Float = this.fb.y;
-        var var320: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    }, null, fbY + var320, TType.TBurnIn, 150.0);
+    }, null, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
         
         
         
-        var arg0Tw: Tweenie = this.tw;
         
         
         
 
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fCount.alpha; }, function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
-        var arg0Tw2: Tweenie = this.tw;
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fCount.alpha; }, function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
         
         
         
 
-        _tween = Tweenie.inlineL357(arg0Tw2, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
 

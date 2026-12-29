@@ -470,7 +470,40 @@ class BeholderTtcl extends en.Mob {
         this.strokeAtk = super.createOldMobSkill(inf);
         this.strokeAtk.areas.push(strokeArea);
         this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
-        this.strokeAtk.dynOnExecute = function(__lam0: Float): Void { __anon_29050(__ClosureCtx_14508.Ctx(inf, this), __lam0); };
+        this.strokeAtk.dynOnExecute = function(__lam0: Float): Void {
+            this._isInGround = false;
+            if (this._isInGround) {
+                this.removeAllAffects(23);
+                this.removeAllAffects(8);
+                this.removeAllAffects(15);
+                this.setAffectS(5, 99999.0);
+                this.removeAllAffects(88);
+            } else {
+                this.setAffectResist(23, 0.0);
+                this.setAffectResist(46, 0.0);
+                this.setAffectResist(8, this.resistStun);
+                this.setAffectResist(15, this.resistRoot);
+                this.removeAllAffects(5);
+            }
+            this.isStrokeAttk = true;
+            var tw2: Tweenie = this.tw;
+            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sprScaleY; }, function(this__in: Dynamic): Void { this.sprScaleY = cast(this__in, Float); }, null, 1.0, 50.0);
+            var lockAiAfter2: Float = inf.lockAiAfter;
+            this.lockAiS(lockAiAfter2 * (switch (this.bLevel) { case 1: 1.0; case 2: 0.75; case 3: 0.5; default: throw "this bLevel " + this.bLevel + " is not handled"; }) + 0.5);
+            this.hei = this.heiC * 24;
+            this.radius = this.hei * 0.25;
+            this._level.fx.tentacleOut((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 20.0);
+            var anim: AnimManager = this.spr.get_anim();
+            anim.play("groundTentacleAtk" + this.idLevel, null, null).loop(null);
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].playDuration = 30.0;
+            }
+            var cd2: tool.Cooldown = this.cd;
+            var cd3: tool.Cooldown = this.cd;
+            var lockAiAfter3: Float = inf.lockAiAfter;
+            cd2._setF(-1675624448, lockAiAfter3 * (switch (this.bLevel) { case 1: 1.0; case 2: 0.75; case 3: 0.5; default: throw "this bLevel " + this.bLevel + " is not handled"; }) * cd3.baseFps, false);
+            this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_beholder_tentaclepop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
+        };
         this.strokeAtk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };

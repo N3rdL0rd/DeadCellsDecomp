@@ -30,108 +30,41 @@ class RedTeleporter extends en.Interactive {
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
         super.setAffectS(31, 99999.0);
-        var var23: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var23[0] = cast { inner: 16771142, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var23);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 16771142, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture() }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.spr.addShader(glowShader) : GlowKey);
         var l: tool.EntityLight = super.createConfLight("RedTeleporter");
         l.offY = -5.0;
         var var35: LevelMap = (this._level == null ? null : this._level.map);
-        var var37: Null<Int> = 3;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var35.infos.flagsProps;
-        var var43: Bool;
-        if (null != null) {
-            var43 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                var43 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-            } else {
-                if (var37 != null) {
-                    var43 = infosFlagsProps.gameplayFlags & 1 << cast(var37, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var43 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        var43 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                    }
-                }
-            }
-        }
+        var genBit: Null<Int> = null;
+        var lootBit: Null<Int> = null;
+        var gameplayBit: Null<Int> = 3;
+        var metaBit: Null<Int> = null;
+        var visualBit: Null<Int> = null;
+        var flags: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var35.infos.flagsProps;
+        var var43: Bool = (genBit != null ? flags.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? flags.lootFlags & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? flags.gameplayFlags & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? flags.metaFlags & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? flags.visualFlags & 1 << cast(visualBit, Int) != 0 : true)))));
         if (var43 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && var35.infos.group != 3 && var35.infos.group != 1) {
-            var var49: Room;
-            if (this._level == null) {
-                var49 = null;
-            } else {
-                var var42: LevelMap = (this._level == null ? null : this._level.map);
-                var49 = var42.getRoomAt(this.cx, this.cy);
-            }
-            if (var49 != null) {
-                var var122: Room;
-                if (this._level == null) {
-                    var122 = null;
-                } else {
-                    var var124: LevelMap = (this._level == null ? null : this._level.map);
-                    var122 = var124.getRoomAt(this.cx, this.cy);
-                }
-                var var139: pr.Level;
-                var var140: Int;
+            if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) != null) {
+                if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "TeleportGate" || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Corridor") {
                 var var141: Float;
-                var var144: Float;
-                var var145: Platform;
-                var var153: Float;
                 var var157: Float;
-                var var165: Float;
-                var var169: Null<Bool>;
-                if (var122.rType != "TeleportGate") {
-                    var var131: Room;
-                    if (this._level == null) {
-                        var131 = null;
-                    } else {
-                        var var133: LevelMap = (this._level == null ? null : this._level.map);
-                        var131 = var133.getRoomAt(this.cx, this.cy);
-                    }
-                    if (var131.rType == "Corridor") {
-                        var139 = this._level;
-                        var140 = this.cx;
-                        if (super.get_pf() == null) {
-                            var141 = 0.0;
-                        } else {
-                            var144 = this.cx + this.xr;
-                            var145 = super.get_pf();
-                            var153 = var144 - (var145.left + var145.wid - 1 + 1);
-                            var141 = (var153 < 0.0 ? -var153 : var153);
-                        }
-                        if (super.get_pf() == null) {
-                            var157 = 0.0;
-                        } else {
-                            var165 = this.cx + this.xr - super.get_pf().left;
-                            var157 = (var165 < 0.0 ? -var165 : var165);
-                        }
-                        var169 = true;
-                        if (var169 == null) {
-                            var169 = false;
-                        }
-                        (new en.inter.DarknessRemover(var139, var140 + 2 * (var157 < var141 ? 1 : -1), this.cy, cast 3, var169)).init();
-                    }
-                } else {
-                    var139 = this._level;
-                    var140 = this.cx;
+                    var var139: pr.Level = this._level;
+                    var var140: Int = this.cx;
                     if (super.get_pf() == null) {
                         var141 = 0.0;
                     } else {
-                        var144 = this.cx + this.xr;
-                        var145 = super.get_pf();
-                        var153 = var144 - (var145.left + var145.wid - 1 + 1);
+                        var var144: Float = this.cx + this.xr;
+                        var var145: Platform = super.get_pf();
+                        var var153: Float = var144 - (var145.left + var145.wid - 1 + 1);
                         var141 = (var153 < 0.0 ? -var153 : var153);
                     }
                     if (super.get_pf() == null) {
                         var157 = 0.0;
                     } else {
-                        var165 = this.cx + this.xr - super.get_pf().left;
+                        var var165: Float = this.cx + this.xr - super.get_pf().left;
                         var157 = (var165 < 0.0 ? -var165 : var165);
                     }
-                    var169 = true;
+                    var var169: Null<Bool> = true;
                     if (var169 == null) {
                         var169 = false;
                     }

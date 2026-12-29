@@ -49,71 +49,27 @@ class SubTeleporter extends en.Interactive {
         var var74: LevelMap;
         var var90: Room;
         var var92: LevelMap;
-        var var98: Int;
         var var100: Room;
         var var102: LevelMap;
         var var112: Room;
         var var114: LevelMap;
         var var128: Room;
         var var130: LevelMap;
-        var var136: Int;
         var var138: Room;
         var var140: LevelMap;
         var var159: Int;
         var var161: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
         var var171: Int;
-        var x: { function hasNext(): Bool; function next(): Int; };
         var x1: Int;
-        var var214: Int;
-        var var220: Int;
         var var221: Int;
-        var var250: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var var261: Float;
-        var var281: tool.DecisionHelper.DecisionElement<Dynamic>;
-        var score2: Float;
-        var item2: tool.CPoint;
-        var cx2: Null<Float>;
-        var cy2: Null<Float>;
-        var cx3: Float;
-        var cy4: Float;
-        var cx4: Float;
-        var cy3: Float;
         var var307: Float;
-        var cx5: Float;
-        var cy5: Float;
-        var var312: Float;
-        var var313: Float;
         var var336: Int;
         var var338: LevelMap;
-        var e1Cx: Int;
-        var e1Cy: Int;
         var var351: Int;
-        var dhElementsCount3: Int;
-        var item3: tool.CPoint;
-        var cx6: Float;
-        var cy6: Float;
-        var e1Cx2: Float;
-        var e1Cy2: Float;
         var var387: Float;
-        var cx7: Float;
-        var cy7: Float;
-        var e1Cx3: Float;
-        var e1Cy3: Float;
-        var var404: tool.DecisionHelper.DecisionElement<Dynamic>;
         var var421: Int;
         var var423: LevelMap;
-        var e2Cx: Int;
-        var e2Cy: Int;
         var var436: Int;
-        var dhElementsCount4: Int;
-        var item4: tool.CPoint;
-        var cx8: Float;
-        var cy8: Float;
-        var e2Cx2: Float;
-        var e2Cy2: Float;
-        var var467: tool.DecisionHelper.DecisionElement<Dynamic>;
         if (searchInLevel) {
             for (r in pr.Game.ME.curLevel.map.rooms) {
                 for (m in (cast r.markers : Array<Marker>)) {
@@ -123,78 +79,14 @@ class SubTeleporter extends en.Interactive {
                 }
             }
         }
-        if (this._level == null) {
-            var15 = null;
-        } else {
-            if (this._level == null) {
-                var74 = null;
-            } else {
-                var74 = this._level.map;
-            }
-            var15 = var74.getRoomAt(this.cx, this.cy);
-        }
-        var m: Marker = null;
-        for (m_it in var15.markers) {
-            m = m_it;
+        for (m in (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).markers) {
             if (m.kind == "SubTeleportTarget" && m.customId == this.tpId) {
-                if (this._level == null) {
-                    var90 = null;
-                } else {
-                    if (this._level == null) {
-                        var92 = null;
-                    } else {
-                        var92 = this._level.map;
-                    }
-                    var90 = var92.getRoomAt(this.cx, this.cy);
-                }
-                var98 = var90.x + m.cx;
-                if (this._level == null) {
-                    var100 = null;
-                } else {
-                    if (this._level == null) {
-                        var102 = null;
-                    } else {
-                        var102 = this._level.map;
-                    }
-                    var100 = var102.getRoomAt(this.cx, this.cy);
-                }
-                return { pt: new tool.CPoint(var98, var100.y + m.cy), isTeleporter: false };
+                return { pt: new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + m.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + m.cy), isTeleporter: false };
             }
         }
-        if (this._level == null) {
-            var112 = null;
-        } else {
-            if (this._level == null) {
-                var114 = null;
-            } else {
-                var114 = this._level.map;
-            }
-            var112 = var114.getRoomAt(this.cx, this.cy);
-        }
-        for (m in var112.markers) {
+        for (m in (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).markers) {
             if (m.kind == "SubTeleportTarget") {
-                if (this._level == null) {
-                    var128 = null;
-                } else {
-                    if (this._level == null) {
-                        var130 = null;
-                    } else {
-                        var130 = this._level.map;
-                    }
-                    var128 = var130.getRoomAt(this.cx, this.cy);
-                }
-                var136 = var128.x + m.cx;
-                if (this._level == null) {
-                    var138 = null;
-                } else {
-                    if (this._level == null) {
-                        var140 = null;
-                    } else {
-                        var140 = this._level.map;
-                    }
-                    var138 = var140.getRoomAt(this.cx, this.cy);
-                }
-                return { pt: new tool.CPoint(var136, var138.y + m.cy), isTeleporter: false };
+                return { pt: new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + m.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + m.cy), isTeleporter: false };
             }
         }
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 46206) : Array<en.inter.SubTeleporter>)) {
@@ -206,8 +98,8 @@ class SubTeleporter extends en.Interactive {
                 } else {
                     var161 = e._level.map;
                 }
-                eCx = e.cx;
-                eCy = e.cy;
+                var eCx: Int = e.cx;
+                var eCy: Int = e.cy;
                 if (eCx >= 0 && eCx < var161.wid && eCy >= 0 && eCy < var161.hei) {
                     var171 = var161.cellToRoom[eCx + eCy * var161.wid];
                 } else {
@@ -229,11 +121,11 @@ class SubTeleporter extends en.Interactive {
         var rseed: Rand = new Rand(this._level.map.seed);
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         for (pf in pfs) {
-            x = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
+            var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
                 x1 = x.next();
-                var214 = x1 - pf.left;
-                var220 = pf.left + pf.wid - 1 - x1;
+                var var214: Int = x1 - pf.left;
+                var var220: Int = pf.left + pf.wid - 1 - x1;
                 if (var214 < var220) {
                     var221 = var214;
                 } else {
@@ -246,47 +138,38 @@ class SubTeleporter extends en.Interactive {
         }
         if (pts.length == 0) {
             var pf2: Platform = super.get_pf();
-            x = new IntIterator(pf2.left, pf2.left + pf2.wid - 1 + 1);
+            var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf2.left, pf2.left + pf2.wid - 1 + 1);
             while (x.hasNext()) {
                 x1 = x.next();
                 pts.push(new tool.CPoint(x1, super.get_pf().walkY));
             }
         }
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var243 in 0...dhElementsCount) {
-            if (!dh.all[var243].out) {
-                var250 = dh.all[var243];
-                dh.all[var243].item;
-                var261 = (rseed.seed * 16807.0) % 2147483647.0;
-                rseed.seed = var261;
-                var250.score += ((Std.int(var261) & 1073741823) : Int) % 10007 / 10007.0;
+        var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast pts : Array<tool.CPoint>));
+        dh.score(function(element1) {
+            element1;
+            var var261: Float = (rseed.seed * 16807.0) % 2147483647.0;
+            rseed.seed = var261;
+            return ((Std.int(var261) & 1073741823) : Int) % 10007 / 10007.0;
+        });
+        dh.score(function(element2) {
+            var cx2: Null<Float> = (this.cx : Float);
+            var cy2: Null<Float> = (this.cy : Float);
+            var omitted6559: Null<Int> = null;
+            if (omitted6559 != null) {
+                var cx3: Float = element2.cx;
+                var cy4: Float = element2.cy;
+                var cx4: Float = null.cx;
+                var cy3: Float = null.cy;
+                var307 = Math.sqrt((cx3 - cx4) * (cx3 - cx4) + (cy4 - cy3) * (cy4 - cy3));
+            } else {
+                var cx5: Float = element2.cx;
+                var cy5: Float = element2.cy;
+                var var312: Float = cast(cx2, Float);
+                var var313: Float = cast(cy2, Float);
+                var307 = Math.sqrt((cx5 - var312) * (cx5 - var312) + (cy5 - var313) * (cy5 - var313));
             }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var272 in 0...dhElementsCount2) {
-            if (!dh.all[var272].out) {
-                var281 = dh.all[var272];
-                score2 = var281.score;
-                item2 = dh.all[var272].item;
-                cx2 = (this.cx : Float);
-                cy2 = (this.cy : Float);
-                if (null != null) {
-                    cx3 = item2.cx;
-                    cy4 = item2.cy;
-                    cx4 = null.cx;
-                    cy3 = null.cy;
-                    var307 = Math.sqrt((cx3 - cx4) * (cx3 - cx4) + (cy4 - cy3) * (cy4 - cy3));
-                } else {
-                    cx5 = item2.cx;
-                    cy5 = item2.cy;
-                    var312 = cast(cx2, Float);
-                    var313 = cast(cy2, Float);
-                    var307 = Math.sqrt((cx5 - var312) * (cx5 - var312) + (cy5 - var313) * (cy5 - var313));
-                }
-                var281.score = score2 + (var307 >= 10.0 ? 3.0 : -5.0);
-            }
-        }
+            return var307 >= 10.0 ? 3.0 : -5.0;
+        });
         for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
             if (e1._level == null) {
                 var336 = -1;
@@ -296,8 +179,8 @@ class SubTeleporter extends en.Interactive {
                 } else {
                     var338 = e1._level.map;
                 }
-                e1Cx = e1.cx;
-                e1Cy = e1.cy;
+                var e1Cx: Int = e1.cx;
+                var e1Cy: Int = e1.cy;
                 if (e1Cx >= 0 && e1Cx < var338.wid && e1Cy >= 0 && e1Cy < var338.hei) {
                     var351 = var338.cellToRoom[e1Cx + e1Cy * var338.wid];
                 } else {
@@ -306,27 +189,22 @@ class SubTeleporter extends en.Interactive {
                 var336 = var351;
             }
             if (var336 == this.targetRoomId) {
-                dhElementsCount3 = dh.elementsCount;
-                for (var358 in 0...dhElementsCount3) {
-                    if (!dh.all[var358].out) {
-                        item3 = dh.all[var358].item;
-                        cx6 = item3.cx;
-                        cy6 = item3.cy;
-                        e1Cx2 = e1.cx;
-                        e1Cy2 = e1.cy;
-                        if ((cx6 - e1Cx2) * (cx6 - e1Cx2) + (cy6 - e1Cy2) * (cy6 - e1Cy2) <= 9.0) {
-                            var387 = -3.0;
-                        } else {
-                            cx7 = item3.cx;
-                            cy7 = item3.cy;
-                            e1Cx3 = e1.cx;
-                            e1Cy3 = e1.cy;
-                            var387 = ((cx7 - e1Cx3) * (cx7 - e1Cx3) + (cy7 - e1Cy3) * (cy7 - e1Cy3) <= 9.0 ? -1.0 : 0.0);
-                        }
-                        var404 = dh.all[var358];
-                        var404.score += var387;
+                dh.score(function(element3) {
+                    var cx6: Float = element3.cx;
+                    var cy6: Float = element3.cy;
+                    var e1Cx2: Float = e1.cx;
+                    var e1Cy2: Float = e1.cy;
+                    if ((cx6 - e1Cx2) * (cx6 - e1Cx2) + (cy6 - e1Cy2) * (cy6 - e1Cy2) <= 9.0) {
+                        var387 = -3.0;
+                    } else {
+                        var cx7: Float = element3.cx;
+                        var cy7: Float = element3.cy;
+                        var e1Cx3: Float = e1.cx;
+                        var e1Cy3: Float = e1.cy;
+                        var387 = ((cx7 - e1Cx3) * (cx7 - e1Cx3) + (cy7 - e1Cy3) * (cy7 - e1Cy3) <= 9.0 ? -1.0 : 0.0);
                     }
-                }
+                    return var387;
+                });
             }
         }
         for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 41441) : Array<en.LevelTrap>)) {
@@ -338,8 +216,8 @@ class SubTeleporter extends en.Interactive {
                 } else {
                     var423 = e2._level.map;
                 }
-                e2Cx = e2.cx;
-                e2Cy = e2.cy;
+                var e2Cx: Int = e2.cx;
+                var e2Cy: Int = e2.cy;
                 if (e2Cx >= 0 && e2Cx < var423.wid && e2Cy >= 0 && e2Cy < var423.hei) {
                     var436 = var423.cellToRoom[e2Cx + e2Cy * var423.wid];
                 } else {
@@ -348,18 +226,13 @@ class SubTeleporter extends en.Interactive {
                 var421 = var436;
             }
             if (var421 == this.targetRoomId) {
-                dhElementsCount4 = dh.elementsCount;
-                for (var443 in 0...dhElementsCount4) {
-                    if (!dh.all[var443].out) {
-                        item4 = dh.all[var443].item;
-                        cx8 = item4.cx;
-                        cy8 = item4.cy;
-                        e2Cx2 = e2.cx;
-                        e2Cy2 = e2.cy;
-                        var467 = dh.all[var443];
-                        var467.score += ((cx8 - e2Cx2) * (cx8 - e2Cx2) + (cy8 - e2Cy2) * (cy8 - e2Cy2) <= 36.0 ? -5.0 : 0.0);
-                    }
-                }
+                dh.score(function(element4) {
+                    var cx8: Float = element4.cx;
+                    var cy8: Float = element4.cy;
+                    var e2Cx2: Float = e2.cx;
+                    var e2Cy2: Float = e2.cy;
+                    return (cx8 - e2Cx2) * (cx8 - e2Cx2) + (cy8 - e2Cy2) * (cy8 - e2Cy2) <= 36.0 ? -5.0 : 0.0;
+                });
             }
         }
         return { pt: dh.getBest(), isTeleporter: false };

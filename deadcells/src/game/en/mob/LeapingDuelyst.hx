@@ -99,7 +99,23 @@ class LeapingDuelyst extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast(inf.props.distance, Float) + 3.0, 3.0, null, null, null);
         atk.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28206(__ClosureCtx_13367.Ctx(inf, atk, this), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+            var power2: Dynamic = this.getOldSkillInfos("jump1").power;
+            this.curLongJumpPower = power2;
+            this.spr.get_anim().stopWithStateAnims();
+            this._level.fx.jumpFrom((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 16711680);
+            var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 0.5, cast 1, false);
+            fx.a = 0.4;
+            var fxT: h2d.Tile = fx.t;
+            fxT.dx = -Std.int(0.5 * fxT.width);
+            fxT.dy = -Std.int(0.7 * fxT.height);
+            fx.animXr = 0.5;
+            fx.animYr = 0.7;
+            this.get_mvWalk().hJump(this.dir * (cast(inf.props.distance, Float) + 3.0), 1.2, 2.5, false);
+            var cd2: tool.Cooldown = this.cd;
+            cd2._setF(1226833920, this.cd.baseFps, false);
+            atk.playReleaseSfx(null, null);
+        };
         atk.dynOnChargeStart = () -> {
         atk.playChargeSfx(null, null);
         this.spr.get_anim().play("jumpAtkLoad", null, null).loop(null);
@@ -111,8 +127,6 @@ class LeapingDuelyst extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontCircle(inf1.radius, false, null);
         atk1.dynOnChargeStart = () -> {
-        var var28: pr.Game;
-        var curLevel2: pr.Level;
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         atk1.playChargeSfx(null, null);
         if (ui.Console.ME.flags.exists("area")) {
@@ -122,8 +136,8 @@ class LeapingDuelyst extends en.Mob {
             }
             if (cast(var35, Bool)) {
                 for (var23 in atk1.areas) {
-                    var28 = pr.Game.ME;
-                    curLevel2 = var28.curLevel;
+                    var var28: pr.Game = pr.Game.ME;
+                    var curLevel2: pr.Level = var28.curLevel;
                     var28.curLevel.fx.debugArea(var23, 16711680);
                 }
             } else {
@@ -137,13 +151,9 @@ class LeapingDuelyst extends en.Mob {
         atk1.dynOnAttackAnim = () -> {
         var var18: Float;
         var var41: Int;
-        var pf: Platform;
         var var53: Float;
         var var59: Float;
-        var var65: Float;
         var var69: Int;
-        var pf2: Platform;
-        var var77: Float;
         this.cancelVelocities();
         this.spr.get_anim().play("atk", null, null);
         atk1.playReleaseSfx(null, null);
@@ -156,7 +166,7 @@ class LeapingDuelyst extends en.Mob {
             if (dir2 == -1) {
                 var41 = this.get_pf().left;
             } else {
-                pf = this.get_pf();
+                var pf: Platform = this.get_pf();
                 var41 = pf.left + pf.wid - 1 + 1;
             }
             var var49: Float = var38 - var41;
@@ -169,29 +179,24 @@ class LeapingDuelyst extends en.Mob {
             if (this.get_pf() == null) {
                 var59 = 0.0;
             } else {
-                var65 = this.cx + this.xr;
+                var var65: Float = this.cx + this.xr;
                 if (dir3 == -1) {
                     var69 = this.get_pf().left;
                 } else {
-                    pf2 = this.get_pf();
+                    var pf2: Platform = this.get_pf();
                     var69 = pf2.left + pf2.wid - 1 + 1;
                 }
-                var77 = var65 - var69;
+                var var77: Float = var65 - var69;
                 var59 = (var77 < 0.0 ? -var77 : var77);
             }
             var53 = (var59 <= 2.0 ? 0.5 : 1.0);
         }
-        cast(propsBump, Float) * var53;
+        var push: Float = cast(propsBump, Float) * var53;
         this.shortCautiousJump(this.dir, cast(inf1.props.distance, Float), null);
         return;
     };
         atk1.dynOnExecute = (inf) -> {
-        var var20: pr.Game;
-        var curLevel2: pr.Level;
         var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var a: tool.atk.AttackData;
-        var var79: Float;
         var cdInst: tool.Cooldown.CdInst;
         if (ui.Console.ME.flags.exists("area")) {
             var var8: Null<Bool> = true;
@@ -200,8 +205,8 @@ class LeapingDuelyst extends en.Mob {
             }
             if (cast(var8, Bool)) {
                 for (var15 in atk1.areas) {
-                    var20 = pr.Game.ME;
-                    curLevel2 = var20.curLevel;
+                    var var20: pr.Game = pr.Game.ME;
+                    var curLevel2: pr.Level = var20.curLevel;
                     var20.curLevel.fx.debugArea(var15, 16711680);
                 }
             } else {
@@ -217,13 +222,13 @@ class LeapingDuelyst extends en.Mob {
             e = var61.opponentsIterator.reset(var61);
         }
         while (e.hasNext()) {
-            e1 = e.next();
+            var e1: Entity = e.next();
             if (e1.life > 0 && !e1.destroyed) {
                 var var68: en.mob.LeapingDuelyst = this;
                 if (e1.canBeHitBy(var68) && atk1.getTouchingAreaFor(e1) != null) {
-                    a = tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, e1);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, e1);
                     if (a.isSuccess()) {
-                        var79 = cast(inf1.props.bump, Float) * this.dir;
+                        var var79: Float = cast(inf1.props.bump, Float) * this.dir;
                         e1.bump(var79, 0.0, null);
                     }
                 }
@@ -244,8 +249,6 @@ class LeapingDuelyst extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontCircle(inf2.radius, false, null);
         atk2.dynOnChargeStart = () -> {
-        var var30: pr.Game;
-        var curLevel2: pr.Level;
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         if (!this.moveBlocked()) {
             this.lookAt(this.aTarget);
@@ -258,8 +261,8 @@ class LeapingDuelyst extends en.Mob {
             }
             if (cast(var40, Bool)) {
                 for (var25 in atk2.areas) {
-                    var30 = pr.Game.ME;
-                    curLevel2 = var30.curLevel;
+                    var var30: pr.Game = pr.Game.ME;
+                    var curLevel2: pr.Level = var30.curLevel;
                     var30.curLevel.fx.debugArea(var25, 16711680);
                 }
             } else {
@@ -273,13 +276,9 @@ class LeapingDuelyst extends en.Mob {
         atk2.dynOnAttackAnim = () -> {
         var var18: Float;
         var var41: Int;
-        var pf: Platform;
         var var53: Float;
         var var59: Float;
-        var var65: Float;
         var var69: Int;
-        var pf2: Platform;
-        var var77: Float;
         this.cancelVelocities();
         this.spr.get_anim().play("atk", null, null);
         atk2.playReleaseSfx(null, null);
@@ -292,7 +291,7 @@ class LeapingDuelyst extends en.Mob {
             if (dir2 == -1) {
                 var41 = this.get_pf().left;
             } else {
-                pf = this.get_pf();
+                var pf: Platform = this.get_pf();
                 var41 = pf.left + pf.wid - 1 + 1;
             }
             var var49: Float = var38 - var41;
@@ -305,29 +304,24 @@ class LeapingDuelyst extends en.Mob {
             if (this.get_pf() == null) {
                 var59 = 0.0;
             } else {
-                var65 = this.cx + this.xr;
+                var var65: Float = this.cx + this.xr;
                 if (dir3 == -1) {
                     var69 = this.get_pf().left;
                 } else {
-                    pf2 = this.get_pf();
+                    var pf2: Platform = this.get_pf();
                     var69 = pf2.left + pf2.wid - 1 + 1;
                 }
-                var77 = var65 - var69;
+                var var77: Float = var65 - var69;
                 var59 = (var77 < 0.0 ? -var77 : var77);
             }
             var53 = (var59 <= 2.0 ? 0.5 : 1.0);
         }
-        cast(propsBump, Float) * var53;
+        var push: Float = cast(propsBump, Float) * var53;
         this.shortCautiousJump(this.dir, cast(inf2.props.distance, Float), null);
         return;
     };
         atk2.dynOnExecute = (inf) -> {
-        var var20: pr.Game;
-        var curLevel2: pr.Level;
         var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var a: tool.atk.AttackData;
-        var var98: Float;
         if (ui.Console.ME.flags.exists("area")) {
             var var8: Null<Bool> = true;
             if (var8 == null) {
@@ -335,8 +329,8 @@ class LeapingDuelyst extends en.Mob {
             }
             if (cast(var8, Bool)) {
                 for (var15 in atk2.areas) {
-                    var20 = pr.Game.ME;
-                    curLevel2 = var20.curLevel;
+                    var var20: pr.Game = pr.Game.ME;
+                    var curLevel2: pr.Level = var20.curLevel;
                     var20.curLevel.fx.debugArea(var15, 16711680);
                 }
             } else {
@@ -353,13 +347,13 @@ class LeapingDuelyst extends en.Mob {
             e = var77.opponentsIterator.reset(var77);
         }
         while (e.hasNext()) {
-            e1 = e.next();
+            var e1: Entity = e.next();
             if (e1.life > 0 && !e1.destroyed) {
                 var var84: en.mob.LeapingDuelyst = this;
                 if (e1.canBeHitBy(var84) && atk2.getTouchingAreaFor(e1) != null) {
-                    a = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e1);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e1);
                     if (a.isSuccess()) {
-                        var98 = cast(inf2.props.bump, Float) * this.dir;
+                        var var98: Float = cast(inf2.props.bump, Float) * this.dir;
                         e1.bump(var98, 0.0, null);
                     }
                 }

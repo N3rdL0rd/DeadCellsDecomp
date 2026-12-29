@@ -84,34 +84,22 @@ class Fisherfish extends en.inter.Npc {
     };
         var gc: GameCinematic = new GameCinematic();
         gc.allowAutoSkipOption = false;
+        var self = this;
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-        gc.cm.__add(() -> gc.heroWalkUntilEntity(hero, this, cast 120, 2.0, null), 0, null);
+        gc.cm.__add(() -> gc.heroWalkUntilEntity(hero, self, cast 120, (null : Null<Float>), null), 0, null);
         gc.cm.__add(function() {}, 0, "walk");
         var var15: User = (this._level == null ? null : this._level.game.user);
-        var npcProgress: Int = cast(var15.story.getNpcProgress(this.npcId), Int);
+        var npcProgress: Int = cast(var15.story.getNpcProgress(self.npcId), Int);
         if (npcProgress < 2) {
             gc.cm.__add(() -> {
         var var3: User = (this._level == null ? null : this._level.game.user);
-        var3.story.setNpcProgress(this.npcId, 2);
+        var3.story.setNpcProgress(self.npcId, 2);
         return;
     }, 0, null);
             var var39: User = (this._level == null ? null : this._level.game.user);
             if (var39.userStats.getReachedBiomeCount("BoatDock") <= 0) {
-                gc.cm.__add(() -> {
-        var var22: Int;
-        var var2: GameCinematic = gc;
-        var var3: en.Hero = hero;
-        var var8: Float = (this.cx - 6 * this.dir) * 24;
-        if (this == null) {
-            var22 = hero.dir;
-        } else {
-            var var26: Float = hero.cx + hero.xr;
-            var22 = ((this.cx + this.xr) * 24.0 < var26 * 24.0 ? -1 : 1);
-        }
-        var2.heroWalkUntil(var3, var8, var22, 2.0, null);
-        return;
-    }, 0, null);
+                gc.cm.__add(() -> gc.heroWalkUntil(hero, (self.cx - 6 * self.dir) * 24, cast((self == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (self.cx + self.xr) * 24.0 ? -1 : 1)), Int), (null : Null<Float>), null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {}, 100, null);
                 gc.cm.__add(function() { hero.spr.get_anim().play("hey", null, null).loop(null); }, 0, null);
@@ -194,7 +182,7 @@ class Fisherfish extends en.inter.Npc {
         hero.dir = var24;
         return;
     }, 0, null);
-            gc.cm.__add(() -> gc.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 1.4 * 24.0, hero.dir, 2.0, null), 0, null);
+            gc.cm.__add(() -> gc.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 1.4 * 24.0, hero.dir, (null : Null<Float>), null), 0, null);
             gc.cm.__add(function() {}, 0, "walk");
             gc.cm.__add(function() {
         this.say(GetText.inlineL113(Lang.t, "Oh, one last thing!", null), null, null, null);

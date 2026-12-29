@@ -138,13 +138,6 @@ class Duelist extends en.Mob {
         this.backDash = super.createOldSkill(this.backDashInf.id, null);
         this.backDash.setTimers(this.backDashInf.charge, this.backDashInf.coolDown, this.backDashInf.lockAiAfter);
         this.backDash.dynOnExecute = function(_arg: Float) {
-        var var15: LevelMap;
-        var var82: Int;
-        var arg0Cy: Int;
-        var var19: LevelMap;
-        var var102: Int;
-        var var105: Int;
-        var var120: Bool;
         
         var var32: ((Float) -> Void);
         this.stopEverything();
@@ -152,26 +145,7 @@ class Duelist extends en.Mob {
         if (!this.moveBlocked()) {
             var dx: Float = -this.dir * cast(this.backDashInf.props.distance, Float) * 24.0;
             while (true) {
-                if (this._level == null) {
-                    var15 = null;
-                } else {
-                    var15 = this._level.map;
-                }
-                var82 = this.cx + Std.int(dx / 24.0);
-                arg0Cy = this.cy;
-                if (!(var15.hasColl(var82, arg0Cy))) {
-                    if (this._level == null) {
-                        var19 = null;
-                    } else {
-                        var19 = this._level.map;
-                    }
-                    var102 = this.cx + Std.int(dx / 24.0);
-                    var105 = this.cy + 1;
-                    var120 = !(var19.hasColl(var102, var105));
-                } else {
-                    var120 = true;
-                }
-                if (!var120) {
+                if (!(!((this._level == null ? null : this._level.map).hasColl(this.cx + Std.int(dx / 24.0), this.cy)) ? !((this._level == null ? null : this._level.map).hasColl(this.cx + Std.int(dx / 24.0), this.cy + 1)) : true)) {
                     break;
                 }
                 dx += this.dir * 24;
@@ -181,12 +155,11 @@ class Duelist extends en.Mob {
             }
             this.cancelVelocities();
             this.backDashX = (this.cx + this.xr) * 24.0;
-            var arg0Tw: Tweenie = this.tw;
             
             
             
 
-            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.backDashX; }, function(_setV: Dynamic): Void { this.backDashX = cast(_setV, Float); }, null, this.backDashX + dx, TType.TBurnIn, cast(this.backDashInf.props.duration, Float) * 1000.0);
+            this.tw.create_(function(): Dynamic { return this.backDashX; }, function(_setV: Dynamic): Void { this.backDashX = cast(_setV, Float); }, null, this.backDashX + dx, TType.TBurnIn, cast(this.backDashInf.props.duration, Float) * 1000.0);
             this.disableRepellingForS(cast(this.backDashInf.props.duration, Float), true);
             this.setAffectS(5, cast(this.backDashInf.props.duration, Float));
             this._level.fx.entityHorizontalTeleport(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + dx, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 2654423);
@@ -202,13 +175,10 @@ class Duelist extends en.Mob {
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = cast(this.backDashInf.execAnimSpd, Float);
             }
-            var arg0Cd: tool.Cooldown = this.cd;
-            arg0Cd._setF(1170210816, cast(this.backDashInf.props.duration, Float) * this.cd.baseFps, false);
-            var aTargetCd: tool.Cooldown = this.aTarget.cd;
-            aTargetCd._setF(1105199104, 1.5 * this.aTarget.cd.baseFps, false);
+            this.cd._setF(1170210816, cast(this.backDashInf.props.duration, Float) * this.cd.baseFps, false);
+            this.aTarget.cd._setF(1105199104, 1.5 * this.aTarget.cd.baseFps, false);
             this.resetQueuedOldSkill();
-            var arg0Cd2: tool.Cooldown = this.cd;
-            arg0Cd2._setF(1939865600, 1.2 * this.cd.baseFps, false);
+            this.cd._setF(1939865600, 1.2 * this.cd.baseFps, false);
         }
     };
         this.dashBehindInf = super.getOldSkillInfos("dashBehind");
@@ -218,125 +188,195 @@ class Duelist extends en.Mob {
         var propsDistance: Float = cast(this.dashBehindInf.props.distance, Float);
         var distBehind: Int = Std.int((propsDistance > 0.0 ? propsDistance + 0.5 : (propsDistance < 0.0 ? propsDistance - 0.5 : 0.0)));
         this.dashBehindAtk.canUse = () -> {
-        var dirTo: Int;
-        var var37: Float;
-        var aTarget3: Entity;
-        var aTargetDir: Int;
-        var var15: Int;
-        var var57: Float;
         var var12: Bool;
-        var pf: Platform;
-        var cx2: Int;
-        var var73: Int;
-        var aTarget4: Entity;
         var var82: Float;
         var var84: Float;
-        var var93: Float;
-        var var109: Float;
-        var var115: Int;
         var var22: Bool;
-        var var23: LevelMap;
-        var var132: Int;
         var var27: Bool;
-        var var28: SpotFlags;
         var var137: Int;
         var var142: Bool;
+    var rtMotionDefault2543: Bool;
         var var146: LevelMap;
         var var166: Bool;
-        var var169: SpotFlags;
         var var173: Int;
-        if (this.aTarget != null && this.get_pf() != null) {
+        if (this.aTarget == null || this.get_pf() == null) return false;
+        {
             var aTarget2: Entity = this.aTarget;
-            if (aTarget2 == null) {
-                dirTo = this.dir;
-            } else {
-                var37 = this.cx + this.xr;
-                dirTo = ((aTarget2.cx + aTarget2.xr) * 24.0 < var37 * 24.0 ? -1 : 1);
-            }
+            var dirTo: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
             if (!this.moveBlocked() && this.aTarget.get_pf() == this.get_pf()) {
-                aTarget3 = this.aTarget;
-                aTargetDir = this.aTarget.dir;
-                if (this == null) {
-                    var15 = aTarget3.dir;
-                } else {
-                    var57 = aTarget3.cx + aTarget3.xr;
-                    var15 = ((this.cx + this.xr) * 24.0 < var57 * 24.0 ? -1 : 1);
-                }
-                var12 = aTargetDir == var15;
+                var aTarget3: Entity = this.aTarget;
+                var12 = this.aTarget.dir == (this == null ? aTarget3.dir : ((aTarget3.cx + aTarget3.xr : Float) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1));
             } else {
                 var12 = false;
             }
             if (var12) {
-                pf = this.get_pf();
-                cx2 = this.cx;
-                if (dirTo == -1) {
-                    var73 = cx2 - pf.left;
-                } else {
-                    var73 = pf.left + pf.wid - 1 - cx2;
-                }
-                aTarget4 = this.aTarget;
+                var pf: Platform = this.get_pf();
+                var cx2: Int = this.cx;
+                var var73: Int = (dirTo == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2);
+                var aTarget4: Entity = this.aTarget;
                 if (aTarget4 == null) {
                     var82 = 99999.0;
                 } else {
                     if (aTarget4 == null) {
                         var84 = 99999.0;
                     } else {
-                        var93 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                        var109 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
+                        var roundtripScale: Float = 0.020833333333333332;
+                        var var93: Float = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                        var var109: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
                         var84 = var93 * var93 + var109 * var109;
                     }
                     var82 = Math.sqrt(var84);
                 }
-                var115 = distBehind;
-                var22 = var73 > var82 + var115;
+                var22 = var73 > var82 + distBehind;
             } else {
                 var22 = false;
             }
             if (var22) {
-                if (this._level == null) {
-                    var23 = null;
-                } else {
-                    var23 = this._level.map;
-                }
-                var132 = this.aTarget.cx + dirTo * distBehind + this.get_pf().walkY * var23.wid;
+                var var23: LevelMap = (this._level == null ? null : this._level.map);
+                var spotK: Int = 17;
+                var var132: Int = this.aTarget.cx + dirTo * distBehind + this.get_pf().walkY * var23.wid;
                 if (var132 >= var23.fastSpots.length) {
                     var27 = false;
                 } else {
-                    var28 = var23.fastSpots[var132];
-                    var spotK: Int = 17;
+                    var var28: SpotFlags = var23.fastSpots[var132];
                     if (var28 != null && (spotK > 31 ? var28.high : var28.low) & 1 << spotK != 0) { var27 = true; } else { var27 = false; }
                 }
                 var142 = !var27;
+                var27 = var142;
             } else {
-                var142 = false;
+                rtMotionDefault2543 = false;
+                var27 = rtMotionDefault2543;
             }
-            if (var142) {
-                if (this._level == null) {
-                    var146 = null;
-                } else {
-                    var146 = this._level.map;
-                }
+            if (var27) {
+                var146 = (this._level == null ? null : this._level.map);
             } else {
                 return false;
             }
+            var spotK2: Int = 17;
             var var163: Int = this.aTarget.cx + dirTo * distBehind + (this.get_pf().walkY - 1) * var146.wid;
             if (var163 >= var146.fastSpots.length) {
                 var166 = false;
             } else {
-                var169 = var146.fastSpots[var163];
-                var spotK2: Int = 17;
+                var var169: SpotFlags = var146.fastSpots[var163];
                 if (var169 != null && (spotK2 > 31 ? var169.high : var169.low) & 1 << spotK2 != 0) { var166 = true; } else { var166 = false; }
             }
             return !var166;
         }
-        return false;
     };
-        this.dashBehindAtk.dynOnExecute = function(__lam0: Float): Void { __anon_27842(__ClosureCtx_12877.Ctx(this, distBehind), __lam0); };
+        this.dashBehindAtk.dynOnExecute = function(__lam0: Float): Void {
+            this.stopEverything();
+            this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, 14123048);
+            if (!this.moveBlocked()) {
+                var startX: Float = (this.cx + this.xr) * 24.0;
+                var startY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var aTarget2: Entity = this.aTarget;
+                var targetCX: Int = this.aTarget.cx + (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * distBehind;
+                var targetCY: Int = this.get_pf().walkY;
+                var aTarget4: Entity = this.aTarget;
+                this.setPosCase(targetCX, targetCY, 0.5 + 0.4 * (aTarget4 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)), 1.0);
+                var aTarget3: Entity = this.aTarget;
+                var var134: Int = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
+                if (this.onDirChange != null && this.dir != var134) {
+                    this.onDirChange(var134);
+                }
+                this.dir = var134;
+                this._level.fx.entityHorizontalTeleport(this, startX, startY, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 14123048);
+                this.dashBehindAtk.playReleaseSfx(null, null);
+                var oldSkill: OldSkill = this.getOldSkill("thrust1");
+                if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                    throw "Not a OldMobSkill: " + "thrust1";
+                }
+                Std.downcast(oldSkill, tool.skill.OldMobSkill).prepare(null);
+            }
+        };
         var fxs: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         fxs.set("thrust1", "fxDuelistAtkA/fxDuelistAtkA");
         fxs.set("thrust2", "fxDuelistAtkB/fxDuelistAtkB");
         fxs.set("thrust3", "fxDuelistAtkB/fxDuelistAtkB");
-        var initThrust: ((String, String) -> ((Float) -> Void)) = (__lam0: String, __lam1: String) -> __anon_27843(__ClosureCtx_12888.Ctx(this, fxs), __lam0, __lam1);
+        var initThrust: ((String, String) -> ((Float) -> Void)) = function(__lam0: String, __lam1: String): ((Float) -> Void) {
+                var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.getOldSkillInfos(__lam0);
+                var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
+                atk.addFrontRect(inf.radius, 2.0, null, null, null);
+                atk.dynOnChargeStart = () -> {
+                var play2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
+                if (!play2.destroyed && play2.stack.length > 0) {
+                    play2.stack[play2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+                }
+                atk.playChargeSfx(null, null);
+                this.cancelVelocities();
+                return;
+            };
+                atk.dynOnAttackAnim = () -> {
+                var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+                if (!play2.destroyed && play2.stack.length > 0) {
+                    play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+                }
+                if (__lam1 != null) {
+                    this.spr.get_anim().stopOnLastFrame();
+                }
+                atk.playReleaseSfx(null, null);
+                var p: HParticle = this._level.fx.playEnmAnim(fxs.get(__lam0), (this.cx + this.xr) * 24.0 + this.dir * cast(inf.props.x, Float), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + cast(inf.props.y, Float), this.dir, 1.0, atk.getCastSpeed(), null);
+                if (this._infos == null) {
+                    var get2: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(this.type);
+                    this._infos = get2;
+                }
+                var propsColor: Int = cast(this._infos.props.color, Int);
+                var ratio: Float = cast 1.0;
+                var var114: Float = cast(16777215, UInt) >>> 16;
+                var var120: Float = var114 + ((((propsColor >>> 16 : UInt))) - var114) * ratio;
+                p.r = Std.int((var120 > 0.0 ? var120 + 0.5 : (var120 < 0.0 ? var120 - 0.5 : 0.0))) / 255.0;
+                var var134: Float = cast(16777215, UInt) >>> 8 & 255;
+                var var141: Float = var134 + ((((propsColor >>> 8 & 255 : UInt))) - var134) * ratio;
+                p.g = Std.int((var141 > 0.0 ? var141 + 0.5 : (var141 < 0.0 ? var141 - 0.5 : 0.0))) / 255.0;
+                var var153: Float = cast(16777215, UInt) & 255;
+                var var158: Float = var153 + (((propsColor & 255 : UInt)) - var153) * ratio;
+                p.b = Std.int((var158 > 0.0 ? var158 + 0.5 : (var158 < 0.0 ? var158 - 0.5 : 0.0))) / 255.0;
+                return;
+            };
+                atk.dynOnChargeComplete = function(): Void {
+                var var43: Float;
+                var var52: Int;
+                var var26: Float = this.dir * cast(inf.props.bump, Float);
+                if (this.life > 0 && !this.destroyed) {
+                    var var30: Int = (var26 > 0.0 ? 1 : -1);
+                    var var40: Float = 0.5 + (this.dx + this.bdx + (var26 < 0.0 ? -var26 : var26)) * 5.0;
+                    if (this.get_pf() == null) {
+                        var43 = 0.0;
+                    } else {
+                        var var49: Float = this.cx + this.xr;
+                        if (var30 == -1) {
+                            var52 = this.get_pf().left;
+                        } else {
+                            var pf: Platform = this.get_pf();
+                            var52 = pf.left + pf.wid - 1 + 1;
+                        }
+                        var var60: Float = var49 - var52;
+                        var43 = (var60 < 0.0 ? -var60 : var60);
+                    }
+                    if (var40 < var43) {
+                        this.bump(var26, 0.0, true);
+                    }
+                }
+                if (__lam1 != null) {
+                    var oldSkill: OldSkill = this.getOldSkill(__lam1);
+                    if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                        throw "Not a OldMobSkill: " + __lam1;
+                    }
+                    this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
+                }
+            };
+                atk.dynOnTouchEntity = function(__lam0: Entity): Void {
+                    if (tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, __lam0).isSuccess()) {
+                        __lam0.bump(this.dir * cast(inf.props.bump, Float) * 0.5, 0.0, null);
+                    }
+                };
+                var var19: ((Float) -> Void) = function(__lam0: Float) {
+                this.spr.get_anim().stopWithStateAnims();
+                this.resetQueuedOldSkill();
+            };
+                atk.dynOnInterrupt = var19;
+                return var19;
+        };
         initThrust("thrust1", "thrust2");
         initThrust("thrust2", "thrust3");
         initThrust("thrust3", null);

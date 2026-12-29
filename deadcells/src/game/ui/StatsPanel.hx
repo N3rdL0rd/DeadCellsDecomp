@@ -1048,48 +1048,52 @@ class StatsPanel extends Process {
     }
 
     public function showWeapons(): Void {
+        var var6: Int;
+        {
         var var60: String = GetText.inlineL113(Lang.t, "Schémas d'armes rapportés au Collecteur", null);
         var userStatsWeaponBlueprintBring: Dynamic = pr.Game.ME.user.userStats.weaponBlueprintBring;
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
-        var var6: Int = this.fContent.children.length;
+        var6 = this.fContent.children.length;
         if (var6 > 1) {
-            var v02: Null<Float> = (cast Data.gui.byId.get("st_counterReducing") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var guiKey_1: String = "st_counterReducing";
+            var v02: Null<Float> = (cast Data.gui.byId.get(guiKey_1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "st_counterReducing";
+                throw "Castle - GUI : there is no float value for " + guiKey_1;
             }
             var6 = Std.int(this.get_pixelScale() * cast(v02, Float));
             this.fContent.getProperties(flow).paddingTop = -var6;
         }
         var makeText2: Text = Assets.makeText(var60, null, true, flow);
-        var6 = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
-        var properties: h2d.Flow.FlowProperties = flow.getProperties(makeText2);
-        var var73: Null<Int> = var6;
-        properties.minWidth = var73;
-        makeText2.maxWidthWanted = cast(var73, Int);
+        var labelWidth1: Float;
+        labelWidth1 = flow.getProperties(makeText2).minWidth = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
+        makeText2.maxWidthWanted = labelWidth1;
         makeText2.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsWeaponBlueprintBring) + "@PE}"), null, true, flow);
-        var var90: String = GetText.inlineL113(Lang.t, "Armes disponibles", null);
+        }
+        {
+        var label2: String = GetText.inlineL113(Lang.t, "Armes disponibles", null);
         var weaponsUnlocked: Dynamic = pr.Game.ME.user.userStats.get_weaponsUnlocked();
         var flow2: h2d.Flow = new h2d.Flow(this.fContent);
         var6 = this.fContent.children.length;
         if (var6 > 1) {
-            var v03: Null<Float> = (cast Data.gui.byId.get("st_counterReducing") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var guiKey_2: String = "st_counterReducing";
+            var v03: Null<Float> = (cast Data.gui.byId.get(guiKey_2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
-                throw "Castle - GUI : there is no float value for " + "st_counterReducing";
+                throw "Castle - GUI : there is no float value for " + guiKey_2;
             }
             var6 = Std.int(this.get_pixelScale() * cast(v03, Float));
             this.fContent.getProperties(flow2).paddingTop = -var6;
         }
-        var makeText3: Text = Assets.makeText(var90, null, true, flow2);
-        var6 = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
-        var properties2: h2d.Flow.FlowProperties = flow2.getProperties(makeText3);
-        var var126: Null<Int> = var6;
-        properties2.minWidth = var126;
-        makeText3.maxWidthWanted = cast(var126, Int);
+        var makeText3: Text = Assets.makeText(label2, null, true, flow2);
+        var labelWidth2: Float;
+        labelWidth2 = flow2.getProperties(makeText3).minWidth = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
+        makeText3.maxWidthWanted = labelWidth2;
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(weaponsUnlocked) + "@PE}"), null, true, flow2);
-        var fContent2: h2d.Flow = this.fContent;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        }
+        var zzSmooth8: Null<Bool> = null;
+        var fContent2: h2d.Object<Dynamic> = this.fContent;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
         }
@@ -1098,7 +1102,6 @@ class StatsPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth8: Null<Bool> = null;
         if (zzSmooth8 != null) {
             hSprite.smooth = zzSmooth8;
         }
@@ -1107,16 +1110,15 @@ class StatsPanel extends Process {
         var pixelScale: Float = this.get_pixelScale();
         hSprite.posChanged = true;
         hSprite.scaleY = pixelScale;
-        var v04: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var guiKey_3: String = "co_alphaLine";
+        var v04: Null<Float> = (cast Data.gui.byId.get(guiKey_3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v04 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + guiKey_3;
         }
         hSprite.alpha = cast(v04, Float);
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedWeapons()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            var byId2: haxe.ds.StringMap<Dynamic>;
-            byId2 = dataItem.byId;
             var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
             get2 = dataItem.byId.get(i);
             var fromItem2: tool.InventItem;
@@ -1139,12 +1141,8 @@ class StatsPanel extends Process {
             var213 = (cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight;
             var var216: Float;
             var216 = Skill.ICONBG_SIZE + (skill.mainBg == null ? 0 : 2);
-            var pixelScale2: (Void -> Float);
-            pixelScale2 = skill.get_pixelScale;
             var var220: Int;
             var220 = var213 - Std.int(skill.get_pixelScale() * var216);
-            var horizontalSpacing2: Int;
-            horizontalSpacing2 = flow3.horizontalSpacing;
             var var57: Float;
             var57 = var220 - flow3.horizontalSpacing;
             var var223: Int;
@@ -1167,48 +1165,52 @@ class StatsPanel extends Process {
     }
 
     public function showSkills(): Void {
+        var var6: Int;
+        {
         var var60: String = GetText.inlineL113(Lang.t, "Schémas de compétences rapportés au Collecteur", null);
         var userStatsActiveBlueprintBring: Dynamic = pr.Game.ME.user.userStats.activeBlueprintBring;
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
-        var var6: Int = this.fContent.children.length;
+        var6 = this.fContent.children.length;
         if (var6 > 1) {
-            var v02: Null<Float> = (cast Data.gui.byId.get("st_counterReducing") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var guiKey_1: String = "st_counterReducing";
+            var v02: Null<Float> = (cast Data.gui.byId.get(guiKey_1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "st_counterReducing";
+                throw "Castle - GUI : there is no float value for " + guiKey_1;
             }
             var6 = Std.int(this.get_pixelScale() * cast(v02, Float));
             this.fContent.getProperties(flow).paddingTop = -var6;
         }
         var makeText2: Text = Assets.makeText(var60, null, true, flow);
-        var6 = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
-        var properties: h2d.Flow.FlowProperties = flow.getProperties(makeText2);
-        var var73: Null<Int> = var6;
-        properties.minWidth = var73;
-        makeText2.maxWidthWanted = cast(var73, Int);
+        var labelWidth1: Float;
+        labelWidth1 = flow.getProperties(makeText2).minWidth = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
+        makeText2.maxWidthWanted = labelWidth1;
         makeText2.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsActiveBlueprintBring) + "@PE}"), null, true, flow);
-        var var90: String = GetText.inlineL113(Lang.t, "Compétences disponibles", null);
+        }
+        {
+        var label2: String = GetText.inlineL113(Lang.t, "Compétences disponibles", null);
         var activesUnlocked: Dynamic = pr.Game.ME.user.userStats.get_activesUnlocked();
         var flow2: h2d.Flow = new h2d.Flow(this.fContent);
         var6 = this.fContent.children.length;
         if (var6 > 1) {
-            var v03: Null<Float> = (cast Data.gui.byId.get("st_counterReducing") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var guiKey_2: String = "st_counterReducing";
+            var v03: Null<Float> = (cast Data.gui.byId.get(guiKey_2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
-                throw "Castle - GUI : there is no float value for " + "st_counterReducing";
+                throw "Castle - GUI : there is no float value for " + guiKey_2;
             }
             var6 = Std.int(this.get_pixelScale() * cast(v03, Float));
             this.fContent.getProperties(flow2).paddingTop = -var6;
         }
-        var makeText3: Text = Assets.makeText(var90, null, true, flow2);
-        var6 = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
-        var properties2: h2d.Flow.FlowProperties = flow2.getProperties(makeText3);
-        var var126: Null<Int> = var6;
-        properties2.minWidth = var126;
-        makeText3.maxWidthWanted = cast(var126, Int);
+        var makeText3: Text = Assets.makeText(label2, null, true, flow2);
+        var labelWidth2: Float;
+        labelWidth2 = flow2.getProperties(makeText3).minWidth = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
+        makeText3.maxWidthWanted = labelWidth2;
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(activesUnlocked) + "@PE}"), null, true, flow2);
-        var fContent2: h2d.Flow = this.fContent;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        }
+        var zzSmooth9: Null<Bool> = null;
+        var fContent2: h2d.Object<Dynamic> = this.fContent;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
         }
@@ -1217,7 +1219,6 @@ class StatsPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth9: Null<Bool> = null;
         if (zzSmooth9 != null) {
             hSprite.smooth = zzSmooth9;
         }
@@ -1226,16 +1227,15 @@ class StatsPanel extends Process {
         var pixelScale: Float = this.get_pixelScale();
         hSprite.posChanged = true;
         hSprite.scaleY = pixelScale;
-        var v04: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var guiKey_3: String = "co_alphaLine";
+        var v04: Null<Float> = (cast Data.gui.byId.get(guiKey_3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v04 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + guiKey_3;
         }
         hSprite.alpha = cast(v04, Float);
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedSkills()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            var byId2: haxe.ds.StringMap<Dynamic>;
-            byId2 = dataItem.byId;
             var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
             get2 = dataItem.byId.get(i);
             var fromItem2: tool.InventItem;
@@ -1258,12 +1258,8 @@ class StatsPanel extends Process {
             var213 = (cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight;
             var var216: Float;
             var216 = Skill.ICONBG_SIZE + (skill.mainBg == null ? 0 : 2);
-            var pixelScale2: (Void -> Float);
-            pixelScale2 = skill.get_pixelScale;
             var var220: Int;
             var220 = var213 - Std.int(skill.get_pixelScale() * var216);
-            var horizontalSpacing2: Int;
-            horizontalSpacing2 = flow3.horizontalSpacing;
             var var57: Float;
             var57 = var220 - flow3.horizontalSpacing;
             var var223: Int;
@@ -1286,48 +1282,52 @@ class StatsPanel extends Process {
     }
 
     public function showPerks(): Void {
+        var var6: Int;
+        {
         var var60: String = GetText.inlineL113(Lang.t, "Schémas de mutations rapportés au Collecteur", null);
         var userStatsPerksBlueprintBring: Dynamic = pr.Game.ME.user.userStats.perksBlueprintBring;
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
-        var var6: Int = this.fContent.children.length;
+        var6 = this.fContent.children.length;
         if (var6 > 1) {
-            var v02: Null<Float> = (cast Data.gui.byId.get("st_counterReducing") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var guiKey_1: String = "st_counterReducing";
+            var v02: Null<Float> = (cast Data.gui.byId.get(guiKey_1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "st_counterReducing";
+                throw "Castle - GUI : there is no float value for " + guiKey_1;
             }
             var6 = Std.int(this.get_pixelScale() * cast(v02, Float));
             this.fContent.getProperties(flow).paddingTop = -var6;
         }
         var makeText2: Text = Assets.makeText(var60, null, true, flow);
-        var6 = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
-        var properties: h2d.Flow.FlowProperties = flow.getProperties(makeText2);
-        var var73: Null<Int> = var6;
-        properties.minWidth = var73;
-        makeText2.maxWidthWanted = cast(var73, Int);
+        var labelWidth1: Float;
+        labelWidth1 = flow.getProperties(makeText2).minWidth = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
+        makeText2.maxWidthWanted = labelWidth1;
         makeText2.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsPerksBlueprintBring) + "@PE}"), null, true, flow);
-        var var90: String = GetText.inlineL113(Lang.t, "Mutations disponibles", null);
+        }
+        {
+        var label2: String = GetText.inlineL113(Lang.t, "Mutations disponibles", null);
         var perksUnlocked: Dynamic = pr.Game.ME.user.userStats.get_perksUnlocked();
         var flow2: h2d.Flow = new h2d.Flow(this.fContent);
         var6 = this.fContent.children.length;
         if (var6 > 1) {
-            var v03: Null<Float> = (cast Data.gui.byId.get("st_counterReducing") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var guiKey_2: String = "st_counterReducing";
+            var v03: Null<Float> = (cast Data.gui.byId.get(guiKey_2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
-                throw "Castle - GUI : there is no float value for " + "st_counterReducing";
+                throw "Castle - GUI : there is no float value for " + guiKey_2;
             }
             var6 = Std.int(this.get_pixelScale() * cast(v03, Float));
             this.fContent.getProperties(flow2).paddingTop = -var6;
         }
-        var makeText3: Text = Assets.makeText(var90, null, true, flow2);
-        var6 = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
-        var properties2: h2d.Flow.FlowProperties = flow2.getProperties(makeText3);
-        var var126: Null<Int> = var6;
-        properties2.minWidth = var126;
-        makeText3.maxWidthWanted = cast(var126, Int);
+        var makeText3: Text = Assets.makeText(label2, null, true, flow2);
+        var labelWidth2: Float;
+        labelWidth2 = flow2.getProperties(makeText3).minWidth = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
+        makeText3.maxWidthWanted = labelWidth2;
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(perksUnlocked) + "@PE}"), null, true, flow2);
-        var fContent2: h2d.Flow = this.fContent;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        }
+        var zzSmooth10: Null<Bool> = null;
+        var fContent2: h2d.Object<Dynamic> = this.fContent;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
         }
@@ -1336,7 +1336,6 @@ class StatsPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth10: Null<Bool> = null;
         if (zzSmooth10 != null) {
             hSprite.smooth = zzSmooth10;
         }
@@ -1345,16 +1344,15 @@ class StatsPanel extends Process {
         var pixelScale: Float = this.get_pixelScale();
         hSprite.posChanged = true;
         hSprite.scaleY = pixelScale;
-        var v04: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var guiKey_3: String = "co_alphaLine";
+        var v04: Null<Float> = (cast Data.gui.byId.get(guiKey_3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v04 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + guiKey_3;
         }
         hSprite.alpha = cast(v04, Float);
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedPerks()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            var byId2: haxe.ds.StringMap<Dynamic>;
-            byId2 = dataItem.byId;
             if ((cast dataItem.byId.get(i) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).droppable) {
                 var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
                 get2 = Data.item.byId.get(i);
@@ -1381,7 +1379,8 @@ class StatsPanel extends Process {
                 var var54: Int;
                 var54 = (skill.mainBg == null ? 0 : 2);
                 var var57: Float;
-                var57 = var218 - Std.int(skill.get_pixelScale() * (var219 + var54)) - flow3.horizontalSpacing;
+                var iconSpace: Float = var219 + var54;
+                var57 = var218 - Std.int(skill.get_pixelScale() * iconSpace) - flow3.horizontalSpacing;
                 var var228: Int;
                 var228 = Std.int(var57);
                 var makeText4: Text;
@@ -8332,130 +8331,22 @@ class StatsPanel extends Process {
         if (this.fContent.get_outerHeight() < this.contentMask.height) {
             return;
         }
-        var sliderScroller2: HSprite = this.sliderScroller;
-        var boxScrollerY: Float = this.boxScroller.y;
+        var slider: HSprite = this.sliderScroller;
+        var boxY: Float = this.boxScroller.y;
         var boxScroller2: UIBox = this.boxScroller;
-        var var14: Float = boxScroller2.hei + Std.int(boxScroller2.padV * boxScroller2.get_pixelScale()) * 2;
-        var var80: Float = this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height);
-        sliderScroller2.posChanged = true;
-        sliderScroller2.y = boxScrollerY + var14 * -var80;
+        var sliderY: Float = boxY + (boxScroller2.hei + Std.int(boxScroller2.padV * boxScroller2.get_pixelScale()) * 2) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height));
+        slider.posChanged = true;
+        slider.y = sliderY;
         if (down) {
             var fContent2: h2d.Flow = this.fContent;
             var y2: Float = fContent2.y;
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var var87: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks: Array<Int> = controller2.getCameraSticks(true);
-            var rightDeadZone2: Null<Float> = controller2.rightDeadZone;
-            var var100: Float;
-            if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                var parent3: tool.Controller;
-                parent3 = controller2.parent;
-                var var102: Int;
-                var102 = parent3.get_bindings().primary[31];
-                var var109: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var102 >= 0 ? hxd.Key.isDown(var102) : false);
-                var var39: Bool;
-                if (!var109) {
-                    var var113: Int;
-                    var113 = parent3.get_bindings().secondary[31];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var113 >= 0) {
-                        var39 = hxd.Key.isDown(var113);
-                    } else {
-                        var39 = false;
-                    }
-                } else {
-                    var39 = true;
-                }
-                var var41: Bool;
-                if (!var39) {
-                    var var125: Int;
-                    var125 = parent3.get_bindings().third[31];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var125 >= 0) {
-                        var41 = hxd.Key.isDown(var125);
-                    } else {
-                        var41 = false;
-                    }
-                } else {
-                    var41 = true;
-                }
-                if (!(!var41 && !parent3.padIsDown(parent3.get_bindings().padA[31]) && !parent3.padIsDown(parent3.get_bindings().padB[31])) || parent3.padIsDown(parent3.get_bindings().padC[31])) {
-                    var100 = -1.0 * var87;
-                } else {
-                    var parent2: tool.Controller;
-                    parent2 = controller2.parent;
-                    var var165: Int;
-                    var165 = parent2.get_bindings().primary[29];
-                    var var175: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var165 >= 0 ? hxd.Key.isDown(var165) : false);
-                    var var43: Bool;
-                    if (!var175) {
-                        var var179: Int;
-                        var179 = parent2.get_bindings().secondary[29];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var179 >= 0) {
-                            var43 = hxd.Key.isDown(var179);
-                        } else {
-                            var43 = false;
-                        }
-                    } else {
-                        var43 = true;
-                    }
-                    var var45: Bool;
-                    if (!var43) {
-                        var var191: Int;
-                        var191 = parent2.get_bindings().third[29];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var191 >= 0) {
-                            var45 = hxd.Key.isDown(var191);
-                        } else {
-                            var45 = false;
-                        }
-                    } else {
-                        var45 = true;
-                    }
-                    if (!(!var45 && !parent2.padIsDown(parent2.get_bindings().padA[29]) && !parent2.padIsDown(parent2.get_bindings().padB[29])) || parent2.padIsDown(parent2.get_bindings().padC[29])) {
-                        var100 = 1.0 * var87;
-                    } else {
-                        if (controller2.parent.gc == null) {
-                            var100 = 0.0;
-                        } else {
-                            var var229: Float;
-                            var229 = 0.0;
-                            for (var233 in cameraSticks) {
-                                var parent4: tool.Controller;
-                                parent4 = controller2.parent;
-                                var parentGc: GamePad;
-                                parentGc = controller2.parent.gc;
-                                var var240: Float;
-                                if (rightDeadZone2 == null) {
-                                    var240 = -1.0;
-                                } else {
-                                    var var241: Float;
-                                    var241 = cast(rightDeadZone2, Float);
-                                    var240 = (var241 < 0.0 ? 0.0 : (var241 > 1.0 ? 1.0 : var241));
-                                }
-                                var var260: Float;
-                                if (parentGc.device != null) {
-                                    var var245: Int;
-                                    var245 = GamePad.MAPPING[var233];
-                                    var var254: Float;
-                                    if (var245 > -1 && var245 < parentGc.device.values.length) {
-                                        var device2: hxd.Pad;
-                                        device2 = parentGc.device;
-                                        var254 = parentGc.device.values[var245];
-                                    } else {
-                                        var254 = 0.0;
-                                    }
-                                    var var259: Float = (var240 < 0.0 ? parentGc.deadZone : var240);
-                                    var260 = (-var259 < var254 && var254 < var259 ? 0.0 : var254);
-                                } else {
-                                    var260 = 0.0;
-                                }
-                                var229 += var260;
-                            }
-                            var100 = var229 * var87;
-                        }
-                    }
-                }
-            } else {
-                var100 = 0.0;
-            }
+            var negKey1: Int = 31;
+            var posKey1: Int = 29;
+            var deadZone1: Null<Float> = controller2.rightDeadZone;
+            var var100: Float = controller2.axisValue(negKey1, posKey1, cameraSticks, deadZone1, var87);
             var var474: Float;
             if (var100 != 0.0) {
                 var controller3: tool.Controller.ControllerAccess;
@@ -8464,242 +8355,27 @@ class StatsPanel extends Process {
                 var270 = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller3.getCameraSticks(true);
-                var rightDeadZone3: Null<Float>;
-                rightDeadZone3 = controller3.rightDeadZone;
-                var var288: Float;
-                if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                    var parent5: tool.Controller;
-                    parent5 = controller3.parent;
-                    var var292: Int;
-                    var292 = parent5.get_bindings().primary[31];
-                    var var302: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var292 >= 0 ? hxd.Key.isDown(var292) : false);
-                    var var316: Bool;
-                    if (!var302) {
-                        var var306: Int;
-                        var306 = parent5.get_bindings().secondary[31];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var306 >= 0) {
-                            var316 = hxd.Key.isDown(var306);
-                        } else {
-                            var316 = false;
-                        }
-                    } else {
-                        var316 = true;
-                    }
-                    var var330: Bool;
-                    if (!var316) {
-                        var var320: Int;
-                        var320 = parent5.get_bindings().third[31];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var320 >= 0) {
-                            var330 = hxd.Key.isDown(var320);
-                        } else {
-                            var330 = false;
-                        }
-                    } else {
-                        var330 = true;
-                    }
-                    if (!(!var330 && !parent5.padIsDown(parent5.get_bindings().padA[31]) && !parent5.padIsDown(parent5.get_bindings().padB[31])) || parent5.padIsDown(parent5.get_bindings().padC[31])) {
-                        var288 = -1.0 * var270;
-                    } else {
-                        var parent6: tool.Controller;
-                        parent6 = controller3.parent;
-                        var var362: Int;
-                        var362 = parent6.get_bindings().primary[29];
-                        var var372: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var362 >= 0 ? hxd.Key.isDown(var362) : false);
-                        var var385: Bool;
-                        if (!var372) {
-                            var var376: Int;
-                            var376 = parent6.get_bindings().secondary[29];
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var376 >= 0) {
-                                var385 = hxd.Key.isDown(var376);
-                            } else {
-                                var385 = false;
-                            }
-                        } else {
-                            var385 = true;
-                        }
-                        var var399: Bool;
-                        if (!var385) {
-                            var var389: Int;
-                            var389 = parent6.get_bindings().third[29];
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var389 >= 0) {
-                                var399 = hxd.Key.isDown(var389);
-                            } else {
-                                var399 = false;
-                            }
-                        } else {
-                            var399 = true;
-                        }
-                        if (!(!var399 && !parent6.padIsDown(parent6.get_bindings().padA[29]) && !parent6.padIsDown(parent6.get_bindings().padB[29])) || parent6.padIsDown(parent6.get_bindings().padC[29])) {
-                            var288 = 1.0 * var270;
-                        } else {
-                            if (controller3.parent.gc == null) {
-                                var288 = 0.0;
-                            } else {
-                                var var430: Float;
-                                var430 = 0.0;
-                                for (var434 in cameraSticks2) {
-                                    var parent7: tool.Controller;
-                                    parent7 = controller3.parent;
-                                    var parentGc2: GamePad;
-                                    parentGc2 = controller3.parent.gc;
-                                    var var441: Float;
-                                    if (rightDeadZone3 == null) {
-                                        var441 = -1.0;
-                                    } else {
-                                        var var442: Float;
-                                        var442 = cast(rightDeadZone3, Float);
-                                        var441 = (var442 < 0.0 ? 0.0 : (var442 > 1.0 ? 1.0 : var442));
-                                    }
-                                    var var466: Float;
-                                    if (parentGc2.device != null) {
-                                        var var449: Int;
-                                        var449 = GamePad.MAPPING[var434];
-                                        var var459: Float;
-                                        if (var449 > -1 && var449 < parentGc2.device.values.length) {
-                                            var device3: hxd.Pad;
-                                            device3 = parentGc2.device;
-                                            var459 = parentGc2.device.values[var449];
-                                        } else {
-                                            var459 = 0.0;
-                                        }
-                                        var var464: Float = (var441 < 0.0 ? parentGc2.deadZone : var441);
-                                        var466 = (-var464 < var459 && var459 < var464 ? 0.0 : var459);
-                                    } else {
-                                        var466 = 0.0;
-                                    }
-                                    var430 += var466;
-                                }
-                                var288 = var430 * var270;
-                            }
-                        }
-                    }
-                } else {
-                    var288 = 0.0;
-                }
+                var negKey2: Int = 31;
+                var posKey2: Int = 29;
+                var deadZone2: Null<Float> = controller3.rightDeadZone;
+                var var288: Float = controller3.axisValue(negKey2, posKey2, cameraSticks2, deadZone2, var270);
                 var474 = -var288 * 5.0;
             } else {
                 var474 = 5.0;
             }
-            var var483: Float = y2 - Std.int(this.get_pixelScale() * var474) * this.tmod;
+            var moved1: Float = (y2 - Std.int(this.get_pixelScale() * var474) * this.tmod);
             fContent2.posChanged = true;
-            fContent2.y = var483;
+            fContent2.y = moved1;
         } else {
             var fContent3: h2d.Flow = this.fContent;
             var y3: Float = fContent3.y;
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var var492: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks3: Array<Int> = controller4.getCameraSticks(true);
-            var rightDeadZone4: Null<Float> = controller4.rightDeadZone;
-            var var511: Float;
-            if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                var parent8: tool.Controller;
-                parent8 = controller4.parent;
-                var var516: Int;
-                var516 = parent8.get_bindings().primary[31];
-                var var526: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var516 >= 0 ? hxd.Key.isDown(var516) : false);
-                var var540: Bool;
-                if (!var526) {
-                    var var530: Int;
-                    var530 = parent8.get_bindings().secondary[31];
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var530 >= 0) {
-                        var540 = hxd.Key.isDown(var530);
-                    } else {
-                        var540 = false;
-                    }
-                } else {
-                    var540 = true;
-                }
-                var var554: Bool;
-                if (!var540) {
-                    var var544: Int;
-                    var544 = parent8.get_bindings().third[31];
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var544 >= 0) {
-                        var554 = hxd.Key.isDown(var544);
-                    } else {
-                        var554 = false;
-                    }
-                } else {
-                    var554 = true;
-                }
-                if (!(!var554 && !parent8.padIsDown(parent8.get_bindings().padA[31]) && !parent8.padIsDown(parent8.get_bindings().padB[31])) || parent8.padIsDown(parent8.get_bindings().padC[31])) {
-                    var511 = -1.0 * var492;
-                } else {
-                    var parent9: tool.Controller;
-                    parent9 = controller4.parent;
-                    var var586: Int;
-                    var586 = parent9.get_bindings().primary[29];
-                    var var596: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var586 >= 0 ? hxd.Key.isDown(var586) : false);
-                    var var610: Bool;
-                    if (!var596) {
-                        var var600: Int;
-                        var600 = parent9.get_bindings().secondary[29];
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var600 >= 0) {
-                            var610 = hxd.Key.isDown(var600);
-                        } else {
-                            var610 = false;
-                        }
-                    } else {
-                        var610 = true;
-                    }
-                    var var624: Bool;
-                    if (!var610) {
-                        var var614: Int;
-                        var614 = parent9.get_bindings().third[29];
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var614 >= 0) {
-                            var624 = hxd.Key.isDown(var614);
-                        } else {
-                            var624 = false;
-                        }
-                    } else {
-                        var624 = true;
-                    }
-                    if (!(!var624 && !parent9.padIsDown(parent9.get_bindings().padA[29]) && !parent9.padIsDown(parent9.get_bindings().padB[29])) || parent9.padIsDown(parent9.get_bindings().padC[29])) {
-                        var511 = 1.0 * var492;
-                    } else {
-                        if (controller4.parent.gc == null) {
-                            var511 = 0.0;
-                        } else {
-                            var var655: Float;
-                            var655 = 0.0;
-                            for (var659 in cameraSticks3) {
-                                var parent10: tool.Controller;
-                                parent10 = controller4.parent;
-                                var parentGc3: GamePad;
-                                parentGc3 = controller4.parent.gc;
-                                var var666: Float;
-                                if (rightDeadZone4 == null) {
-                                    var666 = -1.0;
-                                } else {
-                                    var var667: Float;
-                                    var667 = cast(rightDeadZone4, Float);
-                                    var666 = (var667 < 0.0 ? 0.0 : (var667 > 1.0 ? 1.0 : var667));
-                                }
-                                var var694: Float;
-                                if (parentGc3.device != null) {
-                                    var var675: Int;
-                                    var675 = GamePad.MAPPING[var659];
-                                    var var686: Float;
-                                    if (var675 > -1 && var675 < parentGc3.device.values.length) {
-                                        var device4: hxd.Pad;
-                                        device4 = parentGc3.device;
-                                        var686 = parentGc3.device.values[var675];
-                                    } else {
-                                        var686 = 0.0;
-                                    }
-                                    var var691: Float = (var666 < 0.0 ? parentGc3.deadZone : var666);
-                                    var694 = (-var691 < var686 && var686 < var691 ? 0.0 : var686);
-                                } else {
-                                    var694 = 0.0;
-                                }
-                                var655 += var694;
-                            }
-                            var511 = var655 * var492;
-                        }
-                    }
-                }
-            } else {
-                var511 = 0.0;
-            }
+            var negKey3: Int = 31;
+            var posKey3: Int = 29;
+            var deadZone3: Null<Float> = controller4.rightDeadZone;
+            var var511: Float = controller4.axisValue(negKey3, posKey3, cameraSticks3, deadZone3, var492);
             var var914: Float;
             if (var511 != 0.0) {
                 var controller5: tool.Controller.ControllerAccess;
@@ -8708,158 +8384,41 @@ class StatsPanel extends Process {
                 var705 = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks4: Array<Int>;
                 cameraSticks4 = controller5.getCameraSticks(true);
-                var rightDeadZone5: Null<Float>;
-                rightDeadZone5 = controller5.rightDeadZone;
-                var var724: Float;
-                if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-                    var parent11: tool.Controller;
-                    parent11 = controller5.parent;
-                    var var729: Int;
-                    var729 = parent11.get_bindings().primary[31];
-                    var var739: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var729 >= 0 ? hxd.Key.isDown(var729) : false);
-                    var var753: Bool;
-                    if (!var739) {
-                        var var743: Int;
-                        var743 = parent11.get_bindings().secondary[31];
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var743 >= 0) {
-                            var753 = hxd.Key.isDown(var743);
-                        } else {
-                            var753 = false;
-                        }
-                    } else {
-                        var753 = true;
-                    }
-                    var var767: Bool;
-                    if (!var753) {
-                        var var757: Int;
-                        var757 = parent11.get_bindings().third[31];
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var757 >= 0) {
-                            var767 = hxd.Key.isDown(var757);
-                        } else {
-                            var767 = false;
-                        }
-                    } else {
-                        var767 = true;
-                    }
-                    if (!(!var767 && !parent11.padIsDown(parent11.get_bindings().padA[31]) && !parent11.padIsDown(parent11.get_bindings().padB[31])) || parent11.padIsDown(parent11.get_bindings().padC[31])) {
-                        var724 = -1.0 * var705;
-                    } else {
-                        var parent12: tool.Controller;
-                        parent12 = controller5.parent;
-                        var var799: Int;
-                        var799 = parent12.get_bindings().primary[29];
-                        var var809: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var799 >= 0 ? hxd.Key.isDown(var799) : false);
-                        var var823: Bool;
-                        if (!var809) {
-                            var var813: Int;
-                            var813 = parent12.get_bindings().secondary[29];
-                            if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var813 >= 0) {
-                                var823 = hxd.Key.isDown(var813);
-                            } else {
-                                var823 = false;
-                            }
-                        } else {
-                            var823 = true;
-                        }
-                        var var837: Bool;
-                        if (!var823) {
-                            var var827: Int;
-                            var827 = parent12.get_bindings().third[29];
-                            if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var827 >= 0) {
-                                var837 = hxd.Key.isDown(var827);
-                            } else {
-                                var837 = false;
-                            }
-                        } else {
-                            var837 = true;
-                        }
-                        if (!(!var837 && !parent12.padIsDown(parent12.get_bindings().padA[29]) && !parent12.padIsDown(parent12.get_bindings().padB[29])) || parent12.padIsDown(parent12.get_bindings().padC[29])) {
-                            var724 = 1.0 * var705;
-                        } else {
-                            if (controller5.parent.gc == null) {
-                                var724 = 0.0;
-                            } else {
-                                var var868: Float;
-                                var868 = 0.0;
-                                for (var872 in cameraSticks4) {
-                                    var parent13: tool.Controller;
-                                    parent13 = controller5.parent;
-                                    var parentGc4: GamePad;
-                                    parentGc4 = controller5.parent.gc;
-                                    var var879: Float;
-                                    if (rightDeadZone5 == null) {
-                                        var879 = -1.0;
-                                    } else {
-                                        var var880: Float;
-                                        var880 = cast(rightDeadZone5, Float);
-                                        var879 = (var880 < 0.0 ? 0.0 : (var880 > 1.0 ? 1.0 : var880));
-                                    }
-                                    var var907: Float;
-                                    if (parentGc4.device != null) {
-                                        var var888: Int;
-                                        var888 = GamePad.MAPPING[var872];
-                                        var var899: Float;
-                                        if (var888 > -1 && var888 < parentGc4.device.values.length) {
-                                            var device5: hxd.Pad;
-                                            device5 = parentGc4.device;
-                                            var899 = parentGc4.device.values[var888];
-                                        } else {
-                                            var899 = 0.0;
-                                        }
-                                        var var904: Float = (var879 < 0.0 ? parentGc4.deadZone : var879);
-                                        var907 = (-var904 < var899 && var899 < var904 ? 0.0 : var899);
-                                    } else {
-                                        var907 = 0.0;
-                                    }
-                                    var868 += var907;
-                                }
-                                var724 = var868 * var705;
-                            }
-                        }
-                    }
-                } else {
-                    var724 = 0.0;
-                }
+                var negKey4: Int = 31;
+                var posKey4: Int = 29;
+                var deadZone4: Null<Float> = controller5.rightDeadZone;
+                var var724: Float = controller5.axisValue(negKey4, posKey4, cameraSticks4, deadZone4, var705);
                 var914 = var724 * 5.0;
             } else {
                 var914 = 5.0;
             }
-            var var923: Float = y3 + Std.int(this.get_pixelScale() * var914) * this.tmod;
+            var moved2: Float = (y3 + Std.int(this.get_pixelScale() * var914) * this.tmod);
             fContent3.posChanged = true;
-            fContent3.y = var923;
+            fContent3.y = moved2;
         }
-        var fContentY: Float = this.fContent.y;
-        if (fContentY > 0.0) {
+        if (this.fContent.y > 0.0) {
             var fContent4: h2d.Flow = this.fContent;
             fContent4.posChanged = true;
             fContent4.y = 0.0;
         }
-        var var936: Float = this.fContent.y + this.fContent.get_outerHeight();
-        if (var936 < this.contentMask.height) {
+        if ((this.fContent.y + this.fContent.get_outerHeight()) < this.contentMask.height) {
             var fContent5: h2d.Flow = this.fContent;
-            var contentMaskHeight: Int = this.contentMask.height;
-            var outerHeight: Int = this.fContent.get_outerHeight();
+            var moved3: Float = this.contentMask.height - this.fContent.get_outerHeight();
             fContent5.posChanged = true;
-            fContent5.y = contentMaskHeight - outerHeight;
+            fContent5.y = moved3;
         }
         this.gt.alpha = (this.fContent.y < 0.0 ? 1.0 : 0.0);
-        var var957: Float = this.fContent.y + this.fContent.get_outerHeight();
-        this.gb.alpha = (this.contentMask.height < var957 ? 1.0 : 0.0);
-        var tw2: Tweenie = this.tw;
-        var boxScrollerY2: Float = this.boxScroller.y;
-        var boxScroller3: UIBox = this.boxScroller;
-        var hei2: Int = boxScroller3.hei;
-        var var971: Float = boxScroller3.padV * boxScroller3.get_pixelScale();
+        this.gb.alpha = ((this.fContent.y + this.fContent.get_outerHeight()) > this.contentMask.height ? 1.0 : 0.0);
         
         
         
         
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, boxScrollerY2 + (hei2 + Std.int(var971) * 2) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), 200.0);
+    }, null, this.boxScroller.y + ({ var boxScroller3: UIBox = this.boxScroller; boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2; }) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), 200.0);
     }
 
     public override function onResize(): Void {

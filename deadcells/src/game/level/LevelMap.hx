@@ -5323,16 +5323,11 @@ class LevelMap implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: Array<SpotFlags>;
-        var e0: SpotFlags;
         var var21: Array<Int>;
-        var input4: haxe.io.Bytes;
         var inPos4: Int;
         var var95: Int;
-        var var97: Int;
         var var27: Array<Float>;
-        var e02: Float;
         var var161: Array<Room>;
-        var e01: Room;
         var v0: String;
         var xMax: Int;
         var xMin: Int;
@@ -5344,16 +5339,18 @@ class LevelMap implements hxbit.Serializable {
             var42 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        if (var42 == 0) {
+        var var50: Int = var42;
+        if (var50 == 0) {
             var8 = null;
         } else {
-            var var50: Int = var42 - 1;
-            var var52: Array<SpotFlags> = ([] : Array<SpotFlags>);
+            var50--;
+            var init_var52: Array<SpotFlags> = ([] : Array<SpotFlags>);
             if (var50 > 0) {
-                var52[var50 - 1] = cast null;
+                init_var52[var50 - 1] = cast null;
             }
+            var var52: Array<SpotFlags> = init_var52;
             for (var15 in 0...var50) {
-                e0 = (cast __ctx.getRef(SpotFlags, SpotFlags.__clid) : SpotFlags);
+                var e0: SpotFlags = (cast __ctx.getRef(SpotFlags, SpotFlags.__clid) : SpotFlags);
                 var52[var15] = e0;
             }
             var8 = var52;
@@ -5365,17 +5362,19 @@ class LevelMap implements hxbit.Serializable {
             var66 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        if (var66 == 0) {
+        var var76: Int = var66;
+        if (var76 == 0) {
             var21 = null;
         } else {
-            var var76: Int = var66 - 1;
-            var var80: Array<Int> = ([] : Array<Int>);
+            var76--;
+            var init_var80: Array<Int> = ([] : Array<Int>);
             if (var76 > 0) {
-                var80[var76 - 1] = cast(null, Int);
+                init_var80[var76 - 1] = cast(null, Int);
             }
+            var var80: Array<Int> = init_var80;
             for (var92 in 0...var76) {
-                input4 = __ctx.input;
-                var97 = input4.get(__ctx.inPos++);
+                var input4: haxe.io.Bytes = __ctx.input;
+                var var97: Int = input4.get(__ctx.inPos++);
                 if (var97 == 128) {
                     var97 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -5391,16 +5390,18 @@ class LevelMap implements hxbit.Serializable {
             var111 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        if (var111 == 0) {
+        var var121: Int = var111;
+        if (var121 == 0) {
             var27 = null;
         } else {
-            var var121: Int = var111 - 1;
-            var var126: Array<Float> = ([] : Array<Float>);
+            var121--;
+            var init_var126: Array<Float> = ([] : Array<Float>);
             if (var121 > 0) {
-                var126[var121 - 1] = cast(null, Float);
+                init_var126[var121 - 1] = cast(null, Float);
             }
+            var var126: Array<Float> = init_var126;
             for (var137 in 0...var121) {
-                e02 = __ctx.input.getFloat(__ctx.inPos);
+                var e02: Float = __ctx.input.getFloat(__ctx.inPos);
                 __ctx.inPos += 4;
                 var126[var137] = e02;
             }
@@ -5419,7 +5420,7 @@ class LevelMap implements hxbit.Serializable {
             var161 = ([] : Array<Room>);
             var var167: Int = var151 - 1;
             for (var168 in 0...var167) {
-                e01 = (cast __ctx.getRef(Room, Room.__clid) : Room);
+                var e01: Room = (cast __ctx.getRef(Room, Room.__clid) : Room);
                 var161[var168] = e01;
             }
         }
@@ -5444,12 +5445,7 @@ class LevelMap implements hxbit.Serializable {
             var201 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        if (var201 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var201 - 1, null);
-            __ctx.inPos += var201 - 1;
-        }
+        { var len: Int = var201; if (len == 0) { v0 = null; } else { len--; v0 = __ctx.input.getString(__ctx.inPos, len, null); __ctx.inPos += len; } }
         this.id = v0;
         var input10: haxe.io.Bytes = __ctx.input;
         var var220: Int = input10.get(__ctx.inPos++);
@@ -5552,12 +5548,7 @@ class LevelMap implements hxbit.Serializable {
             var369 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        if (var369 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var369 - 1, null);
-            __ctx.inPos += var369 - 1;
-        }
+        { var len: Int = var369; if (len == 0) { v0 = null; } else { len--; v0 = __ctx.input.getString(__ctx.inPos, len, null); __ctx.inPos += len; } }
         this.forcedBiome = v0;
         var input24: haxe.io.Bytes = __ctx.input;
         var var389: Int = input24.get(__ctx.inPos++);

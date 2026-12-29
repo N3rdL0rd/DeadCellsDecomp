@@ -2118,29 +2118,12 @@ class OptionsBase extends Process {
     }
 
     public function createHSVWidgetSliders(defaultValue: Int, onUpdate: ((Int) -> Void), text: Text, flow: h2d.Flow): Void {
-        var var79: Float;
-        var var14: Float;
+        var blue: Int = defaultValue & 255;
         var var74: Float = (defaultValue >>> 16 & 255) / 255.0;
         var var76: Float = (defaultValue >>> 8 & 255) / 255.0;
-        var var78: Float = (defaultValue & 255) / 255.0;
-        if (var76 >= var74 && var78 >= var74) {
-            var79 = var74;
-        } else {
-            if (var78 >= var76) {
-                var79 = var76;
-            } else {
-                var79 = var78;
-            }
-        }
-        if (var74 >= var76 && var74 >= var78) {
-            var14 = var74;
-        } else {
-            if (var76 >= var78) {
-                var14 = var76;
-            } else {
-                var14 = var78;
-            }
-        }
+        var var78: Float = blue / 255.0;
+        var var79: Float = (var76 >= var74 && var78 >= var74 ? var74 : (var78 >= var76 ? var76 : var78));
+        var var14: Float = (var74 >= var76 && var74 >= var78 ? var74 : (var76 >= var78 ? var76 : var78));
         var var15: Float = var14 - var79;
         var colorHSV: { var h: Float; var l: Float; var s: Float; } = { h: 0.0, s: 0.0, l: 0.0 };
         colorHSV.l = var14;
@@ -2168,18 +2151,17 @@ class OptionsBase extends Process {
             }
         }
         var step: Float = 0.05;
-        var hueSliderShader: Array<ColorHueSlider> = [null];
-        var satSliderShader: Array<ColorSatSlider> = [null];
-        var valSliderShader: Array<ColorValSlider> = [null];
+        var hueSliderShader: ColorHueSlider = null;
+        var satSliderShader: ColorSatSlider = null;
+        var valSliderShader: ColorValSlider = null;
         var onSliderUpdate: (Void -> Void) = () -> {
-        var var33: Int;
-        var var34: Int;
-        var var35: Int;
-        var var66: Float;
-        var var67: Float;
-        var var68: Float;
-        var s2: Float = colorHSV.s;
-        if (s2 == 0.0) {
+        var var33: Int = 0;
+        var var34: Int = 0;
+        var var35: Int = 0;
+        var var66: Float = 0.0;
+        var var67: Float = 0.0;
+        var var68: Float = 0.0;
+        if ((colorHSV.s : Float) == 0.0) {
             var var11: Int = Math.round(colorHSV.l * 255.0);
             var33 = var11;
             var34 = var11;
@@ -2190,75 +2172,75 @@ class OptionsBase extends Process {
             var var45: Float = colorHSV.l * (1.0 - colorHSV.s);
             var var52: Float = colorHSV.l * (1.0 - colorHSV.s * (var39 - var40));
             var var62: Float = colorHSV.l * (1.0 - colorHSV.s * (1.0 - (var39 - var40)));
-            if (var40 != 0 && var40 != 6) {
-                switch (var40) {
-                    case 1:
-                        var66 = var52;
-                        var67 = colorHSV.l;
-                        var68 = var45;
-                    case 2:
-                        var66 = var45;
-                        var67 = colorHSV.l;
-                        var68 = var62;
-                    case 3:
-                        var66 = var45;
-                        var67 = var52;
-                        var68 = colorHSV.l;
-                    case 4:
-                        var66 = var62;
-                        var67 = var45;
-                        var68 = colorHSV.l;
-                    default:
-                        var66 = colorHSV.l;
-                        var67 = var45;
-                        var68 = var52;
-                }
-            } else {
+            if (var40 == 0 || var40 == 6) {
                 var66 = colorHSV.l;
                 var67 = var62;
                 var68 = var45;
+            } else if (var40 == 1) {
+                var66 = var52;
+                var67 = colorHSV.l;
+                var68 = var45;
+            } else if (var40 == 2) {
+                var66 = var45;
+                var67 = colorHSV.l;
+                var68 = var62;
+            } else if (var40 == 3) {
+                var66 = var45;
+                var67 = var52;
+                var68 = colorHSV.l;
+            } else if (var40 == 4) {
+                var66 = var62;
+                var67 = var45;
+                var68 = colorHSV.l;
+            } else {
+                var66 = colorHSV.l;
+                var67 = var45;
+                var68 = var52;
             }
             var35 = Math.round(var66 * 255.0);
             var34 = Math.round(var67 * 255.0);
             var33 = Math.round(var68 * 255.0);
         }
         onUpdate(var35 << 16 | var34 << 8 | var33);
-        var var23: ColorHueSlider = hueSliderShader[0];
-        if (var23 != null) {
-            hueSliderShader[0].updateColor(colorHSV);
+        if (hueSliderShader != null) {
+            hueSliderShader.updateColor(colorHSV);
         }
-        var var26: ColorSatSlider = satSliderShader[0];
-        if (var26 != null) {
-            satSliderShader[0].updateColor(colorHSV);
+        if (satSliderShader != null) {
+            satSliderShader.updateColor(colorHSV);
         }
-        var var27: ColorValSlider = valSliderShader[0];
-        if (var27 != null) {
-            valSliderShader[0].updateColor(colorHSV);
+        if (valSliderShader != null) {
+            valSliderShader.updateColor(colorHSV);
         }
         text.refresh();
         return;
     };
         var SLIDERS_OFFSET_X: Int = Std.int(this.get_pixelScale() * 40.0);
-        var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_HUE", null), (__lam0: Float) -> __anon_36451(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), __lam0), colorHSV.h, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
-        var satSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_SAT", null), (__lam0: Float) -> __anon_36452(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), __lam0), colorHSV.s, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
-        var valSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_VAL", null), (__lam0: Float) -> __anon_36453(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), __lam0), colorHSV.l, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
+        var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_HUE", null), function(__lam0: Float): Void {
+            colorHSV.h = __lam0;
+            onSliderUpdate();
+        }, colorHSV.h, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
+        var satSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_SAT", null), function(__lam0: Float): Void {
+            colorHSV.s = __lam0;
+            onSliderUpdate();
+        }, colorHSV.s, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
+        var valSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_VAL", null), function(__lam0: Float): Void {
+            colorHSV.l = __lam0;
+            onSliderUpdate();
+        }, colorHSV.l, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
         var hSg: h2d.TileGroup.ScaleGrid = hueSlider.find((o) -> Std.downcast(o, h2d.TileGroup.ScaleGrid));
         if (hSg != null) {
-            var colorHueSlider: ColorHueSlider = new ColorHueSlider(colorHSV, hSg.width, step);
-            hueSliderShader[0] = colorHueSlider;
-            (cast hSg.addShader(hueSliderShader[0]) : ColorHueSlider);
+            hueSliderShader = new ColorHueSlider(colorHSV, hSg.width, step);
+            (cast hSg.addShader(hueSliderShader) : ColorHueSlider);
         }
         var sSg: h2d.TileGroup.ScaleGrid = satSlider.find((o) -> Std.downcast(o, h2d.TileGroup.ScaleGrid));
         if (sSg != null) {
-            var colorSatSlider: ColorSatSlider = new ColorSatSlider(colorHSV, sSg.width, step);
-            satSliderShader[0] = colorSatSlider;
-            (cast sSg.addShader(satSliderShader[0]) : ColorSatSlider);
+            satSliderShader = new ColorSatSlider(colorHSV, sSg.width, step);
+            (cast sSg.addShader(satSliderShader) : ColorSatSlider);
         }
         var vSg: h2d.TileGroup.ScaleGrid = valSlider.find((o) -> Std.downcast(o, h2d.TileGroup.ScaleGrid));
         if (vSg != null) {
-            var colorValSlider: ColorValSlider = new ColorValSlider(colorHSV, vSg.width, step);
-            valSliderShader[0] = colorValSlider;
-            (cast vSg.addShader(valSliderShader[0]) : ColorValSlider);
+            valSliderShader = new ColorValSlider(colorHSV, vSg.width, step);
+            (cast vSg.addShader(valSliderShader) : ColorValSlider);
         }
     }
 

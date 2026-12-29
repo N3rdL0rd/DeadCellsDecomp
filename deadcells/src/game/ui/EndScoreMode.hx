@@ -390,36 +390,40 @@ class EndScoreMode extends Process {
 
     public override function update(): Void {
         super.update();
-        if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
+        if (!(pr.Game.ME != null && !pr.Game.ME.destroyed)) {
+            this.destroyed = true;
+            return;
+        } else {
             this.cm.update(this.tmod);
-            if (!this.controller.manualLock && !this.controller.parent.isLocked && (this.controller.parent.exclusiveId == null || this.controller.parent.exclusiveId == this.controller.id) && !(Sys.time() < this.controller.parent.suspendTimer) && !this.cd.fastCheck.exists(645922816)) {
+            if (!this.controller.isInputLocked() && !this.cd.fastCheck.exists(645922816)) {
                 var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
                 var var129: Bool;
+                var rtInputAction602: Int = 16;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                    var parent2: tool.Controller;
-                    parent2 = controller2.parent;
-                    if (!parent2.padIsPressed(parent2.get_bindings().padA[16]) && !parent2.padIsPressed(parent2.get_bindings().padB[16]) && !parent2.padIsPressed(parent2.get_bindings().padC[16])) {
-                        var var95: Int;
-                        var95 = parent2.get_bindings().primary[16];
-                        var var103: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var95 >= 0 ? hxd.Key.isPressed(var95) : false);
+                    var parent2: tool.Controller = controller2.parent;
+                    if (!parent2.padIsPressed(parent2.get_bindings().padA[rtInputAction602]) && !parent2.padIsPressed(parent2.get_bindings().padB[rtInputAction602]) && !parent2.padIsPressed(parent2.get_bindings().padC[rtInputAction602])) {
+                        var var95: Int = parent2.get_bindings().primary[rtInputAction602];
+                        var var103: Bool;
+                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var95 < 0) {
+                            var103 = false;
+                        } else {
+                            var103 = hxd.Key.isPressed(var95);
+                        }
                         var var25: Bool;
                         if (!var103) {
-                            var var107: Int;
-                            var107 = parent2.get_bindings().secondary[16];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var107 >= 0) {
-                                var25 = hxd.Key.isPressed(var107);
-                            } else {
+                            var var107: Int = parent2.get_bindings().secondary[rtInputAction602];
+                            if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var107 < 0) {
                                 var25 = false;
+                            } else {
+                                var25 = hxd.Key.isPressed(var107);
                             }
                         } else {
                             var25 = true;
                         }
                         if (!var25) {
-                            var var119: Int;
-                            var119 = parent2.get_bindings().third[16];
-                            var var27: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var119 >= 0 ? hxd.Key.isPressed(var119) : false);
-                            var129 = var27;
+                            var var119: Int = parent2.get_bindings().third[rtInputAction602];
+                            var129 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var119 < 0 ? false : hxd.Key.isPressed(var119));
                         } else {
                             var129 = true;
                         }
@@ -433,7 +437,10 @@ class EndScoreMode extends Process {
                     if (this.cm.queues.length == 0) {
                         this.controller.manualLock = true;
                         this.destroyed = true;
-                        Main.ME.transition(null, __anon_36877, true, null, null);
+                        Main.ME.transition(null, function(): Pkg_libs_Process {
+                            Main.ME.writeSave();
+                            return new TitleScreen(null);
+                        }, (null : Null<Float>), null);
                     } else {
                         var cd2: Cooldown;
                         cd2 = this.cd;
@@ -444,30 +451,26 @@ class EndScoreMode extends Process {
                     var controller3: tool.Controller.ControllerAccess;
                     controller3 = this.controller;
                     var var259: Bool;
+                    var rtInputAction3452: Int = 14;
                     if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                        var parent3: tool.Controller;
-                        parent3 = controller3.parent;
-                        if (!parent3.padIsPressed(parent3.get_bindings().padA[14]) && !parent3.padIsPressed(parent3.get_bindings().padB[14]) && !parent3.padIsPressed(parent3.get_bindings().padC[14])) {
-                            var var222: Int;
-                            var222 = parent3.get_bindings().primary[14];
-                            var var232: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var222 >= 0 ? hxd.Key.isPressed(var222) : false);
+                        var parent3: tool.Controller = controller3.parent;
+                        if (!parent3.padIsPressed(parent3.get_bindings().padA[rtInputAction3452]) && !parent3.padIsPressed(parent3.get_bindings().padB[rtInputAction3452]) && !parent3.padIsPressed(parent3.get_bindings().padC[rtInputAction3452])) {
+                            var var222: Int = parent3.get_bindings().primary[rtInputAction3452];
+                            var var232: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var222 < 0 ? false : hxd.Key.isPressed(var222));
                             var var245: Bool;
                             if (!var232) {
-                                var var236: Int;
-                                var236 = parent3.get_bindings().secondary[14];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var236 >= 0) {
-                                    var245 = hxd.Key.isPressed(var236);
-                                } else {
+                                var var236: Int = parent3.get_bindings().secondary[rtInputAction3452];
+                                if (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var236 < 0) {
                                     var245 = false;
+                                } else {
+                                    var245 = hxd.Key.isPressed(var236);
                                 }
                             } else {
                                 var245 = true;
                             }
                             if (!var245) {
-                                var var249: Int;
-                                var249 = parent3.get_bindings().third[14];
-                                var var45: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var249 >= 0 ? hxd.Key.isPressed(var249) : false);
-                                var259 = var45;
+                                var var249: Int = parent3.get_bindings().third[rtInputAction3452];
+                                var259 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var249 < 0 ? false : hxd.Key.isPressed(var249));
                             } else {
                                 var259 = true;
                             }
@@ -498,9 +501,6 @@ class EndScoreMode extends Process {
                     }
                 }
             }
-        } else {
-            this.destroyed = true;
-            return;
         }
     }
 

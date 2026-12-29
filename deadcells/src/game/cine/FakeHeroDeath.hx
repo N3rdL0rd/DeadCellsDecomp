@@ -744,13 +744,12 @@ class FakeHeroDeath extends GameCinematic {
         var targetHeight: Float = (queen2.cy + queen2.yr) * 24.0 - 96.0;
         var targetX: Float = this.queen.get_handX() + this.hero.dir * cast(this.inf.props.x, Float) * 24.0;
         var targetY: Float = this.queen.get_handY() + cast(this.inf.props.y, Float) * 24.0;
-        var firstEnded: Array<Dynamic> = [false];
+        var firstEnded = false;
         this.queen.delayer.addS(null, () -> this.queen.startHandSmokeS(this.moveTimeS - 0.15), 0.15);
         this.hero.collisionMode = CollisionMode.None;
         this.hero.hasGravity = false;
         var endingFn: (Void -> Void) = () -> {
-        var var5: Bool = firstEnded[0];
-        if (var5) {
+        if (firstEnded) {
             this.recoveringHero = false;
             this.hero.setPosPixel(targetX, targetY);
             this.hero.cancelVelocities();
@@ -758,37 +757,13 @@ class FakeHeroDeath extends GameCinematic {
             this.queen.stopHandSmoke();
             this.cm.signal("heroBack");
         } else {
-            var var24: Array<Dynamic> = firstEnded;
-            var24[0] = true;
+            firstEnded = true;
         }
         return;
     };
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.recoverY; }, function(_setV: Dynamic): Void { this.recoverY = cast(_setV, Float); }, startY, targetHeight, TType.TEase, this.moveTimeS * 0.5 * 1000.0);
-        var var41: (Void -> (Void -> Void)) = function(): (Void -> Void) {
-
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.recoverY;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = (targetY_cap) -> this.recoverY = cast(targetY_cap, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, targetHeight, targetY, TType.TEase, this.moveTimeS * 0.5 * 1000.0);
-        var var15: (Void -> Void) = endingFn;
-        _tween.onEnd = var15;
-        return var15;
-    
-        };
-        var var43: (Void -> Void);
-        var43 = var41;
-        _tween.onEnd = var43;
-        var tw3: Tweenie = this.tw;
-        _tween = tw3.create_(function(): Dynamic { return this.recoverX; }, function(_setV: Dynamic): Void { this.recoverX = cast(_setV, Float); }, startX, targetX, TType.TEaseIn, this.moveTimeS * (this.lostBody ? 0.5 : 1.0) * 1000.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.recoverY; }, function(_setV: Dynamic): Void { this.recoverY = cast(_setV, Float); }, startY, targetHeight, TType.TEase, this.moveTimeS * 0.5 * 1000.0);
+        _tween.onEnd = () -> this.tw.create_(function(): Dynamic { return this.recoverY; }, function(_setV: Dynamic): Void { this.recoverY = cast(_setV, Float); }, targetHeight, targetY, TType.TEase, this.moveTimeS * 0.5 * 1000.0).onEnd = endingFn;
+        _tween = this.tw.create_(function(): Dynamic { return this.recoverX; }, function(_setV: Dynamic): Void { this.recoverX = cast(_setV, Float); }, startX, targetX, TType.TEaseIn, this.moveTimeS * (this.lostBody ? 0.5 : 1.0) * 1000.0);
         var twPosX: Tween = _tween;
         _tween.onUpdateT = (remainingRatio) -> this.queen.fxChargeHand(remainingRatio, this.moveTimeS * (this.lostBody ? 0.5 : 1.0));
         _tween.onEnd = endingFn;

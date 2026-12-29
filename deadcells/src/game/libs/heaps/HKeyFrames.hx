@@ -41,25 +41,19 @@ class HKeyFrames extends h2d.KeyFrames {
     }
 
     public function reparseParents(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<DynElem>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }): Void {
-        var spr: h2d.Object<Dynamic>;
         var feature: { @:optional var animation_group: Null<Int>; @:optional var backed_image: String; @:optional var feature_animations: Array<DynElem>; var feature_id: Int; @:optional var from_frame: Null<Int>; @:optional var name: String; @:optional var size: Array<Int>; @:optional var to_frame: Null<Int>; };
-        var groupId: Int;
-        var groupSpr: h2d.Object<Dynamic>;
-        var layersLength: Int;
         if (this.groupFirstIndex == this.layers.length) {
             return;
         }
-        var featuresLength: Int = file.features.length;
-        for (index in 0...featuresLength) {
-            spr = this.layers[index].spr;
-            feature = file.features[index];
+        for (index in 0...file.features.length) {
+            var spr: h2d.Object<Dynamic> = this.layers[index].spr;
+            feature = (cast file.features : Array<{ @:optional var animation_group: Null<Int>; @:optional var backed_image: String; @:optional var feature_animations: Array<DynElem>; var feature_id: Int; @:optional var from_frame: Null<Int>; @:optional var name: String; @:optional var size: Array<Int>; @:optional var to_frame: Null<Int>; }>)[index];
             if (feature.animation_group == null) {
                 continue;
             }
-            groupId = cast(feature.animation_group, Int);
-            groupSpr = null;
-            layersLength = this.layers.length;
-            for (i in this.groupFirstIndex...layersLength) {
+            var groupId: Int = cast(feature.animation_group, Int);
+            var groupSpr: h2d.Object<Dynamic> = null;
+            for (i in this.groupFirstIndex...this.layers.length) {
                 if (this.layers[i].id == groupId) {
                     groupSpr = this.layers[i].spr;
                     break;

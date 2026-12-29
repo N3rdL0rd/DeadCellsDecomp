@@ -679,207 +679,48 @@ class GroundSaw extends en.Active {
         super.serialize(__ctx);
         var saws2: Array<{ var dr: Float; var s: Float; var x: Float; }> = cast this.saws;
         if (saws2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
+            __ctx.out.addByte(0);
         } else {
-            var var26: Int = saws2.length + 1;
-            if (var26 >= 0 && var26 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var26;
+            var count: Int = saws2.length + 1;
+            if (count >= 0 && count < 128) {
+                __ctx.out.addByte(count);
             } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var26);
-                @:privateAccess out5.pos += 4;
+                __ctx.out.addByte(128);
+                __ctx.out.addInt32(count);
             }
-            for (var11 in saws2) {
-                if (var11 == null) {
-                    var out6: haxe.io.BytesBuffer;
-                    out6 = __ctx.out;
-                    if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                        (@:privateAccess out6.__expand(0));
-                    }
-                    var b5: hl.Bytes;
-                    b5 = (@:privateAccess out6.b);
-                    var pos5: Int;
-                    pos5 = (@:privateAccess out6.pos);
-                    @:privateAccess out6.pos = pos5 + 1;
-                    b5[pos5] = 0;
+            for (saw in saws2) {
+                if (saw == null) {
+                    __ctx.out.addByte(0);
                 } else {
-                    var var70: Int;
-                    var70 = 0 + 1;
-                    if (0 + 1 >= 0 && 0 + 1 < 128) {
-                        var out7: haxe.io.BytesBuffer;
-                        out7 = __ctx.out;
-                        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                            (@:privateAccess out7.__expand(0));
-                        }
-                        var b6: hl.Bytes;
-                        b6 = (@:privateAccess out7.b);
-                        var pos6: Int;
-                        pos6 = (@:privateAccess out7.pos);
-                        @:privateAccess out7.pos = pos6 + 1;
-                        b6[pos6] = var70;
+                    var fbits: Int = 0;
+                    var marker: Int = fbits + 1;
+                    if (marker >= 0 && marker < 128) {
+                        __ctx.out.addByte(marker);
                     } else {
-                        var out8: haxe.io.BytesBuffer;
-                        out8 = __ctx.out;
-                        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                            (@:privateAccess out8.__expand(0));
-                        }
-                        var b7: hl.Bytes;
-                        b7 = (@:privateAccess out8.b);
-                        var pos7: Int;
-                        pos7 = (@:privateAccess out8.pos);
-                        @:privateAccess out8.pos = pos7 + 1;
-                        b7[pos7] = 128;
-                        var out9: haxe.io.BytesBuffer;
-                        out9 = __ctx.out;
-                        if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                            (@:privateAccess out9.__expand(0));
-                        }
-                        (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var70);
-                        @:privateAccess out9.pos += 4;
+                        __ctx.out.addByte(128);
+                        __ctx.out.addInt32(marker);
                     }
-                    var dr2: Float;
-                    dr2 = var11.dr;
-                    var out10: haxe.io.BytesBuffer;
-                    out10 = __ctx.out;
-                    if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                        (@:privateAccess out10.__expand(0));
-                    }
-                    if ((@:privateAccess out10.pos) & 3 == 0) {
-                        (@:privateAccess out10.b).setF32((@:privateAccess out10.pos), dr2);
-                    } else {
-                        var bytesAlignBuffer: hl.Bytes;
-                        bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                        bytesAlignBuffer.setF32(0, dr2);
-                        ((@:privateAccess out10.b)).blit((@:privateAccess out10.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                    }
-                    @:privateAccess out10.pos += 4;
-                    var s2: Float;
-                    s2 = var11.s;
-                    var out11: haxe.io.BytesBuffer;
-                    out11 = __ctx.out;
-                    if ((@:privateAccess out11.size) < (@:privateAccess out11.pos) + 4) {
-                        (@:privateAccess out11.__expand(0));
-                    }
-                    if ((@:privateAccess out11.pos) & 3 == 0) {
-                        (@:privateAccess out11.b).setF32((@:privateAccess out11.pos), s2);
-                    } else {
-                        var bytesAlignBuffer2: hl.Bytes;
-                        bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                        bytesAlignBuffer2.setF32(0, s2);
-                        ((@:privateAccess out11.b)).blit((@:privateAccess out11.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                    }
-                    @:privateAccess out11.pos += 4;
-                    var x2: Float;
-                    x2 = var11.x;
-                    var out12: haxe.io.BytesBuffer;
-                    out12 = __ctx.out;
-                    if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                        (@:privateAccess out12.__expand(0));
-                    }
-                    if ((@:privateAccess out12.pos) & 3 == 0) {
-                        (@:privateAccess out12.b).setF32((@:privateAccess out12.pos), x2);
-                    } else {
-                        var bytesAlignBuffer3: hl.Bytes;
-                        bytesAlignBuffer3 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                        bytesAlignBuffer3.setF32(0, x2);
-                        ((@:privateAccess out12.b)).blit((@:privateAccess out12.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                    }
-                    @:privateAccess out12.pos += 4;
+                    __ctx.out.addFloat(saw.dr);
+                    __ctx.out.addFloat(saw.s);
+                    __ctx.out.addFloat(saw.x);
                 }
             }
         }
-        var var176: Int = (this.hasSound ? 1 : 0);
-        var out13: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-            (@:privateAccess out13.__expand(0));
-        }
-        var b8: hl.Bytes = (@:privateAccess out13.b);
-        var pos8: Int = (@:privateAccess out13.pos);
-        @:privateAccess out13.pos = pos8 + 1;
-        b8[pos8] = var176;
+        var sound: Int = (this.hasSound ? 1 : 0);
+        __ctx.out.addByte(sound);
         var left2: Int = this.left;
         if (left2 >= 0 && left2 < 128) {
-            var out14: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                (@:privateAccess out14.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out14.b);
-            var pos9: Int = (@:privateAccess out14.pos);
-            @:privateAccess out14.pos = pos9 + 1;
-            b9[pos9] = left2;
+            __ctx.out.addByte(left2);
         } else {
-            var out15: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
-                (@:privateAccess out15.__expand(0));
-            }
-            var b10: hl.Bytes = (@:privateAccess out15.b);
-            var pos10: Int = (@:privateAccess out15.pos);
-            @:privateAccess out15.pos = pos10 + 1;
-            b10[pos10] = 128;
-            var out16: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out16.size) < (@:privateAccess out16.pos) + 4) {
-                (@:privateAccess out16.__expand(0));
-            }
-            (@:privateAccess out16.b).setI32((@:privateAccess out16.pos), left2);
-            @:privateAccess out16.pos += 4;
+            __ctx.out.addByte(128);
+            __ctx.out.addInt32(left2);
         }
         var right2: Int = this.right;
         if (right2 >= 0 && right2 < 128) {
-            var out17: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                (@:privateAccess out17.__expand(0));
-            }
-            var b11: hl.Bytes = (@:privateAccess out17.b);
-            var pos11: Int = (@:privateAccess out17.pos);
-            @:privateAccess out17.pos = pos11 + 1;
-            b11[pos11] = right2;
+            __ctx.out.addByte(right2);
         } else {
-            var out18: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
-                (@:privateAccess out18.__expand(0));
-            }
-            var b12: hl.Bytes = (@:privateAccess out18.b);
-            var pos12: Int = (@:privateAccess out18.pos);
-            @:privateAccess out18.pos = pos12 + 1;
-            b12[pos12] = 128;
-            var out19: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out19.size) < (@:privateAccess out19.pos) + 4) {
-                (@:privateAccess out19.__expand(0));
-            }
-            (@:privateAccess out19.b).setI32((@:privateAccess out19.pos), right2);
-            @:privateAccess out19.pos += 4;
+            __ctx.out.addByte(128);
+            __ctx.out.addInt32(right2);
         }
     }
 

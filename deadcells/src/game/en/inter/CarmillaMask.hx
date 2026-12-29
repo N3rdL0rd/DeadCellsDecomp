@@ -59,19 +59,21 @@ class CarmillaMask extends en.Interactive {
         }
         var loreAtlas: SpriteLib = this._level.lDisp.level.slib;
         var var47: Bool;
-        if (Main.ME != null && Main.ME.options.noBlood == false) {
-            var47 = false;
-        } else {
-            if (0 >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood")) {
+        if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
+            var frame: Int = 0;
+            if (!(frame >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
+                var47 = false;
+            } else {
                 var get2: LibGroup;
                 get2 = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
-                var47 = get2.frames.length > 0 && get2.frames[0] != null;
-            } else {
-                var47 = false;
+                var47 = get2.frames.length > frame && get2.frames[frame] != null;
             }
+        } else {
+            var47 = false;
         }
         var blood: HSprite;
         if (var47) {
+            var rtSpriteSmooth21: Null<Bool> = null;
             var spr2: h2d.Object<Dynamic> = this.spr;
             blood = new HSprite(loreAtlas, "carmillaPixelAnim_noblood", 0, null);
             if (spr2 != null) {
@@ -82,10 +84,11 @@ class CarmillaMask extends en.Interactive {
             bloodPivot2.centerFactorY = 0.0;
             bloodPivot2.usingFactor = true;
             bloodPivot2.isUndefined = false;
-            if (null != null) {
-                blood.smooth = null;
+            if (rtSpriteSmooth21 != null) {
+                blood.smooth = rtSpriteSmooth21;
             }
         } else {
+            var rtSpriteSmooth35: Null<Bool> = null;
             var spr3: h2d.Object<Dynamic> = this.spr;
             blood = new HSprite(loreAtlas, "carmillaPixelAnim", 0, null);
             if (spr3 != null) {
@@ -96,17 +99,17 @@ class CarmillaMask extends en.Interactive {
             bloodPivot3.centerFactorY = 0.0;
             bloodPivot3.usingFactor = true;
             bloodPivot3.isUndefined = false;
-            if (null != null) {
-                blood.smooth = null;
+            if (rtSpriteSmooth35 != null) {
+                blood.smooth = rtSpriteSmooth35;
             }
         }
         var h: en.Hero = this._level.game.hero;
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-        gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - 24.0, this.dir, 2.0, null), 0, null);
+        gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - 24.0, this.dir, (null : Null<Float>), null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(function() { h.spr.get_anim().play("idleInteract", null, null).play("interact", 99999, true); }, 0, null);
+        gc.cm.__add(function(): Void { h.spr.get_anim().play("idleInteract", null, null).play("interact", 99999, true); }, 0, null);
         gc.cm.__add(function() {}, 850, null);
         gc.cm.__add(function() {
         var play2: AnimManager = blood.get_anim().play(blood.groupName, 1, null);
@@ -121,39 +124,47 @@ class CarmillaMask extends en.Interactive {
         bloodPivot.usingFactor = true;
         bloodPivot.isUndefined = false;
     }, 0, null);
-        gc.cm.__add(() -> __anon_23436(__ClosureCtx_9652.Ctx(loreAtlas, blood, this)), 0, null);
-        gc.cm.__add(() -> __anon_23438(__ClosureCtx_9654.Ctx(blood, this)), 0, null);
-        gc.cm.__add(() -> __anon_23439(__ClosureCtx_9654.Ctx(blood, this)), 0, null);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        gc.cm.__add(() -> audioRecv.playEventAt((cast loader.loadCache("sfx/inter/purpleDLC_bloodFountain_active.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null), 0, null);
+        gc.cm.__add(function(): Void {
+            blood.get_anim().stack[0].onEnd = () -> this.startBloodLoop(loreAtlas);
+        }, 0, null);
+        gc.cm.__add(function(): Void {
+            var var1: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var var20: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            blood.posChanged = true;
+            blood.x = var1;
+            blood.posChanged = true;
+            blood.y = var20;
+        }, 0, null);
+        gc.cm.__add(function(): Void {
+            this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
+        }, 0, null);
+        gc.cm.__add(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/purpleDLC_bloodFountain_active.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 0, null);
         gc.cm.__add(function() {}, 300, null);
-        gc.cm.__add(() -> this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/purpleDLC_bloodFountain_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null), 0, null);
-        gc.cm.__add(() -> __anon_23443(__ClosureCtx_9656.Ctx(h, gc)), 0, null);
+        gc.cm.__add(function(): Void { this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/purpleDLC_bloodFountain_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null); }, 0, null);
+        gc.cm.__add(function(): Void {
+            var play2: AnimManager = h.spr.get_anim().play("idleHoulala", null, null);
+            var var15: Null<Int> = 2;
+            if (var15 == null) {
+                var15 = 1;
+            }
+            play2.play("houlala", var15, true);
+            play2.play("houlalaIdle", 1, true);
+            play2.onEnd(() -> gc.cm.signal("anim"));
+        }, 0, null);
         gc.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);
         gc.cm.__add(() -> {
-        var var4: Int;
-        var var2: en.Hero = h;
-        if (h == null) {
-            var4 = this.dir;
-        } else {
-            var var13: Float = this.cx + this.xr;
-            var4 = ((h.cx + h.xr) * 24.0 < var13 * 24.0 ? -1 : 1);
-        }
-        var2.bump(var4 * 0.5, -0.3, null);
+        h.bump((h == null ? this.dir : ((this.cx + this.xr) * 24.0 > (h.cx + h.xr) * 24.0 ? -1 : 1)) * 0.5, -0.3, null);
         return;
     }, 0, null);
         gc.cm.__add(function() {}, 0, "anim");
-        gc.cm.__add(() -> __anon_23448(__ClosureCtx_9656.Ctx(h, gc)), 0, null);
+        gc.cm.__add(function(): Void {
+            h.spr.get_anim().play("lookAtHimself", null, null).onEnd(() -> gc.cm.signal("anim1"));
+        }, 0, null);
         gc.cm.__add(function() {}, 0, "anim1");
-        var var40: User = (this._level == null ? null : this._level.game.user);
-        var hasRevealedItem2: Bool = var40.itemMeta.hasRevealedItem("Simon");
-        if (!hasRevealedItem2) {
-            var var154: User = (this._level == null ? null : this._level.game.user);
-            if (!var154.itemMeta.hasUnlockedItem("Simon")) {
+        if (!(((this._level == null ? null : this._level.game.user)).itemMeta.hasRevealedItem("Simon"))) {
+            if (!((this._level == null ? null : this._level.game.user)).itemMeta.hasUnlockedItem("Simon")) {
                 gc.cm.__add(function() {
-        var var3: User = (this._level == null ? null : this._level.game.user);
-        var3.itemMeta.revealItem("Simon", true);
+        ((this._level == null ? null : this._level.game.user)).itemMeta.revealItem("Simon", true);
     }, 0, null);
                 gc.cm.__add(() -> this._level.game.log.blueprint("Simon", "Always", true, false), 0, null);
             }

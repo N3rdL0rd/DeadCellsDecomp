@@ -382,69 +382,30 @@ class ErrorHandler {
     }
 
     public static function prepareErrorReportObj(e: Dynamic, includeSave: Bool = false, isException: Bool = true): { var error: String; } {
-        var var10: Array<Dynamic> = null;
-        var var26: Int = 0;
-        var exceptionStack2: Array<haxe.CallStack.StackItem> = null;
-        var var17: haxe.CallStack.StackItem = cast null;
-        var var7: Dynamic = null;
-        var var35: Array<Dynamic> = null;
-        var var36: Int = 0;
-        var callStack2: Array<haxe.CallStack.StackItem> = null;
-        var var40: haxe.CallStack.StackItem = cast null;
-        var var23: String = null;
         var stack: Array<Dynamic> = null;
         try {
             if (isException) {
-                var10 = [];
-                var26 = 0;
-                exceptionStack2 = haxe.CallStack.exceptionStack();
-                while (true) {
-                    if (var26 >= exceptionStack2.length) {
-                        break;
-                    }
-                    var17 = exceptionStack2[var26];
-                    var26++;
-                    var7 = tool.ErrorHandler.stackItemToObj(var17);
-                    var10.push(var7);
-                    continue;
-                }
-                stack = var10;
+                stack = haxe.CallStack.exceptionStack().map(tool.ErrorHandler.stackItemToObj);
             } else {
-                var35 = [];
-                var36 = 0;
-                callStack2 = haxe.CallStack.callStack();
-                while (true) {
-                    if (var36 >= callStack2.length) {
-                        break;
-                    }
-                    var40 = callStack2[var36];
-                    var36++;
-                    var7 = tool.ErrorHandler.stackItemToObj(var40);
-                    var35.push(var7);
-                    continue;
-                }
-                stack = var35;
+                stack = haxe.CallStack.callStack().map(tool.ErrorHandler.stackItemToObj);
             }
-        } catch (var7:Dynamic) {
+        } catch (e1:Dynamic) {
         }
-        var output: Dynamic = tool.log.LogUtils.getOutput(tool.log.BufferedFileOutput);
-        var bufferedLogOutput: tool.log.BufferedFileOutput = output;
+        var bufferedLogOutput: tool.log.BufferedFileOutput = (cast tool.log.LogUtils.getOutput(tool.log.BufferedFileOutput) : tool.log.BufferedFileOutput);
         var log: String = "";
         if (bufferedLogOutput != null) {
             log = bufferedLogOutput.getLogs();
         }
-        try {
-            var23 = Std.string(e);
-        } catch (output:Dynamic) {
-            var23 = "?????";
-        }
+        var var23: String = try Std.string(e) catch (e2:Dynamic) "?????";
         var obj: { var error: String; var log: String; var stack: Array<Dynamic>; } = { error: var23, stack: stack, log: log };
         if (includeSave) {
-            tool.ErrorHandler.addSave(cast obj);
+            tool.ErrorHandler.addSave((obj : Dynamic));
         }
-        tool.ErrorHandler.prepareCommonObj(cast obj);
-        tool.ErrorHandler.prepareGameObj(cast obj);
-        return obj;
+        tool.ErrorHandler.prepareCommonObj((obj : Dynamic));
+        tool.ErrorHandler.prepareGameObj((obj : Dynamic));
+        var report: Dynamic;
+        report = obj;
+        return report;
     }
 
     public static function addSave<T:{ var saveBytes64: String; }>(obj: T): Void {

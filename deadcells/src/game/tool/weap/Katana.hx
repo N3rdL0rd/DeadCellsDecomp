@@ -25,13 +25,12 @@ class Katana extends tool.Cooldown.Weapon {
         this.switcher = -1;
         this.hitMobEveryF = 10;
         this.mobsToHit = ([] : Array<en.Mob>);
-        super(o, i);
+                super(o, i);
         for (skill in this.skills) {
             if (skill.hasDynamicCharge) {
-                var wasDeclaredReady: Array<Dynamic>;
-                wasDeclaredReady = [false];
+                var wasDeclaredReady: Bool = false;
                 skill.dynOnChargeStart = function() {
-        this.playChargeSfx(null, null, false, null, null);
+        this.playChargeSfx(null, null, (null : Null<Bool>), null, null);
         this.owner.spr.get_anim().play("LoadAtkKatanaA", null, null).stopOnLastFrame();
         var anim: AnimManager = this.owner.spr.get_anim();
         var animSpd2: Float = cast(this.get_curSkillInf().animSpd, Float);
@@ -39,20 +38,19 @@ class Katana extends tool.Cooldown.Weapon {
             anim.stack[anim.stack.length - 1].speed = animSpd2;
         }
     };
-                skill.dynOnExecute = __anon_36207;
+                skill.dynOnExecute = function(ratio: Float): Void {
+                };
                 skill.dynOnCharging = (this_) -> {
-        var var24: Array<Dynamic>;
-        var var19: Float = this.katanaChargeF / 30.0 / cast(this.get_curSkillInf().props.threshold, Float);
+                var var19: Float = this.katanaChargeF / 30.0 / cast(this.get_curSkillInf().props.threshold, Float);
         if ((var19 < 0.0 ? 0.0 : (var19 > 1.0 ? 1.0 : var19)) >= 1.0) {
-            var var13: Bool = wasDeclaredReady[0];
+            var var13: Bool = wasDeclaredReady;
             if (!var13) {
-                var24 = wasDeclaredReady;
-                var24[0] = true;
+                wasDeclaredReady = true;
             }
         }
         return;
     };
-                skill.dynOnInterrupt = function(_arg): Void { wasDeclaredReady[0] = false; };
+                skill.dynOnInterrupt = function(_arg): Void { wasDeclaredReady = false; };
             }
         }
         this.owner.heroSignals.attackReceivedSignal.add(this.onOwnerAttackResultReceived, null, null, null);

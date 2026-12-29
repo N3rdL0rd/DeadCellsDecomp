@@ -44,6 +44,8 @@ class TriggerTorch extends en.Deco {
         var var12: Null<Int> = 0;
         var var13: Null<Float> = 0.5;
         var var14: Null<Float> = 0.5;
+        var rtSpriteSmooth15: Null<Bool> = null;
+        var rtSpriteParent15: h2d.Object<Dynamic> = null;
         if (var14 == null) {
             var14 = 0.0;
         }
@@ -54,16 +56,16 @@ class TriggerTorch extends en.Deco {
             var12 = 0;
         }
         var torchStartFx: HSprite = new HSprite(Assets.fx, "fxTorchBlueDouble_start", var12);
-        if (null != null) {
-            null.addChild(torchStartFx);
+        if (rtSpriteParent15 != null) {
+            rtSpriteParent15.addChild(torchStartFx);
         }
         var torchStartFxPivot: SpritePivot = torchStartFx.pivot;
         torchStartFxPivot.centerFactorX = cast(var13, Float);
         torchStartFxPivot.centerFactorY = cast(var14, Float);
         torchStartFxPivot.usingFactor = true;
         torchStartFxPivot.isUndefined = false;
-        if (null != null) {
-            torchStartFx.smooth = null;
+        if (rtSpriteSmooth15 != null) {
+            torchStartFx.smooth = rtSpriteSmooth15;
         }
         torchStartFx.get_anim().play("fxTorchBlueDouble_start", 1, null);
         torchStartFx.get_anim().killAfterPlay();
@@ -72,42 +74,42 @@ class TriggerTorch extends en.Deco {
             anim.stack[anim.stack.length - 1].speed = 0.5;
         }
         torchStartFx.get_anim().onEnd(function() {
-        var light_: HSpriteBE = this.bd.addLightFX(this.bd.fxTorch);
-        var light_Pivot: SpritePivot = light_.pivot;
-        light_Pivot.centerFactorX = 0.5;
-        light_Pivot.centerFactorY = 0.5;
-        light_Pivot.usingFactor = true;
-        light_Pivot.isUndefined = false;
-        light_.updateTile();
-        var var33: Float = this.cy + this.yr;
-        light_.x = (this.cx + this.xr) * 24.0;
-        light_.y = var33 * 24.0;
-        if (light_._animManager == null) {
-            light_._animManager = new AnimManager(light_);
-            if (light_.batch != null) {
-                light_.batch.hasUpdate = true;
+            var light_: HSpriteBE = this.bd.addLightFX(this.bd.fxTorch);
+            var light_Pivot: SpritePivot = light_.pivot;
+            light_Pivot.centerFactorX = 0.5;
+            light_Pivot.centerFactorY = 0.5;
+            light_Pivot.usingFactor = true;
+            light_Pivot.isUndefined = false;
+            light_.updateTile();
+            var var33: Float = this.cy + this.yr;
+            light_.x = (this.cx + this.xr) * 24.0;
+            light_.y = var33 * 24.0;
+            if (light_._animManager == null) {
+                light_._animManager = new AnimManager(light_);
+                if (light_.batch != null) {
+                    light_.batch.hasUpdate = true;
+                }
+                if (light_.onAnimManAlloc != null) {
+                    light_.onAnimManAlloc(light_._animManager);
+                }
             }
-            if (light_.onAnimManAlloc != null) {
-                light_.onAnimManAlloc(light_._animManager);
+            var var46: AnimManager = light_._animManager;
+            if (!var46.destroyed && var46.stack.length > 0) {
+                var46.stack[var46.stack.length - 1].speed = 0.5;
             }
-        }
-        var var46: AnimManager = light_._animManager;
-        if (!var46.destroyed && var46.stack.length > 0) {
-            var46.stack[var46.stack.length - 1].speed = 0.5;
-        }
-        light_.a = 0.5;
-        if (light_._animManager == null) {
-            light_._animManager = new AnimManager(light_);
-            if (light_.batch != null) {
-                light_.batch.hasUpdate = true;
+            light_.a = 0.5;
+            if (light_._animManager == null) {
+                light_._animManager = new AnimManager(light_);
+                if (light_.batch != null) {
+                    light_.batch.hasUpdate = true;
+                }
+                if (light_.onAnimManAlloc != null) {
+                    light_.onAnimManAlloc(light_._animManager);
+                }
             }
-            if (light_.onAnimManAlloc != null) {
-                light_.onAnimManAlloc(light_._animManager);
-            }
-        }
-        light_._animManager.unsync();
-        this.audioChannel = this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.1);
-    });
+            light_._animManager.unsync();
+            this.audioChannel = this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.1);
+        });
         torchStartFx.posChanged = true;
         torchStartFx.x = (this.cx + this.xr) * 24.0;
         torchStartFx.posChanged = true;
@@ -117,55 +119,50 @@ class TriggerTorch extends en.Deco {
         audioRecv.playEventAt((cast loader.loadCache("sfx/env/purpleDLC_candlesLighting.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this._level.scroller.addChildAt(torchStartFx, Const.DP_ROOM_BACK_FX);
         var fx: Fx = this._level.fx;
+        var startX: Null<Float> = null;
+        var startY: Null<Float> = null;
+        var startTick: Null<Float> = null;
         var e: Emitter = new Emitter("torch", 60);
-        if (null != null) {
-            e.x = cast(null, Float);
+        if (startX != null) {
+            e.x = cast(startX, Float);
         }
-        if (null != null) {
-            e.y = cast(null, Float);
+        if (startY != null) {
+            e.y = cast(startY, Float);
         }
-        if (null != null) {
-            e.tickS = cast(null, Float);
+        if (startTick != null) {
+            e.tickS = cast(startTick, Float);
         }
         e.padding = 100;
         fx.emitters.push(e);
         e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = fx.viewport;
-        var x2: Float = e.x;
-        var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
+            var viewport2: Viewport = fx.viewport;
+            var x2: Float = e.x;
+            var y2: Float = e.y;
+            var padding2: Int = e.padding;
+            if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || x2 + e.wid < viewport2.x - (viewport2.wid >> 1) - padding2) {
                 return false;
             }
-        }
-        return false;
-    };
+            if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || y2 + e.hei < viewport2.y - (viewport2.hei >> 1) - padding2) {
+                return false;
+            }
+            return true;
+        };
+        var startWid: Null<Float> = null;
+        var startHei: Null<Float> = null;
         e.x = (this.cx + this.xr) * 24.0;
         e.y = (this.cy + this.yr) * 24.0 - 2.0;
-        if (null != null) {
-            e.wid = cast(null, Float);
+        if (startWid != null) {
+            e.wid = cast(startWid, Float);
         }
-        if (null != null) {
-            e.hei = cast(null, Float);
+        if (startHei != null) {
+            e.hei = cast(startHei, Float);
         }
-        if (null == null && null != null) {
-            e.hei = cast(null, Float);
+        if (startHei == null && startWid != null) {
+            e.hei = cast(startWid, Float);
         }
         e.padding = 50;
         e.tickS = 0.3;
-        e.onUpdate = () -> __anon_22619(__ClosureCtx_9109.Ctx(fx.torchFlame, e.x, e.y));
+        e.onUpdate = fx.torchFlame.bind(e.x, e.y, 16731392);
     }
 
     public override function initGfx(): Void {

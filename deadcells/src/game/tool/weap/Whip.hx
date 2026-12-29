@@ -337,7 +337,9 @@ class Whip extends tool.Cooldown.Weapon {
         }
         var var77: Bool;
         if (var73 && area != null) {
-            if (e.life > 0 && !e.destroyed) {
+            if (e.life <= 0 || e.destroyed) {
+                var77 = false;
+            } else {
                 if (e.useRectHitbox) {
                     if (area.isCircle) {
                         var var11: Float;
@@ -557,47 +559,37 @@ class Whip extends tool.Cooldown.Weapon {
                         }
                     }
                 }
-            } else {
-                var77 = false;
             }
         } else {
             var77 = false;
         }
-        var var710: Bool;
         if (var77 && e.canBeHit()) {
             var map2: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            var710 = map2.hasColl(eCx, eCy);
-        } else {
-            return false;
-        }
-        var owner3: en.Hero;
+            if (!map2.hasColl(eCx, eCy)) {
+        var owner3: Entity;
         var var712: Bool;
         var var32: Null<Int>;
         var var713: Entity;
         var var734: Bool;
-        if (!var710) {
             owner3 = this.owner;
             var712 = false;
             var32 = null;
             var713 = owner3;
-            if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                var734 = false;
-            } else {
+            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var var28: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var eCx2: Int;
                 eCx2 = e.cx;
                 var eCy2: Int;
                 eCy2 = e.cy;
                 var734 = var28.hasColl(eCx2, eCy2);
+            } else {
+                var734 = false;
             }
-        } else {
-            return true;
-        }
         if (var734) {
-            if (!owner3.sightCheckCase(e.cx - 1, e.cy, false, null)) {
-                return owner3.sightCheckCase(e.cx + 1, e.cy, false, null);
+            if (!owner3.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
+                return owner3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             }
             return true;
         }
@@ -613,56 +605,16 @@ class Whip extends tool.Cooldown.Weapon {
             var var794: LevelMap = (owner3._level == null ? null : owner3._level.map);
             var var36: LevelMap;
             var var48: Bool;
-            if (var756 >= 0 && var756 < var794.wid && var769 >= 0 && var769 < var794.hei) {
-                if (var794.hasColl(var756, var769) && var794.collisions[var756 + var769 * var794.wid] & 4 == 0) {
-                    if (var712) {
-                        if (owner3._level == null) {
-                            var36 = null;
-                        } else {
-                            var36 = owner3._level.map;
-                        }
-                        if (var756 >= 0 && var756 < var36.wid && var769 >= 0 && var769 < var36.hei) {
-                            if (var36.collisions[var756 + var769 * var36.wid] & 8 != 0) {
-                                if (var36.hasColl(var756, var769 + 1)) {
-                                    var48 = var756 >= 0 && var756 < var36.wid && var769 - 1 >= 0 && var769 - 1 < var36.hei && var36.collisions[var756 + (var769 - 1) * var36.wid] & 512 != 0;
-                                } else {
-                                    var48 = true;
-                                }
-                            } else {
-                                var48 = false;
-                            }
-                        } else {
-                            var48 = false;
-                        }
-                    } else {
-                        var48 = false;
-                    }
-                } else {
-                    var48 = true;
-                }
-            } else {
+            if (!(var756 >= 0 && var756 < var794.wid && var769 >= 0 && var769 < var794.hei) || var794.hasColl(var756, var769) && var794.collisions[var756 + var769 * var794.wid] & 4 == 0) {
                 if (var712) {
-                    if (owner3._level == null) {
-                        var36 = null;
-                    } else {
-                        var36 = owner3._level.map;
-                    }
-                    if (var756 >= 0 && var756 < var36.wid && var769 >= 0 && var769 < var36.hei) {
-                        if (var36.collisions[var756 + var769 * var36.wid] & 8 != 0) {
-                            if (var36.hasColl(var756, var769 + 1)) {
-                                var48 = var756 >= 0 && var756 < var36.wid && var769 - 1 >= 0 && var769 - 1 < var36.hei && var36.collisions[var756 + (var769 - 1) * var36.wid] & 512 != 0;
-                            } else {
-                                var48 = true;
-                            }
-                        } else {
-                            var48 = false;
-                        }
-                    } else {
-                        var48 = false;
-                    }
+                    var36 = (owner3._level == null ? null : owner3._level.map);
+                    var rtIndex = var769 - 1;
+                    var48 = var756 >= 0 && var756 < var36.wid && var769 >= 0 && var769 < var36.hei && (var36.collisions[var756 + var769 * var36.wid] & 8 != 0 && (!(var36.hasColl(var756, var769 + 1)) || var756 >= 0 && var756 < var36.wid && rtIndex >= 0 && rtIndex < var36.hei && var36.collisions[var756 + (rtIndex) * var36.wid] & 512 != 0));
                 } else {
                     var48 = false;
                 }
+            } else {
+                var48 = true;
             }
             var var50: Bool;
             if (!var48) {
@@ -686,56 +638,16 @@ class Whip extends tool.Cooldown.Weapon {
                 var var899: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var var46: LevelMap;
                 var var52: Bool;
-                if (var778 >= 0 && var778 < var899.wid && var791 >= 0 && var791 < var899.hei) {
-                    if (var899.hasColl(var778, var791) && var899.collisions[var778 + var791 * var899.wid] & 4 == 0) {
-                        if (var712) {
-                            if (owner3._level == null) {
-                                var46 = null;
-                            } else {
-                                var46 = owner3._level.map;
-                            }
-                            if (var778 >= 0 && var778 < var46.wid && var791 >= 0 && var791 < var46.hei) {
-                                if (var46.collisions[var778 + var791 * var46.wid] & 8 != 0) {
-                                    if (var46.hasColl(var778, var791 + 1)) {
-                                        var52 = var778 >= 0 && var778 < var46.wid && var791 - 1 >= 0 && var791 - 1 < var46.hei && var46.collisions[var778 + (var791 - 1) * var46.wid] & 512 != 0;
-                                    } else {
-                                        var52 = true;
-                                    }
-                                } else {
-                                    var52 = false;
-                                }
-                            } else {
-                                var52 = false;
-                            }
-                        } else {
-                            var52 = false;
-                        }
-                    } else {
-                        var52 = true;
-                    }
-                } else {
+                if (!(var778 >= 0 && var778 < var899.wid && var791 >= 0 && var791 < var899.hei) || var899.hasColl(var778, var791) && var899.collisions[var778 + var791 * var899.wid] & 4 == 0) {
                     if (var712) {
-                        if (owner3._level == null) {
-                            var46 = null;
-                        } else {
-                            var46 = owner3._level.map;
-                        }
-                        if (var778 >= 0 && var778 < var46.wid && var791 >= 0 && var791 < var46.hei) {
-                            if (var46.collisions[var778 + var791 * var46.wid] & 8 != 0) {
-                                if (var46.hasColl(var778, var791 + 1)) {
-                                    var52 = var778 >= 0 && var778 < var46.wid && var791 - 1 >= 0 && var791 - 1 < var46.hei && var46.collisions[var778 + (var791 - 1) * var46.wid] & 512 != 0;
-                                } else {
-                                    var52 = true;
-                                }
-                            } else {
-                                var52 = false;
-                            }
-                        } else {
-                            var52 = false;
-                        }
+                        var46 = (owner3._level == null ? null : owner3._level.map);
+                        var rtIndex = var791 - 1;
+                        var52 = var778 >= 0 && var778 < var46.wid && var791 >= 0 && var791 < var46.hei && (var46.collisions[var778 + var791 * var46.wid] & 8 != 0 && (!(var46.hasColl(var778, var791 + 1)) || var778 >= 0 && var778 < var46.wid && rtIndex >= 0 && rtIndex < var46.hei && var46.collisions[var778 + (rtIndex) * var46.wid] & 512 != 0));
                     } else {
                         var52 = false;
                     }
+                } else {
+                    var52 = true;
                 }
                 var var53: Bool;
                 if (!var52) {
@@ -766,7 +678,7 @@ class Whip extends tool.Cooldown.Weapon {
             var var1015: Int = (var1012 < 0 ? -var1012 : var1012);
             var var1017: Int = (var1013 < 0 ? -var1013 : var1013);
             var var1018: Bool = var1015 > var1017;
-            if (var1015 > var1017) {
+            if (var1018) {
                 var792 = var769;
                 var40 = var756;
                 var41 = var791;
@@ -791,76 +703,20 @@ class Whip extends tool.Cooldown.Weapon {
             var var58: Int = (var40 < var42 ? 1 : -1);
             var var1029: Bool = true;
             if (var1018) {
-                var var60: Int;
-                var60 = var41 + 1;
-                for (var1030 in var792...var60) {
+                for (var1030 in var792...var41 + 1) {
                     var var1032: LevelMap = (var713._level == null ? null : var713._level.map);
                     var var1065: LevelMap;
                     var var66: Bool;
-                    if (var57 >= 0 && var57 < var1032.wid && var1030 >= 0 && var1030 < var1032.hei) {
-                        var var1051: Bool;
-                        if (var57 >= 0 && var57 < var1032.wid && var1030 >= 0 && var1030 < var1032.hei) {
-                            var wid2: Int;
-                            wid2 = var1032.wid;
-                            var1051 = var1032.collisions[var57 + var1030 * var1032.wid] & 1 != 0;
-                        } else {
-                            var1051 = true;
-                        }
-                        if (var1051) {
-                            var wid3: Int;
-                            wid3 = var1032.wid;
-                            if (var1032.collisions[var57 + var1030 * var1032.wid] & 4 == 0) {
-                                if (var712) {
-                                    if (var713._level == null) {
-                                        var1065 = null;
-                                    } else {
-                                        var1065 = var713._level.map;
-                                    }
-                                    if (var57 >= 0 && var57 < var1065.wid && var1030 >= 0 && var1030 < var1065.hei) {
-                                        if (var1065.collisions[var57 + var1030 * var1065.wid] & 8 != 0) {
-                                            if (var1065.hasColl(var57, var1030 + 1)) {
-                                                var66 = var57 >= 0 && var57 < var1065.wid && var1030 - 1 >= 0 && var1030 - 1 < var1065.hei && var1065.collisions[var57 + (var1030 - 1) * var1065.wid] & 512 != 0;
-                                            } else {
-                                                var66 = true;
-                                            }
-                                        } else {
-                                            var66 = false;
-                                        }
-                                    } else {
-                                        var66 = false;
-                                    }
-                                } else {
-                                    var66 = false;
-                                }
-                            } else {
-                                var66 = true;
-                            }
-                        } else {
-                            var66 = true;
-                        }
-                    } else {
+                    if (!(var57 >= 0 && var57 < var1032.wid && var1030 >= 0 && var1030 < var1032.hei) || (var57 >= 0 && var57 < var1032.wid && var1030 >= 0 && var1030 < var1032.hei ? var1032.collisions[var57 + var1030 * var1032.wid] & 1 != 0 : true) && var1032.collisions[var57 + var1030 * var1032.wid] & 4 == 0) {
                         if (var712) {
-                            if (var713._level == null) {
-                                var1065 = null;
-                            } else {
-                                var1065 = var713._level.map;
-                            }
-                            if (var57 >= 0 && var57 < var1065.wid && var1030 >= 0 && var1030 < var1065.hei) {
-                                if (var1065.collisions[var57 + var1030 * var1065.wid] & 8 != 0) {
-                                    if (var1065.hasColl(var57, var1030 + 1)) {
-                                        var66 = var57 >= 0 && var57 < var1065.wid && var1030 - 1 >= 0 && var1030 - 1 < var1065.hei && var1065.collisions[var57 + (var1030 - 1) * var1065.wid] & 512 != 0;
-                                    } else {
-                                        var66 = true;
-                                    }
-                                } else {
-                                    var66 = false;
-                                }
-                            } else {
-                                var66 = false;
-                            }
+                            var1065 = (var713._level == null ? null : var713._level.map);
+                            var rtIndex = var1030 - 1;
+                            var66 = var57 >= 0 && var57 < var1065.wid && var1030 >= 0 && var1030 < var1065.hei && (var1065.collisions[var57 + var1030 * var1065.wid] & 8 != 0 && (!(var1065.hasColl(var57, var1030 + 1)) || var57 >= 0 && var57 < var1065.wid && rtIndex >= 0 && rtIndex < var1065.hei && var1065.collisions[var57 + (rtIndex) * var1065.wid] & 512 != 0));
                         } else {
                             var66 = false;
                         }
+                    } else {
+                        var66 = true;
                     }
                     var var68: Bool;
                     if (!var66) {
@@ -868,14 +724,12 @@ class Whip extends tool.Cooldown.Weapon {
                         var var1121: Int;
                         var1121 = cast(var32, Int);
                         var wid4: Int;
-                        wid4 = var1119.wid;
                         var var1124: Int;
                         var1124 = var57 + var1030 * var1119.wid;
                         if (var1124 >= var1119.fastSpots.length) {
                             var68 = false;
                         } else {
                             var fastSpots2: Array<SpotFlags>;
-                            fastSpots2 = cast var1119.fastSpots;
                             var var1129: SpotFlags;
                             var1129 = var1119.fastSpots[var1124];
                             if (var1129 != null && (var1121 > 31 ? var1129.high : var1129.low) & 1 << var1121 != 0) { var68 = true; } else { var68 = false; }
@@ -896,76 +750,20 @@ class Whip extends tool.Cooldown.Weapon {
                     }
                 }
             } else {
-                var var1145: Int;
-                var1145 = var41 + 1;
-                for (var1146 in var792...var1145) {
+                for (var1146 in var792...var41 + 1) {
                     var var1148: LevelMap = (var713._level == null ? null : var713._level.map);
                     var var1184: LevelMap;
                     var var1239: Bool;
-                    if (var1146 >= 0 && var1146 < var1148.wid && var57 >= 0 && var57 < var1148.hei) {
-                        var var1170: Bool;
-                        if (var1146 >= 0 && var1146 < var1148.wid && var57 >= 0 && var57 < var1148.hei) {
-                            var wid5: Int;
-                            wid5 = var1148.wid;
-                            var1170 = var1148.collisions[var1146 + var57 * var1148.wid] & 1 != 0;
-                        } else {
-                            var1170 = true;
-                        }
-                        if (var1170) {
-                            var wid6: Int;
-                            wid6 = var1148.wid;
-                            if (var1148.collisions[var1146 + var57 * var1148.wid] & 4 == 0) {
-                                if (var712) {
-                                    if (var713._level == null) {
-                                        var1184 = null;
-                                    } else {
-                                        var1184 = var713._level.map;
-                                    }
-                                    if (var1146 >= 0 && var1146 < var1184.wid && var57 >= 0 && var57 < var1184.hei) {
-                                        if (var1184.collisions[var1146 + var57 * var1184.wid] & 8 != 0) {
-                                            if (var1184.hasColl(var1146, var57 + 1)) {
-                                                var1239 = var1146 >= 0 && var1146 < var1184.wid && var57 - 1 >= 0 && var57 - 1 < var1184.hei && var1184.collisions[var1146 + (var57 - 1) * var1184.wid] & 512 != 0;
-                                            } else {
-                                                var1239 = true;
-                                            }
-                                        } else {
-                                            var1239 = false;
-                                        }
-                                    } else {
-                                        var1239 = false;
-                                    }
-                                } else {
-                                    var1239 = false;
-                                }
-                            } else {
-                                var1239 = true;
-                            }
-                        } else {
-                            var1239 = true;
-                        }
-                    } else {
+                    if (!(var1146 >= 0 && var1146 < var1148.wid && var57 >= 0 && var57 < var1148.hei) || (var1146 >= 0 && var1146 < var1148.wid && var57 >= 0 && var57 < var1148.hei ? var1148.collisions[var1146 + var57 * var1148.wid] & 1 != 0 : true) && var1148.collisions[var1146 + var57 * var1148.wid] & 4 == 0) {
                         if (var712) {
-                            if (var713._level == null) {
-                                var1184 = null;
-                            } else {
-                                var1184 = var713._level.map;
-                            }
-                            if (var1146 >= 0 && var1146 < var1184.wid && var57 >= 0 && var57 < var1184.hei) {
-                                if (var1184.collisions[var1146 + var57 * var1184.wid] & 8 != 0) {
-                                    if (var1184.hasColl(var1146, var57 + 1)) {
-                                        var1239 = var1146 >= 0 && var1146 < var1184.wid && var57 - 1 >= 0 && var57 - 1 < var1184.hei && var1184.collisions[var1146 + (var57 - 1) * var1184.wid] & 512 != 0;
-                                    } else {
-                                        var1239 = true;
-                                    }
-                                } else {
-                                    var1239 = false;
-                                }
-                            } else {
-                                var1239 = false;
-                            }
+                            var1184 = (var713._level == null ? null : var713._level.map);
+                            var rtIndex = var57 - 1;
+                            var1239 = var1146 >= 0 && var1146 < var1184.wid && var57 >= 0 && var57 < var1184.hei && (var1184.collisions[var1146 + var57 * var1184.wid] & 8 != 0 && (!(var1184.hasColl(var1146, var57 + 1)) || var1146 >= 0 && var1146 < var1184.wid && rtIndex >= 0 && rtIndex < var1184.hei && var1184.collisions[var1146 + (rtIndex) * var1184.wid] & 512 != 0));
                         } else {
                             var1239 = false;
                         }
+                    } else {
+                        var1239 = true;
                     }
                     var var1249: Bool;
                     if (!var1239) {
@@ -973,14 +771,12 @@ class Whip extends tool.Cooldown.Weapon {
                         var var1243: Int;
                         var1243 = cast(var32, Int);
                         var wid7: Int;
-                        wid7 = var1241.wid;
                         var var1246: Int;
                         var1246 = var1146 + var57 * var1241.wid;
                         if (var1246 >= var1241.fastSpots.length) {
                             var1249 = false;
                         } else {
                             var fastSpots3: Array<SpotFlags>;
-                            fastSpots3 = cast var1241.fastSpots;
                             var var1252: SpotFlags;
                             var1252 = var1241.fastSpots[var1246];
                             if (var1252 != null && (var1243 > 31 ? var1252.high : var1252.low) & 1 << var1243 != 0) { var1249 = true; } else { var1249 = false; }
@@ -1010,16 +806,16 @@ class Whip extends tool.Cooldown.Weapon {
         var var69: ((Int, Int) -> Bool) = (var712 ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
         var var1274: Int;
         var var1276: Int;
-        if (var69(var756, var769) && var69(var778, var791)) {
+        if (!(var69(var756, var769) && var69(var778, var791))) {
+            return false;
+        } else {
             var var1273: Int = var791 - var769;
             var1274 = var778 - var756;
             var1276 = (var1273 < 0 ? -var1273 : var1273);
-        } else {
-            return false;
         }
         var var1278: Int = (var1274 < 0 ? -var1274 : var1274);
         var var1279: Bool = var1276 > var1278;
-        if (var1276 > var1278) {
+        if (var1279) {
             var1266 = var769;
             var1267 = var756;
             var1268 = var791;
@@ -1042,8 +838,7 @@ class Whip extends tool.Cooldown.Weapon {
         var var1293: Int = (var1267 < var1269 ? 1 : -1);
         var var1294: Bool = true;
         if (var1279) {
-            var var1297: Int = var1268 + 1;
-            for (var1298 in var1266...var1297) {
+            for (var1298 in var1266...var1268 + 1) {
                 if (!var69(var1292, var1298)) {
                     var1294 = false;
                     break;
@@ -1057,8 +852,7 @@ class Whip extends tool.Cooldown.Weapon {
                 }
             }
         } else {
-            var var1307: Int = var1268 + 1;
-            for (var1308 in var1266...var1307) {
+            for (var1308 in var1266...var1268 + 1) {
                 if (!var69(var1308, var1292)) {
                     var1294 = false;
                     break;
@@ -1073,6 +867,10 @@ class Whip extends tool.Cooldown.Weapon {
             }
         }
         return var1294;
+            }
+            return true;
+        }
+        return false;
     }
 
     public override function fixedUpdate(): Void {

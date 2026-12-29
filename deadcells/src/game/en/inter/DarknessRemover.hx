@@ -338,26 +338,14 @@ class DarknessRemover extends en.Interactive {
         this.deferred.set_visible(this.active && !this.depleted);
         if (this.active && !this.depleted) {
             var deferred2: Pkg_light_DarknessRemover = this.deferred;
-            var var91: Float = super.get_headX() + Math.cos(pr.Game.ME.ftime * 0.02) * 3.0;
+            var moved862: Float = (super.get_headX() + Math.cos(pr.Game.ME.ftime * 0.02) * 3.0);
             deferred2.posChanged = true;
-            deferred2.x = var91;
+            deferred2.x = moved862;
             var deferred3: Pkg_light_DarknessRemover = this.deferred;
-            var var103: Float = super.get_headY() + Math.sin(pr.Game.ME.ftime * 0.011) * 3.0;
+            var moved1062: Float = (super.get_headY() + Math.sin(pr.Game.ME.ftime * 0.011) * 3.0);
             deferred3.posChanged = true;
-            deferred3.y = var103;
-            var viewport2: Viewport = this._level.viewport;
-            var deferredX: Float = this.deferred.x;
-            var deferredY: Float = this.deferred.y;
-            var lightRadius: Int = Std.int(this.getLightRadius());
-            var var16: Float = deferredX - viewport2.x;
-            var var22: Bool;
-            if (((viewport2.wid >> 1) + lightRadius : Float) >= (var16 < 0.0 ? -var16 : var16)) {
-                var var116: Float;
-                var116 = deferredY - viewport2.y;
-                var22 = (var116 < 0.0 ? -var116 : var116) <= ((viewport2.hei >> 1) + lightRadius : Float);
-            } else {
-                var22 = false;
-            }
+            deferred3.y = moved1062;
+            var var22: Bool = ({ var vp: Viewport = this._level.viewport; var sx: Float = this.deferred.x; var sy: Float = this.deferred.y; var rad: Int = Std.int(this.getLightRadius()); var dx: Float = sx - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + rad : Float) >= adx && ({ var dy: Float = sy - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + rad : Float); }); });
             if (var22 && !this.cd._hasSetF(442499072, 0.1 * this.cd.baseFps, false)) {
                 this._level.fx.darknessRemoverRadius(this.deferred.x, this.deferred.y, this.getLightRadius(), this.getParticuleColor());
             }
@@ -366,32 +354,19 @@ class DarknessRemover extends en.Interactive {
                 c.s.set_visible(true);
                 var cS2: HSprite;
                 cS2 = c.s;
-                var var165: pr.Game;
-                var165 = pr.Game.ME;
-                var ftime2: Float;
-                ftime2 = var165.ftime;
-                var var173: Float;
-                var173 = Math.cos(var165.ftime * 0.02 + i * 1.5);
+                var moved2175: Float = Math.cos(pr.Game.ME.ftime * 0.02 + i * 1.5) * 3.0;
                 cS2.posChanged = true;
-                cS2.x = var173 * 3.0;
+                cS2.x = moved2175;
                 var cS3: HSprite;
                 cS3 = c.s;
-                var var179: pr.Game;
-                var179 = pr.Game.ME;
-                var ftime3: Float;
-                ftime3 = var179.ftime;
-                var var187: Float;
-                var187 = Math.sin(var179.ftime * 0.011 + i * 1.5);
+                var moved2350: Float = Math.sin(pr.Game.ME.ftime * 0.011 + i * 1.5) * 3.0;
                 cS3.posChanged = true;
-                cS3.y = var187 * 3.0;
+                cS3.y = moved2350;
                 var cS4: HSprite;
                 cS4 = c.s;
-                var var194: Float;
-                var194 = super.get_tmod() * c.dr;
+                var spin: Float = super.get_tmod() * c.dr;
                 cS4.posChanged = true;
-                var rotation2: Float;
-                rotation2 = cS4.rotation;
-                cS4.rotation += var194;
+                cS4.rotation += spin;
                 var cS5: HSprite;
                 cS5 = c.s;
                 var var202: Float;
@@ -408,44 +383,38 @@ class DarknessRemover extends en.Interactive {
                     realX2 = frameData2.realX;
                     var realY2: Float;
                     realY2 = frameData2.realY;
-                    var realWid2: Float;
-                    realWid2 = frameData2.realWid;
-                    var realHei2: Float;
-                    realHei2 = frameData2.realHei;
+                    var realWid2: Float = frameData2.realWid;
+                    var realHei2: Float = frameData2.realHei;
                     var44 = new h2d.col.IPoint();
-                    if (!cS.pivot.isUndefined && !cS.pivot.usingFactor) {
+                    var owner3822 = cS.pivot;
+                    if (!owner3822.isUndefined && !owner3822.usingFactor) {
                         var44.x = -Std.int(cS.pivot.coordX + realX2);
                         var44.y = -Std.int(cS.pivot.coordY + realY2);
                     } else {
-                        if (!cS.pivot.isUndefined && cS.pivot.usingFactor) {
-                            var44.x = -Std.int(realWid2 * cS.pivot.centerFactorX + realX2);
+                        var owner4015 = cS.pivot;
+                        if (!owner4015.isUndefined && owner4015.usingFactor) {
+                                                        var44.x = -Std.int(realWid2 * cS.pivot.centerFactorX + realX2);
                             var44.y = -Std.int(realHei2 * cS.pivot.centerFactorY + realY2);
                         }
                     }
                 } else {
-                    var rawTileWidth: Float;
-                    rawTileWidth = cS.rawTile.width;
-                    var rawTileHeight: Float;
-                    rawTileHeight = cS.rawTile.height;
+                    var rawTileWidth: Float = cS.rawTile.width;
+                    var rawTileHeight: Float = cS.rawTile.height;
                     var44 = new h2d.col.IPoint();
-                    if (!cS.pivot.isUndefined && !cS.pivot.usingFactor) {
+                    var pv1 = cS.pivot;
+                    if (!pv1.isUndefined && !pv1.usingFactor) {
                         var44.x = -Std.int(cS.pivot.coordX);
                         var44.y = -Std.int(cS.pivot.coordY);
                     } else {
-                        if (!cS.pivot.isUndefined && cS.pivot.usingFactor) {
+                        var pv2 = cS.pivot;
+                        if (!pv2.isUndefined && pv2.usingFactor) {
                             var44.x = -Std.int(rawTileWidth * cS.pivot.centerFactorX);
                             var44.y = -Std.int(rawTileHeight * cS.pivot.centerFactorY);
                         }
                     }
                 }
-                var rawTile2: h2d.Tile;
-                rawTile2 = cS.rawTile;
                 cS.rawTile.dx = var44.x;
-                var rawTile3: h2d.Tile;
-                rawTile3 = cS.rawTile;
                 cS.rawTile.dy = var44.y;
-                var rawTile4: h2d.Tile;
-                rawTile4 = cS.rawTile;
                 var var279: Float;
                 var279 = var202 / (cS.rawTile.width - 40);
                 cS5.posChanged = true;
@@ -454,32 +423,7 @@ class DarknessRemover extends en.Interactive {
                 cS5.scaleY = var279;
                 i++;
             }
-            var viewport3: Viewport = this._level.viewport;
-            var var291: Float = (this.cx + this.xr) * 24.0 - viewport3.x;
-            var var318: Bool;
-            if (((viewport3.wid >> 1) + 100 : Float) >= (var291 < 0.0 ? -var291 : var291)) {
-                var var310: Float;
-                var310 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport3.y;
-                var318 = (var310 < 0.0 ? -var310 : var310) <= ((viewport3.hei >> 1) + 100 : Float);
-            } else {
-                var318 = false;
-            }
-            var var376: Bool;
-            if (var318 && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
-                var viewport4: Viewport;
-                viewport4 = this._level.viewport;
-                var var358: Float;
-                var358 = this.deferred.x - viewport4.x;
-                if (((viewport4.wid >> 1) + 100 : Float) >= (var358 < 0.0 ? -var358 : var358)) {
-                    var var368: Float;
-                    var368 = this.deferred.y - viewport4.y;
-                    var376 = (var368 < 0.0 ? -var368 : var368) <= ((viewport4.hei >> 1) + 100 : Float);
-                } else {
-                    var376 = false;
-                }
-            } else {
-                var376 = false;
-            }
+            var var376: Bool = ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = (this.cx + this.xr) * 24.0 - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); }) && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false) && ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = this.deferred.x - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = this.deferred.y - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); });
             if (var376) {
                 if (this.permanent) {
                     this._level.fx.darknessRemoverCore(this.deferred.x, this.deferred.y, r, this.getParticuleColor(), 1.0);
@@ -495,29 +439,11 @@ class DarknessRemover extends en.Interactive {
             }
         }
         if (!this.depleted && !this.active) {
-            var viewport5: Viewport = this._level.viewport;
-            var var465: Float = (this.cx + this.xr) * 24.0 - viewport5.x;
-            var var492: Bool;
-            if (((viewport5.wid >> 1) + 100 : Float) >= (var465 < 0.0 ? -var465 : var465)) {
-                var var484: Float;
-                var484 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport5.y;
-                var492 = (var484 < 0.0 ? -var484 : var484) <= ((viewport5.hei >> 1) + 100 : Float);
-            } else {
-                var492 = false;
-            }
+            var var492: Bool = ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = (this.cx + this.xr) * 24.0 - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); });
             if (var492 && !this.cd._hasSetF(444596224, 0.06 * this.cd.baseFps, false)) {
                 this._level.fx.darknessRemoverOff((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 45.0, 9.0, this.getParticuleColor());
             }
-            var viewport6: Viewport = this._level.viewport;
-            var var556: Float = (this.cx + this.xr) * 24.0 - viewport6.x;
-            var var585: Bool;
-            if (((viewport6.wid >> 1) + 250 : Float) >= (var556 < 0.0 ? -var556 : var556)) {
-                var var576: Float;
-                var576 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport6.y;
-                var585 = (var576 < 0.0 ? -var576 : var576) <= ((viewport6.hei >> 1) + 250 : Float);
-            } else {
-                var585 = false;
-            }
+            var var585: Bool = ({ var vp: Viewport = this._level.viewport; var dx: Float = (this.cx + this.xr) * 24.0 - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + 250 : Float) >= adx && ({ var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + 250 : Float); }); });
             if (var585 && !this.cd._hasSetF(446693376, 0.06 * this.cd.baseFps, false)) {
                 this._level.fx.darknessRemoverOffHelper((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 45.0, 240.0, 11611730);
             }
@@ -532,42 +458,21 @@ class DarknessRemover extends en.Interactive {
                 l.l.shader.intensity__ = var685 * l.globalAlpha;
                 l.intensity = var685;
             } else {
-                var var745: Float;
-                var var773: Float;
-                if (!this.permanent) {
-                    var var692: Float;
-                    var692 = this.cd._getRatio(132120576);
-                    if (en.inter.DarknessRemover.LOW_LIFE >= var692) {
-                        var var716: Float;
-                        var716 = this.baseLightInt * (0.85 + 0.15 * Math.cos(pr.Game.ME.ftime * 0.8)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2));
+                if (!this.permanent && this.cd._getRatio(132120576) <= en.inter.DarknessRemover.LOW_LIFE) {
+                    var var716: Float = this.baseLightInt * (0.85 + 0.15 * Math.cos(pr.Game.ME.ftime * 0.8)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2));
                         l.invalidateDebug = true;
                         l.l.shader.intensity__ = var716 * l.globalAlpha;
                         l.intensity = var716;
-                    } else {
-                        if (!this.permanent) {
-                            var745 = this.baseLightInt * (0.92 + 0.08 * Math.cos(pr.Game.ME.ftime * 0.2)) * (0.9 + 0.1 * Math.sin(pr.Game.ME.ftime * 0.2));
+                } else if (!this.permanent) {
+                    var var745: Float = this.baseLightInt * (0.92 + 0.08 * Math.cos(pr.Game.ME.ftime * 0.2)) * (0.9 + 0.1 * Math.sin(pr.Game.ME.ftime * 0.2));
                             l.invalidateDebug = true;
                             l.l.shader.intensity__ = var745 * l.globalAlpha;
                             l.intensity = var745;
-                        } else {
-                            var773 = this.baseLightInt * (0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.2)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.1));
+                } else {
+                    var var773: Float = this.baseLightInt * (0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.2)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.1));
                             l.invalidateDebug = true;
                             l.l.shader.intensity__ = var773 * l.globalAlpha;
                             l.intensity = var773;
-                        }
-                    }
-                } else {
-                    if (!this.permanent) {
-                        var745 = this.baseLightInt * (0.92 + 0.08 * Math.cos(pr.Game.ME.ftime * 0.2)) * (0.9 + 0.1 * Math.sin(pr.Game.ME.ftime * 0.2));
-                        l.invalidateDebug = true;
-                        l.l.shader.intensity__ = var745 * l.globalAlpha;
-                        l.intensity = var745;
-                    } else {
-                        var773 = this.baseLightInt * (0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.2)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.1));
-                        l.invalidateDebug = true;
-                        l.l.shader.intensity__ = var773 * l.globalAlpha;
-                        l.intensity = var773;
-                    }
                 }
             }
         }

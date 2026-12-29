@@ -1000,28 +1000,26 @@ class BiomeDisp extends LevelDisp {
         };
         for (cy in 0...this.lmap.hei) {
             for (cx in 0...this.lmap.wid) {
-                var var18: hxd.clipper.Rect;
-                var18 = getCurrentTileData(cx, cy);
-                currentTileBoundary = var18;
+                currentTileBoundary = getCurrentTileData(cx, cy);
                 hasDirt = dirtPresenceByPositionId.get(this.getPositionId(cx, cy, this.lmap.wid)) != null;
                 if (hasDirt) {
-                    if (var18 == null) {
+                    if (currentTileBoundary == null) {
                         pendingTileBoundaries.push(new hxd.clipper.Rect(cx, cy, cx, cy));
                     } else {
-                        if (var18.right < cx) {
-                            var18.right = cx;
+                        if (cx > currentTileBoundary.right) {
+                            currentTileBoundary.right = cx;
                         }
-                        if (var18.bottom < cy && cx == var18.right) {
-                            var18.bottom = cy;
+                        if (cy > currentTileBoundary.bottom && cx == currentTileBoundary.right) {
+                            currentTileBoundary.bottom = cy;
                         }
                     }
                 } else {
-                    if (var18 != null && var18.top != cy) {
-                        var18.bottom = cy;
-                        pendingTileBoundaries.remove(var18);
-                        var18.right += 1;
-                        this.dirtTileBoundaries.push(var18);
-                        if (var18.left < cx && var18.right >= cx) {
+                    if (currentTileBoundary != null && currentTileBoundary.top != cy) {
+                        currentTileBoundary.bottom = cy;
+                        pendingTileBoundaries.remove(currentTileBoundary);
+                        currentTileBoundary.right += 1;
+                        this.dirtTileBoundaries.push(currentTileBoundary);
+                        if (cx > currentTileBoundary.left && cx <= currentTileBoundary.right) {
                             pendingTileBoundaries.push(new hxd.clipper.Rect(currentTileBoundary.left, cy, cx - 1, cy));
                         }
                     }

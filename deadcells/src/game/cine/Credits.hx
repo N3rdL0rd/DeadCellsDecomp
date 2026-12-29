@@ -207,20 +207,6 @@ class Credits extends GameCinematic {
     public var kind: EndRunKind;
 
     public function new(kind: EndRunKind) {
-        var var31: String;
-        var delayer2: Delayer;
-        var var173: (Void -> Void);
-        var var174: Float;
-        var i: tool.InventItem;
-        var var180: String;
-        var var181: String;
-        var var182: haxe.PosInfos;
-        var iKind3: tool.InventItemKind;
-        var var37: Bool;
-        var delayer3: Delayer;
-        var var207: (Void -> Void);
-        var var208: Float;
-        var var286: (Void -> Void);
         var var327: CdInst;
         this.LAST_NAMES = ["Johnson", "Miller", "Ottinger", "Reeves", "Crow", "Fay", "Ray", "Hills", "Johan%", "Wester%", "Hassel%", "Steven%", "Burn%"];
         super();
@@ -239,27 +225,28 @@ class Credits extends GameCinematic {
             t += 2;
         }
         var customHeadItem1: String = "StaphyHead";
-        if ((pr.Game.ME.hero.inventory.hasItem("SpawnLilStaphy") || pr.Game.ME.hero.inventory.hasItem("LilStaphyStab")) && tool.HeadCheckHelper.unlockHead("StaphyHead")) {
+        if ((pr.Game.ME.hero.inventory.hasItem("SpawnLilStaphy") || pr.Game.ME.hero.inventory.hasItem("LilStaphyStab")) && tool.HeadCheckHelper.unlockHead(customHeadItem1)) {
             this.delayer.addS(null, function(): Void {
 
-        pr.Game.ME.log.head((customHeadItem1));
+        var input1721 = (customHeadItem1);
+        pr.Game.ME.log.head(input1721);
     
         }, t);
             t += 2;
         }
-        customHeadItem1 = "GlitchyHeadRed";
+        var customHeadItem2: String = "GlitchyHeadRed";
         var hero3: en.Hero = pr.Game.ME.hero;
-        if ((hero3.affects[32].length > 0 || hero3.hasWeaponEquipped("EvilSword") || hero3.hasWeaponEquippedInBackpack("EvilSword")) && tool.HeadCheckHelper.unlockHead(customHeadItem1)) {
+        if ((hero3.affects[32].length > 0 || hero3.hasWeaponEquipped("EvilSword") || hero3.hasWeaponEquippedInBackpack("EvilSword")) && tool.HeadCheckHelper.unlockHead(customHeadItem2)) {
             this.delayer.addS(null, function(): Void {
 
-        pr.Game.ME.log.head((customHeadItem1));
+        var input2153 = (customHeadItem2);
+        pr.Game.ME.log.head(input2153);
     
         }, t);
             t += 2;
         }
         for (l in pr.Game.ME.endGameLoots) {
             var v: Int;
-            var i1001: String;
             var ii: tool.InventItem;
             var hero2: en.Hero;
             switch ((l : LootType)) {
@@ -267,89 +254,66 @@ class Credits extends GameCinematic {
                     v = enumParam354;
                 case MoneyGem(enumParam355):
                     v = enumParam355;
-                case GenericCell, GenericCellBonus, LeechDrop:
-                case Blueprint(enumParam356):
-                    i1001 = enumParam356;
-                    ii = tool.InventItem.fromItem(enumParam356, null);
-                    hero2 = pr.Game.ME.hero;
-                    var31 = i1001;
-                    if (!hero2.pickBlueprint(i1001)) {
-                        continue;
-                    }
-                    var31 = "InstantBlueprint";
+                case GenericCell:
+                case GenericCellBonus:
+                case LeechDrop:
+                case Blueprint(i1001):
+                    var ii: tool.InventItem = tool.InventItem.fromItem(i1001, null);
+                    if (pr.Game.ME.hero.pickBlueprint(i1001)) {
                     if (!ii.hasTag("InstantBlueprint")) {
-                        var31 = "";
                         tool.log.LogUtils.logError("" + i1001 + " must have InstantBlueprint tag to be given at the end of the game!", cast { fileName: "src/cine/Credits.hx", lineNumber: 324, className: "cine.Credits", methodName: "new" });
                     } else {
-                        delayer2 = this.delayer;
-                        var31 = null;
-                        var173 = function(): Void {
-
-        var r: String = Cdb.getBlueprintRarity((i1001));
-        pr.Game.ME.log.blueprint((i1001), r, true, false);
-    
-        };
-                        var174 = t;
-                        delayer2.addS(null, var173, var174);
+                        this.delayer.addS(null, function(): Void {
+                            var rarity = Cdb.getBlueprintRarity(i1001);
+                            pr.Game.ME.log.blueprint(i1001, rarity, true, false);
+                        }, t);
                         t += 2;
                     }
-                case InvItem(enumParam357):
-                    i = enumParam357;
-                    if (!enumParam357.hasTag("InstantBlueprint")) {
-                        var31 = Std.string(enumParam357);
-                        var180 = "" + var31;
-                        var181 = var180 + " must have BlueprintOnPick tag to be given at the end of the game!";
-                        var182 = cast {};
-                        var182.fileName = "src/cine/Credits.hx";
-                        var182.lineNumber = 335;
-                        var182.className = "cine.Credits";
-                        var31 = "new";
-                        var182.methodName = "new";
-                        tool.log.LogUtils.logError(var181, var182);
+                    }
+                case InvItem(i):
+                    if (!i.hasTag("InstantBlueprint")) {
+                        tool.log.LogUtils.logError("" + Std.string(i) + " must have BlueprintOnPick tag to be given at the end of the game!", cast { fileName: "src/cine/Credits.hx", lineNumber: 335, className: "cine.Credits", methodName: "new" });
                     } else {
-                        if (enumParam357.hasAffix("BlueprintOnPick")) {
-                            iKind3 = i.kind;
-                            switch (iKind3) {
+                        var unlocked: Bool;
+                        if (i.hasAffix("BlueprintOnPick")) {
+                            var itemId: String;
+                            switch (i.kind) {
                                 case Weapon(enumParam360):
-                                    var31 = enumParam360;
+                                    itemId = enumParam360;
                                 case Active(enumParam361):
-                                    var31 = enumParam361;
+                                    itemId = enumParam361;
                                 case Talisman(enumParam362):
-                                    var31 = enumParam362;
+                                    itemId = enumParam362;
                                 case BagItem(enumParam363):
-                                    var31 = enumParam363;
+                                    itemId = enumParam363;
                                 case __D_Passive:
-                                    var31 = null;
+                                    itemId = null;
                                 case Consumable(enumParam364):
-                                    var31 = enumParam364;
+                                    itemId = enumParam364;
                                 case PreciousLoot(enumParam365):
-                                    var31 = enumParam365;
+                                    itemId = enumParam365;
                                 case Meta(enumParam366):
-                                    var31 = enumParam366;
+                                    itemId = enumParam366;
                                 case Perk(enumParam367):
-                                    var31 = enumParam367;
+                                    itemId = enumParam367;
                                 case Skin(enumParam368):
-                                    var31 = enumParam368;
+                                    itemId = enumParam368;
                                 case Head(enumParam369):
-                                    var31 = enumParam369;
+                                    itemId = enumParam369;
                                 case Aspect(enumParam370):
-                                    var31 = enumParam370;
+                                    itemId = enumParam370;
                                 case BossRushStatueUnlock(enumParam371):
-                                    var31 = enumParam371;
+                                    itemId = enumParam371;
                             }
-                            var37 = pr.Game.ME.user.itemMeta.unlockItem(var31);
+                            unlocked = pr.Game.ME.user.itemMeta.unlockItem(itemId);
                         } else {
-                            var37 = false;
+                            unlocked = false;
                         }
-                        if (!var37) {
-                            continue;
-                        }
-                        delayer3 = this.delayer;
-                        var207 = function() {
-        var var6: String = "";
-        var var8: String = "";
-        var iKind: tool.InventItemKind = i.kind;
-        switch (iKind) {
+                        if (unlocked) {
+                        this.delayer.addS(null, function() {
+        var var6: String;
+        var var8: String;
+        switch (i.kind) {
             case Weapon(enumParam41):
                 var6 = enumParam41;
             case Active(enumParam42):
@@ -378,8 +342,7 @@ class Credits extends GameCinematic {
                 var6 = enumParam52;
         }
         var r: String = Cdb.getBlueprintRarity(var6);
-        var iKind2: tool.InventItemKind = i.kind;
-        switch (iKind2) {
+        switch (i.kind) {
             case Weapon(enumParam53):
                 var8 = enumParam53;
             case Active(enumParam54):
@@ -408,10 +371,9 @@ class Credits extends GameCinematic {
                 var8 = enumParam64;
         }
         pr.Game.ME.log.blueprint(var8, r, true, false);
-    };
-                        var208 = t;
-                        delayer3.addS(null, var207, var208);
+    }, t);
                         t += 2;
+                        }
                     }
                 case Ammo(i1, sprId):
                 case HealDrop(prct):
@@ -426,16 +388,13 @@ class Credits extends GameCinematic {
         this.delayer.addS(null, this.giveAchievements, t);
         var userUserStats: UserStats = pr.Game.ME.user.userStats;
         userUserStats.set_runsCompleted(userUserStats.runsCompleted + 1);
-        var user2: User = pr.Game.ME.user;
-        user2.consecutiveCompletedRuns++;
+        pr.Game.ME.user.consecutiveCompletedRuns++;
         pr.Game.ME.user.deathCells = pr.Game.ME.hero.cells;
-        customHeadItem1 = "VortexAndSea";
-        var userConsecutiveCompletedRuns: Int = pr.Game.ME.user.consecutiveCompletedRuns;
-        var propsCount: Int = cast((cast Data.item.byId.get(customHeadItem1) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.count, Int);
-        if (userConsecutiveCompletedRuns >= propsCount && !pr.Game.ME.user.itemMeta.hasUnlockedItem(customHeadItem1)) {
-            this.delayer.addS(null, () -> pr.Game.ME.log.head(customHeadItem1), t);
+        var customHeadItem3: String = "VortexAndSea";
+        if (pr.Game.ME.user.consecutiveCompletedRuns >= (cast((cast Data.item.byId.get(customHeadItem3) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.count, Int)) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(customHeadItem3)) {
+            this.delayer.addS(null, () -> pr.Game.ME.log.head(customHeadItem3), t);
             t += 2;
-            pr.Game.ME.user.itemMeta.unlockItem(customHeadItem1);
+            pr.Game.ME.user.itemMeta.unlockItem(customHeadItem3);
         }
         if (pr.Game.ME.serverStats != null) {
             pr.Game.ME.updateServerStatsHistory();
@@ -453,24 +412,20 @@ class Credits extends GameCinematic {
         this.fg.set_visible(false);
         Main.ME.root.addChildAt(this.fg, Const.ROOT_DP_MAX);
         this.createSections();
-        var delayer4: Delayer = this.delayer;
-        var nextFadeSection2: (Void -> Bool) = this.nextFadeSection;
-        var286 = nextFadeSection2;
-        delayer4.addS(null, var286, Credits.FADE_TIME);
+        this.delayer.addS(null, this.nextFadeSection, Credits.FADE_TIME);
         this.onSkip = this.stop;
         this.onResize();
         var isBaseAvrilVersion: Bool = kind == EndRunKind.DookuKilled && Main.ME.options.get_musicKind() != "Avril";
         var musicName: String = (isBaseAvrilVersion ? "Purple_Credits" : "credits");
         var music: hxd.snd.Channel = Audio.ME.playMusic(tool.MusicManager.get(musicName, null), null);
         music.loop = isBaseAvrilVersion;
-        music.onEnd = () -> this.waitAndStop = true;
+        music.onEnd = function(): Void { this.waitAndStop = true; };
         this.roleDeck = new RandDeck(null);
         for (r in Credits.ROLES) {
             this.roleDeck.push(r);
         }
         this.roleDeck.shuffle();
-        var cd2: Cooldown = pr.Game.ME.cd;
-        cd2._setCd(583008256, 99999.0 * pr.Game.ME.cd.baseFps, false, null);
+        pr.Game.ME.cd._setCd(583008256, 99999.0 * pr.Game.ME.cd.baseFps, false, null);
         this.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {
 
         pr.Game.ME.user.endMainGame();

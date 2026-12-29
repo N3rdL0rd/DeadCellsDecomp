@@ -252,45 +252,33 @@ class Boot extends hxd.App {
     }
 
     public function slowMoTweenie(durationStart: Float, durationSlow: Float, durationEnd: Float, spd: Float, easeStart: TType, easeEnd: TType): Void {
-        var slowEndFct: (Void -> Void);
-        if (durationEnd > 0.0) {
-            slowEndFct = function() {
-                var ease: TType = (easeEnd == null ? TType.TEase : easeEnd);
-                var _tween: Tween = this.tw.create_(function() {
-                    return this.speed;
-                }, function(v) {
-                    this.speed = cast(v, Float);
-                }, null, 1.0, ease, durationEnd * 1000.0);
-                this.tSlowStop = _tween;
-            };
-        } else {
-            slowEndFct = function() {
-                this.speed = 1.0;
-            };
-        }
-        var startEndFct: (Void -> Void);
-        if (durationSlow > 0.0) {
-            startEndFct = function() {
-                this.delayer.addS(null, slowEndFct, durationSlow);
-            };
-        } else {
-            startEndFct = slowEndFct;
-        }
+        var self = this;
+        var slowEndFct: (Void -> Void) = (durationEnd > 0.0) ? function() {
+            var _tween: Tween = self.tw.create_(function(): Dynamic {
+                return self.speed;
+            }, function(v: Dynamic): Void {
+                self.speed = v;
+            }, null, 1.0, ((easeEnd == null ? TType.TEase : easeEnd)), durationEnd * 1000.0);
+            self.tSlowStop = _tween;
+        } : function() {
+            self.speed = 1.0;
+        };
+        var startEndFct: (Void -> Void) = (durationSlow > 0.0) ? function() {
+            self.delayer.addS(null, slowEndFct, durationSlow);
+        } : slowEndFct;
         if (durationStart > 0.0) {
-            var tw2: Tweenie = this.tw;
-            var tp: TType = (easeStart == null ? TType.TEase : easeStart);
-            var _tween: Tween = tw2.create_(function() {
-                return this.speed;
-            }, function(v) {
-                this.speed = cast(v, Float);
-            }, null, spd, tp, durationStart * 1000.0);
-            this.tSlowStop = _tween;
+            this.tSlowStop = this.tw.create_(function(): Dynamic {
+                return self.speed;
+            }, function(v: Dynamic): Void {
+                self.speed = v;
+            }, null, spd, ((easeStart == null ? TType.TEase : easeStart)), durationStart * 1000.0);
             this.tSlowStop.onEnd = startEndFct;
         } else {
             this.speed = spd;
             startEndFct();
         }
     }
+
 
     public function cancelSlowMo(): Void {
         this.speed = 1.0;

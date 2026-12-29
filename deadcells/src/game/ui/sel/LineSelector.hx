@@ -36,11 +36,8 @@ class LineSelector extends Process {
         this.curId = 0;
         this.canCancel = true;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
-        var var10: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var10[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
-        var10[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: () -> this.canCancel };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var10));
-        this.box = UIBox.drawBoxValidation(0.0, 0.0, 2, 6, false, null);
+        super.createControlLabel(cast ([{ acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t.get("Retour", null), cond: () -> this.canCancel }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+        this.box = UIBox.drawBoxValidation(0.0, 0.0, false);
         this.root.addChild(this.box);
         this.mask = new h2d.Mask(this.get_widBox(), this.get_heiBox(), this.root);
         this.wrapperSkin = new h2d.Object<Dynamic>(this.mask);
@@ -48,14 +45,15 @@ class LineSelector extends Process {
         this.createObjects();
         var var32: Null<Float> = 0.5;
         var var33: Null<Float> = 0.5;
+        var zzSmooth0: Null<Bool> = null;
+        var zzParent0: h2d.Object<Dynamic> = null;
         if (var33 == null) {
             var33 = 0.0;
         }
         if (var32 == null) {
             var32 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "arrowLight");
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var hSprite: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -64,7 +62,6 @@ class LineSelector extends Process {
         pivot2.centerFactorY = cast(var33, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -72,14 +69,15 @@ class LineSelector extends Process {
         this.root.addChild(this.leftArrow);
         var var109: Null<Float> = 0.5;
         var var41: Null<Float> = 0.5;
+        var zzSmooth1: Null<Bool> = null;
+        var zzParent1: h2d.Object<Dynamic> = null;
         if (var41 == null) {
             var41 = 0.0;
         }
         if (var109 == null) {
             var109 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight");
-        var zzParent1: h2d.Object<Dynamic> = null;
+        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite2);
         }
@@ -88,7 +86,6 @@ class LineSelector extends Process {
         pivot3.centerFactorY = cast(var41, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite2.smooth = zzSmooth1;
         }
@@ -128,9 +125,9 @@ class LineSelector extends Process {
         this.currentText.alpha = 0.0;
         this.nameText.alpha = 0.0;
         this.wrapperSkin.alpha = 0.0;
-        var i: Array<Float> = [0.0];
+        var i: Float = 0.0;
         var tw5: Tweenie = this.tw;
-        _tween = tw5.create_(function(): Dynamic { return i[0]; }, function(_setV: Dynamic): Void { i[0] = cast(_setV, Float); }, null, 1.0, null, 300.0);
+        _tween = tw5.create_(function(): Dynamic { return i; }, function(_setV: Dynamic): Void { i = cast(_setV, Float); }, null, 1.0, null, 300.0);
         var t: Tween = _tween;
         var box6: UIBox = this.box;
         box6.posChanged = true;
@@ -139,17 +136,17 @@ class LineSelector extends Process {
         box6.scaleY = 0.0;
         _tween.update(() -> {
         var box2: UIBox = this.box;
-        var var23: Float = i[0] * this.get_pixelScale();
+        var var23: Float = i * this.get_pixelScale();
         box2.posChanged = true;
         box2.scaleX = var23;
         box2.posChanged = true;
         box2.scaleY = var23;
         var box5: UIBox = this.box;
         var box3: UIBox = this.box;
-        var var46: Float = -(box3.wid + Std.int(box3.padH * box3.get_pixelScale()) * 2 >> 1) * i[0];
+        var var46: Float = -(box3.wid + Std.int(box3.padH * box3.get_pixelScale()) * 2 >> 1) * i;
         var box4: UIBox = this.box;
         var var59: Float = -(box4.hei + Std.int(box4.padV * box4.get_pixelScale()) * 2 >> 1);
-        var var19: Float = i[0];
+        var var19: Float = i;
         box5.posChanged = true;
         box5.x = var46;
         box5.posChanged = true;

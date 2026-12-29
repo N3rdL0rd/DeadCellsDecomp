@@ -411,19 +411,34 @@ class MiniMap extends Process {
     }
 
     public function setSize(w: Int, h: Int, s: Float): Void {
+        inline function setPos(o: HSprite, x: Float, y: Float): Void {
+            o.posChanged = true;
+            o.x = x;
+            o.posChanged = true;
+            o.y = y;
+        }
+        inline function setY(o: h2d.Layers, v: Float): Void {
+            o.posChanged = true;
+            o.y = v;
+        }
+        inline function setScaleX(o: HSprite, v: Float): Void {
+            o.posChanged = true;
+            o.scaleX = v;
+        }
+        inline function setScaleY(o: HSprite, v: Float): Void {
+            o.posChanged = true;
+            o.scaleY = v;
+        }
         if (this.root == null) {
             return;
         }
         this.innerWid = w;
         this.innerHei = h;
         this.baseScale = s;
-        var worldMapMask2: h2d.Mask = this.worldMapMask;
-        var mask2: MapMask = this.mask;
-        var var7: Int = this.innerWid;
-        mask2.width = var7;
-        worldMapMask2.width = var7;
+        this.worldMapMask.width = this.mask.width = this.innerWid;
+        {
         var line2: HSprite = this.line;
-        var var14: Int = this.innerWid - Std.int(this.get_pixelScale() * 6.0);
+        var lineWid: Int = this.innerWid - Std.int(this.get_pixelScale() * 6.0);
         var line3: HSprite = this.line;
         var var26: h2d.col.IPoint;
         if (!line3.destroyed && line3.lib != null && line3.groupName != null && line3.frameData != null) {
@@ -435,11 +450,15 @@ class MiniMap extends Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var26 = new h2d.col.IPoint();
-            if (!line3.pivot.isUndefined && !line3.pivot.usingFactor) {
+            
+            if (line3.pivot.isUsingCoord()) {
+                
                 var26.x = -Std.int(line3.pivot.coordX + realX2);
                 var26.y = -Std.int(line3.pivot.coordY + realY2);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
+                
+                if (line3.pivot.isUsingFactor()) {
+                    
                     var26.x = -Std.int(realWid2 * line3.pivot.centerFactorX + realX2);
                     var26.y = -Std.int(realHei2 * line3.pivot.centerFactorY + realY2);
                 }
@@ -448,11 +467,12 @@ class MiniMap extends Process {
             var rawTileWidth: Float = line3.rawTile.width;
             var rawTileHeight: Float = line3.rawTile.height;
             var26 = new h2d.col.IPoint();
-            if (!line3.pivot.isUndefined && !line3.pivot.usingFactor) {
+            
+            if (line3.pivot.isUsingCoord()) {
                 var26.x = -Std.int(line3.pivot.coordX);
                 var26.y = -Std.int(line3.pivot.coordY);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
+                if (line3.pivot.isUsingFactor()) {
                     var26.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
                     var26.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
                 }
@@ -461,19 +481,16 @@ class MiniMap extends Process {
         line3.rawTile.dx = var26.x;
         line3.rawTile.dy = var26.y;
         line2.posChanged = true;
-        line2.scaleX = var14 / line3.rawTile.width;
+        line2.scaleX = lineWid / line3.rawTile.width;
         var line4: HSprite = this.line;
         var pixelScale: Float = this.get_pixelScale();
         line4.posChanged = true;
         line4.scaleY = pixelScale;
+        }
         if (this.isFullscreen) {
             this.fTitle.reflow();
             var line5: HSprite = this.line;
-            var7 = Std.int(this.fTitle.get_outerHeight());
-            line5.posChanged = true;
-            line5.x = 3.0;
-            line5.posChanged = true;
-            line5.y = var7;
+            setPos(line5, 3.0, Std.int(this.fTitle.get_outerHeight()));
             var worldMapMask3: h2d.Mask = this.worldMapMask;
             var mask3: MapMask = this.mask;
             var var136: Float = this.line.y + Std.int(this.get_pixelScale() * 3.0);
@@ -481,14 +498,9 @@ class MiniMap extends Process {
             worldMapMask3.posChanged = true;
             mask3.y = var136;
             worldMapMask3.y = var136;
-            var7 = Std.int(this.innerHei - this.mask.y);
-            var worldMapMask4: h2d.Mask = this.worldMapMask;
-            this.mask.height = var7;
-            worldMapMask4.height = var7;
+            this.worldMapMask.height = this.mask.height = Std.int(this.innerHei - this.mask.y);
             var worldMap2: h2d.Layers = this.worldMap;
-            var14 = Std.int(this.worldMapMask.height * 0.5);
-            worldMap2.posChanged = true;
-            worldMap2.y = var14;
+            setY(worldMap2, Std.int(this.worldMapMask.height * 0.5));
             this.worldMapVpX = this.worldMapStruct.getObjectVpX(this.worldMapStruct.getSelectedLevelObject(), 0.0, this.worldMapMask.width);
             this.worldMapVpY = this.worldMapStruct.getObjectVpY(this.worldMapStruct.getSelectedLevelObject(), 0.0, this.worldMapMask.height);
             this.clampWorldMapVp();
@@ -527,8 +539,10 @@ class MiniMap extends Process {
         if (this.isFullscreen) {
             this.bgBorders = UIBox.drawBoxValidation(this.innerWid, this.innerHei, MiniMap.INNER_PADDING * 2, MiniMap.INNER_PADDING * 2, false, true);
             this.bgBorders.alpha = this.level.map.biome.uiProps.alphaBlue;
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+            var zzSmooth3: Null<Bool> = null;
             var zzParent3: h2d.Object<Dynamic> = null;
+            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
+            
             if (zzParent3 != null) {
                 zzParent3.addChild(hSprite);
             }
@@ -537,7 +551,6 @@ class MiniMap extends Process {
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            var zzSmooth3: Null<Bool> = null;
             if (zzSmooth3 != null) {
                 hSprite.smooth = zzSmooth3;
             }
@@ -554,16 +567,10 @@ class MiniMap extends Process {
             blackBGColor.w = (var218 >>> 24) / 255.0;
             var blackBG3: HSprite = this.blackBG;
             var bgBorders3: UIBox = this.bgBorders;
-            var var252: Int = bgBorders3.wid + Std.int(bgBorders3.padH * bgBorders3.get_pixelScale()) * 2;
-            var var258: Int = Std.int(this.get_pixelScale() * 2.0) * 2;
-            blackBG3.posChanged = true;
-            blackBG3.scaleX = var252 - var258;
+            setScaleX(blackBG3, bgBorders3.wid + Std.int(bgBorders3.padH * bgBorders3.get_pixelScale()) * 2 - Std.int(this.get_pixelScale() * 2.0) * 2);
             var blackBG4: HSprite = this.blackBG;
             var bgBorders4: UIBox = this.bgBorders;
-            var var273: Int = bgBorders4.hei + Std.int(bgBorders4.padV * bgBorders4.get_pixelScale()) * 2;
-            var var280: Int = Std.int(this.get_pixelScale() * 2.0) * 2;
-            blackBG4.posChanged = true;
-            blackBG4.scaleY = var273 - var280;
+            setScaleY(blackBG4, bgBorders4.hei + Std.int(bgBorders4.padV * bgBorders4.get_pixelScale()) * 2 - Std.int(this.get_pixelScale() * 2.0) * 2);
             var blackBG5: HSprite = this.blackBG;
             var var293: Float = this.bgBorders.x + Std.int(this.get_pixelScale() * 2.0);
             var var302: Float = this.bgBorders.y + Std.int(this.get_pixelScale() * 2.0);
@@ -575,9 +582,10 @@ class MiniMap extends Process {
             this.root.addChildAt(this.blackBG, 0);
         } else {
             this.bgBorders = UIBox.drawBoxHud(this.get_outerWid(), this.get_outerHei(), 0, 0, true);
-            var v02: Null<Float> = (cast Data.gui.byId.get("hud_minimapOpacity") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var layoutKey: String = "hud_minimapOpacity";
+            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "hud_minimapOpacity";
+                throw "Castle - GUI : there is no float value for " + layoutKey;
             }
             this.bgBorders.alpha = cast(v02, Float);
             this.bgHighlight = UIBox.drawBoxMain(this.get_outerWid(), this.get_outerHei(), 0, 0, 4480715, true);

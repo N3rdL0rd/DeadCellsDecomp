@@ -29,23 +29,14 @@ class EndCollectorPostSmashKS extends GameCinematic {
         pr.Game.ME.root.addChildAt(this.endMask, 999);
         var hero3: en.Hero = this.hero;
         var var10: Room;
-        if (hero3._level == null) {
-            var10 = null;
-        } else {
-            var var13: LevelMap = (hero3._level == null ? null : hero3._level.map);
-            var10 = var13.getRoomAt(hero3.cx, hero3.cy);
-        }
-        var x2: Int = var10.x;
+        var10 = (hero3._level == null ? null : ((hero3._level == null ? null : hero3._level.map)).getRoomAt(hero3.cx, hero3.cy));
+        var var10x: Int = var10.x;
         var hero2: en.Hero = this.hero;
         var var45: Room;
-        if (hero2._level == null) {
-            var45 = null;
-        } else {
-            var var47: LevelMap = (hero2._level == null ? null : hero2._level.map);
-            var45 = var47.getRoomAt(hero2.cx, hero2.cy);
-        }
-        this.roomCenterX = (x2 + var45.x + var45.wid) * 0.5 * 24.0;
-        this.exitDir = ((this.hero.cx + this.hero.xr) * 24.0 >= this.roomCenterX ? -1 : 1);
+        var45 = (hero2._level == null ? null : ((hero2._level == null ? null : hero2._level.map)).getRoomAt(hero2.cx, hero2.cy));
+        this.roomCenterX = (var10x + (var45.x + var45.wid)) * 0.5 * 24.0;
+        var hero4: en.Hero = this.hero;
+        this.exitDir = ((hero4.cx + hero4.xr) * 24.0 >= this.roomCenterX ? -1 : 1);
         this.collectorCorpse = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 36999) : Array<en.CollectorCorpse>)[0];
         Audio.ME.overrideMusic(tool.MusicManager.get("obesvatory_end_loop", null), null, null);
         super.showGameTime();
@@ -53,14 +44,8 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
 
-        var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(_setV: Dynamic): Void { curLevelViewport.set_zoom(cast(_setV, Float)); }, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -140,36 +125,33 @@ class EndCollectorPostSmashKS extends GameCinematic {
         var pf: Platform;
         var arg0Hero: en.Hero = this.hero;
         var arg0Hero2: en.Hero = this.hero;
-        var var20: Float = arg0Hero2.cx + arg0Hero2.xr;
+        var var20: Float = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
         var arg0Hero3: en.Hero = this.hero;
-        var arg0ExitDir: Int = this.exitDir;
+        var dirToExit: Int = this.exitDir;
         if (arg0Hero3.get_pf() == null) {
             var24 = 0.0;
         } else {
             var var26: Float = arg0Hero3.cx + arg0Hero3.xr;
-            if (arg0ExitDir == -1) {
+            if (dirToExit == -1) {
                 var28 = arg0Hero3.get_pf().left;
             } else {
                 pf = arg0Hero3.get_pf();
                 var28 = pf.left + pf.wid - 1 + 1;
             }
-            var var14: Float = var28;
-            var var35: Float = var26 - var14;
-            var14 = (var26 - var14 < 0.0 ? -var35 : var35);
-            var24 = var14;
+            var var35: Float = var26 - var28;
+            var24 = var35 < 0.0 ? -var35 : var35;
         }
-        this.walkUntil(arg0Hero, var20 * 24.0 + (var24 - 1.0) * this.exitDir * 24.0, null, 0.1, true, cast 99999, null);
+        this.walkUntil(arg0Hero, var20 + (var24 - 1.0) * this.exitDir * 24.0, null, 0.1, true, cast 99999, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
 
         
-        var arg0Tw: Tweenie = (this).tw;
         
         
         
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return (this).endMask.alpha; }, function(_setV: Dynamic): Void { (this).endMask.alpha = cast(_setV, Float); }, null, 1.0, null, cast 2000);
+        var _tween: Tween = ((this).tw).create_(function(): Dynamic { return (this).endMask.alpha; }, function(_setV: Dynamic): Void { (this).endMask.alpha = cast(_setV, Float); }, null, 1.0, null, cast 2000);
     
         }, 500, null);
     }, 0, null);
@@ -199,8 +181,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
                 break;
             }
         }
-        var lt: cine.LevelTransition = cine.LevelTransition.gotoNoLoading("Throne");
-        lt.onLoad = function() {
+        cine.LevelTransition.gotoNoLoading("Throne").onLoad = function() {
         var arg0EndMask: h2d.Graphics = this.endMask;
         if (arg0EndMask != null && arg0EndMask.parent != null) {
             arg0EndMask.parent.removeChild(arg0EndMask);

@@ -37,18 +37,35 @@ class UpdatePopUp extends Process {
     public var closing: Bool;
 
     public function new(from: Process, validSfx: hxd.res.Sound) {
+        inline function setBoxY(o: FlowBox, v: Float): Void {
+            o.posChanged = true;
+            o.y = v;
+        }
+        inline function setSprY(o: HSprite, v: Float): Void {
+            o.posChanged = true;
+            o.y = v;
+        }
+        inline function boxHeight(b: UIBox): Int {
+            return b.hei + Std.int(b.padV * b.get_pixelScale()) * 2;
+        }
+        inline function setPos(o: h2d.Flow, x: Float, y: Float): Void {
+            o.posChanged = true;
+            o.x = x;
+            o.posChanged = true;
+            o.y = y;
+        }
         this.closing = false;
         super(Main.ME);
         this.from = from;
-        var var7: hxd.res.Sound = (validSfx == null ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound) : validSfx);
-        this.validSfx = var7;
+        this.validSfx = ((validSfx == null ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound) : validSfx));
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("updatePopUp", true);
         if (from != null) {
             from.blur();
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth0: Null<Bool> = null;
         var zzParent0: h2d.Object<Dynamic> = null;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -57,7 +74,6 @@ class UpdatePopUp extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -82,8 +98,9 @@ class UpdatePopUp extends Process {
         this.title = Assets.makeText(GetText.inlineL113(Lang.t, "UPDATE_POPUP_TITLE", null), 16777215, true, this.fb);
         this.title.set_textAlign(h2d.Align.MultilineCenter);
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
-        var fb2: FlowBox = this.fb;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth1: Null<Bool> = null;
+        var fb2: h2d.Object<Dynamic> = this.fb;
+        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fb2 != null) {
             fb2.addChild(hSprite2);
         }
@@ -92,19 +109,21 @@ class UpdatePopUp extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite2.smooth = zzSmooth1;
         }
         this.line = hSprite2;
         this.line.alpha = 0.2;
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
-        this.bmp = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile("updateBanner"), this.fb);
+        var titleLib: SpriteLib = Assets.lib.get("atlas/titleScreen.atlas");
+        var bmpParent: FlowBox = this.fb;
+        this.bmp = new h2d.Bitmap(titleLib.getTile("updateBanner", 0, 0.0, 0.0), bmpParent);
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
         this.text = Assets.makeText(GetText.inlineL113(Lang.t, "UPDATE_POPUP_DESC", null), 13421772, false, this.fb);
         this.text.set_textAlign(h2d.Align.MultilineCenter);
         this.fControl = new h2d.Flow(null);
-        this.clYes = new ControlLabel([14], "", null, null, null, null);
+        var noLabel: String = "";
+        this.clYes = new ControlLabel([14], noLabel, null, null, null, null);
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
         this.clYes.interactive.onClick = function(e: hxd.Event) {
@@ -117,19 +136,13 @@ class UpdatePopUp extends Process {
         this.fControl.onBeforeReflow = () -> this.clYes.reflow();
         this.fControl.onAfterReflow = function() {
         var arg0FControl: h2d.Flow = this.fControl;
-        var var7: Float = this.fb.get_outerWidth() - this.fControl.get_outerWidth() >> 1;
-        var fbBox: UIBox = this.fb.box;
-        var var27: Int = fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2 - this.fControl.get_outerHeight();
-        var pivot2: Int = Std.int(this.get_pixelScale() * 4.0);
-        arg0FControl.posChanged = true;
-        arg0FControl.x = var7;
-        arg0FControl.posChanged = true;
-        arg0FControl.y = var27 - pivot2;
+        setPos(arg0FControl, (this.fb.get_outerWidth() - this.fControl.get_outerWidth() >> 1), (boxHeight(this.fb.box) - this.fControl.get_outerHeight()) - (Std.int(this.get_pixelScale() * 4.0)));
     };
         this.fb.addChild(this.fControl);
         this.fb.getProperties(this.fControl).set_isAbsolute(true);
-        var hSprite3: HSprite = new HSprite(Assets.ui, "leftCorner");
+        var zzSmooth3: Null<Bool> = null;
         var zzParent1: h2d.Object<Dynamic> = null;
+        var hSprite3: HSprite = new HSprite(Assets.ui, "leftCorner", 0);
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite3);
         }
@@ -138,14 +151,14 @@ class UpdatePopUp extends Process {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
-        if (zzSmooth2 != null) {
-            hSprite3.smooth = zzSmooth2;
+        if (zzSmooth3 != null) {
+            hSprite3.smooth = zzSmooth3;
         }
         this.leftCorner = hSprite3;
         this.root.addChildAt(this.leftCorner, 2);
-        var hSprite4: HSprite = new HSprite(Assets.ui, "rightCorner");
+        var zzSmooth4: Null<Bool> = null;
         var zzParent2: h2d.Object<Dynamic> = null;
+        var hSprite4: HSprite = new HSprite(Assets.ui, "rightCorner", 0);
         if (zzParent2 != null) {
             zzParent2.addChild(hSprite4);
         }
@@ -154,14 +167,13 @@ class UpdatePopUp extends Process {
         pivot5.centerFactorY = 0.0;
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        var zzSmooth3: Null<Bool> = null;
         if (zzSmooth3 != null) {
             hSprite4.smooth = zzSmooth3;
         }
         this.rightCornerTop = hSprite4;
         this.root.addChildAt(this.rightCornerTop, 2);
-        var hSprite5: HSprite = new HSprite(Assets.ui, "rightCorner_bot");
         var zzParent3: h2d.Object<Dynamic> = null;
+        var hSprite5: HSprite = new HSprite(Assets.ui, "rightCorner_bot", 0);
         if (zzParent3 != null) {
             zzParent3.addChild(hSprite5);
         }
@@ -170,7 +182,6 @@ class UpdatePopUp extends Process {
         pivot6.centerFactorY = 0.0;
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        var zzSmooth4: Null<Bool> = null;
         if (zzSmooth4 != null) {
             hSprite5.smooth = zzSmooth4;
         }
@@ -179,85 +190,55 @@ class UpdatePopUp extends Process {
         this.rightMidSprites = ([] : Array<HSprite>);
         this.onResize();
         var fb3: FlowBox = this.fb;
-        var y2: Float = fb3.y;
-        var var239: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb3.posChanged = true;
-        fb3.y = y2 + var239;
-        var tw2: Tweenie = this.tw;
+        setBoxY(fb3, fb3.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
         
         
         
         
 
-        var fbY: Float = this.fb.y;
-        var var249: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    }, null, fbY - var249, 200.0);
+    }, null, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         var leftCorner2: HSprite = this.leftCorner;
-        var y3: Float = leftCorner2.y;
-        var var262: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        leftCorner2.posChanged = true;
-        leftCorner2.y = y3 + var262;
-        var tw3: Tweenie = this.tw;
+        setSprY(leftCorner2, leftCorner2.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
         
         
         
         
 
-        var leftCornerY: Float = this.leftCorner.y;
-        var var279: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.leftCorner.y; }, function(_setV: Dynamic) {
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.leftCorner.y; }, function(_setV: Dynamic) {
         var arg0LeftCorner: HSprite = this.leftCorner;
         arg0LeftCorner.posChanged = true;
         arg0LeftCorner.y = cast(_setV, Float);
-    }, null, leftCornerY - var279, 200.0);
+    }, null, this.leftCorner.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         var rightCornerTop2: HSprite = this.rightCornerTop;
-        var y4: Float = rightCornerTop2.y;
-        var var293: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        rightCornerTop2.posChanged = true;
-        rightCornerTop2.y = y4 + var293;
-        var tw4: Tweenie = this.tw;
+        setSprY(rightCornerTop2, rightCornerTop2.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
         
         
         
         
 
-        var rightCornerTopY: Float = this.rightCornerTop.y;
-        var var310: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.rightCornerTop.y; }, function(_setV: Dynamic) {
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.rightCornerTop.y; }, function(_setV: Dynamic) {
         var arg0RightCornerTop: HSprite = this.rightCornerTop;
         arg0RightCornerTop.posChanged = true;
         arg0RightCornerTop.y = cast(_setV, Float);
-    }, null, rightCornerTopY - var310, 200.0);
+    }, null, this.rightCornerTop.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         var rightCornerBot2: HSprite = this.rightCornerBot;
-        var y5: Float = rightCornerBot2.y;
-        var var324: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        rightCornerBot2.posChanged = true;
-        rightCornerBot2.y = y5 + var324;
-        var tw5: Tweenie = this.tw;
+        setSprY(rightCornerBot2, rightCornerBot2.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
         
         
         
         
 
-        var rightCornerBotY: Float = this.rightCornerBot.y;
-        var var341: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.rightCornerBot.y; }, function(_setV: Dynamic) {
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.rightCornerBot.y; }, function(_setV: Dynamic) {
         var arg0RightCornerBot: HSprite = this.rightCornerBot;
         arg0RightCornerBot.posChanged = true;
         arg0RightCornerBot.y = cast(_setV, Float);
-    }, null, rightCornerBotY - var341, 200.0);
+    }, null, this.rightCornerBot.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         for (spr in this.rightMidSprites) {
-            var sprY: Float;
-            sprY = spr.y;
-            var var359: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            spr.posChanged = true;
-            spr.y = sprY + var359;
-            var tw6: Tweenie;
-            tw6 = this.tw;
+            setSprY(spr, spr.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
             
 
             
@@ -265,13 +246,10 @@ class UpdatePopUp extends Process {
 
             
 
-            var sprY2: Float;
-            sprY2 = spr.y;
-            var var375: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return spr.y; }, function(_setV: Dynamic) {
+            _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.y; }, function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.y = cast(_setV, Float);
-    }, null, sprY2 - var375, 200.0);
+    }, null, spr.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         }
     }
 
@@ -625,12 +603,10 @@ class UpdatePopUp extends Process {
             }
         }
         this.rightMidSprites = ([] : Array<HSprite>);
-        var var73: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var scale: Float = 2.0 * (var73 / 1920.0);
+        var scale: Float = 2.0 * (((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) / 1920.0);
         var tolerance: Int = Std.int(this.get_pixelScale() * 5.0);
         var rightCornerTop2: HSprite = this.rightCornerTop;
         var var27: h2d.col.IPoint;
-        var height: Float;
         if (!rightCornerTop2.destroyed && rightCornerTop2.lib != null && rightCornerTop2.groupName != null && rightCornerTop2.frameData != null) {
             var frameData2: FrameData = rightCornerTop2.frameData;
             rightCornerTop2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -640,11 +616,13 @@ class UpdatePopUp extends Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var27 = new h2d.col.IPoint();
-            if (!rightCornerTop2.pivot.isUndefined && !rightCornerTop2.pivot.usingFactor) {
+            var checkedPivot = rightCornerTop2.pivot;
+            if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                 var27.x = -Std.int(rightCornerTop2.pivot.coordX + realX2);
                 var27.y = -Std.int(rightCornerTop2.pivot.coordY + realY2);
             } else {
-                if (!rightCornerTop2.pivot.isUndefined && rightCornerTop2.pivot.usingFactor) {
+                var checkedPivot2 = rightCornerTop2.pivot;
+                if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                     var27.x = -Std.int(realWid2 * rightCornerTop2.pivot.centerFactorX + realX2);
                     var27.y = -Std.int(realHei2 * rightCornerTop2.pivot.centerFactorY + realY2);
                 }
@@ -653,11 +631,13 @@ class UpdatePopUp extends Process {
             var rawTileWidth: Float = rightCornerTop2.rawTile.width;
             var rawTileHeight: Float = rightCornerTop2.rawTile.height;
             var27 = new h2d.col.IPoint();
-            if (!rightCornerTop2.pivot.isUndefined && !rightCornerTop2.pivot.usingFactor) {
+            var checkedPivot3 = rightCornerTop2.pivot;
+            if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                 var27.x = -Std.int(rightCornerTop2.pivot.coordX);
                 var27.y = -Std.int(rightCornerTop2.pivot.coordY);
             } else {
-                if (!rightCornerTop2.pivot.isUndefined && rightCornerTop2.pivot.usingFactor) {
+                var checkedPivot4 = rightCornerTop2.pivot;
+                if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                     var27.x = -Std.int(rawTileWidth * rightCornerTop2.pivot.centerFactorX);
                     var27.y = -Std.int(rawTileHeight * rightCornerTop2.pivot.centerFactorY);
                 }
@@ -677,11 +657,13 @@ class UpdatePopUp extends Process {
             var realWid3: Float = frameData3.realWid;
             var realHei4: Float = frameData3.realHei;
             var167 = new h2d.col.IPoint();
-            if (!rightCornerTop3.pivot.isUndefined && !rightCornerTop3.pivot.usingFactor) {
+            var checkedPivot5 = rightCornerTop3.pivot;
+            if (!checkedPivot5.isUndefined && !checkedPivot5.usingFactor) {
                 var167.x = -Std.int(rightCornerTop3.pivot.coordX + realX3);
                 var167.y = -Std.int(rightCornerTop3.pivot.coordY + realY3);
             } else {
-                if (!rightCornerTop3.pivot.isUndefined && rightCornerTop3.pivot.usingFactor) {
+                var checkedPivot6 = rightCornerTop3.pivot;
+                if (!checkedPivot6.isUndefined && checkedPivot6.usingFactor) {
                     var167.x = -Std.int(realWid3 * rightCornerTop3.pivot.centerFactorX + realX3);
                     var167.y = -Std.int(realHei4 * rightCornerTop3.pivot.centerFactorY + realY3);
                 }
@@ -690,11 +672,13 @@ class UpdatePopUp extends Process {
             var rawTileWidth2: Float = rightCornerTop3.rawTile.width;
             var rawTileHeight2: Float = rightCornerTop3.rawTile.height;
             var167 = new h2d.col.IPoint();
-            if (!rightCornerTop3.pivot.isUndefined && !rightCornerTop3.pivot.usingFactor) {
+            var checkedPivot7 = rightCornerTop3.pivot;
+            if (!checkedPivot7.isUndefined && !checkedPivot7.usingFactor) {
                 var167.x = -Std.int(rightCornerTop3.pivot.coordX);
                 var167.y = -Std.int(rightCornerTop3.pivot.coordY);
             } else {
-                if (!rightCornerTop3.pivot.isUndefined && rightCornerTop3.pivot.usingFactor) {
+                var checkedPivot8 = rightCornerTop3.pivot;
+                if (!checkedPivot8.isUndefined && checkedPivot8.usingFactor) {
                     var167.x = -Std.int(rawTileWidth2 * rightCornerTop3.pivot.centerFactorX);
                     var167.y = -Std.int(rawTileHeight2 * rightCornerTop3.pivot.centerFactorY);
                 }
@@ -714,11 +698,13 @@ class UpdatePopUp extends Process {
             var realWid4: Float = frameData4.realWid;
             var realHei5: Float = frameData4.realHei;
             var255 = new h2d.col.IPoint();
-            if (!rightCornerBot2.pivot.isUndefined && !rightCornerBot2.pivot.usingFactor) {
+            var checkedPivot9 = rightCornerBot2.pivot;
+            if (!checkedPivot9.isUndefined && !checkedPivot9.usingFactor) {
                 var255.x = -Std.int(rightCornerBot2.pivot.coordX + realX4);
                 var255.y = -Std.int(rightCornerBot2.pivot.coordY + realY4);
             } else {
-                if (!rightCornerBot2.pivot.isUndefined && rightCornerBot2.pivot.usingFactor) {
+                var checkedPivot10 = rightCornerBot2.pivot;
+                if (!checkedPivot10.isUndefined && checkedPivot10.usingFactor) {
                     var255.x = -Std.int(realWid4 * rightCornerBot2.pivot.centerFactorX + realX4);
                     var255.y = -Std.int(realHei5 * rightCornerBot2.pivot.centerFactorY + realY4);
                 }
@@ -727,11 +713,13 @@ class UpdatePopUp extends Process {
             var rawTileWidth3: Float = rightCornerBot2.rawTile.width;
             var rawTileHeight3: Float = rightCornerBot2.rawTile.height;
             var255 = new h2d.col.IPoint();
-            if (!rightCornerBot2.pivot.isUndefined && !rightCornerBot2.pivot.usingFactor) {
+            var checkedPivot11 = rightCornerBot2.pivot;
+            if (!checkedPivot11.isUndefined && !checkedPivot11.usingFactor) {
                 var255.x = -Std.int(rightCornerBot2.pivot.coordX);
                 var255.y = -Std.int(rightCornerBot2.pivot.coordY);
             } else {
-                if (!rightCornerBot2.pivot.isUndefined && rightCornerBot2.pivot.usingFactor) {
+                var checkedPivot12 = rightCornerBot2.pivot;
+                if (!checkedPivot12.isUndefined && checkedPivot12.usingFactor) {
                     var255.x = -Std.int(rawTileWidth3 * rightCornerBot2.pivot.centerFactorX);
                     var255.y = -Std.int(rawTileHeight3 * rightCornerBot2.pivot.centerFactorY);
                 }
@@ -746,70 +734,59 @@ class UpdatePopUp extends Process {
         var spriteNames: Array<String> = ["mid_big", "mid_medium", "mid_small", "mid_verySmall"];
         var spriteHeights: Array<Float> = ([] : Array<Float>);
         for (name in spriteNames) {
-            var spr: HSprite;
-            spr = new HSprite(Assets.ui, name);
+            var zzSmooth5: Null<Bool> = null;
             var zzParent4: h2d.Object<Dynamic> = null;
+            var spr: HSprite = new HSprite(Assets.ui, name, 0);
             if (zzParent4 != null) {
                 zzParent4.addChild(spr);
             }
-            var sprPivot: SpritePivot;
-            sprPivot = spr.pivot;
+            var sprPivot: SpritePivot = spr.pivot;
             sprPivot.centerFactorX = 0.0;
             sprPivot.centerFactorY = 0.0;
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
-            var zzSmooth5: Null<Bool> = null;
             if (zzSmooth5 != null) {
                 spr.smooth = zzSmooth5;
             }
             var var381: h2d.col.IPoint;
             if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
-                var sprFrameData: FrameData;
-                sprFrameData = spr.frameData;
+                var sprFrameData: FrameData = spr.frameData;
                 spr.rawTile.setPosition(sprFrameData.x, sprFrameData.y);
                 spr.rawTile.setSize(sprFrameData.wid, sprFrameData.hei);
-                var realX5: Float;
-                realX5 = sprFrameData.realX;
-                var realY5: Float;
-                realY5 = sprFrameData.realY;
-                var realWid5: Float;
-                realWid5 = sprFrameData.realWid;
-                var realHei3: Float;
-                realHei3 = sprFrameData.realHei;
+                var realX5: Float = sprFrameData.realX;
+                var realY5: Float = sprFrameData.realY;
+                var realWid5: Float = sprFrameData.realWid;
+                var realHei3: Float = sprFrameData.realHei;
                 var381 = new h2d.col.IPoint();
-                if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
+                var checkedPivot13 = spr.pivot;
+                if (!checkedPivot13.isUndefined && !checkedPivot13.usingFactor) {
                     var381.x = -Std.int(spr.pivot.coordX + realX5);
                     var381.y = -Std.int(spr.pivot.coordY + realY5);
                 } else {
-                    if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
+                    var checkedPivot14 = spr.pivot;
+                    if (!checkedPivot14.isUndefined && checkedPivot14.usingFactor) {
                         var381.x = -Std.int(realWid5 * spr.pivot.centerFactorX + realX5);
                         var381.y = -Std.int(realHei3 * spr.pivot.centerFactorY + realY5);
                     }
                 }
             } else {
-                var rawTileWidth4: Float;
-                rawTileWidth4 = spr.rawTile.width;
-                var rawTileHeight4: Float;
-                rawTileHeight4 = spr.rawTile.height;
+                var rawTileWidth4: Float = spr.rawTile.width;
+                var rawTileHeight4: Float = spr.rawTile.height;
                 var381 = new h2d.col.IPoint();
-                if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
+                var checkedPivot15 = spr.pivot;
+                if (!checkedPivot15.isUndefined && !checkedPivot15.usingFactor) {
                     var381.x = -Std.int(spr.pivot.coordX);
                     var381.y = -Std.int(spr.pivot.coordY);
                 } else {
-                    if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
+                    var checkedPivot16 = spr.pivot;
+                    if (!checkedPivot16.isUndefined && checkedPivot16.usingFactor) {
                         var381.x = -Std.int(rawTileWidth4 * spr.pivot.centerFactorX);
                         var381.y = -Std.int(rawTileHeight4 * spr.pivot.centerFactorY);
                     }
                 }
             }
-            var sprRawTile: h2d.Tile;
-            sprRawTile = spr.rawTile;
             spr.rawTile.dx = var381.x;
-            var sprRawTile2: h2d.Tile;
-            sprRawTile2 = spr.rawTile;
             spr.rawTile.dy = var381.y;
-            var sprRawTile3: h2d.Tile;
-            sprRawTile3 = spr.rawTile;
             spriteHeights.push(spr.rawTile.height * scale);
         }
         var curPosY: Float = startY;
@@ -818,7 +795,7 @@ class UpdatePopUp extends Process {
             var i: Int = 0;
             var usableSpriteNames: Array<String> = ([] : Array<String>);
             while (i < spriteNames.length) {
-                height = spriteHeights[i];
+                var height: Float = spriteHeights[i];
                 if (maxHeight >= height) {
                     usableSpriteNames.push(spriteNames[i]);
                 }
@@ -827,19 +804,16 @@ class UpdatePopUp extends Process {
             var assetsUi: SpriteLib = Assets.ui;
             var random2: Dynamic = ArrayStd.getRandom((cast usableSpriteNames : Array<Dynamic>), null);
             var var463: String = (random2 == null ? null : Std.string(random2));
-            if (var463 == null || 0 < 0 || !assetsUi.groups.exists(var463) || (assetsUi.groups.get(var463) : LibGroup).frames.length <= 0) {
+            var rnd: Int->Int = null;
+            var zzSmooth6: Null<Bool> = null;
+            var zzParent5: h2d.Object<Dynamic> = null;
+            var frame0: Int = 0;
+            if (var463 == null || frame0 < 0 || !assetsUi.groups.exists(var463) || (assetsUi.groups.get(var463) : LibGroup).frames.length <= frame0) {
                 throw "Unknown group " + var463;
             }
             var var472: LibGroup = (var463 == null ? assetsUi.currentGroup : assetsUi.groups.get(var463));
-            var var60: ((Int) -> Int) = (null == null ? Std.random : null);
-            var var48: Int = var472.frames.length;
-            var48 = var60(var472.frames.length);
-            var var61: Null<Int> = var48;
-            if (var61 == null) {
-                var61 = 0;
-            }
+            var var61: Null<Int> = (rnd == null ? Std.random : rnd)(var472.frames.length);
             var spr1: HSprite = new HSprite(assetsUi, var463, var61);
-            var zzParent5: h2d.Object<Dynamic> = null;
             if (zzParent5 != null) {
                 zzParent5.addChild(spr1);
             }
@@ -848,7 +822,6 @@ class UpdatePopUp extends Process {
             spr1Pivot.centerFactorY = 0.0;
             spr1Pivot.usingFactor = true;
             spr1Pivot.isUndefined = false;
-            var zzSmooth6: Null<Bool> = null;
             if (zzSmooth6 != null) {
                 spr1.smooth = zzSmooth6;
             }
@@ -872,11 +845,13 @@ class UpdatePopUp extends Process {
                 var realWid6: Float = spr1FrameData.realWid;
                 var realHei6: Float = spr1FrameData.realHei;
                 var508 = new h2d.col.IPoint();
-                if (!spr1.pivot.isUndefined && !spr1.pivot.usingFactor) {
+                var checkedPivot17 = spr1.pivot;
+                if (!checkedPivot17.isUndefined && !checkedPivot17.usingFactor) {
                     var508.x = -Std.int(spr1.pivot.coordX + realX6);
                     var508.y = -Std.int(spr1.pivot.coordY + realY6);
                 } else {
-                    if (!spr1.pivot.isUndefined && spr1.pivot.usingFactor) {
+                    var checkedPivot18 = spr1.pivot;
+                    if (!checkedPivot18.isUndefined && checkedPivot18.usingFactor) {
                         var508.x = -Std.int(realWid6 * spr1.pivot.centerFactorX + realX6);
                         var508.y = -Std.int(realHei6 * spr1.pivot.centerFactorY + realY6);
                     }
@@ -885,11 +860,13 @@ class UpdatePopUp extends Process {
                 var rawTileWidth5: Float = spr1.rawTile.width;
                 var rawTileHeight5: Float = spr1.rawTile.height;
                 var508 = new h2d.col.IPoint();
-                if (!spr1.pivot.isUndefined && !spr1.pivot.usingFactor) {
+                var checkedPivot19 = spr1.pivot;
+                if (!checkedPivot19.isUndefined && !checkedPivot19.usingFactor) {
                     var508.x = -Std.int(spr1.pivot.coordX);
                     var508.y = -Std.int(spr1.pivot.coordY);
                 } else {
-                    if (!spr1.pivot.isUndefined && spr1.pivot.usingFactor) {
+                    var checkedPivot20 = spr1.pivot;
+                    if (!checkedPivot20.isUndefined && checkedPivot20.usingFactor) {
                         var508.x = -Std.int(rawTileWidth5 * spr1.pivot.centerFactorX);
                         var508.y = -Std.int(rawTileHeight5 * spr1.pivot.centerFactorY);
                     }

@@ -138,24 +138,23 @@ class ZDoor extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         if (Main.ME.options.backgroundDarkenerShow && Main.ME.options.backgroundDarkenerAlpha > 0.0) {
             this.backLayer = Const.DP_ROOM_BACK;
         }
         var slib2: SpriteLib = this._level.slib;
-        var tname: String = (0 >= 0 && slib2.groups.exists("ZDoor") && (slib2.groups.get("ZDoor") : LibGroup).frames.length > 0 ? "ZDoor" : "exitDoor");
+        var frame: Int = 0;
+        var tname: String = (frame >= 0 && slib2.groups.exists("ZDoor") && (slib2.groups.get("ZDoor") : LibGroup).frames.length > frame ? "ZDoor" : "exitDoor");
         if (this._level.map.forcedBiome == "Castle") {
             var destMapForcedBiome: String = this.destMap.forcedBiome;
             if (destMapForcedBiome != null) {
                 switch (destMapForcedBiome) {
                     case "CastleAlchemy":
-                        tname = "ZDoorAlchemy";
+                    tname = "ZDoorAlchemy";
                     case "CastleTorture":
-                        tname = "ZDoorTorture";
+                    tname = "ZDoorTorture";
                     case "CastleVegan":
-                        tname = "ZDoorVegan";
+                    tname = "ZDoorVegan";
                 }
             }
         }
@@ -165,6 +164,8 @@ class ZDoor extends en.Interactive {
         var var117: Null<Int> = 0;
         var var119: Null<Float> = 0.5;
         var var121: Null<Float> = 0.5;
+        var smooth121: Null<Bool> = null;
+        var parent121: h2d.Object<Dynamic> = null;
         if (var121 == null) {
             var121 = 0.0;
         }
@@ -175,16 +176,16 @@ class ZDoor extends en.Interactive {
             var117 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", var117);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
+        if (parent121 != null) {
+            parent121.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var119, Float);
         pivot2.centerFactorY = cast(var121, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
+        if (smooth121 != null) {
+            hSprite.smooth = smooth121;
         }
         this.arrow = hSprite;
         this._level.scroller.addChildAt(this.arrow, Const.DP_ROOM_FRONT);
@@ -193,6 +194,8 @@ class ZDoor extends en.Interactive {
             var var137: Null<Int> = 0;
             var var139: Null<Float> = 0.5;
             var var46: Null<Float> = 0.5;
+            var smooth46: Null<Bool> = null;
+            var parent46: h2d.Object<Dynamic> = null;
             if (var46 == null) {
                 var46 = 0.0;
             }
@@ -203,122 +206,80 @@ class ZDoor extends en.Interactive {
                 var137 = 0;
             }
             var hSprite2: HSprite = new HSprite(Assets.gameElements, cid, var137);
-            if (__dcNp != null) {
-                __dcNp.addChild(hSprite2);
+            if (parent46 != null) {
+                parent46.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
             pivot3.centerFactorX = cast(var139, Float);
             pivot3.centerFactorY = cast(var46, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (__dcNs != null) {
-                hSprite2.smooth = __dcNs;
+            if (smooth46 != null) {
+                hSprite2.smooth = smooth46;
             }
             this.clueIcon = hSprite2;
             this._level.scroller.addChildAt(this.clueIcon, Const.DP_ROOM_BACK);
             this.clueIcon.alpha = 0.4;
         }
         var glowColor: Null<Int> = this._level.lDisp.lmap.infos.props.zDoorColor;
-        for (b in this._level.map.infos.specificSubBiome) {
-            var id2: String;
-            id2 = (cast b : Data.Level_specificSubBiome).biome.id;
-            if (id2 == this.destMap.forcedBiome) {
+        var subBiomes: Array<{ var biome: String; var zDoorColor: Int; }> = cast this._level.map.infos.specificSubBiome;
+        var index: Int = 0;
+        while (index < subBiomes.length) {
+            var b = subBiomes[index++];
+            if ((cast b : Data.Level_specificSubBiome).biome.id == this.destMap.forcedBiome) {
                 glowColor = b.zDoorColor;
                 break;
             }
         }
         if (glowColor != null) {
             var var172: Int = cast(glowColor, Int);
-            var var179: Float = (var172 >> 16 & 255) * 0.00392156862745098;
-            var var184: Float = (var172 >> 8 & 255) * 0.00392156862745098;
-            var var187: Float = (var172 & 255) * 0.00392156862745098;
-            var var190: Float = (var172 >>> 24) * 0.00392156862745098;
-            var var191: Float = var179 * 0.3;
-            var var194: Float = var184 * 0.3;
-            var var197: Float = var187 * 0.3;
-            var var66: Float;
-            if (var190 < 0.0) {
-                var66 = 0.0;
-            } else {
-                if (var190 > 1.0) {
-                    var66 = 1.0;
-                } else {
-                    var66 = var190;
-                }
-            }
-            var var204: Int = Std.int(var66 * 255.0 + 0.499) << 24;
-            var var70: Float;
-            if (var191 < 0.0) {
-                var70 = 0.0;
-            } else {
-                if (var191 > 1.0) {
-                    var70 = 1.0;
-                } else {
-                    var70 = var191;
-                }
-            }
-            var var209: Int = var204 | Std.int(var70 * 255.0 + 0.499) << 16;
-            var var76: Float;
-            if (var194 < 0.0) {
-                var76 = 0.0;
-            } else {
-                if (var194 > 1.0) {
-                    var76 = 1.0;
-                } else {
-                    var76 = var194;
-                }
-            }
-            var var215: Int = var209 | Std.int(var76 * 255.0 + 0.499) << 8;
-            var var81: Float;
-            if (var197 < 0.0) {
-                var81 = 0.0;
-            } else {
-                if (var197 > 1.0) {
-                    var81 = 1.0;
-                } else {
-                    var81 = var197;
-                }
-            }
-            var var220: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var220[0] = cast { inner: var215 | Std.int(var81 * 255.0 + 0.499) };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var220);
-            var glow: GlowKey = new GlowKey(colorsData);
+            var shared0_00392156862745098: Float = 0.00392156862745098;
+            var var179: Float = (var172 >> 16 & 255) * shared0_00392156862745098;
+            var var184: Float = (var172 >> 8 & 255) * shared0_00392156862745098;
+            var var187: Float = (var172 & 255) * shared0_00392156862745098;
+            var var190: Float = (var172 >>> 24) * shared0_00392156862745098;
+            var179 *= 0.3;
+            var184 *= 0.3;
+            var187 *= 0.3;
+            var color: Int = (((Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (var190 < lo) x = lo; else if (var190 > hi) x = hi; else x = var190; x; }) * 255.0 + 0.499) << 24) | Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (var179 < lo) x = lo; else if (var179 > hi) x = hi; else x = var179; x; }) * 255.0 + 0.499) << 16) | Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (var184 < lo) x = lo; else if (var184 > hi) x = hi; else x = var184; x; }) * 255.0 + 0.499) << 8);
+            var blue: Float = ({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (var187 < lo) x = lo; else if (var187 > hi) x = hi; else x = var187; x; }) * 255.0 + 0.499;
+            var glowParams: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: color | Std.int(blue) }];
+            var glow: GlowKey = new GlowKey(cast glowParams);
             if ((cast this.spr.getShader(GlowKey) : GlowKey) != null) {
-                this.spr.removeShader((cast this.spr.getShader(GlowKey) : GlowKey));
+                this.spr.removeShader(((cast this.spr.getShader(GlowKey) : GlowKey)));
             }
             (cast this.spr.addShader(glow) : GlowKey);
         }
-        var mapId: String = this._level.map.id;
         var var90: tool.EntityLight;
-        switch (mapId) {
+        switch (this._level.map.id) {
             case "Castle":
-                var destMapForcedBiome3: String = this.destMap.forcedBiome;
-                if (destMapForcedBiome3 == null) {
-                    var90 = super.createConfLight("CastleZDoor");
-                } else {
-                    var90 = switch (destMapForcedBiome3) {
-                        case "CastleAlchemy": super.createConfLight("CastleZDoorAlchemy");
-                        case "CastleTorture": super.createConfLight("CastleZDoorTorture");
-                        case "CastleVegan": super.createConfLight("CastleZDoorVegan");
-                        default: super.createConfLight("CastleZDoor");
-                    }
+            var destMapForcedBiome3: String = this.destMap.forcedBiome;
+            if (destMapForcedBiome3 == null) {
+                var90 = super.createConfLight("CastleZDoor");
+            } else {
+                var90 = switch (destMapForcedBiome3) {
+                    case "CastleAlchemy": super.createConfLight("CastleZDoorAlchemy");
+                    case "CastleTorture": super.createConfLight("CastleZDoorTorture");
+                    case "CastleVegan": super.createConfLight("CastleZDoorVegan");
+                    default: super.createConfLight("CastleZDoor");
                 }
+            }
             case "Cemetery":
-                var90 = super.createConfLight("ZDoorCemetery");
+            var90 = super.createConfLight("ZDoorCemetery");
             case "StiltVillage":
-                var90 = super.createConfLight("ZDoorStilt");
+            var90 = super.createConfLight("ZDoorStilt");
             default:
-                var destMapForcedBiome2: String = this.destMap.forcedBiome;
-                if (destMapForcedBiome2 == null) {
-                    var90 = super.createConfLight("ZDoorGeneric");
-                } else {
-                    var90 = switch (destMapForcedBiome2) {
-                        case "CastleAlchemy": super.createConfLight("CastleZDoorAlchemy");
-                        case "CastleTorture": super.createConfLight("CastleZDoorTorture");
-                        case "CastleVegan": super.createConfLight("CastleZDoorVegan");
-                        default: super.createConfLight("ZDoorGeneric");
-                    }
+            var destMapForcedBiome2: String = this.destMap.forcedBiome;
+            if (destMapForcedBiome2 == null) {
+                var90 = super.createConfLight("ZDoorGeneric");
+            } else {
+                var90 = switch (destMapForcedBiome2) {
+                    case "CastleAlchemy": super.createConfLight("CastleZDoorAlchemy");
+                    case "CastleTorture": super.createConfLight("CastleZDoorTorture");
+                    case "CastleVegan": super.createConfLight("CastleZDoorVegan");
+                    default: super.createConfLight("ZDoorGeneric");
                 }
+            }
         }
         this.defLight = var90;
     }

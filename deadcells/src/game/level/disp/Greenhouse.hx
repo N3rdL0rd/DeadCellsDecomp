@@ -2165,76 +2165,55 @@ class Greenhouse extends DynamicBiomeDisp {
             var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
             while (k.hasNext()) {
                 var k1: String = k.next();
-                var indexOf2: Int;
-                indexOf2 = k1.indexOf(path, null);
-                var var21: Bool;
-                if (indexOf2 == 0) {
+                var var21: Bool = k1.indexOf(path, null) == 0 && ({
                     var var16: String = getRootName(k1);
                     k1 = var16;
-                    var21 = groupLoaded.indexOf(var16, null) == -1;
-                } else {
-                    var21 = false;
-                }
+                    groupLoaded.indexOf(var16, null) == -1;
+                });
                 if (var21) {
                     var maxFrames: Int = 0;
                     if (groups.exists(k1)) {
                         var framesLength4: Int;
                         framesLength4 = (groups.get(k1) : LibGroup).frames.length;
-                        var var25: Int = (framesLength4 < maxFrames ? maxFrames : framesLength4);
-                        maxFrames = var25;
+                        maxFrames = (framesLength4 < maxFrames ? maxFrames : framesLength4);
                     }
                     if (groups.exists(k1 + "_alpha")) {
                         var framesLength5: Int;
                         framesLength5 = (groups.get(k1 + "_alpha") : LibGroup).frames.length;
-                        var var63: Int = (framesLength5 < maxFrames ? maxFrames : framesLength5);
-                        maxFrames = var63;
+                        maxFrames = (framesLength5 < maxFrames ? maxFrames : framesLength5);
                     }
                     if (groups.exists(k1 + "_BG")) {
                         var framesLength6: Int;
                         framesLength6 = (groups.get(k1 + "_BG") : LibGroup).frames.length;
-                        var var75: Int = (framesLength6 < maxFrames ? maxFrames : framesLength6);
-                        maxFrames = var75;
+                        maxFrames = (framesLength6 < maxFrames ? maxFrames : framesLength6);
                     }
                     for (i in 0...maxFrames) {
                         var d: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; };
                         d = { foreground: null, alpha: null, background: null };
                         if (groups.exists(k1)) {
-                            var framesLength: Int;
-                            framesLength = (groups.get(k1) : LibGroup).frames.length;
-                            if (i < framesLength) {
-                                var var31: FrameData;
-                                var31 = (groups.get(k1) : LibGroup).frames[i];
-                                if (var31 != null) {
+                            if ((groups.get(k1) : LibGroup).frames.length > i) {
+                                if ((groups.get(k1) : LibGroup).frames[i] != null) {
                                     d.foreground = this.level.slib.getTile(k1, i, rx, ry, null);
                                 }
                             }
                         }
                         if (groups.exists(k1 + "_alpha")) {
-                            var framesLength2: Int;
-                            framesLength2 = (groups.get(k1 + "_alpha") : LibGroup).frames.length;
-                            if (i < framesLength2) {
-                                var var111: FrameData;
-                                var111 = (groups.get(k1 + "_alpha") : LibGroup).frames[i];
-                                if (var111 != null) {
+                            if ((groups.get(k1 + "_alpha") : LibGroup).frames.length > i) {
+                                if ((groups.get(k1 + "_alpha") : LibGroup).frames[i] != null) {
                                     d.alpha = this.level.slib.getTile(k1 + "_alpha", i, rx, ry, null);
                                 }
                             }
                         }
                         if (groups.exists(k1 + "_BG")) {
-                            var framesLength3: Int;
-                            framesLength3 = (groups.get(k1 + "_BG") : LibGroup).frames.length;
-                            if (i < framesLength3) {
-                                var var140: FrameData;
-                                var140 = (groups.get(k1 + "_BG") : LibGroup).frames[i];
-                                if (var140 != null) {
+                            if ((groups.get(k1 + "_BG") : LibGroup).frames.length > i) {
+                                if ((groups.get(k1 + "_BG") : LibGroup).frames[i] != null) {
                                     d.background = this.level.slib.getTile(k1 + "_BG", i, rx, ry, null);
                                 }
                             }
                         }
-                        if (d.foreground == null && d.alpha == null && d.background == null) {
-                            continue;
+                        if (d.foreground != null || d.alpha != null || d.background != null) {
+                            ret.push(cast d);
                         }
-                        ret.push(cast d);
                     }
                 }
             }

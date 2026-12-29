@@ -119,20 +119,38 @@ class WreckingBallHero extends en.Bullet {
 
     public override function attachFakeBulletBounce(): Void {
         var s: HSprite = this.createFakeBulletSprite();
-        var var4: hl.Bytes = new hl.Bytes(8);
-        var var24: Float = this.dir * (2.5 + Math.random() * 2.5);
-        var4.setF64(0 << 3, var24);
-        var sdx: Array<Float> = cast hl.types.ArrayBase.allocF64(var4, 1);
-        var var30: hl.Bytes = new hl.Bytes(8);
-        var var36: Float = 3.0 + Math.random() * 2.0;
-        var30.setF64(0 << 3, -var36);
-        var sdy: Array<Float> = cast hl.types.ArrayBase.allocF64(var30, 1);
-        var var43: hl.Bytes = new hl.Bytes(8);
-        var var52: Float = this.dir * (0.5 + Math.random() * 0.19999999999999996);
-        var43.setF64(0 << 3, var52);
-        var sdr: Array<Float> = cast hl.types.ArrayBase.allocF64(var43, 1);
-        var t: Array<Float> = [60.0 * (0.4 + Math.random() * 0.19999999999999996)];
-        this._level.game.createChildProcess((__lam0: Process) -> __anon_22284(__ClosureCtx_8858.Ctx(s, sdx, sdy, sdr, t, this), __lam0), function(_arg: Process) {
+                var sdx: Float = this.dir * (2.5 + Math.random() * 2.5);
+                var sdy: Float = -(3.0 + Math.random() * 2.0);
+                var sdr: Float = (this.dir * (0.5 + Math.random() * 0.19999999999999996) : Float);
+        var t: Float = 60.0 * (0.4 + Math.random() * 0.19999999999999996);
+        this._level.game.createChildProcess(function(__lam0: Process): Void {
+            if (s.destroyed) {
+                __lam0.destroyed = true;
+            }
+            var var14: HSprite = s;
+            var var18: Float = var14.rotation + sdr * this.get_tmod();
+            var14.posChanged = true;
+            var14.rotation = var18;
+            var var20: HSprite = s;
+            var var32: Float = var20.x + sdx * this.get_tmod();
+            var20.posChanged = true;
+            var20.x = var32;
+            var var34: HSprite = s;
+            var var46: Float = var34.y + sdy * this.get_tmod();
+            var34.posChanged = true;
+            var34.y = var46;
+            sdy += 0.4 * this.get_tmod();
+            sdx *= Math.pow(0.99, (this.get_tmod() : Float));
+            sdy *= Math.pow(0.98, (this.get_tmod() : Float));
+            sdr *= Math.pow(0.95, (this.get_tmod() : Float));
+            t -= this.get_tmod();
+            if (t <= 0.0) {
+                s.alpha -= 0.03;
+                if (s.alpha <= 0.0) {
+                    __lam0.destroyed = true;
+                }
+            }
+        }, function(_arg: Process) {
         if (s != null && s.parent != null) {
             s.parent.removeChild(s);
         }

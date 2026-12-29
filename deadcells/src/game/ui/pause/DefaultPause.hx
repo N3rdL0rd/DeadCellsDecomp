@@ -2992,10 +2992,11 @@ class DefaultPause extends Pause {
             var line: HSprite;
             line = null;
             if (!first) {
-                var flowPerks2: h2d.Flow;
+                var zzSmooth5: Null<Bool> = null;
+                var flowPerks2: h2d.Object<Dynamic>;
                 flowPerks2 = this.flowPerks;
                 var hSprite: HSprite;
-                hSprite = new HSprite(Assets.ui, "walterWhite");
+                hSprite = new HSprite(Assets.ui, "walterWhite", 0);
                 if (flowPerks2 != null) {
                     flowPerks2.addChild(hSprite);
                 }
@@ -3005,7 +3006,6 @@ class DefaultPause extends Pause {
                 pivot2.centerFactorY = 0.0;
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
-                var zzSmooth5: Null<Bool> = null;
                 if (zzSmooth5 != null) {
                     hSprite.smooth = zzSmooth5;
                 }
@@ -3132,7 +3132,7 @@ class DefaultPause extends Pause {
                     }
                     item._itemData = dataItem2.byId.get(var55);
                 }
-                for (synergy in item._itemData.synergy) {
+                for (synergy in (cast item._itemData.synergy : Array<{ var tag: String; var trigger: Bool; }>)) {
                     t = t + SynergyUIHandler.getSynergyIcon(synergy.tag, null);
                 }
             }

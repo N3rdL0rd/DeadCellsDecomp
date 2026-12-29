@@ -342,14 +342,15 @@ class CustomGame extends Process {
         this.mask.addChild(this.boxScroller);
         var var51: Null<Float> = 0.5;
         var var52: Null<Float> = 0.5;
-        var mask2: h2d.Mask = this.mask;
+        var zzSmooth1: Null<Bool> = null;
+        var mask2: h2d.Object<Dynamic> = this.mask;
         if (var52 == null) {
             var52 = 0.0;
         }
         if (var51 == null) {
             var51 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
         if (mask2 != null) {
             mask2.addChild(hSprite);
         }
@@ -358,13 +359,13 @@ class CustomGame extends Process {
         pivot2.centerFactorY = cast(var52, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite.smooth = zzSmooth1;
         }
         this.sliderScroller = hSprite;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "selectLeftRight");
+        var zzSmooth2: Null<Bool> = null;
         var zzParent0: h2d.Object<Dynamic> = null;
+        var hSprite2: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite2);
         }
@@ -373,7 +374,6 @@ class CustomGame extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
         if (zzSmooth2 != null) {
             hSprite2.smooth = zzSmooth2;
         }
@@ -381,11 +381,12 @@ class CustomGame extends Process {
         this.mask.addChildAt(this.selection, 0);
         this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.mask.addChildAt(this.selectionSG, 0);
-        this.cgData = CustomGameData.load(false, null);
+        this.cgData = CustomGameData.load((null : Null<Int>));
         this.widgets = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
         this.waitingForSeed = false;
         this.customPresetNameCache = ([] : Array<String>);
-        for (i in 1...11) {
+        var presetEnd: Int = 11;
+        for (i in 1...presetEnd) {
             this.cacheCustomPresetName(i);
         }
         this.onResize();

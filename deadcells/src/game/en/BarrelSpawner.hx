@@ -511,140 +511,16 @@ class BarrelSpawner extends Entity {
             return true;
         }
         var hero: en.Hero = pr.Game.ME.hero;
-        var var5: Room;
-        if (this._level == null) {
-            var5 = null;
-        } else {
-            var var7: LevelMap = (this._level == null ? null : this._level.map);
-            var5 = var7.getRoomAt(this.cx, this.cy);
-        }
-        var var10: Room;
-        if (hero._level == null) {
-            var10 = null;
-        } else {
-            var var21: LevelMap = (hero._level == null ? null : hero._level.map);
-            var10 = var21.getRoomAt(hero.cx, hero.cy);
-        }
-        if (var5 != var10) {
-            var var26: Room;
-            if (hero._level == null) {
-                var26 = null;
-            } else {
-                var var28: LevelMap = (hero._level == null ? null : hero._level.map);
-                var26 = var28.getRoomAt(hero.cx, hero.cy);
+        var room: Room = (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy));
+        if ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)) != room && (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)) != null && ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).parent == null || (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).parent != (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)))) {
+            if ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).children != null) {
+                return (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).children.indexOf((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)), null) == -1;
             }
-            if (var26 != null) {
-                var var33: Room;
-                if (hero._level == null) {
-                    var33 = null;
-                } else {
-                    var var35: LevelMap = (hero._level == null ? null : hero._level.map);
-                    var33 = var35.getRoomAt(hero.cx, hero.cy);
-                }
-                var var56: Room;
-                var var58: LevelMap;
-                var var63: Room;
-                var var65: LevelMap;
-                var var69: Array<Dynamic>;
-                var var71: Room;
-                var var73: LevelMap;
-                if (var33.parent != null) {
-                    var var41: Room;
-                    if (hero._level == null) {
-                        var41 = null;
-                    } else {
-                        var var43: LevelMap = (hero._level == null ? null : hero._level.map);
-                        var41 = var43.getRoomAt(hero.cx, hero.cy);
-                    }
-                    var parent2: Room;
-                    parent2 = var41.parent;
-                    var var49: Room;
-                    if (this._level == null) {
-                        var49 = null;
-                    } else {
-                        var var51: LevelMap = (this._level == null ? null : this._level.map);
-                        var49 = var51.getRoomAt(this.cx, this.cy);
-                    }
-                    if (parent2 != var49) {
-                        if (hero._level == null) {
-                            var56 = null;
-                        } else {
-                            if (hero._level == null) {
-                                var58 = null;
-                            } else {
-                                var58 = hero._level.map;
-                            }
-                            var56 = var58.getRoomAt(hero.cx, hero.cy);
-                        }
-                        if (var56.children != null) {
-                            if (hero._level == null) {
-                                var63 = null;
-                            } else {
-                                if (hero._level == null) {
-                                    var65 = null;
-                                } else {
-                                    var65 = hero._level.map;
-                                }
-                                var63 = var65.getRoomAt(hero.cx, hero.cy);
-                            }
-                        } else {
-                            return true;
-                        }
-                        var69 = var63.children;
-                        if (this._level == null) {
-                            var71 = null;
-                        } else {
-                            if (this._level == null) {
-                                var73 = null;
-                            } else {
-                                var73 = this._level.map;
-                            }
-                            var71 = var73.getRoomAt(this.cx, this.cy);
-                        }
-                        return var69.indexOf(var71, null) == -1;
-                    }
-                } else {
-                    if (hero._level == null) {
-                        var56 = null;
-                    } else {
-                        if (hero._level == null) {
-                            var58 = null;
-                        } else {
-                            var58 = hero._level.map;
-                        }
-                        var56 = var58.getRoomAt(hero.cx, hero.cy);
-                    }
-                    if (var56.children != null) {
-                        if (hero._level == null) {
-                            var63 = null;
-                        } else {
-                            if (hero._level == null) {
-                                var65 = null;
-                            } else {
-                                var65 = hero._level.map;
-                            }
-                            var63 = var65.getRoomAt(hero.cx, hero.cy);
-                        }
-                    } else {
-                        return true;
-                    }
-                    var69 = var63.children;
-                    if (this._level == null) {
-                        var71 = null;
-                    } else {
-                        if (this._level == null) {
-                            var73 = null;
-                        } else {
-                            var73 = this._level.map;
-                        }
-                        var71 = var73.getRoomAt(this.cx, this.cy);
-                    }
-                    return var69.indexOf(var71, null) == -1;
-                }
-            }
+            return true;
         }
         return false;
     }
+
 
     public override function getCLID(): Int {
         return en.BarrelSpawner.__clid;

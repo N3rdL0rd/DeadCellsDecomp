@@ -39,10 +39,8 @@ class LightningRod extends Power {
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind2: tool.InventItemKind = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam596):
                         var22 = enumParam596;
@@ -89,7 +87,7 @@ class LightningRod extends Power {
         var var6: Float = (get2 == null ? 0.0 : get2.frames);
         return { i: Std.int(var6 / this.cd.baseFps), max: null };
     };
-        var var159: Bool = (runningPowers.length != 1 ? runningPowers.length >= 2 && !(runningPowers[0].first) : true);
+        var var159: Bool = ((runningPowers.length != 1 && (runningPowers.length < 2 || runningPowers[0].first)) ? false : true);
         this.first = var159;
         for (other in runningPowers) {
             if (other != this && other.nextPow == null) {
@@ -105,10 +103,8 @@ class LightningRod extends Power {
         } else {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem2 = Data.item;
-                var kind3: tool.InventItemKind;
-                kind3 = item4.kind;
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind3: tool.InventItemKind = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam608):
                         var22 = enumParam608;
@@ -149,10 +145,8 @@ class LightningRod extends Power {
         } else {
             var item5: tool.InventItem = this.item;
             if (item5._itemData == null) {
-                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem3 = Data.item;
-                var kind4: tool.InventItemKind;
-                kind4 = item5.kind;
+                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind4: tool.InventItemKind = item5.kind;
                 switch (kind4) {
                     case Weapon(enumParam620):
                         var22 = enumParam620;
@@ -200,10 +194,11 @@ class LightningRod extends Power {
         var signMod: ((Float, Float) -> Float) = MLib.hMod;
         var sign: ((Float) -> Int) = MLib.sign;
         var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
+        var rtParticlePow = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -211,7 +206,7 @@ class LightningRod extends Power {
         var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
         var isNaN: ((Float) -> Bool) = Math.isNaN;
         var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
         var int: ((Int) -> Int) = (v) -> v;
         var imin: ((Int, Int) -> Int) = MLib.min;
         var floor: ((Float) -> Int) = MLib.floor;
@@ -226,8 +221,9 @@ class LightningRod extends Power {
         var fxLethalFall: tool.FxTileCache.FxTile = assetsFxTile._fxLethalFall[Std.random(assetsFxTile._fxLethalFall.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var var85: tool.FxTileCache.FxTile = assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)];
+        var lineColor: Int = 4871097;
         var rod5: en.Rod = this.rod;
-        var var256: Float = rod5.cx + rod5.xr;
+        var var256: Float = (rod5.cx + rod5.xr) * 24.0;
         var rod6: en.Rod = this.rod;
         var var267: Float = (rod6.cy + rod6.yr) * 24.0 - rod6.hei * 0.5;
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
@@ -241,30 +237,22 @@ class LightningRod extends Power {
         var GRID: Int = 24;
         var fx: Fx = fx2;
         var fxLineWhite: tool.FxTileCache.FxTile = var85;
-        var color: Int = 4871097;
-        var x: Float = var256 * 24.0;
+        var color: Int = lineColor;
+        var x: Float = var256;
         var y: Float = var267;
         var p: HParticle = fx.allocTop(fxLethalFall, x, y + 20.0, (null : { var __alloc: Int; }));
-        var var269: Float = 16777215 >>> 16;
-        var var274: Float = var269 + ((((color >>> 16 : UInt))) - var269) * 1.0;
-        p.r = Std.int((var274 > 0.0 ? var274 + 0.5 : (var274 < 0.0 ? var274 - 0.5 : 0.0))) / 255.0;
-        var var288: Float = 16777215 >>> 8 & 255;
-        var var295: Float = var288 + ((((color >>> 8 & 255 : UInt))) - var288) * 1.0;
-        p.g = Std.int((var295 > 0.0 ? var295 + 0.5 : (var295 < 0.0 ? var295 - 0.5 : 0.0))) / 255.0;
-        var var307: Float = 16777215 & 255;
-        var var312: Float = var307 + (((color & 255 : UInt)) - var307) * 1.0;
-        p.b = Std.int((var312 > 0.0 ? var312 + 0.5 : (var312 < 0.0 ? var312 - 0.5 : 0.0))) / 255.0;
-        var pT: h2d.Tile = p.t;
-        pT.dx = -Std.int(0.5 * pT.width);
-        pT.dy = -Std.int(pT.height);
+        p.colorize(color);
+        {
+            var pT: h2d.Tile = p.t;
+            pT.dx = -Std.int(0.5 * pT.width);
+            pT.dy = -Std.int(pT.height);
+        }
         p.animXr = 0.5;
         p.animYr = 1.0;
         p.playAnimAndKill(fxAtlas, "fxLethalFall", 2.5);
         p.scaleX = p.scaleY = 0.5;
         var n: Int = 5;
-        var i: Int = 0;
-        while (i < n) {
-            i++;
+        for (i in 0...n) {
             p = fx.allocTop(fxLineWhite, x + rnd(0.0, 3.0, true), y + rnd(0.0, 15.0), (null : { var __alloc: Int; }));
             var var352: Float = rnd(0.4, 0.6);
             if (var352 < p.a) {
@@ -272,27 +260,14 @@ class LightningRod extends Power {
             }
             p.maxAlpha = var352;
             p.alphaFlicker = 0.2;
-            var var357: Float = 16777215 >>> 16;
-            var var362: Float = ((((color >>> 16 : UInt))) - var357) * 1.0;
-            var var363: Float = var357 + var362;
-            p.r = Std.int((var357 + var362 > 0.0 ? var363 + 0.5 : (var363 < 0.0 ? var363 - 0.5 : 0.0))) / 255.0;
-            var var378: Float = 16777215 >>> 8 & 255;
-            var var386: Float = var378 + ((((color >>> 8 & 255 : UInt))) - var378) * 1.0;
-            p.g = Std.int((var386 > 0.0 ? var386 + 0.5 : (var386 < 0.0 ? var386 - 0.5 : 0.0))) / 255.0;
-            var var399: Float = 16777215 & 255;
-            var var404: Float = (((color & 255 : UInt)) - var399) * 1.0;
-            var var405: Float = var399 + var404;
-            p.b = Std.int((var399 + var404 > 0.0 ? var405 + 0.5 : (var405 < 0.0 ? var405 - 0.5 : 0.0))) / 255.0;
+            p.colorize(color);
             var pT2: h2d.Tile = p.t;
-            var width2: Int = pT2.width;
             pT2.dx = -Std.int(0.25 * pT2.width);
-            var height2: Int = pT2.height;
             pT2.dy = -Std.int(0.5 * pT2.height);
             p.animXr = 0.25;
             p.animYr = 0.5;
             p.rotation = -1.57;
             var var433: Float = rnd(5.0, 10.0);
-            var pT3: h2d.Tile = p.t;
             p.scaleX = var433 / p.t.width;
             p.scaleY = rnd(0.2, 0.5);
             p.scaleMul = 0.95;
@@ -301,31 +276,16 @@ class LightningRod extends Power {
             p.set_lifeS(rnd(0.05, 0.1));
         }
         n = 10;
-        i = 0;
-        while (i < n) {
-            i++;
+        for (i in 0...n) {
             p = fx.allocTop(fxLineWhite, x + rnd(0.0, 2.0, true), y - rnd(1.0, 4.0), (null : { var __alloc: Int; }));
-            var var470: Float = 16777215 >>> 16;
-            var var475: Float = ((((color >>> 16 : UInt))) - var470) * 1.0;
-            var var476: Float = var470 + var475;
-            p.r = Std.int((var470 + var475 > 0.0 ? var476 + 0.5 : (var476 < 0.0 ? var476 - 0.5 : 0.0))) / 255.0;
-            var var491: Float = 16777215 >>> 8 & 255;
-            var var499: Float = var491 + ((((color >>> 8 & 255 : UInt))) - var491) * 1.0;
-            p.g = Std.int((var499 > 0.0 ? var499 + 0.5 : (var499 < 0.0 ? var499 - 0.5 : 0.0))) / 255.0;
-            var var512: Float = 16777215 & 255;
-            var var517: Float = (((color & 255 : UInt)) - var512) * 1.0;
-            var var518: Float = var512 + var517;
-            p.b = Std.int((var512 + var517 > 0.0 ? var518 + 0.5 : (var518 < 0.0 ? var518 - 0.5 : 0.0))) / 255.0;
+            p.colorize(color);
             var var531: Float = rnd(2.0, 5.0);
-            var pY: Float = p.y;
             var var533: Float = y - p.y;
-            var pX: Float = p.x;
             var var536: Float = Math.atan2(var533, x - p.x);
             var var537: Float = Math.cos(var536);
             p.dx = -var537 * var531;
             var var540: Float = Math.sin(var536);
             p.dy = -var540 * var531;
-            var pDx: Float = p.dx;
             var var545: Float = Math.atan2(p.dy, p.dx);
             p.rotation = var545;
             p.scaleMul = rnd(0.85, 0.9);

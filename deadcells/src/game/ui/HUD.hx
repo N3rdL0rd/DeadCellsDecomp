@@ -124,25 +124,27 @@ class HUD extends Process {
         this.aspectStock.set_minWidth(this.aspectStock.set_minHeight(24));
         this.perkStock = new h2d.Flow(this.leftFlow);
         this.perkStock.set_verticalAlign(h2d.FlowAlign.Middle);
-        var perkStock2: h2d.Flow = this.perkStock;
-        var perkStock3: h2d.Flow = this.perkStock;
-        var var148: Null<Int> = (game.hero.inventory.hasPerk() ? 24 : 0);
-        perkStock2.set_minWidth(perkStock3.set_minHeight(var148));
+        this.perkStock.set_minWidth(this.perkStock.set_minHeight(((game.hero.inventory.hasPerk() ? 24 : 0))));
         this.initLeftFlowT();
         this.topRightFlow = new h2d.Flow(this.root);
         this.topRightFlow.set_isVertical(true);
         this.topRightFlow.set_verticalAlign(h2d.FlowAlign.Top);
         this.topRightFlow.set_horizontalAlign(h2d.FlowAlign.Right);
+        {
         var topRightFlow2: h2d.Flow = this.topRightFlow;
-        var v02: Null<Float> = (cast Data.gui.byId.get("hud_ccPaddingTop") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var key0: String;
+        key0 = "hud_ccPaddingTop";
+        var v02: Null<Float> = (cast Data.gui.byId.get(key0) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "hud_ccPaddingTop";
+            throw "Castle - GUI : there is no float value for " + key0;
         }
         topRightFlow2.set_paddingTop(Std.int(this.get_pixelScale() * cast(v02, Float)));
         var topRightFlow3: h2d.Flow = this.topRightFlow;
-        var v03: Null<Float> = (cast Data.gui.byId.get("hud_ccPaddingRight") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var key1: String;
+        key1 = "hud_ccPaddingRight";
+        var v03: Null<Float> = (cast Data.gui.byId.get(key1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + "hud_ccPaddingRight";
+            throw "Castle - GUI : there is no float value for " + key1;
         }
         topRightFlow3.set_paddingRight(Std.int(this.get_pixelScale() * cast(v03, Float)));
         this.topRightFlowT = new h2d.Flow(this.topRightFlow);
@@ -153,11 +155,14 @@ class HUD extends Process {
         this.comboCount.set_verticalAlign(h2d.FlowAlign.Middle);
         this.comboCount.set_horizontalAlign(h2d.FlowAlign.Middle);
         var comboCount2: ComboCount = this.comboCount;
-        var v04: Null<Float> = (cast Data.gui.byId.get("hud_ccTextsOverlap") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var key2: String;
+        key2 = "hud_ccTextsOverlap";
+        var v04: Null<Float> = (cast Data.gui.byId.get(key2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v04 == null) {
-            throw "Castle - GUI : there is no float value for " + "hud_ccTextsOverlap";
+            throw "Castle - GUI : there is no float value for " + key2;
         }
         comboCount2.set_verticalSpacing(-Std.int(this.get_pixelScale() * cast(v04, Float)));
+        }
         this.comboCount.set_visible(false);
         this.rightFlow = new h2d.Flow(this.root);
         this.rightFlow.set_horizontalAlign(h2d.FlowAlign.Right);
@@ -182,11 +187,15 @@ class HUD extends Process {
         var var285: Float = Std.int(text2.get_textHeight() * text2.scaleY);
         var var76: Float = (var285 < var280 ? var280 : var285);
         this.bossCellBG = UIBox.drawBoxHud(var274, Std.int(var76), 2, 2, null);
-        var v05: Null<Float> = (cast Data.gui.byId.get("hud_minimapOpacity") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        {
+        var key3: String;
+        key3 = "hud_minimapOpacity";
+        var v05: Null<Float> = (cast Data.gui.byId.get(key3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v05 == null) {
-            throw "Castle - GUI : there is no float value for " + "hud_minimapOpacity";
+            throw "Castle - GUI : there is no float value for " + key3;
         }
         this.bossCellBG.alpha = cast(v05, Float);
+        }
         this.aboveMapFlow.addChild(this.bossCellBG);
         this.aboveMapFlow.getProperties(this.bossCellBG).set_isAbsolute(true);
         this.aboveMapFlow.addChild(this.bossCellCount);
@@ -2016,8 +2025,7 @@ class HUD extends Process {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var2: Float = (ui.Console.ME.flags.exists(ui.Console.HIDE_UI) ? 0.0 : this.alpha);
-        this.root.alpha = var2;
+        this.root.alpha = ((ui.Console.ME.flags.exists(ui.Console.HIDE_UI) ? 0.0 : this.alpha));
         if (this.currentBoss != null) {
             var maxLife: Int = this.currentBoss.maxLife;
             var life: Int = this.currentBoss.life;
@@ -2061,8 +2069,7 @@ class HUD extends Process {
                 }
             }
         }
-        var var140: Bool = this.game != null && this.game.hero != null && this.game.hero.getLifeRatio() <= 0.33;
-        this.heroLifeBar.lowLife = var140;
+        this.heroLifeBar.lowLife = (this.game != null && this.game.hero != null && this.game.hero.getLifeRatio() <= 0.33);
         this.heroLifeBar.postUpdate();
         this.curSeed.set_visible(this.shouldDisplaySeed());
         if (this.gameTime.visible) {
@@ -2079,8 +2086,7 @@ class HUD extends Process {
                 this.gameTime.set_textColor((this.game.isGameTimeRunning() ? 5460819 : 8228778));
                 var gameTime2: Text;
                 gameTime2 = this.gameTime;
-                var var199: String = (!this.game.isGameTimeRunning() ? "[" + GetText.inlineL113(Lang.t, "Pause", null) + "]\n" : "");
-                gameTime2.set_text(var199 + Lang.ftime(this.game.data.gameTimeS, false, false));
+                gameTime2.set_text(((!this.game.isGameTimeRunning() ? "[" + GetText.inlineL113(Lang.t, "Pause", null) + "]\n" : "")) + Lang.ftime(this.game.data.gameTimeS, false, false));
                 if (this.bossCellBG != null) {
                     var bossCellBG4: UIBox;
                     bossCellBG4 = this.bossCellBG;
@@ -2107,13 +2113,12 @@ class HUD extends Process {
         this.bmpMod.set_visible(Main.ME.user != null && Main.ME.user.activeMods != null && Main.ME.user.activeMods.length > 0);
         this.bmpCG.set_visible(this.game != null && this.game.data.cgData != null);
         this.bmpSM.set_visible(this.game != null && Main.ME.options.speedrunMode);
-        var var31: Bool = this.curSeed.visible;
-        if (var31) {
+        var var31: Bool;
+        if (this.curSeed.visible) {
             var cd3: Cooldown = this.cd;
             var cdBaseFps: Float = this.cd.baseFps;
-            var31 = cd3.fastCheck.exists(729808896);
             var var261: Bool;
-            if (var31) {
+            if (cd3.fastCheck.exists(729808896)) {
                 var261 = true;
             } else {
                 cd3._setCd(729808896, cdBaseFps, false, null);
@@ -2155,20 +2160,12 @@ class HUD extends Process {
                 }
                 var var359: String;
                 if (var70) {
-                    var hero4: en.Hero;
-                    hero4 = game2.hero;
-                    var var352: Room;
-                    if (hero4._level == null) {
-                        var352 = null;
-                    } else {
-                        var var354: LevelMap = (hero4._level == null ? null : hero4._level.map);
-                        var352 = var354.getRoomAt(hero4.cx, hero4.cy);
-                    }
-                    var359 = "." + var352.getShortTplName();
+                    var hero4: en.Hero = game2.hero;
+                    var359 = "." + (hero4._level == null ? null : (hero4._level == null ? null : hero4._level.map).getRoomAt(hero4.cx, hero4.cy)).getShortTplName();
                 } else {
                     var359 = "";
                 }
-                curSeed2.set_text(text2 + "\n" + GitVersion.SHORT_HASH + " - " + var334 + var359);
+                curSeed2.set_text(text2 + ("\n" + GitVersion.SHORT_HASH + " - " + (var334 + var359)));
             }
         }
         if (this.game != null && this.game.hero != null && this.game.hero._level != null) {
@@ -2176,30 +2173,14 @@ class HUD extends Process {
             tmpPoint2.x = 0.0;
             tmpPoint2.y = 0.0;
             var pmin: h2d.col.Point = this.leftFlowT.localToGlobal(this.tmpPoint);
-            if (this.game.hero.get_globalSprX() < pmin.x + this.leftFlowT.get_outerWidth()) {
-                var globalSprY: Float;
-                globalSprY = this.game.hero.get_globalSprY();
-                var31 = pmin.y < globalSprY;
-            } else {
-                var31 = false;
-            }
-            this.toggleVisibilityLeftUI(var31);
+            this.toggleVisibilityLeftUI(this.game.hero.get_globalSprX() < pmin.x + this.leftFlowT.get_outerWidth() && this.game.hero.get_globalSprY() > pmin.y);
             if (this.minimap != null && !this.minimap.destroyed && !this.minimap.isFullscreen) {
                 var tmpPoint3: h2d.col.Point;
                 tmpPoint3 = this.tmpPoint;
                 tmpPoint3.x = 0.0;
                 tmpPoint3.y = 0.0;
                 pmin = this.minimapCont.localToGlobal(this.tmpPoint);
-                var globalSprX: Float;
-                globalSprX = this.game.hero.get_globalSprX();
-                if (pmin.x < globalSprX) {
-                    var globalSprY2: Float;
-                    globalSprY2 = this.game.hero.get_globalSprY();
-                    var31 = pmin.y < globalSprY2;
-                } else {
-                    var31 = false;
-                }
-                this.toggleVisibilityRightUI(var31);
+                this.toggleVisibilityRightUI(this.game.hero.get_globalSprX() > pmin.x && this.game.hero.get_globalSprY() > pmin.y);
             }
             if (this.speedrunLastTime != null) {
                 var timeT: String;

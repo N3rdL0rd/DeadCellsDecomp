@@ -6807,8 +6807,53 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(this.spitInf);
         var wid: Float = (this.battleground.length + 1) * 0.5;
         atk.addFrontRect(wid, 20.0, wid, null, null);
-        atk.dynOnChargeStart = function(): Void { __anon_29765(__ClosureCtx_15003.Ctx(atk, this)); };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_29768(__ClosureCtx_15040.Ctx(wid, this), __lam0); };
+        atk.dynOnChargeStart = function(): Void {
+                this.mouthSpr.set_visible(true);
+                var mouthSpr3: HSprite = this.mouthSpr;
+                mouthSpr3.posChanged = true;
+                mouthSpr3.x = 100.80000000000001;
+                var mouthSpr4: HSprite = this.mouthSpr;
+                mouthSpr4.posChanged = true;
+                mouthSpr4.y = 200.0;
+        
+        
+        
+        
+        
+                this.tw.create_(function(): Dynamic { return this.mouthSpr.y; }, function(this_: Dynamic) {
+                var mouthSpr2: HSprite = this.mouthSpr;
+                mouthSpr2.posChanged = true;
+                mouthSpr2.y = cast(this_, Float);
+            }, null, 24.0, TType.TElasticEnd, this.spitInf.charge * 1000.0);
+                atk.playChargeSfx(null, null);
+        };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+                var count: Null<Int> = this.spitInf.props.count;
+                if (this.bossLevel >= 5) count++;
+                var dx: Int = Std.int(wid / cast(count, Int));
+                for (i in 0...count) {
+                    this.delayer.addS(null, function(): Void {
+                this.spit(this.cx + this.dir * (dx * i + Std.int(wid)), this.cy);
+            }, cast(this.spitInf.props.delay, Float) * i);
+                }
+                this.mouthSpr.setFrame(1);
+                this.delayer.addS(null, function() {
+        
+        
+                this.mouthSpr.setFrame(0);
+                var tw2: Tweenie = this.tw;
+        
+        
+        
+        
+                var _tween: Tween = tw2.create_(function(): Dynamic { return this.mouthSpr.y; }, function(__lam0: Dynamic) {
+                var mouthSpr2: HSprite = this.mouthSpr;
+                mouthSpr2.posChanged = true;
+                mouthSpr2.y = cast(__lam0, Float);
+                }, null, 200.0, TType.TElasticStart, this.spitInf.charge * 1000.0);
+                _tween.end(function(): Void { this.mouthSpr.set_visible(false); });
+            }, cast(this.spitInf.props.delay, Float) * (cast(count, Int) + 1));
+        };
     }
 
     public function initDiagonalSlash(): Void {
