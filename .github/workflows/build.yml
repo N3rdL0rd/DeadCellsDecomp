@@ -20,7 +20,7 @@ jobs:
       HAXE_STD_PATH: ${{ github.workspace }}/.haxe-4.0.5/std
       HAXELIB_PATH: ${{ github.workspace }}/.haxe405-libs/haxelib
       # Engine behind the diff report and progress sites. Bumping it can change published match counts.
-      HLBC_REV: fcda700fa8b2ff043f085e1c2e71eefbc9a819c4
+      HLBC_REV: e27ec0d0951e9ddee3bc4088cd3d2eef5144ee3f
     steps:
       - uses: actions/checkout@v4
 

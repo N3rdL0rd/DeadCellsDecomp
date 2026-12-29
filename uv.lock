@@ -171,7 +171,7 @@ wheels = [
 [[package]]
 name = "crashlink"
 version = "0.0.10"
-source = { git = "https://github.com/N3rdL0rd/crashlink?rev=32be6987687407d85ef9531c902392572fa37228#32be6987687407d85ef9531c902392572fa37228" }
+source = { git = "https://github.com/N3rdL0rd/crashlink?rev=b181c3d214d2129a32b30387d76e7c41d7e754b2#b181c3d214d2129a32b30387d76e7c41d7e754b2" }
 
 [package.optional-dependencies]
 extras = [
@@ -246,7 +246,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "crashlink", extras = ["extras"], git = "https://github.com/N3rdL0rd/crashlink?rev=32be6987687407d85ef9531c902392572fa37228" }]
+requires-dist = [{ name = "crashlink", extras = ["extras"], git = "https://github.com/N3rdL0rd/crashlink?rev=b181c3d214d2129a32b30387d76e7c41d7e754b2" }]
 
 [[package]]
 name = "decorator"

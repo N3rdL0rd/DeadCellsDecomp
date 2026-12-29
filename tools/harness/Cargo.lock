@@ -450,7 +450,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 [[package]]
 name = "hlbc"
 version = "0.8.0"
-source = "git+https://github.com/N3rdL0rd/hlbc?branch=ng#fcda700fa8b2ff043f085e1c2e71eefbc9a819c4"
+source = "git+https://github.com/N3rdL0rd/hlbc?branch=ng#e27ec0d0951e9ddee3bc4088cd3d2eef5144ee3f"
 dependencies = [
  "byteorder",
  "flexstr",
@@ -464,7 +464,7 @@ dependencies = [
 [[package]]
 name = "hlbc-derive"
 version = "0.8.0"
-source = "git+https://github.com/N3rdL0rd/hlbc?branch=ng#fcda700fa8b2ff043f085e1c2e71eefbc9a819c4"
+source = "git+https://github.com/N3rdL0rd/hlbc?branch=ng#e27ec0d0951e9ddee3bc4088cd3d2eef5144ee3f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -474,7 +474,7 @@ dependencies = [
 [[package]]
 name = "hlbc-equiv"
 version = "0.1.0"
-source = "git+https://github.com/N3rdL0rd/hlbc?branch=ng#fcda700fa8b2ff043f085e1c2e71eefbc9a819c4"
+source = "git+https://github.com/N3rdL0rd/hlbc?branch=ng#e27ec0d0951e9ddee3bc4088cd3d2eef5144ee3f"
 dependencies = [
  "blake2",
  "hlbc",
