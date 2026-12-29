@@ -423,35 +423,27 @@ class Spawner extends en.Mob {
             var24 = false;
         }
         if (var24) {
-            var all: Array<tool.CPoint>;
             if (this.dh == null && super.get_pf() != null) {
-                all = ([] : Array<tool.CPoint>);
-                var pf: Platform;
-                pf = super.get_pf();
+                var all: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
+                var pf: Platform = super.get_pf();
                 var x: { function hasNext(): Bool; function next(): Int; };
                 x = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
                 while (x.hasNext()) {
-                    var x1: Int;
-                    x1 = x.next();
-                    var walkY2: Float;
-                    walkY2 = super.get_pf().walkY;
-                    var var116: Float;
-                    var116 = this.cx + this.xr;
-                    var var122: Float;
-                    var122 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                    var var125: Float;
-                    var125 = x1 + 0.5;
+                    var x1: Int = x.next();
+                    var walkY2: Float = super.get_pf().walkY;
+                    var var116: Float = this.cx + this.xr;
+                    var var122: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var var125: Float = x1 + 0.5;
                     var var44: Bool;
-                    if (Math.sqrt((var116 - var125) * (var116 - var125) + (var122 - (walkY2 + 0.5)) * (var122 - (walkY2 + 0.5))) >= 2.0) {
-                        var walkY3: Float;
-                        walkY3 = super.get_pf().walkY;
-                        var var140: Float;
-                        var140 = this.cx + this.xr;
-                        var var146: Float;
-                        var146 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                        var var149: Float;
-                        var149 = x1 + 0.5;
-                        var44 = Math.sqrt((var140 - var149) * (var140 - var149) + (var146 - (walkY3 + 0.5)) * (var146 - (walkY3 + 0.5))) <= this.range;
+                    var ty2: Float = walkY2 + 0.5;
+                    if (Math.sqrt((var116 - var125) * (var116 - var125) + (var122 - ty2) * (var122 - ty2)) >= 2.0) {
+                        var walkY3: Float = super.get_pf().walkY;
+                        var ty3: Float;
+                        var var140: Float = this.cx + this.xr;
+                        var var146: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                        var var149: Float = x1 + 0.5;
+                        ty3 = walkY3 + 0.5;
+                        var44 = Math.sqrt((var140 - var149) * (var140 - var149) + (var146 - ty3) * (var146 - ty3)) <= this.range;
                     } else {
                         var44 = false;
                     }
@@ -463,15 +455,13 @@ class Spawner extends en.Mob {
             }
             if (this.dh != null) {
                 this.dh.reset();
-                var children: Int;
-                children = 0;
+                var children: Int = 0;
                 for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 13170) : Array<en.mob.Spawnling>)) {
                     if (e.source == this && !e.destroyed && e.life > 0) {
                         children++;
                     }
                 }
-                var closest: en.Hero;
-                closest = null;
+                var closest: en.Hero = null;
                 for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
                     var var187: Float;
                     if (e1 == null) {
@@ -481,10 +471,9 @@ class Spawner extends en.Mob {
                         if (e1 == null) {
                             var189 = 99999.0;
                         } else {
-                            var var199: Float;
-                            var199 = this.cx + this.xr - (e1.cx + e1.xr);
-                            var var214: Float;
-                            var214 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                            var k0: Float = 0.020833333333333332;
+                            var var199: Float = this.cx + this.xr - (e1.cx + e1.xr);
+                            var var214: Float = this.cy + this.yr - k0 * this.hei - (e1.cy + e1.yr - k0 * e1.hei);
                             var189 = var199 * var199 + var214 * var214;
                         }
                         var187 = Math.sqrt(var189);
@@ -496,20 +485,18 @@ class Spawner extends en.Mob {
                             if (closest == null) {
                                 var222 = 99999.0;
                             } else {
-                                var var232: Float;
-                                var232 = this.cx + this.xr - (closest.cx + closest.xr);
-                                var var247: Float;
-                                var247 = this.cy + this.yr - 0.020833333333333332 * this.hei - (closest.cy + closest.yr - 0.020833333333333332 * closest.hei);
+                                var k1: Float = 0.020833333333333332;
+                                var var232: Float = this.cx + this.xr - (closest.cx + closest.xr);
+                                var var247: Float = this.cy + this.yr - k1 * this.hei - (closest.cy + closest.yr - k1 * closest.hei);
                                 var222 = var232 * var232 + var247 * var247;
                             }
                             var var252: Float;
                             if (e1 == null) {
                                 var252 = 99999.0;
                             } else {
-                                var var262: Float;
-                                var262 = this.cx + this.xr - (e1.cx + e1.xr);
-                                var var277: Float;
-                                var277 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                                var k2: Float = 0.020833333333333332;
+                                var var262: Float = this.cx + this.xr - (e1.cx + e1.xr);
+                                var var277: Float = this.cy + this.yr - k2 * this.hei - (e1.cy + e1.yr - k2 * e1.hei);
                                 var252 = var262 * var262 + var277 * var277;
                             }
                             var281 = var222 > var252;
@@ -519,91 +506,48 @@ class Spawner extends en.Mob {
                         if (var281) {
                             closest = e1;
                         }
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
-                        cd3._setF(-2082471936, 5.0 * this.cd.baseFps, false);
-                        var dh2: tool.DecisionHelper<Dynamic>;
-                        dh2 = this.dh;
-                        var elementsCount2: Int;
-                        elementsCount2 = dh2.elementsCount;
-                        for (var59 in 0...elementsCount2) {
-                            var var63: Bool;
-                            if (!dh2.all[var59].out) {
-                                var var325: Float;
-                                var325 = (dh2.all[var59].item : tool.CPoint).cx - e1.cx;
-                                var63 = (var325 < 0.0 ? -var325 : var325) <= 2.0;
-                            } else {
-                                var63 = false;
-                            }
-                            if (var63) {
-                                dh2.all[var59].out = true;
-                            }
-                        }
-                        var dh3: tool.DecisionHelper<Dynamic>;
-                        dh3 = this.dh;
-                        var elementsCount3: Int;
-                        elementsCount3 = dh3.elementsCount;
-                        for (var338 in 0...elementsCount3) {
-                            if (!dh3.all[var338].out) {
-                                var var355: Float;
-                                var355 = (dh3.all[var338].item : tool.CPoint).cx - e1.cx;
-                                var var358: tool.DecisionHelper.DecisionElement<Dynamic>;
-                                var358 = dh3.all[var338];
-                                var358.score += -(var355 < 0.0 ? -var355 : var355) + Std.random(3);
-                            }
-                        }
-                        var dh4: tool.DecisionHelper<Dynamic>;
-                        dh4 = this.dh;
-                        var elementsCount4: Int;
-                        elementsCount4 = dh4.elementsCount;
-                        for (var373 in 0...elementsCount4) {
-                            if (!dh4.all[var373].out) {
-                                var var382: tool.DecisionHelper.DecisionElement<Dynamic>;
-                                var382 = dh4.all[var373];
-                                var382.score += (this.cd.fastCheck.exists(436207616 | ((dh4.all[var373].item : tool.CPoint).cx & 2097151)) ? -6.0 : 0.0);
-                            }
-                        }
+                        this.cd._setF(-2082471936, 5.0 * this.cd.baseFps, false);
+                        (cast this.dh : tool.DecisionHelper<tool.CPoint>).remove(function(element1) {
+                            var var325: Float = element1.cx - e1.cx;
+                            return (var325 < 0.0 ? -var325 : var325) <= 2.0;
+                        });
+                        (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element1) {
+                            var var355: Float = element1.cx - e1.cx;
+                            return -(var355 < 0.0 ? -var355 : var355) + Std.random(3);
+                        });
+                        (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element1) return this.cd.fastCheck.exists(436207616 | (element1.cx & 2097151)) ? -6.0 : 0.0);
                         break;
                     }
                 }
-                var maxChildren: Int;
-                maxChildren = (this.cd.fastCheck.exists(-2082471936) ? 3 : 1);
-                if (children >= maxChildren) {
-                    var cd4: tool.Cooldown;
-                    cd4 = this.cd;
-                    cd4._setF(-2080374784, (1.0 + Math.random() * 0.5) * this.cd.baseFps, false);
+                if (children >= (this.cd.fastCheck.exists(-2082471936) ? 3 : 1)) {
+                    var cdA = this.cd;
+                            var cdAFps = this.cd;
+                    cdA._setF(-2080374784, (1.0 + Math.random() * 0.5) * cdAFps.baseFps, false);
                 } else {
                     if (!this.cd.fastCheck.exists(-2080374784)) {
-                        var pt: tool.CPoint;
-                        pt = this.dh.getBest();
+                        var pt: tool.CPoint = (cast this.dh : tool.DecisionHelper<tool.CPoint>).getBest();
                         if (pt != null) {
-                            var cd5: tool.Cooldown;
-                            cd5 = this.cd;
-                            var var449: Int;
-                            var449 = 436207616 | (pt.cx & 2097151);
-                            cd5._setF(var449, 5.0 * this.cd.baseFps, false);
-                            var cd6: tool.Cooldown;
-                            cd6 = this.cd;
-                            cd6._setF(-2080374784, (0.4 + Math.random() * 0.4) * this.cd.baseFps, false);
-                            var tx: Float;
-                            tx = (pt.cx + 0.5) * 24.0;
-                            var ty: Int;
-                            ty = (pt.cy + 1) * 24;
+                            this.cd._setF(436207616 | (pt.cx & 2097151), 5.0 * this.cd.baseFps, false);
+                            var cdB = this.cd;
+                            var cdBFps = this.cd;
+                            cdB._setF(-2080374784, (0.4 + Math.random() * 0.4) * cdBFps.baseFps, false);
+                            var tx: Float = (pt.cx + 0.5) * 24.0;
+                            var ty: Int = (pt.cy + 1) * 24;
                             this._level.fx.liquidLine((this.cx + this.xr) * 24.0 + 33 * (tx < (this.cx + this.xr) * 24.0 ? -1 : 1), (this.cy + this.yr) * 24.0 - 51.0, tx, ty, 16088594, 10634812);
-                            var dr2: Float;
-                            dr2 = this.dr;
-                            var var553: Int;
-                            var553 = (tx < (this.cx + this.xr) * 24.0 ? 1 : -1);
-                            var var558: Float;
-                            var558 = Math.random() * 0.005000000000000001;
-                            this.dr = dr2 + var553 * (0.015 + var558);
-                            this._level.game.delayer.addS(null, () -> __anon_28755(__ClosureCtx_14111.Ctx(closest, this, pt, tx, ty)), 0.4);
-                            var life3: Int;
-                            life3 = this.life;
-                            if (this._infos == null) {
+                            this.dr += (tx < (this.cx + this.xr) * 24.0 ? 1 : -1) * (0.015 + (Math.random() * 0.005000000000000001 : Float));
+                            this._level.game.delayer.addS(null, function(): Void {
+                                var e: en.mob.Spawnling = new en.mob.Spawnling(this._level, pt.cx, pt.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
+                                e.init();
+                                e.source = this;
+                                if (closest != null) {
+                                    e.addThreat(closest, 1.0);
+                                    e.lookAt(closest);
+                                }
+                                this._level.fx.slimeGround(tx, ty, 16088594, 10634812, null);
+                            }, 0.4);
+                            this.life -= Std.int(Const.scaleMobValueToTier(({ if (this._infos == null) {
                                 this._infos = Data.mob.byId.get(this.type);
-                            }
-                            this.life = life3 - Std.int(Const.scaleMobValueToTier(this._infos.props.actionCost, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)));
+                            } this._infos; }).props.actionCost, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)));
                             if (this.life <= 0) {
                                 this.onDie();
                             }

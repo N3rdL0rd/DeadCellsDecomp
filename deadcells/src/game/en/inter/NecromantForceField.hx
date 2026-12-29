@@ -338,6 +338,18 @@ class NecromantForceField extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
+        inline function colorizeWhite(p: HParticle, c: Int): Void {
+            var ratio: Float = 1.0;
+            var r: Float = ((16777215 : UInt) >>> 16 : UInt);
+            var r2: Float = r + ((c >>> 16 : UInt) - r) * ratio;
+            p.r = Std.int((r2 > 0.0 ? r2 + 0.5 : (r2 < 0.0 ? r2 - 0.5 : 0.0))) / 255.0;
+            var g: Float = ((16777215 : UInt) >>> 8 & 255 : UInt);
+            var g2: Float = g + ((c >>> 8 & 255 : UInt) - g) * ratio;
+            p.g = Std.int((g2 > 0.0 ? g2 + 0.5 : (g2 < 0.0 ? g2 - 0.5 : 0.0))) / 255.0;
+            var b: Float = ((16777215 : UInt) & 255 : UInt);
+            var b2: Float = b + ((c & 255 : UInt) - b) * ratio;
+            p.b = Std.int((b2 > 0.0 ? b2 + 0.5 : (b2 < 0.0 ? b2 - 0.5 : 0.0))) / 255.0;
+        }
         super.fixedUpdate();
         var var3: Bool;
         if (this.get_hero() != null) {
@@ -354,10 +366,7 @@ class NecromantForceField extends en.Interactive {
             var8 = false;
         }
         if (var8) {
-            var hitbox2: en.inter.NecromantForceField.Hitbox = this.hitbox;
-            var var154: Float = this.cx + this.xr;
-            var hero3: en.Hero = this.get_hero();
-            hitbox2.setPosPixel(var154 * 24.0, (hero3.cy + hero3.yr) * 24.0);
+            this.hitbox.setPosPixel((this.cx + this.xr) * 24.0, ({ var hero3: en.Hero = this.get_hero(); (hero3.cy + hero3.yr) * 24.0; }));
         }
         var var12: Bool;
         if (this.parent != null) {
@@ -377,7 +386,7 @@ class NecromantForceField extends en.Interactive {
             var signMod: ((Float, Float) -> Float) = MLib.hMod;
             var sign: ((Float) -> Int) = MLib.sign;
             var round: ((Float) -> Int) = MLib.round;
-            var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+            var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
             var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
             var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
             var rad: ((Float) -> Float) = MLib.toRad;
@@ -389,7 +398,7 @@ class NecromantForceField extends en.Interactive {
             var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
             var isNaN: ((Float) -> Bool) = Math.isNaN;
             var isEven: ((Int) -> Bool) = MLib.isEven;
-            var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+            var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
             var int: ((Int) -> Int) = (v) -> v;
             var imin: ((Int, Int) -> Int) = MLib.min;
             var floor: ((Float) -> Int) = MLib.floor;
@@ -399,6 +408,7 @@ class NecromantForceField extends en.Interactive {
             var deg: ((Float) -> Float) = MLib.toDeg;
             var cos: ((Float) -> Float) = Math.cos;
             var fx2: Fx = this._level.fx;
+            var colorMain: Int = 54783;
             var colorCore: Int = 6306536;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var var58: tool.FxTileCache.FxTile = assetsFxTile._fxLongChargeLine[Std.random(assetsFxTile._fxLongChargeLine.length)];
@@ -419,7 +429,6 @@ class NecromantForceField extends en.Interactive {
             var GRID: Int = 24;
             var fx: Fx = fx2;
             var barrier: en.inter.NecromantForceField = this;
-            var colorMain: Int = 54783;
             var fxLongChargeLine: tool.FxTileCache.FxTile = var58;
             var fxLightning: tool.FxTileCache.FxTile = var61;
             var fxDotWhite: tool.FxTileCache.FxTile = var63;
@@ -433,357 +442,158 @@ class NecromantForceField extends en.Interactive {
             var time: Float = ftime * 0.06;
             var n: Int = ceil(hei / (6 * ConstGRID));
             var h: Float = hei / n;
-            var p: HParticle;
             for (j in 0...n) {
-                p = fx.allocTop(fxLongChargeLine, x + -1.0 * w, y - h * 0.5 - j * h, (null : { var __alloc: Int; }));
-                var var235: Float;
-                var235 = 16777215 >>> 16;
-                var var241: Float;
-                var241 = var235 + (((colorMain >>> 16)) - var235) * 1.0;
-                p.r = Std.int((var241 > 0.0 ? var241 + 0.5 : (var241 < 0.0 ? var241 - 0.5 : 0.0))) / 255.0;
-                var var255: Float;
-                var255 = 16777215 >>> 8 & 255;
-                var var262: Float;
-                var262 = var255 + (((colorMain >>> 8 & 255)) - var255) * 1.0;
-                p.g = Std.int((var262 > 0.0 ? var262 + 0.5 : (var262 < 0.0 ? var262 - 0.5 : 0.0))) / 255.0;
-                var var274: Float;
-                var274 = 16777215 & 255;
-                var var279: Float;
-                var279 = var274 + (((colorMain & 255 : UInt)) - var274) * 1.0;
-                p.b = Std.int((var279 > 0.0 ? var279 + 0.5 : (var279 < 0.0 ? var279 - 0.5 : 0.0))) / 255.0;
+                var p: HParticle = fx.allocTop(fxLongChargeLine, x + -1.0 * w, y - h * 0.5 - j * h, (null : { var __alloc: Int; }));
+                colorizeWhite(p, colorMain);
                 p.setFadeS(rnd(0.2, 0.6), 0.0, rnd(0.1, 0.15));
                 p.rotation = 1.57;
-                var pT: h2d.Tile;
-                pT = p.t;
                 p.scaleX = h / p.t.width;
-                var pScaleX: Float;
-                pScaleX = p.scaleX;
                 p.scaleX *= irnd(1, 1, true);
                 p.scaleY = rnd(1.0, 2.5);
                 p.set_lifeS(rnd(0.03, 0.06));
             }
             for (j in 0...n) {
-                p = fx.allocTop(fxLongChargeLine, x + w, y - h * 0.5 - j * h, (null : { var __alloc: Int; }));
-                var var333: Float;
-                var333 = 16777215 >>> 16;
-                var var339: Float;
-                var339 = var333 + (((colorMain >>> 16)) - var333) * 1.0;
-                p.r = Std.int((var339 > 0.0 ? var339 + 0.5 : (var339 < 0.0 ? var339 - 0.5 : 0.0))) / 255.0;
-                var var354: Float;
-                var354 = 16777215 >>> 8 & 255;
-                var var362: Float;
-                var362 = var354 + (((colorMain >>> 8 & 255)) - var354) * 1.0;
-                p.g = Std.int((var362 > 0.0 ? var362 + 0.5 : (var362 < 0.0 ? var362 - 0.5 : 0.0))) / 255.0;
-                var var375: Float;
-                var375 = 16777215 & 255;
-                var var381: Float;
-                var381 = var375 + (((colorMain & 255 : UInt)) - var375) * 1.0;
-                p.b = Std.int((var381 > 0.0 ? var381 + 0.5 : (var381 < 0.0 ? var381 - 0.5 : 0.0))) / 255.0;
-                p.setFadeS(rnd(0.2, 0.6), 0.0, rnd(0.1, 0.15));
-                p.rotation = 1.57;
-                var pT2: h2d.Tile;
-                pT2 = p.t;
-                p.scaleX = h / p.t.width;
-                var pScaleX2: Float;
-                pScaleX2 = p.scaleX;
-                p.scaleX *= irnd(1, 1, true);
-                p.scaleY = rnd(1.0, 2.5);
-                p.set_lifeS(rnd(0.03, 0.06));
+                var rtParticleValue107: HParticle = fx.allocTop(fxLongChargeLine, x + w, y - h * 0.5 - j * h, (null : { var __alloc: Int; }));
+                colorizeWhite(rtParticleValue107, colorMain);
+                rtParticleValue107.setFadeS(rnd(0.2, 0.6), 0.0, rnd(0.1, 0.15));
+                rtParticleValue107.rotation = 1.57;
+                rtParticleValue107.scaleX = h / rtParticleValue107.t.width;
+                rtParticleValue107.scaleX *= irnd(1, 1, true);
+                rtParticleValue107.scaleY = rnd(1.0, 2.5);
+                rtParticleValue107.set_lifeS(rnd(0.03, 0.06));
             }
-            var a: Float;
             for (j in 0...n) {
-                p = fx.allocTop(fxLongChargeLine, x + 6.0, y - h * 0.5 - j * h, (null : { var __alloc: Int; }));
-                var var438: Float;
-                var438 = 16777215 >>> 16;
-                var var444: Float;
-                var444 = var438 + (((colorMain >>> 16)) - var438) * 1.0;
-                p.r = Std.int((var444 > 0.0 ? var444 + 0.5 : (var444 < 0.0 ? var444 - 0.5 : 0.0))) / 255.0;
-                var var459: Float;
-                var459 = 16777215 >>> 8 & 255;
-                var var467: Float;
-                var467 = var459 + (((colorMain >>> 8 & 255)) - var459) * 1.0;
-                p.g = Std.int((var467 > 0.0 ? var467 + 0.5 : (var467 < 0.0 ? var467 - 0.5 : 0.0))) / 255.0;
-                var var480: Float;
-                var480 = 16777215 & 255;
-                var var486: Float;
-                var486 = var480 + (((colorMain & 255 : UInt)) - var480) * 1.0;
-                p.b = Std.int((var486 > 0.0 ? var486 + 0.5 : (var486 < 0.0 ? var486 - 0.5 : 0.0))) / 255.0;
-                p.a = 0.1;
-                p.rotation = 1.57;
-                var pT3: h2d.Tile;
-                pT3 = p.t;
-                p.scaleX = h / p.t.width;
-                var pScaleX3: Float;
-                pScaleX3 = p.scaleX;
-                p.scaleX *= irnd(1, 1, true);
-                var pT4: h2d.Tile;
-                pT4 = p.t;
-                p.scaleY = w / p.t.height * 6.0;
-                p.set_lifeS(rnd(0.03, 0.06));
+                var rtParticleValue119: HParticle = fx.allocTop(fxLongChargeLine, x + 6.0, y - h * 0.5 - j * h, (null : { var __alloc: Int; }));
+                colorizeWhite(rtParticleValue119, colorMain);
+                rtParticleValue119.a = 0.1;
+                rtParticleValue119.rotation = 1.57;
+                rtParticleValue119.scaleX = h / rtParticleValue119.t.width;
+                rtParticleValue119.scaleX *= irnd(1, 1, true);
+                rtParticleValue119.scaleY = w / rtParticleValue119.t.height * 6.0;
+                rtParticleValue119.set_lifeS(rnd(0.03, 0.06));
             }
             var rx: Float = w - 2.0;
-            var barrierCHei: Int = barrier.cHei;
             var i: Int;
-            for (h1 in 0...barrierCHei) {
-                time *= 2.0;
-                n = irnd(2, 4);
-                for (i in 0...n) {
-                    if (i == 0 && h1 == 0 || i == n - 1 && h1 == barrier.cHei - 1) {
+            for (h1 in 0...barrier.cHei) {
+                var time2: Float = time * 2.0;
+                var rtParticleValue133: Int = irnd(2, 4);
+                for (i in 0...rtParticleValue133) {
+                    if (i == 0 && h1 == 0) {
+                        continue;
+                    }
+                    if (i == rtParticleValue133 - 1 && h1 == barrier.cHei - 1) {
                         continue;
                     }
                     var tile: tool.FxTileCache.FxTile;
                     if (irnd(0, 4) == 0) {
-                        var var538: Array<tool.FxTileCache.FxTile>;
-                        var538 = cast _assetsTile._fxHollowFace;
                         tile = _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)];
                     } else {
-                        var var545: Array<tool.FxTileCache.FxTile>;
-                        var545 = cast _assetsTile._fxFace;
                         tile = _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)];
                     }
-                    var lightningY: Float;
-                    lightningY = y - h1 * ConstGRID - i * (ConstGRID / (n - 1));
-                    p = fx.allocTop(tile, x + rx * cos(time), lightningY, (null : { var __alloc: Int; }));
-                    var var571: Float;
-                    var571 = 16777215 >>> 16;
-                    var var577: Float;
-                    var577 = var571 + (((colorMain >>> 16)) - var571) * 1.0;
-                    p.r = Std.int((var577 > 0.0 ? var577 + 0.5 : (var577 < 0.0 ? var577 - 0.5 : 0.0))) / 255.0;
-                    var var592: Float;
-                    var592 = 16777215 >>> 8 & 255;
-                    var var600: Float;
-                    var600 = var592 + (((colorMain >>> 8 & 255)) - var592) * 1.0;
-                    p.g = Std.int((var600 > 0.0 ? var600 + 0.5 : (var600 < 0.0 ? var600 - 0.5 : 0.0))) / 255.0;
-                    var var612: Float;
-                    var612 = 16777215 & 255;
-                    var var617: Float;
-                    var617 = var612 + (((colorMain & 255 : UInt)) - var612) * 1.0;
-                    p.b = Std.int((var617 > 0.0 ? var617 + 0.5 : (var617 < 0.0 ? var617 - 0.5 : 0.0))) / 255.0;
-                    p.setFadeS(rnd(0.3, 0.4) * (0.1 + 0.9 * sin(3.14 * i / (n - 1))), rnd(0.1, 0.3), rnd(0.2, 0.5));
-                    var pMaxAlpha: Float;
-                    pMaxAlpha = p.maxAlpha;
-                    var var657: Float;
-                    var657 = p.maxAlpha * (0.7 + 0.3 * sin(time));
-                    if (var657 < p.a) {
-                        p.a = var657;
+                    var rtParticleValue144: HParticle = fx.allocTop(tile, x + rx * cos(time2), (y - h1 * ConstGRID - i * (ConstGRID / (rtParticleValue133 - 1))), (null : { var __alloc: Int; }));
+                    colorizeWhite(rtParticleValue144, colorMain);
+                    rtParticleValue144.setFadeS(rnd(0.3, 0.4) * (0.1 + 0.9 * sin(3.14 * i / (rtParticleValue133 - 1))), rnd(0.1, 0.3), rnd(0.2, 0.5));
+                    var var657: Float = rtParticleValue144.maxAlpha * (0.7 + 0.3 * sin(time2));
+                    if (var657 < rtParticleValue144.a) {
+                        rtParticleValue144.a = var657;
                     }
-                    p.maxAlpha = var657;
-                    p.rotation = rnd(0.0, 6.28);
-                    p.scaleY = rnd(0.5, 0.8) * (0.7 + 0.3 * sin(time));
-                    p.scaleX = rnd(0.3, 0.5);
-                    p.set_lifeS(rnd(0.1, 0.2));
+                    rtParticleValue144.maxAlpha = var657;
+                    rtParticleValue144.rotation = rnd(0.0, 6.28);
+                    rtParticleValue144.scaleY = rnd(0.5, 0.8) * (0.7 + 0.3 * sin(time2));
+                    rtParticleValue144.scaleX = rnd(0.3, 0.5);
+                    rtParticleValue144.set_lifeS(rnd(0.1, 0.2));
                 }
             }
             i = 0;
             while (i < 8) {
                 i++;
-                p = fx.allocTop(fxDotWhite, x - 1.0 + irnd(1, 1, true) * w, y - rnd(30.0, hei - 30), (null : { var __alloc: Int; }));
-                var var705: Float;
-                var705 = 16777215 >>> 16;
-                var var711: Float;
-                var711 = var705 + (((colorMain >>> 16)) - var705) * 1.0;
-                p.r = Std.int((var711 > 0.0 ? var711 + 0.5 : (var711 < 0.0 ? var711 - 0.5 : 0.0))) / 255.0;
-                var var726: Float;
-                var726 = 16777215 >>> 8 & 255;
-                var var734: Float;
-                var734 = var726 + (((colorMain >>> 8 & 255)) - var726) * 1.0;
-                p.g = Std.int((var734 > 0.0 ? var734 + 0.5 : (var734 < 0.0 ? var734 - 0.5 : 0.0))) / 255.0;
-                var var747: Float;
-                var747 = 16777215 & 255;
-                var var753: Float;
-                var753 = var747 + (((colorMain & 255 : UInt)) - var747) * 1.0;
-                p.b = Std.int((var753 > 0.0 ? var753 + 0.5 : (var753 < 0.0 ? var753 - 0.5 : 0.0))) / 255.0;
-                p.dy = -rnd(0.0, 4.0);
-                p.frictX = p.frictY = rnd(0.85, 0.9);
-                p.set_lifeS(rnd(0.03, 0.1));
+                var rtParticleValue161: HParticle = fx.allocTop(fxDotWhite, x - 1.0 + irnd(1, 1, true) * w, y - rnd(30.0, hei - 30), (null : { var __alloc: Int; }));
+                colorizeWhite(rtParticleValue161, colorMain);
+                rtParticleValue161.dy = -rnd(0.0, 4.0);
+                rtParticleValue161.frictX = rtParticleValue161.frictY = rnd(0.85, 0.9);
+                rtParticleValue161.set_lifeS(rnd(0.03, 0.1));
             }
-            p = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), y, (null : { var __alloc: Int; }));
-            var var789: Float = 16777215 >>> 16;
-            var var795: Float = var789 + ((((colorMain >>> 16 : UInt))) - var789) * 1.0;
-            p.r = Std.int((var795 > 0.0 ? var795 + 0.5 : (var795 < 0.0 ? var795 - 0.5 : 0.0))) / 255.0;
-            var var810: Float = 16777215 >>> 8 & 255;
-            var var818: Float = var810 + ((((colorMain >>> 8 & 255 : UInt))) - var810) * 1.0;
-            p.g = Std.int((var818 > 0.0 ? var818 + 0.5 : (var818 < 0.0 ? var818 - 0.5 : 0.0))) / 255.0;
-            var var831: Float = 16777215 & 255;
-            var var837: Float = var831 + (((colorMain & 255 : UInt)) - var831) * 1.0;
-            p.b = Std.int((var837 > 0.0 ? var837 + 0.5 : (var837 < 0.0 ? var837 - 0.5 : 0.0))) / 255.0;
+            var rtParticleValue167: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), y, (null : { var __alloc: Int; }));
+            colorizeWhite(rtParticleValue167, colorMain);
             var var850: Float = rnd(0.6, 0.9);
-            if (var850 < p.a) {
-                p.a = var850;
+            if (var850 < rtParticleValue167.a) {
+                rtParticleValue167.a = var850;
             }
-            p.maxAlpha = var850;
-            p.alphaFlicker = 0.5;
-            p.scaleX = rnd(0.6, 0.8, true);
-            p.scaleY = rnd(0.3, 0.5, true);
-            p.scaleMul = rnd(0.94, 0.97);
-            p.set_lifeS(rnd(0.03, 0.06));
-            p = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), y, (null : { var __alloc: Int; }));
-            var var882: Float = 16777215 >>> 16;
-            var var888: Float = var882 + ((((colorMain >>> 16 : UInt))) - var882) * 1.0;
-            p.r = Std.int((var888 > 0.0 ? var888 + 0.5 : (var888 < 0.0 ? var888 - 0.5 : 0.0))) / 255.0;
-            var var903: Float = 16777215 >>> 8 & 255;
-            var var911: Float = var903 + ((((colorMain >>> 8 & 255 : UInt))) - var903) * 1.0;
-            p.g = Std.int((var911 > 0.0 ? var911 + 0.5 : (var911 < 0.0 ? var911 - 0.5 : 0.0))) / 255.0;
-            var var924: Float = 16777215 & 255;
-            var var930: Float = var924 + (((colorMain & 255 : UInt)) - var924) * 1.0;
-            p.b = Std.int((var930 > 0.0 ? var930 + 0.5 : (var930 < 0.0 ? var930 - 0.5 : 0.0))) / 255.0;
+            rtParticleValue167.maxAlpha = var850;
+            rtParticleValue167.alphaFlicker = 0.5;
+            rtParticleValue167.scaleX = rnd(0.6, 0.8, true);
+            rtParticleValue167.scaleY = rnd(0.3, 0.5, true);
+            rtParticleValue167.scaleMul = rnd(0.94, 0.97);
+            rtParticleValue167.set_lifeS(rnd(0.03, 0.06));
+            var rtParticleValue179: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), y, (null : { var __alloc: Int; }));
+            colorizeWhite(rtParticleValue179, colorMain);
             var var943: Float = rnd(0.6, 0.9);
-            if (var943 < p.a) {
-                p.a = var943;
+            if (var943 < rtParticleValue179.a) {
+                rtParticleValue179.a = var943;
             }
-            p.maxAlpha = var943;
-            p.alphaFlicker = 0.5;
-            p.scaleX = rnd(0.6, 0.8, true);
-            p.scaleY = rnd(0.3, 0.5, true);
-            p.scaleMul = rnd(0.94, 0.97);
-            p.set_lifeS(rnd(0.03, 0.06));
+            rtParticleValue179.maxAlpha = var943;
+            rtParticleValue179.alphaFlicker = 0.5;
+            rtParticleValue179.scaleX = rnd(0.6, 0.8, true);
+            rtParticleValue179.scaleY = rnd(0.3, 0.5, true);
+            rtParticleValue179.scaleMul = rnd(0.94, 0.97);
+            rtParticleValue179.set_lifeS(rnd(0.03, 0.06));
             i = 0;
-            var d: Float;
-            var s: Float;
             while (i < 4) {
                 i++;
-                d = rnd(0.0, 1.0);
-                var var975: Float;
-                var975 = x + d * 40.0 * irnd(1, 1, true);
-                p = fx.allocTop(fxDotWhite, var975, y + rnd(-5.0, 10.0), (null : { var __alloc: Int; }));
-                p.setFadeS(rnd(0.6, 1.0), rnd(0.1, 0.2), rnd(0.1, 0.2));
-                var var1000: Float;
-                var1000 = 16777215 >>> 16;
-                var var1006: Float;
-                var1006 = var1000 + (((colorMain >>> 16)) - var1000) * 1.0;
-                p.r = Std.int((var1006 > 0.0 ? var1006 + 0.5 : (var1006 < 0.0 ? var1006 - 0.5 : 0.0))) / 255.0;
-                var var1021: Float;
-                var1021 = 16777215 >>> 8 & 255;
-                var var1029: Float;
-                var1029 = var1021 + (((colorMain >>> 8 & 255)) - var1021) * 1.0;
-                p.g = Std.int((var1029 > 0.0 ? var1029 + 0.5 : (var1029 < 0.0 ? var1029 - 0.5 : 0.0))) / 255.0;
-                var var1042: Float;
-                var1042 = 16777215 & 255;
-                var var1048: Float;
-                var1048 = var1042 + (((colorMain & 255 : UInt)) - var1042) * 1.0;
-                p.b = Std.int((var1048 > 0.0 ? var1048 + 0.5 : (var1048 < 0.0 ? var1048 - 0.5 : 0.0))) / 255.0;
-                var var1062: Float;
-                var1062 = rnd(2.0, 3.0) * d;
-                var pY: Float;
-                pY = p.y;
-                var var1064: Float;
-                var1064 = y - p.y;
-                var pX: Float;
-                pX = p.x;
-                var var1067: Float;
-                var1067 = Math.atan2(var1064, x - p.x);
-                var var1068: Float;
-                var1068 = Math.cos(var1067);
-                p.dx = var1068 * var1062;
-                var var1070: Float;
-                var1070 = Math.sin(var1067);
-                p.dy = var1070 * var1062;
-                var pY2: Float;
-                pY2 = p.y;
-                var var1075: Float;
-                var1075 = y - 100.0 - p.y;
-                var pX2: Float;
-                pX2 = p.x;
-                a = atan2(var1075, x - p.x);
-                s = rnd(0.15, 0.3) * (1.0 - d);
-                var var1084: Float;
-                var1084 = sin(a);
-                p.gy = var1084 * s;
-                p.frictX = p.frictY = rnd(0.8, 0.9);
-                p.set_lifeS(rnd(0.4, 1.0));
+                var d: Float = rnd(0.0, 1.0);
+                var rtParticleValue197: HParticle = fx.allocTop(fxDotWhite, (x + d * 40.0 * irnd(1, 1, true)), y + rnd(-5.0, 10.0), (null : { var __alloc: Int; }));
+                rtParticleValue197.setFadeS(rnd(0.6, 1.0), rnd(0.1, 0.2), rnd(0.1, 0.2));
+                colorizeWhite(rtParticleValue197, colorMain);
+                var var1062: Float = rnd(2.0, 3.0) * d;
+                var var1067: Float = Math.atan2((y - rtParticleValue197.y), x - rtParticleValue197.x);
+                rtParticleValue197.dx = Math.cos(var1067) * var1062;
+                rtParticleValue197.dy = Math.sin(var1067) * var1062;
+                var a: Float = atan2((y - 100.0 - rtParticleValue197.y), x - rtParticleValue197.x);
+                var s: Float = rnd(0.15, 0.3) * (1.0 - d);
+                rtParticleValue197.gy = sin(a) * s;
+                rtParticleValue197.frictX = rtParticleValue197.frictY = rnd(0.8, 0.9);
+                rtParticleValue197.set_lifeS(rnd(0.4, 1.0));
             }
-            p = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), topY, (null : { var __alloc: Int; }));
-            var var1107: Float = 16777215 >>> 16;
-            var var1113: Float = var1107 + ((((colorMain >>> 16 : UInt))) - var1107) * 1.0;
-            p.r = Std.int((var1113 > 0.0 ? var1113 + 0.5 : (var1113 < 0.0 ? var1113 - 0.5 : 0.0))) / 255.0;
-            var var1128: Float = 16777215 >>> 8 & 255;
-            var var1136: Float = var1128 + ((((colorMain >>> 8 & 255 : UInt))) - var1128) * 1.0;
-            p.g = Std.int((var1136 > 0.0 ? var1136 + 0.5 : (var1136 < 0.0 ? var1136 - 0.5 : 0.0))) / 255.0;
-            var var1149: Float = 16777215 & 255;
-            var var1155: Float = var1149 + (((colorMain & 255 : UInt)) - var1149) * 1.0;
-            p.b = Std.int((var1155 > 0.0 ? var1155 + 0.5 : (var1155 < 0.0 ? var1155 - 0.5 : 0.0))) / 255.0;
+            var rtParticleValue210: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), topY, (null : { var __alloc: Int; }));
+            colorizeWhite(rtParticleValue210, colorMain);
             var var1168: Float = rnd(0.6, 0.9);
-            if (var1168 < p.a) {
-                p.a = var1168;
+            if (var1168 < rtParticleValue210.a) {
+                rtParticleValue210.a = var1168;
             }
-            p.maxAlpha = var1168;
-            p.alphaFlicker = 0.5;
-            p.scaleX = rnd(0.6, 0.8, true);
-            p.scaleY = rnd(0.3, 0.5, true);
-            p.scaleMul = rnd(0.94, 0.97);
-            p.set_lifeS(rnd(0.03, 0.06));
-            p = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), topY, (null : { var __alloc: Int; }));
-            var var1200: Float = 16777215 >>> 16;
-            var var1206: Float = var1200 + ((((colorMain >>> 16 : UInt))) - var1200) * 1.0;
-            p.r = Std.int((var1206 > 0.0 ? var1206 + 0.5 : (var1206 < 0.0 ? var1206 - 0.5 : 0.0))) / 255.0;
-            var var1221: Float = 16777215 >>> 8 & 255;
-            var var1229: Float = var1221 + ((((colorMain >>> 8 & 255 : UInt))) - var1221) * 1.0;
-            p.g = Std.int((var1229 > 0.0 ? var1229 + 0.5 : (var1229 < 0.0 ? var1229 - 0.5 : 0.0))) / 255.0;
-            var var1242: Float = 16777215 & 255;
-            var var1248: Float = var1242 + (((colorMain & 255 : UInt)) - var1242) * 1.0;
-            p.b = Std.int((var1248 > 0.0 ? var1248 + 0.5 : (var1248 < 0.0 ? var1248 - 0.5 : 0.0))) / 255.0;
+            rtParticleValue210.maxAlpha = var1168;
+            rtParticleValue210.alphaFlicker = 0.5;
+            rtParticleValue210.scaleX = rnd(0.6, 0.8, true);
+            rtParticleValue210.scaleY = rnd(0.3, 0.5, true);
+            rtParticleValue210.scaleMul = rnd(0.94, 0.97);
+            rtParticleValue210.set_lifeS(rnd(0.03, 0.06));
+            var rtParticleValue222: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), topY, (null : { var __alloc: Int; }));
+            colorizeWhite(rtParticleValue222, colorMain);
             var var1261: Float = rnd(0.6, 0.9);
-            if (var1261 < p.a) {
-                p.a = var1261;
+            if (var1261 < rtParticleValue222.a) {
+                rtParticleValue222.a = var1261;
             }
-            p.maxAlpha = var1261;
-            p.alphaFlicker = 0.5;
-            p.scaleX = rnd(0.6, 0.8, true);
-            p.scaleY = rnd(0.3, 0.5, true);
-            p.scaleMul = rnd(0.94, 0.97);
-            p.set_lifeS(rnd(0.03, 0.06));
+            rtParticleValue222.maxAlpha = var1261;
+            rtParticleValue222.alphaFlicker = 0.5;
+            rtParticleValue222.scaleX = rnd(0.6, 0.8, true);
+            rtParticleValue222.scaleY = rnd(0.3, 0.5, true);
+            rtParticleValue222.scaleMul = rnd(0.94, 0.97);
+            rtParticleValue222.set_lifeS(rnd(0.03, 0.06));
             i = 0;
             while (i < 4) {
                 i++;
-                d = rnd(0.0, 1.0);
-                var var1293: Float;
-                var1293 = x + d * 40.0 * irnd(1, 1, true);
-                p = fx.allocTop(fxDotWhite, var1293, topY + rnd(-10.0, 5.0), (null : { var __alloc: Int; }));
-                p.setFadeS(rnd(0.6, 1.0), rnd(0.1, 0.2), rnd(0.1, 0.2));
-                var var1318: Float;
-                var1318 = 16777215 >>> 16;
-                var var1324: Float;
-                var1324 = var1318 + (((colorMain >>> 16)) - var1318) * 1.0;
-                p.r = Std.int((var1324 > 0.0 ? var1324 + 0.5 : (var1324 < 0.0 ? var1324 - 0.5 : 0.0))) / 255.0;
-                var var1339: Float;
-                var1339 = 16777215 >>> 8 & 255;
-                var var1347: Float;
-                var1347 = var1339 + (((colorMain >>> 8 & 255)) - var1339) * 1.0;
-                p.g = Std.int((var1347 > 0.0 ? var1347 + 0.5 : (var1347 < 0.0 ? var1347 - 0.5 : 0.0))) / 255.0;
-                var var1360: Float;
-                var1360 = 16777215 & 255;
-                var var1366: Float;
-                var1366 = var1360 + (((colorMain & 255 : UInt)) - var1360) * 1.0;
-                p.b = Std.int((var1366 > 0.0 ? var1366 + 0.5 : (var1366 < 0.0 ? var1366 - 0.5 : 0.0))) / 255.0;
-                var var1380: Float;
-                var1380 = rnd(2.0, 3.0) * d;
-                var pY3: Float;
-                pY3 = p.y;
-                var var1382: Float;
-                var1382 = topY - p.y;
-                var pX3: Float;
-                pX3 = p.x;
-                var var1385: Float;
-                var1385 = Math.atan2(var1382, x - p.x);
-                var var1386: Float;
-                var1386 = Math.cos(var1385);
-                p.dx = var1386 * var1380;
-                var var1388: Float;
-                var1388 = Math.sin(var1385);
-                p.dy = var1388 * var1380;
-                var pY4: Float;
-                pY4 = p.y;
-                var var1393: Float;
-                var1393 = topY - 100.0 - p.y;
-                var pX4: Float;
-                pX4 = p.x;
-                a = atan2(var1393, x - p.x);
-                s = rnd(0.15, 0.3) * (1.0 - d);
-                var var1402: Float;
-                var1402 = sin(a);
-                p.gy = -var1402 * s;
-                p.frictX = p.frictY = rnd(0.8, 0.9);
-                p.set_lifeS(rnd(0.4, 1.0));
+                var rtParticleValue237: Float = rnd(0.0, 1.0);
+                var rtParticleValue238: HParticle = fx.allocTop(fxDotWhite, (x + rtParticleValue237 * 40.0 * irnd(1, 1, true)), topY + rnd(-10.0, 5.0), (null : { var __alloc: Int; }));
+                rtParticleValue238.setFadeS(rnd(0.6, 1.0), rnd(0.1, 0.2), rnd(0.1, 0.2));
+                colorizeWhite(rtParticleValue238, colorMain);
+                var var1380: Float = rnd(2.0, 3.0) * rtParticleValue237;
+                var var1385: Float = Math.atan2((topY - rtParticleValue238.y), x - rtParticleValue238.x);
+                rtParticleValue238.dx = Math.cos(var1385) * var1380;
+                rtParticleValue238.dy = Math.sin(var1385) * var1380;
+                var rtParticleValue245: Float = atan2((topY - 100.0 - rtParticleValue238.y), x - rtParticleValue238.x);
+                var rtParticleValue246: Float = rnd(0.15, 0.3) * (1.0 - rtParticleValue237);
+                rtParticleValue238.gy = -sin(rtParticleValue245) * rtParticleValue246;
+                rtParticleValue238.frictX = rtParticleValue238.frictY = rnd(0.8, 0.9);
+                rtParticleValue238.set_lifeS(rnd(0.4, 1.0));
             }
         }
     }

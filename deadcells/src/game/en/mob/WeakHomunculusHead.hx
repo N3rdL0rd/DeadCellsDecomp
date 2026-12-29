@@ -81,10 +81,7 @@ class WeakHomunculusHead extends Entity {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
-        var n: Int = 0;
-        var e: tool.HomunculusLigament;
+                var e: tool.HomunculusLigament;
         super.initGfx();
         var layer: Int = Const.DP_ROOM_FRONT_HERO;
         super.set_easeSpritePos(true);
@@ -99,7 +96,8 @@ class WeakHomunculusHead extends Entity {
         }
         this.backParts = var72;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements.groups.exists("bodyPart") || (assetsGameElements.groups.get("bodyPart") : LibGroup).frames.length <= 0) {
+        var spriteFrame: Int = 0;
+        if (spriteFrame < 0 || !assetsGameElements.groups.exists("bodyPart") || (assetsGameElements.groups.get("bodyPart") : LibGroup).frames.length <= spriteFrame) {
             throw "Unknown group " + "bodyPart";
         }
         var max: Int = (assetsGameElements.groups.get("bodyPart") : LibGroup).frames.length;
@@ -119,10 +117,12 @@ class WeakHomunculusHead extends Entity {
             if (var28 == null) {
                 var28 = 0;
             }
+            var parent1: h2d.Object<Dynamic> = null;
+            var smooth1: Null<Bool> = null;
             var e1: HSprite;
             e1 = new HSprite(Assets.gameElements, "bodyPart", var28);
-            if (__dcNp != null) {
-                __dcNp.addChild(e1);
+            if (parent1 != null) {
+                parent1.addChild(e1);
             }
             var e1Pivot: SpritePivot;
             e1Pivot = e1.pivot;
@@ -130,16 +130,14 @@ class WeakHomunculusHead extends Entity {
             e1Pivot.centerFactorY = cast(var30, Float);
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
-            if (__dcNs != null) {
-                e1.smooth = __dcNs;
+            if (smooth1 != null) {
+                e1.smooth = smooth1;
             }
             var body2: en.mob.BootlegHomunculus;
             body2 = this.body;
             if (body2._infos == null) {
                 body2._infos = Data.mob.byId.get(body2.type);
             }
-            var var108: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
-            var108 = body2._infos;
             var flesh22: Int;
             flesh22 = cast(body2._infos.flesh2, Int);
             var e1Color: h3d.Vector;
@@ -174,10 +172,12 @@ class WeakHomunculusHead extends Entity {
             if (var145 == null) {
                 var145 = 0;
             }
+            var parent2: h2d.Object<Dynamic> = null;
+            var smooth2: Null<Bool> = null;
             var e11: HSprite;
             e11 = new HSprite(Assets.gameElements, "bodyPart", var145);
-            if (__dcNp != null) {
-                __dcNp.addChild(e11);
+            if (parent2 != null) {
+                parent2.addChild(e11);
             }
             var e11Pivot: SpritePivot;
             e11Pivot = e11.pivot;
@@ -185,8 +185,8 @@ class WeakHomunculusHead extends Entity {
             e11Pivot.centerFactorY = cast(var149, Float);
             e11Pivot.usingFactor = true;
             e11Pivot.isUndefined = false;
-            if (__dcNs != null) {
-                e11.smooth = __dcNs;
+            if (smooth2 != null) {
+                e11.smooth = smooth2;
             }
             var var181: Int;
             if (i % 3 == 0) {
@@ -227,17 +227,19 @@ class WeakHomunculusHead extends Entity {
         if (var223 == null) {
             var223 = 0;
         }
+        var parent3: h2d.Object<Dynamic> = null;
+        var smooth3: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var223);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
+        if (parent3 != null) {
+            parent3.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var225, Float);
         pivot2.centerFactorY = cast(var227, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
+        if (smooth3 != null) {
+            hSprite.smooth = smooth3;
         }
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
@@ -281,11 +283,12 @@ class WeakHomunculusHead extends Entity {
         this._level.scroller.addChildAt(this.ligamentSb, Const.DP_FOREGROUND);
         this.ligaments = ([] : Array<tool.HomunculusLigament>);
         if (this.attachedToBody) {
+            var n: Int = 4;
             for (i in 0...n) {
                 e = new tool.HomunculusLigament(this.ligamentSb, 8 + i, 0.8 + Math.random() * 0.19999999999999996, 8152895);
                 e.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
                 e.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
-                e.curveDist = 70.0 + 30 * i / (4 - 1) + Math.random() * 15.0;
+                e.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
                 this.ligaments.push(e);
             }
         }

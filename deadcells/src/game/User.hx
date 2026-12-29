@@ -1507,317 +1507,255 @@ class User implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var20: haxe.ds.StringMap<Int>;
-        var input8: haxe.io.Bytes;
-        var inPos8: Int;
-        var var124: Int;
-        var var126: Int;
-        var k01: String;
-        var input9: haxe.io.Bytes;
-        var inPos9: Int;
-        var var141: Int;
-        var v01001: Int;
-        var var39: Array<haxe.Int64>;
-        var e0: Dynamic;
-        var v0: String;
-        var var221: Array<EAchievement>;
-        var e01: EAchievement;
-        var var245: Array<MetaProgress>;
-        var e02: MetaProgress;
-        var var270: Array<String>;
-        var input15: haxe.io.Bytes;
-        var inPos15: Int;
-        var var280: Int;
-        var var282: Int;
-        var e04: String;
-        var var53: haxe.ds.EnumValueMap<Dynamic,Int>;
-        var k0: NpcId;
-        var input17: haxe.io.Bytes;
-        var inPos17: Int;
-        var var315: Int;
-        var v01: Int;
-        var var339: Array<Achievement_ID>;
-        var e03: Achievement_ID;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var v: Int = input2.get(__ctx.inPos++);
-        if (v == 128) {
-            v = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
+        inline function getInt(): Int {
+            var v: Int = __ctx.input.get(__ctx.inPos++);
+            if (v == 128) {
+                v = __ctx.input.getInt32(__ctx.inPos);
+                __ctx.inPos += 4;
+            }
+            return v;
         }
-        this.flags = new hxbit.EnumFlagsProxy.EnumFlagsData(v);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var var68: Int = input3.get(__ctx.inPos++);
-        if (var68 == 128) {
-            var68 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
+        {
+            var v: Int = getInt();
+            this.flags = new hxbit.EnumFlagsProxy.EnumFlagsData(v);
         }
-        this.userId = var68;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var var79: Int = input4.get(__ctx.inPos++);
-        if (var79 == 128) {
-            var79 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
+        {
+            var var68: Int = getInt();
+            this.userId = var68;
         }
-        this.deathMoney = var79;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var var90: Int = input5.get(__ctx.inPos++);
-        if (var90 == 128) {
-            var90 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
+        {
+            var var79: Int = getInt();
+            this.deathMoney = var79;
         }
-        this.deathCells = var90;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var var101: Int = input6.get(__ctx.inPos++);
-        if (var101 == 128) {
-            var101 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
+        {
+            var var90: Int = getInt();
+            this.deathCells = var90;
         }
-        this.bossRuneActivated = var101;
-        this.tutorial = (cast __ctx.getRef(tool.Tutorial, tool.Tutorial.__clid) : tool.Tutorial);
-        var input7: haxe.io.Bytes = __ctx.input;
-        var var113: Int = input7.get(__ctx.inPos++);
-        if (var113 == 128) {
-            var113 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
+        {
+            var var101: Int = getInt();
+            this.bossRuneActivated = var101;
         }
-        var var120: Int = var113;
-        if (var113 == 0) {
-            var20 = null;
-        } else {
-            var20 = new haxe.ds.StringMap<Int>();
-            while (true) {
-                var120--;
-                if (var120 <= 0) {
-                    break;
+        {
+            this.tutorial = (cast __ctx.getRef(tool.Tutorial, tool.Tutorial.__clid) : tool.Tutorial);
+        }
+        {
+            var var20: haxe.ds.StringMap<Int>;
+            var k01: String;
+            var var113: Int = getInt();
+            var var120: Int = var113;
+            if (var113 == 0) {
+                var20 = null;
+            } else {
+                var20 = new haxe.ds.StringMap<Int>();
+                while (true) {
+                    var120--;
+                    if (var120 <= 0) {
+                        break;
+                    }
+                    var var126: Int = getInt();
+                    if (var126 == 0) {
+                        k01 = null;
+                    } else {
+                        var126--;
+                        k01 = __ctx.input.getString(__ctx.inPos, var126, null);
+                        __ctx.inPos += var126;
+                    }
+                    var v01001: Int = getInt();
+                    var20.set(k01, v01001);
                 }
-                input8 = __ctx.input;
-                var126 = input8.get(__ctx.inPos++);
-                if (var126 == 128) {
-                    var126 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
+            }
+            this.counters = var20;
+        }
+        {
+            this.story = (cast __ctx.getRef(tool.StoryManager, tool.StoryManager.__clid) : tool.StoryManager);
+        }
+        {
+            this.itemMeta = (cast __ctx.getRef(tool.ItemMetaManager, tool.ItemMetaManager.__clid) : tool.ItemMetaManager);
+        }
+        {
+            var var13: Dynamic = __ctx.getRef(UserStats, UserStats.__clid);
+            this.userStats = var13;
+        }
+        {
+            var var39: Array<haxe.Int64>;
+            var var156: Int = getInt();
+            if (var156 == 0) {
+                var39 = null;
+            } else {
+                var39 = ([] : Array<haxe.Int64>);
+                var var169: Int = var156 - 1;
+                for (var170 in 0...var169) {
+                    var e0: Dynamic = __ctx.input.getInt64(__ctx.inPos);
+                    __ctx.inPos += 8;
+                    var39[var170] = e0;
                 }
-                if (var126 == 0) {
-                    k01 = null;
-                } else {
-                    k01 = __ctx.input.getString(__ctx.inPos, var126 - 1, null);
-                    __ctx.inPos += var126 - 1;
+            }
+            this.activeMods = var39;
+        }
+        {
+            var v0: String;
+            var var182: Int = getInt();
+            if (var182 == 0) {
+                v0 = null;
+            } else {
+                var182--;
+                v0 = __ctx.input.getString(__ctx.inPos, var182, null);
+                __ctx.inPos += var182;
+            }
+            {
+                var var25: String = v0;
+                if (v0 == null) {
+                    var25 = "PrisonerDefault";
                 }
-                input9 = __ctx.input;
-                v01001 = input9.get(__ctx.inPos++);
-                if (v01001 == 128) {
-                    v01001 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
+                try {
+                    var row: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast Data.item.byId.get(var25));
+                    if (row == null) {
+                        var25 = "PrisonerDefault";
+                    }
+                } catch (var13:Dynamic) {
+                    var25 = "PrisonerDefault";
                 }
-                var20.set(k01, v01001);
-            }
-        }
-        this.counters = var20;
-        this.story = (cast __ctx.getRef(tool.StoryManager, tool.StoryManager.__clid) : tool.StoryManager);
-        this.itemMeta = (cast __ctx.getRef(tool.ItemMetaManager, tool.ItemMetaManager.__clid) : tool.ItemMetaManager);
-        var var13: Dynamic = __ctx.getRef(UserStats, UserStats.__clid);
-        this.userStats = var13;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var var156: Int = input10.get(__ctx.inPos++);
-        if (var156 == 128) {
-            var156 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var156 == 0) {
-            var39 = null;
-        } else {
-            var39 = ([] : Array<haxe.Int64>);
-            var var169: Int = var156 - 1;
-            for (var170 in 0...var169) {
-                e0 = __ctx.input.getInt64(__ctx.inPos);
-                __ctx.inPos += 8;
-                var39[var170] = e0;
-            }
-        }
-        this.activeMods = var39;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var var182: Int = input11.get(__ctx.inPos++);
-        if (var182 == 128) {
-            var182 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var182 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var182 - 1, null);
-            __ctx.inPos += var182 - 1;
-        }
-        var var25: String = v0;
-        if (v0 == null) {
-            var25 = "PrisonerDefault";
-        }
-        try {
-            var13 = Data.item.byId.get(var25);
-            if (var13 == null) {
-                var25 = "PrisonerDefault";
-            }
-        } catch (var13:Dynamic) {
-            var25 = "PrisonerDefault";
-        }
-        var group2: Int = (cast Data.item.byId.get(var25) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).group;
-        if (group2 != 13) {
-            throw var25 + " is not a Skin ID !";
-        }
-        this.heroSkin = var25;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var var211: Int = input12.get(__ctx.inPos++);
-        if (var211 == 128) {
-            var211 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var211 == 0) {
-            var221 = null;
-        } else {
-            var221 = ([] : Array<EAchievement>);
-            var var227: Int = var211 - 1;
-            for (var228 in 0...var227) {
-                e01 = hxbit.enumSer.Macros.Achievements_EAchievement.doUnserialize(__ctx);
-                var221[var228] = e01;
-            }
-        }
-        this.localAchievements = var221;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var var235: Int = input13.get(__ctx.inPos++);
-        if (var235 == 128) {
-            var235 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var235 == 0) {
-            var245 = null;
-        } else {
-            var245 = ([] : Array<MetaProgress>);
-            var var251: Int = var235 - 1;
-            for (var252 in 0...var251) {
-                e02 = (cast __ctx.getRef(MetaProgress, MetaProgress.__clid) : MetaProgress);
-                var245[var252] = e02;
-            }
-        }
-        this.meta = var245;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var var260: Int = input14.get(__ctx.inPos++);
-        if (var260 == 128) {
-            var260 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var260 == 0) {
-            var270 = null;
-        } else {
-            var270 = ([] : Array<String>);
-            var var276: Int = var260 - 1;
-            for (var277 in 0...var276) {
-                input15 = __ctx.input;
-                var282 = input15.get(__ctx.inPos++);
-                if (var282 == 128) {
-                    var282 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
+                var group2: Int = (cast Data.item.byId.get(var25) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).group;
+                if (group2 != 13) {
+                    throw var25 + " is not a Skin ID !";
                 }
-                if (var282 == 0) {
-                    e04 = null;
-                } else {
-                    e04 = __ctx.input.getString(__ctx.inPos, var282 - 1, null);
-                    __ctx.inPos += var282 - 1;
+                this.heroSkin = var25;
+            }
+        }
+        {
+            var var221: Array<EAchievement>;
+            var var211: Int = getInt();
+            if (var211 == 0) {
+                var221 = null;
+            } else {
+                var221 = ([] : Array<EAchievement>);
+                var var227: Int = var211 - 1;
+                for (var228 in 0...var227) {
+                    var e01: EAchievement = hxbit.enumSer.Macros.Achievements_EAchievement.doUnserialize(__ctx);
+                    var221[var228] = e01;
                 }
-                var270[var277] = e04;
             }
+            this.localAchievements = var221;
         }
-        this.metaItems = var270;
-        var input16: haxe.io.Bytes = __ctx.input;
-        var var302: Int = input16.get(__ctx.inPos++);
-        if (var302 == 128) {
-            var302 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var310: Int = var302;
-        if (var302 == 0) {
-            var53 = null;
-        } else {
-            var53 = new haxe.ds.EnumValueMap<Dynamic,Int>();
-            while (true) {
-                var310--;
-                if (var310 <= 0) {
-                    break;
+        {
+            var var245: Array<MetaProgress>;
+            var var235: Int = getInt();
+            if (var235 == 0) {
+                var245 = null;
+            } else {
+                var245 = ([] : Array<MetaProgress>);
+                var var251: Int = var235 - 1;
+                for (var252 in 0...var251) {
+                    var e02: MetaProgress = (cast __ctx.getRef(MetaProgress, MetaProgress.__clid) : MetaProgress);
+                    var245[var252] = e02;
                 }
-                k0 = hxbit.enumSer.Macros.NpcId.doUnserialize(__ctx);
-                input17 = __ctx.input;
-                v01 = input17.get(__ctx.inPos++);
-                if (v01 == 128) {
-                    v01 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
+            }
+            this.meta = var245;
+        }
+        {
+            var var270: Array<String>;
+            var e04: String;
+            var var260: Int = getInt();
+            if (var260 == 0) {
+                var270 = null;
+            } else {
+                var270 = ([] : Array<String>);
+                var var276: Int = var260 - 1;
+                for (var277 in 0...var276) {
+                    var var282: Int = getInt();
+                    if (var282 == 0) {
+                        e04 = null;
+                    } else {
+                        var282--;
+                        e04 = __ctx.input.getString(__ctx.inPos, var282, null);
+                        __ctx.inPos += var282;
+                    }
+                    var270[var277] = e04;
                 }
-                var53.set(k0, v01);
+            }
+            this.metaItems = var270;
+        }
+        {
+            var var53: haxe.ds.EnumValueMap<Dynamic,Int>;
+            var var302: Int = getInt();
+            var var310: Int = var302;
+            if (var302 == 0) {
+                var53 = null;
+            } else {
+                var53 = new haxe.ds.EnumValueMap<Dynamic,Int>();
+                while (true) {
+                    var310--;
+                    if (var310 <= 0) {
+                        break;
+                    }
+                    var k0: NpcId = hxbit.enumSer.Macros.NpcId.doUnserialize(__ctx);
+                    var v01: Int = getInt();
+                    var53.set(k0, v01);
+                }
+            }
+            this.npcs = var53;
+        }
+        {
+            var var339: Array<Achievement_ID>;
+            var var329: Int = getInt();
+            if (var329 == 0) {
+                var339 = null;
+            } else {
+                var339 = ([] : Array<Achievement_ID>);
+                var var345: Int = var329 - 1;
+                for (var346 in 0...var345) {
+                    var e03: Achievement_ID = hxbit.enumSer.Macros.Achievement_ID.doUnserialize(__ctx);
+                    var339[var346] = e03;
+                }
+            }
+            this.achievements = var339;
+        }
+        {
+            var v0: String;
+            var var353: Int = getInt();
+            if (var353 == 0) {
+                v0 = null;
+            } else {
+                var353--;
+                v0 = __ctx.input.getString(__ctx.inPos, var353, null);
+                __ctx.inPos += var353;
+            }
+            this.deathItem = v0;
+        }
+        {
+            var v0: String;
+            var var373: Int = getInt();
+            if (var373 == 0) {
+                v0 = null;
+            } else {
+                var373--;
+                v0 = __ctx.input.getString(__ctx.inPos, var373, null);
+                __ctx.inPos += var373;
+            }
+            {
+                var var389: String = v0;
+                if (v0 == null) {
+                    var389 = "BaseFlame";
+                }
+                try {
+                    var row: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast Data.item.byId.get(var389));
+                    if (row == null) {
+                        var389 = "BaseFlame";
+                    }
+                } catch (var13:Dynamic) {
+                    var389 = "BaseFlame";
+                }
+                var group3: Int = (cast Data.item.byId.get(var389) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).group;
+                if (group3 != 14) {
+                    throw var389 + " is not a Skin ID !";
+                }
+                this.heroHeadSkin = var389;
             }
         }
-        this.npcs = var53;
-        var input18: haxe.io.Bytes = __ctx.input;
-        var var329: Int = input18.get(__ctx.inPos++);
-        if (var329 == 128) {
-            var329 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
+        {
+            var var410: Int = getInt();
+            this.consecutiveCompletedRuns = var410;
         }
-        if (var329 == 0) {
-            var339 = null;
-        } else {
-            var339 = ([] : Array<Achievement_ID>);
-            var var345: Int = var329 - 1;
-            for (var346 in 0...var345) {
-                e03 = hxbit.enumSer.Macros.Achievement_ID.doUnserialize(__ctx);
-                var339[var346] = e03;
-            }
-        }
-        this.achievements = var339;
-        var input19: haxe.io.Bytes = __ctx.input;
-        var var353: Int = input19.get(__ctx.inPos++);
-        if (var353 == 128) {
-            var353 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var353 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var353 - 1, null);
-            __ctx.inPos += var353 - 1;
-        }
-        this.deathItem = v0;
-        var input20: haxe.io.Bytes = __ctx.input;
-        var var373: Int = input20.get(__ctx.inPos++);
-        if (var373 == 128) {
-            var373 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var373 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var373 - 1, null);
-            __ctx.inPos += var373 - 1;
-        }
-        var var389: String = v0;
-        if (v0 == null) {
-            var389 = "BaseFlame";
-        }
-        try {
-            var13 = Data.item.byId.get(var389);
-            if (var13 == null) {
-                var389 = "BaseFlame";
-            }
-        } catch (var13:Dynamic) {
-            var389 = "BaseFlame";
-        }
-        var group3: Int = (cast Data.item.byId.get(var389) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).group;
-        if (group3 != 14) {
-            throw var389 + " is not a Skin ID !";
-        }
-        this.heroHeadSkin = var389;
-        var input21: haxe.io.Bytes = __ctx.input;
-        var var410: Int = input21.get(__ctx.inPos++);
-        if (var410 == 128) {
-            var410 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.consecutiveCompletedRuns = var410;
     }
 
     public function __string(): hl.Bytes {

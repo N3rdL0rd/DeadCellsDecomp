@@ -10,7 +10,7 @@ class BossRushMode {
     public static var LAST_STAGE: Int = 2;
 
     public var game: pr.Game;
-    public var currentBossArray: Array<{ var type: String; function isAlive(): Bool; function applyBossRushModifier(a0: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void; }>;
+    public var currentBossArray: Array<en.interfaces.BossRushEntity>;
     public var currentStageBosses: Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }>;
     public var currentBossRushData: { var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; };
     public var nextBossRushData: { var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; };
@@ -31,7 +31,7 @@ class BossRushMode {
         this.flawless = true;
         this.game = _game;
         this.currentStage = 0;
-        this.currentBossArray = ([] : Array<{ var type: String; function isAlive(): Bool; function applyBossRushModifier(a0: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void; }>);
+        this.currentBossArray = ([] : Array<en.interfaces.BossRushEntity>);
         this.currentStageBosses = null;
         this.endLoots = ([] : Array<LootType>);
         this.length = tool.bossRush.BossRushModeLength.Short;
@@ -156,7 +156,7 @@ class BossRushMode {
             if (this.isLastBossOfStage()) {
                 tool.log.LogUtils.logInformation("Stage completed, increment stage", cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 172, className: "tool.bossRush.BossRushMode", methodName: "onBossDeath" });
                 this.incrementStage();
-                var currentBossArray2: Array<{ var type: String; function isAlive(): Bool; function applyBossRushModifier(a0: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void; }>;
+                var currentBossArray2: Array<en.interfaces.BossRushEntity>;
                 currentBossArray2 = cast this.currentBossArray;
                 currentBossArray2.splice(0, currentBossArray2.length);
             }
@@ -226,7 +226,7 @@ class BossRushMode {
         if (this.currentBossArray == null || this.currentBossArray.length == 0) {
             return false;
         }
-        var currentBossArray2: Array<{ var type: String; function isAlive(): Bool; function applyBossRushModifier(a0: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void; }> = cast this.currentBossArray;
+        var currentBossArray2: Array<en.interfaces.BossRushEntity> = cast this.currentBossArray;
         for (m in currentBossArray2) {
             if (m != null && m != ignoreBoss && m.isAlive()) {
                 return true;

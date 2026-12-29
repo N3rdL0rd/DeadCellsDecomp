@@ -2085,7 +2085,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
         if (!queue8.drainDisabled) {
             queue8.drainDisabled = true;
             var objects4: std.Array<Dynamic> = queue8.objects;
-            var listeners2: std.Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
+            var listeners2: std.Array<spine.AnimationStateListener> = cast queue8.AnimationState_this.listeners;
             var var1861: Int = 0;
             while (var1861 < objects4.length) {
                 var31 = objects4[var1861];
@@ -2289,7 +2289,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
         var queue6: spine.AnimationState.EventQueue;
         var timelinesRotation2: std.Array<Float>;
         var objects5: std.Array<Dynamic>;
-        var listeners2: std.Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+        var listeners2: std.Array<spine.AnimationStateListener>;
         var var259: Int;
         var length5: Int;
         var dyn: Dynamic;
@@ -2337,7 +2337,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
         var queue13: spine.AnimationState.EventQueue;
         var timelinesRotation3: std.Array<Float>;
         var objects8: std.Array<Dynamic>;
-        var listeners3: std.Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+        var listeners3: std.Array<spine.AnimationStateListener>;
         var var534: Int;
         var length9: Int;
         var dyn4: Dynamic;
@@ -2385,7 +2385,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
         var queue20: spine.AnimationState.EventQueue;
         var timelinesRotation4: std.Array<Float>;
         var objects12: std.Array<Dynamic>;
-        var listeners4: std.Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+        var listeners4: std.Array<spine.AnimationStateListener>;
         var var815: Int;
         var length13: Int;
         var dyn7: Dynamic;
@@ -2433,7 +2433,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
         var queue27: spine.AnimationState.EventQueue;
         var timelinesRotation5: std.Array<Float>;
         var objects16: std.Array<Dynamic>;
-        var listeners5: std.Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+        var listeners5: std.Array<spine.AnimationStateListener>;
         var var1096: Int;
         var length17: Int;
         var dyn10: Dynamic;

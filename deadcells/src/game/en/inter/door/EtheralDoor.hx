@@ -111,7 +111,7 @@ class EtheralDoor extends en.inter.Door {
         this.openSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_etheral_door_open.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var mobs: Array<en.Mob> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
         this.cancelMobsPlannedMove(mobs);
-        this.bumpOutOfTheDoor(mobs);
+        this.bumpOutOfTheDoor(cast mobs);
         this.bumpOutOfTheDoor(pr.Level.inlineL41(this._level.entitiesByClass, 30318));
         this.bumpOutOfTheDoor(pr.Level.inlineL41(this._level.entitiesByClass, 60929));
         this.bumpOutOfTheDoor(pr.Level.inlineL41(this._level.entitiesByClass, 27931));
@@ -204,7 +204,7 @@ class EtheralDoor extends en.inter.Door {
         Boot.ME.slowMo(0.2, 0.75, true, null);
     }
 
-    public override function bumpOutOfTheDoor(all: Array<Dynamic>): Void {
+    public override function bumpOutOfTheDoor(all: Array<Entity>): Void {
         var chei: Int = Std.int(this.hei / 24.0);
         for (e in (cast all : Array<Entity>)) {
             if (e.cx == this.cx && e.cy >= this.cy - chei && this.cy >= e.cy) {

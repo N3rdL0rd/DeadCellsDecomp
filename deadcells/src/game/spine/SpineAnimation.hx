@@ -200,7 +200,7 @@ class SpineAnimation extends spine.SpineSprite {
         if (!queue9.drainDisabled) {
             queue9.drainDisabled = true;
             var objects7: Array<Dynamic> = queue9.objects;
-            var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue9.AnimationState_this.listeners;
+            var listeners2: Array<spine.AnimationStateListener> = cast queue9.AnimationState_this.listeners;
             var var233: Int = 0;
             while (var233 < objects7.length) {
                 var dyn: Dynamic;

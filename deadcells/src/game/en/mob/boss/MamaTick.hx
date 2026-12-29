@@ -829,7 +829,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     queue8.drainDisabled = true;
                     var objects3: Array<Dynamic>;
                     objects3 = queue8.objects;
-                    var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                    var listeners2: Array<spine.AnimationStateListener>;
                     listeners2 = cast queue8.AnimationState_this.listeners;
                     var var235: Int;
                     var235 = 0;
@@ -1123,7 +1123,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     queue15.drainDisabled = true;
                     var objects4: Array<Dynamic>;
                     objects4 = queue15.objects;
-                    var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                    var listeners3: Array<spine.AnimationStateListener>;
                     listeners3 = cast queue15.AnimationState_this.listeners;
                     var var511: Int;
                     var511 = 0;
@@ -2793,7 +2793,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 queue8.drainDisabled = true;
                 var objects5: Array<Dynamic>;
                 objects5 = queue8.objects;
-                var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                var listeners2: Array<spine.AnimationStateListener>;
                 listeners2 = cast queue8.AnimationState_this.listeners;
                 var var236: Int;
                 var236 = 0;
@@ -3074,7 +3074,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 queue15.drainDisabled = true;
                 var objects8: Array<Dynamic>;
                 objects8 = queue15.objects;
-                var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                var listeners3: Array<spine.AnimationStateListener>;
                 listeners3 = cast queue15.AnimationState_this.listeners;
                 var var515: Int;
                 var515 = 0;
@@ -3398,7 +3398,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     objects15 = queue22.objects;
                     var var803: spine.AnimationState;
                     var803 = queue22.AnimationState_this;
-                    var listeners4: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                    var listeners4: Array<spine.AnimationStateListener>;
                     listeners4 = cast queue22.AnimationState_this.listeners;
                     var var805: Int;
                     var805 = 0;
@@ -3910,7 +3910,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!queue15.drainDisabled) {
             queue15.drainDisabled = true;
             var objects5: Array<Dynamic> = queue15.objects;
-            var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue15.AnimationState_this.listeners;
+            var listeners3: Array<spine.AnimationStateListener> = cast queue15.AnimationState_this.listeners;
             var var285: Int = 0;
             while (var285 < objects5.length) {
                 var dyn4: Dynamic;
@@ -4493,7 +4493,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!queue8.drainDisabled) {
             queue8.drainDisabled = true;
             var objects3: Array<Dynamic> = queue8.objects;
-            var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
+            var listeners2: Array<spine.AnimationStateListener> = cast queue8.AnimationState_this.listeners;
             var var203: Int = 0;
             while (var203 < objects3.length) {
                 var dyn: Dynamic;
@@ -4752,7 +4752,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!queue15.drainDisabled) {
             queue15.drainDisabled = true;
             var objects4: Array<Dynamic> = queue15.objects;
-            var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue15.AnimationState_this.listeners;
+            var listeners3: Array<spine.AnimationStateListener> = cast queue15.AnimationState_this.listeners;
             var var479: Int = 0;
             while (var479 < objects4.length) {
                 var dyn4: Dynamic;
@@ -5028,7 +5028,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!queue8.drainDisabled) {
             queue8.drainDisabled = true;
             var objects5: Array<Dynamic> = queue8.objects;
-            var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
+            var listeners2: Array<spine.AnimationStateListener> = cast queue8.AnimationState_this.listeners;
             var var258: Int = 0;
             while (var258 < objects5.length) {
                 var dyn: Dynamic;

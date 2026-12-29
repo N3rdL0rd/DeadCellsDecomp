@@ -1677,64 +1677,45 @@ class Options extends OptionsBase {
     }
 
     public function showStream(): Void {
-        this.title.set_text(GetText.inlineL113(Lang.t, "Intégration streaming", null).toUpperCase());
+        var title = this.title;
+        var titleStr = GetText.inlineL113(Lang.t, "Intégration streaming", null).toUpperCase();
+        title.set_text(titleStr);
         if (this.streamStatus == null) {
             this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
-            var mainFlow3: h2d.Flow = this.mainFlow;
-            var mainFlow2: h2d.Flow = this.mainFlow;
-            var var86: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            mainFlow3.set_minWidth(mainFlow2.set_maxWidth(var86));
+            this.mainFlow.set_minWidth(this.mainFlow.set_maxWidth(cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int)));
             Assets.makeText(GetText.inlineL113(Lang.t, "Chargement...", null), null, true, this.mainFlow);
             if (!this.cd.fastCheck.exists(310378496)) {
                 tool.ServerApi.getStreamStatus(this.onStreamStatus);
             }
         } else {
             var streamStatus2: tool.Result = this.streamStatus;
-            var mainFlow4: h2d.Flow;
-            var mainFlow5: h2d.Flow;
             var var108: Int;
-            var d: { var nick: String; var service: String; var serviceName: String; var url: String; };
-            var warningText: Text;
-            var v02: Null<Float>;
-            var var139: Float;
             var var144: Int;
-            var var147: Float;
-            var var150: Int;
-            var toggleTwitch: (Void -> Bool);
             switch (streamStatus2) {
                 case Error(e):
                     this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
-                    mainFlow4 = this.mainFlow;
-                    mainFlow5 = this.mainFlow;
-                    if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                        var108 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                    } else {
-                        var108 = hxd.Window.getInstance().get_width();
-                    }
-                    mainFlow4.set_minWidth(mainFlow5.set_maxWidth(var108));
+                    this.mainFlow.set_minWidth(this.mainFlow.set_maxWidth(cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int)));
                     Assets.makeText(GetText.inlineL113(Lang.t, "Erreur de chargement : ::e::", { _e: e }), null, true, this.mainFlow);
                 case Data(enumParam446):
-                    d = enumParam446;
-                    warningText = Assets.makeText(GetText.inlineL113(Lang.t, "Certains changements ne seront pris en compte qu'à la prochaine partie.", null), null, true, this.mainFlow);
+                    var d: { var nick: String; var service: String; var serviceName: String; var url: String; } = enumParam446;
+                    var warningText: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Certains changements ne seront pris en compte qu'à la prochaine partie.", null), null, true, this.mainFlow);
                     warningText.set_textColor(cast(Text.COLORS.get("MI"), Int));
-                    v02 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    var layoutKey: String = "op_paddingLeftMain";
+                    var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v02 == null) {
-                        throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
+                        throw "Castle - GUI : there is no float value for " + layoutKey;
                     }
-                    var139 = cast(v02, Float) * 0.01;
+                    var var139: Float = cast(v02, Float) * 0.01;
                     if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                         var144 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
                     } else {
                         var144 = hxd.Window.getInstance().get_width();
                     }
-                    var147 = var139 * var144;
-                    var150 = Std.int(var147 * 1.5);
+                    var var150: Int = Std.int((var139 * var144) * 1.5);
                     this.mainFlow.getProperties(warningText).paddingLeft = var150;
                     this.mainFlow.addSpacing(Std.int(this.get_pixelScale() * 10.0));
-                    toggleTwitch = function(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsUseTwitch: Bool = Main.ME.options.useTwitch;
-        options2.useTwitch = !optionsUseTwitch;
+                    var toggleTwitch: (Void -> Bool) = function(): Bool {
+        Main.ME.options.useTwitch = !Main.ME.options.useTwitch;
         if (!Main.ME.options.useTwitch) {
             Main.ME.streamStatus = null;
         } else {
@@ -1750,43 +1731,63 @@ class Options extends OptionsBase {
         this.refreshStreamStatus();
         Main.openUrlInBrowser(d.url);
         return;
-    }, 0, null);
+    }, (null : h2d.Flow));
                         }
                         if (this.streamStatus != null && d.nick != null) {
-                            var localBG: h2d.Graphics;
-                            localBG = super.createScroller(3.5);
-                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Utiliser le nouveau système de vote", null), GetText.inlineL113(Lang.t, "Les votes passeront par le widget plutôt que par le tchat. Nécessite que vous activiez l'extension \"Dead Cells\" sur votre chaine Twitch.", null), __anon_37289, Main.ME.options.twitchNewVoteSystem, this.scrollerFlow).needResize = true;
-                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer le Poulet", null), GetText.inlineL113(Lang.t, "Un spectateur sera tiré au sort parmis ceux s'étant proposé et sera garant de votre potion !", null), __anon_37290, Main.ME.options.twitchChicken, this.scrollerFlow).needResize = true;
-                            var tw: OptionWidget;
-                            tw = super.addToggleWidget(GetText.inlineL113(Lang.t, "Autoriser le Poulet à vous soigner en dehors de vos demandes.", null), GetText.inlineL113(Lang.t, "Celui devra attendre votre demande si désactivé.", null), __anon_37291, Main.ME.options.twitchFreeChicken, this.scrollerFlow);
-                            var var236: Int;
-                            var236 = Std.int(this.get_pixelScale() * 25.0);
+                            var localBG: h2d.Graphics = super.createScroller(3.5);
+                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Utiliser le nouveau système de vote", null), GetText.inlineL113(Lang.t, "Les votes passeront par le widget plutôt que par le tchat. Nécessite que vous activiez l'extension \"Dead Cells\" sur votre chaine Twitch.", null), function(): Bool {
+                                return Main.ME.options.twitchNewVoteSystem = !Main.ME.options.twitchNewVoteSystem;
+                            }, Main.ME.options.twitchNewVoteSystem, this.scrollerFlow).needResize = true;
+                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer le Poulet", null), GetText.inlineL113(Lang.t, "Un spectateur sera tiré au sort parmis ceux s'étant proposé et sera garant de votre potion !", null), function(): Bool {
+                                return Main.ME.options.twitchChicken = !Main.ME.options.twitchChicken;
+                            }, Main.ME.options.twitchChicken, this.scrollerFlow).needResize = true;
+                            var tw: OptionWidget = super.addToggleWidget(GetText.inlineL113(Lang.t, "Autoriser le Poulet à vous soigner en dehors de vos demandes.", null), GetText.inlineL113(Lang.t, "Celui devra attendre votre demande si désactivé.", null), function(): Bool {
+                                return Main.ME.options.twitchFreeChicken = !Main.ME.options.twitchFreeChicken;
+                            }, Main.ME.options.twitchFreeChicken, this.scrollerFlow);
+                            var var236: Int = Std.int(this.get_pixelScale() * 25.0);
                             this.scrollerFlow.getProperties(tw).paddingLeft = var236;
-                            tw = super.addToggleWidget(GetText.inlineL113(Lang.t, "Autoriser le Poulet à parler.", null), GetText.inlineL113(Lang.t, "Le spectateur qui contrôle le Poulet pourra le faire parler.", null), __anon_37292, Main.ME.options.twitchChickenSpeak, this.scrollerFlow);
-                            var var57: Int;
-                            var57 = Std.int(this.get_pixelScale() * 25.0);
+                            tw = super.addToggleWidget(GetText.inlineL113(Lang.t, "Autoriser le Poulet à parler.", null), GetText.inlineL113(Lang.t, "Le spectateur qui contrôle le Poulet pourra le faire parler.", null), function(): Bool {
+                                return Main.ME.options.twitchChickenSpeak = !Main.ME.options.twitchChickenSpeak;
+                            }, Main.ME.options.twitchChickenSpeak, this.scrollerFlow);
+                            var var57: Int = Std.int(this.get_pixelScale() * 25.0);
                             this.scrollerFlow.getProperties(tw).paddingLeft = var57;
                             if (pr.Game.ME != null && !pr.Game.ME.destroyed && en.tpet.CaptainChicken.getCurrent() != null) {
-                                var sw: OptionWidget;
-                                sw = super.addSimpleWidget(GetText.inlineL113(Lang.t, "Bannir le Poulet actuel", null), null, __anon_37293, 0, this.scrollerFlow);
-                                var var67: Int;
-                                var67 = Std.int(this.get_pixelScale() * 25.0);
+                                var sw: OptionWidget = super.addSimpleWidget(GetText.inlineL113(Lang.t, "Bannir le Poulet actuel", null), null, function(): Void {
+                                    var current: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
+                                    var u: String = (current == null ? null : current.userNick);
+                                    var twitch2: tool.TwitchIrc = pr.Game.ME.twitch;
+                                    var var18: String = GetText.inlineL113(Lang.t, "::user:: a été destitué du rôle de Poulet.", { _user: "@" + u });
+                                    twitch2.sendMessage(((twitch2.mainChannel == null ? "__main" : twitch2.mainChannel)), var18);
+                                    pr.Game.ME.log.twitch(GetText.inlineL113(Lang.t, "::user::, vous avez été destitué de votre rôle de Poulet, un nouveau vote a été lancé.", { _user: "@" + u }), null, 16711680, Assets.getItem("Flask1"));
+                                    pr.Game.ME.banCurrentChicken();
+                                }, 0, this.scrollerFlow);
+                                var var67: Int = Std.int(this.get_pixelScale() * 25.0);
                                 this.scrollerFlow.getProperties(sw).paddingLeft = var67;
                             }
-                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer le contrôle du Boss", null), GetText.inlineL113(Lang.t, "Un spectateur tiré au sort parmis ceux s'étant proposé sera le Boss et pourra lancer certaines attaques spéciales !", null), __anon_37294, Main.ME.options.twitchBoss, this.scrollerFlow);
+                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer le contrôle du Boss", null), GetText.inlineL113(Lang.t, "Un spectateur tiré au sort parmis ceux s'étant proposé sera le Boss et pourra lancer certaines attaques spéciales !", null), function(): Bool {
+                                return Main.ME.options.twitchBoss = !Main.ME.options.twitchBoss;
+                            }, Main.ME.options.twitchBoss, this.scrollerFlow);
                             if (Std.int(cast 3) > 0) {
-                                super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les modifications de niveau", null), GetText.inlineL113(Lang.t, "A chaque niveau de transition, les spectateurs pourront choisir une modification (bonne ou mauvaise !) pour le prochain niveau !", null), __anon_37295, Main.ME.options.twitchLevelsMods, this.scrollerFlow);
+                                super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les modifications de niveau", null), GetText.inlineL113(Lang.t, "A chaque niveau de transition, les spectateurs pourront choisir une modification (bonne ou mauvaise !) pour le prochain niveau !", null), function(): Bool {
+                                    return Main.ME.options.twitchLevelsMods = !Main.ME.options.twitchLevelsMods;
+                                }, Main.ME.options.twitchLevelsMods, this.scrollerFlow);
                             }
-                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les Livres de la Communauté", null), GetText.inlineL113(Lang.t, "Les spectateurs pourront choisir quel parchemin de puissance vous donner.", null), __anon_37296, Main.ME.options.twitchCommunityScroll, this.scrollerFlow);
-                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les Coffres de la Communauté", null), GetText.inlineL113(Lang.t, "Les spectateurs essaieront d'ouvrir ces coffres spéciaux pendant que vous vous battrez !", null), __anon_37297, Main.ME.options.twitchChest, this.scrollerFlow);
-                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les aides aux secrets", null), GetText.inlineL113(Lang.t, "Les spectateurs pourront vous signaler si ils ont remarqué un secret (mais pas son emplacement, ah ah !).", null), __anon_37298, Main.ME.options.twitchSecretTip, this.scrollerFlow);
+                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les Livres de la Communauté", null), GetText.inlineL113(Lang.t, "Les spectateurs pourront choisir quel parchemin de puissance vous donner.", null), function(): Bool {
+                                return Main.ME.options.twitchCommunityScroll = !Main.ME.options.twitchCommunityScroll;
+                            }, Main.ME.options.twitchCommunityScroll, this.scrollerFlow);
+                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les Coffres de la Communauté", null), GetText.inlineL113(Lang.t, "Les spectateurs essaieront d'ouvrir ces coffres spéciaux pendant que vous vous battrez !", null), function(): Bool {
+                                return Main.ME.options.twitchChest = !Main.ME.options.twitchChest;
+                            }, Main.ME.options.twitchChest, this.scrollerFlow);
+                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les aides aux secrets", null), GetText.inlineL113(Lang.t, "Les spectateurs pourront vous signaler si ils ont remarqué un secret (mais pas son emplacement, ah ah !).", null), function(): Bool {
+                                return Main.ME.options.twitchSecretTip = !Main.ME.options.twitchSecretTip;
+                            }, Main.ME.options.twitchSecretTip, this.scrollerFlow);
                             if (Std.int(cast 0) > 0) {
-                                super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les améliorations permanentes du Talisman", null), GetText.inlineL113(Lang.t, "A chaque niveau de transition, les spectateurs choisiront quel amélioration apporter à votre Talisman.", null), __anon_37299, Main.ME.options.twitchTalismanAffix, this.scrollerFlow);
+                                super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les améliorations permanentes du Talisman", null), GetText.inlineL113(Lang.t, "A chaque niveau de transition, les spectateurs choisiront quel amélioration apporter à votre Talisman.", null), function(): Bool {
+                                    return Main.ME.options.twitchTalismanAffix = !Main.ME.options.twitchTalismanAffix;
+                                }, Main.ME.options.twitchTalismanAffix, this.scrollerFlow);
                             }
                             super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les commentaires", null), GetText.inlineL113(Lang.t, "Les spectateurs pourront vous envoyer directement des messages de temps à autres pour célébrer (ou non) vos exploits !", null), function(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var out: Bool = !Main.ME.options.twitchCommentary;
-        options2.twitchCommentary = out;
+        var out: Bool = Main.ME.options.twitchCommentary = !Main.ME.options.twitchCommentary;
         if (!Main.ME.options.twitchCommentary) {
             this.refreshTwitchVote(tool.vote.DoOrDont);
             this.refreshTwitchVote(tool.vote.Praise);
@@ -1795,15 +1796,19 @@ class Options extends OptionsBase {
         return out;
     }, Main.ME.options.twitchCommentary, this.scrollerFlow);
                             super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer l'indication de niveau", null), GetText.inlineL113(Lang.t, "Les spectateurs pourront vous indiquer quel sortie ils souhaitent vous voir emprunter (mais c'est vous qui déciderez d'où aller).", null), function(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var out: Bool = !Main.ME.options.twitchLevelSuggestion;
-        options2.twitchLevelSuggestion = out;
+        var out: Bool = Main.ME.options.twitchLevelSuggestion = !Main.ME.options.twitchLevelSuggestion;
         if (!Main.ME.options.twitchLevelSuggestion) {
             this.refreshTwitchVote(tool.vote.NextLevel);
         }
         return out;
     }, Main.ME.options.twitchLevelSuggestion, this.scrollerFlow);
-                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Fenêtres de vote à droite", null), GetText.inlineL113(Lang.t, "À gauche si désactivé", null), __anon_37302, Main.ME.options.twitchUIIsOnRight, this.scrollerFlow);
+                            super.addToggleWidget(GetText.inlineL113(Lang.t, "Fenêtres de vote à droite", null), GetText.inlineL113(Lang.t, "À gauche si désactivé", null), function(): Bool {
+                                var out: Bool = Main.ME.options.twitchUIIsOnRight = !Main.ME.options.twitchUIIsOnRight;
+                                if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
+                                    pr.Game.ME.voteWinMan.onResize();
+                                }
+                                return out;
+                            }, Main.ME.options.twitchUIIsOnRight, this.scrollerFlow);
                             this.sliderScroller.set_visible(this.boxScroller.set_visible(localBG.set_visible(this.scrollerFlow.get_outerHeight() > this.cbmpScroller.height)));
                             super.updateScroller();
                         }

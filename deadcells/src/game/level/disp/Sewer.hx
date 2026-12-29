@@ -422,54 +422,25 @@ class Sewer extends BiomeDisp {
     }
 
     public override function renderFloorStamps(): Void {
-        var xStart: Int;
-        var xEnd: Int;
-        var lWid: Int;
-        var lmap4: LevelMap;
-        var var45: Int;
-        var var48: Int;
         var var55: Int;
         var var25: Bool;
         var wid: Int;
         var t: { var end: Int; var start: Int; var wid: Int; var y: Int; };
-        var var79: Int;
-        var var83: Int;
-        var cacheArTunnel2: Array<Bool>;
-        var var86: Int;
-        var lmapHei: Int;
-        var lmap5: LevelMap;
         var var107: Int;
-        var lmap2: LevelMap;
-        var var118: Int;
-        var decoGrid2: Array<Int>;
-        var lmap6: LevelMap;
         var var141: Int;
-        var lmap3: LevelMap;
-        var var152: Int;
-        var decoGrid3: Array<Int>;
-        var lmapHei2: Int;
-        var lmap7: LevelMap;
         var var182: Int;
-        var lmap8: LevelMap;
-        var var194: Int;
-        var decoGrid4: Array<Int>;
-        var lmap9: LevelMap;
         var var217: Int;
-        var lmap10: LevelMap;
-        var var229: Int;
-        var decoGrid5: Array<Int>;
         for (l in this.lmap.listDecoPlatforms(0, 512, 182274)) {
-            xStart = -1;
-            xEnd = -1;
+            var xStart: Int = -1;
+            var xEnd: Int = -1;
             if (l.wid < 6) {
                 continue;
             }
-            lWid = l.wid;
-            for (i in 0...lWid) {
+            for (i in 0...l.wid) {
                 if (this.lmap.toCeilY(l.cx + i, l.cy + 1, null) == 3) {
-                    lmap4 = this.lmap;
-                    var45 = l.cx + i;
-                    var48 = l.cy - 3;
+                    var lmap4: LevelMap = this.lmap;
+                    var var45: Int = l.cx + i;
+                    var var48: Int = l.cy - 3;
                     if (var45 >= 0 && var45 < lmap4.wid && var48 >= 0 && var48 < lmap4.hei) {
                         var55 = lmap4.decoGrid[var45 + var48 * lmap4.wid];
                     } else {
@@ -496,79 +467,71 @@ class Sewer extends BiomeDisp {
                 if (wid > 0) {
                     t = { start: xStart, end: xEnd, y: l.cy - 2, wid: wid };
                     this.arTunnel.push(t);
-                    var79 = xEnd + 1;
-                    for (x in xStart...var79) {
-                        var83 = t.y + 3;
-                        for (y in t.y...var83) {
-                            cacheArTunnel2 = this.cacheArTunnel;
-                            var86 = x + y * this.lmap.wid;
-                            cacheArTunnel2[var86] = true;
+                    for (x in xStart...xEnd + 1) {
+                        for (y in t.y...t.y + 3) {
+                            this.cacheArTunnel[(x + y * this.lmap.wid)] = true;
                         }
                     }
                 }
             }
         }
-        var lmapWid: Int = this.lmap.wid;
-        for (i in 0...lmapWid) {
-            lmapHei = this.lmap.hei;
-            for (j in 0...lmapHei) {
+        for (i in 0...this.lmap.wid) {
+            for (j in 0...this.lmap.hei) {
                 if (this.hasTunnelAt(i, j)) {
-                    lmap5 = this.lmap;
+                    var lmap5: LevelMap = this.lmap;
                     if (i >= 0 && i < lmap5.wid && j >= 0 && j < lmap5.hei) {
                         var107 = lmap5.decoGrid[i + j * lmap5.wid];
                     } else {
                         var107 = 0;
                     }
                     if (var107 & 4194304 != 0) {
-                        lmap2 = this.lmap;
-                        var118 = i + (j - 1) * lmap2.wid;
-                        decoGrid2 = lmap2.decoGrid;
-                        decoGrid2[var118] = decoGrid2[var118] | 33554432;
+                        var lmap2: LevelMap = this.lmap;
+                        var var118: Int = i + (j - 1) * lmap2.wid;
+                        var decoGrid2: Array<Int> = lmap2.decoGrid;
+                        decoGrid2[var118] = (decoGrid2[var118] : Int) | 33554432;
                     }
-                    lmap6 = this.lmap;
+                    var lmap6: LevelMap = this.lmap;
                     if (i >= 0 && i < lmap6.wid && j >= 0 && j < lmap6.hei) {
                         var141 = lmap6.decoGrid[i + j * lmap6.wid];
                     } else {
                         var141 = 0;
                     }
                     if (var141 & 512 != 0) {
-                        lmap3 = this.lmap;
-                        var152 = i + (j + 1) * lmap3.wid;
-                        decoGrid3 = lmap3.decoGrid;
-                        decoGrid3[var152] = decoGrid3[var152] | 16777216;
+                        var lmap3: LevelMap = this.lmap;
+                        var var152: Int = i + (j + 1) * lmap3.wid;
+                        var decoGrid3: Array<Int> = lmap3.decoGrid;
+                        decoGrid3[var152] = (decoGrid3[var152] : Int) | 16777216;
                     }
                 }
             }
         }
         super.renderFloorStamps();
-        var lmapWid2: Int = this.lmap.wid;
-        for (i in 0...lmapWid2) {
-            lmapHei2 = this.lmap.hei;
-            for (j in 0...lmapHei2) {
+        for (i in 0...this.lmap.wid) {
+            for (j in 0...this.lmap.hei) {
                 if (this.hasTunnelAt(i, j)) {
-                    lmap7 = this.lmap;
+                    var lmap7: LevelMap = this.lmap;
                     if (i >= 0 && i < lmap7.wid && j >= 0 && j < lmap7.hei) {
                         var182 = lmap7.decoGrid[i + j * lmap7.wid];
                     } else {
                         var182 = 0;
                     }
                     if (var182 & 4194304 != 0) {
-                        lmap8 = this.lmap;
-                        var194 = i + (j - 1) * lmap8.wid;
-                        decoGrid4 = lmap8.decoGrid;
-                        decoGrid4[var194] = decoGrid4[var194] & -33554433;
+                        var lmap8: LevelMap = this.lmap;
+                        var var194: Int = i + (j - 1) * lmap8.wid;
+                        var decoGrid4: Array<Int> = lmap8.decoGrid;
+                        decoGrid4[var194] = (decoGrid4[var194] : Int) & -33554433;
                     }
-                    lmap9 = this.lmap;
+                    var lmap9: LevelMap = this.lmap;
                     if (i >= 0 && i < lmap9.wid && j >= 0 && j < lmap9.hei) {
                         var217 = lmap9.decoGrid[i + j * lmap9.wid];
                     } else {
                         var217 = 0;
                     }
                     if (var217 & 512 != 0) {
-                        lmap10 = this.lmap;
-                        var229 = i + (j + 1) * lmap10.wid;
-                        decoGrid5 = lmap10.decoGrid;
-                        decoGrid5[var229] = decoGrid5[var229] & -16777217;
+                        var lmap10: LevelMap = this.lmap;
+                        var var229: Int = i + (j + 1) * lmap10.wid;
+                        var decoGrid5: Array<Int> = lmap10.decoGrid;
+                        decoGrid5[var229] = (decoGrid5[var229] : Int) & -16777217;
                     }
                 }
             }
@@ -3154,7 +3117,7 @@ class Sewer extends BiomeDisp {
                 }
             }
         }
-        for (c in p.childs) {
+        for (c in (cast p.childs : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>)) {
             if (c.cx == p.cx && c.cy == p.cy - 1) {
                 type = type + "T";
             } else {
@@ -3171,7 +3134,6 @@ class Sewer extends BiomeDisp {
                 }
             }
         }
-        var pipe: { var childs: Array<DynElem>; var cx: Int; var cy: Int; };
         var pref: String = (onBW ? "pipe" : "pipeFt");
         var id: String = "";
         var err: Bool = false;
@@ -3238,20 +3200,14 @@ class Sewer extends BiomeDisp {
             super.addTile(var32, id, p.cx, p.cy, 0.5, 0.5, 0.5, 0.5, null, null, null, null, null, null);
         }
         if (!breakRecursion) {
-            var var280: hl.NativeArray<Dynamic> = new hl.NativeArray<Dynamic>(1);
-            var280[0] = { parent: null, child: p };
-            var pipes: Array<Dynamic> = cast hl.types.ArrayDyn.alloc((@:privateAccess (cast cast hl.types.ArrayObj.alloc(var280) : hl.types.ArrayDyn).array), true);
+            var pipes: Array<Dynamic> = ([{ parent: null, child: p }] : Array<Dynamic>);
             var i: Int = 0;
             while (true) {
-                var dyn: Dynamic;
-                dyn = pipes[i];
-                var child2: Dynamic;
-                child2 = (dyn : Dynamic).child;
-                pipe = (dyn : Dynamic).child;
-                var j: Int;
-                j = 0;
+                var pipe: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = pipes[i].child;
+                var j: Int = 0;
                 while (j < pipe.childs.length) {
-                    pipes.push({ parent: pipe, child: pipe.childs[j] });
+                    var next = { parent: pipe, child: (cast pipe.childs : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>)[j] };
+                    pipes.push(next);
                     j++;
                 }
                 i++;
@@ -3260,13 +3216,7 @@ class Sewer extends BiomeDisp {
                 }
             }
             for (info in pipes) {
-                var infoChild2: Dynamic;
-                infoChild2 = (info : Dynamic).child;
-                var infoChild: { var childs: Array<DynElem>; var cx: Int; var cy: Int; };
-                infoChild = (info : Dynamic).child;
-                var infoParent: Dynamic;
-                infoParent = (info : Dynamic).parent;
-                this.drawPipes(infoChild, (info : Dynamic).parent, onBW, true);
+                this.drawPipes(info.child, info.parent, onBW, true);
             }
         }
     }

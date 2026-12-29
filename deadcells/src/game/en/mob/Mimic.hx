@@ -291,7 +291,7 @@ class Mimic extends en.Mob {
         super.initSkills();
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("self-destroy");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        var var7: (Void -> AnimManager) = () -> {
+        atk.dynOnChargeStart = () -> {
         atk.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -299,16 +299,337 @@ class Mimic extends en.Mob {
         }
         return play2;
     };
-        var var9: (Void -> Void);
-        var9 = var7;
-        atk.dynOnChargeStart = var9;
         atk.dynOnCharging = function(t: Float) {
         var d: Float = 0.5 * (1.0 - t);
         t -= 1.0;
         this.sprScaleX = this.sprScaleY = 1.0 + 0.2 * (1.0 + t * t * t);
         this.updateEnrageEffects(0.025);
     };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28295(__ClosureCtx_13472.Ctx(inf, atk, this), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+            atk.playReleaseSfx(null, null);
+            this._level.viewport.shakeS(1.0, 1.0, 0.5);
+            this.markAsSuicided();
+            this.kill();
+            var e: tool.Team.TeamIterator;
+            if (this._team == null) {
+                e = null;
+            } else {
+                var var85: tool.Team = this._team;
+                e = var85.opponentsIterator.reset(var85);
+            }
+            while (e.hasNext()) {
+                var e1: Entity = e.next();
+                var var27: Bool;
+                if (e1.canBeHitBy(this)) {
+                    var var90: Float;
+                    if (e1 == null) {
+                        var90 = 99999.0;
+                    } else {
+                        var var92: Float;
+                        if (e1 == null) {
+                            var92 = 99999.0;
+                        } else {
+                            var footK: Float = 0.020833333333333332;
+                            var dxx: Float = this.cx + this.xr - (e1.cx + e1.xr);
+                            var dyy: Float = this.cy + this.yr - footK * this.hei - (e1.cy + e1.yr - footK * e1.hei);
+                            var92 = dxx * dxx + dyy * dyy;
+                        }
+                        var90 = Math.sqrt(var92);
+                    }
+                    var var29: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = inf;
+                    var27 = var90 <= cast(var29.props.distance, Float);
+                } else {
+                    var27 = false;
+                }
+                var var157: Bool;
+                if (var27) {
+                    var pickFlag0: Bool = false;
+                    var pickLimit: Null<Int> = null;
+                    var var20: Entity = this;
+                    if ((Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) && ((this._level == null ? null : this._level.map)).hasColl(e1.cx, e1.cy)) {
+                        var157 = (!(this.sightCheckCase((e1.cx - 1), e1.cy, (null : Null<Int>))) ? this.sightCheckCase((e1.cx + 1), e1.cy, (null : Null<Int>)) : true);
+                    } else {
+                        var var168: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                        var var184: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                        var var193: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
+                        var var206: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                        if (pickLimit != null) {
+                            var var207: Int;
+                            var207 = var168;
+                            var var45: Int;
+                            var45 = var184;
+                            var var46: Int;
+                            var46 = var193;
+                            var var47: Int;
+                            var47 = var206;
+                            var var209: LevelMap = (var20._level == null ? null : var20._level.map);
+                            var var53: Bool = var168 >= 0 && var168 < var209.wid && var184 >= 0 && var184 < var209.hei && (!(var209.hasColl(var168, var184)) || var209.collisions[var168 + var184 * var209.wid] & 4 != 0) || pickFlag0 && ({ var var39: LevelMap = (var20._level == null ? null : var20._level.map); var168 >= 0 && var168 < var39.wid && var184 >= 0 && var184 < var39.hei && (var39.collisions[var168 + var184 * var39.wid] & 8 != 0 && (!(var39.hasColl(var168, var184 + 1)) || ({ var probeY: Int = var184 - 1; var168 >= 0 && var168 < var39.wid && probeY >= 0 && probeY < var39.hei && var39.collisions[var168 + probeY * var39.wid] & 512 != 0; }))); });
+                            var var56: Bool;
+                            if (!var53) {
+                                var var295: LevelMap = (var20._level == null ? null : var20._level.map);
+                                var var297: Int;
+                                var297 = cast(pickLimit, Int);
+                                var wid6: Int;
+                                var var300: Int;
+                                var300 = var168 + var184 * var295.wid;
+                                if (var300 >= var295.fastSpots.length) {
+                                    var56 = false;
+                                } else {
+                                    var fastSpots2: Array<Dynamic>;
+                                    var var57: SpotFlags;
+                                    var57 = var295.fastSpots[var300];
+                                    if (var57 != null && (var297 > 31 ? var57.high : var57.low) & 1 << var297 != 0) { var56 = true; } else { var56 = false; }
+                                }
+                            } else {
+                                var56 = true;
+                            }
+                            var var421: Bool;
+                            if (var56) {
+                                var var311: LevelMap = (var20._level == null ? null : var20._level.map);
+                                var var60: Bool = var193 >= 0 && var193 < var311.wid && var206 >= 0 && var206 < var311.hei && (!(var311.hasColl(var193, var206)) || var311.collisions[var193 + var206 * var311.wid] & 4 != 0) || pickFlag0 && ({ var var51: LevelMap = (var20._level == null ? null : var20._level.map); var193 >= 0 && var193 < var51.wid && var206 >= 0 && var206 < var51.hei && (var51.collisions[var193 + var206 * var51.wid] & 8 != 0 && (!(var51.hasColl(var193, var206 + 1)) || ({ var probeY: Int = var206 - 1; var193 >= 0 && var193 < var51.wid && probeY >= 0 && probeY < var51.hei && var51.collisions[var193 + probeY * var51.wid] & 512 != 0; }))); });
+                                var var61: Bool;
+                                if (!var60) {
+                                    var var402: LevelMap = (var20._level == null ? null : var20._level.map);
+                                    var var404: Int;
+                                    var404 = cast(pickLimit, Int);
+                                    var wid9: Int;
+                                    var var407: Int;
+                                    var407 = var193 + var206 * var402.wid;
+                                    if (var407 >= var402.fastSpots.length) {
+                                        var61 = false;
+                                    } else {
+                                        var fastSpots3: Array<Dynamic>;
+                                        var var412: SpotFlags;
+                                        var412 = var402.fastSpots[var407];
+                                        if (var412 != null && (var404 > 31 ? var412.high : var412.low) & 1 << var404 != 0) { var61 = true; } else { var61 = false; }
+                                    }
+                                } else {
+                                    var61 = true;
+                                }
+                                var421 = !var61;
+                            } else {
+                                var421 = true;
+                            }
+                            if (var421) {
+                                var157 = false;
+                            } else {
+                                var var424: Int;
+                                var424 = var206 - var184;
+                                var var425: Int;
+                                var425 = var193 - var168;
+                                var var427: Int;
+                                var427 = (var424 < 0 ? -var424 : var424);
+                                var var429: Int;
+                                var429 = (var425 < 0 ? -var425 : var425);
+                                var var430: Bool;
+                                var430 = var427 > var429;
+                                if (var430) {
+                                    var207 = var184;
+                                    var45 = var168;
+                                    var46 = var206;
+                                    var47 = var193;
+                                }
+                                if (var46 < var207) {
+                                    var swapA: Int = var207;
+                                    var207 = var46;
+                                    var46 = swapA;
+                                    var swapB: Int = var45;
+                                    var45 = var47;
+                                    var47 = swapB;
+                                }
+                                var var433: Int;
+                                var433 = var46 - var207;
+                                var var434: Int;
+                                var434 = var47 - var45;
+                                var var436: Int;
+                                var436 = Math.floor((((var434 < 0 ? -var434 : var434) : Int)));
+                                var var440: Int;
+                                var440 = Math.floor(var433 / 2.0);
+                                var var65: Int;
+                                var65 = var45;
+                                var var66: Int;
+                                var66 = (var45 < var47 ? 1 : -1);
+                                var var441: Bool;
+                                var441 = true;
+                                if (var430) {
+                                    for (var442 in var207...(var46 + 1)) {
+                                        var var444: LevelMap = (var20._level == null ? null : var20._level.map);
+                                        var var74: Bool = var65 >= 0 && var65 < var444.wid && var442 >= 0 && var442 < var444.hei && (!(var444.hasColl(var65, var442)) || var444.collisions[var65 + var442 * var444.wid] & 4 != 0) || pickFlag0 && ({ var var477: LevelMap = (var20._level == null ? null : var20._level.map); var65 >= 0 && var65 < var477.wid && var442 >= 0 && var442 < var477.hei && (var477.collisions[var65 + var442 * var477.wid] & 8 != 0 && (!(var477.hasColl(var65, var442 + 1)) || ({ var probeY: Int = var442 - 1; var65 >= 0 && var65 < var477.wid && probeY >= 0 && probeY < var477.hei && var477.collisions[var65 + probeY * var477.wid] & 512 != 0; }))); });
+                                        var var76: Bool;
+                                        if (!var74) {
+                                            var var531: LevelMap = (var20._level == null ? null : var20._level.map);
+                                            var var533: Int;
+                                            var533 = cast(pickLimit, Int);
+                                            var wid11: Int;
+                                            var var536: Int;
+                                            var536 = var65 + var442 * var531.wid;
+                                            if (var536 >= var531.fastSpots.length) {
+                                                var76 = false;
+                                            } else {
+                                                var fastSpots4: Array<Dynamic>;
+                                                var var541: SpotFlags;
+                                                var541 = var531.fastSpots[var536];
+                                                if (var541 != null && (var533 > 31 ? var541.high : var541.low) & 1 << var533 != 0) { var76 = true; } else { var76 = false; }
+                                            }
+                                        } else {
+                                            var76 = true;
+                                        }
+                                        if (!var76) {
+                                            var441 = false;
+                                            break;
+                                        }
+                                        var var551: Int;
+                                        var551 = var440 - var436;
+                                        var440 = var551;
+                                        if (var551 < 0) {
+                                            var65 += var66;
+                                            var440 += var433;
+                                        }
+                                    }
+                                } else {
+                                    for (var558 in var207...(var46 + 1)) {
+                                        var var560: LevelMap = (var20._level == null ? null : var20._level.map);
+                                        var var651: Bool = var558 >= 0 && var558 < var560.wid && var65 >= 0 && var65 < var560.hei && (!(var560.hasColl(var558, var65)) || var560.collisions[var558 + var65 * var560.wid] & 4 != 0) || pickFlag0 && ({ var var596: LevelMap = (var20._level == null ? null : var20._level.map); var558 >= 0 && var558 < var596.wid && var65 >= 0 && var65 < var596.hei && (var596.collisions[var558 + var65 * var596.wid] & 8 != 0 && (!(var596.hasColl(var558, var65 + 1)) || ({ var probeY: Int = var65 - 1; var558 >= 0 && var558 < var596.wid && probeY >= 0 && probeY < var596.hei && var596.collisions[var558 + probeY * var596.wid] & 512 != 0; }))); });
+                                        var var661: Bool;
+                                        if (!var651) {
+                                            var var653: LevelMap = (var20._level == null ? null : var20._level.map);
+                                            var var655: Int;
+                                            var655 = cast(pickLimit, Int);
+                                            var wid14: Int;
+                                            var var658: Int;
+                                            var658 = var558 + var65 * var653.wid;
+                                            if (var658 >= var653.fastSpots.length) {
+                                                var661 = false;
+                                            } else {
+                                                var fastSpots5: Array<Dynamic>;
+                                                var var664: SpotFlags;
+                                                var664 = var653.fastSpots[var658];
+                                                if (var664 != null && (var655 > 31 ? var664.high : var664.low) & 1 << var655 != 0) { var661 = true; } else { var661 = false; }
+                                            }
+                                        } else {
+                                            var661 = true;
+                                        }
+                                        if (!var661) {
+                                            var441 = false;
+                                            break;
+                                        }
+                                        var var674: Int;
+                                        var674 = var440 - var436;
+                                        var440 = var674;
+                                        if (var674 < 0) {
+                                            var65 += var66;
+                                            var440 += var433;
+                                        }
+                                    }
+                                }
+                                var157 = var441;
+                            }
+                        } else {
+                            var var678: Int;
+                            var678 = var168;
+                            var var679: Int;
+                            var679 = var184;
+                            var var680: Int;
+                            var680 = var193;
+                            var var681: Int;
+                            var681 = var206;
+                            var var77: ((Int, Int) -> Bool) = (pickFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                            if (!(var77(var168, var184) && var77(var193, var206))) {
+                                var157 = false;
+                            } else {
+                                var var687: Int;
+                                var687 = var206 - var184;
+                                var var688: Int;
+                                var688 = var193 - var168;
+                                var var690: Int;
+                                var690 = (var687 < 0 ? -var687 : var687);
+                                var var692: Int;
+                                var692 = (var688 < 0 ? -var688 : var688);
+                                var var693: Bool;
+                                var693 = var690 > var692;
+                                if (var693) {
+                                    var678 = var184;
+                                    var679 = var168;
+                                    var680 = var206;
+                                    var681 = var193;
+                                }
+                                if (var680 < var678) {
+                                    var swapA: Int = var678;
+                                    var678 = var680;
+                                    var680 = swapA;
+                                    var swapB: Int = var679;
+                                    var679 = var681;
+                                    var681 = swapB;
+                                }
+                                var var696: Int;
+                                var696 = var680 - var678;
+                                var var697: Int;
+                                var697 = var681 - var679;
+                                var var701: Int;
+                                var701 = Math.floor((((var697 < 0 ? -var697 : var697) : Int)));
+                                var var705: Int;
+                                var705 = Math.floor(var696 / 2.0);
+                                var var706: Int;
+                                var706 = var679;
+                                var var707: Int;
+                                var707 = (var679 < var681 ? 1 : -1);
+                                var var708: Bool;
+                                var708 = true;
+                                if (var693) {
+                                    for (var712 in var678...(var680 + 1)) {
+                                        if (!var77(var706, var712)) {
+                                            var708 = false;
+                                            break;
+                                        }
+                                        var var715: Int;
+                                        var715 = var705 - var701;
+                                        var705 = var715;
+                                        if (var715 < 0) {
+                                            var706 += var707;
+                                            var705 += var696;
+                                        }
+                                    }
+                                } else {
+                                    for (var722 in var678...(var680 + 1)) {
+                                        if (!var77(var722, var706)) {
+                                            var708 = false;
+                                            break;
+                                        }
+                                        var var725: Int;
+                                        var725 = var705 - var701;
+                                        var705 = var725;
+                                        if (var725 < 0) {
+                                            var706 += var707;
+                                            var705 += var696;
+                                        }
+                                    }
+                                }
+                                var157 = var708;
+                            }
+                        }
+                    }
+                } else {
+                    var157 = false;
+                }
+                if (var157) {
+                    var var731: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = inf;
+                    var power3: Dynamic = var731.power;
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var731.power, null);
+                    a.addTag(9);
+                    a.addTag(21);
+                    tool.atk.AttackUtils.hit(a, e1);
+                    e1.bump((e1 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1)) * (0.5 + Math.random() * 0.19999999999999996), (((this.cy + this.yr) * 24.0 - this.hei * 0.5) < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 ? 1 : -1) * (0.2 + Math.random() * 0.09999999999999998), null);
+                    if (a.isSuccess()) {
+                        var var792: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                        var792 = inf;
+                        var props3: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                        props3 = var792.props;
+                        e1.setAffectS(8, cast(var792.props.stunTime, Float));
+                    }
+                }
+            }
+            this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.distance, Float) * 24.0, 16719904, 5687704, true);
+        };
         this.explode = atk;
         this.explodeInf = inf;
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("spikes");
@@ -329,9 +650,7 @@ class Mimic extends en.Mob {
         }
         return loop2;
     };
-        var var25: (Void -> Void);
-        var25 = var24;
-        atk1.dynOnChargeStart = var25;
+        atk1.dynOnChargeStart = var24;
         var var26: (Void -> AnimManager) = () -> {
         var play2: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -339,9 +658,7 @@ class Mimic extends en.Mob {
         }
         return play2;
     };
-        var var27: (Void -> Void);
-        var27 = var26;
-        atk1.dynOnAttackAnim = var27;
+        atk1.dynOnAttackAnim = var26;
         atk1.dynOnExecute = function(_arg): Void { this.shootSpikes(); };
         this.spikes = atk1;
         this.spikesInf = inf1;

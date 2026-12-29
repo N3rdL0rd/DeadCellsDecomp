@@ -2189,27 +2189,7 @@ class Lighthouse extends DynamicBiomeDisp {
     }
 
     public override function renderParallax(infos: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, parallaxName: String): Void {
-        var lmapBounds: h2d.col.Bounds;
-        var limitBounds: h2d.col.Bounds;
-        var p: ParallaxBatch;
-        var var99: String;
-        var var102: Array<h2d.Tile>;
-        var var40: LibGroup;
-        var cloudTiles: Array<h2d.Tile>;
-        var cloudAvgArea: Float;
-        var cloudMinScrollX: Float;
-        var cloudMinScrollY: Float;
-        var lmapBounds2: h2d.col.Bounds;
-        var var120: Float;
-        var var122: Float;
-        var bounds: h2d.col.Bounds;
-        var density: Float;
-        var nclouds: Int;
-        var points: Array<h2d.col.Point>;
-        var diag: h2d.col.Voronoi.Diagram;
-        var layers: Array<ParallaxLayer>;
-        var l: ParallaxLayer;
-        var e: ParallaxElement;
+        var self = this;
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -2218,81 +2198,72 @@ class Lighthouse extends DynamicBiomeDisp {
         if (infos.name.indexOf("boreal", null) != -1) {
             super.renderParallax(infos, parallaxName);
         } else {
-            if (infos.name != "clouds" && parallaxName != "clouds") {
-                if (infos.name != "bulbi" && parallaxName != "bulbi") {
-                    if (this.lmap != null) {
-                        if (this.lmap.rooms[0] != null) {
-                            if (!this.lmap.rooms[0].isInZBranch() || !cast(infos.props.disableInZDoor, Bool)) {
-                                super.renderParallax(infos, parallaxName);
-                            }
-                        } else {
-                            super.renderParallax(infos, parallaxName);
-                        }
-                    } else {
-                        super.renderParallax(infos, parallaxName);
-                    }
-                } else {
-                    super.renderParallax(infos, parallaxName);
-                }
-            } else {
-                lmapBounds = this.lmap.bounds;
-                limitBounds = new h2d.col.Bounds();
+            if (infos.name == "clouds" || parallaxName == "clouds") {
+                var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
+                var limitBounds: h2d.col.Bounds = new h2d.col.Bounds();
                 limitBounds.xMin = lmapBounds.xMin;
                 limitBounds.yMin = lmapBounds.yMin;
                 limitBounds.xMax = lmapBounds.xMax;
                 limitBounds.yMax = lmapBounds.yMax;
-                limitBounds.yMax = limitBounds.yMin + this.horizonY;
-                p = new ParallaxBatch(t, limitBounds, this.level.viewport, null);
+                var horizon: Float = this.horizonY;
+                limitBounds.yMax = limitBounds.yMin + horizon;
+                var p: ParallaxBatch = new ParallaxBatch(t, limitBounds, this.level.viewport, null);
                 this.level.scroller.addChildAt(p, Const.DP_BACKGROUND);
                 p.hasRotationScale = false;
                 this.parallaxes.insert(5, p);
                 super.applyLayerConf(p, "BackgroundFar", true, this.ratio);
                 (cast p.addShader(new LScatContrib(0.25)) : LScatContrib);
                 p.blendMode = h2d.BlendMode.Alpha;
-                var99 = "bg/" + "cloud";
-                var102 = ([] : Array<h2d.Tile>);
-                if (var99 == null) {
-                    var40 = atlas.currentGroup;
-                } else {
-                    var40 = atlas.groups.get(var99);
+                var pivotX: Null<Float> = null;
+                var pivotY: Null<Float> = null;
+                var var99: String = "bg/" + "cloud";
+                var var102: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+                for (var105 in ((var99 == null ? atlas.currentGroup : atlas.groups.get(var99))).anim) {
+                    var102.push(atlas.getTile(var99, var105, pivotX, pivotY));
                 }
-                for (var105 in var40.anim) {
-                    var102.push(atlas.getTile(var99, var105));
-                }
-                cloudTiles = var102;
-                cloudAvgArea = 0.0;
-                cloudMinScrollX = infos.scrollX;
-                cloudMinScrollY = infos.scrollY;
+                var cloudTiles: Array<h2d.Tile> = var102;
+                var cloudAvgArea: Float = 0.0;
+                var cloudMinScrollX: Float = infos.scrollX;
+                var cloudMinScrollY: Float = infos.scrollY;
                 for (c in cloudTiles) {
                     cloudAvgArea += c.width * c.height;
                 }
                 cloudAvgArea /= cloudTiles.length;
-                lmapBounds2 = this.lmap.bounds;
-                var120 = lmapBounds2.xMax - lmapBounds2.xMin;
-                var122 = this.horizonY - 200.0;
-                bounds = new h2d.col.Bounds();
+                var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
+                var var120: Float = lmapBounds2.xMax - lmapBounds2.xMin;
+                var var122: Float = this.horizonY - 200.0;
+                var bounds: h2d.col.Bounds = new h2d.col.Bounds();
                 bounds.xMin = 0.0;
                 bounds.yMin = 0.0;
                 bounds.xMax = var120;
                 bounds.yMax = var122;
-                density = 0.33;
-                nclouds = Std.int((bounds.xMax - bounds.xMin) * (bounds.yMax - bounds.yMin) / cloudAvgArea * cloudMinScrollX * density);
-                points = cast tool.VoronoiExt.genPoints(this.rng, Const.VORONOI_EPSILON, 0.0, 0.0, bounds.xMax - bounds.xMin, bounds.yMax - bounds.yMin, nclouds);
-                diag = this.voronoi.compute(points, bounds);
+                var density: Float = 0.33;
+                var nclouds: Int = Std.int((bounds.xMax - bounds.xMin) * (bounds.yMax - bounds.yMin) / cloudAvgArea * cloudMinScrollX * density);
+                var points: Array<h2d.col.Point> = cast tool.VoronoiExt.genPoints(this.rng, Const.VORONOI_EPSILON, 0.0, 0.0, bounds.xMax - bounds.xMin, bounds.yMax - bounds.yMin, nclouds);
+                var diag: h2d.col.Voronoi.Diagram = this.voronoi.compute(points, bounds);
                 diag = tool.VoronoiExt.relax(this.voronoi, diag, bounds);
                 diag = tool.VoronoiExt.relax(this.voronoi, diag, bounds);
                 diag = tool.VoronoiExt.relax(this.voronoi, diag, bounds);
                 diag = tool.VoronoiExt.relax(this.voronoi, diag, bounds);
                 diag = tool.VoronoiExt.relax(this.voronoi, diag, bounds);
                 diag = tool.VoronoiExt.relax(this.voronoi, diag, bounds);
-                layers = ([] : Array<ParallaxLayer>);
+                var layers: Array<ParallaxLayer> = ([] : Array<ParallaxLayer>);
                 layers.push(p.createLayer(0, cloudMinScrollX, cloudMinScrollY));
                 layers.push(p.createLayer(0, cloudMinScrollX + 0.1, cloudMinScrollY + 0.1));
                 layers.push(p.createLayer(0, cloudMinScrollX + 0.2, cloudMinScrollY + 0.2));
                 for (p1 in points) {
-                    l = this.rng.arrayPick((cast layers : Array<Dynamic>));
-                    e = l.alloc(atlas.getTileRandom("bg/" + "cloud", 0.5, 0.5, this.rng.random, null));
+                    var l: ParallaxLayer = this.rng.arrayPick((cast layers : Array<Dynamic>));
+                    var tileName: String = "bg/" + "cloud";
+                    var e: ParallaxElement = l.alloc(atlas.getTileRandom(tileName, 0.5, 0.5, self.rng.random, null));
                     e.setPosition(p1.x, p1.y);
+                }
+            } else {
+                if (infos.name != "bulbi" && parallaxName != "bulbi") {
+                    if (this.lmap == null || this.lmap.rooms[0] == null || !this.lmap.rooms[0].isInZBranch() || !cast(infos.props.disableInZDoor, Bool)) {
+                        super.renderParallax(infos, parallaxName);
+                    }
+                } else {
+                    super.renderParallax(infos, parallaxName);
                 }
             }
         }

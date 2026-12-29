@@ -54,141 +54,33 @@ class Parser {
     }
 
     public function getCollisionPolygons(s: Selector): Array<Polygon> {
+        inline function test(s: Selector, v: Int): Bool {
+            return if (s.earlyFilter != null && !s.earlyFilter(v)) {
+                false;
+            } else {
+                v = v & s.mask;
+                switch (s.test) {
+                    case Always: true;
+                    case Never: false;
+                    case Equal: v == s.ref;
+                    case NotEqual: v != s.ref;
+                    case Greater: v > s.ref;
+                    case GreaterEqual: v >= s.ref;
+                    case Less: v < s.ref;
+                    case LessEqual: v <= s.ref;
+                }
+            }
+        }
         var y: Int;
-        var var13: Int;
-        var var75: Int;
-        var var16: Int;
-        var var21: Bool;
-        var var104: Bool;
-        var var105: Int;
-        var var106: Int;
-        var var26: Int;
-        var var139: Bool;
-        var var142: Int;
-        var var145: Int;
-        var var176: Bool;
-        var var179: Int;
-        var var181: Int;
-        var var35: Int;
-        var var243: Int;
-        var var282: Int;
-        var var323: Int;
-        var var366: Int;
-        var var49: Int;
-        var var54: Int;
-        var var506: Int;
-        var var63: Int;
         var result: Array<Polygon> = ([] : Array<Polygon>);
         var startCoords: Array<{ var id: Int; var x: Int; var y: Int; }> = ([] : Array<{ var id: Int; var x: Int; var y: Int; }>);
         for (y in 0...this.hei + 1) {
             for (x in 0...this.wid + 1) {
-                var13 = x - 1;
-                var75 = y - 1;
-                var16 = (var13 >= 0 && var13 < this.wid && var75 >= 0 && var75 < this.hei) ? this.grid[var75 * this.wid + var13] : s.outsideVal;
-                if (s.earlyFilter != null && !s.earlyFilter(var16)) {
-                    var21 = false;
-                } else {
-                    var16 = var16 & s.mask;
-                    switch (s.test) {
-                        case Always:
-                            var21 = true;
-                        case Never:
-                            var21 = false;
-                        case Equal:
-                            var21 = var16 == s.ref;
-                        case NotEqual:
-                            var21 = var16 != s.ref;
-                        case Greater:
-                            var21 = var16 > s.ref;
-                        case GreaterEqual:
-                            var21 = var16 >= s.ref;
-                        case Less:
-                            var21 = var16 < s.ref;
-                        case LessEqual:
-                            var21 = var16 <= s.ref;
-                    }
-                }
-                var104 = var21;
-                var105 = (var21 ? 1 : 0);
-                var106 = y - 1;
-                var26 = (x >= 0 && x < this.wid && var106 >= 0 && var106 < this.hei) ? this.grid[var106 * this.wid + x] : s.outsideVal;
-                if (s.earlyFilter != null && !s.earlyFilter(var26)) {
-                    var104 = false;
-                } else {
-                    var26 = var26 & s.mask;
-                    switch (s.test) {
-                        case Always:
-                            var104 = true;
-                        case Never:
-                            var104 = false;
-                        case Equal:
-                            var104 = var26 == s.ref;
-                        case NotEqual:
-                            var104 = var26 != s.ref;
-                        case Greater:
-                            var104 = var26 > s.ref;
-                        case GreaterEqual:
-                            var104 = var26 >= s.ref;
-                        case Less:
-                            var104 = var26 < s.ref;
-                        case LessEqual:
-                            var104 = var26 <= s.ref;
-                    }
-                }
-                var139 = var104;
-                var142 = var105 | (var104 ? 1 : 0) << 1;
-                var145 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : s.outsideVal;
-                if (s.earlyFilter != null && !s.earlyFilter(var145)) {
-                    var139 = false;
-                } else {
-                    var145 = var145 & s.mask;
-                    switch (s.test) {
-                        case Always:
-                            var139 = true;
-                        case Never:
-                            var139 = false;
-                        case Equal:
-                            var139 = var145 == s.ref;
-                        case NotEqual:
-                            var139 = var145 != s.ref;
-                        case Greater:
-                            var139 = var145 > s.ref;
-                        case GreaterEqual:
-                            var139 = var145 >= s.ref;
-                        case Less:
-                            var139 = var145 < s.ref;
-                        case LessEqual:
-                            var139 = var145 <= s.ref;
-                    }
-                }
-                var176 = var139;
-                var179 = var142 | (var139 ? 1 : 0) << 2;
-                var181 = x - 1;
-                var35 = (var181 >= 0 && var181 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var181] : s.outsideVal;
-                if (s.earlyFilter != null && !s.earlyFilter(var35)) {
-                    var176 = false;
-                } else {
-                    var35 = var35 & s.mask;
-                    switch (s.test) {
-                        case Always:
-                            var176 = true;
-                        case Never:
-                            var176 = false;
-                        case Equal:
-                            var176 = var35 == s.ref;
-                        case NotEqual:
-                            var176 = var35 != s.ref;
-                        case Greater:
-                            var176 = var35 > s.ref;
-                        case GreaterEqual:
-                            var176 = var35 >= s.ref;
-                        case Less:
-                            var176 = var35 < s.ref;
-                        case LessEqual:
-                            var176 = var35 <= s.ref;
-                    }
-                }
-                if (Parser.START_MATRIX[var179 | (var176 ? 1 : 0) << 3]) {
+                var low: Int = (test(s, ({ var var13: Int = x - 1; var var75: Int = y - 1; var outside: Int = s.outsideVal; (var13 < 0 || var13 >= this.wid) ? outside : ((var75 < 0 || var75 >= this.hei) ? outside : this.grid[var75 * this.wid + var13]); })) ? 1 : 0)
+                    | (test(s, ({ var var106: Int = y - 1; var outside: Int = s.outsideVal; (x < 0 || x >= this.wid) ? outside : ((var106 < 0 || var106 >= this.hei) ? outside : this.grid[var106 * this.wid + x]); })) ? 1 : 0) << 1
+                    | (test(s, ({ var outside: Int = s.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); })) ? 1 : 0) << 2;
+                var high: Bool = test(s, ({ var var181: Int = x - 1; var outside: Int = s.outsideVal; (var181 < 0 || var181 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + var181]); }));
+                if (Parser.START_MATRIX[low | (high ? 1 : 0) << 3]) {
                     startCoords.push({ id: x & 65535 | y << 16, x: x, y: y });
                 }
             }
@@ -198,120 +90,16 @@ class Parser {
             var gc: Array<Int> = ([] : Array<Int>);
             var prevDir: Int = 1;
             var x1: Int = first.x;
-            y = first.y;
+            var y: Int = first.y;
             var id: Int = first.id;
-            var var237: Int = x1 - 1;
-            var var239: Int = y - 1;
-            var243 = (var237 >= 0 && var237 < this.wid && var239 >= 0 && var239 < this.hei) ? this.grid[var239 * this.wid + var237] : s.outsideVal;
-            if (s.earlyFilter != null && !s.earlyFilter(var243)) {
-                var21 = false;
-            } else {
-                var243 = var243 & s.mask;
-                switch (s.test) {
-                    case Always:
-                        var21 = true;
-                    case Never:
-                        var21 = false;
-                    case Equal:
-                        var21 = var243 == s.ref;
-                    case NotEqual:
-                        var21 = var243 != s.ref;
-                    case Greater:
-                        var21 = var243 > s.ref;
-                    case GreaterEqual:
-                        var21 = var243 >= s.ref;
-                    case Less:
-                        var21 = var243 < s.ref;
-                    case LessEqual:
-                        var21 = var243 <= s.ref;
-                }
-            }
-            var var275: Bool = var21;
-            var var276: Int = (var21 ? 1 : 0);
-            var var278: Int = y - 1;
-            var282 = (x1 >= 0 && x1 < this.wid && var278 >= 0 && var278 < this.hei) ? this.grid[var278 * this.wid + x1] : s.outsideVal;
-            if (s.earlyFilter != null && !s.earlyFilter(var282)) {
-                var275 = false;
-            } else {
-                var282 = var282 & s.mask;
-                switch (s.test) {
-                    case Always:
-                        var275 = true;
-                    case Never:
-                        var275 = false;
-                    case Equal:
-                        var275 = var282 == s.ref;
-                    case NotEqual:
-                        var275 = var282 != s.ref;
-                    case Greater:
-                        var275 = var282 > s.ref;
-                    case GreaterEqual:
-                        var275 = var282 >= s.ref;
-                    case Less:
-                        var275 = var282 < s.ref;
-                    case LessEqual:
-                        var275 = var282 <= s.ref;
-                }
-            }
-            var var315: Bool = var275;
-            var var319: Int = var276 | (var275 ? 1 : 0) << 1;
-            var323 = (x1 >= 0 && x1 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x1] : s.outsideVal;
-            if (s.earlyFilter != null && !s.earlyFilter(var323)) {
-                var315 = false;
-            } else {
-                var323 = var323 & s.mask;
-                switch (s.test) {
-                    case Always:
-                        var315 = true;
-                    case Never:
-                        var315 = false;
-                    case Equal:
-                        var315 = var323 == s.ref;
-                    case NotEqual:
-                        var315 = var323 != s.ref;
-                    case Greater:
-                        var315 = var323 > s.ref;
-                    case GreaterEqual:
-                        var315 = var323 >= s.ref;
-                    case Less:
-                        var315 = var323 < s.ref;
-                    case LessEqual:
-                        var315 = var323 <= s.ref;
-                }
-            }
-            var var356: Bool = var315;
-            var var360: Int = var319 | (var315 ? 1 : 0) << 2;
-            var var362: Int = x1 - 1;
-            var366 = (var362 >= 0 && var362 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var362] : s.outsideVal;
-            if (s.earlyFilter != null && !s.earlyFilter(var366)) {
-                var356 = false;
-            } else {
-                var366 = var366 & s.mask;
-                switch (s.test) {
-                    case Always:
-                        var356 = true;
-                    case Never:
-                        var356 = false;
-                    case Equal:
-                        var356 = var366 == s.ref;
-                    case NotEqual:
-                        var356 = var366 != s.ref;
-                    case Greater:
-                        var356 = var366 > s.ref;
-                    case GreaterEqual:
-                        var356 = var366 >= s.ref;
-                    case Less:
-                        var356 = var366 < s.ref;
-                    case LessEqual:
-                        var356 = var366 <= s.ref;
-                }
-            }
-            var sample: Int = var360 | (var356 ? 1 : 0) << 3;
+            var sample: Int = (test(s, ({ var var237: Int = x1 - 1; var var239: Int = y - 1; var outside: Int = s.outsideVal; (var237 < 0 || var237 >= this.wid) ? outside : ((var239 < 0 || var239 >= this.hei) ? outside : this.grid[var239 * this.wid + var237]); })) ? 1 : 0)
+                | (test(s, ({ var var278: Int = y - 1; var outside: Int = s.outsideVal; (x1 < 0 || x1 >= this.wid) ? outside : ((var278 < 0 || var278 >= this.hei) ? outside : this.grid[var278 * this.wid + x1]); })) ? 1 : 0) << 1
+                | (test(s, ({ var outside: Int = s.outsideVal; (x1 < 0 || x1 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x1]); })) ? 1 : 0) << 2
+                | (test(s, ({ var var362: Int = x1 - 1; var outside: Int = s.outsideVal; (var362 < 0 || var362 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + var362]); })) ? 1 : 0) << 3;
             var points: Array<Vertex> = ([] : Array<Vertex>);
             var dir: Int = Parser.STEP_MATRIX[prevDir][sample];
             while (true) {
-                var var418: Bool = Parser.START_MATRIX[sample];
-                if (var418 && prevDir == 1) {
+                if (Parser.START_MATRIX[sample] && prevDir == 1) {
                     gc.push(id);
                 }
                 if (dir != prevDir) {
@@ -331,113 +119,10 @@ class Parser {
                 }
                 prevDir = dir;
                 id = x1 & 65535 | y << 16;
-                var var430: Int = x1 - 1;
-                var var432: Int = y - 1;
-                var49 = (var430 >= 0 && var430 < this.wid && var432 >= 0 && var432 < this.hei) ? this.grid[var432 * this.wid + var430] : s.outsideVal;
-                if (s.earlyFilter != null && !s.earlyFilter(var49)) {
-                    var418 = false;
-                } else {
-                    var49 = var49 & s.mask;
-                    switch (s.test) {
-                        case Always:
-                            var418 = true;
-                        case Never:
-                            var418 = false;
-                        case Equal:
-                            var418 = var49 == s.ref;
-                        case NotEqual:
-                            var418 = var49 != s.ref;
-                        case Greater:
-                            var418 = var49 > s.ref;
-                        case GreaterEqual:
-                            var418 = var49 >= s.ref;
-                        case Less:
-                            var418 = var49 < s.ref;
-                        case LessEqual:
-                            var418 = var49 <= s.ref;
-                    }
-                }
-                var var465: Bool = var418;
-                var var466: Int = (var418 ? 1 : 0);
-                var var467: Int = y - 1;
-                var54 = (x1 >= 0 && x1 < this.wid && var467 >= 0 && var467 < this.hei) ? this.grid[var467 * this.wid + x1] : s.outsideVal;
-                if (s.earlyFilter != null && !s.earlyFilter(var54)) {
-                    var465 = false;
-                } else {
-                    var54 = var54 & s.mask;
-                    switch (s.test) {
-                        case Always:
-                            var465 = true;
-                        case Never:
-                            var465 = false;
-                        case Equal:
-                            var465 = var54 == s.ref;
-                        case NotEqual:
-                            var465 = var54 != s.ref;
-                        case Greater:
-                            var465 = var54 > s.ref;
-                        case GreaterEqual:
-                            var465 = var54 >= s.ref;
-                        case Less:
-                            var465 = var54 < s.ref;
-                        case LessEqual:
-                            var465 = var54 <= s.ref;
-                    }
-                }
-                var var500: Bool = var465;
-                var var503: Int = var466 | (var465 ? 1 : 0) << 1;
-                var506 = (x1 >= 0 && x1 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x1] : s.outsideVal;
-                if (s.earlyFilter != null && !s.earlyFilter(var506)) {
-                    var500 = false;
-                } else {
-                    var506 = var506 & s.mask;
-                    switch (s.test) {
-                        case Always:
-                            var500 = true;
-                        case Never:
-                            var500 = false;
-                        case Equal:
-                            var500 = var506 == s.ref;
-                        case NotEqual:
-                            var500 = var506 != s.ref;
-                        case Greater:
-                            var500 = var506 > s.ref;
-                        case GreaterEqual:
-                            var500 = var506 >= s.ref;
-                        case Less:
-                            var500 = var506 < s.ref;
-                        case LessEqual:
-                            var500 = var506 <= s.ref;
-                    }
-                }
-                var var537: Bool = var500;
-                var var540: Int = var503 | (var500 ? 1 : 0) << 2;
-                var var542: Int = x1 - 1;
-                var63 = (var542 >= 0 && var542 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var542] : s.outsideVal;
-                if (s.earlyFilter != null && !s.earlyFilter(var63)) {
-                    var537 = false;
-                } else {
-                    var63 = var63 & s.mask;
-                    switch (s.test) {
-                        case Always:
-                            var537 = true;
-                        case Never:
-                            var537 = false;
-                        case Equal:
-                            var537 = var63 == s.ref;
-                        case NotEqual:
-                            var537 = var63 != s.ref;
-                        case Greater:
-                            var537 = var63 > s.ref;
-                        case GreaterEqual:
-                            var537 = var63 >= s.ref;
-                        case Less:
-                            var537 = var63 < s.ref;
-                        case LessEqual:
-                            var537 = var63 <= s.ref;
-                    }
-                }
-                sample = var540 | (var537 ? 1 : 0) << 3;
+                sample = (test(s, ({ var var430: Int = x1 - 1; var var432: Int = y - 1; var outside: Int = s.outsideVal; (var430 < 0 || var430 >= this.wid) ? outside : ((var432 < 0 || var432 >= this.hei) ? outside : this.grid[var432 * this.wid + var430]); })) ? 1 : 0)
+                    | (test(s, ({ var var467: Int = y - 1; var outside: Int = s.outsideVal; (x1 < 0 || x1 >= this.wid) ? outside : ((var467 < 0 || var467 >= this.hei) ? outside : this.grid[var467 * this.wid + x1]); })) ? 1 : 0) << 1
+                    | (test(s, ({ var outside: Int = s.outsideVal; (x1 < 0 || x1 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x1]); })) ? 1 : 0) << 2
+                    | (test(s, ({ var var542: Int = x1 - 1; var outside: Int = s.outsideVal; (var542 < 0 || var542 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + var542]); })) ? 1 : 0) << 3;
                 var var581: Array<Int> = Parser.STEP_MATRIX[dir];
                 dir = var581[sample];
                 if (id == first.id) {
@@ -516,9 +201,24 @@ class Parser {
     }
 
     public function getTransitionSegments(nrm: Int, sA: Selector, sB: Selector): Array<Segment> {
+        inline function test(s: Selector, v: Int): Bool {
+            return if (s.earlyFilter != null && !s.earlyFilter(v)) {
+                false;
+            } else {
+                v = v & s.mask;
+                switch (s.test) {
+                    case Always: true;
+                    case Never: false;
+                    case Equal: v == s.ref;
+                    case NotEqual: v != s.ref;
+                    case Greater: v > s.ref;
+                    case GreaterEqual: v >= s.ref;
+                    case Less: v < s.ref;
+                    case LessEqual: v <= s.ref;
+                }
+            }
+        }
         var var114: Selector;
-        var start: Int;
-        var var122: Int;
         var var126: Int;
         var var22: Bool;
         var var23: Bool;
@@ -528,7 +228,6 @@ class Parser {
         var segment3: Segment;
         var segment4: Segment;
         var var9: Selector;
-        var var15: Int;
         var var17: Int;
         var var67: Int;
         var var2310: Bool;
@@ -538,154 +237,16 @@ class Parser {
             throw "invalid direction";
         }
         var result: Array<Segment> = new Array();
-        if (nrm != 0 && nrm != 2) {
-            if (nrm == 3) {
-                var114 = sA;
-                sA = sB;
-                sB = var114;
-            }
-            for (x in 0...this.wid + 1) {
-                start = -1;
-                for (y in 0...this.hei) {
-                    var122 = x - 1;
-                    var126 = (var122 >= 0 && var122 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var122] : sA.outsideVal;
-                    if (sA.earlyFilter != null && !sA.earlyFilter(var126)) {
-                        var22 = false;
-                    } else {
-                        var126 = var126 & sA.mask;
-                        switch (sA.test) {
-                            case Always:
-                                var22 = true;
-                            case Never:
-                                var22 = false;
-                            case Equal:
-                                var22 = var126 == sA.ref;
-                            case NotEqual:
-                                var22 = var126 != sA.ref;
-                            case Greater:
-                                var22 = var126 > sA.ref;
-                            case GreaterEqual:
-                                var22 = var126 >= sA.ref;
-                            case Less:
-                                var22 = var126 < sA.ref;
-                            case LessEqual:
-                                var22 = var126 <= sA.ref;
-                        }
-                    }
-                    var23 = var22;
-                    if (var22) {
-                        var162 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : sB.outsideVal;
-                        if (sB.earlyFilter != null && !sB.earlyFilter(var162)) {
-                            var23 = false;
-                        } else {
-                            var162 = var162 & sB.mask;
-                            switch (sB.test) {
-                                case Always:
-                                    var23 = true;
-                                case Never:
-                                    var23 = false;
-                                case Equal:
-                                    var23 = var162 == sB.ref;
-                                case NotEqual:
-                                    var23 = var162 != sB.ref;
-                                case Greater:
-                                    var23 = var162 > sB.ref;
-                                case GreaterEqual:
-                                    var23 = var162 >= sB.ref;
-                                case Less:
-                                    var23 = var162 < sB.ref;
-                                case LessEqual:
-                                    var23 = var162 <= sB.ref;
-                            }
-                        }
-                        var235 = var23;
-                    } else {
-                        valid = false;
-                        var235 = valid;
-                    }
-                    if (start < 0 && var235) {
-                        start = y;
-                    }
-                    if (start >= 0 && !var235) {
-                        segment3 = new Segment(new Vertex(x, start, 0), new Vertex(x, y, 0));
-                        segment3.normal = nrm;
-                        result.push(segment3);
-                    }
-                    if (!var235) {
-                        start = -1;
-                    }
-                }
-                if (start >= 0) {
-                    segment4 = new Segment(new Vertex(x, start, 0), new Vertex(x, this.hei, 0));
-                    segment4.normal = nrm;
-                    result.push(segment4);
-                }
-            }
-        } else {
+        if (!(nrm != 0 && nrm != 2)) {
             if (nrm == 0) {
                 var9 = sA;
                 sA = sB;
                 sB = var9;
             }
             for (y in 0...this.hei + 1) {
-                start = -1;
+                var start: Int = -1;
                 for (x in 0...this.wid) {
-                    var15 = y - 1;
-                    var17 = (x >= 0 && x < this.wid && var15 >= 0 && var15 < this.hei) ? this.grid[var15 * this.wid + x] : sA.outsideVal;
-                    if (sA.earlyFilter != null && !sA.earlyFilter(var17)) {
-                        var22 = false;
-                    } else {
-                        var17 = var17 & sA.mask;
-                        switch (sA.test) {
-                            case Always:
-                                var22 = true;
-                            case Never:
-                                var22 = false;
-                            case Equal:
-                                var22 = var17 == sA.ref;
-                            case NotEqual:
-                                var22 = var17 != sA.ref;
-                            case Greater:
-                                var22 = var17 > sA.ref;
-                            case GreaterEqual:
-                                var22 = var17 >= sA.ref;
-                            case Less:
-                                var22 = var17 < sA.ref;
-                            case LessEqual:
-                                var22 = var17 <= sA.ref;
-                        }
-                    }
-                    var23 = var22;
-                    if (var22) {
-                        var67 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : sB.outsideVal;
-                        if (sB.earlyFilter != null && !sB.earlyFilter(var67)) {
-                            var23 = false;
-                        } else {
-                            var67 = var67 & sB.mask;
-                            switch (sB.test) {
-                                case Always:
-                                    var23 = true;
-                                case Never:
-                                    var23 = false;
-                                case Equal:
-                                    var23 = var67 == sB.ref;
-                                case NotEqual:
-                                    var23 = var67 != sB.ref;
-                                case Greater:
-                                    var23 = var67 > sB.ref;
-                                case GreaterEqual:
-                                    var23 = var67 >= sB.ref;
-                                case Less:
-                                    var23 = var67 < sB.ref;
-                                case LessEqual:
-                                    var23 = var67 <= sB.ref;
-                            }
-                        }
-                        var2310 = var23;
-                    } else {
-                        valid = false;
-                        var2310 = valid;
-                    }
+                                        var2310 = test(sA, ({ var var15: Int = y - 1; var outside: Int = sA.outsideVal; (x < 0 || x >= this.wid) ? outside : ((var15 < 0 || var15 >= this.hei) ? outside : this.grid[var15 * this.wid + x]); })) && test(sB, ({ var outside: Int = sB.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); }));
                     if (start < 0 && var2310) {
                         start = x;
                     }
@@ -699,9 +260,39 @@ class Parser {
                     }
                 }
                 if (start >= 0) {
-                    segment2 = new Segment(new Vertex(start, y, 0), new Vertex(this.wid, y, 0));
+                    var endX: Int = this.wid;
+                    segment2 = new Segment(new Vertex(start, y, 0), new Vertex(endX, y, 0));
                     segment2.normal = nrm;
                     result.push(segment2);
+                }
+            }
+        } else {
+            if (nrm == 3) {
+                var114 = sA;
+                sA = sB;
+                sB = var114;
+            }
+            for (x in 0...this.wid + 1) {
+                var start: Int = -1;
+                for (y in 0...this.hei) {
+                                        var235 = test(sA, ({ var var122: Int = x - 1; var outside: Int = sA.outsideVal; (var122 < 0 || var122 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + var122]); })) && test(sB, ({ var outside: Int = sB.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); }));
+                    if (start < 0 && var235) {
+                        start = y;
+                    }
+                    if (start >= 0 && !var235) {
+                        segment3 = new Segment(new Vertex(x, start, 0), new Vertex(x, y, 0));
+                        segment3.normal = nrm;
+                        result.push(segment3);
+                    }
+                    if (!var235) {
+                        start = -1;
+                    }
+                }
+                if (start >= 0) {
+                    var endY: Int = this.hei;
+                    segment4 = new Segment(new Vertex(x, start, 0), new Vertex(x, endY, 0));
+                    segment4.normal = nrm;
+                    result.push(segment4);
                 }
             }
         }

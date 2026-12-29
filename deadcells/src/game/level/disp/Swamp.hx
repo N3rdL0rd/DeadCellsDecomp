@@ -1195,27 +1195,6 @@ class Swamp extends BiomeDisp {
     }
 
     public function addWater(): Void {
-        var tile: h2d.Tile;
-        var var70: Int;
-        var tileHeight: Int;
-        var g: h2d.Bitmap;
-        var var86: Float;
-        var tileHeight2: Int;
-        var levelFx: Fx;
-        var e: Emitter;
-        var emitters2: Array<Emitter>;
-        var var36: Null<Float>;
-        var var40: Null<Float>;
-        var levelFx2: Fx;
-        var e1: Emitter;
-        var emitters3: Array<Emitter>;
-        var var45: Null<Float>;
-        var var47: Null<Float>;
-        var levelFx3: Fx;
-        var e2: Emitter;
-        var emitters4: Array<Emitter>;
-        var var51: Null<Float>;
-        var var52: Null<Float>;
         var w: Water = new Water(null);
         var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
         t.set_wrap(h3d.mat.Wrap.Repeat);
@@ -1226,61 +1205,51 @@ class Swamp extends BiomeDisp {
         this.level.scroller.hasReflectBg = false;
         this.level.scroller.addChildAt(w, Const.DP_FOREGROUND_BG);
         for (zone in this.waterZones) {
-            tile = (cast hxd.Res.get_loader().loadCache("textures/swampWaterGradient.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
-            var70 = Math.ceil(((zone.right : Int) - (zone.left : Int)) * 24);
-            tileHeight = tile.height;
-            tile.setSize(var70, tile.height);
-            g = new h2d.Bitmap(tile, w);
+            var tile: h2d.Tile = (cast hxd.Res.get_loader().loadCache("textures/swampWaterGradient.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+            tile.setSize((Math.ceil(((zone.right : Int) - (zone.left : Int)) * 24)), tile.height);
+            var g: h2d.Bitmap = new h2d.Bitmap(tile, w);
             g.posChanged = true;
             g.x = (zone.left : Int) * 24;
             g.posChanged = true;
             g.y = (zone.waterLevel : Int) * 24;
             g.posChanged = true;
-            var86 = (zone.depth : Int) * 24;
-            tileHeight2 = tile.height;
+            var var86: Float = (zone.depth : Int) * 24;
             g.scaleY = var86 / tile.height;
             g.set_tileWrap(true);
             g.blendMode = h2d.BlendMode.None;
             (cast g.addShader(w.shader) : SSReflection);
-            levelFx = this.level.fx;
-            e = new Emitter("waterWave", 60);
-            if (null != null) {
-                e.x = cast(null, Float);
+            var levelFx: Fx = this.level.fx;
+            var ex: Null<Float> = null;
+            var ey: Null<Float> = null;
+            var etick: Null<Float> = null;
+            var e: Emitter = new Emitter("waterWave", 60);
+            if (ex != null) {
+                e.x = ex;
             }
-            if (null != null) {
-                e.y = cast(null, Float);
+            if (ey != null) {
+                e.y = ey;
             }
-            if (null != null) {
-                e.tickS = cast(null, Float);
+            if (etick != null) {
+                e.tickS = etick;
             }
             e.padding = 100;
-            emitters2 = cast levelFx.emitters;
+            var emitters2: Array<Emitter> = cast levelFx.emitters;
             levelFx.emitters.push(e);
             e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) {
+            return false;
         }
-        return false;
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) {
+            return false;
+        }
+        return true;
     };
-            var36 = (((zone.right : Int) - (zone.left : Int)) * 24 : Float);
-            var40 = ((zone.depth : Int) * 24 : Float);
+            var var36: Null<Float> = (((zone.right : Int) - (zone.left : Int)) * 24 : Float);
+            var var40: Null<Float> = ((zone.depth : Int) * 24 : Float);
             e.x = (zone.left : Int) * 24;
             e.y = (zone.waterLevel : Int) * 24;
             if (var36 != null) {
@@ -1294,9 +1263,7 @@ class Swamp extends BiomeDisp {
             }
             e.tickS = 0.25;
             e.onUpdate = () -> {
-        var i: Int = 0;
-        while (i < 15) {
-            i++;
+        for (i in 0...15) {
             var var5: Emitter = e;
             var x2: Float = var5.x;
             var var17: Float = var5.x - 100.0;
@@ -1314,56 +1281,45 @@ class Swamp extends BiomeDisp {
             var var35: Float = Math.random() * (var32 - 1.0 - y2);
             var y: Float = y2 + var35;
             var var36: Emitter = e;
-            var y4: Float = var36.y;
             var var38: Float = y - var36.y;
             var var39: Emitter = e;
-            var hei3: Float = var39.hei;
             var z: Float = var38 / var39.hei;
             var var15: Swamp = this;
-            var level2: pr.Level = var15.level;
             var15.level.fx.waterWave(this.sbWaterFx, x, y, z);
         }
         return;
     };
-            levelFx2 = this.level.fx;
-            e1 = new Emitter("waterHalo", 60);
-            if (null != null) {
-                e1.x = cast(null, Float);
+            var levelFx2: Fx = this.level.fx;
+            var ex2: Null<Float> = null;
+            var ey2: Null<Float> = null;
+            var etick2: Null<Float> = null;
+            var e1: Emitter = new Emitter("waterHalo", 60);
+            if (ex2 != null) {
+                e1.x = ex2;
             }
-            if (null != null) {
-                e1.y = cast(null, Float);
+            if (ey2 != null) {
+                e1.y = ey2;
             }
-            if (null != null) {
-                e1.tickS = cast(null, Float);
+            if (etick2 != null) {
+                e1.tickS = etick2;
             }
             e1.padding = 100;
-            emitters3 = cast levelFx2.emitters;
             levelFx2.emitters.push(e1);
             e1.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx2.viewport;
         var x2: Float = e1.x;
         var y2: Float = e1.y;
         var padding2: Int = e1.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e1.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e1.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e1.wid) {
+            return false;
         }
-        return false;
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e1.hei) {
+            return false;
+        }
+        return true;
     };
-            var45 = (((zone.right : Int) - (zone.left : Int)) * 24 : Float);
-            var47 = ((zone.depth : Int) * 24 : Float);
+            var var45: Null<Float> = (((zone.right : Int) - (zone.left : Int)) * 24 : Float);
+            var var47: Null<Float> = ((zone.depth : Int) * 24 : Float);
             e1.x = (zone.left : Int) * 24;
             e1.y = (zone.waterLevel : Int) * 24;
             if (var45 != null) {
@@ -1387,45 +1343,37 @@ class Swamp extends BiomeDisp {
         this.level.fx.waterHalo(this.sbWaterFx, x, y, z, null);
         return;
     };
-            levelFx3 = this.level.fx;
-            e2 = new Emitter("bubbles", 60);
-            if (null != null) {
-                e2.x = cast(null, Float);
+            var levelFx3: Fx = this.level.fx;
+            var ex3: Null<Float> = null;
+            var ey3: Null<Float> = null;
+            var etick3: Null<Float> = null;
+            var e2: Emitter = new Emitter("bubbles", 60);
+            if (ex3 != null) {
+                e2.x = ex3;
             }
-            if (null != null) {
-                e2.y = cast(null, Float);
+            if (ey3 != null) {
+                e2.y = ey3;
             }
-            if (null != null) {
-                e2.tickS = cast(null, Float);
+            if (etick3 != null) {
+                e2.tickS = etick3;
             }
             e2.padding = 100;
-            emitters4 = cast levelFx3.emitters;
             levelFx3.emitters.push(e2);
             e2.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx3.viewport;
         var x2: Float = e2.x;
         var y2: Float = e2.y;
         var padding2: Int = e2.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e2.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e2.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e2.wid) {
+            return false;
         }
-        return false;
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e2.hei) {
+            return false;
+        }
+        return true;
     };
-            var51 = (((zone.right : Int) - (zone.left : Int)) * 24 : Float);
-            var52 = ((zone.depth : Int) * 24 : Float);
+            var var51: Null<Float> = (((zone.right : Int) - (zone.left : Int)) * 24 : Float);
+            var var52: Null<Float> = ((zone.depth : Int) * 24 : Float);
             e2.x = (zone.left : Int) * 24;
             e2.y = (zone.waterLevel : Int) * 24;
             if (var51 != null) {

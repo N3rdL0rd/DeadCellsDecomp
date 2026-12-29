@@ -567,42 +567,17 @@ class Crusher extends en.Active {
         var var31: Bool;
         var var116: Bool;
         var var119: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var item4: tool.InventItem;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var var35: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var item5: tool.InventItem;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
-        var var37: hl.Ref<Float>;
-        var parent3: Entity;
-        var var221: tool.Team;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
         var var229: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var item6: tool.InventItem;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind5: tool.InventItemKind;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
         var var287: Float;
-        var var290: Float;
         var var292: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var item7: tool.InventItem;
-        var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind6: tool.InventItemKind;
         var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; };
-        var c1: en.Active.DeltaCell;
         var var46: LevelMap;
-        var var402: Int;
-        var var408: Int;
         var var48: Bool;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(134217728)) {
             if (this.affects[37].length > 0) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2._unsetK(134217728);
             }
         }
@@ -624,13 +599,10 @@ class Crusher extends en.Active {
                 if (this.item == null) {
                     var20 = null;
                 } else {
-                    var item3: tool.InventItem;
-                    item3 = this.item;
+                    var item3: tool.InventItem = this.item;
                     if (item3._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem = Data.item;
-                        var kind2: tool.InventItemKind;
-                        kind2 = item3.kind;
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var kind2: tool.InventItemKind = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam454):
                                 var25 = enumParam454;
@@ -663,16 +635,7 @@ class Crusher extends en.Active {
                     }
                     var20 = (cast item3._itemData);
                 }
-                var propsDuration: Float = cast(var20.props.duration, Float);
-                var29 = e1Cd.baseFps;
-                var var91: Float = propsDuration * var29;
-                if (e1Cd2.fastCheck.exists(-1891631104)) {
-                    var31 = true;
-                } else {
-                    e1Cd2._setF(-1891631104, var91, false);
-                    var31 = false;
-                }
-                var116 = !var31;
+                var116 = !e1Cd2._hasSetF(-1891631104, cast(var20.props.duration, Float) * e1Cd.baseFps, false);
             } else {
                 var116 = false;
             }
@@ -680,10 +643,10 @@ class Crusher extends en.Active {
                 if (this.item == null) {
                     var119 = null;
                 } else {
-                    item4 = this.item;
+                    var item4: tool.InventItem = this.item;
                     if (item4._itemData == null) {
-                        dataItem2 = Data.item;
-                        kind3 = item4.kind;
+                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var kind3: tool.InventItemKind = item4.kind;
                         switch (kind3) {
                             case Weapon(enumParam466):
                                 var25 = enumParam466;
@@ -720,10 +683,10 @@ class Crusher extends en.Active {
                 if (this.item == null) {
                     var35 = null;
                 } else {
-                    item5 = this.item;
+                    var item5: tool.InventItem = this.item;
                     if (item5._itemData == null) {
-                        dataItem3 = Data.item;
-                        kind4 = item5.kind;
+                        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var kind4: tool.InventItemKind = item5.kind;
                         switch (kind4) {
                             case Weapon(enumParam478):
                                 var25 = enumParam478;
@@ -756,38 +719,30 @@ class Crusher extends en.Active {
                     }
                     var35 = (cast item5._itemData);
                 }
-                var var168: Float = cast(propsDuration2, Float);
-                var propsCount: Null<Int> = var35.props.count;
-                if (propsCount == null) {
-                    var37 = null;
-                } else {
-                    var29 = cast(propsCount, Int);
-                    var37 = new hl.Ref(var29);
-                }
-                e1.setAffectS(133, var168, propsCount, null);
+                e1.setAffectS(133, cast(propsDuration2, Float), var35.props.count, null);
             }
         }
-        if (!this.cd.fastCheck.exists(2101346304) && !this.cd._hasSetS(1463812096, 0.25, false)) {
+        if (!this.cd.fastCheck.exists(2101346304) && !({ var cdRecv = this.cd; cdRecv._hasSetF(1463812096, 0.25 * this.cd.baseFps, false); })) {
             if (this.affects[37].length <= 0) {
-                parent3 = this.parent;
+                var parent3: Entity = this.parent;
                 if (parent3._team == null) {
                     e = null;
                 } else {
-                    var221 = parent3._team;
+                    var var221: tool.Team = parent3._team;
                     e = var221.opponentsIterator.reset(var221);
                 }
                 while (e.hasNext()) {
                     e1 = e.next();
                     if (this.canAttack(e1)) {
-                        cd4 = this.cd;
-                        cd5 = this.cd;
+                        var cd4: tool.Cooldown = this.cd;
+                        var cd5: tool.Cooldown = this.cd;
                         if (this.item == null) {
                             var229 = null;
                         } else {
-                            item6 = this.item;
+                            var item6: tool.InventItem = this.item;
                             if (item6._itemData == null) {
-                                dataItem4 = Data.item;
-                                kind5 = item6.kind;
+                                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var kind5: tool.InventItemKind = item6.kind;
                                 switch (kind5) {
                                     case Weapon(enumParam490):
                                         var25 = enumParam490;
@@ -821,22 +776,22 @@ class Crusher extends en.Active {
                             var229 = (cast item6._itemData);
                         }
                         cd4._setF(134217728, cast(var229.props.effectCharge, Float) * cd5.baseFps, false);
-                        cd6 = this.cd;
-                        cd7 = this.cd;
-                        get6 = this.cd.fastCheck.get(134217728);
+                        var cd6: tool.Cooldown = this.cd;
+                        var cd7: tool.Cooldown = this.cd;
+                        var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(134217728);
                         if (get6 == null) {
                             var287 = 0.0;
                         } else {
                             var287 = get6.frames;
                         }
-                        var290 = var287 / this.cd.baseFps;
+                        var var290: Float = var287 / this.cd.baseFps;
                         if (this.item == null) {
                             var292 = null;
                         } else {
-                            item7 = this.item;
+                            var item7: tool.InventItem = this.item;
                             if (item7._itemData == null) {
-                                dataItem5 = Data.item;
-                                kind6 = item7.kind;
+                                var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var kind6: tool.InventItemKind = item7.kind;
                                 switch (kind6) {
                                     case Weapon(enumParam502):
                                         var25 = enumParam502;
@@ -875,19 +830,19 @@ class Crusher extends en.Active {
                 }
             }
         }
-        if (!this.cd._hasSetS(2097152000, 0.06, false)) {
+        if (!({ var cdRecv2 = this.cd; cdRecv2._hasSetF(2097152000, 0.06 * this.cd.baseFps, false); })) {
             if (this.affects[37].length <= 0) {
                 c = this.activeCells.iterator();
                 while (c.hasNext()) {
-                    c1 = c.next();
-                    if (c1.dy == 0 && super.sightCheckCase(c1.dx + c1.e.cx, c1.dy + c1.e.cy, false, null)) {
+                    var c1: en.Active.DeltaCell = c.next();
+                    if (c1.dy == 0 && super.sightCheckCase(c1.dx + c1.e.cx, c1.dy + c1.e.cy, (null : Null<Int>))) {
                         if (this._level == null) {
                             var46 = null;
                         } else {
                             var46 = this._level.map;
                         }
-                        var402 = c1.dx + c1.e.cx;
-                        var408 = c1.dy + c1.e.cy + 1;
+                        var var402: Int = c1.dx + c1.e.cx;
+                        var var408: Int = c1.dy + c1.e.cy + 1;
                         var48 = var46.hasColl(var402, var408);
                     } else {
                         var48 = false;

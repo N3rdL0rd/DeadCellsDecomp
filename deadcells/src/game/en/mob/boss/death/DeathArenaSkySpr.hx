@@ -2073,7 +2073,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
         if (!queue8.drainDisabled) {
             queue8.drainDisabled = true;
             var objects4: std.Array<Dynamic> = queue8.objects;
-            var listeners2: std.Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
+            var listeners2: std.Array<spine.AnimationStateListener> = cast queue8.AnimationState_this.listeners;
             var var1859: Int = 0;
             while (var1859 < objects4.length) {
                 var30 = objects4[var1859];

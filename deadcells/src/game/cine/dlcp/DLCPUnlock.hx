@@ -11,7 +11,7 @@ class DLCPUnlock extends GameCinematic {
         super();
         this.hero = h;
         var range: Int = 8;
-        var big: Array<Dynamic> = [false];
+        var big: Bool = false;
         this.cm.__beginNewQueue();
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
@@ -100,24 +100,7 @@ class DLCPUnlock extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        if ((() -> pr.Game.ME.curLevel.scroller.lightFactor) == null) {
-            var6 = null;
-        } else {
-            var6 = function(): Float {
-
-        return cast((() -> pr.Game.ME.curLevel.scroller.lightFactor)(), Float);
-    
-        };
-        }
-        if (((_setV) -> pr.Game.ME.curLevel.scroller.lightFactor = cast(_setV, Float)) == null) {
-            var8 = null;
-        } else {
-            var8 = (_setV) -> pr.Game.ME.curLevel.scroller.lightFactor = cast(_setV, Float);
-        }
-        var _tween: Tween = curLevelTw.create_(var6, var8, cast 1, 0.3, TType.TBurnIn, 300.0);
+        pr.Game.ME.curLevel.tw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.lightFactor; }, function(v: Dynamic): Void { pr.Game.ME.curLevel.scroller.lightFactor = cast(v, Float); }, cast 1, 0.3, TType.TBurnIn, 300.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -125,28 +108,11 @@ class DLCPUnlock extends GameCinematic {
     
         }, 500, null);
         for (i in 0...50) {
-            this.cm.__add(() -> {
-        var var1: Array<Dynamic> = big;
-        var var9: Int = (i : Int) % 20;
-        var1[0] = var9 == 0;
-        return;
+            this.cm.__add(function(): Void {
+        big = i % 20 == 0;
     }, 0, null);
-            this.cm.__add(() -> {
-        var var36: Int;
-        var var2: pr.Level = this.hero._level;
-        var var20: Int = this.hero.cx - (20 + Std.random(41));
-        var var9: Bool = big[0];
-        var var26: Int = (var9 ? 60 + Std.random(141) : 0);
-        var var27: Int = var20 - var26;
-        var heroCy: Int = this.hero.cy;
-        var var33: Bool = big[0];
-        if (var33) {
-            var36 = 9;
-        } else {
-            var36 = Std.random(range + 1) * (Std.random(2) * 2 - 1);
-        }
-        (new en.PrisonBatCine(var2, var27, heroCy + var36, 1, big[0])).init();
-        return;
+            this.cm.__add(function(): Void {
+        (new en.PrisonBatCine(this.hero._level, this.hero.cx - (20 + Std.random(41)) - (big ? 60 + Std.random(141) : 0), this.hero.cy + (big ? 9 : Std.random(range + 1) * (Std.random(2) * 2 - 1)), 1, big)).init();
     }, 0, null);
         }
         this.cm.__add(function(): Void {
@@ -155,24 +121,7 @@ class DLCPUnlock extends GameCinematic {
         }, 3000, null);
         this.cm.__add(function(): Void {
 
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        if ((() -> pr.Game.ME.curLevel.scroller.lightFactor) == null) {
-            var6 = null;
-        } else {
-            var6 = function(): Float {
-
-        return cast((() -> pr.Game.ME.curLevel.scroller.lightFactor)(), Float);
-    
-        };
-        }
-        if (((_setV) -> pr.Game.ME.curLevel.scroller.lightFactor = cast(_setV, Float)) == null) {
-            var8 = null;
-        } else {
-            var8 = (_setV) -> pr.Game.ME.curLevel.scroller.lightFactor = cast(_setV, Float);
-        }
-        var _tween: Tween = curLevelTw.create_(var6, var8, 0.3, 1.0, TType.TBurnIn, 300.0);
+        pr.Game.ME.curLevel.tw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.lightFactor; }, function(v: Dynamic): Void { pr.Game.ME.curLevel.scroller.lightFactor = cast(v, Float); }, 0.3, 1.0, TType.TBurnIn, 300.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {

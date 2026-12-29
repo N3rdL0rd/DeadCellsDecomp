@@ -97,27 +97,20 @@ class BreakableOneWay extends en.Interactive {
     }
 
     public function chooseSprite(cx: Int, cy: Int): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
-        var var81: Bool;
         var var17: Bool;
         var var19: Bool;
         var var22: Bool;
-        var map5: LevelMap;
         var var216: LibGroup;
         var map2: LevelMap = this._level.map;
-        if (cx - 1 < 0 || cx - 1 >= map2.wid || cy < 0 || cy >= map2.hei || map2.collisions[cx - 1 + cy * map2.wid] & 225 == 1) {
+        var lx: Int = cx - 1;
+        var leftFree: Bool = lx >= 0 && lx < map2.wid && cy >= 0 && cy < map2.hei ? map2.collisions[lx + cy * map2.wid] & 225 == 1 : true;
+        if (leftFree) {
             var map3: LevelMap = this._level.map;
             var var62: Int = cx - 1;
             if (var62 >= 0 && var62 < map3.wid && cy >= 0 && cy < map3.hei) {
                 if (map3.collisions[var62 + cy * map3.wid] & 8 != 0) {
-                    if (var62 >= 0 && var62 < map3.wid && cy + 1 >= 0 && cy + 1 < map3.hei) {
-                        var81 = map3.collisions[var62 + (cy + 1) * map3.wid] & 1 != 0;
-                    } else {
-                        var81 = true;
-                    }
-                    if (var81) {
-                        var17 = var62 >= 0 && var62 < map3.wid && cy - 1 >= 0 && cy - 1 < map3.hei && map3.collisions[var62 + (cy - 1) * map3.wid] & 512 != 0;
+                    if (map3.hasColl(var62, cy + 1)) {
+                        var17 = ({ var probeY: Int = cy - 1; var62 >= 0 && var62 < map3.wid && probeY >= 0 && probeY < map3.hei && map3.collisions[var62 + probeY * map3.wid] & 512 != 0; });
                     } else {
                         var17 = true;
                     }
@@ -133,13 +126,14 @@ class BreakableOneWay extends en.Interactive {
         }
         var map6: LevelMap = this._level.map;
         var var101: Int = cx + 1;
-        if (var101 < 0 || var101 >= map6.wid || cy < 0 || cy >= map6.hei || map6.collisions[var101 + cy * map6.wid] & 225 == 1) {
+        var rightFree: Bool = var101 >= 0 && var101 < map6.wid && cy >= 0 && cy < map6.hei ? map6.collisions[var101 + cy * map6.wid] & 225 == 1 : true;
+        if (rightFree) {
             var map4: LevelMap = this._level.map;
             var var110: Int = cx + 1;
-            if (cx + 1 >= 0 && cx + 1 < map4.wid && cy >= 0 && cy < map4.hei) {
+            if (var110 >= 0 && var110 < map4.wid && cy >= 0 && cy < map4.hei) {
                 if (map4.collisions[var110 + cy * map4.wid] & 8 != 0) {
-                    if (var110 < 0 || var110 >= map4.wid || cy + 1 < 0 || cy + 1 >= map4.hei || map4.collisions[var110 + (cy + 1) * map4.wid] & 1 != 0) {
-                        var19 = var110 >= 0 && var110 < map4.wid && cy - 1 >= 0 && cy - 1 < map4.hei && map4.collisions[var110 + (cy - 1) * map4.wid] & 512 != 0;
+                    if (map4.hasColl(var110, cy + 1)) {
+                        var19 = ({ var probeY: Int = cy - 1; var110 >= 0 && var110 < map4.wid && probeY >= 0 && probeY < map4.hei && map4.collisions[var110 + probeY * map4.wid] & 512 != 0; });
                     } else {
                         var19 = true;
                     }
@@ -153,29 +147,32 @@ class BreakableOneWay extends en.Interactive {
         } else {
             var rightCorner1: Bool = false;
         }
-        var isLadder: Bool = this._level.map.collisions[cx + (cy + 1) * this._level.map.wid] & 16 != 0;
+        var onLadder: Bool = this._level.map.collisions[cx + (cy + 1) * this._level.map.wid] & 16 != 0;
         var t: String = "breakableWoodenPlatform";
-        if (isLadder) {
+        if (onLadder) {
             t = "ladderPlatform";
         } else {
             var map7: LevelMap = this._level.map;
-            if (cx - 1 >= 0 && cx - 1 < map7.wid && cy >= 0 && cy < map7.hei) {
-                var22 = map7.collisions[cx - 1 + cy * map7.wid] & 1 != 0;
+            var nx: Int = cx - 1;
+            if (nx >= 0 && nx < map7.wid && cy >= 0 && cy < map7.hei) {
+                var22 = map7.collisions[nx + cy * map7.wid] & 1 != 0;
             } else {
                 var22 = true;
             }
             if (!var22) {
                 t = t + "_left";
             } else {
-                map5 = this._level.map;
-                if (!(cx + 1 < 0 || cx + 1 >= map5.wid || cy < 0 || cy >= map5.hei || map5.collisions[cx + 1 + cy * map5.wid] & 1 != 0)) {
+                var map5: LevelMap = this._level.map;
+                if (!(map5.hasColl(cx + 1, cy))) {
                     t = t + "_right";
                 }
             }
         }
         var slib2: SpriteLib = this._level.slib;
         var slib3: SpriteLib = this._level.slib;
-        if (t == null || 0 < 0 || !slib3.groups.exists(t) || (slib3.groups.get(t) : LibGroup).frames.length <= 0) {
+        var rnd: ((Int) -> Int) = null;
+        var spriteFrame: Int = 0;
+        if (t == null || spriteFrame < 0 || !slib3.groups.exists(t) || (slib3.groups.get(t) : LibGroup).frames.length <= spriteFrame) {
             throw "Unknown group " + t;
         }
         if (t == null) {
@@ -183,7 +180,9 @@ class BreakableOneWay extends en.Interactive {
         } else {
             var216 = slib3.groups.get(t);
         }
-        var var34: Null<Int> = (null == null ? Std.random : null)(var216.frames.length);
+                var var34: Null<Int> = (rnd == null ? Std.random : rnd)(var216.frames.length);
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var var36: Null<Float> = 0.5;
         var var37: Null<Float> = 1.0;
         if (var37 == null) {

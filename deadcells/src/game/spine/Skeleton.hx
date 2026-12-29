@@ -705,15 +705,21 @@ while (var566 < var575) {
     }
 
     public function getAttachment(slotIndex: Int, attachmentName: String): spine.attachments.Attachment {
+        inline function hashString(s: String): Int {
+            var h: Int = 0;
+            if (s.length == 0) {
+                return h;
+            }
+            for (i in 0...s.length) {
+                var c: Null<Int> = s.charCodeAt(i);
+                h = (h << 5) - h + cast(c, Int);
+            }
+            return h;
+        }
         var var22: spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>;
-        var key2: spine.Skin.Key;
         var var26: Bool;
-        var var24: spine.Skin.Key;
-        var dataDefaultSkin: spine.Skin;
         var var94: spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>;
-        var key3: spine.Skin.Key;
         var var99: Bool;
-        var var100: spine.Skin.Key;
         if (attachmentName == null) {
             throw new spine.support.error.IllegalArgumentException("attachmentName cannot be null.");
         }
@@ -728,21 +734,22 @@ while (var566 < var575) {
             }
             lookup2.slotIndex = slotIndex;
             lookup2.name = attachmentName;
-            var var8: Int = 0;
-            for (var14 in 0...attachmentName.length) {
-                var8 = (var8 << 5) - var8 + cast(attachmentName.charCodeAt(var14), Int);
-            }
-            lookup2.hashCode = Std.int(31 * (31 + var8) + slotIndex);
+            var var8: Int;
+            var8 = hashString(attachmentName);
+            var hget2: Float = 31 * (31 + var8) + slotIndex;
+            lookup2.hashCode = Std.int(hget2);
             var lookup3: spine.Skin.Key = skin2.lookup;
-            var get2: Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = cast skin2.attachments.get(lookup3.hashCode);
+            var map2: haxe.ds.IntMap<Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>>> = cast skin2.attachments;
+            var get2: Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = map2.get(lookup3.hashCode);
             var attachment: spine.attachments.Attachment = null;
             if (get2 != null) {
-                for (var22 in get2) {
-                    key2 = var22.key;
+                for (iget2 in 0...get2.length) {
+                    var var22 = get2[iget2];
+                    var key2: spine.Skin.Key = var22.key;
                     if (lookup3 == null) {
                         var26 = false;
                     } else {
-                        var24 = lookup3;
+                        var var24: spine.Skin.Key = cast(lookup3, spine.Skin.Key);
                         if (key2.slotIndex != var24.slotIndex) {
                             var26 = false;
                         } else {
@@ -760,46 +767,46 @@ while (var566 < var575) {
             }
         }
         if (this.data.defaultSkin != null) {
-            dataDefaultSkin = this.data.defaultSkin;
+            var dataDefaultSkin: spine.Skin = this.data.defaultSkin;
             if (slotIndex < 0) {
                 throw new spine.support.error.IllegalArgumentException("slotIndex must be >= 0.");
             }
-        } else {
-            return null;
-        }
-        var lookup4: spine.Skin.Key = dataDefaultSkin.lookup;
-        if (attachmentName == null) {
-            throw new spine.support.error.IllegalArgumentException("name cannot be null.");
-        }
-        lookup4.slotIndex = slotIndex;
-        lookup4.name = attachmentName;
-        var var66: Int = 0;
-        for (var71 in 0...attachmentName.length) {
-            var66 = (var66 << 5) - var66 + cast(attachmentName.charCodeAt(var71), Int);
-        }
-        lookup4.hashCode = Std.int(31 * (31 + var66) + slotIndex);
-        var lookup5: spine.Skin.Key = dataDefaultSkin.lookup;
-        var get3: Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = cast dataDefaultSkin.attachments.get(lookup5.hashCode);
-        var var21: spine.attachments.Attachment = null;
-        if (get3 != null) {
-            for (var94 in get3) {
-                key3 = var94.key;
-                if (lookup5 == null) {
-                    var99 = false;
-                } else {
-                    var100 = lookup5;
-                    if (key3.slotIndex != var100.slotIndex) {
+            var lookup4: spine.Skin.Key = dataDefaultSkin.lookup;
+            if (attachmentName == null) {
+                throw new spine.support.error.IllegalArgumentException("name cannot be null.");
+            }
+            lookup4.slotIndex = slotIndex;
+            lookup4.name = attachmentName;
+            var var66: Int;
+            var66 = hashString(attachmentName);
+            var hget3: Float = 31 * (31 + var66) + slotIndex;
+            lookup4.hashCode = Std.int(hget3);
+            var lookup5: spine.Skin.Key = dataDefaultSkin.lookup;
+            var map3: haxe.ds.IntMap<Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>>> = cast dataDefaultSkin.attachments;
+            var get3: Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = map3.get(lookup5.hashCode);
+            var var21: spine.attachments.Attachment = null;
+            if (get3 != null) {
+                for (iget3 in 0...get3.length) {
+                    var var94 = get3[iget3];
+                    var key3: spine.Skin.Key = var94.key;
+                    if (lookup5 == null) {
                         var99 = false;
                     } else {
-                        var99 = key3.name == var100.name;
+                        var var100: spine.Skin.Key = cast(lookup5, spine.Skin.Key);
+                        if (key3.slotIndex != var100.slotIndex) {
+                            var99 = false;
+                        } else {
+                            var99 = key3.name == var100.name;
+                        }
+                    }
+                    if (var99) {
+                        var21 = var94.value;
+                        break;
                     }
                 }
-                if (var99) {
-                    var21 = var94.value;
-                    break;
-                }
             }
+            return var21;
         }
-        return var21;
+        return null;
     }
 }

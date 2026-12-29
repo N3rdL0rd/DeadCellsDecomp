@@ -921,27 +921,18 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.jawsOffsetX = (2.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
             }
             var rate: Float = this.cd._getRatio(1602224128);
+            var jawOpen: Int = 24;
             if (rate < 0.25) {
-                this.jawsOffsetY = rate / 0.25 * (cast 24);
+                this.jawsOffsetY = rate / 0.25 * jawOpen;
             } else {
                 if (rate < 0.75) {
-                    this.jawsOffsetY = cast 24;
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
-                    var var123: Float;
-                    var123 = 0.1 * this.cd.baseFps;
-                    var var19: Bool;
-                    if (cd3.fastCheck.exists(-1623195648)) {
-                        var19 = true;
-                    } else {
-                        cd3._setF(-1623195648, var123, false);
-                        var19 = false;
-                    }
+                    this.jawsOffsetY = jawOpen;
+                    var var19: Bool = this.cd._hasSetF(-1623195648, 0.1 * this.cd.baseFps, false);
                     if (!var19 && this.screamFx) {
                         this._level.fx.giantScream((this.cx + this.xr) * 24.0 + this.curHeadOffsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.curHeadOffsetY + 72.0);
                     }
                 } else {
-                    this.jawsOffsetY = (1.0 - (rate - 0.75) / 0.25) * (cast 24);
+                    this.jawsOffsetY = (1.0 - (rate - 0.75) / 0.25) * jawOpen;
                 }
             }
         } else {
@@ -955,21 +946,19 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.jawsOffsetX = 0.0;
                 this.jawsOffsetY = openRate * 8.0 + 2.0 * Math.sin(sayTime * 8.0 * Math.PI) * openRate;
-                var cd4: tool.Cooldown;
-                cd4 = this.cd;
-                cd4._setF(-1621098496, 0.2 * this.cd.baseFps, false);
+                this.cd._setF(-1621098496, 0.2 * this.cd.baseFps, false);
             } else {
                 if (this.cd.fastCheck.exists(-1621098496)) {
                     this.jawsOffsetX = 0.0;
                     this.jawsOffsetY = 8.0 * this.cd._getRatio(-1621098496);
                 } else {
                     if (this.lastGroundedHand != null) {
-                        var var241: Float;
-                        var241 = this.weakenedTime / 0.2;
-                        var var2243: Float;
-                        var2243 = (var241 > 1.0 ? 1.0 : var241);
+                        var openRate: Float = this.weakenedTime / 0.2;
+                        if (openRate > 1.0) {
+                            openRate = 1.0;
+                        }
                         this.jawsOffsetX = 0.0;
-                        this.jawsOffsetY = var2243 * 24.0;
+                        this.jawsOffsetY = openRate * 24.0;
                     } else {
                         this.jawsOffsetX = 0.0;
                         this.jawsOffsetY = 0.0;
@@ -984,24 +973,25 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         spr3.posChanged = true;
         spr3.y += this.curHeadOffsetY;
         var spr4: HSprite = this.spr;
-        var var267: Float = spr4.y + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED) * 2.0;
+        var moved3039: Float = (spr4.y + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED) * 2.0);
         spr4.posChanged = true;
-        spr4.y = var267;
-        var shoulderOffsetY: Float = Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.2) * 2.0 + Math.sin(this.laughRate) * 8.0;
+        spr4.y = moved3039;
+        var shoulderOffsetY: Float = Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.2) * 2.0;
+        shoulderOffsetY += Math.sin(this.laughRate) * 8.0;
         var jaws2: HSprite = this.jaws;
-        var var288: Float = this.spr.x + this.jawsOffsetX;
-        var var304: Float = this.spr.y + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.1) * 2.0 + this.jawsOffsetY;
+        var jawsX: Float = (this.spr.x + this.jawsOffsetX);
+        var jawsY: Float = (this.spr.y + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.1) * 2.0 + this.jawsOffsetY);
         jaws2.posChanged = true;
-        jaws2.x = var288;
+        jaws2.x = jawsX;
         jaws2.posChanged = true;
-        jaws2.y = var304;
+        jaws2.y = jawsY;
         var torso2: HSprite = this.torso;
-        var var313: Float = this.spr.x - this.curHeadOffsetX * 0.3;
-        var var334: Float = this.spr.y - this.curHeadOffsetY * 0.3 + shoulderOffsetY * 0.5 + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.5) * 2.0;
+        var torsoX: Float = (this.spr.x - this.curHeadOffsetX * 0.3);
+        var torsoY: Float = (this.spr.y - this.curHeadOffsetY * 0.3 + shoulderOffsetY * 0.5 + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.5) * 2.0);
         torso2.posChanged = true;
-        torso2.x = var313;
+        torso2.x = torsoX;
         torso2.posChanged = true;
-        torso2.y = var334;
+        torso2.y = torsoY;
         var torsoPoint2: h2d.col.Point = this.torsoPoint;
         torsoPoint2.x = this.torso.x;
         torsoPoint2.y = this.torso.y;
@@ -1022,13 +1012,13 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         rightShoulder2.posChanged = true;
         rightShoulder2.y = this.rightShoulderPoint.y + shoulderOffsetY;
         var leftShoulder3: HSprite = this.leftShoulder;
-        var max2: Float = Math.max(this.leftHand.arm.upper.rotation - 0.25 * Math.PI, 0.0);
+        var leftShoulder3Rot: Float = Math.max(this.leftHand.arm.upper.rotation - 0.25 * Math.PI, 0.0);
         leftShoulder3.posChanged = true;
-        leftShoulder3.rotation = max2;
+        leftShoulder3.rotation = leftShoulder3Rot;
         var rightShoulder3: HSprite = this.rightShoulder;
-        var min2: Float = Math.min(this.rightHand.arm.upper.rotation + 0.28 * Math.PI, 0.0);
+        var rightShoulder3Rot: Float = Math.min(this.rightHand.arm.upper.rotation + 0.28 * Math.PI, 0.0);
         rightShoulder3.posChanged = true;
-        rightShoulder3.rotation = min2;
+        rightShoulder3.rotation = rightShoulder3Rot;
         var leftShoulderBack2: HSprite = this.leftShoulderBack;
         leftShoulderBack2.posChanged = true;
         leftShoulderBack2.x = this.leftShoulder.x;
@@ -1093,12 +1083,12 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var rightShoulderGlow3: HSprite = this.rightShoulderGlow;
         rightShoulderGlow3.posChanged = true;
         rightShoulderGlow3.rotation = this.rightShoulder.rotation;
-        var var491: Float = Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.3);
-        this.leftShoulderFx.alpha = 0.7 + (var491 + 1.0) * 0.5 * 0.3;
-        var var509: Float = Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.4);
-        this.rightShoulderFx.alpha = 0.7 + (var509 + 1.0) * 0.5 * 0.3;
+        this.leftShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.3) + 1.0) * 0.5 * 0.3;
+        this.rightShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.4) + 1.0) * 0.5 * 0.3;
         var var519: Int = this.bossLevel - 1;
-        var var9100: Int = (var519 > 2 ? 2 : var519);
+        if (var519 > 2) {
+            var519 = 2;
+        }
         if (!this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
             var heroSide: Bool = (gameHero.cx + gameHero.xr) * 24.0 > (this.cx + this.xr) * 24.0;
@@ -1108,59 +1098,35 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.stableHeroTime = 0.0;
             }
             if (this.lastGroundedHand != null) {
-                var cd5: tool.Cooldown;
-                cd5 = this.cd;
-                cd5._setF(-1619001344, this.cd.baseFps, false);
+                this.cd._setF(-1619001344, this.cd.baseFps, false);
             }
             if (this.cd.fastCheck.exists(-1619001344) && this.lastGroundedHand != null) {
                 this.jaws.set_visible(true);
-                if ((this.lastGroundedHand.cx + this.lastGroundedHand.xr) * 24.0 < this.weakenedX) {
-                    var spr5: HSprite;
-                    spr5 = this.spr;
-                                        spr5.set(null, "leftHeadSide", var9100);
-                    var jaws3: HSprite;
-                    jaws3 = this.jaws;
-                                        jaws3.set(null, "leftMouthSide", var9100);
+                if (({ var hand: en.mob.boss.giant.Hand = this.lastGroundedHand; (hand.cx + hand.xr) * 24.0; }) < this.weakenedX) {
+                                        this.spr.set(null, "leftHeadSide", var519);
+                                        this.jaws.set(null, "leftMouthSide", var519);
                 } else {
-                    var spr6: HSprite;
-                    spr6 = this.spr;
-                                        spr6.set(null, "rightHeadSide", var9100);
-                    var jaws4: HSprite;
-                    jaws4 = this.jaws;
-                                        jaws4.set(null, "rightMouthSide", var9100);
+                                        this.spr.set(null, "rightHeadSide", var519);
+                                        this.jaws.set(null, "rightMouthSide", var519);
                 }
             } else {
                 if (this.cd.fastCheck.exists(1077936128)) {
                     this.jaws.set_visible(false);
-                    var spr7: HSprite;
-                    spr7 = this.spr;
-                                        spr7.set(null, "headMiddle", var9100);
+                                        this.spr.set(null, "headMiddle", var519);
                 } else {
                     if (this.stableHeroTime > 0.2) {
                         if (this.stableHeroTime < 0.3 && this.stableHeroSide != heroSide) {
-                            var spr8: HSprite;
-                            spr8 = this.spr;
-                                                        spr8.set(null, "headMiddle", var9100);
-                            var jaws5: HSprite;
-                            jaws5 = this.jaws;
-                                                        jaws5.set(null, "rightMouthSide", var9100);
+                                                        this.spr.set(null, "headMiddle", var519);
+                                                        this.jaws.set(null, "rightMouthSide", var519);
                             this.jaws.set_visible(false);
                         } else {
                             this.jaws.set_visible(true);
                             if (heroSide) {
-                                var spr9: HSprite;
-                                spr9 = this.spr;
-                                                                spr9.set(null, "rightHeadSide", var9100);
-                                var jaws6: HSprite;
-                                jaws6 = this.jaws;
-                                                                jaws6.set(null, "rightMouthSide", var9100);
+                                                                this.spr.set(null, "rightHeadSide", var519);
+                                                                this.jaws.set(null, "rightMouthSide", var519);
                             } else {
-                                var spr10: HSprite;
-                                spr10 = this.spr;
-                                                                spr10.set(null, "leftHeadSide", var9100);
-                                var jaws7: HSprite;
-                                jaws7 = this.jaws;
-                                                                jaws7.set(null, "leftMouthSide", var9100);
+                                                                this.spr.set(null, "leftHeadSide", var519);
+                                                                this.jaws.set(null, "leftMouthSide", var519);
                             }
                             this.stableHeroSide = heroSide;
                         }
@@ -1169,33 +1135,20 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.lastHeroSide = heroSide;
         } else {
-            var jaws8: HSprite = this.jaws;
-                        jaws8.set(null, "leftMouthSide", var9100);
+                        this.jaws.set(null, "leftMouthSide", var519);
             this.jaws.set_visible(true);
         }
         if (this.ruby != null) {
             if (this.spr.groupName == "rightHeadSide") {
-                var ruby2: HSprite;
-                ruby2 = this.ruby;
-                                ruby2.set(null, "rubyRight");
-                var rubyGlow2: HSprite;
-                rubyGlow2 = this.rubyGlow;
-                                rubyGlow2.set(null, "rubyRightAdd");
+                                this.ruby.set(null, "rubyRight");
+                                this.rubyGlow.set(null, "rubyRightAdd");
             } else {
                 if (this.spr.groupName == "headMiddle") {
-                    var ruby3: HSprite;
-                    ruby3 = this.ruby;
-                                        ruby3.set(null, "rubyMiddle");
-                    var rubyGlow3: HSprite;
-                    rubyGlow3 = this.rubyGlow;
-                                        rubyGlow3.set(null, "rubyMiddleAdd");
+                                        this.ruby.set(null, "rubyMiddle");
+                                        this.rubyGlow.set(null, "rubyMiddleAdd");
                 } else {
-                    var ruby4: HSprite;
-                    ruby4 = this.ruby;
-                                        ruby4.set(null, "rubyLeft");
-                    var rubyGlow4: HSprite;
-                    rubyGlow4 = this.rubyGlow;
-                                        rubyGlow4.set(null, "rubyLeftAdd");
+                                        this.ruby.set(null, "rubyLeft");
+                                        this.rubyGlow.set(null, "rubyLeftAdd");
                 }
             }
         }
@@ -1205,8 +1158,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var rightEyePoint2: h2d.col.Point = this.rightEyePoint;
         rightEyePoint2.x = this.spr.x + 24.0;
         rightEyePoint2.y = this.spr.y - 24.0;
-        var length2: Int = (this._level.entitiesByClass.get(23388) : Array<Dynamic>).length;
-        if (length2 > 0 && this.cd.fastCheck.exists(-1633681408)) {
+        if (((cast this._level.entitiesByClass.get(23388) : Array<Entity>).length) > 0 && this.cd.fastCheck.exists(-1633681408)) {
             this._level.fx.giantRumble(this._level.lDisp.biomeFxColor);
         }
         this.particlePool.update(super.get_tmod() * 0.5, null);

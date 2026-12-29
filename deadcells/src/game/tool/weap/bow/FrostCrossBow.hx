@@ -121,90 +121,34 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             atk.addTag(14);
             atk.setTag(2, e1.affects[23].length > 0);
             atk.onHit = function(b: Entity, e: Entity) {
-        var var15: LevelMap;
-        var var39: LevelMap;
-        var eCx: Int;
-        var var44: Int;
-        var eYr: Float;
-        var var17: LevelMap;
-        var groundYr: Float;
         var var24: Bool;
-        var var70: LevelMap;
-        var var72: Int;
-        var var73: Int;
-        var ammoSnappedEnt: Entity;
         var var127: Bool;
         e.setAffectS(9, e.getDiminishingFactor(29, 10, 30, null) * 0.06);
-        if (e._level != null) {
-            if (e._level == null) {
-                var15 = null;
-            } else {
-                var15 = e._level.map;
-            }
-            if (var15 != null) {
-                if (e._level == null) {
-                    var39 = null;
+        if (e._level != null && (e._level == null ? null : e._level.map) != null) {
+            if (!(((e._level == null ? null : e._level.map)).hasColl(e.cx, (e.cy + 1)) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0)) {
+                if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
+                    var var70: LevelMap = (e._level == null ? null : e._level.map);
+                    var var72: Int = e.cx;
+                    var var73: Int = e.cy;
+                    var24 = var72 >= 0 && var72 < var70.wid && var73 >= 0 && var73 < var70.hei && var70.collisions[var72 + var73 * var70.wid] & 512 != 0;
                 } else {
-                    var39 = e._level.map;
-                }
-                eCx = e.cx;
-                var44 = e.cy + 1;
-                if (var39.hasColl(eCx, var44)) {
-                    eYr = e.yr;
-                    if (e._level == null) {
-                        var17 = null;
-                    } else {
-                        var17 = e._level.map;
-                    }
-                    groundYr = var17.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                    if (eYr >= groundYr && e.dy == 0.0) {
-                        var24 = true;
-                    } else {
-                        if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            if (e._level == null) {
-                                var70 = null;
-                            } else {
-                                var70 = e._level.map;
-                            }
-                            var72 = e.cx;
-                            var73 = e.cy;
-                            var24 = var72 >= 0 && var72 < var70.wid && var73 >= 0 && var73 < var70.hei && var70.collisions[var72 + var73 * var70.wid] & 512 != 0;
-                        } else {
-                            var24 = false;
-                        }
-                    }
-                } else {
-                    if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                        if (e._level == null) {
-                            var70 = null;
-                        } else {
-                            var70 = e._level.map;
-                        }
-                        var72 = e.cx;
-                        var73 = e.cy;
-                        var24 = var72 >= 0 && var72 < var70.wid && var73 >= 0 && var73 < var70.hei && var70.collisions[var72 + var73 * var70.wid] & 512 != 0;
-                    } else {
-                        var24 = false;
-                    }
+                    var24 = false;
                 }
             } else {
-                var24 = false;
+                var24 = true;
             }
         } else {
             var24 = false;
         }
         if (!var24) {
-            var var93: Float = b.dir * (0.02 + Math.random() * 0.06999999999999999);
-            var var104: Float = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-            e.bump(var93, var104, null);
+            e.bump((b.dir * (0.02 + Math.random() * 0.06999999999999999)), (Math.random() * 0.02 * (Std.random(2) * 2 - 1)), null);
         } else {
-            var var113: Float = b.dir * (0.01 + Math.random() * 0.03);
-            e.bump(var113, 0.0, null);
+            e.bump((b.dir * (0.01 + Math.random() * 0.03)), 0.0, null);
         }
         if (atk.hasTag(2)) {
             for (ammo in (cast pr.Level.inlineL41(e._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
                 if (ammo.snappedEnt != null) {
-                    ammoSnappedEnt = ammo.snappedEnt;
+                    var ammoSnappedEnt: Entity = ammo.snappedEnt;
                     var127 = ammoSnappedEnt.life > 0 && !ammoSnappedEnt.destroyed;
                 } else {
                     var127 = false;
@@ -230,9 +174,8 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             } else {
                 var23 = owner3._level.map;
             }
-            var var107: Int = this.owner.cy - 1;
             var var29: Bool;
-            if (!(var23.hasColl(curCx, var107))) {
+            if (!(var23.hasColl(curCx, (this.owner.cy - 1)))) {
                 var var123: Int = curCx - this.owner.cx;
                 var var128: tool.Area;
                 if (this.areas != null) {
@@ -240,10 +183,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                 } else {
                     var128 = null;
                 }
-                var var133T: Int = (var123 < 0 ? -var123 : var123);
-                var var133: Float = var133T;
-                var widPx2: Float = var128.widPx;
-                var29 = var133 < var128.widPx / 24.0;
+                var29 = (((var123 < 0 ? -var123 : var123))) < var128.widPx / 24.0;
             } else {
                 var29 = false;
             }
@@ -263,40 +203,44 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         b.init();
         b.maxDist = 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 0.3 + Math.random() * 0.3, null);
-        var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
+        {
+        var glow: Int = cast(super.get_curSkillInf().glowColor, Int);
         var var156: Null<Float> = cast 2;
         if (var156 == null) {
             var156 = 1.0;
         }
         b.removeAllLights(true);
-        b.createLight(glowColor2, 1.2 * cast(var156, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createLight(glow, 1.2 * cast(var156, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        }
         var bSpr: HSprite = b.spr;
+        var rtLib:SpriteLib = null;
+        var rtRandom = Std.random;
         var lib2: SpriteLib = bSpr.lib;
-        if (0 < 0 || !lib2.groups.exists("iceArrow") || (lib2.groups.get("iceArrow") : LibGroup).frames.length <= 0) {
+        var rtFrame = 0;
+        if (rtFrame < 0 || !lib2.groups.exists("iceArrow") || (lib2.groups.get("iceArrow") : LibGroup).frames.length <= rtFrame) {
             throw "Unknown group " + "iceArrow";
         }
-        var var181: Int = (Std.random == null ? Std.random : Std.random)((lib2.groups.get("iceArrow") : LibGroup).frames.length);
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
+        var var181: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("iceArrow") : LibGroup).frames.length);
+        if (rtLib != null) {
+            if (rtLib.pages == null || rtLib.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (bSpr.allocated && bSpr.lib != null) {
                 bSpr.lib.removeChild(bSpr);
             }
-            bSpr.lib = null;
+            bSpr.lib = rtLib;
             if (bSpr.allocated) {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = bSpr.pivot;
+                var pivot2: SpritePivot = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
             }
         }
-        if (bSpr.groupName != "iceArrow") {
+        if ("iceArrow" != bSpr.groupName) {
             bSpr.groupName = "iceArrow";
         }
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
@@ -340,23 +284,21 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         } else {
             bSpr.setEmptyTexture();
         }
-        var mainWeapon: tool.Cooldown.Weapon = super.getMainWeapon();
-        b.shootFromWeapon(mainWeapon, cast 0);
-        var shootY: Float = this.get_shootY();
-        b.setPosPixel(curPx, shootY);
+        b.shootFromWeapon(super.getMainWeapon(), (cast 0 : Float));
+        b.setPosPixel(curPx, (this.get_shootY()));
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }
         var startX: Float = super.get_shootX() + this.owner.dir * 15;
         var var258: Float = startX - curPx;
-        var dist: Float = (startX - curPx < 0.0 ? -var258 : var258);
+        var dist: Float = (var258 < 0.0 ? -var258 : var258);
         dist /= 1.5;
-        var startX2: Float = curPx - this.owner.dir * dist;
+        var tailX: Float = curPx - this.owner.dir * dist;
         this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
         this.owner._level.fx.railgunLine(startX, this.get_shootY(), curPx, this.get_shootY(), cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 1.0, 2.0, 0.3);
-        this.owner._level.fx.tailLineFree(startX2, this.get_shootY(), curPx, this.get_shootY(), 16777215, 1.0, 1.0, 0.5);
+        this.owner._level.fx.tailLineFree(tailX, this.get_shootY(), curPx, this.get_shootY(), 16777215, 1.0, 1.0, 0.5);
         if (!this.disableSounds) {
-            super.playReleaseSfx(null, null, false, null, null);
+            super.playReleaseSfx(null, null);
         }
         this.owner._level.viewport.bumpDir(-this.owner.dir, 0.6);
         FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);

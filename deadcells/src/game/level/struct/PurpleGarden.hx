@@ -251,27 +251,16 @@ class PurpleGarden extends level.LevelStruct {
                 }
             }
         }
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast undergroundNodes : Array<Dynamic>));
+        var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast undergroundNodes : Array<RoomNode>));
         var distanceScoreMul: Int = -1;
         if (prioritizeFarthest) {
             distanceScoreMul = 1;
         }
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var60 in 0...dhElementsCount) {
-            if (!dh.all[var60].out) {
-                var item2: RoomNode;
-                item2 = dh.all[var60].item;
-                var var73: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var73 = dh.all[var60];
-                var73.score += distanceScoreMul * item2.spawnDistance - 2 * item2.children.length;
-            }
-        }
+        dh.score(function(element1) return distanceScoreMul * element1.spawnDistance - 2 * element1.children.length);
         if (getBest) {
             return dh.getBest();
         }
-        var rngRange: ((Float, Float, Null<Bool>) -> Float) = this.rng.range;
-        var var36: ((Float, Float, ?Null<Bool>) -> Float) = (rngRange == null ? null : (a0, a1, ?a2) -> rngRange(a0, a1, a2));
-        return dh.getScoredRandom(var36);
+        return dh.getScoredRandom(this.rng.range);
     }
 
     public override function buildEliteRooms(): Void {

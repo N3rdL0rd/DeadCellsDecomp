@@ -25,6 +25,7 @@ class Dash extends Power {
     public var predictCase: Float;
 
     public function new(o: Entity, i: tool.InventItem, isBack: Bool) {
+        var omitted: Null<Int> = null;
         this.predictCase = 0.0;
         this.predictPixel = 0.0;
         this.isBack = false;
@@ -50,56 +51,12 @@ class Dash extends Power {
                 var oCd: tool.Cooldown;
                 oCd = o.cd;
                 var12 = -1975517184 | (id & 2097151);
-                var16 = Math.ffloor(5.0 * o.cd.baseFps * 1000.0);
-                var16 /= 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = oCd.fastCheck.get(var12);
-                if (get2 != null && var16 < get2.frames && false) {
-                } else {
-                    if (var16 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            oCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            oCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var16;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(var12, var16);
-                            oCd.fastCheck.set(var12, cdInst);
-                            oCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                oCd._setF(var12, 5.0 * o.cd.baseFps, false);
             } else {
                 var oCd2: tool.Cooldown;
                 oCd2 = o.cd;
                 var12 = -1973420032 | (id & 2097151);
-                var16 = Math.ffloor(5.0 * o.cd.baseFps * 1000.0);
-                var16 /= 1000.0;
-                var get3: tool.Cooldown.CdInst;
-                get3 = oCd2.fastCheck.get(var12);
-                if (get3 != null && var16 < get3.frames && false) {
-                } else {
-                    if (var16 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            oCd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            oCd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var16;
-                        } else {
-                            var cdInst2: tool.Cooldown.CdInst;
-                            cdInst2 = new tool.Cooldown.CdInst(var12, var16);
-                            oCd2.fastCheck.set(var12, cdInst2);
-                            oCd2.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                oCd2._setF(var12, 5.0 * o.cd.baseFps, false);
             }
             this.dir = o.dir;
         } else {
@@ -130,11 +87,11 @@ class Dash extends Power {
                     this.dir = o.dir;
                 }
             }
-            var12 = (this.dir >= 0 ? 1 : -1);
-            if (o.onDirChange != null && o.dir != var12) {
-                o.onDirChange(var12);
+            var newDir: Int = (this.dir >= 0 ? 1 : -1);
+            if (o.onDirChange != null && o.dir != newDir) {
+                o.onDirChange(newDir);
             }
-            o.dir = var12;
+            o.dir = newDir;
         }
         var var25: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
         var var30: String;
@@ -145,9 +102,7 @@ class Dash extends Power {
             if (item3._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                switch (kind2) {
+                switch (item3.kind) {
                     case Weapon(enumParam645):
                         var30 = enumParam645;
                     case Active(enumParam646):
@@ -179,72 +134,15 @@ class Dash extends Power {
             }
             var25 = (cast item3._itemData);
         }
-        var propsRange: Null<Float> = var25.props.range;
-        this.range = cast(propsRange, Float);
-        var var45: Bool;
-        if (o.get_pf() != null) {
-            if (o._level != null) {
-                var var36: LevelMap = (o._level == null ? null : o._level.map);
-                if (var36 != null) {
-                    var var198: LevelMap = (o._level == null ? null : o._level.map);
-                    var12 = o.cx;
-                    var var202: Int;
-                    var202 = o.cy + 1;
-                    var var226: LevelMap;
-                    var var228: Int;
-                    var var229: Int;
-                    if (var198.hasColl(var12, var202)) {
-                        var oYr: Float;
-                        oYr = o.yr;
-                        var var38: LevelMap = (o._level == null ? null : o._level.map);
-                        var16 = var38.getGroundYr(o.cx, o.cy, o.xr, o.yr);
-                        if (oYr >= var16 && o.dy == 0.0) {
-                            var45 = true;
-                        } else {
-                            if (!o.ignoreSlopes && Math.abs(o.dy) < 0.1) {
-                                if (o._level == null) {
-                                    var226 = null;
-                                } else {
-                                    var226 = o._level.map;
-                                }
-                                var228 = o.cx;
-                                var229 = o.cy;
-                                var45 = var228 >= 0 && var228 < var226.wid && var229 >= 0 && var229 < var226.hei && var226.collisions[var228 + var229 * var226.wid] & 512 != 0;
-                            } else {
-                                var45 = false;
-                            }
-                        }
-                    } else {
-                        if (!o.ignoreSlopes && Math.abs(o.dy) < 0.1) {
-                            if (o._level == null) {
-                                var226 = null;
-                            } else {
-                                var226 = o._level.map;
-                            }
-                            var228 = o.cx;
-                            var229 = o.cy;
-                            var45 = var228 >= 0 && var228 < var226.wid && var229 >= 0 && var229 < var226.hei && var226.collisions[var228 + var229 * var226.wid] & 512 != 0;
-                        } else {
-                            var45 = false;
-                        }
-                    }
-                } else {
-                    var45 = false;
-                }
-            } else {
-                var45 = false;
-            }
-        } else {
-            var45 = false;
-        }
+        this.range = cast(var25.props.range, Float);
+        var var45: Bool = (o.get_pf() != null) && ((o._level != null) && (((o._level == null ? null : o._level.map)) != null)) && (((o._level == null ? null : o._level.map)).hasColl(o.cx, o.cy + 1) && o.yr >= ((o._level == null ? null : o._level.map)).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0
+            || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({ var slopeMap: LevelMap = ((o._level == null ? null : o._level.map)); var sx: Int = o.cx; var sy: Int = o.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
         if (var45) {
             var pf: Platform = o.get_pf();
-            var12 = o.cx;
-            var rang_plat: Int = (this.dir == -1 ? var12 - pf.left : pf.left + pf.wid - 1 - var12);
-            var var253: Float = rang_plat;
-            var range2: Float = this.range;
+            var cxPlat: Int = o.cx;
+            var rang_plat: Int = (this.dir == -1 ? cxPlat - pf.left : pf.left + pf.wid - 1 - cxPlat);
             var var50: Bool;
-            if (var253 < range2) {
+            if (rang_plat < this.range) {
                 var var49: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
                 if (this.item == null) {
                     var49 = null;
@@ -254,9 +152,7 @@ class Dash extends Power {
                     if (item4._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem2 = Data.item;
-                        var kind3: tool.InventItemKind;
-                        kind3 = item4.kind;
-                        switch (kind3) {
+                        switch (item4.kind) {
                             case Weapon(enumParam657):
                                 var30 = enumParam657;
                             case Active(enumParam658):
@@ -305,9 +201,7 @@ class Dash extends Power {
             if (item5._itemData == null) {
                 var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem3 = Data.item;
-                var kind4: tool.InventItemKind;
-                kind4 = item5.kind;
-                switch (kind4) {
+                switch (item5.kind) {
                     case Weapon(enumParam669):
                         var30 = enumParam669;
                     case Active(enumParam670):
@@ -344,11 +238,11 @@ class Dash extends Power {
             o.yr = 1.0;
         }
         this.startCY = o.cy;
-        var var308: Int = Std.int(this.range + 1.0);
-        for (i1 in 1...var308) {
+        for (i1 in 1...Std.int(this.range + 1.0)) {
             var owner5: Entity;
             owner5 = this.owner;
             var var311: LevelMap = (owner5._level == null ? null : owner5._level.map);
+            var spotK: Int = 3;
             var var321: Int;
             var321 = o.cx + this.dir * i1 + o.cy * var311.wid;
             var var324: Bool;
@@ -357,27 +251,16 @@ class Dash extends Power {
             } else {
                 var var53: SpotFlags;
                 var53 = var311.fastSpots[var321];
-                var spotK: Int = 3;
-                if (var53 != null && (spotK > 31 ? var53.high : var53.low) & 1 << spotK != 0) { var324 = true; } else { var324 = false; }
+                                if (var53 != null && (spotK > 31 ? var53.high : var53.low) & 1 << spotK != 0) { var324 = true; } else { var324 = false; }
             }
             var var59: Bool;
             if (!var324) {
                 var owner2: Entity;
                 owner2 = this.owner;
-                var var335: LevelMap = (owner2._level == null ? null : owner2._level.map);
-                var var340: Int;
-                var340 = o.cx + this.dir * i1;
-                var oCy: Int;
-                oCy = o.cy;
-                if (!(var335.hasColl(var340, oCy))) {
+                if (!(((owner2._level == null ? null : owner2._level.map)).hasColl((o.cx + this.dir * i1), o.cy))) {
                     var owner3: Entity;
                     owner3 = this.owner;
-                    var var47: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                    var var361: Int;
-                    var361 = o.cx + this.dir * i1;
-                    var var364: Int;
-                    var364 = o.cy - 1;
-                    var59 = var47.hasColl(var361, var364);
+                    var59 = ((owner3._level == null ? null : owner3._level.map)).hasColl((o.cx + this.dir * i1), (o.cy - 1));
                 } else {
                     var59 = true;
                 }
@@ -396,22 +279,12 @@ class Dash extends Power {
                                 var66 = 5;
                                 var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                                 infosFlagsProps = this.owner._level.map.infos.flagsProps;
-                                if (null != null) {
+                                var omitted24590: Null<Int> = null;
+                                if (omitted24590 != null) {
                                     var406 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
                                 } else {
-                                    if (null != null) {
-                                        var406 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-                                    } else {
-                                        if (var66 != null) {
-                                            var406 = infosFlagsProps.gameplayFlags & 1 << cast(var66, Int) != 0;
-                                        } else {
-                                            if (null != null) {
-                                                var406 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                                            } else {
-                                                var406 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                                            }
-                                        }
-                                    }
+                                    var omitted24858: Null<Int> = null;
+                                    var406 = (omitted24858 != null ? infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0 : (var66 != null ? infosFlagsProps.gameplayFlags & 1 << cast(var66, Int) != 0 : (omitted != null ? infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0 : omitted == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0)));
                                 }
                                 canGoThrough = var406;
                             } else {
@@ -438,13 +311,13 @@ class Dash extends Power {
         (cast this.owner : en.Hero).spr.get_anim().play("dash", null, null).loop(null);
         tool.OnionSkin.fromEntity((cast this.owner : en.Hero), null, 16777011, 1.0, 1.0, false);
         if (isBack) {
-            var audioTmp1 = this.owner._level.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_berserk_release1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var rtPaired26693Obj = this.owner._level.lAudio;
+            var rtPaired26693Loader = hxd.Res.get_loader();
+            rtPaired26693Obj.playEvent((cast rtPaired26693Loader.loadCache("sfx/enm/enm_berserk_release1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         } else {
-            var audioTmp2 = this.owner._level.lAudio;
-            var loaderTmp2 = hxd.Res.get_loader();
-            audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_berserk_release2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var rtPaired26882Obj = this.owner._level.lAudio;
+            var rtPaired26882Loader = hxd.Res.get_loader();
+            rtPaired26882Obj.playEvent((cast rtPaired26882Loader.loadCache("sfx/enm/enm_berserk_release2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         }
         this.startCX = o.cx;
         this.startX = (o.cx + o.xr) * 24.0;
@@ -460,9 +333,7 @@ class Dash extends Power {
             if (item6._itemData == null) {
                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem4 = Data.item;
-                var kind5: tool.InventItemKind;
-                kind5 = item6.kind;
-                switch (kind5) {
+                switch (item6.kind) {
                     case Weapon(enumParam681):
                         var30 = enumParam681;
                     case Active(enumParam682):
@@ -504,9 +375,7 @@ class Dash extends Power {
             if (item7._itemData == null) {
                 var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem5 = Data.item;
-                var kind6: tool.InventItemKind;
-                kind6 = item7.kind;
-                switch (kind6) {
+                switch (item7.kind) {
                     case Weapon(enumParam693):
                         var30 = enumParam693;
                     case Active(enumParam694):
@@ -548,9 +417,7 @@ class Dash extends Power {
             if (item8._itemData == null) {
                 var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem6 = Data.item;
-                var kind7: tool.InventItemKind;
-                kind7 = item8.kind;
-                switch (kind7) {
+                switch (item8.kind) {
                     case Weapon(enumParam705):
                         var30 = enumParam705;
                     case Active(enumParam706):
@@ -591,9 +458,7 @@ class Dash extends Power {
             if (item9._itemData == null) {
                 var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem7 = Data.item;
-                var kind8: tool.InventItemKind;
-                kind8 = item9.kind;
-                switch (kind8) {
+                switch (item9.kind) {
                     case Weapon(enumParam717):
                         var30 = enumParam717;
                     case Active(enumParam718):
@@ -625,9 +490,9 @@ class Dash extends Power {
             }
             var96 = (cast item9._itemData);
         }
-        var frames_needed: Float = cast(propsRange2, Float) / cast(var96.props.speed, Float);
+        var ratioF: Float = cast(propsRange2, Float) / cast(var96.props.speed, Float);
         var owner7: en.Hero = (cast this.owner : en.Hero);
-        var var607: Float = frames_needed / 60.0;
+        var var607: Float = ratioF / 60.0;
         var var97: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
         if (this.item == null) {
             var97 = null;
@@ -636,9 +501,7 @@ class Dash extends Power {
             if (item10._itemData == null) {
                 var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem8 = Data.item;
-                var kind9: tool.InventItemKind;
-                kind9 = item10.kind;
-                switch (kind9) {
+                switch (item10.kind) {
                     case Weapon(enumParam729):
                         var30 = enumParam729;
                     case Active(enumParam730):

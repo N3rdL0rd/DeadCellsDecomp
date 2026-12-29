@@ -193,163 +193,29 @@ class JumpCastlevania extends tool.mainSkills.Jump {
         if (hero2.collisionMode == CollisionMode.Ladder || hero2.collisionMode == CollisionMode.WallGrab) {
             this.hero.stopClimbing();
         }
-        var heroBdy: Float = this.hero.bdy;
-        if (heroBdy < 0.0) {
+        if (this.hero.bdy < 0.0) {
             this.hero.bdy = 0.0;
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
         var var9: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-        var movementSticks: Array<Int> = heroController.getMovementSticks(null);
-        var leftDeadZone2: Null<Float> = heroController.leftDeadZone;
         var var85: Float;
-        if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
-            var parent3: tool.Controller = heroController.parent;
-            var var25: Int = parent3.get_bindings().primary[11];
-            var var93: Bool;
-            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var25 >= 0) {
-                var93 = hxd.Key.isDown(var25);
-            } else {
-                var93 = false;
-            }
-            var var30: Bool;
-            if (!var93) {
-                var var97: Int;
-                var97 = parent3.get_bindings().secondary[11];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var97 >= 0) {
-                    var30 = hxd.Key.isDown(var97);
-                } else {
-                    var30 = false;
-                }
-            } else {
-                var30 = true;
-            }
-            var var32: Bool;
-            if (!var30) {
-                var var109: Int;
-                var109 = parent3.get_bindings().third[11];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var109 >= 0) {
-                    var32 = hxd.Key.isDown(var109);
-                } else {
-                    var32 = false;
-                }
-            } else {
-                var32 = true;
-            }
-            if (!(!var32 && !parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11])) || parent3.padIsDown(parent3.get_bindings().padC[11])) {
-                var85 = -1.0 * var9;
-            } else {
-                var parent2: tool.Controller;
-                parent2 = heroController.parent;
-                var var148: Int;
-                var148 = parent2.get_bindings().primary[13];
-                var var158: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var148 >= 0) {
-                    var158 = hxd.Key.isDown(var148);
-                } else {
-                    var158 = false;
-                }
-                var var35: Bool;
-                if (!var158) {
-                    var var162: Int;
-                    var162 = parent2.get_bindings().secondary[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var162 >= 0) {
-                        var35 = hxd.Key.isDown(var162);
-                    } else {
-                        var35 = false;
-                    }
-                } else {
-                    var35 = true;
-                }
-                var var37: Bool;
-                if (!var35) {
-                    var var174: Int;
-                    var174 = parent2.get_bindings().third[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var174 >= 0) {
-                        var37 = hxd.Key.isDown(var174);
-                    } else {
-                        var37 = false;
-                    }
-                } else {
-                    var37 = true;
-                }
-                if (!(!var37 && !parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13])) || parent2.padIsDown(parent2.get_bindings().padC[13])) {
-                    var85 = 1.0 * var9;
-                } else {
-                    if (heroController.parent.gc == null) {
-                        var85 = 0.0;
-                    } else {
-                        var var212: Float;
-                        var212 = 0.0;
-                        for (var216 in movementSticks) {
-                            var parentGc: GamePad;
-                            parentGc = heroController.parent.gc;
-                            var var222: Float;
-                            if (leftDeadZone2 == null) {
-                                var222 = -1.0;
-                            } else {
-                                var var223: Float;
-                                var223 = cast(leftDeadZone2, Float);
-                                var222 = (var223 < 0.0 ? 0.0 : (var223 > 1.0 ? 1.0 : var223));
-                            }
-                            var var241: Float;
-                            if (parentGc.device != null) {
-                                var var226: Int;
-                                var226 = GamePad.MAPPING[var216];
-                                var var235: Float;
-                                if (var226 > -1 && var226 < parentGc.device.values.length) {
-                                    var235 = parentGc.device.values[var226];
-                                } else {
-                                    var235 = 0.0;
-                                }
-                                var var240: Float;
-                                if (var222 < 0.0) {
-                                    var240 = parentGc.deadZone;
-                                } else {
-                                    var240 = var222;
-                                }
-                                var241 = (-var240 < var235 && var235 < var240 ? 0.0 : var235);
-                            } else {
-                                var241 = 0.0;
-                            }
-                            var212 += var241;
-                        }
-                        var85 = var212 * var9;
-                    }
-                }
-            }
-        } else {
-            var85 = 0.0;
-        }
+        var85 = heroController.axisValue(11, 13, heroController.getMovementSticks(null), heroController.leftDeadZone, var9);
         var isNeutral: Bool = var85 == 0.0;
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
-        var hero3: en.Hero = this.hero;
-        var var251: Float;
-        if (isNeutral) {
-            var251 = 0.0;
-        } else {
-            var251 = this.hero.dir * cast(this.skillInfos.props.power, Float) * cast(this.skillInfos.props.pct, Float);
-        }
-        hero3.dx = var251;
+        this.hero.dx = ((isNeutral ? 0.0 : this.hero.dir * cast(this.skillInfos.props.power, Float) * cast(this.skillInfos.props.pct, Float)));
         for (e in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 63654) : Array<en.inter.Elevator>)) {
             if (e.dy < 0.0 && e.isSnapping(this.hero)) {
                 var hero4: en.Hero;
                 hero4 = this.hero;
-                var dy2: Float;
-                dy2 = hero4.dy;
-                var eDy: Float;
-                eDy = e.dy;
-                hero4.dy = dy2 + eDy;
+                hero4.dy = hero4.dy + e.dy;
             }
         }
         this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/jump.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1226833920, 0.85 * this.cd.baseFps, false);
+        this.cd._setF(1226833920, 0.85 * this.cd.baseFps, false);
         if (!isNeutral) {
             this.hero.tempFrict = 1.0;
-            var heroCd: tool.Cooldown = this.hero.cd;
-            heroCd._setF(1231028224, 0.85 * this.hero.cd.baseFps, false);
-            var heroCd2: tool.Cooldown = this.hero.cd;
-            heroCd2._setF(1233125376, 0.85 * this.hero.cd.baseFps, false);
+            this.hero.cd._setF(1231028224, 0.85 * this.hero.cd.baseFps, false);
+            this.hero.cd._setF(1233125376, 0.85 * this.hero.cd.baseFps, false);
         }
     }
 

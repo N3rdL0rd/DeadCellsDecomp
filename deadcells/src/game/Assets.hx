@@ -785,19 +785,10 @@ class Assets {
     }
 
     public static function getControlId(id: tool.MainKey): String {
-        var var18: String = "";
+        var var18: String;
         var gc3: GamePad;
         var gc4: GamePad;
         var var56: Bool;
-        var var1810: String;
-        var k: String;
-        var var67: Int;
-        var var95: Int;
-        var var123: Int;
-        var var151: Int;
-        var var180: Int;
-        var var1811: String;
-        var var1812: String;
         var autoDetect: Bool = true;
         if (Main.ME.options.overrideControlIconsController != 0) {
             autoDetect = false;
@@ -840,11 +831,9 @@ class Assets {
                 } else {
                     var18 = gc4.device.get_name();
                 }
-                var56 = var18.indexOf("Nintendo Switch", null) >= 0;
-                isNX = var56;
+                var56 = (isNX = var18.indexOf("Nintendo Switch", null) >= 0);
             } else {
-                var56 = false;
-                isNX = false;
+                var56 = (isNX = false);
             }
             isNXPro = var56;
         } else {
@@ -857,18 +846,13 @@ class Assets {
                 case 4:
                     isNX = true;
                 case 5:
-                    isNXPro = true;
-                    isNX = true;
+                    isNX = isNXPro = true;
             }
         }
+        var name: String;
         switch (id) {
             case MK_Gamepad(btn):
-                if (isNX) {
-                    if (btn == null) {
-                        k = "btnNone";
-                    } else {
-                        var67 = cast(btn, Int);
-                        k = switch (var67) {
+                name = isNX ? (btn == null ? "btnNone" : switch (cast(btn, Int)) {
                             case 0: "switchB";
                             case 1: "switchA";
                             case 2: "switchY";
@@ -895,15 +879,7 @@ class Assets {
                             case 26: "switchStickRArrowDown";
                             case 27: "switchStickRArrowUp";
                             default: "btnNone";
-                        }
-                    }
-                } else {
-                    if (isPS4) {
-                        if (btn == null) {
-                            k = "btnNone";
-                        } else {
-                            var95 = cast(btn, Int);
-                            k = switch (var95) {
+                        }) : (isPS4 ? (btn == null ? "btnNone" : switch (cast(btn, Int)) {
                                 case 0: "ps4Cross";
                                 case 1: "ps4Circle";
                                 case 2: "ps4Square";
@@ -930,15 +906,7 @@ class Assets {
                                 case 26: "ps4StickRDown";
                                 case 27: "ps4StickRUp";
                                 default: "btnNone";
-                            }
-                        }
-                    } else {
-                        if (isPS5) {
-                            if (btn == null) {
-                                k = "btnNone";
-                            } else {
-                                var123 = cast(btn, Int);
-                                k = switch (var123) {
+                            }) : (isPS5 ? (btn == null ? "btnNone" : switch (cast(btn, Int)) {
                                     case 0: "ps4Cross";
                                     case 1: "ps4Circle";
                                     case 2: "ps4Square";
@@ -965,14 +933,7 @@ class Assets {
                                     case 26: "ps4StickRDown";
                                     case 27: "ps4StickRUp";
                                     default: "btnNone";
-                                }
-                            }
-                        } else {
-                            if (btn == null) {
-                                k = "btnNone";
-                            } else {
-                                var151 = cast(btn, Int);
-                                k = switch (var151) {
+                                }) : (btn == null ? "btnNone" : switch (cast(btn, Int)) {
                                     case 0: "btnA";
                                     case 1: "btnB";
                                     case 2: "btnX";
@@ -999,18 +960,9 @@ class Assets {
                                     case 26: "StickRDown";
                                     case 27: "StickRUp";
                                     default: "btnNone";
-                                }
-                            }
-                        }
-                    }
-                }
-                var1810 = k;
-            case MK_Keyboard(var178):
-                if (var178 == null) {
-                    k = "btnNone";
-                } else {
-                    var180 = cast(var178, Int);
-                    k = switch (var180) {
+                                })));
+            case MK_Keyboard(key):
+                name = (key == null ? "btnNone" : switch (cast(key, Int)) {
                         case 0: "mouseLeftClic";
                         case 1: "mouseRightClic";
                         case 2: "mouseMiddleClic";
@@ -1023,30 +975,20 @@ class Assets {
                         case 39: "keyboardArrowRight";
                         case 40: "keyboardArrowDown";
                         default: null;
-                    }
-                }
-                var1810 = k;
-            default:
-                var1810 = var18;
+                    });
         }
-        if (var1810 != null && var1810 != "btnNone") {
-            var optionsControlIconsType: Int = Main.ME.options.controlIconsType;
-            switch (optionsControlIconsType) {
+        if (name != null && name != "btnNone") {
+            switch (Main.ME.options.controlIconsType) {
                 case 1:
-                    k = "new_" + var1810;
-                    var1811 = k;
+                    name = "new_" + name;
                 case 2:
-                    k = "big_" + var1810;
-                    var1811 = k;
+                    name = "big_" + name;
                 default:
-                    var1811 = var1810;
             }
-            var1812 = var1811;
-        } else {
-            var1812 = var1810;
         }
-        return var1812;
+        return name;
     }
+
 
     public static function getSprMob(id: String, glow: Bool = true): HSprite {
         var spr: HSprite = null;

@@ -931,12 +931,13 @@ class Cavern extends BiomeDisp {
     }
 
     public function renderBackground(): Void {
+        var self = this;
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
         var t: h2d.Tile = atlas.pages[0];
-        var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
+        var p: Parallax = this.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
         p.posChanged = true;
@@ -944,8 +945,8 @@ class Cavern extends BiomeDisp {
         p.posChanged = true;
         p.y = (lmapBounds2.yMax - lmapBounds2.yMin) * 0.5;
         var scat: Scatterer = new Scatterer(p);
-        super.applyScatterConf(scat, this.lmap.biome.scatterConf);
-        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom("bg/" + "sky", 0.0, 0.0, this.rng.random, null), scat);
+        this.applyScatterConf(scat, this.lmap.biome.scatterConf);        var tileName1: String = "bg/" + "sky";
+        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(tileName1, self.rng.random, null), scat);
         var pVwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
         var wid: Float = (pBounds.xMax - pBounds.xMin - pVwid) * p.scrollX + pVwid;
@@ -962,46 +963,38 @@ class Cavern extends BiomeDisp {
         sky.y = -hei * 0.5;
         sky.blendMode = h2d.BlendMode.None;
         var var102: String = "bg/" + "bgC";
-        var var105: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var40: LibGroup = (var102 == null ? atlas.currentGroup : atlas.groups.get(var102));
-        for (var108 in var40.anim) {
-            var105.push(atlas.getTile(var102, var108));
-        }
-        var tilesC: Array<h2d.Tile> = var105;
+        var tilesC: Array<h2d.Tile> = [for (var108 in ((var102 == null ? atlas.currentGroup : atlas.groups.get(var102))).anim) atlas.getTile(var102, var108, 0.0, 0.0)];
         var var114: String = "bg/" + "bgB";
-        var var47: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var119: LibGroup = (var114 == null ? atlas.currentGroup : atlas.groups.get(var114));
-        for (var123 in var119.anim) {
-            var47.push(atlas.getTile(var114, var123));
-        }
-        var tilesB: Array<h2d.Tile> = var47;
+        var tilesB: Array<h2d.Tile> = [for (var123 in ((var114 == null ? atlas.currentGroup : atlas.groups.get(var114))).anim) atlas.getTile(var114, var123, 0.0, 0.0)];
         var var131: String = "bg/" + "bgA";
-        var tilesA: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var136: LibGroup = (var131 == null ? atlas.currentGroup : atlas.groups.get(var131));
-        for (var140 in var136.anim) {
-            tilesA.push(atlas.getTile(var131, var140));
-        }
-        var p1: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
-        var l: ParallaxLayer = p1.createLayer(0, 0.0, 0.0);
-        var e: ParallaxElement = l.alloc(atlas.getTileRandom("bg/" + "tower", 0.5, 1.0, this.rng.random, null));
+        var tilesA: Array<h2d.Tile> = [for (var140 in ((var131 == null ? atlas.currentGroup : atlas.groups.get(var131))).anim) atlas.getTile(var131, var140, 0.0, 0.0)];
+        var p1: ParallaxBatch = this.createParallaxBatch(t, Const.DP_BACKGROUND);
+        var l: ParallaxLayer = p1.createLayer(0, 0.0, 0.0);        var tileName2: String = "bg/" + "tower";
+        var e: ParallaxElement = l.alloc(atlas.getTileRandom(tileName2, 0.5, 1.0, self.rng.random, null));
         var lmapBounds5: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds6: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds5.xMax - lmapBounds5.xMin) * 0.5, lmapBounds6.yMax - lmapBounds6.yMin);
         (cast p1.addShader(new LScatContrib(0.0)) : LScatContrib);
-        p1 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
-        l = p1.createLayer(0, 0.02, 0.02);
-        e = l.alloc(atlas.getTileRandom("bg/" + "towerClouds", 0.5, 0.5, this.rng.random, null));
+        p1 = this.createParallaxBatch(t, Const.DP_BACKGROUND);
+        l = p1.createLayer(0, 0.02, 0.02);        var tileName3: String = "bg/" + "towerClouds";
+        e = l.alloc(atlas.getTileRandom(tileName3, 0.5, 0.5, self.rng.random, null));
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds3.xMax - lmapBounds3.xMin) * 0.5, (lmapBounds4.yMax - lmapBounds4.yMin) * 0.66);
-        l = p1.createLayer(0, 0.4, 0.4);
-        l.hfill(tilesA, this.lmap.bounds.yMin, null, null, null, this.rng.random, (function(__a0: ParallaxElement, __a1: Int): Void { __anon_32779(this, tilesA, l, __a0, __a1); }));
+        var l0: ParallaxLayer = p1.createLayer(0, 0.4, 0.4);
+        l0.hfill(tilesA, this.lmap.bounds.yMin, null, null, null, self.rng.random, (function(__a0: ParallaxElement, __a1: Int): Void {
+            l0.vfill(tilesA, __a0.px, __a0.py, null, null, self.rng.random, null);
+        }));
         var l1: ParallaxLayer = p1.createLayer(0, 0.7, 0.7);
-        l1.hfill(tilesB, this.lmap.bounds.yMin, null, null, null, this.rng.random, (function(__a0: ParallaxElement, __a1: Int): Void { __anon_32780(this, tilesB, l1, __a0, __a1); }));
+        l1.hfill(tilesB, this.lmap.bounds.yMin, null, null, null, self.rng.random, (function(__a0: ParallaxElement, __a1: Int): Void {
+            l1.vfill(tilesB, __a0.px, __a0.py, null, null, self.rng.random, null);
+        }));
         var l2: ParallaxLayer = p1.createLayer(0, 0.9, 0.9);
-        l2.hfill(tilesC, this.lmap.bounds.yMin, null, null, null, this.rng.random, (function(__a0: ParallaxElement, __a1: Int): Void { __anon_32781(this, tilesC, l2, __a0, __a1); }));
-        p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        var e1: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom("bg/" + "linearGradientAlpha", 0.0, 0.0, this.rng.random, null), p);
+        l2.hfill(tilesC, this.lmap.bounds.yMin, null, null, null, self.rng.random, (function(__a0: ParallaxElement, __a1: Int): Void {
+            l2.vfill(tilesC, __a0.px, __a0.py, null, null, self.rng.random, null);
+        }));
+        p = this.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);        var tileName4: String = "bg/" + "linearGradientAlpha";
+        var e1: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(tileName4, self.rng.random, null), p);
         e1.posChanged = true;
         e1.y = -1.0;
         var pVwid2: Float = p.vwid;
@@ -1020,13 +1013,13 @@ class Cavern extends BiomeDisp {
         e1Color.z = 0.49411764705882355;
         e1Color.w = 1.0;
         e1.alpha = 1.0;
-        p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
+        p = this.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds5: h2d.col.Bounds = p.bounds;
         p.posChanged = true;
         p.x = 0.0;
         p.posChanged = true;
-        p.y = pBounds5.yMax - pBounds5.yMin;
-        t = atlas.getTileRandom("bg/" + "linearGradientAlpha", 0.0, 0.0, this.rng.random, null);
+        p.y = pBounds5.yMax - pBounds5.yMin;        var tileName5: String = "bg/" + "linearGradientAlpha";
+        t = atlas.getTileRandom(tileName5, self.rng.random, null);
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);

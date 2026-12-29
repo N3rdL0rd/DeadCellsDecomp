@@ -114,7 +114,11 @@ class Morpher extends en.Mob {
         atk.playChargeSfx(null, null);
         return;
     };
-        atk.dynOnAttackAnim = function(): Void { __anon_28324(__ClosureCtx_13511.Ctx(atk, this)); };
+        atk.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("atk", null, null);
+            atk.playReleaseSfx(null, null);
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
+        };
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
@@ -126,7 +130,6 @@ class Morpher extends en.Mob {
         s.dynOnChargeStart = function(): Void { this.phase = 2; };
         s.dynOnCharging = function(inf): Void { this._level.fx.morpherAnnounce((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf1.radius * 24.0, inf, 14361636, 16760576); };
         s.dynOnExecute = (inf) -> {
-        var cdInst: tool.Cooldown.CdInst;
         this.spr.get_anim().stopWithStateAnims();
         this.lockAiS(99999.0);
         this.phase = 3;
@@ -145,7 +148,7 @@ class Morpher extends en.Mob {
                 if (get2 != null) {
                     get2.frames = var34;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(664797184, var34);
+                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(664797184, var34);
                     cd2.fastCheck.set(664797184, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -154,56 +157,36 @@ class Morpher extends en.Mob {
         return;
     };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
-        var var53: Float = cast(inf2.props.max, Int) / cast(inf2.props.count, Int);
-        this.shootCount = Std.int((var53 > 0.0 ? var53 + 0.5 : (var53 < 0.0 ? var53 - 0.5 : 0.0)));
+        this.shootCount = libs.MLib.round(cast(inf2.props.max, Int) / cast(inf2.props.count, Int));
         s = super.createOldSkill(inf2.id, null);
         s.setTimers(0.0, 0.85 * cast(durationS, Float) / this.shootCount, null);
-        var baseAng: Array<Float> = [Math.random() * 6.28];
+        var baseAng: Float = Math.random() * 6.28;
         s.dynOnExecute = (inf) -> {
-        var power3: Dynamic;
-        var brutalityTier2: Int;
-        var var28: en.mob.Morpher;
-        var survivalTier2: Int;
-        var var29: Int;
-        var var30: en.mob.Morpher;
-        var tacticTier2: Int;
-        var var33: Float;
-        var var34: Int;
-        var atk: tool.atk.AttackData;
-        var var56: Float;
         var var57: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
-        var propsSpeed: Null<Float>;
-        var var62: Float;
-        var b: en.bu.MagicBall;
         var n: Null<Int> = inf2.props.count;
         for (i in 0...cast(n, Int)) {
-            power3 = inf2.power;
-            brutalityTier2 = this.brutalityTier;
-            var28 = this;
-            survivalTier2 = var28.survivalTier;
-            var29 = brutalityTier2 + var28.survivalTier;
-            var30 = this;
-            tacticTier2 = var30.tacticTier;
-            var33 = (var29 + var30.tacticTier) / 3.0;
-            var34 = Std.int(var33);
-            atk = tool.atk.AttackUtils.createFromMob(this, power3, var34);
-            var56 = baseAng[0] + 6.28 * i / cast(n, Int) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
+            var power3: Dynamic = inf2.power;
+            var brutalityTier2: Int = this.brutalityTier;
+            var var28: en.mob.Morpher = this;
+            var var29: Int = brutalityTier2 + var28.survivalTier;
+            var var30: en.mob.Morpher = this;
+            var var33: Float = (var29 + var30.tacticTier) / 3.0;
+            var var34: Int = Std.int(var33);
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power3, var34);
+            var var56: Float = baseAng + 6.28 * i / cast(n, Int) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
             var57 = inf2;
             props2 = var57.props;
-            propsSpeed = var57.props.speed;
-            var62 = 0.9 + Math.random() * 0.20000000000000007;
-            b = new en.bu.MagicBall(this, atk, var56, cast(propsSpeed, Float) * var62, 10771309);
+            var propsSpeed: Null<Float> = var57.props.speed;
+            var var62: Float = 0.9 + Math.random() * 0.20000000000000007;
+            var b: en.bu.MagicBall = new en.bu.MagicBall(this, atk, var56, cast(propsSpeed, Float) * var62, 10771309);
             b.init();
             b.maxDist = (cast 11) * 1.5 * 24.0;
             b.ignoreWalls = true;
         }
         var var73: en.mob.Morpher = this;
         var73.shootCount--;
-        var var76: Array<Float> = baseAng;
-        var varrmw0: Float;
-        varrmw0 = var76[0];
-        var76[0] = varrmw0 + (0.3 + Math.random() * 0.2);
+        baseAng += (0.3 + Math.random() * 0.2);
         return;
     };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("mobA");

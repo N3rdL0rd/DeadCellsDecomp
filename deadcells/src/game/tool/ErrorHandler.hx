@@ -239,28 +239,6 @@ class ErrorHandler {
     }
 
     public static function prepareCommonObj<T:{ var build: { var branch: String; var date: String; var dt: String; var flags: Array<String>; var git: String; var hasFullPackMod: String; var libs: Dynamic; }; var steam: { var lang: String; }; var system: { var date: { var locale: String; var timestamp: Float; }; var locale: String; var name: String; var programStart: { var locale: String; var timestamp: Float; }; }; var user: { var bossRuneActivated: Int; var deathMoney: Int; var flags: hxbit.EnumFlagsProxy.EnumFlagsData; var heroHeadSkin: String; var heroSkin: String; var itemProgress: Array<DynElem>; var maxHealings: Int; var permanentItems: Array<DynElem>; var story: { var counters: Dynamic; var npcs: Dynamic; }; var userId: Int; }; var options: Dynamic; var uniqId: String; }>(obj: T): Void {
-        var var18: Array<String> = null;
-        var var72: Int = 0;
-        var var22: Dynamic = null;
-        var objSteam: Dynamic = null;
-        var var29: Dynamic = null;
-        var var30: Dynamic = null;
-        var controllerGc: GamePad = cast null;
-        var var107: String = null;
-        var u1: User = cast null;
-        var u1UserId: Int = 0;
-        var var116: Array<{ var investedCells: Int; var isUnlocked: Bool; var item: String; }> = null;
-        var var120: Int = 0;
-        var itemMetaItemProgress: Array<tool.ItemMetaManager.ItemProgress> = null;
-        var var45: tool.ItemMetaManager.ItemProgress = cast null;
-        var var46: { var investedCells: Int; var isUnlocked: Bool; var item: String; } = null;
-        var var126: String = null;
-        var var53: { var bossRuneActivated: Int; var deathMoney: Int; var flags: hxbit.EnumFlagsProxy.EnumFlagsData; var heroHeadSkin: String; var heroSkin: String; var itemProgress: Array<DynElem>; var maxHealings: Int; var permanentItems: Array<DynElem>; var story: { var counters: Dynamic; var npcs: Dynamic; }; var userId: Int; } = null;
-        var var55: { var counters: Dynamic; var npcs: Dynamic; } = null;
-        var opt: Options = cast null;
-        var var149: Int = 0;
-        var fields2: Array<String> = null;
-        var f: String = null;
         try {
             var hasFullPackMod: String = "unkown";
             var runtimeCDBHash: String = Cdb.getCdbHashAtRuntime();
@@ -274,110 +252,49 @@ class ErrorHandler {
             var activeMods: Array<haxe.Int64> = ([] : Array<haxe.Int64>);
             tool.mod.ModManager.instance.retrieveActivatedModsIDs(activeMods);
             if (activeMods.length > 0) {
-                var18 = ([] : Array<String>);
-                var72 = 0;
-                while (true) {
-                    if (var72 >= activeMods.length) {
-                        break;
-                    }
-                    var22 = activeMods[var72];
-                    var72++;
-                    var18.push((cast (haxe.Int64.toStr(var22)) : String));
-                    continue;
-                }
-                objSteam = (obj : Dynamic).steam;
-                objSteam.activeMods = var18;
+                var ids: Array<String> = [for (modId in activeMods) haxe.Int64.toStr(modId)];
+                (obj : Dynamic).steam.activeMods = ids;
             }
-        } catch (objSteam:Dynamic) {
+        } catch (var2:Dynamic) {
         }
         try {
             obj.system = { name: Sys.systemName(), locale: hxd.System.get_lang(), date: { timestamp: Date.now().getTime(), locale: DateTools.format(Date.now(), "%Y-%m-%dT%H:%M:%S") }, programStart: { timestamp: tool.ErrorHandler.start.getTime(), locale: DateTools.format(tool.ErrorHandler.start, "%Y-%m-%dT%H:%M:%S") } };
             var parameter: Dynamic = sdl.GL.getParameter(7938);
-            var29 = sdl.GL.getParameter(7936);
-            var30 = sdl.GL.getParameter(7937);
+            var vendor: Dynamic = sdl.GL.getParameter(7936);
+            var renderer: Dynamic = sdl.GL.getParameter(7937);
             var parameter2: Dynamic = sdl.GL.getParameter(35724);
-            (obj : Dynamic).system.gl = { version: parameter, vendor: var29, renderer: var30, glsl: parameter2 };
+            (obj : Dynamic).system.gl = { version: parameter, vendor: vendor, renderer: renderer, glsl: parameter2 };
             if (Boot.ME != null && Boot.ME.controller != null && Boot.ME.controller.gc != null && Boot.ME.controller.gc.device != null) {
-                controllerGc = Boot.ME.controller.gc;
+                var controllerGc: GamePad = Boot.ME.controller.gc;
+                var deviceName: String;
                 if (controllerGc.device == null) {
-                    var107 = null;
+                    deviceName = null;
                 } else {
-                    var107 = controllerGc.device.get_name();
+                    deviceName = controllerGc.device.get_name();
                 }
-                (obj : Dynamic).system.gameController = { name: var107 };
+                (obj : Dynamic).system.gameController = { name: deviceName };
             }
-        } catch (parameter:Dynamic) {
+        } catch (var3:Dynamic) {
         }
         try {
             if (Main.ME != null && Main.ME.user != null) {
-                u1 = Main.ME.user;
-                u1UserId = u1.userId;
-                if (u1.itemMeta.itemProgress == null) {
-                    var116 = null;
-                } else {
-                    var116 = ([] : Array<{ var investedCells: Int; var isUnlocked: Bool; var item: String; }>);
-                    var120 = 0;
-                    itemMetaItemProgress = cast u1.itemMeta.itemProgress;
-                    while (true) {
-                        if (var120 >= itemMetaItemProgress.length) {
-                            break;
-                        }
-                        var45 = itemMetaItemProgress[var120];
-                        var120++;
-                        if (var45 == null) {
-                            var46 = null;
-                        } else {
-                            var29 = Data.item.byId.get(var45.itemId);
-                            if (var29 == null) {
-                                var126 = null;
-                            } else {
-                                var126 = (cast (cast Data.item.byId : haxe.Constraints.IMap<Dynamic, Dynamic>).get(var45.itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).id;
-                            }
-                            var46 = { item: var126, isUnlocked: var45.unlocked, investedCells: var45.investedCells };
-                        }
-                        var116.push(var46);
-                        continue;
-                    }
-                }
-                var53 = cast {};
-                var53.userId = u1UserId;
-                var53.itemProgress = (cast var116);
-                var53.permanentItems = (cast u1.itemMeta.permanentItems);
-                var53.bossRuneActivated = u1.bossRuneActivated;
-                var53.flags = u1.flags;
-                var53.deathMoney = u1.deathMoney;
-                var53.maxHealings = u1.itemMeta.getHealingsCount();
-                if (u1.story == null) {
-                    var55 = null;
-                } else {
-                    var55 = tool.ErrorHandler.prepareStoryObject(u1.story);
-                }
-                var53.story = var55;
-                var53.heroSkin = u1.heroSkin;
-                var53.heroHeadSkin = u1.heroHeadSkin;
-                obj.user = var53;
+                var u1: User = Main.ME.user;
+                var u1UserId: Int = u1.userId;
+                var progress: Array<{ var investedCells: Int; var isUnlocked: Bool; var item: String; }> = (u1.itemMeta.itemProgress == null ? null : [for (p in (cast u1.itemMeta.itemProgress : Array<tool.ItemMetaManager.ItemProgress>)) (p == null ? null : { item: ((cast Data.item.byId.get(p.itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }) == null ? null : (Data.item.byId : haxe.Constraints.IMap<String, { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }>).get(p.itemId).id), isUnlocked: p.unlocked, investedCells: p.investedCells })]);
+                obj.user = cast { userId: u1UserId, itemProgress: progress, permanentItems: u1.itemMeta.permanentItems, bossRuneActivated: u1.bossRuneActivated, flags: u1.flags, deathMoney: u1.deathMoney, maxHealings: u1.itemMeta.getHealingsCount(), story: (u1.story == null ? null : tool.ErrorHandler.prepareStoryObject(u1.story)), heroSkin: u1.heroSkin, heroHeadSkin: u1.heroHeadSkin };
             }
-        } catch (var29:Dynamic) {
+        } catch (var4:Dynamic) {
         }
         try {
             if (Main.ME != null && Main.ME.options != null) {
-                opt = Main.ME.options;
+                var opt: Options = Main.ME.options;
                 obj.options = {};
-                var149 = 0;
-                fields2 = Reflect.fields(opt);
-                while (true) {
-                    if (var149 >= fields2.length) {
-                        break;
-                    }
-                    f = fields2[var149];
-                    var149++;
-                    var30 = (obj : Dynamic).options;
-                    Reflect.setField(var30, f, Reflect.field(opt, f));
-                    continue;
+                for (field in Reflect.fields(opt)) {
+                    Reflect.setField((obj : Dynamic).options, field, Reflect.field(opt, field));
                 }
                 obj.uniqId = opt.uniqId;
             }
-        } catch (var30:Dynamic) {
+        } catch (var5:Dynamic) {
         }
     }
 

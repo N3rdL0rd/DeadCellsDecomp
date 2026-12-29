@@ -1009,63 +1009,43 @@ class Castle extends BiomeDisp {
             var levelSlib: SpriteLib = this.level.slib;
             var var100: String = "alcove" + _postFix;
             var rngRandom: ((Int) -> Int) = this.rng.random;
-            if (var100 == null || 0 < 0 || !levelSlib.groups.exists(var100) || (levelSlib.groups.get(var100) : LibGroup).frames.length <= 0) {
+            var zero: Int = 0;
+            if (var100 == null || zero < 0 || !levelSlib.groups.exists(var100) || (levelSlib.groups.get(var100) : LibGroup).frames.length <= zero) {
                 throw "Unknown group " + var100;
             }
             var var107: LibGroup = (var100 == null ? levelSlib.currentGroup : levelSlib.groups.get(var100));
             var frame: Int = (rngRandom == null ? Std.random : rngRandom)(var107.frames.length);
             var px: Int = posX * 24;
-            tile = this.level.slib.getTile("alcove" + _postFix, frame, 0.0, 1.0, null);
-            var hasZoneDecoFlag2: Bool;
-            hasZoneDecoFlag2 = this.lmap.hasZoneDecoFlag(DecoFlag.WallUsed, posX, zone.ymin, tWidth, tHeight);
-            var var45: Int;
-            if (!hasZoneDecoFlag2 && !this.lmap.hasZoneDecoFlag(DecoFlag.OnOneWay, posX, zone.ymin, tWidth, tHeight)) {
+            var frameTile: h2d.Tile = this.level.slib.getTile("alcove" + _postFix, frame, 0.0, 1.0, null);
+            if (this.lmap.hasZoneDecoFlag(DecoFlag.WallUsed, posX, zone.ymin, tWidth, tHeight) || this.lmap.hasZoneDecoFlag(DecoFlag.OnOneWay, posX, zone.ymin, tWidth, tHeight)) {
+                posX += tWidth;
+                continue;
+            }
                 var groupBackWallProps2: StaticGeometryGroup = this.groupBackWallProps;
-                var45 = posX * 24;
-                groupBackWallProps2.add(var45, floorY, tile);
+                groupBackWallProps2.add(posX * 24, floorY, frameTile);
+                {
                 var lmap2: LevelMap = this.lmap;
-                var var124: DecoFlag = DecoFlag.WallUsed;
-                var45 = zone.ymin;
-                for (var48 in 0...tHeight) {
-                    for (var54 in 0...tWidth) {
-                        var var56: Int;
-                        var56 = var45 + var48;
-                        var var126: Int;
-                        var126 = posX + var54 + var56 * lmap2.wid;
-                        var decoGrid2: Array<Int>;
-                        decoGrid2 = lmap2.decoGrid;
-                        var var129: Int;
-                        var129 = 1 << Type.enumIndex(var124);
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid2[var126];
-                        decoGrid2[var126] = varrmw0 | var129;
+                var flag: DecoFlag = DecoFlag.WallUsed;
+                var y0: Int = zone.ymin;
+                for (iy in 0...tHeight) {
+                    for (ix in 0...tWidth) {
+                        var cell: Int = posX + ix + (y0 + iy) * lmap2.wid;
+                        var grid: Array<Int> = lmap2.decoGrid;
+                        var bit: Int = 1 << Type.enumIndex(flag);
+                        var merged: Int = grid[cell] | bit;
+                        grid[cell] = merged;
                     }
+                }
                 }
                 if (fxLevelCandle != null) {
                     var sbAlcovesTorches2: HSpriteBatch;
                     sbAlcovesTorches2 = this.sbAlcovesTorches;
-                    var var139: String;
-                    var139 = "fxCandleAlcoveSmall" + _postFix + "_";
-                    var45 = frame;
-                    var var140: hl.Ref<Int>;
-                    var140 = new hl.Ref(var45);
-                    var var141: hl.Bytes;
-                    var141 = Native.n6267_itos(var45, var140);
-                    var var143: String;
-                    var143 = var139 + (@:privateAccess String.__alloc__(var141, var45));
+                    var var143: String = "fxCandleAlcoveSmall" + _postFix + "_" + frame;
                     if (sbAlcovesTorches2.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                        var tile2: h2d.Tile;
-                        tile2 = sbAlcovesTorches2.tile;
-                        var fxLevelCandlePages: Array<h2d.Tile>;
-                        fxLevelCandlePages = cast fxLevelCandle.pages;
-                        var45 = 0;
-                        var var64: h2d.Tile;
-                        var64 = fxLevelCandlePages[var45];
-                        tile2.setTexture(var64.innerTex);
+                        sbAlcovesTorches2.tile.setTexture(fxLevelCandle.pages[0].innerTex);
                     }
-                    var45 = 0;
                     var fx: HSpriteBE;
-                    fx = new HSpriteBE(sbAlcovesTorches2, fxLevelCandle, var143, var45);
+                    fx = new HSpriteBE(sbAlcovesTorches2, fxLevelCandle, var143, 0);
                     var fxPivot: SpritePivot;
                     fxPivot = fx.pivot;
                     fxPivot.centerFactorX = 0.0;
@@ -1104,18 +1084,15 @@ class Castle extends BiomeDisp {
                     var var176: AnimManager;
                     var176 = fx._animManager;
                     if (!var176.destroyed && var176.stack.length > 0) {
-                        var stack2: Array<AnimInstance>;
-                        stack2 = cast var176.stack;
-                        var var46: Int;
-                        var46 = var176.stack.length;
-                        var46 = var176.stack.length - 1;
-                        stack2[var46].speed = 0.25;
+                        var176.stack[var176.stack.length - 1].speed = 0.25;
                     }
-                    super.addDecoLight(px + tile.width * 0.5, floorY - 24, "CastleAlcoveLight");
+                    super.addDecoLight(px + frameTile.width * 0.5, floorY - 24, "CastleAlcoveLight");
                 }
                 var var193: Null<Int> = frame;
                 var var80: Null<Float> = 0.0;
                 var var81: Null<Float> = cast 1;
+                var rtSpriteSmooth131: Null<Bool> = null;
+                var rtSpriteParent131: h2d.Object<Dynamic> = null;
                 if (var81 == null) {
                     var81 = 0.0;
                 }
@@ -1126,16 +1103,16 @@ class Castle extends BiomeDisp {
                     var193 = 0;
                 }
                 var glow: HSprite = new HSprite(this.level.slib, "alcoveGlow" + _postFix, var193);
-                if (null != null) {
-                    null.addChild(glow);
+                if (rtSpriteParent131 != null) {
+                    rtSpriteParent131.addChild(glow);
                 }
                 var glowPivot: SpritePivot = glow.pivot;
                 glowPivot.centerFactorX = cast(var80, Float);
                 glowPivot.centerFactorY = cast(var81, Float);
                 glowPivot.usingFactor = true;
                 glowPivot.isUndefined = false;
-                if (null != null) {
-                    glow.smooth = null;
+                if (rtSpriteSmooth131 != null) {
+                    glow.smooth = rtSpriteSmooth131;
                 }
                 glow.posChanged = true;
                 glow.x = px;
@@ -1145,18 +1122,13 @@ class Castle extends BiomeDisp {
                 glow.alpha = (Math.random() > 0.5 ? 0.9 : 1.0);
                 this.level.scroller.addChildAt(glow, Const.DP_ROOM_WALLS);
                 this.alcoveGlows.push(glow);
-                var var221: Int = posX + tWidth;
-                posX = var221;
-                if (var221 + 0.5 < zone.xmax) {
+                posX += tWidth;
+                if (posX + 0.5 < zone.xmax) {
                     var lightX: Float;
                     lightX = (posX + 0.5) * 24.0;
                     super.addTorch(lightX, lightY, this.torchBack);
                     posX++;
                 }
-            } else {
-                var45 = posX + tWidth;
-                posX = var45;
-            }
         }
     }
 

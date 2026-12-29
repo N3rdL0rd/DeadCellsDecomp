@@ -412,19 +412,11 @@ class PolloPower extends Entity {
             var var16: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            if (cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei) {
-                if (cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei) {
-                    if (var16.collisions[cx2 + cy2 * var16.wid] & 8 != 0) {
-                        if (var16.hasColl(cx2, cy2 + 1)) {
-                            var25 = cx2 >= 0 && cx2 < var16.wid && cy2 - 1 >= 0 && cy2 - 1 < var16.hei && var16.collisions[cx2 + (cy2 - 1) * var16.wid] & 512 != 0;
-                        } else {
-                            var25 = true;
-                        }
-                    } else {
-                        var25 = false;
-                    }
+            if ((cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei) && ((cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei) && (var16.collisions[cx2 + cy2 * var16.wid] & 8 != 0))) {
+                if (var16.hasColl(cx2, cy2 + 1)) {
+                    var25 = ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < var16.wid && probeY >= 0 && probeY < var16.hei && var16.collisions[cx2 + probeY * var16.wid] & 512 != 0; });
                 } else {
-                    var25 = false;
+                    var25 = true;
                 }
             } else {
                 var25 = false;
@@ -436,220 +428,29 @@ class PolloPower extends Entity {
             this.dy = -cast(this.baseInf.props.bump, Float) / 4.0;
         }
         var var218: Bool;
-        var var11: Float;
         if (this.pHero.controller.parent.mode & tool.Controller.ENABLE_KEY != 0) {
             var pHeroController: tool.Controller.ControllerAccess = this.pHero.controller;
-            if (!pHeroController.manualLock && !pHeroController.parent.isLocked && (pHeroController.parent.exclusiveId == null || pHeroController.parent.exclusiveId == pHeroController.id) && !(Sys.time() < pHeroController.parent.suspendTimer)) {
-                var parent3: tool.Controller;
-                parent3 = pHeroController.parent;
-                if (!parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12]) && !parent3.padIsDown(parent3.get_bindings().padC[12])) {
-                    var var181: Int;
-                    var181 = parent3.get_bindings().primary[12];
-                    var var191: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var181 >= 0 ? hxd.Key.isDown(var181) : false);
-                    var var35: Bool;
-                    if (!var191) {
-                        var var195: Int;
-                        var195 = parent3.get_bindings().secondary[12];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var195 >= 0) {
-                            var35 = hxd.Key.isDown(var195);
-                        } else {
-                            var35 = false;
-                        }
-                    } else {
-                        var35 = true;
-                    }
-                    if (!var35) {
-                        var var208: Int;
-                        var208 = parent3.get_bindings().third[12];
-                        var var36: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var208 >= 0 ? hxd.Key.isDown(var208) : false);
-                        var218 = var36;
-                    } else {
-                        var218 = true;
-                    }
-                } else {
-                    var218 = true;
-                }
-            } else {
-                var218 = false;
-            }
+            var218 = pHeroController.isDown(12);
         } else {
             var pHeroController2: tool.Controller.ControllerAccess = this.pHero.controller;
             var var225: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = pHeroController2.getMovementSticks(true);
             var leftDeadZone2: Null<Float> = pHeroController2.leftDeadZone;
-            var var241: Float;
-            if (!pHeroController2.manualLock && !pHeroController2.parent.isLocked && (pHeroController2.parent.exclusiveId == null || pHeroController2.parent.exclusiveId == pHeroController2.id) && !(Sys.time() < pHeroController2.parent.suspendTimer)) {
-                var parent4: tool.Controller;
-                parent4 = pHeroController2.parent;
-                var var245: Int;
-                var245 = parent4.get_bindings().primary[12];
-                var var255: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var245 >= 0 ? hxd.Key.isDown(var245) : false);
-                var var269: Bool;
-                if (!var255) {
-                    var var259: Int;
-                    var259 = parent4.get_bindings().secondary[12];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var259 >= 0) {
-                        var269 = hxd.Key.isDown(var259);
-                    } else {
-                        var269 = false;
-                    }
-                } else {
-                    var269 = true;
-                }
-                var var42: Bool;
-                if (!var269) {
-                    var var273: Int;
-                    var273 = parent4.get_bindings().third[12];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var273 >= 0) {
-                        var42 = hxd.Key.isDown(var273);
-                    } else {
-                        var42 = false;
-                    }
-                } else {
-                    var42 = true;
-                }
-                if (!(!var42 && !parent4.padIsDown(parent4.get_bindings().padA[12]) && !parent4.padIsDown(parent4.get_bindings().padB[12])) || parent4.padIsDown(parent4.get_bindings().padC[12])) {
-                    var241 = -1.0 * var225;
-                } else {
-                    var parent2: tool.Controller;
-                    parent2 = pHeroController2.parent;
-                    var var311: Int;
-                    var311 = parent2.get_bindings().primary[10];
-                    var var321: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var311 >= 0 ? hxd.Key.isDown(var311) : false);
-                    var var43: Bool;
-                    if (!var321) {
-                        var var325: Int;
-                        var325 = parent2.get_bindings().secondary[10];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var325 >= 0) {
-                            var43 = hxd.Key.isDown(var325);
-                        } else {
-                            var43 = false;
-                        }
-                    } else {
-                        var43 = true;
-                    }
-                    var var45: Bool;
-                    if (!var43) {
-                        var var337: Int;
-                        var337 = parent2.get_bindings().third[10];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var337 >= 0) {
-                            var45 = hxd.Key.isDown(var337);
-                        } else {
-                            var45 = false;
-                        }
-                    } else {
-                        var45 = true;
-                    }
-                    if (!(!var45 && !parent2.padIsDown(parent2.get_bindings().padA[10]) && !parent2.padIsDown(parent2.get_bindings().padB[10])) || parent2.padIsDown(parent2.get_bindings().padC[10])) {
-                        var241 = 1.0 * var225;
-                    } else {
-                        if (pHeroController2.parent.gc == null) {
-                            var241 = 0.0;
-                        } else {
-                            var11 = 0.0;
-                            for (var375 in movementSticks) {
-                                var parentGc: GamePad;
-                                parentGc = pHeroController2.parent.gc;
-                                var var381: Float;
-                                if (leftDeadZone2 == null) {
-                                    var381 = -1.0;
-                                } else {
-                                    var var382: Float;
-                                    var382 = cast(leftDeadZone2, Float);
-                                    var381 = (var382 < 0.0 ? 0.0 : (var382 > 1.0 ? 1.0 : var382));
-                                }
-                                var var400: Float;
-                                if (parentGc.device != null) {
-                                    var var385: Int;
-                                    var385 = GamePad.MAPPING[var375];
-                                    var var394: Float = (var385 > -1 && var385 < parentGc.device.values.length ? parentGc.device.values[var385] : 0.0);
-                                    var var399: Float = (var381 < 0.0 ? parentGc.deadZone : var381);
-                                    var400 = (-var399 < var394 && var394 < var399 ? 0.0 : var394);
-                                } else {
-                                    var400 = 0.0;
-                                }
-                                var11 += var400;
-                            }
-                            var241 = var11 * var225;
-                        }
-                    }
-                }
-            } else {
-                var241 = 0.0;
-            }
+            var rtInputAction3925: Int = 12;
+            var var241: Float = pHeroController2.axisValue(12, 10, movementSticks, leftDeadZone2, var225);
             var218 = var241 < 0.0;
         }
-        var var469: Bool;
-        if (var218) {
-            if (this._level != null) {
-                var var409: LevelMap = (this._level == null ? null : this._level.map);
-                if (var409 != null) {
-                    var var412: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx3: Int;
-                    cx3 = this.cx;
-                    var var417: Int;
-                    var417 = this.cy + 1;
-                    var var449: LevelMap;
-                    var var451: Int;
-                    var var452: Int;
-                    if (var412.hasColl(cx3, var417)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var20: LevelMap = (this._level == null ? null : this._level.map);
-                        var11 = var20.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= var11 && this.dy == 0.0) {
-                            var469 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var449 = null;
-                                } else {
-                                    var449 = this._level.map;
-                                }
-                                var451 = this.cx;
-                                var452 = this.cy;
-                                var469 = var451 >= 0 && var451 < var449.wid && var452 >= 0 && var452 < var449.hei && var449.collisions[var451 + var452 * var449.wid] & 512 != 0;
-                            } else {
-                                var469 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var449 = null;
-                            } else {
-                                var449 = this._level.map;
-                            }
-                            var451 = this.cx;
-                            var452 = this.cy;
-                            var469 = var451 >= 0 && var451 < var449.wid && var452 >= 0 && var452 < var449.hei && var449.collisions[var451 + var452 * var449.wid] & 512 != 0;
-                        } else {
-                            var469 = false;
-                        }
-                    }
-                } else {
-                    var469 = false;
-                }
-            } else {
-                var469 = false;
-            }
-        } else {
-            var469 = false;
-        }
+        var var469: Bool = (var218) && ((this._level != null) && (((this._level == null ? null : this._level.map)) != null)) && (((this._level == null ? null : this._level.map)).hasColl(this.cx, (this.cy + 1)) && this.yr >= ((this._level == null ? null : this._level.map)).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var var449: LevelMap = (this._level == null ? null : this._level.map); var var451: Int = this.cx; var var452: Int = this.cy; var451 >= 0 && var451 < var449.wid && var452 >= 0 && var452 < var449.hei && var449.collisions[var451 + var452 * var449.wid] & 512 != 0; }));
         var var530: Bool;
         if (var469) {
             var var471: LevelMap = (this._level == null ? null : this._level.map);
             var cx4: Int = this.cx;
             var var476: Int = this.cy + 1;
-            if (cx4 >= 0 && cx4 < var471.wid && var476 >= 0 && var476 < var471.hei) {
-                if (var471.collisions[cx4 + var476 * var471.wid] & 8 != 0) {
-                    if (var471.hasColl(cx4, var476 + 1)) {
-                        var530 = cx4 >= 0 && cx4 < var471.wid && var476 - 1 >= 0 && var476 - 1 < var471.hei && var471.collisions[cx4 + (var476 - 1) * var471.wid] & 512 != 0;
-                    } else {
-                        var530 = true;
-                    }
+            if ((cx4 >= 0 && cx4 < var471.wid && var476 >= 0 && var476 < var471.hei) && (var471.collisions[cx4 + var476 * var471.wid] & 8 != 0)) {
+                if (var471.hasColl(cx4, var476 + 1)) {
+                    var530 = ({ var probeY: Int = var476 - 1; cx4 >= 0 && cx4 < var471.wid && probeY >= 0 && probeY < var471.hei && var471.collisions[cx4 + probeY * var471.wid] & 512 != 0; });
                 } else {
-                    var530 = false;
+                    var530 = true;
                 }
             } else {
                 var530 = false;

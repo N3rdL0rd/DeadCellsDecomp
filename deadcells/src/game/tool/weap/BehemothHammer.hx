@@ -27,18 +27,13 @@ class BehemothHammer extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         this.customSoundManagement = true;
-        var var7: hl.NativeArray<{ var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; }> = new hl.NativeArray<{ var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; }>(2);
-        var7[0] = cast { animSpd: cast 1, loadAnim: "loadAtkMinimothHammerB", atkAnim: "atkMinimothHammerB", preloadTing: 12, preloadFrames: 15, preloadFx: "fxMinimothHammerPreLoadB", loadFx: "fxMinimothHammerLoadB", atkFx: "fxAtkMinimothHammerA" };
-        var7[1] = cast { animSpd: cast 1, loadAnim: "loadAtkMinimothHammerA", atkAnim: "atkMinimothHammerA", preloadTing: 12, preloadFrames: 15, preloadFx: "fxMinimothHammerPreLoadA", loadFx: "fxMinimothHammerLoadA", atkFx: "fxAtkMinimothHammerA" };
-        this.animations = cast hl.types.ArrayObj.alloc(var7);
+        this.animations = ([{ animSpd: cast 1, loadAnim: "loadAtkMinimothHammerB", atkAnim: "atkMinimothHammerB", preloadTing: 12, preloadFrames: 15, preloadFx: "fxMinimothHammerPreLoadB", loadFx: "fxMinimothHammerLoadB", atkFx: "fxAtkMinimothHammerA" }, { animSpd: cast 1, loadAnim: "loadAtkMinimothHammerA", atkAnim: "atkMinimothHammerA", preloadTing: 12, preloadFrames: 15, preloadFx: "fxMinimothHammerPreLoadA", loadFx: "fxMinimothHammerLoadA", atkFx: "fxAtkMinimothHammerA" }] : Array<{ var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; }>);
         this.animIndex = 0;
         for (skill in this.skills) {
-            var wasDeclaredReady: Array<Dynamic>;
-            wasDeclaredReady = [false];
-            var loadFX: Array<HSprite>;
-            loadFX = [null];
+            var wasDeclaredReady: Bool = false;
+            var loadFX: HSprite = null;
             skill.dynOnChargeStart = function() {
-        this.playChargeSfx(null, null, false, null, null);
+        this.playChargeSfx(null, null, (null : Null<Bool>), null, null);
         if (this.animIndex == 1) {
             this.owner.spr.get_anim().play("atkALoadAtkBMinimothHammerB", null, null).play(this.animations[this.animIndex].loadAnim, 1, true);
         } else {
@@ -47,8 +42,58 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         this.preloadFx = this.owner._level.fx.playWeaponFx(this.owner, this.animations[this.animIndex].preloadFx, 0.0, null, null, null);
         this.preloadFxF = 0;
     };
-            skill.dynOnCharging = function(__lam0: Float): Void { __anon_36161(__ClosureCtx_22721.Ctx(wasDeclaredReady, loadFX, this), __lam0); };
-            skill.dynOnInterrupt = function(__lam0: Float): Void { __anon_36162(__ClosureCtx_22721.Ctx(wasDeclaredReady, loadFX, this), __lam0); };
+            skill.dynOnCharging = function(__lam0: Float): Void {
+                var sprGroupName: String = this.owner.spr.groupName;
+                var var11: { var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; } = this.animations[this.animIndex];
+                if (sprGroupName != var11.loadAnim) {
+                    this.owner.spr.get_anim().play(this.animations[this.animIndex].loadAnim, null, null).loop(null);
+                }
+                var frame: Int = Math.floor(this.preloadFxF / 30.0 / (cast(this.get_curSkillInf().props.threshold, Float) - this.get_curSkillInf().charge) * cast(this.get_curSkillInf().props.fullCharge, Float) * this.animations[this.animIndex].preloadTing);
+                if (frame >= 0 && frame < this.animations[this.animIndex].preloadFrames) {
+                    this.preloadFx.setFrame(frame);
+                } else {
+                    if (this.preloadFx != null) {
+                        var var97: HSprite = this.preloadFx;
+                        if (var97 != null && var97.parent != null) {
+                            var97.parent.removeChild(var97);
+                        }
+                    }
+                }
+                var var109: Float = this.hammerChargeF / 30.0 / cast(this.get_curSkillInf().props.threshold, Float);
+                var var119: Bool;
+                var var159: HSprite;
+                if ((var109 < 0.0 ? 0.0 : (var109 > 1.0 ? 1.0 : var109)) >= 1.0 || this.item.hasAffix("InstantCharge")) {
+                    var119 = wasDeclaredReady;
+                    if (!var119) {
+                        if (!this.item.hasAffix("InstantCharge")) {
+                            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
+                        }
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_behemoth_cc_charge2.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
+                        wasDeclaredReady = true;
+                        var159 = this.owner._level.fx.playWeaponFx(this.owner, this.animations[this.animIndex].loadFx, (null : Array<Int>), null, null);
+                        loadFX = var159;
+                        loadFX.get_anim().loop(null);
+                        this.setCritFeedback(null);
+                    }
+                }
+            };
+            skill.dynOnInterrupt = function(__lam0: Float): Void {
+                wasDeclaredReady = false;
+                this.owner.spr.get_anim().play(this.animations[this.animIndex].atkAnim, null, null);
+                var var29: HSprite = loadFX;
+                if (var29 != null) {
+                    loadFX.get_anim().stopWithStateAnims();
+                    if (loadFX != null && loadFX.parent != null) {
+                        loadFX.parent.removeChild(loadFX);
+                    }
+                }
+                if (this.preloadFx != null) {
+                    var preloadFx2: HSprite = this.preloadFx;
+                    if (preloadFx2 != null && preloadFx2.parent != null) {
+                        preloadFx2.parent.removeChild(preloadFx2);
+                    }
+                }
+            };
         }
     }
 

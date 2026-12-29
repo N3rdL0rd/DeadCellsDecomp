@@ -130,20 +130,34 @@ class Pointer extends Process {
     }
 
     public override function update(): Void {
+        inline function setX(o: Text, v: Float): Void {
+            o.posChanged = true;
+            o.x = v;
+        }
+        inline function setArrowX(o: HSprite, v: Float): Void {
+            o.posChanged = true;
+            o.x = v;
+        }
+        inline function setY(o: Text, v: Float): Void {
+            o.posChanged = true;
+            o.y = v;
+        }
+        inline function setArrowY(o: HSprite, v: Float): Void {
+            o.posChanged = true;
+            o.y = v;
+        }
         super.update();
         var from: Entity = this.getPlayerEntity();
-        var fx: Float;
-        var fy: Float;
-        var tx: Float;
-        var ty: Float;
-        var a: Float;
         var var23: Bool;
-        if (from != null && !from.destroyed && this.e != null && !this.e.destroyed) {
-            fx = from.get_globalSprX();
-            fy = from.get_globalSprY() - from.hei * 0.5 * this.e._level.scroller.scaleY;
-            tx = this.e.get_globalSprX();
-            ty = this.e.get_globalSprY() - this.e.hei * 0.5 * this.e._level.scroller.scaleY;
-            a = Math.atan2(ty - fy, tx - fx);
+        if (from == null || from.destroyed || this.e == null || this.e.destroyed) {
+            this.destroyed = true;
+            return;
+        }
+            var fx = from.get_globalSprX();
+            var fy = from.get_globalSprY() - from.hei * 0.5 * this.e._level.scroller.scaleY;
+            var tx = this.e.get_globalSprX();
+            var ty = this.e.get_globalSprY() - this.e.hei * 0.5 * this.e._level.scroller.scaleY;
+            var a = Math.atan2(ty - fy, tx - fx);
             if (!this.forceOnIt) {
                 if (!this.killOnReach) {
                     var e3: Entity;
@@ -156,10 +170,11 @@ class Pointer extends Process {
                         if (e3 == null) {
                             var74 = 99999.0;
                         } else {
-                            var var80: Float;
-                            var80 = from.cx + from.xr - (e3.cx + e3.xr);
-                            var var93: Float;
-                            var93 = from.cy + from.yr - 0.020833333333333332 * from.hei - (e3.cy + e3.yr - 0.020833333333333332 * e3.hei);
+                            var feet: Float = 0.020833333333333332;
+                            var var80: Float = from.cx + from.xr - (e3.cx + e3.xr);
+                            var y1: Float = from.cy + from.yr - feet * from.hei;
+                            var y2: Float = e3.cy + e3.yr - feet * e3.hei;
+                            var var93: Float = y1 - y2;
                             var74 = var80 * var80 + var93 * var93;
                         }
                         var73 = Math.sqrt(var74);
@@ -171,14 +186,9 @@ class Pointer extends Process {
             } else {
                 var23 = false;
             }
-        } else {
-            this.destroyed = true;
-            return;
-        }
-        var spd: Float;
-        if (var23) {
+                if (var23) {
             var var101: Float = 0.2 * this.tmod;
-            spd = (var101 < 0.8 ? var101 : 0.8);
+            var spd: Float = (var101 < 0.8 ? var101 : 0.8);
             var e4: Entity = this.e;
             var var105: Float;
             if (e4 == null) {
@@ -188,33 +198,26 @@ class Pointer extends Process {
                 if (e4 == null) {
                     var107 = 99999.0;
                 } else {
-                    var var117: Float;
-                    var117 = from.cx + from.xr - (e4.cx + e4.xr);
-                    var var130: Float;
-                    var130 = from.cy + from.yr - 0.020833333333333332 * from.hei - (e4.cy + e4.yr - 0.020833333333333332 * e4.hei);
+                    var feet: Float = 0.020833333333333332;
+                    var var117: Float = from.cx + from.xr - (e4.cx + e4.xr);
+                    var y1: Float = from.cy + from.yr - feet * from.hei;
+                    var y2: Float = e4.cy + e4.yr - feet * e4.hei;
+                    var var130: Float = y1 - y2;
                     var107 = var117 * var117 + var130 * var130;
                 }
                 var105 = Math.sqrt(var107);
             }
-            var d: Float = (var105 * 0.5 < 5.0 ? var105 * 0.5 : 5.0) * 24.0 * this.get_pixelScale();
-            var x2: Float = this.x;
-            var var148: Float = (fx + Math.cos(a) * d - this.x) * spd;
-            this.x = x2 + var148;
-            var y2: Float = this.y;
-            var var156: Float = (fy + Math.sin(a) * d - this.y) * spd;
-            this.y = y2 + var156;
+            var d: Float = ({ var v: Float = var105 * 0.5; v < 5.0 ? v : 5.0; }) * 24.0 * this.get_pixelScale();
+            this.x += ((fx + Math.cos(a) * d - this.x) * spd);
+            this.y += (fy + Math.sin(a) * d - this.y) * spd;
             var arrow2: HSprite = this.arrow;
             arrow2.posChanged = true;
             arrow2.rotation = a;
         } else {
-            spd = 0.3;
+            var spd: Float = 0.3;
             a = -1.57;
-            var x3: Float = this.x;
-            var var167: Float = (tx - Math.cos(a) * 200.0 - this.x) * spd;
-            this.x = x3 + var167;
-            var y3: Float = this.y;
-            var var176: Float = (ty - Math.sin(a) * 200.0 - this.y) * spd;
-            this.y = y3 + var176;
+            this.x += (tx - Math.cos(a) * 200.0 - this.x) * spd;
+            this.y += (ty - Math.sin(a) * 200.0 - this.y) * spd;
             var arrow3: HSprite = this.arrow;
             arrow3.posChanged = true;
             arrow3.rotation = a;
@@ -224,27 +227,13 @@ class Pointer extends Process {
         root2.x = this.x;
         root2.posChanged = true;
         root2.y = this.y;
-        var arrow4: HSprite = this.arrow;
-        var var186: Float = Math.cos(this.arrow.rotation);
-        var var192: Float = 12.0 * Math.cos(this.ftime * 0.2);
-        arrow4.posChanged = true;
-        arrow4.x = var186 * (var192 < 0.0 ? -var192 : var192);
-        var arrow5: HSprite = this.arrow;
-        var var200: Float = Math.sin(this.arrow.rotation);
-        var var206: Float = 12.0 * Math.cos(this.ftime * 0.2);
-        arrow5.posChanged = true;
-        arrow5.y = var200 * (var206 < 0.0 ? -var206 : var206);
+        setArrowX(this.arrow, Math.cos(this.arrow.rotation) * ({ var v: Float = 12.0 * Math.cos(this.ftime * 0.2); v < 0.0 ? -v : v; }));
+        setArrowY(this.arrow, Math.sin(this.arrow.rotation) * ({ var v: Float = 12.0 * Math.cos(this.ftime * 0.2); v < 0.0 ? -v : v; }));
         if (this.label != null) {
             var var216: Float = this.label.get_textWidth() * this.label.scaleX;
             var var222: Float = this.label.get_textHeight() * this.label.scaleY;
-            var label2: Text = this.label;
-            var var226: Float = Math.cos(this.arrow.rotation);
-            label2.posChanged = true;
-            label2.x = -var226 * (20.0 + var216 * 0.5) - var216 * 0.5;
-            var label3: Text = this.label;
-            var var240: Float = Math.sin(this.arrow.rotation);
-            label3.posChanged = true;
-            label3.y = -var240 * (20.0 + var222 * 0.5) - var222 * 0.5;
+            setX(this.label, -Math.cos(this.arrow.rotation) * (20.0 + var216 * 0.5) - var216 * 0.5);
+            setY(this.label, -Math.sin(this.arrow.rotation) * (20.0 + var222 * 0.5) - var222 * 0.5);
         }
         var cd2: Cooldown = this.cd;
         var var253: Float = 0.06 * this.cd.baseFps;
@@ -289,10 +278,11 @@ class Pointer extends Process {
                 if (e10 == null) {
                     var380 = 99999.0;
                 } else {
-                    var var390: Float;
-                    var390 = from.cx + from.xr - (e10.cx + e10.xr);
-                    var var405: Float;
-                    var405 = from.cy + from.yr - 0.020833333333333332 * from.hei - (e10.cy + e10.yr - 0.020833333333333332 * e10.hei);
+                    var feet: Float = 0.020833333333333332;
+                    var var390: Float = from.cx + from.xr - (e10.cx + e10.xr);
+                    var y1: Float = from.cy + from.yr - feet * from.hei;
+                    var y2: Float = e10.cy + e10.yr - feet * e10.hei;
+                    var var405: Float = y1 - y2;
                     var380 = var390 * var390 + var405 * var405;
                 }
                 var378 = Math.sqrt(var380);

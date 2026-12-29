@@ -8,13 +8,9 @@ class RingBuffer {
     public var indexEnd: Int;
     public var curIndex: Int;
 
-    public function new(size: Int) {
+    public function new(size: UInt) {
         this.size = size;
-        var var4: Array<Dynamic> = [];
-        if (size > 0) {
-            var4[size - 1] = null;
-        }
-        this.vector = var4;
+        this.vector = new haxe.ds.Vector<Dynamic>(size).toData();
         this.indexStart = 0;
         this.indexEnd = 0;
         this.curIndex = 0;

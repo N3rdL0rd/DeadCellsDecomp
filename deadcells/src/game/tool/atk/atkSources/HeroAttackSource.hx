@@ -154,31 +154,26 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
     public function computePerksBonusMul(atk: tool.atk.AttackData, target: Entity): Float {
         var var57: Float;
         var var58: Float;
-        var var65: Float;
-        var var78: Float;
         var isCloseRange: Bool;
         var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var var106: Float;
         var var130: Bool;
-        var var37: Int;
-        var dmgBonusMulPerks: Array<Float> = [1.0];
+        var dmgBonusMulPerks: Float = 1.0;
+        var self = this;
         var applyMutationDmgMult: ((String, Int) -> Void) = (this_, itemKind) -> {
-        var length2: Int = this.parent.affects[itemKind].length;
+        var length2: Int = self.parent.affects[itemKind].length;
         if (length2 > 0) {
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get(this_);
-            var scale: Float = cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * this.parent.getRelevantPerkTier(this_);
-            var var22: Array<Float> = dmgBonusMulPerks;
-            var22[0] = var22[0] + scale;
+            var scale: Float = cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * self.parent.getRelevantPerkTier(this_);
+            dmgBonusMulPerks += scale;
         }
         return;
     };
         var applyStackMutationDmgMult: ((String, Int) -> Void) = (this_, itemKind) -> {
-        var length2: Int = this.parent.affects[itemKind].length;
+        var length2: Int = self.parent.affects[itemKind].length;
         if (length2 > 0) {
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get(this_);
-            var scale: Float = (cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * this.parent.getRelevantPerkTier(this_)) * this.parent.countAffect(itemKind);
-            var var22: Array<Float> = dmgBonusMulPerks;
-            var22[0] = var22[0] + scale;
+            var scale: Float = (cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * self.parent.getRelevantPerkTier(this_)) * self.parent.countAffect(itemKind);
+            dmgBonusMulPerks += scale;
         }
         return;
     };
@@ -197,8 +192,9 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 if (target == null) {
                     var58 = 99999.0;
                 } else {
-                    var65 = parent2.cx + parent2.xr - (target.cx + target.xr);
-                    var78 = parent2.cy + parent2.yr - 0.020833333333333332 * parent2.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
+                    var var65: Float = parent2.cx + parent2.xr - (target.cx + target.xr);
+                    var footOffset: Float = 0.020833333333333332;
+                    var var78: Float = parent2.cy + parent2.yr - footOffset * parent2.hei - (target.cy + target.yr - footOffset * target.hei);
                     var58 = var65 * var65 + var78 * var78;
                 }
                 var57 = Math.sqrt(var58);
@@ -211,13 +207,8 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             inf = Data.item.byId.get("P_DmgNearRanged");
             var prct: Float = cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * this.parent.getRelevantPerkTier("P_DmgNearRanged");
             var commonPropsScaledValueCap: Float = cast(inf.commonProps.scaledValueCap, Float);
-            if (prct < commonPropsScaledValueCap) {
-                var106 = prct;
-            } else {
-                var106 = commonPropsScaledValueCap;
-            }
-            prct = var106;
-            dmgBonusMulPerks[0] = dmgBonusMulPerks[0] + prct;
+            prct = ((prct < commonPropsScaledValueCap ? prct : commonPropsScaledValueCap));
+            dmgBonusMulPerks += prct;
         }
         if (this.parent.inventory.hasItem("P_DemonicForce")) {
             var parent3: en.Hero = this.parent;
@@ -231,18 +222,10 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             var propsCount: Int = cast(inf.props.count, Int);
             var propsPrct: Float = cast(inf.props.prct, Float);
             var propsPrct2: Float = cast(inf.props.prct2, Float);
-            if (var140 < 0) {
-                var37 = 0;
-            } else {
-                if (propsCount < var140) {
-                    var37 = propsCount;
-                } else {
-                    var37 = var140;
-                }
-            }
-            dmgBonusMulPerks[0] = dmgBonusMulPerks[0] + (propsPrct + propsPrct2 * var37);
+            var var37: Int = (var140 < 0 ? 0 : (propsCount < var140 ? propsCount : var140));
+            dmgBonusMulPerks += propsPrct + propsPrct2 * var37;
         }
-        return dmgBonusMulPerks[0];
+        return dmgBonusMulPerks;
     }
 
     public function computeAspectsBonusMul(atk: tool.atk.AttackData, target: Entity): Float {
@@ -306,7 +289,6 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         super.postHitResultUpdate(atk, target);
         var targetIsMob: Bool = Std.is(target, en.Mob);
         var inf1: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var maxLife: Int;
         if (targetIsMob && atk.hasTag(25)) {
             if ((atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && atk.hasAffix("CounterAttack")) {
                 var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
@@ -315,100 +297,70 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             }
             if (this.parent.inventory.hasItem("P_DmgParry")) {
                 inf1 = Data.item.byId.get("P_DmgParry");
-                var propsPower: Dynamic;
-                propsPower = inf1.props.power;
+                var propsPower: Dynamic = inf1.props.power;
                 var var100: Float;
+                var rangeRng: libs.Rand = null;
+                var rangeDeterministic: Bool = false;
                 if (propsPower == null) {
                     var100 = 0.0;
                 } else {
-                    var typeof2: Type.ValueType;
-                    typeof2 = Type.typeof(propsPower);
+                    var typeof2: Type.ValueType = Type.typeof(propsPower);
                     switch (typeof2) {
                         case TInt, TFloat:
                             var100 = cast(propsPower, Float);
                         case TBool:
                             var100 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var32):
-                            if (var32 != hl.types.ArrayBase) {
-                                if (var32 != String) {
-                                    var100 = 0.0;
-                                } else {
-                                    var var46: String;
-                                    if (propsPower == null) {
-                                        var46 = null;
-                                    } else {
-                                        var46 = Std.string(propsPower);
-                                    }
-                                    var100 = cast(Std.parseInt("0x" + var46.substr(1, 999)), Int);
-                                }
-                            } else {
-                                var var35: Array<Float>;
-                                var35 = propsPower;
+                        case TClass(Array):
+                                var var35: Array<Float> = propsPower;
                                 if (var35.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var115: Float;
-                                        var115 = var35[0];
+                                    if (rangeDeterministic || Cdb.NO_RANDOM) {
+                                        var100 = var35[0];
+                                    } else {
+                                        var var115: Float = var35[0];
                                         var var39: Float;
                                         var var40: Float;
-                                        if (null == null) {
+                                        if (rangeRng == null) {
                                             var39 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var40 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var40;
-                                            var39 = 0.9 + ((Std.int(var40) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                            var39 = 0.9 + rangeRng.rand() * 0.20000000000000007;
                                         }
                                         var40 = var115 * var39;
                                         var var145: Float;
-                                        if (Type.typeof(var35[0]) == Type.ValueType.TInt) {
-                                            var145 = Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0)));
-                                        } else {
-                                            var145 = var40;
-                                        }
+                                        var145 = (Type.typeof(var35[0]) == Type.ValueType.TInt ? Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0))) : var40);
                                         var100 = var145;
-                                    } else {
-                                        var100 = var35[0];
                                     }
                                 } else {
-                                    if (false) {
+                                    if (rangeDeterministic) {
                                         var100 = (var35[0] + var35[1]) * 0.5;
                                     } else {
-                                        if (null == null) {
-                                            var var163: Float;
-                                            var163 = var35[0];
-                                            var100 = var163 + Math.random() * (var35[1] - var163);
+                                        if (rangeRng == null) {
+                                            var var163: Float = var35[0];
+                                            var rangeUpper: Float = var35[1];
+                                            var100 = var163 + Math.random() * (rangeUpper - var163);
                                         } else {
-                                            var var178: Float;
-                                            var178 = var35[0];
-                                            var var184: Float;
-                                            var184 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var184;
-                                            var100 = var178 + ((Std.int(var184) & 1073741823) : Int) % 10007 / 10007.0 * (var35[1] - var178);
+                                            var var178: Float = var35[0];
+                                            var100 = var178 + rangeRng.rand() * (var35[1] - var178);
                                         }
                                     }
                                 }
-                            }
+                        case TClass(String):
+                                    var100 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
+                        case TClass(_):
+                                    var100 = 0.0;
                         default:
                             var100 = 0.0;
                     }
                 }
-                var dmg: Float;
-                dmg = Const.scaleHeroValueToTier(var100, this.parent.getRelevantPerkTier(inf1.id));
+                var dmg: Float = Const.scaleHeroValueToTier(var100, this.parent.getRelevantPerkTier(inf1.id));
                 this.parent.setAffectS(108, cast(inf1.props.duration, Float), dmg, null);
-                var cd2: tool.Cooldown;
-                cd2 = this.parent.cd;
+                var cd2: tool.Cooldown = this.parent.cd;
                 cd2._setF(-1778384896, 1.0, false);
             }
             inf1 = Data.item.byId.get("P_HealOnParry");
-            var var303: Bool;
-            if (!atk.hasTag(18) && (atk.source == null || atk.carrier != null || atk.hasTag(14) || atk.hasTag(29)) || (cast target : en.Mob).isTrashMob() || !this.parent.inventory.hasItem("P_HealOnParry")) {
-                var303 = false;
-            } else {
-                var cd3: tool.Cooldown;
-                cd3 = this.parent.cd;
-                var var270: Int;
-                var270 = -1776287744 | (target.__uid & 2097151);
-                var var277: Float;
-                var277 = cast(inf1.props.duration, Float) * this.parent.cd.baseFps;
+            var var303: Bool = !(!atk.hasTag(18) && (atk.source == null || atk.carrier != null || atk.hasTag(14) || atk.hasTag(29)) || (cast target : en.Mob).isTrashMob() || !this.parent.inventory.hasItem("P_HealOnParry")) && !({
+                var cd3: tool.Cooldown = this.parent.cd;
+                var var270: Int = -1776287744 | (target.__uid & 2097151);
+                var var277: Float = cast(inf1.props.duration, Float) * this.parent.cd.baseFps;
                 var var280: Bool;
                 if (cd3.fastCheck.exists(var270)) {
                     var280 = true;
@@ -416,112 +368,78 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                     cd3._setF(var270, var277, false);
                     var280 = false;
                 }
-                var303 = !var280;
-            }
+                var280;
+            });
             if (var303) {
-                var propsPrct: Null<Float>;
-                propsPrct = inf1.props.prct;
+                var propsPrct: Null<Float> = inf1.props.prct;
                 var var310: Float;
+                var rangeRng2: libs.Rand = null;
+                var rangeDeterministic2: Bool = false;
                 if (propsPrct == null) {
                     var310 = 0.0;
                 } else {
-                    var typeof3: Type.ValueType;
-                    typeof3 = Type.typeof(propsPrct);
+                    var typeof3: Type.ValueType = Type.typeof(propsPrct);
                     switch (typeof3) {
                         case TInt, TFloat:
                             var310 = cast(propsPrct, Float);
                         case TBool:
                             var310 = (cast(propsPrct, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var317):
-                            if (var317 != hl.types.ArrayBase) {
-                                if (var317 != String) {
-                                    var310 = 0.0;
-                                } else {
-                                    var var437: String;
-                                    if (propsPrct == null) {
-                                        var437 = null;
-                                    } else {
-                                        var437 = Std.string(propsPrct);
-                                    }
-                                    var310 = cast(Std.parseInt("0x" + var437.substr(1, 999)), Int);
-                                }
-                            } else {
-                                var var321: Array<Float>;
-                                var321 = cast cast propsPrct;
+                        case TClass(Array):
+                                var var321: Array<Float> = cast cast propsPrct;
                                 if (var321.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var334: Float;
-                                        var334 = var321[0];
+                                    if (rangeDeterministic2 || Cdb.NO_RANDOM) {
+                                        var310 = var321[0];
+                                    } else {
+                                        var var334: Float = var321[0];
                                         var var343: Float;
-                                        if (null == null) {
+                                        if (rangeRng2 == null) {
                                             var343 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var var348: Float;
-                                            var348 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var348;
-                                            var343 = 0.9 + ((Std.int(var348) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                            var343 = 0.9 + rangeRng2.rand() * 0.20000000000000007;
                                         }
-                                        var var360: Float;
-                                        var360 = var334 * var343;
+                                        var var360: Float = var334 * var343;
                                         var var376: Float;
-                                        if (Type.typeof(var321[0]) == Type.ValueType.TInt) {
-                                            var376 = Std.int((var360 > 0.0 ? var360 + 0.5 : (var360 < 0.0 ? var360 - 0.5 : 0.0)));
-                                        } else {
-                                            var376 = var360;
-                                        }
+                                        var376 = (Type.typeof(var321[0]) == Type.ValueType.TInt ? Std.int((var360 > 0.0 ? var360 + 0.5 : (var360 < 0.0 ? var360 - 0.5 : 0.0))) : var360);
                                         var310 = var376;
-                                    } else {
-                                        var310 = var321[0];
                                     }
                                 } else {
-                                    if (false) {
+                                    if (rangeDeterministic2) {
                                         var310 = (var321[0] + var321[1]) * 0.5;
                                     } else {
-                                        if (null == null) {
-                                            var var394: Float;
-                                            var394 = var321[0];
-                                            var310 = var394 + Math.random() * (var321[1] - var394);
+                                        if (rangeRng2 == null) {
+                                            var var394: Float = var321[0];
+                                            var rangeUpper2: Float = var321[1];
+                                            var310 = var394 + Math.random() * (rangeUpper2 - var394);
                                         } else {
-                                            var var410: Float;
-                                            var410 = var321[0];
-                                            var var418: Float;
-                                            var418 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var418;
-                                            var310 = var410 + ((Std.int(var418) & 1073741823) : Int) % 10007 / 10007.0 * (var321[1] - var410);
+                                            var var410: Float = var321[0];
+                                            var310 = var410 + rangeRng2.rand() * (var321[1] - var410);
                                         }
                                     }
                                 }
-                            }
+                        case TClass(String):
+                                    var310 = cast(Std.parseInt("0x" + (propsPrct == null ? null : Std.string(propsPrct)).substr(1, 999)), Int);
+                        case TClass(_):
+                                    var310 = 0.0;
                         default:
                             var310 = 0.0;
                     }
                 }
-                var scaleValueToTier2: Float;
-                scaleValueToTier2 = Const.scaleValueToTier(var310, this.parent.getRelevantPerkTier(inf1.id), cast(inf1.commonProps.customScaling, Float));
-                var commonPropsScaledValueCap: Float;
-                commonPropsScaledValueCap = cast(inf1.commonProps.scaledValueCap, Float);
+                var scaleValueToTier2: Float = Const.scaleValueToTier(var310, this.parent.getRelevantPerkTier(inf1.id), cast(inf1.commonProps.customScaling, Float));
+                var commonPropsScaledValueCap: Float = cast(inf1.commonProps.scaledValueCap, Float);
                 var pct: Float;
-                if (scaleValueToTier2 < commonPropsScaledValueCap) {
-                    pct = scaleValueToTier2;
-                } else {
-                    pct = commonPropsScaledValueCap;
-                }
+                pct = (scaleValueToTier2 < commonPropsScaledValueCap ? scaleValueToTier2 : commonPropsScaledValueCap);
                 if (this.parent.inventory.hasItem("P_Health")) {
                     pct = 0.0;
                 }
-                var parent2: en.Hero;
-                parent2 = this.parent;
-                var var468: Float;
-                var468 = this.parent.maxLife * pct;
+                var parent2: en.Hero = this.parent;
+                var var468: Float = this.parent.maxLife * pct;
                 var var475: Int;
                 if (var468 > 0.0) {
-                    var var472: Int;
-                    var472 = Std.int(var468 + 0.5);
+                    var var472: Int = Std.int(var468 + 0.5);
                     var475 = (var472 < var468 ? var472 + 1 : var472);
                 } else {
                     if (var468 < 0.0) {
-                        var var479: Int;
-                        var479 = Std.int(var468 - 0.5);
+                        var var479: Int = Std.int(var468 - 0.5);
                         var475 = (var479 < var468 ? var479 + 1 : var479);
                     } else {
                         var475 = 0;
@@ -531,25 +449,12 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             }
             if (this.parent.inventory.hasItem("P_CDR_Parry")) {
                 inf1 = Data.item.byId.get("P_CDR_Parry");
-                var parent3: en.Hero;
-                parent3 = this.parent;
-                var relevantPerkTier: Int;
-                relevantPerkTier = this.parent.getRelevantPerkTier(inf1.id);
+                var parent3: en.Hero = this.parent;
+                var relevantPerkTier: Int = this.parent.getRelevantPerkTier(inf1.id);
                 var var506: Float;
-                if (inf1.commonProps.scaledValueCap == null) {
-                    var506 = 999.0;
-                } else {
-                    var506 = cast(inf1.commonProps.scaledValueCap, Float);
-                }
-                var var519: Float;
-                var519 = cast(inf1.commonProps.actcdr, Float) + (relevantPerkTier - 1) * cast(inf1.commonProps.actcdrIncPerTier, Float);
-                var var520: Float;
-                if (var519 < var506) {
-                    var520 = var519;
-                } else {
-                    var520 = var506;
-                }
-                parent3.reduceAllActiveCooldowns(var520);
+                var506 = (inf1.commonProps.scaledValueCap == null ? 999.0 : cast(inf1.commonProps.scaledValueCap, Float));
+                var var519: Float = cast(inf1.commonProps.actcdr, Float) + (relevantPerkTier - 1) * cast(inf1.commonProps.actcdrIncPerTier, Float);
+                parent3.reduceAllActiveCooldowns((var519 < var506 ? var519 : var506));
             }
             this.parent.onPerfectParry(atk);
         }
@@ -560,25 +465,14 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             var parent4: en.Hero = this.parent;
             var relevantPerkTier2: Int = this.parent.getRelevantPerkTier(inf1.id);
             var var582: Float;
-            if (inf1.commonProps.scaledValueCap == null) {
-                var582 = 999.0;
-            } else {
-                var582 = cast(inf1.commonProps.scaledValueCap, Float);
-            }
+            var582 = (inf1.commonProps.scaledValueCap == null ? 999.0 : cast(inf1.commonProps.scaledValueCap, Float));
             var var595: Float = cast(inf1.commonProps.actcdr, Float) + (relevantPerkTier2 - 1) * cast(inf1.commonProps.actcdrIncPerTier, Float);
-            var var596: Float;
-            if (var595 < var582) {
-                var596 = var595;
-            } else {
-                var596 = var582;
-            }
-            parent4.reduceAllActiveCooldowns(var596);
+            parent4.reduceAllActiveCooldowns((var595 < var582 ? var595 : var582));
         }
         if (!this.parent.inventory.hasItem("P_Health")) {
             var var617: Bool;
             if (atk.hasAffix("Leech") && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && targetIsMob) {
-                var parent5: en.Hero;
-                parent5 = this.parent;
+                var parent5: en.Hero = this.parent;
                 var617 = parent5.life > 0 && !parent5.destroyed;
             } else {
                 var617 = false;
@@ -586,33 +480,27 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             var a: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
             if (var617 && !this.parent.cd.fastCheck.exists(-1772093440) && atk.hitResult != HitResult.Block) {
                 a = Data.affix.byId.get("Leech");
-                var parent6: en.Hero;
-                parent6 = this.parent;
-                var var640: Float;
-                var640 = cast(a.props.prct, Float) * this.parent.maxLife;
+                var parent6: en.Hero = this.parent;
+                var var640: Float = cast(a.props.prct, Float) * this.parent.maxLife;
                 var var648: Int;
                 if (var640 > 0.0) {
-                    var var644: Int;
-                    var644 = Std.int(var640 + 0.5);
+                    var var644: Int = Std.int(var640 + 0.5);
                     var648 = (var644 < var640 ? var644 + 1 : var644);
                 } else {
                     if (var640 < 0.0) {
-                        var var652: Int;
-                        var652 = Std.int(var640 - 0.5);
+                        var var652: Int = Std.int(var640 - 0.5);
                         var648 = (var652 < var640 ? var652 + 1 : var652);
                     } else {
                         var648 = 0;
                     }
                 }
                 parent6.heal(var648);
-                var cd5: tool.Cooldown;
-                cd5 = this.parent.cd;
+                var cd5: tool.Cooldown = this.parent.cd;
                 cd5._setF(-1772093440, cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
             }
             var var714: Bool;
             if (this.parent.affects[78].length > 0 && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && targetIsMob) {
-                var parent7: en.Hero;
-                parent7 = this.parent;
+                var parent7: en.Hero = this.parent;
                 var714 = parent7.life > 0 && !parent7.destroyed;
             } else {
                 var714 = false;
@@ -622,10 +510,8 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 itemStat = Data.item.byId.get("LeechBuff");
                 a = Data.affix.byId.get("Leech");
                 if (atk.sourceWeapon != null && atk.sourceWeapon.item != null && atk.sourceWeapon.item.hasTag("HeavyWeapon")) {
-                    var parent8: en.Hero;
-                    parent8 = this.parent;
-                    var var747: Float;
-                    var747 = cast(itemStat.props.prct3, Float) * this.parent.maxLife;
+                    var parent8: en.Hero = this.parent;
+                    var var747: Float = cast(itemStat.props.prct3, Float) * this.parent.maxLife;
                     var var755: Int;
                     if (var747 > 0.0) {
                         var var751: Int;
@@ -686,7 +572,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                     var865 = Std.int(var861);
                     var864 = (var861 == var865 ? var865 : var865 - 1);
                 }
-                maxLife = var864 - 1;
+                var maxLife: Int = var864 - 1;
                 var var877: Float;
                 var877 = cast(a.props.prct, Float) * this.parent.maxLife;
                 var var883: Int;
@@ -708,11 +594,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 var var897: Int;
                 var897 = (var895 > 0 ? var895 : 0);
                 var heal1001: Int;
-                if (var883 < var897) {
-                    heal1001 = var883;
-                } else {
-                    heal1001 = var897;
-                }
+                heal1001 = (var883 < var897 ? var883 : var897);
                 this.parent.heal(heal1001);
                 var cd7: tool.Cooldown;
                 cd7 = this.parent.cd;
@@ -737,10 +619,11 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 if (target == null) {
                     var1005 = 99999.0;
                 } else {
+                    var k: Float = 0.020833333333333332;
                     var var1015: Float;
                     var1015 = parent11.cx + parent11.xr - (target.cx + target.xr);
                     var var1029: Float;
-                    var1029 = parent11.cy + parent11.yr - 0.020833333333333332 * parent11.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
+                    var1029 = parent11.cy + parent11.yr - k * parent11.hei - (target.cy + target.yr - k * target.hei);
                     var1005 = var1015 * var1015 + var1029 * var1029;
                 }
                 var1003 = Math.sqrt(var1005);
@@ -750,33 +633,15 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             isCloseRange = true;
         }
         var targetIsLocked: Bool;
-        if (target.affects[15].length <= 0) {
-            if (target.affects[8].length <= 0) {
-                targetIsLocked = target.affects[23].length > 0 || target.affects[133].length > 0;
-            } else {
-                targetIsLocked = true;
-            }
-        } else {
-            targetIsLocked = true;
-        }
+        targetIsLocked = !(target.affects[15].length <= 0) || !(target.affects[8].length <= 0) || target.affects[23].length > 0 || target.affects[133].length > 0;
         if (this.parent.inventory.hasItem("P_CDR_locked") && !this.parent.cd.fastCheck.exists(-1767899136) && targetIsMob && targetIsLocked && isCloseRange && atk.hasTag(17) && !atk.hasTag(13)) {
             inf1 = Data.item.byId.get("P_CDR_locked");
             var parent12: en.Hero = this.parent;
             var relevantPerkTier3: Int = this.parent.getRelevantPerkTier(inf1.id);
             var var1098: Float;
-            if (inf1.commonProps.scaledValueCap == null) {
-                var1098 = 999.0;
-            } else {
-                var1098 = cast(inf1.commonProps.scaledValueCap, Float);
-            }
+            var1098 = (inf1.commonProps.scaledValueCap == null ? 999.0 : cast(inf1.commonProps.scaledValueCap, Float));
             var var1111: Float = cast(inf1.commonProps.actcdr, Float) + (relevantPerkTier3 - 1) * cast(inf1.commonProps.actcdrIncPerTier, Float);
-            var var1112: Float;
-            if (var1111 < var1098) {
-                var1112 = var1111;
-            } else {
-                var1112 = var1098;
-            }
-            parent12.reduceAllActiveCooldowns(var1112);
+            parent12.reduceAllActiveCooldowns((var1111 < var1098 ? var1111 : var1098));
             var cd9: tool.Cooldown = this.parent.cd;
             cd9._setF(-1767899136, cast(inf1.props.cooldown, Float) * this.parent.cd.baseFps, false);
         }
@@ -784,13 +649,9 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             var heroProps: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = this.parent.get_infos().props;
             var heal: Float = atk.finalDmg * heroProps.rallyPerHit;
             var var1162: Float = this.parent.maxLife * heroProps.rallyPerHitCap;
-            var var3910: Float = (var1162 < heal ? var1162 : heal);
-            var var3911: Float;
+            var var3911: Float = (var1162 < heal ? var1162 : heal);
             if (this.parent.affects[28].length > 0) {
-                heal = var3910 * (1.0 - heroProps.globalShieldRallyMalus);
-                var3911 = heal;
-            } else {
-                var3911 = var3910;
+                var3911 *= 1.0 - heroProps.globalShieldRallyMalus;
             }
             var var1178: Int;
             if (var3911 >= 0.0) {

@@ -327,7 +327,7 @@ class Mage360 extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var shootAng: Array<Null<Float>> = [0.0];
+        var shootAng: Null<Float> = 0.0;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(cast 11);
@@ -370,15 +370,8 @@ class Mage360 extends en.Mob {
         return;
     };
         atk.dynOnCharging = (this_) -> {
-        var var5: Int;
         var aTarget2: Entity = this.aTarget;
-        if (aTarget2 == null) {
-            var5 = this.dir;
-        } else {
-            var var17: Float = this.cx + this.xr;
-            var5 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var17 * 24.0 ? -1 : 1);
-        }
-        if (var5 != this.dir) {
+        if ((aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) != this.dir) {
             atk.interrupt();
         } else {
             this._level.fx.chargeMage360(this, this_, 7819992, 13186677);
@@ -386,22 +379,12 @@ class Mage360 extends en.Mob {
         return;
     };
         atk.dynOnAnnounce = () -> {
-        var var57: Int;
-        var ang: Null<Float>;
         var var26: Float;
         var var109: Float;
-        var var118: Float;
-        var var134: Float;
         var aTarget2: Entity = this.aTarget;
         var var4: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
         var aTarget3: Entity = this.aTarget;
-        if (aTarget3 == null) {
-            var57 = this.dir;
-        } else {
-            var var62: Float = this.cx + this.xr;
-            var57 = ((aTarget3.cx + aTarget3.xr) * 24.0 < var62 * 24.0 ? -1 : 1);
-        }
-        var var70: Float = (var57 == 1 ? 0.0 : 3.14);
+        var var70: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == 1 ? 0.0 : 3.14);
         var var71: Float = var4;
         while (var71 < -3.141592653589793) {
             var71 += 6.283185307179586;
@@ -423,18 +406,12 @@ class Mage360 extends en.Mob {
         while (var84 > 3.141592653589793) {
             var84 -= 6.283185307179586;
         }
-        if ((var84 < 0.0 ? -var84 : var84) < this.distAngMax) {
-            ang = var4;
-        } else {
-            ang = null;
-        }
-        var var18: Array<Null<Float>> = shootAng;
-        var var19: Null<Float> = (ang != null ? ang : shootAng[0]);
-        var18[0] = var19;
+        var ang: Null<Float> = ((var84 < 0.0 ? -var84 : var84) < this.distAngMax ? var4 : null);
+        shootAng = ((ang != null ? ang : shootAng) : Null<Float>);
         var fx2: Fx = this._level.fx;
         var shootX: Float = this.get_shootX();
         var shootY: Float = this.get_shootY();
-        var var105: Null<Float> = shootAng[0];
+        var var105: Null<Float> = shootAng;
         var aTarget4: Entity = this.aTarget;
         if (aTarget4 == null) {
             var26 = 99999.0;
@@ -442,8 +419,8 @@ class Mage360 extends en.Mob {
             if (aTarget4 == null) {
                 var109 = 99999.0;
             } else {
-                var118 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                var134 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
+                var var118: Float = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                var var134: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
                 var109 = var118 * var118 + var134 * var134;
             }
             var26 = Math.sqrt(var109);
@@ -451,20 +428,48 @@ class Mage360 extends en.Mob {
         fx2.linePreview(shootX, shootY, cast(var105, Float), 24.0 * (var26 < 10.0 ? var26 : 10.0), 0.6, 7819992, null);
         return;
     };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28230(__ClosureCtx_13405.Ctx(shootAng, inf, atk, this), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+            atk.playReleaseSfx(null, null);
+            var magicBall: en.bu.MagicBall = new en.bu.MagicBall(this, tool.atk.AttackUtils.createFromMob(this, inf.power, null), cast(shootAng, Float), cast(inf.props.speed, Float), 7819992);
+            magicBall.init();
+            this._level.fx.playAnimOld("shot", (magicBall.cx + magicBall.xr) * 24.0, (magicBall.cy + magicBall.yr) * 24.0 - magicBall.hei * 0.5, this.dir, null, null, null);
+            magicBall.maxDist = (cast 11) * 1.5 * 24.0;
+            magicBall.tail = en.BulletTail.Line(7819992, 1.0, null);
+            var spr2: HSprite = magicBall.spr;
+            spr2.posChanged = true;
+            spr2.scaleX = 1.0;
+            spr2.posChanged = true;
+            spr2.scaleY = 1.0;
+            magicBall.ignoreWalls = true;
+            this._level.fx.shoot(this.get_shootX(), this.get_shootY(), cast(shootAng, Float), 7819992);
+            var leftHandOrb2: HSpriteBE = this.leftHandOrb;
+            if (leftHandOrb2._animManager == null) {
+                leftHandOrb2._animManager = new AnimManager(leftHandOrb2);
+                if (leftHandOrb2.batch != null) {
+                    leftHandOrb2.batch.hasUpdate = true;
+                }
+                if (leftHandOrb2.onAnimManAlloc != null) {
+                    leftHandOrb2.onAnimManAlloc(leftHandOrb2._animManager);
+                }
+            }
+            leftHandOrb2._animManager.play("fxMagicOrb", null, null).loop(null);
+            var rightHandOrb2: HSpriteBE = this.rightHandOrb;
+            if (rightHandOrb2._animManager == null) {
+                rightHandOrb2._animManager = new AnimManager(rightHandOrb2);
+                if (rightHandOrb2.batch != null) {
+                    rightHandOrb2.batch.hasUpdate = true;
+                }
+                if (rightHandOrb2.onAnimManAlloc != null) {
+                    rightHandOrb2.onAnimManAlloc(rightHandOrb2._animManager);
+                }
+            }
+            rightHandOrb2._animManager.play("fxMagicOrb", null, null).loop(null);
+        };
         atk.canUseOn = (this_) -> {
-        var var44: Int;
-        var var17: Null<Float>;
         var aTarget2: Entity = this.aTarget;
         var var5: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
         var aTarget3: Entity = this.aTarget;
-        if (aTarget3 == null) {
-            var44 = this.dir;
-        } else {
-            var var49: Float = this.cx + this.xr;
-            var44 = ((aTarget3.cx + aTarget3.xr) * 24.0 < var49 * 24.0 ? -1 : 1);
-        }
-        var var57: Float = (var44 == 1 ? 0.0 : 3.14);
+        var var57: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) == 1 ? 0.0 : 3.14);
         var var58: Float = var5;
         while (var58 < -3.141592653589793) {
             var58 += 6.283185307179586;
@@ -486,22 +491,13 @@ class Mage360 extends en.Mob {
         while (var71 > 3.141592653589793) {
             var71 -= 6.283185307179586;
         }
-        var var16: Array<Null<Float>> = shootAng;
-        if ((var71 < 0.0 ? -var71 : var71) < this.distAngMax) {
-            var17 = var5;
-        } else {
-            var17 = null;
-        }
-        var16[0] = var17;
-        return shootAng[0] != null;
+        shootAng = (((var71 < 0.0 ? -var71 : var71) < this.distAngMax ? var5 : null) : Null<Float>);
+        return shootAng != null;
     };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("dodge");
         this.dodge = new OldSkill(inf1.id, this, (this_) -> {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
-        var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
-        var dodgeData: Int = cast(this.dodge.data, Int);
-        var propsDistance: Float = cast(inf1.props.distance, Float);
-        mvWalk.hJump(dodgeData * propsDistance, 0.5, 2.0, false);
+        this.get_mvWalk().hJump(cast(this.dodge.data, Int) * cast(inf1.props.distance, Float), 0.5, 2.0, false);
         return;
     });
         this.dodge.setTimers(inf1.charge, inf1.coolDown, null);

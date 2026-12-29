@@ -70,7 +70,7 @@ class DeathArenaWall extends en.inter.ForceField {
 
     public function show(): Void {
         var gameHero: en.Hero = this._level.game.hero;
-        var dirToHero: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var dirToHero: Int = (gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1));
         var posX: Int = (dirToHero == 1 ? this.cx * 24 : (this.cx + 1) * 24);
         var curY: Float = (this.cy + 0.5) * 24.0;
         var endY: Float = curY - this.cHei * 24;
@@ -84,27 +84,27 @@ class DeathArenaWall extends en.inter.ForceField {
     };
         while (endY < curY) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            if (0 < 0 || !assetsGameElements.groups.exists("WallCorps") || (assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length <= 0) {
+            var rtSpriteParent25: h2d.Object<Dynamic> = null;
+            var spriteFrame: Int = 0;
+            if (spriteFrame < 0 || !assetsGameElements.groups.exists("WallCorps") || (assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length <= spriteFrame) {
                 throw "Unknown group " + "WallCorps";
             }
-            var var28: ((Int) -> Int) = (rndFunc == null ? Std.random : rndFunc);
-            var var11: Int = (assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length;
-            var11 = var28(var11);
-            var var29: Null<Int> = var11;
+            var var29: Null<Int> = (rndFunc == null ? Std.random : rndFunc)((assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length);
+            var rtSpriteSmooth25: Null<Bool> = null;
             if (var29 == null) {
                 var29 = 0;
             }
             var spr: HSprite = new HSprite(assetsGameElements, "WallCorps", var29, null);
-            if (null != null) {
-                null.addChild(spr);
+            if (rtSpriteParent25 != null) {
+                rtSpriteParent25.addChild(spr);
             }
             var sprPivot: SpritePivot = spr.pivot;
             sprPivot.centerFactorX = 0.0;
             sprPivot.centerFactorY = 0.0;
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
-            if (null != null) {
-                spr.smooth = null;
+            if (rtSpriteSmooth25 != null) {
+                spr.smooth = rtSpriteSmooth25;
             }
             lastFrame = spr.frame;
             var sprPivot2: SpritePivot = spr.pivot;
@@ -128,11 +128,13 @@ class DeathArenaWall extends en.inter.ForceField {
                 var realWid2: Float = sprFrameData.realWid;
                 var realHei2: Float = sprFrameData.realHei;
                 var44 = new h2d.col.IPoint();
-                if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
+                var owner2836 = spr.pivot;
+                if (!owner2836.isUndefined && !owner2836.usingFactor) {
                     var44.x = -Std.int(spr.pivot.coordX + realX2);
                     var44.y = -Std.int(spr.pivot.coordY + realY2);
                 } else {
-                    if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
+                    var owner3324 = spr.pivot;
+                    if (!owner3324.isUndefined && owner3324.usingFactor) {
                         var44.x = -Std.int(realWid2 * spr.pivot.centerFactorX + realX2);
                         var44.y = -Std.int(realHei2 * spr.pivot.centerFactorY + realY2);
                     }
@@ -141,11 +143,13 @@ class DeathArenaWall extends en.inter.ForceField {
                 var rawTileWidth: Float = spr.rawTile.width;
                 var rawTileHeight: Float = spr.rawTile.height;
                 var44 = new h2d.col.IPoint();
-                if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
-                    var44.x = -Std.int(spr.pivot.coordX);
+                var owner3902 = spr.pivot;
+                if (!owner3902.isUndefined && !owner3902.usingFactor) {
+                        var44.x = -Std.int(spr.pivot.coordX);
                     var44.y = -Std.int(spr.pivot.coordY);
                 } else {
-                    if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
+                    var owner4209 = spr.pivot;
+                    if (!owner4209.isUndefined && owner4209.usingFactor) {
                         var44.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
                         var44.y = -Std.int(rawTileHeight * spr.pivot.centerFactorY);
                     }
@@ -166,27 +170,31 @@ class DeathArenaWall extends en.inter.ForceField {
                 var realWid3: Float = sprFrameData2.realWid;
                 var realHei3: Float = sprFrameData2.realHei;
                 var215 = new h2d.col.IPoint();
-                if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
+                var owner5477 = spr.pivot;
+                if (!owner5477.isUndefined && !owner5477.usingFactor) {
                     var215.x = -Std.int(spr.pivot.coordX + realX3);
                     var215.y = -Std.int(spr.pivot.coordY + realY3);
                 } else {
-                    if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
+                    { var pv2 = spr.pivot;
+                if (!pv2.isUndefined && pv2.usingFactor) {
                         var215.x = -Std.int(realWid3 * spr.pivot.centerFactorX + realX3);
                         var215.y = -Std.int(realHei3 * spr.pivot.centerFactorY + realY3);
-                    }
+                    } }
                 }
             } else {
                 var rawTileWidth2: Float = spr.rawTile.width;
                 var rawTileHeight2: Float = spr.rawTile.height;
                 var215 = new h2d.col.IPoint();
-                if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
+                var pv1 = spr.pivot;
+                if (!pv1.isUndefined && !pv1.usingFactor) {
                     var215.x = -Std.int(spr.pivot.coordX);
                     var215.y = -Std.int(spr.pivot.coordY);
                 } else {
-                    if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
+                    { var pv3 = spr.pivot;
+                if (!pv3.isUndefined && pv3.usingFactor) {
                         var215.x = -Std.int(rawTileWidth2 * spr.pivot.centerFactorX);
                         var215.y = -Std.int(rawTileHeight2 * spr.pivot.centerFactorY);
-                    }
+                    } }
                 }
             }
             spr.rawTile.dx = var215.x;
@@ -194,17 +202,19 @@ class DeathArenaWall extends en.inter.ForceField {
             curY -= spr.rawTile.width;
             this.wallSprites.push(spr);
         }
+        var rtSpriteSmooth126: Null<Bool> = null;
+        var rtSpriteParent126: h2d.Object<Dynamic> = null;
         var spr1: HSprite = new HSprite(Assets.gameElements, "WallHands", 0, null);
-        if (null != null) {
-            null.addChild(spr1);
+        if (rtSpriteParent126 != null) {
+            rtSpriteParent126.addChild(spr1);
         }
         var spr1Pivot: SpritePivot = spr1.pivot;
         spr1Pivot.centerFactorX = 0.0;
         spr1Pivot.centerFactorY = 0.0;
         spr1Pivot.usingFactor = true;
         spr1Pivot.isUndefined = false;
-        if (null != null) {
-            spr1.smooth = null;
+        if (rtSpriteSmooth126 != null) {
+            spr1.smooth = rtSpriteSmooth126;
         }
         var spr1Pivot2: SpritePivot = spr1.pivot;
         spr1Pivot2.centerFactorX = 0.0;
@@ -237,7 +247,10 @@ class DeathArenaWall extends en.inter.ForceField {
             
 
             var _tween: Tween;
-            _tween = tw2.create_(function(): Dynamic { return spr1.y; }, (__anon_30232).bind(spr1, _), null, destY, TType.TLinear, 800.0);
+            _tween = tw2.create_(function(): Dynamic { return spr1.y; }, function(_setV: Dynamic): Void {
+                spr1.posChanged = true;
+                spr1.y = cast(_setV, Float);
+            }, null, destY, TType.TLinear, 800.0);
             pixelOffset += 4;
             super.setGlowColor(2442752, null, null, spr1);
         }

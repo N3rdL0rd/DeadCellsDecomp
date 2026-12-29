@@ -27,7 +27,7 @@ class BaseBow extends tool.Cooldown.Weapon {
         for (s in this.skills) {
             s.dynOnChargeStart = function() {
         if (!this.disableSounds) {
-            this.playChargeSfx(null, null, false, null, null);
+            this.playChargeSfx(null, null, (null : Null<Float>), null);
         }
         this.bowChargeF = 0.0;
         this.fullChargeAnnounce = 0;
@@ -49,24 +49,14 @@ class BaseBow extends tool.Cooldown.Weapon {
     };
             s.dynOnCharging = (this_) -> {
         var var16: String;
-        var play2: AnimManager;
-        var play3: AnimManager;
-        var animSpeed: Float;
-        var var156: tool.InventItem;
-        var var178: Bool;
-        var var41: tool.InventItemKind;
-        var var45: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var var179: tool.InventItemKind;
         var var48: Bool;
         var var201: Bool;
         var dynamicCharge2: Int = this.get_curSkillInf().dynamicCharge;
         var var55: Float = (dynamicCharge2 == 3 ? this.getBowElapsedChargeS() / cast(this.get_curSkillInf().props.fullCharge, Float) : this_);
         this.onBowCharging(var55);
         if (this.item.hasTag("IsCrossbow")) {
-            var sprGroupName: String = this.owner.spr.groupName;
-            var16 = this.getAnimId();
-            if (sprGroupName != var16) {
-                play2 = this.owner.spr.get_anim().play(this.getAnimId(), null, null);
+            if (this.owner.spr.groupName != this.getAnimId()) {
+                var play2: AnimManager = this.owner.spr.get_anim().play(this.getAnimId(), null, null);
                 if (!play2.destroyed && play2.stack.length > 0) {
                     play2.stack[play2.stack.length - 1].speed = 0.0;
                 }
@@ -74,11 +64,9 @@ class BaseBow extends tool.Cooldown.Weapon {
             }
         } else {
             var ar: Float = this.owner.spr.get_anim().getPlayRatio();
-            var sprGroupName2: String = this.owner.spr.groupName;
-            var16 = this.getAnimId();
-            if (sprGroupName2 != var16) {
-                play3 = this.owner.spr.get_anim().play(this.getAnimId(), null, null);
-                animSpeed = cast(this.getAnimSpeed(), Float);
+            if (this.owner.spr.groupName != this.getAnimId()) {
+                var play3: AnimManager = this.owner.spr.get_anim().play(this.getAnimId(), null, null);
+                var animSpeed: Float = cast(this.getAnimSpeed(), Float);
                 if (!play3.destroyed && play3.stack.length > 0) {
                     play3.stack[play3.stack.length - 1].speed = animSpeed;
                 }
@@ -86,17 +74,12 @@ class BaseBow extends tool.Cooldown.Weapon {
                 this.owner.spr.get_anim().setPlayRatio(ar);
             }
         }
-        var dynamicCharge3: Int = inf.dynamicCharge;
-        if (dynamicCharge3 != 1) {
-            var dynamicCharge4: Int = inf.dynamicCharge;
-            if (dynamicCharge4 == 2) {
-                if (this_ >= 1.0 && !this.owner.cd._hasSetF(1277165568, this.autoFireTickS * this.owner.cd.baseFps, false)) {
-                    var156 = this.item;
-                    if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                        var178 = false;
-                    } else {
-                        var41 = var156.kind;
-                        switch (var41) {
+        if (inf.dynamicCharge == 1 || inf.dynamicCharge == 2) {
+            if (this_ >= 1.0 && !this.owner.cd._hasSetF(1277165568, this.autoFireTickS * this.owner.cd.baseFps, false)) {
+                    var var156: tool.InventItem = this.item;
+                    var var178: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) && ({
+                    var var41: tool.InventItemKind = var156.kind;
+                    switch (var41) {
                             case Weapon(enumParam206):
                                 var16 = enumParam206;
                             case Active(enumParam207):
@@ -124,12 +107,12 @@ class BaseBow extends tool.Cooldown.Weapon {
                             case BossRushStatueUnlock(enumParam217):
                                 var16 = enumParam217;
                         }
-                        var178 = var16 != null;
-                    }
+                    var16 != null;
+                });
                     if (var178) {
                         if (var156._itemData == null) {
-                            var45 = Data.item;
-                            var179 = var156.kind;
+                            var var45: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var var179: tool.InventItemKind = var156.kind;
                             switch (var179) {
                                 case Weapon(enumParam218):
                                     var16 = enumParam218;
@@ -171,89 +154,6 @@ class BaseBow extends tool.Cooldown.Weapon {
                 if (var201) {
                     this.dynamicChargeExecute();
                 }
-            }
-        } else {
-            if (this_ >= 1.0 && !this.owner.cd._hasSetF(1277165568, this.autoFireTickS * this.owner.cd.baseFps, false)) {
-                var156 = this.item;
-                if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-                    var178 = false;
-                } else {
-                    var41 = var156.kind;
-                    switch (var41) {
-                        case Weapon(enumParam230):
-                            var16 = enumParam230;
-                        case Active(enumParam231):
-                            var16 = enumParam231;
-                        case Talisman(enumParam232):
-                            var16 = enumParam232;
-                        case BagItem(enumParam233):
-                            var16 = enumParam233;
-                        case __D_Passive:
-                            var16 = null;
-                        case Consumable(enumParam234):
-                            var16 = enumParam234;
-                        case PreciousLoot(enumParam235):
-                            var16 = enumParam235;
-                        case Meta(enumParam236):
-                            var16 = enumParam236;
-                        case Perk(enumParam237):
-                            var16 = enumParam237;
-                        case Skin(enumParam238):
-                            var16 = enumParam238;
-                        case Head(enumParam239):
-                            var16 = enumParam239;
-                        case Aspect(enumParam240):
-                            var16 = enumParam240;
-                        case BossRushStatueUnlock(enumParam241):
-                            var16 = enumParam241;
-                    }
-                    var178 = var16 != null;
-                }
-                if (var178) {
-                    if (var156._itemData == null) {
-                        var45 = Data.item;
-                        var179 = var156.kind;
-                        switch (var179) {
-                            case Weapon(enumParam242):
-                                var16 = enumParam242;
-                            case Active(enumParam243):
-                                var16 = enumParam243;
-                            case Talisman(enumParam244):
-                                var16 = enumParam244;
-                            case BagItem(enumParam245):
-                                var16 = enumParam245;
-                            case __D_Passive:
-                                var16 = null;
-                            case Consumable(enumParam246):
-                                var16 = enumParam246;
-                            case PreciousLoot(enumParam247):
-                                var16 = enumParam247;
-                            case Meta(enumParam248):
-                                var16 = enumParam248;
-                            case Perk(enumParam249):
-                                var16 = enumParam249;
-                            case Skin(enumParam250):
-                                var16 = enumParam250;
-                            case Head(enumParam251):
-                                var16 = enumParam251;
-                            case Aspect(enumParam252):
-                                var16 = enumParam252;
-                            case BossRushStatueUnlock(enumParam253):
-                                var16 = enumParam253;
-                        }
-                        var156._itemData = var45.byId.get(var16);
-                    }
-                    var48 = var156._itemData.commonProps.ammo != null;
-                } else {
-                    var48 = false;
-                }
-                var201 = !var48 || this.item.ammo > 0;
-            } else {
-                var201 = false;
-            }
-            if (var201) {
-                this.dynamicChargeExecute();
-            }
         }
         return;
     };

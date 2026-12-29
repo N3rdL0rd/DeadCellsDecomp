@@ -1667,9 +1667,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var156 && this.aTarget != null && !super.moveBlocked() && !this._level.game.hasCinematic()) {
                     var teleportDist: en.mob.boss.TeleportDistance = en.mob.boss.TeleportDistance.FarFromTarget;
                     var avoidDirToBorder: Bool = true;
-                    var nextAnticipatedAttack2: en.mob.boss.DookuAction = this.nextAnticipatedAttack;
-                    if (nextAnticipatedAttack2 != null) {
-                        switch (nextAnticipatedAttack2) {
+                    if (this.nextAnticipatedAttack != null) {
+                        switch (this.nextAnticipatedAttack) {
                             case BatVolley:
                                 if (this.roomMiddle != null) {
                                     this.shadowStepTo(this.roomMiddle.cx, this.roomMiddle.cy);

@@ -27,8 +27,6 @@ class StartCollectorFightAlt extends GameCinematic {
     public var boss: en.mob.boss.Collector;
 
     public function new(hero: en.Hero) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         super();
         this.hero = hero;
         this.boss = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 24919) : Array<en.mob.boss.Collector>)[0];
@@ -37,16 +35,16 @@ class StartCollectorFightAlt extends GameCinematic {
         var cells: Array<UpgradeCell> = ([] : Array<UpgradeCell>);
         var i: Int = 0;
         var c: UpgradeCell;
-        while (i < 100) {
-            i++;
+        for (_ in 0...100) {
             c = new UpgradeCell(pr.Game.ME, true, cast 0, null);
             var var71: pr.Game = pr.Game.ME;
-            var curLevel2: pr.Level = var71.curLevel;
             var71.curLevel.scroller.addChildAt(c, Const.DP_ROOM_MAIN);
             cells.push(c);
             var var73: Null<Int> = 0;
             var var75: Null<Float> = 0.5;
             var var25: Null<Float> = 0.5;
+            var smooth_blueGlow: Null<Bool> = null;
+            var parent_blueGlow: h2d.Object<Dynamic> = null;
             if (var25 == null) {
                 var25 = 0.0;
             }
@@ -57,16 +55,16 @@ class StartCollectorFightAlt extends GameCinematic {
                 var73 = 0;
             }
             var blueGlow: HSprite = new HSprite(Assets.fx, "fxGlowBlue", var73);
-            if (__dcNp != null) {
-                __dcNp.addChild(blueGlow);
+            if (parent_blueGlow != null) {
+                parent_blueGlow.addChild(blueGlow);
             }
             var blueGlowPivot: SpritePivot = blueGlow.pivot;
             blueGlowPivot.centerFactorX = cast(var75, Float);
             blueGlowPivot.centerFactorY = cast(var25, Float);
             blueGlowPivot.usingFactor = true;
             blueGlowPivot.isUndefined = false;
-            if (__dcNs != null) {
-                blueGlow.smooth = __dcNs;
+            if (smooth_blueGlow != null) {
+                blueGlow.smooth = smooth_blueGlow;
             }
             blueGlow.alpha = 0.5;
             blueGlow.blendMode = h2d.BlendMode.Add;
@@ -86,16 +84,14 @@ class StartCollectorFightAlt extends GameCinematic {
             if (boss2._infos == null) {
                 boss2._infos = Data.mob.byId.get(boss2.type);
             }
-            var name: String = langT.get(boss2._infos.name, null);
-            var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
+            var nameBossTxt: Text = Assets.makeMedievalText(langT.get(boss2._infos.name, null), true, null, null);
             pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var var119: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var128: Int = Std.int(var119 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+            var var128: Float = Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var128;
-            var var134: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var moved2827: Int = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
             nameBossTxt.posChanged = true;
-            nameBossTxt.y = var134 * 0.18;
+            nameBossTxt.y = moved2827 * 0.18;
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             if (!pr.Game.ME.isTraining()) {
@@ -153,7 +149,7 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 75, null);
     
         }, 0, null);
-                this.cm.__add(function() {
+                this.cm.__add(function(): Void {
         var langT: CdInst;
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
@@ -189,9 +185,9 @@ class StartCollectorFightAlt extends GameCinematic {
         }
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_collector_absorb.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> this.cd.fastCheck.exists(507510784), true, 0.25, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/cine/rtc_collector_absorb.wav", hxd.res.Sound), null, null, null).holdWhile(() -> this.cd.fastCheck.exists(507510784), true, 0.25, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
@@ -200,72 +196,43 @@ class StartCollectorFightAlt extends GameCinematic {
                 for (c in cells) {
                     this.cm.__add(function(): Void {
 
-        var var13: Float = hero.cx + hero.xr;
-        var radius2: Float = hero.radius;
-        var var37: Float = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + Math.random() * radius2 * (Std.random(2) * 2 - 1);
+        var moved7056: Float = (hero.cx + hero.xr) * 24.0;
+        var heroRadius: Float = hero.radius;
+        var moved7127: Float = ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + Math.random() * heroRadius * (Std.random(2) * 2 - 1));
         c.posChanged = true;
-        c.x = var13 * 24.0;
+        c.x = moved7056;
         c.posChanged = true;
-        c.y = var37;
+        c.y = moved7127;
     
         }, 0, null);
                     this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
-        var tw5: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> c.cellScale;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (c_cap) -> c.cellScale = cast(c_cap, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw5, var5, var7, null, 1.0, 200.0);
-        _tween.end(function() {
-        var var22: (Void -> Float);
-        var var24: ((Float) -> Void);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return c.cellScale; }, function(c_cap: Dynamic): Void { c.cellScale = cast(c_cap, Float); }, null, 1.0, null, 200.0);
+        _tween.end(function(): Void {
         
         
-        var var89: (Void -> Float);
-        var var91: ((Float) -> Void);
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/cine/upgrade_invest.wav", hxd.res.Sound) : hxd.res.Sound), c.x, c.y, null, null, null);
+        var rtMotion179Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion179Loader = hxd.Res.get_loader();
+        rtMotion179Target.playEventAt(rtMotion179Loader.loadCache("sfx/cine/upgrade_invest.wav", hxd.res.Sound), c.x, c.y, null, null, null);
         var boss2: en.mob.boss.Collector = this.boss;
-        var tw2: Tweenie = this.tw;
-        var var21: (Void -> Dynamic) = () -> c.x;
-        if (var21 == null) {
-            var22 = null;
-        } else {
-            var22 = () -> cast(var21(), Float);
-        }
-        var var23: ((Dynamic) -> Void) = function(c_cap: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return c.x; }, function(c_cap: Dynamic): Void {
         c.posChanged = true;
         c.x = cast(c_cap, Float);
-        };
-        var24 = var23;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var22, var24, null, (boss2.cx + boss2.xr) * 24.0 + 25 * this.boss.dir, (0.1 + Math.random() * 0.1) * 1000.0);
+        }, null, (boss2.cx + boss2.xr) * 24.0 + 25 * this.boss.dir, null, (0.1 + Math.random() * 0.1) * 1000.0);
         var boss3: en.mob.boss.Collector = this.boss;
-        var tw3: Tweenie = this.tw;
         
         
         
 
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return c.y; }, function(c_cap: Dynamic) {
+        _tween = this.tw.create_(function(): Dynamic { return c.y; }, function(c_cap: Dynamic): Void {
         c.posChanged = true;
         c.y = cast(c_cap, Float);
-        }, null, (boss3.cy + boss3.yr) * 24.0 - boss3.hei * 0.5 - 25.0, (0.1 + Math.random() * 0.1) * 1000.0);
+        }, null, (boss3.cy + boss3.yr) * 24.0 - boss3.hei * 0.5 - 25.0, null, (0.1 + Math.random() * 0.1) * 1000.0);
         _tween.end(function(): Void {
 
     
         });
-        var tw4: Tweenie = this.tw;
-        var var88: (Void -> Dynamic) = () -> c.cellScale;
-        if (var88 == null) {
-            var89 = null;
-        } else {
-            var89 = () -> cast(var88(), Float);
-        }
-        var var90: ((Dynamic) -> Void) = (c_cap) -> c.cellScale = cast(c_cap, Float);
-        var91 = var90;
-        _tween = Tweenie.inlineL357(tw4, var89, var91, null, 0.0, 200.0);
+        _tween = this.tw.create_(function(): Dynamic { return c.cellScale; }, function(c_cap: Dynamic): Void { c.cellScale = cast(c_cap, Float); }, null, 0.0, null, 200.0);
         _tween.end(function() {
         if (c != null && c.parent != null) {
             c.parent.removeChild(c);
@@ -304,10 +271,9 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         hero.removeAllAffects(4);
     }, 0, null);
-                this.cm.__add(function() {
+                this.cm.__add(function(): Void {
         var langT: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(163577856, 99999.0 * this.cd.baseFps, false, null);
+        this.cd._setCd(163577856, 99999.0 * this.cd.baseFps, false, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
@@ -343,7 +309,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
     }, 0, null);
-                this.cm.__add(function() {
+                this.cm.__add(function(): Void {
         var langT: CdInst;
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
@@ -391,22 +357,21 @@ class StartCollectorFightAlt extends GameCinematic {
         }, 0, null);
                 this.cm.__add(function(): Void {
 
-        this.cm.__addParallel(() -> hero.spr.get_anim().play("travolta", null, null), 300, null);
+        this.cm.__addParallel(function(): Void { hero.spr.get_anim().play("travolta", null, null); }, 300, null);
     
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
 
         var cdInst: tool.Cooldown.CdInst;
-        var bossCd: tool.Cooldown = (this).boss.cd;
-        bossCd._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
+        ((this).boss.cd)._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
     
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
@@ -425,10 +390,9 @@ class StartCollectorFightAlt extends GameCinematic {
         }
     }, 0, null);
                 this.cm.__add(function() {
-        var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd._unsetK(526385152);
+        this.boss.cd._unsetK(526385152);
     }, 0, null);
-                this.cm.__add(function() {
+                this.cm.__add(function(): Void {
         var var5: Room;
         var var7: LevelMap;
         var var49: Room;
@@ -443,10 +407,10 @@ class StartCollectorFightAlt extends GameCinematic {
         var var102: LevelMap;
         var var118: Room;
         var var120: LevelMap;
-        var var126: Int;
-        var var128: Room;
+                var var128: Room;
         var var130: LevelMap;
         var arg0Boss: en.mob.boss.Collector = this.boss;
+        var bossSelf: en.mob.boss.Collector = arg0Boss;
         if (arg0Boss._level == null) {
             var5 = null;
         } else {
@@ -470,99 +434,36 @@ class StartCollectorFightAlt extends GameCinematic {
         }
         var marker2: Marker = var49.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
         arg0Boss._level.viewport.stopTracking();
-        var audioTmp4 = arg0Boss._level.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var rtMotion1371Target = arg0Boss._level.lAudio;
+        var rtMotion1371Loader = hxd.Res.get_loader();
+        rtMotion1371Target.playEvent(rtMotion1371Loader.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound), null, null, null);
         var gameHero: en.Hero = arg0Boss._level.game.hero;
-        if (arg0Boss._level == null) {
-            var69 = null;
-        } else {
-            if (arg0Boss._level == null) {
-                var71 = null;
-            } else {
-                var71 = arg0Boss._level.map;
-            }
-            var69 = var71.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        var var77: Int = var69.x + marker2.cx;
-        if (arg0Boss._level == null) {
-            var79 = null;
-        } else {
-            if (arg0Boss._level == null) {
-                var81 = null;
-            } else {
-                var81 = arg0Boss._level.map;
-            }
-            var79 = var81.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        gameHero.setPosCase(var77, var79.y + marker2.cy, null, null);
-        if (arg0Boss._level == null) {
-            var90 = null;
-        } else {
-            if (arg0Boss._level == null) {
-                var92 = null;
-            } else {
-                var92 = arg0Boss._level.map;
-            }
-            var90 = var92.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        var var98: Int = var90.x + marker.cx;
-        if (arg0Boss._level == null) {
-            var100 = null;
-        } else {
-            if (arg0Boss._level == null) {
-                var102 = null;
-            } else {
-                var102 = arg0Boss._level.map;
-            }
-            var100 = var102.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        arg0Boss.setPosCase(var98, var100.y + marker.cy, null, null);
+        gameHero.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
+        arg0Boss.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker.cy, null, null);
         for (var32 in (cast arg0Boss._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
-            if (arg0Boss._level == null) {
-                var118 = null;
-            } else {
-                if (arg0Boss._level == null) {
-                    var120 = null;
-                } else {
-                    var120 = arg0Boss._level.map;
-                }
-                var118 = var120.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-            }
-            var126 = var118.x + marker2.cx;
-            if (arg0Boss._level == null) {
-                var128 = null;
-            } else {
-                if (arg0Boss._level == null) {
-                    var130 = null;
-                } else {
-                    var130 = arg0Boss._level.map;
-                }
-                var128 = var130.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-            }
-            var32.setPosCase(var126, var128.y + marker2.cy, null, null);
+            
+            var32.setPosCase(((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx, ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
         arg0Boss._level.delayer.addS(null, function(): Void {
 
-        (arg0Boss).set_sprAlpha(1.0);
-        (arg0Boss)._level.game.hero.set_sprAlpha(1.0);
+        bossSelf.set_sprAlpha(1.0);
+        bossSelf._level.game.hero.set_sprAlpha(1.0);
     
         }, 0.1);
         arg0Boss._level.delayer.addS(null, function(): Void {
 
-        var arg0Phase: Int = (arg0Boss).phase;
-        switch (arg0Phase) {
+        switch ((bossSelf.phase)) {
             case 1:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
+                bossSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
             case 2:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
+                bossSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
             case 3:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
+                bossSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
             case 4:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
+                bossSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
             default:
-                throw "There is no phase " + (arg0Boss).phase + " during Collector Fight";
+                throw "There is no phase " + bossSelf.phase + " during Collector Fight";
         }
     
         }, 0.25);
@@ -581,13 +482,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }, 1000, null);
                 this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
     
         }, 0, null);
                 this.cm.__add(function(): Void {
@@ -597,15 +492,8 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
     }, 0, null);
-                this.cm.__add(function() {
-        var var8: ((Float) -> Void);
-        var tw2: Tweenie = pr.Game.ME.tw;
-        var var5: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
-        var var7: ((Dynamic) -> Void) = (_setV) -> nameBossTxt.alpha = cast(_setV, Float);
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 600.0);
-        _tween.end(nameBossTxt.remove);
+                this.cm.__add(function(): Void {
+        (pr.Game.ME.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); }, null, 0.0, null, 600.0)).end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
@@ -632,14 +520,8 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-        var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
     
         }, 0, null);
                 this.cm.__add(function(): Void {
@@ -656,10 +538,9 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + 120.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 50.0, null);
     }, 0, null);
-                this.cm.__add(function() {
+                this.cm.__add(function(): Void {
         var langT: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(163577856, 5.0 * this.cd.baseFps, false, null);
+        this.cd._setCd(163577856, 5.0 * this.cd.baseFps, false, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
@@ -668,7 +549,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
     }, 0, null);
-                this.cm.__add(function() {
+                this.cm.__add(function(): Void {
         var langT: CdInst;
         var arg0Cd: Cooldown = this.cd;
         var var24: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
@@ -716,22 +597,21 @@ class StartCollectorFightAlt extends GameCinematic {
         }, 0, null);
                 this.cm.__add(function(): Void {
 
-        this.cm.__addParallel(() -> hero.spr.get_anim().play("travolta", null, null), 300, null);
+        this.cm.__addParallel(function(): Void { hero.spr.get_anim().play("travolta", null, null); }, 300, null);
     
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
 
         var cdInst: tool.Cooldown.CdInst;
-        var bossCd: tool.Cooldown = (this).boss.cd;
-        bossCd._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
+        ((this).boss.cd)._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
     
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp5 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp5 = hxd.Res.get_loader();
-        audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
@@ -750,10 +630,9 @@ class StartCollectorFightAlt extends GameCinematic {
         }
     }, 0, null);
                 this.cm.__add(function() {
-        var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd._unsetK(526385152);
+        this.boss.cd._unsetK(526385152);
     }, 0, null);
-                this.cm.__add(function() {
+                this.cm.__add(function(): Void {
         var var5: Room;
         var var7: LevelMap;
         var var49: Room;
@@ -768,10 +647,10 @@ class StartCollectorFightAlt extends GameCinematic {
         var var102: LevelMap;
         var var118: Room;
         var var120: LevelMap;
-        var var126: Int;
-        var var128: Room;
+                var var128: Room;
         var var130: LevelMap;
         var arg0Boss: en.mob.boss.Collector = this.boss;
+        var bossSelf: en.mob.boss.Collector = arg0Boss;
         if (arg0Boss._level == null) {
             var5 = null;
         } else {
@@ -795,99 +674,36 @@ class StartCollectorFightAlt extends GameCinematic {
         }
         var marker2: Marker = var49.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
         arg0Boss._level.viewport.stopTracking();
-        var audioTmp6 = arg0Boss._level.lAudio;
-        var loaderTmp6 = hxd.Res.get_loader();
-        audioTmp6.playEvent((cast loaderTmp6.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        var rtMotion1371Target = arg0Boss._level.lAudio;
+        var rtMotion1371Loader = hxd.Res.get_loader();
+        rtMotion1371Target.playEvent(rtMotion1371Loader.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound), null, null, null);
         var gameHero: en.Hero = arg0Boss._level.game.hero;
-        if (arg0Boss._level == null) {
-            var69 = null;
-        } else {
-            if (arg0Boss._level == null) {
-                var71 = null;
-            } else {
-                var71 = arg0Boss._level.map;
-            }
-            var69 = var71.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        var var77: Int = var69.x + marker2.cx;
-        if (arg0Boss._level == null) {
-            var79 = null;
-        } else {
-            if (arg0Boss._level == null) {
-                var81 = null;
-            } else {
-                var81 = arg0Boss._level.map;
-            }
-            var79 = var81.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        gameHero.setPosCase(var77, var79.y + marker2.cy, null, null);
-        if (arg0Boss._level == null) {
-            var90 = null;
-        } else {
-            if (arg0Boss._level == null) {
-                var92 = null;
-            } else {
-                var92 = arg0Boss._level.map;
-            }
-            var90 = var92.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        var var98: Int = var90.x + marker.cx;
-        if (arg0Boss._level == null) {
-            var100 = null;
-        } else {
-            if (arg0Boss._level == null) {
-                var102 = null;
-            } else {
-                var102 = arg0Boss._level.map;
-            }
-            var100 = var102.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        arg0Boss.setPosCase(var98, var100.y + marker.cy, null, null);
+        gameHero.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
+        arg0Boss.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker.cy, null, null);
         for (var32 in (cast arg0Boss._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
-            if (arg0Boss._level == null) {
-                var118 = null;
-            } else {
-                if (arg0Boss._level == null) {
-                    var120 = null;
-                } else {
-                    var120 = arg0Boss._level.map;
-                }
-                var118 = var120.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-            }
-            var126 = var118.x + marker2.cx;
-            if (arg0Boss._level == null) {
-                var128 = null;
-            } else {
-                if (arg0Boss._level == null) {
-                    var130 = null;
-                } else {
-                    var130 = arg0Boss._level.map;
-                }
-                var128 = var130.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-            }
-            var32.setPosCase(var126, var128.y + marker2.cy, null, null);
+            
+            var32.setPosCase(((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx, ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
         arg0Boss._level.delayer.addS(null, function(): Void {
 
-        (arg0Boss).set_sprAlpha(1.0);
-        (arg0Boss)._level.game.hero.set_sprAlpha(1.0);
+        bossSelf.set_sprAlpha(1.0);
+        bossSelf._level.game.hero.set_sprAlpha(1.0);
     
         }, 0.1);
         arg0Boss._level.delayer.addS(null, function(): Void {
 
-        var arg0Phase: Int = (arg0Boss).phase;
-        switch (arg0Phase) {
+        switch ((bossSelf.phase)) {
             case 1:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
+                bossSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
             case 2:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
+                bossSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
             case 3:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
+                bossSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
             case 4:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
+                bossSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
             default:
-                throw "There is no phase " + (arg0Boss).phase + " during Collector Fight";
+                throw "There is no phase " + bossSelf.phase + " during Collector Fight";
         }
     
         }, 0.25);
@@ -906,13 +722,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }, 1000, null);
                 this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
     
         }, 0, null);
                 this.cm.__add(function(): Void {
@@ -922,15 +732,8 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
     }, 0, null);
-                this.cm.__add(function() {
-        var var8: ((Float) -> Void);
-        var tw2: Tweenie = pr.Game.ME.tw;
-        var var5: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
-        var var7: ((Dynamic) -> Void) = (_setV) -> nameBossTxt.alpha = cast(_setV, Float);
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 600.0);
-        _tween.end(nameBossTxt.remove);
+                this.cm.__add(function(): Void {
+        (pr.Game.ME.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); }, null, 0.0, null, 600.0)).end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
@@ -947,14 +750,8 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-        var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
     
         }, 0, null);
                 this.cm.__add(function(): Void {

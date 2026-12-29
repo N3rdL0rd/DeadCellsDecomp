@@ -307,7 +307,7 @@ class TickWall extends en.inter.ForceField {
                 queue8.drainDisabled = true;
                 var objects5: Array<Dynamic>;
                 objects5 = queue8.objects;
-                var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                var listeners2: Array<spine.AnimationStateListener>;
                 listeners2 = cast queue8.AnimationState_this.listeners;
                 var var222: Int;
                 var222 = 0;
@@ -611,7 +611,7 @@ class TickWall extends en.inter.ForceField {
                 queue8.drainDisabled = true;
                 var objects5: Array<Dynamic>;
                 objects5 = queue8.objects;
-                var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                var listeners2: Array<spine.AnimationStateListener>;
                 listeners2 = cast queue8.AnimationState_this.listeners;
                 var var220: Int;
                 var220 = 0;

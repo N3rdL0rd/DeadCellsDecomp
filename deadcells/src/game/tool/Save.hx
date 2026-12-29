@@ -515,14 +515,6 @@ class Save {
     }
 
     public static function readSave(bytes: haxe.io.Bytes): User {
-        var s: hxbit.Serializer = cast null;
-        var u2: User;
-        var ref3: tool.GameData;
-        var var102: Dynamic;
-        var var5: Dynamic = null;
-        var var103: Int;
-        var var108: Dynamic;
-        var var109: Int;
         var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = tool.Save.readHeader(bytes);
         if (header == null) {
             return null;
@@ -534,73 +526,71 @@ class Save {
         if (!tool.Save.shouldLoadUser(header)) {
             return null;
         }
-        var user: Array<User> = [null];
+        var user: User = null;
         var readUser: (Void -> Void) = () -> {
         var s: hxbit.Serializer = new hxbit.Serializer();
         s.refs = new haxe.ds.IntMap<Dynamic>();
         var position: Int = tool.Save.getPosition(data, header, tool.SaveContent.S_User);
         s.beginLoad(data, position);
         var ref: User = (cast s.getRef(User, cast((User : Dynamic).__clid, Int)) : User);
-        var var14: Array<User> = user;
-        var14[0] = ref;
+        user = ref;
         s.endLoad();
         return;
     };
         if (header.flags & 2 != 0 && tool.Save.shouldLoadGame(header)) {
             readUser();
-            s = new hxbit.Serializer();
+            var s: hxbit.Serializer = new hxbit.Serializer();
             s.refs = new haxe.ds.IntMap<Dynamic>();
             s.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_Game));
-            var ref2: pr.Game = (cast s.getRef(pr.Game, cast((pr.Game : Dynamic).__clid, Int)) : pr.Game);
-            user[0].mainGame = ref2;
+            var c1: Class<Dynamic> = pr.Game;
+            var ref2: pr.Game = (cast s.getRef(c1, cast((c1 : Dynamic).__clid, Int)) : pr.Game);
+            user.mainGame = ref2;
             s.endLoad();
-            if (user[0].mainGame != null) {
-                user[0].mainGame.user = user[0];
+            if (user.mainGame != null) {
+                user.mainGame.user = user;
             }
             if (header.flags & 4 != 0 && tool.Save.shouldLoadGameData(header)) {
-                s = new hxbit.Serializer();
-                s.refs = new haxe.ds.IntMap<Dynamic>();
-                s.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_UserAndGameData));
-                u2 = (cast s.getRef(User, cast((User : Dynamic).__clid, Int)) : User);
-                ref3 = (cast s.getRef(tool.GameData, cast((tool.GameData : Dynamic).__clid, Int)) : tool.GameData);
-                user[0].mainGameData = ref3;
-                user[0].mainGameData.sUser = u2;
-                s.endLoad();
+                var s2: hxbit.Serializer = new hxbit.Serializer();
+                s2.refs = new haxe.ds.IntMap<Dynamic>();
+                s2.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_UserAndGameData));
+                var c2: Class<Dynamic> = User;
+                var u2: User = (cast s2.getRef(c2, cast((c2 : Dynamic).__clid, Int)) : User);
+                var c3: Class<Dynamic> = tool.GameData;
+                var ref3: tool.GameData = (cast s2.getRef(c3, cast((c3 : Dynamic).__clid, Int)) : tool.GameData);
+                user.mainGameData = ref3;
+                user.mainGameData.sUser = u2;
+                s2.endLoad();
             }
-            user[0].onReload();
-            return user[0];
+            user.onReload();
+            return user;
         }
         if (header.flags & 4 != 0 && tool.Save.shouldLoadGameData(header)) {
             try {
-                s = new hxbit.Serializer();
+                var s: hxbit.Serializer = new hxbit.Serializer();
                 s.refs = new haxe.ds.IntMap<Dynamic>();
                 s.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_UserAndGameData));
-                var102 = User;
-                var5 = (User : Dynamic).__clid;
-                var103 = cast(var5, Int);
-                var5 = s.getRef(User, var103);
-                user[0] = var5;
-                var108 = tool.GameData;
-                var5 = (tool.GameData : Dynamic).__clid;
-                var109 = cast(var5, Int);
-                var5 = s.getRef(tool.GameData, var109);
-                user[0].mainGameData = var5;
+                var c4: Class<Dynamic> = User;
+                var loaded: User = (cast s.getRef(c4, cast((c4 : Dynamic).__clid, Int)) : User);
+                user = loaded;
+                var c5: Class<Dynamic> = tool.GameData;
+                var gameData: tool.GameData = (cast s.getRef(c5, cast((c5 : Dynamic).__clid, Int)) : tool.GameData);
+                user.mainGameData = gameData;
                 s.endLoad();
-                user[0].onReload();
-                return user[0];
-            } catch (var5:Dynamic) {
-                tool.ErrorHandler.reportError(var5, true);
+                user.onReload();
+                return user;
+            } catch (e:Dynamic) {
+                tool.ErrorHandler.reportError(e, true);
             }
         }
         readUser();
-        if (user[0] != null) {
+        if (user != null) {
             if (header.flags & 32 != 0 && header.version != GitVersion.HASH) {
                 do {
-                } while (user[0].activeMods.pop() != null);
+                } while (user.activeMods.pop() != null);
             }
-            user[0].onReload();
+            user.onReload();
         }
-        return user[0];
+        return user;
     }
 
     public static var oldVersionTable: Array<Array<Int>> = [[-804378740], [-200674474, 606874602], [659563741, 943738301, 221859528, 1817343120, 816883607, 1299404749, -817511705, -174641022, 1579848188], [-540118463, 886188674, -1804773681, 1791922983, 1769186562, 2015355976, 1955298591, -1548467510, 714153292, 2048647256, -1644073503, -1245671096, -321005227, 1654941818, 1549505855, -1504497369, -1778402314, -753430590, -1223957637], [-2080015363, -977649783, 193719374, -1580744304, 85977932, 561051413, -103896663, -129592741, -1641170647], [-819855667, 1250694148, -1283285139, -466672156, 1720158337, -1811022510, -1056641778, 808095981, -1056904947, -1687963410, -1580375919, 1685618166, -623528121, -1207501144, -1091502505, 217236679], [-1862985338, -1549268631, -569893381, 1128941461, 380898530, -46884170, 1839409482, 797675510, -1314463340], [-1912340577, 1615297587, -1306369632, -41924547, -954845278, -578144324, -943125133, 2031123332, -1650711403, 1189584308], [-719679339, -1001899699, -795008774], [-348983682, -638257782, 2070753928, -1979621703, -696284817, 1219745886, -1621749485, 1033978982, 472161394, -971125705, 486269048, 1385146306], [-815447838, -447443362, -860947098, 402090422, 1262608280, -523362984, -1881540413, 476258955, 77154963, 244340360], [-1784451857, -1524894741, 2091635847, -1026245028, 1751933482, 688788595, -1549690154, 665806350, -456545310, -363588980, -571053214, -529248448, 1654010590, -648598109], [1290789430, 765721960, 257038332, -383162259, -1616836812, 376261806, -1241179100, 821723293, 1568589782, 7359863, -141264648, 442085853], [-1573430659, 1714043199, 1988034384, -912084539, 1403244911, 164085880, -125144253, 1779865361, 1771991548, -1910422948, -2079069712], [1701974958, -1295798458, 54362124, 658128203, -456433540, 369133780, 1233766131, -819904730, 36685331, -359052554, 802364857, -1311189618], [-27569502, 320607995, -1303142071, -1049381123, -579597478, -997147736, -1735647196, 985634349], [24361474, 333753785, -366447444]];

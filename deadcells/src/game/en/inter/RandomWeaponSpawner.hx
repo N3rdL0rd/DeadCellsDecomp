@@ -173,42 +173,18 @@ class RandomWeaponSpawner extends Entity {
         }
         if (inArmory) {
             spawnedItem.cy -= 8;
-            var spawnedItemDelayer: Delayer = spawnedItem.delayer;
-            var var14: LevelMap;
-            var var8: (Void -> Void) = () -> {
-        var var16: ((Float) -> Void);
-        var from: Int = spawnedItem.cy * 24;
-        var to: Int = this.cy * 24;
-        var t: Array<Float> = [0.0];
-        var tw2: Tweenie = spawnedItem.tw;
-        var var13: (Void -> Dynamic) = () -> t[0];
-        var var14: (Void -> Float) = (var13 == null ? null : () -> __anon_6276(var13));
-        var var15: ((Dynamic) -> Void) = (_setV) -> t[0] = cast(_setV, Float);
-        if (var15 == null) {
-            var16 = null;
-        } else {
-            var16 = (__lam0: Float) -> __anon_6278(var15, __lam0);
-        }
-        var _tween: Tween = tw2.create_(var14, var16, null, 1.0, TType.TEaseOut, 700.0);
-        var tw: Tween = _tween;
-        _tween.onUpdate = () -> spawnedItem.setPosPixel((spawnedItem.cx + spawnedItem.xr) * 24.0, from + (to - from) * t[0]);
-        return;
-    };
-            var spawnedItemCy: Int = spawnedItem.cy;
-            var var12: Room;
-            if (spawnedItem._level == null) {
-                var12 = null;
-            } else {
-                if (spawnedItem._level == null) {
-                    var14 = null;
-                } else {
-                    var14 = spawnedItem._level.map;
-                }
-                var12 = var14.getRoomAt(spawnedItem.cx, spawnedItem.cy);
-            }
-            spawnedItemDelayer.addS("", var8, 0.1 * (spawnedItemCy - (19 + var12.y)));
+            spawnedItem.delayer.addS("", function(): Void {
+                var from: Int = spawnedItem.cy * 24;
+                var to: Int = this.cy * 24;
+                var t: Float = 0.0;
+                var tw: Tween = spawnedItem.tw.create_(function(): Dynamic { return t; }, function(v: Dynamic): Void { t = cast(v, Float); }, null, 1.0, TType.TEaseOut, 700.0);
+                tw.onUpdate = function(): Void {
+                    spawnedItem.setPosPixel((spawnedItem.cx + spawnedItem.xr) * 24.0, (from : Float) + ((to : Float) - (from : Float)) * t);
+                };
+            }, 0.1 * (spawnedItem.cy - (19 + (spawnedItem._level == null ? null : (spawnedItem._level == null ? null : spawnedItem._level.map).getRoomAt(spawnedItem.cx, spawnedItem.cy)).y)));
         }
     }
+
 
     public override function getCLID(): Int {
         return en.inter.RandomWeaponSpawner.__clid;

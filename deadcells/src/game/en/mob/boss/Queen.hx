@@ -6717,9 +6717,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (doorSocle != null) {
                             var var87: Float;
                             var87 = doorSocle.cx + doorSocle.xr - (this.cx + this.xr);
-                            var dis: Float;
-                            dis = (var87 < 0.0 ? -var87 : var87);
-                            if (dis > 1.0) {
+                            if (((var87 < 0.0 ? -var87 : var87)) > 1.0) {
                                 this.move.goto(doorSocle.cx, this.cy);
                             } else {
                                 doorSocle.door.kill();
@@ -6730,35 +6728,29 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             } else {
                 this.isInPlaceForCutScreen = true;
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                cd2._setF(-1518338048, 99999.0 * this.cd.baseFps, false);
-                if (this.onDirChange != null && this.dir != 1) {
-                    this.onDirChange(1);
+                this.cd._setF(-1518338048, 99999.0 * this.cd.baseFps, false);
+                var rtDirection = 1;
+                if (this.onDirChange != null && this.dir != rtDirection) {
+                    this.onDirChange(rtDirection);
                 }
-                this.dir = 1;
+                this.dir = rtDirection;
                 this.move.stop();
                 this.hasGravity = false;
                 var loadDuration: Float;
                 loadDuration = 1.0;
                 super.lockAiS(loadDuration);
-                var hoverRatio: Array<Float>;
-                hoverRatio = [0.0];
-                var tw2: Tweenie;
-                tw2 = this.tw;
-                
-
-                
-                
-
-                
-
-                var _tween: Tween;
-                _tween = tw2.create_(function(): Dynamic { return hoverRatio[0]; }, function(_setV: Dynamic): Void { hoverRatio[0] = cast(_setV, Float); }, null, 1.0, TType.TEaseOut, loadDuration * 1000.0);
-                _tween.onUpdate = () -> __anon_29929(__ClosureCtx_15065.Ctx(hoverRatio, this));
-                var audioTmp2 = this._level.lAudio;
-                var loaderTmp2 = hxd.Res.get_loader();
-                audioTmp2.playEventOn((cast loaderTmp2.loadCache("sfx/enm/enm_queen_split_anim.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+                var hoverRatio: Float = 0.0;
+                this.tw.create_(function(): Dynamic { return hoverRatio; }, function(v: Dynamic): Void { hoverRatio = cast(v, Float); }, null, 1.0, TType.TEaseOut, loadDuration * 1000.0).onUpdate = function(): Void {
+                    if (this.life <= 0 || this.destroyed) {
+                        this.tw.terminate_(function(): Dynamic { return hoverRatio; }, function(v: Dynamic): Void { hoverRatio = cast(v, Float); }, false);
+                    } else {
+                        this.colorize(1118481, hoverRatio * 0.5);
+                        this.dy = 0.3 * (this.middlePoint.cy - 4.5 - this.cy) / 24.0;
+                    }
+                };
+                var rtPaired2309Obj = this._level.lAudio;
+                var rtPaired2309Loader = hxd.Res.get_loader();
+                rtPaired2309Obj.playEventOn((cast rtPaired2309Loader.loadCache("sfx/enm/enm_queen_split_anim.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
             }
             return;
         }
@@ -6781,10 +6773,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (nemesisTarget2 == null) {
                             var153 = 99999.0;
                         } else {
+                            var roundtripScale:Float = 0.020833333333333332;
                             var var161: Float;
                             var161 = this.cx + this.xr - (nemesisTarget2.cx + nemesisTarget2.xr);
                             var var174: Float;
-                            var174 = this.cy + this.yr - 0.020833333333333332 * this.hei - (nemesisTarget2.cy + nemesisTarget2.yr - 0.020833333333333332 * nemesisTarget2.hei);
+                            var174 = this.cy + this.yr - roundtripScale * this.hei - (nemesisTarget2.cy + nemesisTarget2.yr - roundtripScale * nemesisTarget2.hei);
                             var153 = var161 * var161 + var174 * var174;
                         }
                         var151 = Math.sqrt(var153);
@@ -6800,12 +6793,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var58) {
                     var var60: Bool;
                     if (this.nemesisTarget.cy < this.cy) {
-                        var var193: Float;
-                        var193 = Math.abs(this.nemesisTarget.cx - this.cx);
+                        var dist: Float = Math.abs(this.nemesisTarget.cx - this.cx);
                         if (this._infos == null) {
                             this._infos = Data.mob.byId.get(this.type);
                         }
-                        var60 = var193 < cast(this._infos.props.near, Float);
+                        var60 = dist < cast(this._infos.props.near, Float);
                     } else {
                         var60 = false;
                     }
@@ -6843,29 +6835,20 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (super.get_mvWalk().curJump == null) {
                             var focusedActive3: Entity;
                             focusedActive3 = this.focusedActive;
-                            var move2: tool.AutoMove;
-                            move2 = this.move;
-                            var focusedActiveCx: Int;
-                            focusedActiveCx = this.focusedActive.cx;
-                            var var233: Int = (focusedActive3 == null ? this.dir : ((focusedActive3.cx + focusedActive3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                            move2.goto(focusedActiveCx - var233 * 2, this.cy);
+                            this.move.goto(this.focusedActive.cx - ((focusedActive3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (focusedActive3.cx + focusedActive3.xr) * 24.0 ? -1 : 1))) * 2, this.cy);
                             var var273: Bool;
                             if (Math.abs(this.focusedActive.cx - this.cx) <= 2.0) {
                                 var focusedActive4: en.Active;
                                 focusedActive4 = this.focusedActive;
-                                var dir2: Int;
-                                dir2 = this.dir;
-                                var var260: Int = (focusedActive4 == null ? this.dir : ((focusedActive4.cx + focusedActive4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                                var273 = dir2 != var260;
+                                var273 = this.dir != ((focusedActive4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (focusedActive4.cx + focusedActive4.xr) * 24.0 ? -1 : 1)));
                             } else {
                                 var273 = false;
                             }
                             if (var273) {
                                 var focusedActive5: en.Active;
                                 focusedActive5 = this.focusedActive;
-                                var var275: Int = (focusedActive5 == null ? this.dir : ((focusedActive5.cx + focusedActive5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                                 var var289: Int;
-                                var289 = (var275 >= 0 ? 1 : -1);
+                                var289 = (((focusedActive5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (focusedActive5.cx + focusedActive5.xr) * 24.0 ? -1 : 1))) >= 0 ? 1 : -1);
                                 if (this.onDirChange != null && this.dir != var289) {
                                     this.onDirChange(var289);
                                 }
@@ -6884,14 +6867,12 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     super.queueAttack(defensiveMove, false, null);
                 } else {
                     if (!this.detectedUrgentThreat() && !this.cd.fastCheck.exists(-1516240896)) {
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
+                        var cdRecv = this.cd;
+                        var cdFps = this.cd;
                         if (this._infos == null) {
                             this._infos = Data.mob.byId.get(this.type);
                         }
-                        cd3._setF(-1516240896, cast(this._infos.props.duration, Float) / ((this.bossLevel + 1) / 2.0) * cd4.baseFps, false);
+                        cdRecv._setF(-1516240896, cast(this._infos.props.duration, Float) / ((this.bossLevel + 1) / 2.0) * cdFps.baseFps, false);
                     }
                 }
             }

@@ -751,59 +751,37 @@ class LevelStruct {
             if (!tool.StoryManager.DEBUG_LORE && !this.canGenerateThisLoreRoom(e)) {
                 continue;
             }
-            var proba: Int;
-            var var93: Int;
             if (tool.StoryManager.DEBUG_LORE) {
                 var9 = e.rarity;
-                var var91: Int;
                 switch (var9) {
                     case 0:
-                        proba = 1;
-                        var91 = proba;
+                        var9 = 1;
                     case 1:
-                        proba = 1;
-                        var91 = proba;
+                        var9 = 1;
                     case 2:
-                        proba = 1;
-                        var91 = proba;
+                        var9 = 1;
                     case 3:
-                        proba = 0;
-                        var91 = proba;
+                        var9 = 0;
                     case 4:
-                        proba = 0;
-                        var91 = proba;
-                    default:
-                        var91 = var9;
+                        var9 = 0;
                 }
-                var93 = var91;
             } else {
-                var eRarity: Int = e.rarity;
-                var var92: Int;
-                switch (eRarity) {
+                switch (e.rarity) {
                     case 0:
-                        proba = 100;
-                        var92 = proba;
+                        var9 = 100;
                     case 1:
-                        proba = 25;
-                        var92 = proba;
+                        var9 = 25;
                     case 2:
-                        proba = 3;
-                        var92 = proba;
+                        var9 = 3;
                     case 3:
-                        proba = 0;
-                        var92 = proba;
+                        var9 = 0;
                     case 4:
-                        proba = 0;
-                        var92 = proba;
-                    default:
-                        var92 = var9;
+                        var9 = 0;
                 }
-                var93 = var92;
             }
-            rlist.add(cast e, var93);
+            rlist.add(cast e, var9);
         }
-        var out: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<{ var autoExamOnce: Bool; var customItemDrop: String; var events: Array<DynElem>; var examineFrom: Int; var hideToolTip: Bool; var id: String; var knownLabel: String; var label: String; }>; @:optional var fxEmitters: Array<DynElem>; @:optional var levels: Array<DynElem>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<DynElem>; var status: Int; var structMode: Int; } = rlist.draw(null);
-        return out;
+        return rlist.draw(null);
     }
 
     public function getOutsideLoreRoomSpot(): RoomNode {

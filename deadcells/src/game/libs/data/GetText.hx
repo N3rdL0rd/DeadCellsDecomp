@@ -88,6 +88,10 @@ class GetText {
     }
 
     public function readNextMo(data: haxe.io.Bytes): Void {
+        inline function splitParts(s: { function split(delimiter: String): Array<String>; }): Array<String> {
+            var split = s.split;
+            return split("||");
+        }
         var r: haxe.ds.StringMap<String> = cast (new libs.data.GetText.MoReader(data)).parse();
         var k: { function hasNext(): Bool; function next(): String; } = this.texts.keys();
         while (k.hasNext()) {
@@ -96,7 +100,7 @@ class GetText {
             if (r.exists(v)) {
                 this.texts.set(k1, r.get(v));
             } else {
-                var parts: Array<String> = v.split("||");
+                var parts: Array<String> = splitParts(v);
                 var v2: String = StringTools.rtrim(parts[0]);
                 if (r.exists(v2)) {
                     this.texts.set(k1, r.get(v2));

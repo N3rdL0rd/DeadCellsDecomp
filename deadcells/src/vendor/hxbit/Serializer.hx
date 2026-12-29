@@ -22,7 +22,7 @@ class Serializer {
     public var usedClasses: Array<Bool>;
     public var convert: Array<hxbit.Convert>;
     public var mapIndexes: Array<Int>;
-    public var knownStructs: Array<{ function customUnserialize(a0: hxbit.Serializer): Void; function customSerialize(a0: hxbit.Serializer): Void; }>;
+    public var knownStructs: Array<hxbit.StructSerializable>;
 
     public function new() {
         this.usedClasses = [];
@@ -149,7 +149,7 @@ class Serializer {
     public function begin(): Void {
         this.out = new haxe.io.BytesBuffer();
         this.refs = new haxe.ds.IntMap<Dynamic>();
-        this.knownStructs = ([] : Array<{ function customUnserialize(a0: hxbit.Serializer): Void; function customSerialize(a0: hxbit.Serializer): Void; }>);
+        this.knownStructs = ([] : Array<hxbit.StructSerializable>);
     }
 
     public function end(): haxe.io.Bytes {
@@ -167,7 +167,7 @@ class Serializer {
             this.refs = new haxe.ds.IntMap<Dynamic>();
         }
         if (this.knownStructs == null) {
-            this.knownStructs = ([] : Array<{ function customUnserialize(a0: hxbit.Serializer): Void; function customSerialize(a0: hxbit.Serializer): Void; }>);
+            this.knownStructs = ([] : Array<hxbit.StructSerializable>);
         }
     }
 
@@ -655,7 +655,7 @@ class Serializer {
         }
     }
 
-    public function addStruct(s: { function customUnserialize(a0: hxbit.Serializer): Void; function customSerialize(a0: hxbit.Serializer): Void; }): Void {
+    public function addStruct(s: hxbit.StructSerializable): Void {
         var c: hxbit.Serializable;
         var out5: haxe.io.BytesBuffer;
         var b5: hl.Bytes;
@@ -809,7 +809,7 @@ class Serializer {
             case 1:
                 return this.getAnyRef();
             case 2:
-                var knownStructs2: Array<{ function customUnserialize(a0: hxbit.Serializer): Void; function customSerialize(a0: hxbit.Serializer): Void; }> = cast this.knownStructs;
+                var knownStructs2: Array<hxbit.StructSerializable> = cast this.knownStructs;
                 var var24: Int = this.input.get(this.inPos++);
                 if (var24 == 128) {
                     var24 = this.input.getInt32(this.inPos);
@@ -832,7 +832,7 @@ class Serializer {
                 if (cl == null) {
                     throw "Missing struct class " + cname;
                 }
-                var s: { function customUnserialize(a0: hxbit.Serializer): Void; function customSerialize(a0: hxbit.Serializer): Void; } = Type.createEmptyInstance(cl);
+                var s: hxbit.StructSerializable = Type.createEmptyInstance(cl);
                 this.knownStructs.push(s);
                 s.customUnserialize(this);
                 var input5: haxe.io.Bytes = this.input;

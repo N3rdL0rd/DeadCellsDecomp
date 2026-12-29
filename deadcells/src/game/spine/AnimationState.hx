@@ -5,7 +5,7 @@ class AnimationState {
     public var data: spine.AnimationStateData;
     public var tracks: Array<spine.AnimationState.TrackEntry>;
     public var events: Array<spine.Event>;
-    public var listeners: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+    public var listeners: Array<spine.AnimationStateListener>;
     public var queue: spine.AnimationState.EventQueue;
     public var propertyIDs: haxe.ds.IntMap<Dynamic>;
     public var mixingTo: Array<spine.AnimationState.TrackEntry>;
@@ -20,7 +20,7 @@ class AnimationState {
         this.mixingTo = ([] : Array<spine.AnimationState.TrackEntry>);
         this.propertyIDs = new haxe.ds.IntMap<Dynamic>();
         this.queue = null;
-        this.listeners = ([] : Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>);
+        this.listeners = ([] : Array<spine.AnimationStateListener>);
         this.events = ([] : Array<spine.Event>);
         this.tracks = ([] : Array<spine.AnimationState.TrackEntry>);
         this.queue = new spine.AnimationState.EventQueue();
@@ -513,7 +513,7 @@ class AnimationState {
         if (!queue5.drainDisabled) {
             queue5.drainDisabled = true;
             var objects8: Array<Dynamic> = queue5.objects;
-            var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue5.AnimationState_this.listeners;
+            var listeners2: Array<spine.AnimationStateListener> = cast queue5.AnimationState_this.listeners;
             var var563: Int = 0;
             while (var563 < objects8.length) {
                 var dyn: Dynamic;
@@ -840,7 +840,7 @@ class TrackEntry implements spine.support.utils.Poolable {
     public var animation: spine.Animation;
     public var next: spine.AnimationState.TrackEntry;
     public var mixingFrom: spine.AnimationState.TrackEntry;
-    public var listener: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+    public var listener: spine.AnimationStateListener;
     public var trackIndex: Int;
     public var loop: Bool;
     public var eventThreshold: Float;

@@ -176,98 +176,13 @@ class ModalPopUp extends Process {
         if (!this.root.visible) {
             this.root.set_visible(true);
             var tw2: Tweenie = this.tw;
-            var var6: (Void -> Dynamic) = () -> this.root.y;
-            var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-            var var8: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0Root: h2d.Layers = this.root;
-        arg0Root.posChanged = true;
-        arg0Root.y = cast(_setV, Float);
-    };
-            var var9: ((Float) -> Void);
-            var9 = var8;
-            var var43: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var _tween: Tween = tw2.create_(var7, var9, (var43 : Float), this.root.y, TType.TElasticEnd, 200.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.y; }, function(_setV: Dynamic): Void {
+                var arg0Root: h2d.Layers = this.root;
+                arg0Root.posChanged = true;
+                arg0Root.y = cast(_setV, Float);
+            }, (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int) : Float), this.root.y, TType.TElasticEnd, 200.0);
         }
-        var var196: Bool;
-        if (!this.cd.fastCheck.exists(33554432)) {
-            var controller2: tool.Controller.ControllerAccess = this.controller;
-            var var115: Bool;
-            if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                var parent2: tool.Controller;
-                parent2 = controller2.parent;
-                if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
-                    var var81: Int;
-                    var81 = parent2.get_bindings().primary[14];
-                    var var89: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var81 >= 0 ? hxd.Key.isPressed(var81) : false);
-                    var var33: Bool;
-                    if (!var89) {
-                        var var93: Int;
-                        var93 = parent2.get_bindings().secondary[14];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var93 >= 0) {
-                            var33 = hxd.Key.isPressed(var93);
-                        } else {
-                            var33 = false;
-                        }
-                    } else {
-                        var33 = true;
-                    }
-                    if (!var33) {
-                        var var105: Int;
-                        var105 = parent2.get_bindings().third[14];
-                        var var35: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var105 >= 0 ? hxd.Key.isPressed(var105) : false);
-                        var115 = var35;
-                    } else {
-                        var115 = true;
-                    }
-                } else {
-                    var115 = true;
-                }
-            } else {
-                var115 = false;
-            }
-            if (!var115) {
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
-                if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                    var parent3: tool.Controller;
-                    parent3 = controller3.parent;
-                    if (!parent3.padIsPressed(parent3.get_bindings().padA[16]) && !parent3.padIsPressed(parent3.get_bindings().padB[16]) && !parent3.padIsPressed(parent3.get_bindings().padC[16])) {
-                        var var159: Int;
-                        var159 = parent3.get_bindings().primary[16];
-                        var var169: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var159 >= 0 ? hxd.Key.isPressed(var159) : false);
-                        var var182: Bool;
-                        if (!var169) {
-                            var var173: Int;
-                            var173 = parent3.get_bindings().secondary[16];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var173 >= 0) {
-                                var182 = hxd.Key.isPressed(var173);
-                            } else {
-                                var182 = false;
-                            }
-                        } else {
-                            var182 = true;
-                        }
-                        if (!var182) {
-                            var var186: Int;
-                            var186 = parent3.get_bindings().third[16];
-                            var var37: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var186 >= 0 ? hxd.Key.isPressed(var186) : false);
-                            var196 = var37;
-                        } else {
-                            var196 = true;
-                        }
-                    } else {
-                        var196 = true;
-                    }
-                } else {
-                    var196 = false;
-                }
-            } else {
-                var196 = true;
-            }
-        } else {
-            var196 = false;
-        }
-        if (var196) {
+        if (!this.cd.fastCheck.exists(33554432) && (this.controller.isPressed(14) || this.controller.isPressed(16))) {
             this.close();
         }
     }

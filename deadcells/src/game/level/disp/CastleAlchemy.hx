@@ -37,15 +37,13 @@ class CastleAlchemy extends Castle {
                 rY = r.y;
                 var rWid: Int;
                 rWid = r.wid;
-                var rHei: Int;
-                rHei = r.hei;
-                for (var18 in 0...rHei) {
+                for (var18 in 0...r.hei) {
                     for (var21 in 0...rWid) {
                         var var22: Int;
                         var22 = rX + var21;
                         var var23: Int;
                         var23 = rY + var18;
-                        lmap2.decoGrid[var22 + var23 * lmap2.wid] = lmap2.decoGrid[var22 + var23 * lmap2.wid] | 32;
+                        lmap2.decoGrid[var22 + var23 * lmap2.wid] = (lmap2.decoGrid[var22 + var23 * lmap2.wid] : Int) | 32;
                     }
                 }
                 var lmap3: LevelMap;
@@ -56,15 +54,14 @@ class CastleAlchemy extends Castle {
                 var69 = r.y + m.cy;
                 var mWidth: Int;
                 mWidth = m.width;
-                var mHeight: Int;
-                mHeight = m.height;
-                for (var73 in 0...mHeight) {
+                for (var73 in 0...m.height) {
                     for (var76 in 0...mWidth) {
                         var var81: Int;
                         var81 = var66 + var76 + (var69 + var73) * lmap3.wid;
                         var decoGrid2: Array<Int>;
                         decoGrid2 = lmap3.decoGrid;
-                        decoGrid2[var81] = decoGrid2[var81] & (32 ^ -1);
+                        var flag: Int = 32;
+                        decoGrid2[var81] = (decoGrid2[var81] : Int) & ~flag;
                     }
                 }
                 var lmap4: LevelMap;
@@ -75,27 +72,21 @@ class CastleAlchemy extends Castle {
                 var102 = r.y + m.cy;
                 var mWidth2: Int;
                 mWidth2 = m.width;
-                var mHeight2: Int;
-                mHeight2 = m.height;
-                for (var106 in 0...mHeight2) {
+                for (var106 in 0...m.height) {
                     for (var109 in 0...mWidth2) {
                         var var110: Int;
                         var110 = var99 + var109;
                         var var111: Int;
                         var111 = var102 + var106;
-                        lmap4.decoGrid[var110 + var111 * lmap4.wid] = lmap4.decoGrid[var110 + var111 * lmap4.wid] | 18;
+                        lmap4.decoGrid[var110 + var111 * lmap4.wid] = (lmap4.decoGrid[var110 + var111 * lmap4.wid] : Int) | 18;
                     }
                 }
-                super.createHoles(r, false, true);
+                this.createHoles(r, false, true);
             } else {
                 if (m.customId == "RockStampL" && this.landmarksActivated) {
-                    var var137: Int;
-                    var137 = m.cx + m.width;
-                    for (x in m.cx...var137) {
-                        var var141: Int;
-                        var141 = m.cy + m.height;
-                        for (y in m.cy...var141) {
-                            super.addTile(this.groupBackWallProps, "rockStamp", Std.int(x + r.x), Std.int(y + r.y), 1.0, 0.0, 1.0, 0.0, 262144, null, null, null, null, null);
+                    for (x in m.cx...m.cx + m.width) {
+                        for (y in m.cy...m.cy + m.height) {
+                            this.addTile(this.groupBackWallProps, "rockStamp", Std.int(x + r.x), Std.int(y + r.y), 1.0, 0.0, 1.0, 0.0, 262144, null, null, null, null, null);
                         }
                     }
                 } else {
@@ -106,7 +97,7 @@ class CastleAlchemy extends Castle {
                             var var164: Int;
                             var164 = m.cy + m.height;
                             for (y in m.cy...var164) {
-                                super.addTile(this.groupBackWallProps, "rockStamp", Std.int(x + r.x), Std.int(y + r.y), 0.0, 0.0, 0.0, 0.0, 262144, null, null, null, null, null);
+                                this.addTile(this.groupBackWallProps, "rockStamp", Std.int(x + r.x), Std.int(y + r.y), 0.0, 0.0, 0.0, 0.0, 262144, null, null, null, null, null);
                             }
                         }
                     }
@@ -544,9 +535,7 @@ class CastleAlchemy extends Castle {
         while (zone.xmax >= posX + tWidth) {
             var tileNameSuffix: String = "";
             var rng2: Rand = this.rng;
-            var var105: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var105;
-            var var31: Float = ((Std.int(var105) & 1073741823) : Int) % 10007;
+            var var31: Float = rng2.random(10007);
             var31 /= 10007.0;
             var tileName: String;
             if (var31 < 0.5) {
@@ -558,27 +547,28 @@ class CastleAlchemy extends Castle {
             var levelSlib: SpriteLib = this.level.slib;
             var var117: String = '${tileName.toLowerCase()}$_postFix';
             var rngRandom: ((Int) -> Int) = this.rng.random;
-            if (var117 == null || 0 < 0 || !levelSlib.groups.exists(var117) || (levelSlib.groups.get(var117) : LibGroup).frames.length <= 0) {
+            var spriteFrame: Int = 0;
+            if (var117 == null || spriteFrame < 0 || !levelSlib.groups.exists(var117) || (levelSlib.groups.get(var117) : LibGroup).frames.length <= spriteFrame) {
                 throw "Unknown group " + var117;
             }
             var var124: LibGroup = (var117 == null ? levelSlib.currentGroup : levelSlib.groups.get(var117));
             var frame: Int = (rngRandom == null ? Std.random : rngRandom)(var124.frames.length);
             var px: Int = posX * 24;
-            tile = this.level.slib.getTile('${tileName.toLowerCase()}$_postFix', frame, 0.0, 1.0, null);
-            var hasZoneDecoFlag2: Bool;
-            hasZoneDecoFlag2 = this.lmap.hasZoneDecoFlag(DecoFlag.WallUsed, posX, zone.ymin, tWidth, tHeight);
-            var var47: Int;
-            if (!hasZoneDecoFlag2 && !this.lmap.hasZoneDecoFlag(DecoFlag.OnOneWay, posX, zone.ymin, tWidth, tHeight)) {
+            var frameTile: h2d.Tile = this.level.slib.getTile('${tileName.toLowerCase()}$_postFix', frame, 0.0, 1.0, null);
+            if (this.lmap.hasZoneDecoFlag(DecoFlag.WallUsed, posX, zone.ymin, tWidth, tHeight) || this.lmap.hasZoneDecoFlag(DecoFlag.OnOneWay, posX, zone.ymin, tWidth, tHeight)) {
+                posX += tWidth;
+                continue;
+            }
                 var groupBackWallProps2: StaticGeometryGroup = this.groupBackWallProps;
-                var47 = posX * 24;
-                groupBackWallProps2.add(var47, floorY, tile);
+                groupBackWallProps2.add(posX * 24, floorY, frameTile);
+                {
                 var lmap2: LevelMap = this.lmap;
                 var var142: DecoFlag = DecoFlag.WallUsed;
-                var47 = zone.ymin;
+                var y0: Int = zone.ymin;
                 for (var50 in 0...tHeight) {
                     for (var56 in 0...tWidth) {
                         var var58: Int;
-                        var58 = var47 + var50;
+                        var58 = y0 + var50;
                         var var144: Int;
                         var144 = posX + var56 + var58 * lmap2.wid;
                         var decoGrid2: Array<Int>;
@@ -590,32 +580,17 @@ class CastleAlchemy extends Castle {
                         decoGrid2[var144] = varrmw0 | var147;
                     }
                 }
+                }
                 var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
                 if (fxLevelCandle != null) {
                     var sbAlcovesTorches2: HSpriteBatch;
                     sbAlcovesTorches2 = this.sbAlcovesTorches;
-                    var var160: String;
-                    var160 = 'fxCandle$tileName$tileNameSuffix${_postFix}_';
-                    var47 = frame;
-                    var var161: hl.Ref<Int>;
-                    var161 = new hl.Ref(var47);
-                    var var162: hl.Bytes;
-                    var162 = Native.n6267_itos(var47, var161);
-                    var var164: String;
-                    var164 = var160 + (@:privateAccess String.__alloc__(var162, var47));
+                    var var164: String = 'fxCandle$tileName$tileNameSuffix${_postFix}_' + frame;
                     if (sbAlcovesTorches2.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                        var tile2: h2d.Tile;
-                        tile2 = sbAlcovesTorches2.tile;
-                        var fxLevelCandlePages: Array<h2d.Tile>;
-                        fxLevelCandlePages = cast fxLevelCandle.pages;
-                        var47 = 0;
-                        var var68: h2d.Tile;
-                        var68 = fxLevelCandlePages[var47];
-                        tile2.setTexture(var68.innerTex);
+                        sbAlcovesTorches2.tile.setTexture(fxLevelCandle.pages[0].innerTex);
                     }
-                    var47 = 0;
                     var fx: HSpriteBE;
-                    fx = new HSpriteBE(sbAlcovesTorches2, fxLevelCandle, var164, var47);
+                    fx = new HSpriteBE(sbAlcovesTorches2, fxLevelCandle, var164, 0);
                     var fxPivot: SpritePivot;
                     fxPivot = fx.pivot;
                     fxPivot.centerFactorX = 0.0;
@@ -656,12 +631,9 @@ class CastleAlchemy extends Castle {
                     if (!var197.destroyed && var197.stack.length > 0) {
                         var stack2: Array<AnimInstance>;
                         stack2 = cast var197.stack;
-                        var var48: Int;
-                        var48 = var197.stack.length;
-                        var48 = var197.stack.length - 1;
-                        stack2[var48].speed = 0.25;
+                        stack2[var197.stack.length - 1].speed = 0.25;
                     }
-                    super.addDecoLight(px + tile.width * 0.5, floorY - 24, "CastleAlcoveLight");
+                    super.addDecoLight(px + frameTile.width * 0.5, floorY - 24, "CastleAlcoveLight");
                 }
                 if (tileName == "Alcove") {
                     var var215: Null<Int>;
@@ -670,6 +642,8 @@ class CastleAlchemy extends Castle {
                     var84 = 0.0;
                     var var85: Null<Float>;
                     var85 = cast 1;
+                    var rtSpriteSmooth149: Null<Bool> = null;
+                    var rtSpriteParent149: h2d.Object<Dynamic> = null;
                     if (var85 == null) {
                         var85 = 0.0;
                     }
@@ -681,8 +655,8 @@ class CastleAlchemy extends Castle {
                     }
                     var glow: HSprite;
                     glow = new HSprite(this.level.slib, "alcoveGlow" + _postFix, var215);
-                    if (null != null) {
-                        null.addChild(glow);
+                    if (rtSpriteParent149 != null) {
+                        rtSpriteParent149.addChild(glow);
                     }
                     var glowPivot: SpritePivot;
                     glowPivot = glow.pivot;
@@ -690,8 +664,8 @@ class CastleAlchemy extends Castle {
                     glowPivot.centerFactorY = cast(var85, Float);
                     glowPivot.usingFactor = true;
                     glowPivot.isUndefined = false;
-                    if (null != null) {
-                        glow.smooth = null;
+                    if (rtSpriteSmooth149 != null) {
+                        glow.smooth = rtSpriteSmooth149;
                     }
                     glow.posChanged = true;
                     glow.x = px;
@@ -709,10 +683,6 @@ class CastleAlchemy extends Castle {
                     super.addTorch(lightX, lightY, this.torchBack);
                     posX++;
                 }
-            } else {
-                var47 = posX + tWidth;
-                posX = var47;
-            }
         }
     }
 

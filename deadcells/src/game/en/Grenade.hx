@@ -340,6 +340,8 @@ class Grenade extends Entity {
         var var6: Null<Int> = this.spr.frame;
         var var8: Null<Float> = 0.5;
         var var9: Null<Float> = 0.5;
+        var rtSpriteSmooth16: Null<Bool> = null;
+        var rtSpriteParent16: h2d.Object<Dynamic> = null;
         if (var9 == null) {
             var9 = 0.0;
         }
@@ -350,16 +352,16 @@ class Grenade extends Entity {
             var6 = 0;
         }
         var s: HSprite = new HSprite(this.spr.lib, this.spr.groupName, var6);
-        if (null != null) {
-            null.addChild(s);
+        if (rtSpriteParent16 != null) {
+            rtSpriteParent16.addChild(s);
         }
         var sPivot: SpritePivot = s.pivot;
         sPivot.centerFactorX = cast(var8, Float);
         sPivot.centerFactorY = cast(var9, Float);
         sPivot.usingFactor = true;
         sPivot.isUndefined = false;
-        if (null != null) {
-            s.smooth = null;
+        if (rtSpriteSmooth16 != null) {
+            s.smooth = rtSpriteSmooth16;
         }
         this._level.scroller.addChildAt(s, Const.DP_FOREGROUND);
         s.posChanged = true;
@@ -377,58 +379,11 @@ class Grenade extends Entity {
         sPivot2.isUndefined = false;
         var sColor: h3d.Vector = s.color;
         var sprColor: h3d.Vector = this.spr.color;
-        var w2: Float = sprColor.w;
-        var var31: Float;
-        if (w2 < 0.0) {
-            var31 = 0.0;
-        } else {
-            if (w2 > 1.0) {
-                var31 = 1.0;
-            } else {
-                var31 = w2;
-            }
-        }
-        var var91: Int = Std.int(var31 * 255.0 + 0.499) << 24;
-        var x2: Float = sprColor.x;
-        var var36: Float;
-        if (x2 < 0.0) {
-            var36 = 0.0;
-        } else {
-            if (x2 > 1.0) {
-                var36 = 1.0;
-            } else {
-                var36 = x2;
-            }
-        }
-        var var97: Int = var91 | Std.int(var36 * 255.0 + 0.499) << 16;
-        var y2: Float = sprColor.y;
-        var var42: Float;
-        if (y2 < 0.0) {
-            var42 = 0.0;
-        } else {
-            if (y2 > 1.0) {
-                var42 = 1.0;
-            } else {
-                var42 = y2;
-            }
-        }
-        var var104: Int = var97 | Std.int(var42 * 255.0 + 0.499) << 8;
-        var z2: Float = sprColor.z;
-        var var47: Float;
-        if (z2 < 0.0) {
-            var47 = 0.0;
-        } else {
-            if (z2 > 1.0) {
-                var47 = 1.0;
-            } else {
-                var47 = z2;
-            }
-        }
-        var var110: Int = var104 | Std.int(var47 * 255.0 + 0.499);
-        sColor.x = (var110 >> 16 & 255) / 255.0;
-        sColor.y = (var110 >> 8 & 255) / 255.0;
-        sColor.z = (var110 & 255) / 255.0;
-        sColor.w = (var110 >>> 24) / 255.0;
+        var t: Int = (((Std.int(({ var v: Float = sprColor.w; var min: Float = 0.0; var max: Float = 1.0; v < min ? min : (v > max ? max : v); }) * 255.0 + 0.499) << 24) | Std.int(({ var v: Float = sprColor.x; var min: Float = 0.0; var max: Float = 1.0; v < min ? min : (v > max ? max : v); }) * 255.0 + 0.499) << 16) | Std.int(({ var v: Float = sprColor.y; var min: Float = 0.0; var max: Float = 1.0; v < min ? min : (v > max ? max : v); }) * 255.0 + 0.499) << 8) | Std.int(({ var v: Float = sprColor.z; var min: Float = 0.0; var max: Float = 1.0; v < min ? min : (v > max ? max : v); }) * 255.0 + 0.499);
+        sColor.x = (t >> 16 & 255) / 255.0;
+        sColor.y = (t >> 8 & 255) / 255.0;
+        sColor.z = (t & 255) / 255.0;
+        sColor.w = (t >>> 24) / 255.0;
         s.alpha = this.spr.alpha * 0.8;
         var var138: Float;
         if (by == null) {
@@ -438,64 +393,42 @@ class Grenade extends Entity {
             if (by == null) {
                 var140 = 99999.0;
             } else {
+                var roundtripScale:Float = 0.020833333333333332;
                 var var150: Float;
                 var150 = this.cx + this.xr - (by.cx + by.xr);
                 var var165: Float;
-                var165 = this.cy + this.yr - 0.020833333333333332 * this.hei - (by.cy + by.yr - 0.020833333333333332 * by.hei);
+                var165 = this.cy + this.yr - roundtripScale * this.hei - (by.cy + by.yr - roundtripScale * by.hei);
                 var140 = var150 * var150 + var165 * var165;
             }
             var138 = Math.sqrt(var140);
         }
         var var171: Float = var138 / 10.0;
         var distR: Float = (var171 < 0.0 ? 0.0 : (var171 > 1.0 ? 1.0 : var171));
-        var var52: hl.Bytes = new hl.Bytes(8);
-        var var188: Int = ((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1);
-        var random2: Float = Math.random();
-        var52.setF64(0 << 3, var188 * (4.0 + random2) * (1.0 - distR));
-        var sdx: Array<Float> = cast hl.types.ArrayBase.allocF64(var52, 1);
-        var var202: hl.Bytes = new hl.Bytes(8);
-        var var206: Float = 2.0 + Math.random();
-        var var210: Float = Math.random() * 4.0;
-        var202.setF64(0 << 3, -var206 - var210 * (1.0 - distR));
-        var sdy: Array<Float> = cast hl.types.ArrayBase.allocF64(var202, 1);
-        var var220: hl.Bytes = new hl.Bytes(8);
-        var var241: Float = (0.5 + Math.random() * 0.30000000000000004) * ((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1);
-        var220.setF64(0 << 3, var241);
-        var sdr: Array<Float> = cast hl.types.ArrayBase.allocF64(var220, 1);
+                var sdx: Float = (((by.cx + by.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1)) * (4.0 + Math.random()) * (1.0 - distR);
+                var sdy: Float = -(2.0 + Math.random()) - (Math.random() * 4.0) * (1.0 - distR);
+                var sdr: Float = ((0.5 + Math.random() * 0.30000000000000004) * ((by.cx + by.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1));
         var ss: Float = 0.98 + Math.random() * 0.010000000000000009;
         var g: Float = 0.07 + Math.random() * 0.22999999999999998;
-        var t: Array<Float> = [60.0 * (0.2 + Math.random() * 0.2)];
+        var t: Float = 60.0 * (0.2 + Math.random() * 0.2);
         this._level.game.createChildProcess(function(__arg0: Process) {if (s.destroyed) {
     __arg0.destroyed = true;
 }
 var var18: HSprite = s;
-var var22: Float = var18.rotation + sdr[0] * this.get_tmod();
+var var22: Float = var18.rotation + sdr * this.get_tmod();
 var18.posChanged = true;
 var18.rotation = var22;
 var var24: HSprite = s;
-var var36: Float = var24.x + sdx[0] * this.get_tmod();
+var var36: Float = var24.x + sdx * this.get_tmod();
 var24.posChanged = true;
 var24.x = var36;
 var var38: HSprite = s;
-var var50: Float = var38.y + sdy[0] * this.get_tmod();
+var var50: Float = var38.y + sdy * this.get_tmod();
 var38.posChanged = true;
 var38.y = var50;
-var var52: Array<Float> = sdy;
-var var54: Float = var52[0];
-var tmod2: Float = this.get_tmod();
-var52[0] = var54 + g * tmod2;
-var var13: Array<Float> = sdx;
-var var71: Float = var13[0];
-var tmod: Float = this.get_tmod();
-var13[0] = var71 * Math.pow(0.99, tmod);
-var var76: Array<Float> = sdy;
-var var82: Float = var76[0];
-var tmod3: Float = this.get_tmod();
-var76[0] = var82 * Math.pow(0.98, tmod3);
-var var88: Array<Float> = sdr;
-var var94: Float = var88[0];
-var tmod4: Float = this.get_tmod();
-var88[0] = var94 * Math.pow(0.95, tmod4);
+sdy += g * this.get_tmod();
+sdx *= Math.pow(0.99, (this.get_tmod() : Float));
+sdy *= Math.pow(0.98, (this.get_tmod() : Float));
+sdr *= Math.pow(0.95, (this.get_tmod() : Float));
 var var100: HSprite = s;
 var var103: Float = var100.scaleX * ss;
 var100.posChanged = true;
@@ -504,16 +437,10 @@ var var105: HSprite = s;
 var var108: Float = var105.scaleY * ss;
 var105.posChanged = true;
 var105.scaleY = var108;
-var var110: Array<Float> = t;
-var var116: Float = var110[0];
-var var117: en.Grenade = this;
-var110[0] = var116 - var117.get_tmod();
-var var123: Float = t[0];
-if (var123 <= 0.0) {
-    var var128: HSprite = s;
-    var128.alpha -= 0.03;
-    var alpha2: Float = s.alpha;
-    if (alpha2 <= 0.0) {
+t -= this.get_tmod();
+if (t <= 0.0) {
+    s.alpha -= 0.03;
+    if (s.alpha <= 0.0) {
         __arg0.destroyed = true;
     }
 }

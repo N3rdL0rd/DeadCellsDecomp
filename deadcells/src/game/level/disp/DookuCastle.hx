@@ -277,86 +277,53 @@ class DookuCastle extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
-        var mcx: Int;
-        var mcy: Int;
-        var mCustomId: String;
-        var lmap2: LevelMap;
-        var rX: Int;
-        var rY: Int;
-        var rWid: Int;
-        var rHei: Int;
-        var var24: Int;
-        var var25: Int;
-        var lmap3: LevelMap;
-        var var128: Int;
-        var var131: Int;
-        var mWidth: Int;
-        var mHeight: Int;
-        var var143: Int;
-        var decoGrid2: Array<Int>;
-        var lmap4: LevelMap;
-        var var161: Int;
-        var var164: Int;
-        var mWidth2: Int;
-        var mHeight2: Int;
-        var var172: Int;
-        var var173: Int;
-        var id: String;
-        var top: String;
-        var leftCorner: String;
-        var rightCorner: String;
-        var group: StaticGeometryGroup;
-        var var226: Float;
         var var228: Int;
-        var var229: Int;
         super.decorateRoom(r);
         for (m in r.getMarkersOfType("CustomDeco")) {
-            mcx = r.x + m.cx;
-            mcy = r.y + m.cy;
-            mCustomId = m.customId;
+            var mcx: Int = r.x + m.cx;
+            var mcy: Int = r.y + m.cy;
+            var mCustomId: String = m.customId;
             switch (mCustomId) {
                 case "BigRoom":
-                    lmap2 = this.lmap;
-                    rX = r.x;
-                    rY = r.y;
-                    rWid = r.wid;
-                    rHei = r.hei;
-                    for (var20 in 0...rHei) {
+                    var lmap2: LevelMap = this.lmap;
+                    var rX: Int = r.x;
+                    var rY: Int = r.y;
+                    var rWid: Int = r.wid;
+                    for (var20 in 0...r.hei) {
                         for (var23 in 0...rWid) {
-                            var24 = rX + var23;
-                            var25 = rY + var20;
-                            lmap2.decoGrid[var24 + var25 * lmap2.wid] = lmap2.decoGrid[var24 + var25 * lmap2.wid] | 32;
+                            var var24: Int = rX + var23;
+                            var var25: Int = rY + var20;
+                            lmap2.decoGrid[var24 + var25 * lmap2.wid] = (lmap2.decoGrid[var24 + var25 * lmap2.wid] : Int) | 32;
                         }
                     }
-                    lmap3 = this.lmap;
-                    var128 = r.x + m.cx;
-                    var131 = r.y + m.cy;
-                    mWidth = m.width;
-                    mHeight = m.height;
-                    for (var135 in 0...mHeight) {
+                    var lmap3: LevelMap = this.lmap;
+                    var var128: Int = r.x + m.cx;
+                    var var131: Int = r.y + m.cy;
+                    var mWidth: Int = m.width;
+                    for (var135 in 0...m.height) {
                         for (var138 in 0...mWidth) {
-                            var143 = var128 + var138 + (var131 + var135) * lmap3.wid;
-                            decoGrid2 = lmap3.decoGrid;
-                            decoGrid2[var143] = decoGrid2[var143] & (32 ^ -1);
+                            var var143: Int = var128 + var138 + (var131 + var135) * lmap3.wid;
+                            var decoGrid2: Array<Int> = lmap3.decoGrid;
+                            var flag: Int = 32;
+                        decoGrid2[var143] = (decoGrid2[var143] : Int) & ~flag;
                         }
                     }
-                    lmap4 = this.lmap;
-                    var161 = r.x + m.cx;
-                    var164 = r.y + m.cy;
-                    mWidth2 = m.width;
-                    mHeight2 = m.height;
-                    for (var168 in 0...mHeight2) {
+                    var lmap4: LevelMap = this.lmap;
+                    var var161: Int = r.x + m.cx;
+                    var var164: Int = r.y + m.cy;
+                    var mWidth2: Int = m.width;
+                    for (var168 in 0...m.height) {
                         for (var171 in 0...mWidth2) {
-                            var172 = var161 + var171;
-                            var173 = var164 + var168;
-                            lmap4.decoGrid[var172 + var173 * lmap4.wid] = lmap4.decoGrid[var172 + var173 * lmap4.wid] | 18;
+                            var var172: Int = var161 + var171;
+                            var var173: Int = var164 + var168;
+                            lmap4.decoGrid[var172 + var173 * lmap4.wid] = (lmap4.decoGrid[var172 + var173 * lmap4.wid] : Int) | 18;
                         }
                     }
-                    super.createHoles(r, false, true);
+                    this.createHoles(r, false, true);
                 case "bigWindow":
                     this.placeWindow(mcx, mcy + m.height - 1, m.height, m.width, "windowBigBot", 2, "windowBigMid", 1, "windowBigTop", 6, null);
                 case "column", "columnCorners", "columnLCorner", "columnNoTop", "columnRCorner":
-                    id = m.customId;
+                    var id: String = m.customId;
                     if (r.flags.value & 4 != 0 && id != null) {
                         switch (id) {
                             case "columnLCorner":
@@ -365,18 +332,18 @@ class DookuCastle extends BiomeDisp {
                                 id = "columnLCorner";
                         }
                     }
-                    top = (id != "columnNoTop" ? "columnTileTop" : null);
-                    leftCorner = (id != "columnLCorner" && id != "columnCorners" ? null : "columnTileCornerLeft");
-                    rightCorner = (id != "columnRCorner" && id != "columnCorners" ? null : "columnTileCornerRight");
-                    group = null;
+                    var top: String = (id != "columnNoTop" ? "columnTileTop" : null);
+                    var leftCorner: String = (id != "columnLCorner" && id != "columnCorners" ? null : "columnTileCornerLeft");
+                    var rightCorner: String = (id != "columnRCorner" && id != "columnCorners" ? null : "columnTileCornerRight");
+                    var group: StaticGeometryGroup = null;
                     if (m.layerId != null) {
                         group = this.getGeometryGroupFromLayer(m.layerId);
                     }
-                    var226 = m.width / 2.0;
+                    var var226: Float = m.width / 2.0;
                     if (var226 >= 0.0) {
                         var228 = Std.int(var226);
                     } else {
-                        var229 = Std.int(var226);
+                        var var229: Int = Std.int(var226);
                         var228 = (var226 == var229 ? var229 : var229 - 1);
                     }
                     this.placeColumn(mcx + var228 - 4, mcy - 1, mcy + m.height - 1, m.height - 1, "columnTileBase", "columnTile", "columnTileBeforeTop", top, leftCorner, rightCorner, group);

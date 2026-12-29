@@ -196,7 +196,7 @@ class SpawnTheBeast extends Entity {
         var queue6: spine.AnimationState.EventQueue;
         var timelinesRotation2: Array<Float>;
         var objects3: Array<Dynamic>;
-        var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+        var listeners2: Array<spine.AnimationStateListener>;
         var var211: Int;
         var dyn: Dynamic;
         var var214: Int;

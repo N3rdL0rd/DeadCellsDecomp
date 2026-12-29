@@ -76,6 +76,7 @@ class Fugitive extends en.Mob {
     }
 
     public function setAmbush(): Bool {
+        var self = this;
         var var3: LevelMap;
         if (this._level == null) {
             var3 = null;
@@ -89,18 +90,7 @@ class Fugitive extends en.Mob {
         var right: Int = pf.left + pf.wid - 1;
         var var71: Array<{ var cx: Int; var cy: Int; var walkY: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var walkY: Int; }>);
         for (i in left...right) {
-            var var20: { var cx: Int; var cy: Int; var walkY: Int; };
-            var20 = cast {};
-            var20.cx = i;
-            var var7: LevelMap;
-            if (this._level == null) {
-                var7 = null;
-            } else {
-                var7 = this._level.map;
-            }
-            var20.cy = var7.getCeilY(i, pf.walkY, null, null);
-            var20.walkY = pf.walkY;
-            var71.push(var20);
+            var71.push({ cx: i, cy: ((this._level == null ? null : this._level.map)).getCeilY(i, pf.walkY, null, null), walkY: pf.walkY });
         }
         var points: Array<{ var cx: Int; var cy: Int; var walkY: Int; }> = var71;
         var pairs: Array<{ var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; }> = ([] : Array<{ var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; }>);
@@ -132,10 +122,10 @@ class Fugitive extends en.Mob {
                 var item3: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; };
                 item3 = dh.all[var130].item;
                 var var145: LevelMap;
-                if (this._level == null) {
+                if (self._level == null) {
                     var145 = null;
                 } else {
-                    var145 = this._level.map;
+                    var145 = self._level.map;
                 }
                 var aCx: Int;
                 aCx = item3.a.cx;
@@ -146,7 +136,7 @@ class Fugitive extends en.Mob {
                     if (aCx >= 0 && aCx < var145.wid && var151 >= 0 && var151 < var145.hei) {
                         if (var145.collisions[aCx + var151 * var145.wid] & 8 != 0) {
                             if (var145.hasColl(aCx, var151 + 1)) {
-                                var203 = aCx >= 0 && aCx < var145.wid && var151 - 1 >= 0 && var151 - 1 < var145.hei && var145.collisions[aCx + (var151 - 1) * var145.wid] & 512 != 0;
+                                var203 = ({ var probeY: Int = var151 - 1; aCx >= 0 && aCx < var145.wid && probeY >= 0 && probeY < var145.hei && var145.collisions[aCx + probeY * var145.wid] & 512 != 0; });
                             } else {
                                 var203 = true;
                             }
@@ -161,10 +151,10 @@ class Fugitive extends en.Mob {
                 }
                 if (!var203) {
                     var var37: LevelMap;
-                    if (this._level == null) {
+                    if (self._level == null) {
                         var37 = null;
                     } else {
-                        var37 = this._level.map;
+                        var37 = self._level.map;
                     }
                     var bCx: Int;
                     bCx = item3.b.cx;
@@ -174,7 +164,7 @@ class Fugitive extends en.Mob {
                         if (bCx >= 0 && bCx < var37.wid && var211 >= 0 && var211 < var37.hei) {
                             if (var37.collisions[bCx + var211 * var37.wid] & 8 != 0) {
                                 if (var37.hasColl(bCx, var211 + 1)) {
-                                    var267 = bCx >= 0 && bCx < var37.wid && var211 - 1 >= 0 && var211 - 1 < var37.hei && var37.collisions[bCx + (var211 - 1) * var37.wid] & 512 != 0;
+                                    var267 = ({ var probeY: Int = var211 - 1; bCx >= 0 && bCx < var37.wid && probeY >= 0 && probeY < var37.hei && var37.collisions[bCx + probeY * var37.wid] & 512 != 0; });
                                 } else {
                                     var267 = true;
                                 }
@@ -204,10 +194,11 @@ class Fugitive extends en.Mob {
                 item4 = dh.all[var282].item;
                 var var300: Int;
                 var300 = item4.a.cx - item4.b.cx;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
+                if (self._infos == null) {
+                    var row: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(self.type);
+                    self._infos = row;
                 }
-                var306 = (var300 < 0 ? -var300 : var300) > cast(this._infos.props.range, Float);
+                var306 = (var300 < 0 ? -var300 : var300) > cast(self._infos.props.range, Float);
             } else {
                 var306 = false;
             }
@@ -221,10 +212,10 @@ class Fugitive extends en.Mob {
                 var item5: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; };
                 item5 = dh.all[var315].item;
                 var var330: LevelMap;
-                if (this._level == null) {
+                if (self._level == null) {
                     var330 = null;
                 } else {
-                    var330 = this._level.map;
+                    var330 = self._level.map;
                 }
                 var var335: Int;
                 var335 = item5.a.cx - 1;
@@ -237,7 +228,7 @@ class Fugitive extends en.Mob {
                         if (var335 >= 0 && var335 < var330.wid && var339 >= 0 && var339 < var330.hei) {
                             if (var330.collisions[var335 + var339 * var330.wid] & 8 != 0) {
                                 if (var330.hasColl(var335, var339 + 1)) {
-                                    var414 = var335 >= 0 && var335 < var330.wid && var339 - 1 >= 0 && var339 - 1 < var330.hei && var330.collisions[var335 + (var339 - 1) * var330.wid] & 512 != 0;
+                                    var414 = ({ var probeY: Int = var339 - 1; var335 >= 0 && var335 < var330.wid && probeY >= 0 && probeY < var330.hei && var330.collisions[var335 + probeY * var330.wid] & 512 != 0; });
                                 } else {
                                     var414 = true;
                                 }
@@ -257,10 +248,10 @@ class Fugitive extends en.Mob {
                 var var509: Bool;
                 if (var416) {
                     var var420: LevelMap;
-                    if (this._level == null) {
+                    if (self._level == null) {
                         var420 = null;
                     } else {
-                        var420 = this._level.map;
+                        var420 = self._level.map;
                     }
                     var var425: Int;
                     var425 = item5.a.cx + 1;
@@ -273,7 +264,7 @@ class Fugitive extends en.Mob {
                             if (var425 >= 0 && var425 < var420.wid && var429 >= 0 && var429 < var420.hei) {
                                 if (var420.collisions[var425 + var429 * var420.wid] & 8 != 0) {
                                     if (var420.hasColl(var425, var429 + 1)) {
-                                        var504 = var425 >= 0 && var425 < var420.wid && var429 - 1 >= 0 && var429 - 1 < var420.hei && var420.collisions[var425 + (var429 - 1) * var420.wid] & 512 != 0;
+                                        var504 = ({ var probeY: Int = var429 - 1; var425 >= 0 && var425 < var420.wid && probeY >= 0 && probeY < var420.hei && var420.collisions[var425 + probeY * var420.wid] & 512 != 0; });
                                     } else {
                                         var504 = true;
                                     }
@@ -297,10 +288,10 @@ class Fugitive extends en.Mob {
                 var var601: Bool;
                 if (!var509) {
                     var var512: LevelMap;
-                    if (this._level == null) {
+                    if (self._level == null) {
                         var512 = null;
                     } else {
-                        var512 = this._level.map;
+                        var512 = self._level.map;
                     }
                     var var517: Int;
                     var517 = item5.b.cx - 1;
@@ -313,7 +304,7 @@ class Fugitive extends en.Mob {
                             if (var517 >= 0 && var517 < var512.wid && var521 >= 0 && var521 < var512.hei) {
                                 if (var512.collisions[var517 + var521 * var512.wid] & 8 != 0) {
                                     if (var512.hasColl(var517, var521 + 1)) {
-                                        var596 = var517 >= 0 && var517 < var512.wid && var521 - 1 >= 0 && var521 - 1 < var512.hei && var512.collisions[var517 + (var521 - 1) * var512.wid] & 512 != 0;
+                                        var596 = ({ var probeY: Int = var521 - 1; var517 >= 0 && var517 < var512.wid && probeY >= 0 && probeY < var512.hei && var512.collisions[var517 + probeY * var512.wid] & 512 != 0; });
                                     } else {
                                         var596 = true;
                                     }
@@ -336,10 +327,10 @@ class Fugitive extends en.Mob {
                 }
                 if (!var601) {
                     var var604: LevelMap;
-                    if (this._level == null) {
+                    if (self._level == null) {
                         var604 = null;
                     } else {
-                        var604 = this._level.map;
+                        var604 = self._level.map;
                     }
                     var var609: Int;
                     var609 = item5.b.cx + 1;
@@ -352,7 +343,7 @@ class Fugitive extends en.Mob {
                             if (var609 >= 0 && var609 < var604.wid && var613 >= 0 && var613 < var604.hei) {
                                 if (var604.collisions[var609 + var613 * var604.wid] & 8 != 0) {
                                     if (var604.hasColl(var609, var613 + 1)) {
-                                        var688 = var609 >= 0 && var609 < var604.wid && var613 - 1 >= 0 && var613 - 1 < var604.hei && var604.collisions[var609 + (var613 - 1) * var604.wid] & 512 != 0;
+                                        var688 = ({ var probeY: Int = var613 - 1; var609 >= 0 && var609 < var604.wid && probeY >= 0 && probeY < var604.hei && var604.collisions[var609 + probeY * var604.wid] & 512 != 0; });
                                     } else {
                                         var688 = true;
                                     }
@@ -405,32 +396,31 @@ class Fugitive extends en.Mob {
         var positions: { var a: { var cx: Int; var cy: Int; var walkY: Int; }; var b: { var cx: Int; var cy: Int; var walkY: Int; }; } = dh.getBest();
         var var781: Int;
         if (positions != null && positions.a.cx != positions.b.cx) {
-            super.setPosCase(positions.a.cx, positions.a.cy, null, null);
+            this.setPosCase(positions.a.cx, positions.a.cy, null, null);
             var var780: Float = positions.b.cx - positions.a.cx;
             var781 = (var780 > 0.0 ? 1 : (var780 < 0.0 ? -1 : 0));
-        } else {
-            return false;
+            var var784: Int = (var781 >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var784) {
+                this.onDirChange(var784);
+            }
+            this.dir = var784;
+            this.hasGravity = false;
+            this.sprYOffset = 60.0;
+            this.setAffectS(63, 99999.0);
+            this.friend.setPosCase(positions.b.cx, positions.b.cy, null, null);
+            var friend2: en.mob.Fugitive = this.friend;
+            var var802: Int = (-this.dir >= 0 ? 1 : -1);
+            if (friend2.onDirChange != null && friend2.dir != var802) {
+                friend2.onDirChange(var802);
+            }
+            friend2.dir = var802;
+            var friend3: en.mob.Fugitive = this.friend;
+            friend3.hasGravity = false;
+            friend3.sprYOffset = 60.0;
+            friend3.setAffectS(63, 99999.0);
+            return true;
         }
-        var var784: Int = (var781 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var784) {
-            this.onDirChange(var784);
-        }
-        this.dir = var784;
-        this.hasGravity = false;
-        this.sprYOffset = 60.0;
-        super.setAffectS(63, 99999.0);
-        this.friend.setPosCase(positions.b.cx, positions.b.cy, null, null);
-        var friend2: en.mob.Fugitive = this.friend;
-        var var802: Int = (-this.dir >= 0 ? 1 : -1);
-        if (friend2.onDirChange != null && friend2.dir != var802) {
-            friend2.onDirChange(var802);
-        }
-        friend2.dir = var802;
-        var friend3: en.mob.Fugitive = this.friend;
-        friend3.hasGravity = false;
-        friend3.sprYOffset = 60.0;
-        friend3.setAffectS(63, 99999.0);
-        return true;
+        return false;
     }
 
     public override function initGfx(): Void {

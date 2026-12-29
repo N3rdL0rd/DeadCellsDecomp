@@ -905,57 +905,31 @@ class Bank extends BiomeDisp {
     }
 
     public override function renderWallTransitions(): Void {
-        var lmapWid: Int;
-        var lmap2: LevelMap;
-        var var17: Int;
-        var var90: Int;
-        var lmapWid2: Int;
-        var sample: Int;
-        var t: h2d.Tile;
-        var a: Float;
-        var groupBackWallProps2: StaticGeometryGroup;
-        var objectFromTile: h2d.TileGroup;
         var var71: Int = this.lmap.wid * this.lmap.hei;
-        var var6: Array<Dynamic> = [];
+        var var6: Array<Bool> = [];
         if (var71 > 0) {
             var6[var71 - 1] = cast(null, Bool);
         }
-        var hg: Array<Dynamic> = var6;
-        var lmapHei: Int = this.lmap.hei;
-        for (y in 0...lmapHei) {
-            lmapWid = this.lmap.wid;
-            for (x in 0...lmapWid) {
-                lmap2 = this.lmap;
-                var17 = x + y * this.lmap.wid;
-                if (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei) {
-                    var90 = lmap2.decoGrid[x + y * lmap2.wid];
-                } else {
-                    var90 = 0;
-                }
-                hg[var17] = var90 & 8 == 0;
+        var hg: Array<Bool> = var6;
+        for (y in 0...this.lmap.hei) {
+            for (x in 0...this.lmap.wid) {
+                var lmap2: LevelMap = this.lmap;
+                hg[(x + y * this.lmap.wid)] = ((x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei ? lmap2.decoGrid[x + y * lmap2.wid] : 0)) & 8 == 0;
             }
         }
-        var isHole: ((Int, Int, Array<Dynamic>) -> Bool) = function(cx: Int, cy: Int, holeGrid: Array<Dynamic>): Bool {
-        var var25: Int;
+        var isHole: ((Int, Int, Array<Bool>) -> Bool) = function(cx: Int, cy: Int, holeGrid: Array<Bool>): Bool {
         if (cx < 0 || cx >= this.lmap.wid || cy < 0 || cy >= this.lmap.hei) {
             return false;
         }
         var arg0Lmap: LevelMap = this.lmap;
-        if (cx >= 0 && cx < arg0Lmap.wid && cy >= 0 && cy < arg0Lmap.hei) {
-            var25 = arg0Lmap.decoGrid[cx + cy * arg0Lmap.wid];
-        } else {
-            var25 = 0;
-        }
-        if (var25 & 64 != 0) {
+        if (((cx >= 0 && cx < arg0Lmap.wid && cy >= 0 && cy < arg0Lmap.hei ? arg0Lmap.decoGrid[cx + cy * arg0Lmap.wid] : 0)) & 64 != 0) {
             return true;
         }
         return holeGrid[cx + cy * this.lmap.wid];
     };
-        var lmapHei2: Int = this.lmap.hei;
-        for (cy in 0...lmapHei2) {
-            lmapWid2 = this.lmap.wid;
-            for (cx in 0...lmapWid2) {
-                sample = 0;
+        for (cy in 0...this.lmap.hei) {
+            for (cx in 0...this.lmap.wid) {
+                var sample: Int = 0;
                 if (this.isOnlyCollision(cx, cy)) {
                     continue;
                 }
@@ -963,8 +937,8 @@ class Bank extends BiomeDisp {
                 sample = sample | (isHole(cx, cy - 1, hg) ? 1 : 0) << 1;
                 sample = sample | (isHole(cx - 1, cy, hg) ? 1 : 0) << 2;
                 sample = sample | (isHole(cx, cy, hg) ? 1 : 0) << 3;
-                t = null;
-                a = 0.0;
+                var t: h2d.Tile = null;
+                var a: Float = 0.0;
                 switch (sample) {
                     case 1:
                         t = this.level.slib.getTileRandom("backWall/rockStampCornerLeftTop", 0.5, 0.5, this.rng.random, null);
@@ -991,13 +965,15 @@ class Bank extends BiomeDisp {
                     default:
                         continue;
                 }
-                groupBackWallProps2 = this.groupBackWallProps;
+                var group: StaticGeometryGroup = this.groupBackWallProps;
+                var px: Int = cx * 24;
+                var py: Int = cy * 24;
                 if (t == null) {
                     tool.log.LogUtils.logError("Try to add empty tile on tile group.", cast { fileName: "libs/heaps/StaticGeometryGroup.hx", lineNumber: 33, className: "libs.heaps.StaticGeometryGroup", methodName: "addTransform" });
                 } else {
-                    objectFromTile = groupBackWallProps2.getObjectFromTile(t);
+                    var objectFromTile: h2d.TileGroup = group.getObjectFromTile(t);
                     if (objectFromTile != null) {
-                        objectFromTile.content.addTransform(cx * 24, cy * 24, 1.0, 1.0, a, objectFromTile.curColor, t);
+                        objectFromTile.content.addTransform(px, py, 1.0, 1.0, a, objectFromTile.curColor, t);
                     }
                 }
             }

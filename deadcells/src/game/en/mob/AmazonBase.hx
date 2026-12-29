@@ -302,37 +302,28 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
 
     public function pickASpotToTP(far: Bool = false, close: Bool = false): Void {
         var debug: Bool = false;
-        var lx: Int = this.cx;
-        var rx: Int = this.cx;
+        var startCx: Int = this.cx;
+        var endCx: Int = this.cx;
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
-        var var71: Int = rx + 2;
-        for (x in lx - 2...var71) {
-            var var18: pr.Game;
-            var18 = pr.Game.ME;
-            var hero2: en.Hero;
-            hero2 = var18.hero;
-            var y: Int;
-            y = var18.hero.cy;
+        for (x in startCx - 2...(endCx + 2)) {
+            var var18: pr.Game = pr.Game.ME;
+            var y: Int = var18.hero.cy;
             while (y > 0) {
-                var var22: LevelMap = (this._level == null ? null : this._level.map);
                 var var104: Bool;
-                if (var22.hasColl(x, y)) {
-                    var var25: LevelMap = (this._level == null ? null : this._level.map);
-                    var104 = !(var25.hasColl(x, y - 1));
+                if (((this._level == null ? null : this._level.map)).hasColl(x, y)) {
+                    var104 = !(((this._level == null ? null : this._level.map)).hasColl(x, y - 1));
                 } else {
                     var104 = false;
                 }
                 var var122: Bool;
                 if (var104) {
                     var var106: LevelMap = (this._level == null ? null : this._level.map);
-                    var var111: Int;
-                    var111 = x + y * var106.wid;
+                    var var111: Int = x + y * var106.wid;
                     var var32: Bool;
                     if (var111 >= var106.fastSpots.length) {
                         var32 = false;
                     } else {
-                        var var33: SpotFlags;
-                        var33 = var106.fastSpots[var111];
+                        var var33: SpotFlags = var106.fastSpots[var111];
                         var spotK: Int = 23;
                         if (var33 != null && (spotK > 31 ? var33.high : var33.low) & 1 << spotK != 0) { var32 = true; } else { var32 = false; }
                     }
@@ -352,217 +343,128 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 this._level.fx.markerCase(pt.cx, pt.cy, 47615, cast 10);
             }
         }
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+        var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast pts : Array<tool.CPoint>));
         if (!far) {
-            for (var139 in 0...(dh.elementsCount)) {
-                if (!dh.all[var139].out) {
-                    var var146: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var146 = dh.all[var139];
-                    var score2: Float;
-                    score2 = var146.score;
-                    var item2: tool.CPoint;
-                    item2 = dh.all[var139].item;
-                    var heroCx: Null<Float>;
-                    heroCx = (this._level.game.hero.cx : Float);
-                    var heroCy: Null<Float>;
-                    heroCy = (this._level.game.hero.cy : Float);
-                    var var176: Float;
-                    if (null != null) {
-                        var cx3: Float;
-                        cx3 = item2.cx;
-                        var cy3: Float;
-                        cy3 = item2.cy;
-                        var cx2: Float;
-                        cx2 = null.cx;
-                        var cy2: Float;
-                        cy2 = null.cy;
-                        var176 = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy3 - cy2) * (cy3 - cy2));
-                    } else {
-                        var cx4: Float;
-                        cx4 = item2.cx;
-                        var cy4: Float;
-                        cy4 = item2.cy;
-                        var var181: Float;
-                        var181 = cast(heroCx, Float);
-                        var var182: Float;
-                        var182 = cast(heroCy, Float);
-                        var176 = Math.sqrt((cx4 - var181) * (cx4 - var181) + (cy4 - var182) * (cy4 - var182));
-                    }
-                    var146.score = score2 + var176 * -0.5;
+            dh.score(function(element1) {
+                var var176: Float;
+                var target1: tool.CPoint = null;
+                var tx1: Null<Float> = this._level.game.hero.cx;
+                var ty1: Null<Float> = this._level.game.hero.cy;
+                if (target1 != null) {
+                    var cx3: Float = element1.cx;
+                    var cy3: Float = element1.cy;
+                    var cx2: Float = target1.cx;
+                    var cy2: Float = target1.cy;
+                    var176 = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy3 - cy2) * (cy3 - cy2));
+                } else {
+                    var cx4: Float = element1.cx;
+                    var cy4: Float = element1.cy;
+                    var var181: Float = tx1;
+                    var var182: Float = ty1;
+                    var176 = Math.sqrt((cx4 - var181) * (cx4 - var181) + (cy4 - var182) * (cy4 - var182));
                 }
-            }
+                return var176 * -0.5;
+            });
         } else {
-            for (var195 in 0...(dh.elementsCount)) {
-                if (!dh.all[var195].out) {
-                    var var203: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var203 = dh.all[var195];
-                    var score3: Float;
-                    score3 = var203.score;
-                    var item3: tool.CPoint;
-                    item3 = dh.all[var195].item;
-                    var heroCx2: Null<Float>;
-                    heroCx2 = (this._level.game.hero.cx : Float);
-                    var var228: Null<Float>;
-                    var228 = (this._level.game.hero.cy - 30 : Float);
-                    var var244: Float;
-                    if (null != null) {
-                        var cx5: Float;
-                        cx5 = item3.cx;
-                        var cy5: Float;
-                        cy5 = item3.cy;
-                        var cx6: Float;
-                        cx6 = null.cx;
-                        var cy6: Float;
-                        cy6 = null.cy;
-                        var244 = Math.sqrt((cx5 - cx6) * (cx5 - cx6) + (cy5 - cy6) * (cy5 - cy6));
-                    } else {
-                        var cx7: Float;
-                        cx7 = item3.cx;
-                        var cy7: Float;
-                        cy7 = item3.cy;
-                        var var249: Float;
-                        var249 = cast(heroCx2, Float);
-                        var var250: Float;
-                        var250 = cast(var228, Float);
-                        var244 = Math.sqrt((cx7 - var249) * (cx7 - var249) + (cy7 - var250) * (cy7 - var250));
-                    }
-                    var203.score = score3 + var244 * -7.0;
+            dh.score(function(element2) {
+                var var244: Float;
+                var target2: tool.CPoint = null;
+                var tx2: Null<Float> = this._level.game.hero.cx;
+                var ty2: Null<Float> = this._level.game.hero.cy - 30;
+                if (target2 != null) {
+                    var cx5: Float = element2.cx;
+                    var cy5: Float = element2.cy;
+                    var cx6: Float = target2.cx;
+                    var cy6: Float = target2.cy;
+                    var244 = Math.sqrt((cx5 - cx6) * (cx5 - cx6) + (cy5 - cy6) * (cy5 - cy6));
+                } else {
+                    var cx7: Float = element2.cx;
+                    var cy7: Float = element2.cy;
+                    var var249: Float = tx2;
+                    var var250: Float = ty2;
+                    var244 = Math.sqrt((cx7 - var249) * (cx7 - var249) + (cy7 - var250) * (cy7 - var250));
                 }
-            }
+                return var244 * -7.0;
+            });
         }
         if (close) {
-            for (var263 in 0...(dh.elementsCount)) {
-                if (!dh.all[var263].out) {
-                    var var271: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var271 = dh.all[var263];
-                    var score4: Float;
-                    score4 = var271.score;
-                    var item4: tool.CPoint;
-                    item4 = dh.all[var263].item;
-                    var heroCx3: Null<Float>;
-                    heroCx3 = (this._level.game.hero.cx : Float);
-                    var heroCy2: Null<Float>;
-                    heroCy2 = (this._level.game.hero.cy : Float);
-                    var var310: Float;
-                    if (null != null) {
-                        var cx8: Float;
-                        cx8 = item4.cx;
-                        var cy8: Float;
-                        cy8 = item4.cy;
-                        var cx9: Float;
-                        cx9 = null.cx;
-                        var cy9: Float;
-                        cy9 = null.cy;
-                        var310 = Math.sqrt((cx8 - cx9) * (cx8 - cx9) + (cy8 - cy9) * (cy8 - cy9));
-                    } else {
-                        var cx10: Float;
-                        cx10 = item4.cx;
-                        var cy10: Float;
-                        cy10 = item4.cy;
-                        var var315: Float;
-                        var315 = cast(heroCx3, Float);
-                        var var316: Float;
-                        var316 = cast(heroCy2, Float);
-                        var310 = Math.sqrt((cx10 - var315) * (cx10 - var315) + (cy10 - var316) * (cy10 - var316));
-                    }
-                    var271.score = score4 + var310 * -15.0;
+            dh.score(function(element3) {
+                var var310: Float;
+                var target3: tool.CPoint = null;
+                var tx3: Null<Float> = this._level.game.hero.cx;
+                var ty3: Null<Float> = this._level.game.hero.cy;
+                if (target3 != null) {
+                    var cx8: Float = element3.cx;
+                    var cy8: Float = element3.cy;
+                    var cx9: Float = target3.cx;
+                    var cy9: Float = target3.cy;
+                    var310 = Math.sqrt((cx8 - cx9) * (cx8 - cx9) + (cy8 - cy9) * (cy8 - cy9));
+                } else {
+                    var cx10: Float = element3.cx;
+                    var cy10: Float = element3.cy;
+                    var var315: Float = tx3;
+                    var var316: Float = ty3;
+                    var310 = Math.sqrt((cx10 - var315) * (cx10 - var315) + (cy10 - var316) * (cy10 - var316));
                 }
-            }
+                return var310 * -15.0;
+            });
         }
         this.checkSisters(true);
         if (this.insideRoom()) {
             for (s in this.manager.activeAmazon) {
                 if (s.amazon != null && s.amazon != this) {
-                    var dhElementsCount4: Int;
-                    dhElementsCount4 = dh.elementsCount;
-                    for (var337 in 0...dhElementsCount4) {
-                        if (!dh.all[var337].out) {
-                            var var345: tool.DecisionHelper.DecisionElement<Dynamic>;
-                            var345 = dh.all[var337];
-                            var score5: Float;
-                            score5 = var345.score;
-                            var item5: tool.CPoint;
-                            item5 = dh.all[var337].item;
-                            var amazonCx2: Null<Float>;
-                            amazonCx2 = (s.amazon.cx : Float);
-                            var amazonCy2: Null<Float>;
-                            amazonCy2 = (s.amazon.cy : Float);
-                            var var53: Float;
-                            if (null != null) {
-                                var cx11: Float;
-                                cx11 = item5.cx;
-                                var cy11: Float;
-                                cy11 = item5.cy;
-                                var cx12: Float;
-                                cx12 = null.cx;
-                                var cy12: Float;
-                                cy12 = null.cy;
-                                var53 = Math.sqrt((cx11 - cx12) * (cx11 - cx12) + (cy11 - cy12) * (cy11 - cy12));
-                            } else {
-                                var cx13: Float;
-                                cx13 = item5.cx;
-                                var cy13: Float;
-                                cy13 = item5.cy;
-                                var var385: Float;
-                                var385 = cast(amazonCx2, Float);
-                                var var386: Float;
-                                var386 = cast(amazonCy2, Float);
-                                var53 = Math.sqrt((cx13 - var385) * (cx13 - var385) + (cy13 - var386) * (cy13 - var386));
-                            }
-                            var amazonCx: Null<Float>;
-                            amazonCx = (s.amazon.cx : Float);
-                            var amazonCy: Null<Float>;
-                            amazonCy = (s.amazon.cy : Float);
-                            var var415: Float;
-                            var var416: Float;
-                            if (null != null) {
-                                var cx14: Float;
-                                cx14 = item5.cx;
-                                var cy14: Float;
-                                cy14 = item5.cy;
-                                var cx15: Float;
-                                cx15 = null.cx;
-                                var cy15: Float;
-                                cy15 = null.cy;
-                                var415 = Math.sqrt((cx14 - cx15) * (cx14 - cx15) + (cy14 - cy15) * (cy14 - cy15));
-                                var416 = var415;
-                            } else {
-                                var cx16: Float;
-                                cx16 = item5.cx;
-                                var cy16: Float;
-                                cy16 = item5.cy;
-                                var var421: Float;
-                                var421 = cast(amazonCx, Float);
-                                var var422: Float;
-                                var422 = cast(amazonCy, Float);
-                                var415 = Math.sqrt((cx16 - var421) * (cx16 - var421) + (cy16 - var422) * (cy16 - var422));
-                                var416 = var415;
-                            }
-                            var345.score = score5 + 1.0 / ((var53 < 0.0 ? -var53 : var53) * (var415 < 0.0 ? -var416 : var416) * -100.0);
+                    dh.score(function(element1) {
+                        var var53: Float;
+                        var target4: tool.CPoint = null;
+                        var tx4: Null<Float> = s.amazon.cx;
+                        var ty4: Null<Float> = s.amazon.cy;
+                        if (target4 != null) {
+                            var cx11: Float = element1.cx;
+                            var cy11: Float = element1.cy;
+                            var cx12: Float = target4.cx;
+                            var cy12: Float = target4.cy;
+                            var53 = Math.sqrt((cx11 - cx12) * (cx11 - cx12) + (cy11 - cy12) * (cy11 - cy12));
+                        } else {
+                            var cx13: Float = element1.cx;
+                            var cy13: Float = element1.cy;
+                            var var385: Float = tx4;
+                            var var386: Float = ty4;
+                            var53 = Math.sqrt((cx13 - var385) * (cx13 - var385) + (cy13 - var386) * (cy13 - var386));
                         }
-                    }
+                        var var415: Float;
+                        var var416: Float;
+                        var target5: tool.CPoint = null;
+                        var tx5: Null<Float> = s.amazon.cx;
+                        var ty5: Null<Float> = s.amazon.cy;
+                        if (target5 != null) {
+                            var cx14: Float = element1.cx;
+                            var cy14: Float = element1.cy;
+                            var cx15: Float = target5.cx;
+                            var cy15: Float = target5.cy;
+                            var415 = Math.sqrt((cx14 - cx15) * (cx14 - cx15) + (cy14 - cy15) * (cy14 - cy15));
+                            var416 = var415;
+                        } else {
+                            var cx16: Float = element1.cx;
+                            var cy16: Float = element1.cy;
+                            var var421: Float = tx5;
+                            var var422: Float = ty5;
+                            var415 = Math.sqrt((cx16 - var421) * (cx16 - var421) + (cy16 - var422) * (cy16 - var422));
+                            var416 = var415;
+                        }
+                        return 1.0 / ((var53 < 0.0 ? -var53 : var53) * (var415 < 0.0 ? -var416 : var416) * -100.0);
+                    });
                 }
             }
         }
-        for (var443 in 0...(dh.elementsCount)) {
-            if (!dh.all[var443].out) {
-                var item6: tool.CPoint;
-                item6 = dh.all[var443].item;
-                var var458: LevelMap = (this._level == null ? null : this._level.map);
-                var var64: Platform;
-                var64 = var458.platformGrid[item6.cx + item6.cy * var458.wid];
-                var var471: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var471 = dh.all[var443];
-                var471.score += (var64 != null && var64.wid > 1 ? 2.0 : 0.0);
-            }
-        }
+        dh.score(function(element4) {
+            var var458: LevelMap = (this._level == null ? null : this._level.map);
+            var var64: Platform = var458.platformGrid[element4.cx + element4.cy * var458.wid];
+            return var64 != null && var64.wid > 1 ? 2.0 : 0.0;
+        });
         if (far == false) {
             for (var482 in 0...(dh.elementsCount)) {
                 if (!dh.all[var482].out && (function(pt: tool.CPoint): Bool {
         var var6: LevelMap;
-        var mArray: Array<Dynamic>;
-        var ptCx: Int;
-        var ptCy: Int;
         var var15: Bool;
         if (this.life > 0 && !this.destroyed) {
             if (this._level == null) {
@@ -572,11 +474,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             }
             var room: Room = var6.getRoomAt(pt.cx, pt.cy);
             if (room != null && room.hasMarker("CustomEntity", "behindDoor")) {
-                mArray = room.getMarkerRects("CustomEntity", "behindDoor");
-                for (marker in (cast mArray : Array<tool.CRect>)) {
+                for (marker in (cast room.getMarkerRects("CustomEntity", "behindDoor") : Array<tool.CRect>)) {
                     if (marker != null) {
-                        ptCx = pt.cx;
-                        ptCy = pt.cy;
+                        var ptCx: Int = pt.cx;
+                        var ptCy: Int = pt.cy;
                         var15 = ptCx >= marker.cx && marker.cx + marker.wid - 1 >= ptCx && ptCy >= marker.cy && marker.cy + marker.hei - 1 >= ptCy;
                     } else {
                         var15 = false;
@@ -594,26 +495,16 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             }
             for (var505 in 0...(dh.elementsCount)) {
                 if (!dh.all[var505].out) {
-                    var var514: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var514 = dh.all[var505];
-                    var514.score += (function(pt: tool.CPoint): Float {
-        var mArray: Array<Dynamic>;
-        var ptCx: Int;
-        var ptCy: Int;
+                    dh.all[var505].score += (function(pt: tool.CPoint): Float {
         var var15: Bool;
-        var m: tool.CRect;
-        var ptCx2: Int;
-        var ptCy2: Int;
         var var56: Bool;
-        var var3: LevelMap = (this._level == null ? null : this._level.map);
-        var room: Room = var3.getRoomAt(pt.cx, pt.cy);
+        var room: Room = ((this._level == null ? null : this._level.map)).getRoomAt(pt.cx, pt.cy);
         if (room != null) {
             if (room.hasMarker("CustomEntity", "noChase")) {
-                mArray = room.getMarkerRects("CustomEntity", "noChase");
-                for (marker in (cast mArray : Array<tool.CRect>)) {
+                for (marker in (cast room.getMarkerRects("CustomEntity", "noChase") : Array<tool.CRect>)) {
                     if (marker != null) {
-                        ptCx = pt.cx;
-                        ptCy = pt.cy;
+                        var ptCx: Int = pt.cx;
+                        var ptCy: Int = pt.cy;
                         var15 = ptCx >= marker.cx && marker.cx + marker.wid - 1 >= ptCx && ptCy >= marker.cy && marker.cy + marker.hei - 1 >= ptCy;
                     } else {
                         var15 = false;
@@ -624,10 +515,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 }
             }
             if (room.hasMarker("CustomEntity", "dashMode")) {
-                m = room.getMarkerRect("CustomEntity", "dashMode");
+                var m: tool.CRect = room.getMarkerRect("CustomEntity", "dashMode");
                 if (m != null) {
-                    ptCx2 = pt.cx;
-                    ptCy2 = pt.cy;
+                    var ptCx2: Int = pt.cx;
+                    var ptCy2: Int = pt.cy;
                     var56 = ptCx2 >= m.cx && m.cx + m.wid - 1 >= ptCx2 && ptCy2 >= m.cy && m.cy + m.hei - 1 >= ptCy2;
                 } else {
                     var56 = false;
@@ -643,16 +534,13 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             }
             for (var529 in 0...(dh.elementsCount)) {
                 if (!dh.all[var529].out && (function(pt: tool.CPoint): Bool {
-        var ptCx: Int;
-        var ptCy: Int;
         var var12: Bool;
-        var var3: LevelMap = (this._level == null ? null : this._level.map);
-        var room: Room = var3.getRoomAt(pt.cx, pt.cy);
+        var room: Room = ((this._level == null ? null : this._level.map)).getRoomAt(pt.cx, pt.cy);
         if (room != null && room.hasMarker("CustomEntity", "dashMode")) {
             var m: tool.CRect = room.getMarkerRect("CustomEntity", "dashMode");
             if (m != null) {
-                ptCx = pt.cx;
-                ptCy = pt.cy;
+                var ptCx: Int = pt.cx;
+                var ptCy: Int = pt.cy;
                 var12 = ptCx >= m.cx && m.cx + m.wid - 1 >= ptCx && ptCy >= m.cy && m.cy + m.hei - 1 >= ptCy;
             } else {
                 var12 = false;
@@ -669,17 +557,13 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         } else {
             for (var553 in 0...(dh.elementsCount)) {
                 if (!dh.all[var553].out && (function(pt: tool.CPoint): Bool {
-        var ptCx: Int;
-        var ptCy: Int;
         var var15: Bool;
-        var var3: LevelMap = (this._level == null ? null : this._level.map);
-        var room: Room = var3.getRoomAt(pt.cx, pt.cy);
+        var room: Room = ((this._level == null ? null : this._level.map)).getRoomAt(pt.cx, pt.cy);
         if (room != null && room.hasMarker("CustomEntity", "noChase")) {
-            var mArray: Array<Dynamic> = room.getMarkerRects("CustomEntity", "noChase");
-            for (marker in (cast mArray : Array<tool.CRect>)) {
+            for (marker in (cast room.getMarkerRects("CustomEntity", "noChase") : Array<tool.CRect>)) {
                 if (marker != null) {
-                    ptCx = pt.cx;
-                    ptCy = pt.cy;
+                    var ptCx: Int = pt.cx;
+                    var ptCy: Int = pt.cy;
                     var15 = ptCx >= marker.cx && marker.cx + marker.wid - 1 >= ptCx && ptCy >= marker.cy && marker.cy + marker.hei - 1 >= ptCy;
                 } else {
                     var15 = false;
@@ -697,17 +581,13 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         }
         for (var577 in 0...(dh.elementsCount)) {
             if (!dh.all[var577].out && (function(pt: tool.CPoint): Bool {
-        var ptCx: Int;
-        var ptCy: Int;
         var var15: Bool;
-        var var3: LevelMap = (this._level == null ? null : this._level.map);
-        var room: Room = var3.getRoomAt(pt.cx, pt.cy);
+        var room: Room = ((this._level == null ? null : this._level.map)).getRoomAt(pt.cx, pt.cy);
         if (room != null && room.hasMarker("CustomEntity", "noChaseBelow")) {
-            var mArray: Array<Dynamic> = room.getMarkerRects("CustomEntity", "noChaseBelow");
-            for (marker in (cast mArray : Array<tool.CRect>)) {
+            for (marker in (cast room.getMarkerRects("CustomEntity", "noChaseBelow") : Array<tool.CRect>)) {
                 if (marker != null) {
-                    ptCx = pt.cx;
-                    ptCy = pt.cy;
+                    var ptCx: Int = pt.cx;
+                    var ptCy: Int = pt.cy;
                     var15 = ptCx >= marker.cx && marker.cx + marker.wid - 1 >= ptCx && ptCy >= marker.cy && marker.cy + marker.hei - 1 >= ptCy;
                 } else {
                     var15 = false;

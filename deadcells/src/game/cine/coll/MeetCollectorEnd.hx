@@ -28,8 +28,6 @@ class MeetCollectorEnd extends GameCinematic {
     public var boss: en.mob.boss.Collector;
 
     public function new(onEnd: (Void -> Void)) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         super();
         this.hero = pr.Game.ME.hero;
         this.collector = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 54831) : Array<en.inter.npc.Collector>)[0];
@@ -45,18 +43,17 @@ class MeetCollectorEnd extends GameCinematic {
         var cureMachine2: en.inter.CureMachine = this.cureMachine;
         var posCureMachineHole: tool.FPoint = new tool.FPoint(cureMachine2.hole.x, cureMachine2.hole.y);
         var cells: Array<UpgradeCell> = ([] : Array<UpgradeCell>);
-        var i: Int = 0;
         var c: UpgradeCell;
-        while (i < 100) {
-            i++;
+        for (_ in 0...100) {
             c = new UpgradeCell(pr.Game.ME, true, cast 0, null);
             var var116: pr.Game = pr.Game.ME;
-            var curLevel2: pr.Level = var116.curLevel;
             var116.curLevel.scroller.addChildAt(c, Const.DP_ROOM_MAIN);
             cells.push(c);
             var var118: Null<Int> = 0;
             var var120: Null<Float> = 0.5;
             var var35: Null<Float> = 0.5;
+            var smooth_blueGlow: Null<Bool> = null;
+            var parent_blueGlow: h2d.Object<Dynamic> = null;
             if (var35 == null) {
                 var35 = 0.0;
             }
@@ -67,16 +64,16 @@ class MeetCollectorEnd extends GameCinematic {
                 var118 = 0;
             }
             var blueGlow: HSprite = new HSprite(Assets.fx, "fxGlowBlue", var118);
-            if (__dcNp != null) {
-                __dcNp.addChild(blueGlow);
+            if (parent_blueGlow != null) {
+                parent_blueGlow.addChild(blueGlow);
             }
             var blueGlowPivot: SpritePivot = blueGlow.pivot;
             blueGlowPivot.centerFactorX = cast(var120, Float);
             blueGlowPivot.centerFactorY = cast(var35, Float);
             blueGlowPivot.usingFactor = true;
             blueGlowPivot.isUndefined = false;
-            if (__dcNs != null) {
-                blueGlow.smooth = __dcNs;
+            if (smooth_blueGlow != null) {
+                blueGlow.smooth = smooth_blueGlow;
             }
             blueGlow.alpha = 0.5;
             blueGlow.blendMode = h2d.BlendMode.Add;
@@ -97,31 +94,18 @@ class MeetCollectorEnd extends GameCinematic {
         pr.Game.ME.delayer.addS(null, function() {
         
         
-        var var54: (Void -> Float);
-        var var56: ((Float) -> Void);
         
         
-        var c: UpgradeCell;
         this.cureMachine.onSkip();
         this.hero.setPosCase(this.collector.cx - 5, this.collector.cy - 1, null, null);
         pr.Game.ME.curLevel.viewport.stopTracking();
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
         
         
         
 
-        tw2.terminate_(function(): Dynamic { return curLevelViewport.realX; }, function(var1: Dynamic): Void { curLevelViewport.realX = cast(var1, Float); }, false);
-        var tw3: Tweenie = curLevelViewport.tw;
-        var var53: (Void -> Dynamic) = () -> curLevelViewport.realY;
-        if (var53 == null) {
-            var54 = null;
-        } else {
-            var54 = () -> cast(var53(), Float);
-        }
-        var var55: ((Dynamic) -> Void) = (var1) -> curLevelViewport.realY = cast(var1, Float);
-        var56 = var55;
-        tw3.terminate_(var54, var56, false);
+        curLevelViewport.tw.terminate_(function(): Dynamic { return curLevelViewport.realX; }, function(var1: Dynamic): Void { curLevelViewport.realX = cast(var1, Float); }, false);
+        curLevelViewport.tw.terminate_(function(): Dynamic { return curLevelViewport.realY; }, function(var1: Dynamic): Void { curLevelViewport.realY = cast(var1, Float); }, false);
         var cd2: Cooldown = curLevelViewport.cd;
         for (var24 in cd2.cdList) {
             if (var24.k == 155189248) {
@@ -145,19 +129,16 @@ class MeetCollectorEnd extends GameCinematic {
             }
         }
         var curLevelViewport3: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw4: Tweenie = curLevelViewport3.tw;
         
         
         
 
-        tw4.create_(function(): Dynamic { return curLevelViewport3.zoom; }, function(var1: Dynamic): Void { curLevelViewport3.set_zoom(cast(var1, Float)); }, null, 1.0, null, cast 0).update(curLevelViewport3.updateSizes);
+        curLevelViewport3.tw.create_(function(): Dynamic { return curLevelViewport3.zoom; }, function(var1: Dynamic): Void { curLevelViewport3.set_zoom(cast(var1, Float)); }, null, 1.0, null, cast 0).update(curLevelViewport3.updateSizes);
         var curLevelViewport4: Viewport = pr.Game.ME.curLevel.viewport;
         var hero3: en.Hero = this.hero;
         var hero2: en.Hero = this.hero;
-        var var112: Float = hero3.cx + hero3.xr;
-        curLevelViewport4.x = curLevelViewport4.tx = var112 * 24.0 + 75.0;
-        var var125: Float = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5;
-        curLevelViewport4.y = curLevelViewport4.ty = var125 - 50.0;
+        curLevelViewport4.x = curLevelViewport4.tx = (hero3.cx + hero3.xr) * 24.0 + 75.0;
+        curLevelViewport4.y = curLevelViewport4.ty = ((hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5) - 50.0;
         curLevelViewport4.dx = curLevelViewport4.dy = 0.0;
         curLevelViewport4.updateRealPos();
         curLevelViewport4.oldRealX = curLevelViewport4.realX;
@@ -166,11 +147,10 @@ class MeetCollectorEnd extends GameCinematic {
         this.collector.destroy();
         var var144: Int = 0;
         while (true) {
-            var length2: Int = cells.length;
-            if (var144 >= length2) {
+            if (var144 >= cells.length) {
                 break;
             }
-            c = cells[var144];
+            var c: UpgradeCell = cells[var144];
             var144++;
             if (c != null && c.parent != null) {
                 c.parent.removeChild(c);
@@ -184,14 +164,8 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
 
-        var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.3, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.3, null, 500.0).update(curLevelViewport.updateSizes);
     
         }, 0, null);
         var hero2: en.Hero = this.hero;
@@ -204,54 +178,10 @@ class MeetCollectorEnd extends GameCinematic {
                 var51 = hero2._level.map;
             }
             if (var51 != null) {
-                var var149: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                var cx2: Int;
-                cx2 = hero2.cx;
-                var var154: Int;
-                var154 = hero2.cy + 1;
                 var var178: LevelMap;
                 var var180: Int;
                 var var181: Int;
-                if (var149.hasColl(cx2, var154)) {
-                    var yr2: Float;
-                    yr2 = hero2.yr;
-                    if (hero2._level == null) {
-                        var54 = null;
-                    } else {
-                        var54 = hero2._level.map;
-                    }
-                    var groundYr: Float;
-                    groundYr = var54.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                    if (yr2 >= groundYr && hero2.dy == 0.0) {
-                        var62 = true;
-                    } else {
-                        if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            if (hero2._level == null) {
-                                var178 = null;
-                            } else {
-                                var178 = hero2._level.map;
-                            }
-                            var180 = hero2.cx;
-                            var181 = hero2.cy;
-                            var62 = var180 >= 0 && var180 < var178.wid && var181 >= 0 && var181 < var178.hei && var178.collisions[var180 + var181 * var178.wid] & 512 != 0;
-                        } else {
-                            var62 = false;
-                        }
-                    }
-                } else {
-                    if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                        if (hero2._level == null) {
-                            var178 = null;
-                        } else {
-                            var178 = hero2._level.map;
-                        }
-                        var180 = hero2.cx;
-                        var181 = hero2.cy;
-                        var62 = var180 >= 0 && var180 < var178.wid && var181 >= 0 && var181 < var178.hei && var178.collisions[var180 + var181 * var178.wid] & 512 != 0;
-                    } else {
-                        var62 = false;
-                    }
-                }
+                var62 = (hero2._level == null ? null : hero2._level.map).hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map); var sx: Int = hero2.cx; var sy: Int = hero2.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; });
             } else {
                 var62 = false;
             }
@@ -259,10 +189,9 @@ class MeetCollectorEnd extends GameCinematic {
             var62 = false;
         }
         if (!var62) {
-            this.cm.__add(function() {
+            this.cm.__add(function(): Void {
         var var40: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(171966464, 99999.0 * this.cd.baseFps, false, null);
+        this.cd._setCd(171966464, 99999.0 * this.cd.baseFps, false, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
@@ -356,8 +285,7 @@ class MeetCollectorEnd extends GameCinematic {
             var6 = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -381,8 +309,7 @@ class MeetCollectorEnd extends GameCinematic {
             var6 = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -396,11 +323,8 @@ class MeetCollectorEnd extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var cureMachineFocusTop: en.FocusEntity = this.cureMachine.focusTop;
         var cureMachineFocusTop2: en.FocusEntity = this.cureMachine.focusTop;
-        var var14: Float = cureMachineFocusTop.cx + cureMachineFocusTop.xr;
-        curLevelViewport.x = curLevelViewport.tx = var14 * 24.0;
-        var var20: Float = cureMachineFocusTop2.cy + cureMachineFocusTop2.yr;
-        var var24: Float = cureMachineFocusTop2.hei * 0.5;
-        curLevelViewport.y = curLevelViewport.ty = var20 * 24.0 - var24;
+        curLevelViewport.x = curLevelViewport.tx = (cureMachineFocusTop.cx + cureMachineFocusTop.xr) * 24.0;
+        curLevelViewport.y = curLevelViewport.ty = (cureMachineFocusTop2.cy + cureMachineFocusTop2.yr) * 24.0 - (cureMachineFocusTop2.hei * 0.5);
         curLevelViewport.dx = curLevelViewport.dy = 0.0;
         curLevelViewport.updateRealPos();
         curLevelViewport.oldRealX = curLevelViewport.realX;
@@ -410,41 +334,28 @@ class MeetCollectorEnd extends GameCinematic {
 
     
         }, 300, null);
-        this.cm.__add(function() {
+        this.cm.__add(function(): Void {
         
-        var var54: (Void -> Float);
-        var var56: ((Float) -> Void);
         var var86: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var viewportX: Float = pr.Game.ME.curLevel.viewport.x;
         var cureMachineFocusBot: en.FocusEntity = this.cureMachine.focusBot;
         var var49: Float = (cureMachineFocusBot.cy + cureMachineFocusBot.yr) * 24.0 - cureMachineFocusBot.hei * 0.5;
-        var tw2: Tweenie = curLevelViewport.tw;
         
         
         
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.realX; }, function(var1: Dynamic): Void {
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.realX; }, function(var1: Dynamic): Void {
 
         (curLevelViewport).realX = cast(var1, Float);
     
         }, null, viewportX, null, cast 3000);
-        var tw3: Tweenie = curLevelViewport.tw;
-        var var53: (Void -> Dynamic) = () -> curLevelViewport.realY;
-        if (var53 == null) {
-            var54 = null;
-        } else {
-            var54 = () -> cast(var53(), Float);
-        }
-        var var55: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.realY; }, function(var1: Dynamic): Void {
 
         (curLevelViewport).realY = cast(var1, Float);
     
-        };
-        var56 = var55;
-        tw3.create_(var54, var56, null, var49, null, cast 3000);
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(155189248, 3.0 * curLevelViewport.cd.baseFps, false, null);
+        }, null, var49, null, cast 3000);
+        curLevelViewport.cd._setCd(155189248, 3.0 * curLevelViewport.cd.baseFps, false, null);
         curLevelViewport.goTo(viewportX, var49, true);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -460,20 +371,13 @@ class MeetCollectorEnd extends GameCinematic {
             var6 = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.3, null, 1500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.3, null, 1500.0).update(curLevelViewport.updateSizes);
     
         }, 0, null);
         this.cm.__add(function() {
@@ -546,8 +450,7 @@ class MeetCollectorEnd extends GameCinematic {
         var var44: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -562,17 +465,16 @@ class MeetCollectorEnd extends GameCinematic {
     
         }, 500, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/cine/rtc_collector_cells_load.wav", hxd.res.Sound) : hxd.res.Sound), this.hero.get_headX(), this.hero.get_headY() - 48.0, null, null, null);
+        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion19Loader = hxd.Res.get_loader();
+        rtMotion19Target.playEventAt(rtMotion19Loader.loadCache("sfx/cine/rtc_collector_cells_load.wav", hxd.res.Sound), this.hero.get_headX(), this.hero.get_headY() - 48.0, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
     }, 0, null);
-        this.cm.__add(function() {
+        this.cm.__add(function(): Void {
         var var40: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(176160768, 0.5 * this.cd.baseFps, false, null);
+        this.cd._setCd(176160768, 0.5 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 5.0);
@@ -584,62 +486,37 @@ class MeetCollectorEnd extends GameCinematic {
         for (c in cells) {
             this.cm.__add(function(): Void {
 
-        var headX: Float = this.hero.get_headX();
-        var var11: Float = this.hero.get_headY() - 48.0;
+        var moved20283: Float = this.hero.get_headX();
+        var moved20349: Float = (this.hero.get_headY() - 48.0);
         c.posChanged = true;
-        c.x = headX;
+        c.x = moved20283;
         c.posChanged = true;
-        c.y = var11;
+        c.y = moved20349;
     
         }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
-        var tw5: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> c.cellScale;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> c.cellScale = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw5, var5, var7, null, 1.0, 200.0);
-        _tween.end(function() {
-        var var21: (Void -> Float);
-        var var23: ((Float) -> Void);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return c.cellScale; }, function(this_: Dynamic): Void { c.cellScale = cast(this_, Float); }, null, 1.0, null, 200.0);
+        _tween.end(function(): Void {
         
         
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/cine/upgrade_invest.wav", hxd.res.Sound) : hxd.res.Sound), c.x, c.y, null, null, null);
-        var tw3: Tweenie = this.tw;
-        var var20: (Void -> Dynamic) = () -> c.x;
-        if (var20 == null) {
-            var21 = null;
-        } else {
-            var21 = () -> cast(var20(), Float);
-        }
-        var var22: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        var rtMotion105Target = pr.Game.ME.curLevel.lAudio;
+        var rtMotion105Loader = hxd.Res.get_loader();
+        rtMotion105Target.playEventAt(rtMotion105Loader.loadCache("sfx/cine/upgrade_invest.wav", hxd.res.Sound), c.x, c.y, null, null, null);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return c.x; }, function(this_: Dynamic): Void {
         c.posChanged = true;
         c.x = cast(this_, Float);
-        };
-        var23 = var22;
-        var _tween: Tween = Tweenie.inlineL357(tw3, var21, var23, null, posCureMachineHole.x, (0.1 + Math.random() * 0.1) * 1000.0);
-        var tw4: Tweenie = this.tw;
+        }, null, posCureMachineHole.x, null, (0.1 + Math.random() * 0.1) * 1000.0);
         
         
         
 
-        _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return c.y; }, function(this_: Dynamic) {
+        _tween = this.tw.create_(function(): Dynamic { return c.y; }, function(this_: Dynamic): Void {
         c.posChanged = true;
         c.y = cast(this_, Float);
-        }, null, posCureMachineHole.y, (0.1 + Math.random() * 0.1) * 1000.0);
+        }, null, posCureMachineHole.y, null, (0.1 + Math.random() * 0.1) * 1000.0);
         _tween.end(function() {
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> c.cellScale;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> c.cellScale = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 200.0);
-        _tween.end(function() {
+        (this.tw.create_(function(): Dynamic { return c.cellScale; }, function(this_: Dynamic): Void { c.cellScale = cast(this_, Float); }, null, 0.0, null, 200.0)).end(function() {
         if (c != null && c.parent != null) {
             c.parent.removeChild(c);
         }
@@ -679,28 +556,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 0.3);
     }, 0, null);
-        this.cm.__add(function() {
-        var tw2: Tweenie;
-        var var21: (Void -> Dynamic);
-        var var22: (Void -> Float);
-        var var23: ((Dynamic) -> Void);
-        var var24: ((Float) -> Void);
-        var tw3: Tweenie;
-        var var51: (Void -> Dynamic);
-        var var52: (Void -> Float);
-        var var53: ((Dynamic) -> Void);
-        var var54: ((Float) -> Void);
-        var tw4: Tweenie;
-        var var89: (Void -> Dynamic);
-        var var90: (Void -> Float);
-        var var91: ((Dynamic) -> Void);
-        var var92: ((Float) -> Void);
-        var tw5: Tweenie;
-        var var102: (Void -> Dynamic);
-        var var103: (Void -> Float);
-        var cureMachine2: ((Dynamic) -> Void);
-        var var105: ((Float) -> Void);
-        var cd2: tool.Cooldown;
+        this.cm.__add(function(): Void {
         var var119: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
@@ -709,75 +565,43 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var audioTmp3 = arg0CureMachine._level.lAudio;
-            var loaderTmp3 = hxd.Res.get_loader();
-            audioTmp3.playEventAt((cast loaderTmp3.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var rtMotion1143Target = arg0CureMachine._level.lAudio;
+            var rtMotion1143Loader = hxd.Res.get_loader();
+            rtMotion1143Target.playEventAt(rtMotion1143Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
-                tw2 = arg0CureMachine.tw;
-                var21 = () -> arg0CureMachine.frontBlue.alpha;
-                if (var21 == null) {
-                    var22 = null;
-                } else {
-                    var22 = () -> cast(var21(), Float);
-                }
-                var23 = function(var1: Dynamic): Void {
+                var tw2: Tweenie = arg0CureMachine.tw;
+                tw2.create_(function(): Dynamic { return arg0CureMachine.frontBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontBlue.alpha = cast(var1, Float);
     
-        };
-                var24 = var23;
-                tw2.create_(var22, var24, null, 0.0, null, cast 4000);
-                tw3 = arg0CureMachine.tw;
-                var51 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                if (var51 == null) {
-                    var52 = null;
-                } else {
-                    var52 = () -> cast(var51(), Float);
-                }
-                var53 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 4000);
+                var tw3: Tweenie = arg0CureMachine.tw;
+                tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                var54 = var53;
-                tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                var audioTmp4 = arg0CureMachine._level.lAudio;
-                var loaderTmp4 = hxd.Res.get_loader();
-                audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+        }, null, 1.0, null, cast 4000);
+                var rtMotion2487Target = arg0CureMachine._level.lAudio;
+                var rtMotion2487Loader = hxd.Res.get_loader();
+                rtMotion2487Target.playEventAt(rtMotion2487Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
-                    tw4 = arg0CureMachine.tw;
-                    var89 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                    if (var89 == null) {
-                        var90 = null;
-                    } else {
-                        var90 = () -> cast(var89(), Float);
-                    }
-                    var91 = function(var1: Dynamic): Void {
+                    var tw4: Tweenie = arg0CureMachine.tw;
+                    tw4.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                    var92 = var91;
-                    tw4.create_(var90, var92, null, 0.0, null, cast 1000);
-                    tw5 = arg0CureMachine.tw;
-                    var102 = () -> arg0CureMachine.smallTankFill.scaleY;
-                    if (var102 == null) {
-                        var103 = null;
-                    } else {
-                        var103 = () -> cast(var102(), Float);
-                    }
-                    cureMachine2 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 1000);
+                    var tw5: Tweenie = arg0CureMachine.tw;
+                    tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
         arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
-        };
-                    var105 = cureMachine2;
-                    tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    cd2 = arg0CureMachine.cd;
+        }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                    var cd2: tool.Cooldown = arg0CureMachine.cd;
                     cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
@@ -799,28 +623,7 @@ class MeetCollectorEnd extends GameCinematic {
 
     
         }, 1000, null);
-        this.cm.__add(function() {
-        var tw2: Tweenie;
-        var var21: (Void -> Dynamic);
-        var var22: (Void -> Float);
-        var var23: ((Dynamic) -> Void);
-        var var24: ((Float) -> Void);
-        var tw3: Tweenie;
-        var var51: (Void -> Dynamic);
-        var var52: (Void -> Float);
-        var var53: ((Dynamic) -> Void);
-        var var54: ((Float) -> Void);
-        var tw4: Tweenie;
-        var var89: (Void -> Dynamic);
-        var var90: (Void -> Float);
-        var var91: ((Dynamic) -> Void);
-        var var92: ((Float) -> Void);
-        var tw5: Tweenie;
-        var var102: (Void -> Dynamic);
-        var var103: (Void -> Float);
-        var cureMachine2: ((Dynamic) -> Void);
-        var var105: ((Float) -> Void);
-        var cd2: tool.Cooldown;
+        this.cm.__add(function(): Void {
         var var119: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
@@ -829,75 +632,43 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var audioTmp5 = arg0CureMachine._level.lAudio;
-            var loaderTmp5 = hxd.Res.get_loader();
-            audioTmp5.playEventAt((cast loaderTmp5.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var rtMotion1145Target = arg0CureMachine._level.lAudio;
+            var rtMotion1145Loader = hxd.Res.get_loader();
+            rtMotion1145Target.playEventAt(rtMotion1145Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
-                tw2 = arg0CureMachine.tw;
-                var21 = () -> arg0CureMachine.frontBlue.alpha;
-                if (var21 == null) {
-                    var22 = null;
-                } else {
-                    var22 = () -> cast(var21(), Float);
-                }
-                var23 = function(var1: Dynamic): Void {
+                var tw2: Tweenie = arg0CureMachine.tw;
+                tw2.create_(function(): Dynamic { return arg0CureMachine.frontBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontBlue.alpha = cast(var1, Float);
     
-        };
-                var24 = var23;
-                tw2.create_(var22, var24, null, 0.0, null, cast 4000);
-                tw3 = arg0CureMachine.tw;
-                var51 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                if (var51 == null) {
-                    var52 = null;
-                } else {
-                    var52 = () -> cast(var51(), Float);
-                }
-                var53 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 4000);
+                var tw3: Tweenie = arg0CureMachine.tw;
+                tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                var54 = var53;
-                tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                var audioTmp6 = arg0CureMachine._level.lAudio;
-                var loaderTmp6 = hxd.Res.get_loader();
-                audioTmp6.playEventAt((cast loaderTmp6.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+        }, null, 1.0, null, cast 4000);
+                var rtMotion2489Target = arg0CureMachine._level.lAudio;
+                var rtMotion2489Loader = hxd.Res.get_loader();
+                rtMotion2489Target.playEventAt(rtMotion2489Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
-                    tw4 = arg0CureMachine.tw;
-                    var89 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                    if (var89 == null) {
-                        var90 = null;
-                    } else {
-                        var90 = () -> cast(var89(), Float);
-                    }
-                    var91 = function(var1: Dynamic): Void {
+                    var tw4: Tweenie = arg0CureMachine.tw;
+                    tw4.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                    var92 = var91;
-                    tw4.create_(var90, var92, null, 0.0, null, cast 1000);
-                    tw5 = arg0CureMachine.tw;
-                    var102 = () -> arg0CureMachine.smallTankFill.scaleY;
-                    if (var102 == null) {
-                        var103 = null;
-                    } else {
-                        var103 = () -> cast(var102(), Float);
-                    }
-                    cureMachine2 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 1000);
+                    var tw5: Tweenie = arg0CureMachine.tw;
+                    tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
         arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
-        };
-                    var105 = cureMachine2;
-                    tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    cd2 = arg0CureMachine.cd;
+        }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                    var cd2: tool.Cooldown = arg0CureMachine.cd;
                     cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
@@ -922,14 +693,8 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, cast 1000).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, cast 1000).update(curLevelViewport.updateSizes);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -948,8 +713,7 @@ class MeetCollectorEnd extends GameCinematic {
             var6 = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -1039,14 +803,8 @@ class MeetCollectorEnd extends GameCinematic {
         }, 500, null);
         this.cm.__add(function(): Void {
 
-        var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.5, null, cast 3000).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.5, null, cast 3000).update(curLevelViewport.updateSizes);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -1058,8 +816,7 @@ class MeetCollectorEnd extends GameCinematic {
             var6 = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function() {
@@ -1067,28 +824,7 @@ class MeetCollectorEnd extends GameCinematic {
         var arg0Collector2: en.inter.npc.Collector = this.collector;
         pr.Game.ME.curLevel.viewport.goTo((arg0Collector.cx + arg0Collector.xr) * 24.0, (arg0Collector2.cy + arg0Collector2.yr) * 24.0 - arg0Collector2.hei * 0.5, null);
     }, 0, null);
-        this.cm.__add(function() {
-        var tw2: Tweenie;
-        var var21: (Void -> Dynamic);
-        var var22: (Void -> Float);
-        var var23: ((Dynamic) -> Void);
-        var var24: ((Float) -> Void);
-        var tw3: Tweenie;
-        var var51: (Void -> Dynamic);
-        var var52: (Void -> Float);
-        var var53: ((Dynamic) -> Void);
-        var var54: ((Float) -> Void);
-        var tw4: Tweenie;
-        var var89: (Void -> Dynamic);
-        var var90: (Void -> Float);
-        var var91: ((Dynamic) -> Void);
-        var var92: ((Float) -> Void);
-        var tw5: Tweenie;
-        var var102: (Void -> Dynamic);
-        var var103: (Void -> Float);
-        var cureMachine2: ((Dynamic) -> Void);
-        var var105: ((Float) -> Void);
-        var cd2: tool.Cooldown;
+        this.cm.__add(function(): Void {
         var var119: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
@@ -1097,75 +833,43 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var audioTmp7 = arg0CureMachine._level.lAudio;
-            var loaderTmp7 = hxd.Res.get_loader();
-            audioTmp7.playEventAt((cast loaderTmp7.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var rtMotion1147Target = arg0CureMachine._level.lAudio;
+            var rtMotion1147Loader = hxd.Res.get_loader();
+            rtMotion1147Target.playEventAt(rtMotion1147Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
-                tw2 = arg0CureMachine.tw;
-                var21 = () -> arg0CureMachine.frontBlue.alpha;
-                if (var21 == null) {
-                    var22 = null;
-                } else {
-                    var22 = () -> cast(var21(), Float);
-                }
-                var23 = function(var1: Dynamic): Void {
+                var tw2: Tweenie = arg0CureMachine.tw;
+                tw2.create_(function(): Dynamic { return arg0CureMachine.frontBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontBlue.alpha = cast(var1, Float);
     
-        };
-                var24 = var23;
-                tw2.create_(var22, var24, null, 0.0, null, cast 4000);
-                tw3 = arg0CureMachine.tw;
-                var51 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                if (var51 == null) {
-                    var52 = null;
-                } else {
-                    var52 = () -> cast(var51(), Float);
-                }
-                var53 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 4000);
+                var tw3: Tweenie = arg0CureMachine.tw;
+                tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                var54 = var53;
-                tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                var audioTmp8 = arg0CureMachine._level.lAudio;
-                var loaderTmp8 = hxd.Res.get_loader();
-                audioTmp8.playEventAt((cast loaderTmp8.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+        }, null, 1.0, null, cast 4000);
+                var rtMotion2491Target = arg0CureMachine._level.lAudio;
+                var rtMotion2491Loader = hxd.Res.get_loader();
+                rtMotion2491Target.playEventAt(rtMotion2491Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
-                    tw4 = arg0CureMachine.tw;
-                    var89 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                    if (var89 == null) {
-                        var90 = null;
-                    } else {
-                        var90 = () -> cast(var89(), Float);
-                    }
-                    var91 = function(var1: Dynamic): Void {
+                    var tw4: Tweenie = arg0CureMachine.tw;
+                    tw4.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                    var92 = var91;
-                    tw4.create_(var90, var92, null, 0.0, null, cast 1000);
-                    tw5 = arg0CureMachine.tw;
-                    var102 = () -> arg0CureMachine.smallTankFill.scaleY;
-                    if (var102 == null) {
-                        var103 = null;
-                    } else {
-                        var103 = () -> cast(var102(), Float);
-                    }
-                    cureMachine2 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 1000);
+                    var tw5: Tweenie = arg0CureMachine.tw;
+                    tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
         arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
-        };
-                    var105 = cureMachine2;
-                    tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    cd2 = arg0CureMachine.cd;
+        }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                    var cd2: tool.Cooldown = arg0CureMachine.cd;
                     cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
@@ -1206,28 +910,7 @@ class MeetCollectorEnd extends GameCinematic {
         }
     
         }, 0, null);
-        this.cm.__add(function() {
-        var tw2: Tweenie;
-        var var21: (Void -> Dynamic);
-        var var22: (Void -> Float);
-        var var23: ((Dynamic) -> Void);
-        var var24: ((Float) -> Void);
-        var tw3: Tweenie;
-        var var51: (Void -> Dynamic);
-        var var52: (Void -> Float);
-        var var53: ((Dynamic) -> Void);
-        var var54: ((Float) -> Void);
-        var tw4: Tweenie;
-        var var89: (Void -> Dynamic);
-        var var90: (Void -> Float);
-        var var91: ((Dynamic) -> Void);
-        var var92: ((Float) -> Void);
-        var tw5: Tweenie;
-        var var102: (Void -> Dynamic);
-        var var103: (Void -> Float);
-        var cureMachine2: ((Dynamic) -> Void);
-        var var105: ((Float) -> Void);
-        var cd2: tool.Cooldown;
+        this.cm.__add(function(): Void {
         var var119: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
@@ -1236,75 +919,43 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var audioTmp9 = arg0CureMachine._level.lAudio;
-            var loaderTmp9 = hxd.Res.get_loader();
-            audioTmp9.playEventAt((cast loaderTmp9.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var rtMotion1140Target = arg0CureMachine._level.lAudio;
+            var rtMotion1140Loader = hxd.Res.get_loader();
+            rtMotion1140Target.playEventAt(rtMotion1140Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
-                tw2 = arg0CureMachine.tw;
-                var21 = () -> arg0CureMachine.frontBlue.alpha;
-                if (var21 == null) {
-                    var22 = null;
-                } else {
-                    var22 = () -> cast(var21(), Float);
-                }
-                var23 = function(var1: Dynamic): Void {
+                var tw2: Tweenie = arg0CureMachine.tw;
+                tw2.create_(function(): Dynamic { return arg0CureMachine.frontBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontBlue.alpha = cast(var1, Float);
     
-        };
-                var24 = var23;
-                tw2.create_(var22, var24, null, 0.0, null, cast 4000);
-                tw3 = arg0CureMachine.tw;
-                var51 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                if (var51 == null) {
-                    var52 = null;
-                } else {
-                    var52 = () -> cast(var51(), Float);
-                }
-                var53 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 4000);
+                var tw3: Tweenie = arg0CureMachine.tw;
+                tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                var54 = var53;
-                tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                var audioTmp10 = arg0CureMachine._level.lAudio;
-                var loaderTmp10 = hxd.Res.get_loader();
-                audioTmp10.playEventAt((cast loaderTmp10.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+        }, null, 1.0, null, cast 4000);
+                var rtMotion2484Target = arg0CureMachine._level.lAudio;
+                var rtMotion2484Loader = hxd.Res.get_loader();
+                rtMotion2484Target.playEventAt(rtMotion2484Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
-                    tw4 = arg0CureMachine.tw;
-                    var89 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                    if (var89 == null) {
-                        var90 = null;
-                    } else {
-                        var90 = () -> cast(var89(), Float);
-                    }
-                    var91 = function(var1: Dynamic): Void {
+                    var tw4: Tweenie = arg0CureMachine.tw;
+                    tw4.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                    var92 = var91;
-                    tw4.create_(var90, var92, null, 0.0, null, cast 1000);
-                    tw5 = arg0CureMachine.tw;
-                    var102 = () -> arg0CureMachine.smallTankFill.scaleY;
-                    if (var102 == null) {
-                        var103 = null;
-                    } else {
-                        var103 = () -> cast(var102(), Float);
-                    }
-                    cureMachine2 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 1000);
+                    var tw5: Tweenie = arg0CureMachine.tw;
+                    tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
         arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
-        };
-                    var105 = cureMachine2;
-                    tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    cd2 = arg0CureMachine.cd;
+        }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                    var cd2: tool.Cooldown = arg0CureMachine.cd;
                     cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
@@ -1371,28 +1022,7 @@ class MeetCollectorEnd extends GameCinematic {
 
     
         }, 500, null);
-        this.cm.__add(function() {
-        var tw2: Tweenie;
-        var var21: (Void -> Dynamic);
-        var var22: (Void -> Float);
-        var var23: ((Dynamic) -> Void);
-        var var24: ((Float) -> Void);
-        var tw3: Tweenie;
-        var var51: (Void -> Dynamic);
-        var var52: (Void -> Float);
-        var var53: ((Dynamic) -> Void);
-        var var54: ((Float) -> Void);
-        var tw4: Tweenie;
-        var var89: (Void -> Dynamic);
-        var var90: (Void -> Float);
-        var var91: ((Dynamic) -> Void);
-        var var92: ((Float) -> Void);
-        var tw5: Tweenie;
-        var var102: (Void -> Dynamic);
-        var var103: (Void -> Float);
-        var cureMachine2: ((Dynamic) -> Void);
-        var var105: ((Float) -> Void);
-        var cd2: tool.Cooldown;
+        this.cm.__add(function(): Void {
         var var119: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
@@ -1401,75 +1031,43 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var audioTmp11 = arg0CureMachine._level.lAudio;
-            var loaderTmp11 = hxd.Res.get_loader();
-            audioTmp11.playEventAt((cast loaderTmp11.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var rtMotion1150Target = arg0CureMachine._level.lAudio;
+            var rtMotion1150Loader = hxd.Res.get_loader();
+            rtMotion1150Target.playEventAt(rtMotion1150Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
-                tw2 = arg0CureMachine.tw;
-                var21 = () -> arg0CureMachine.frontBlue.alpha;
-                if (var21 == null) {
-                    var22 = null;
-                } else {
-                    var22 = () -> cast(var21(), Float);
-                }
-                var23 = function(var1: Dynamic): Void {
+                var tw2: Tweenie = arg0CureMachine.tw;
+                tw2.create_(function(): Dynamic { return arg0CureMachine.frontBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontBlue.alpha = cast(var1, Float);
     
-        };
-                var24 = var23;
-                tw2.create_(var22, var24, null, 0.0, null, cast 4000);
-                tw3 = arg0CureMachine.tw;
-                var51 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                if (var51 == null) {
-                    var52 = null;
-                } else {
-                    var52 = () -> cast(var51(), Float);
-                }
-                var53 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 4000);
+                var tw3: Tweenie = arg0CureMachine.tw;
+                tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                var54 = var53;
-                tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                var audioTmp12 = arg0CureMachine._level.lAudio;
-                var loaderTmp12 = hxd.Res.get_loader();
-                audioTmp12.playEventAt((cast loaderTmp12.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+        }, null, 1.0, null, cast 4000);
+                var rtMotion2494Target = arg0CureMachine._level.lAudio;
+                var rtMotion2494Loader = hxd.Res.get_loader();
+                rtMotion2494Target.playEventAt(rtMotion2494Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
-                    tw4 = arg0CureMachine.tw;
-                    var89 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                    if (var89 == null) {
-                        var90 = null;
-                    } else {
-                        var90 = () -> cast(var89(), Float);
-                    }
-                    var91 = function(var1: Dynamic): Void {
+                    var tw4: Tweenie = arg0CureMachine.tw;
+                    tw4.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                    var92 = var91;
-                    tw4.create_(var90, var92, null, 0.0, null, cast 1000);
-                    tw5 = arg0CureMachine.tw;
-                    var102 = () -> arg0CureMachine.smallTankFill.scaleY;
-                    if (var102 == null) {
-                        var103 = null;
-                    } else {
-                        var103 = () -> cast(var102(), Float);
-                    }
-                    cureMachine2 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 1000);
+                    var tw5: Tweenie = arg0CureMachine.tw;
+                    tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
         arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
-        };
-                    var105 = cureMachine2;
-                    tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    cd2 = arg0CureMachine.cd;
+        }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                    var cd2: tool.Cooldown = arg0CureMachine.cd;
                     cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
@@ -1498,24 +1096,24 @@ class MeetCollectorEnd extends GameCinematic {
 
     
         }, 500, null);
-        this.cm.__add(function() {
+        this.cm.__add(function(): Void {
         var cdInst: tool.Cooldown.CdInst;
-        var cureMachineCd: tool.Cooldown = this.cureMachine.cd;
-        cureMachineCd._setF(536870912, 0.01 * this.cureMachine.cd.baseFps, false);
+        this.cureMachine.cd._setF(536870912, 0.01 * this.cureMachine.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_ping.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 300, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_ping.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
     
         }, 700, null);
-        this.cm.__add(function() {
-        var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_loop.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        var arg0Collector: en.inter.npc.Collector = this.collector;
-        var arg0Collector2: en.inter.npc.Collector = this.collector;
-        curLevelLAudio.playEventAt(loadCache2, (arg0Collector.cx + arg0Collector.xr) * 24.0, (arg0Collector2.cy + arg0Collector2.yr) * 24.0 - arg0Collector2.hei * 0.5, null, null, null).holdWhile(() -> !this.destroyed, true, 0.0, null);
+        this.cm.__add(function(): Void {
+        
+        var potionAudio = pr.Game.ME.curLevel.lAudio;
+        var potionSound = ((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_loop.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        var potionA = this.collector;
+        var potionB = this.collector;
+        potionAudio.playEventAt(potionSound, (potionA.cx + potionA.xr) * 24.0, (potionB.cy + potionB.yr) * 24.0 - potionB.hei * 0.5, null, null, null).holdWhile(() -> !this.destroyed, true, (null : (hxd.snd.Channel -> Void)));
     }, 0, null);
         this.cm.__add(function() {
         var play2: AnimManager = this.collector.spr.get_anim().play("npcCollectorTake", null, null);
@@ -1528,28 +1126,7 @@ class MeetCollectorEnd extends GameCinematic {
 
     
         }, 0, "anim");
-        this.cm.__add(function() {
-        var tw2: Tweenie;
-        var var21: (Void -> Dynamic);
-        var var22: (Void -> Float);
-        var var23: ((Dynamic) -> Void);
-        var var24: ((Float) -> Void);
-        var tw3: Tweenie;
-        var var51: (Void -> Dynamic);
-        var var52: (Void -> Float);
-        var var53: ((Dynamic) -> Void);
-        var var54: ((Float) -> Void);
-        var tw4: Tweenie;
-        var var89: (Void -> Dynamic);
-        var var90: (Void -> Float);
-        var var91: ((Dynamic) -> Void);
-        var var92: ((Float) -> Void);
-        var tw5: Tweenie;
-        var var102: (Void -> Dynamic);
-        var var103: (Void -> Float);
-        var cureMachine2: ((Dynamic) -> Void);
-        var var105: ((Float) -> Void);
-        var cd2: tool.Cooldown;
+        this.cm.__add(function(): Void {
         var var119: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
@@ -1558,75 +1135,43 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = var3;
         if (var3 == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var audioTmp13 = arg0CureMachine._level.lAudio;
-            var loaderTmp13 = hxd.Res.get_loader();
-            audioTmp13.playEventAt((cast loaderTmp13.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound) : hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            var rtMotion1144Target = arg0CureMachine._level.lAudio;
+            var rtMotion1144Loader = hxd.Res.get_loader();
+            rtMotion1144Target.playEventAt(rtMotion1144Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (var3 == en.inter.CMState.EmptyBigTank) {
-                tw2 = arg0CureMachine.tw;
-                var21 = () -> arg0CureMachine.frontBlue.alpha;
-                if (var21 == null) {
-                    var22 = null;
-                } else {
-                    var22 = () -> cast(var21(), Float);
-                }
-                var23 = function(var1: Dynamic): Void {
+                var tw2: Tweenie = arg0CureMachine.tw;
+                tw2.create_(function(): Dynamic { return arg0CureMachine.frontBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontBlue.alpha = cast(var1, Float);
     
-        };
-                var24 = var23;
-                tw2.create_(var22, var24, null, 0.0, null, cast 4000);
-                tw3 = arg0CureMachine.tw;
-                var51 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                if (var51 == null) {
-                    var52 = null;
-                } else {
-                    var52 = () -> cast(var51(), Float);
-                }
-                var53 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 4000);
+                var tw3: Tweenie = arg0CureMachine.tw;
+                tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                var54 = var53;
-                tw3.create_(var52, var54, null, 1.0, null, cast 4000);
-                var audioTmp14 = arg0CureMachine._level.lAudio;
-                var loaderTmp14 = hxd.Res.get_loader();
-                audioTmp14.playEventAt((cast loaderTmp14.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound) : hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+        }, null, 1.0, null, cast 4000);
+                var rtMotion2488Target = arg0CureMachine._level.lAudio;
+                var rtMotion2488Loader = hxd.Res.get_loader();
+                rtMotion2488Target.playEventAt(rtMotion2488Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (var3 == en.inter.CMState.EmptyLittleTank) {
-                    tw4 = arg0CureMachine.tw;
-                    var89 = () -> arg0CureMachine.frontSmallBlue.alpha;
-                    if (var89 == null) {
-                        var90 = null;
-                    } else {
-                        var90 = () -> cast(var89(), Float);
-                    }
-                    var91 = function(var1: Dynamic): Void {
+                    var tw4: Tweenie = arg0CureMachine.tw;
+                    tw4.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(var1: Dynamic): Void {
 
         (arg0CureMachine).frontSmallBlue.alpha = cast(var1, Float);
     
-        };
-                    var92 = var91;
-                    tw4.create_(var90, var92, null, 0.0, null, cast 1000);
-                    tw5 = arg0CureMachine.tw;
-                    var102 = () -> arg0CureMachine.smallTankFill.scaleY;
-                    if (var102 == null) {
-                        var103 = null;
-                    } else {
-                        var103 = () -> cast(var102(), Float);
-                    }
-                    cureMachine2 = function(var1: Dynamic): Void {
+        }, null, 0.0, null, cast 1000);
+                    var tw5: Tweenie = arg0CureMachine.tw;
+                    tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
         arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
-        };
-                    var105 = cureMachine2;
-                    tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    cd2 = arg0CureMachine.cd;
+        }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                    var cd2: tool.Cooldown = arg0CureMachine.cd;
                     cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
@@ -1652,14 +1197,9 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.3, null, 500.0).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.3, null, 500.0).update(curLevelViewport.updateSizes);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -1744,7 +1284,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null), 2000, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_white_screen.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 2000, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_white_screen.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 2000, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -1780,7 +1320,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null), 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_white_screen.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 300, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_white_screen.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {

@@ -2063,36 +2063,22 @@ class Greenhouse extends DynamicBiomeDisp {
     }
 
     public override function renderParallax(infos: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, parallaxName: String): Void {
+        var self = this;
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
         var t: h2d.Tile = atlas.pages[0];
         this.fogs = ([] : Array<h2d.Bitmap>);
-        if (infos.name != "clouds" && parallaxName != "clouds") {
-            if (infos.name != "bulbi" && parallaxName != "bulbi") {
-                if (this.lmap != null) {
-                    if (this.lmap.rooms[0] != null) {
-                        if (!this.lmap.rooms[0].isInZBranch() || !cast(infos.props.disableInZDoor, Bool)) {
-                            super.renderParallax(infos, parallaxName);
-                        }
-                    } else {
-                        super.renderParallax(infos, parallaxName);
-                    }
-                } else {
-                    super.renderParallax(infos, parallaxName);
-                }
-            } else {
-                super.renderParallax(infos, parallaxName);
-            }
-        } else {
+        if (infos.name == "clouds" || parallaxName == "clouds") {
             var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
             var limitBounds: h2d.col.Bounds = new h2d.col.Bounds();
             limitBounds.xMin = lmapBounds.xMin;
             limitBounds.yMin = lmapBounds.yMin;
             limitBounds.xMax = lmapBounds.xMax;
             limitBounds.yMax = lmapBounds.yMax;
-            limitBounds.yMax = limitBounds.yMin + this.horizonY;
+            var horizon: Float = this.horizonY;
+                limitBounds.yMax = limitBounds.yMin + horizon;
             var p: ParallaxBatch = new ParallaxBatch(t, limitBounds, this.level.viewport, null);
             this.level.scroller.addChildAt(p, Const.DP_BACKGROUND);
             p.hasRotationScale = false;
@@ -2100,11 +2086,12 @@ class Greenhouse extends DynamicBiomeDisp {
             super.applyLayerConf(p, "BackgroundFar", true);
             (cast p.addShader(new LScatContrib(0.25)) : LScatContrib);
             p.blendMode = h2d.BlendMode.Alpha;
+            var pivotX: Null<Float> = null;
+            var pivotY: Null<Float> = null;
             var var96: String = "bg/" + "cloud";
             var var100: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-            var var39: LibGroup = (var96 == null ? atlas.currentGroup : atlas.groups.get(var96));
-            for (var103 in var39.anim) {
-                var100.push(atlas.getTile(var96, var103));
+            for (var103 in ((var96 == null ? atlas.currentGroup : atlas.groups.get(var96))).anim) {
+                var100.push(atlas.getTile(var96, var103, pivotX, pivotY));
             }
             var cloudTiles: Array<h2d.Tile> = var100;
             var cloudAvgArea: Float = 0.0;
@@ -2140,8 +2127,17 @@ class Greenhouse extends DynamicBiomeDisp {
                 var l: ParallaxLayer;
                 l = this.rng.arrayPick((cast layers : Array<Dynamic>));
                 var e: ParallaxElement;
-                e = l.alloc(atlas.getTileRandom("bg/" + "cloud", 0.5, 0.5, this.rng.random, null));
+                var tileName: String = "bg/" + "cloud";
+                e = l.alloc(atlas.getTileRandom(tileName, 0.5, 0.5, self.rng.random, null));
                 e.setPosition(p1.x, p1.y);
+            }
+        } else {
+            if (infos.name == "bulbi" || parallaxName == "bulbi") {
+                super.renderParallax(infos, parallaxName);
+            } else {
+                if (this.lmap == null || this.lmap.rooms[0] == null || !this.lmap.rooms[0].isInZBranch() || !cast(infos.props.disableInZDoor, Bool)) {
+                    super.renderParallax(infos, parallaxName);
+                }
             }
         }
     }

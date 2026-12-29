@@ -36,8 +36,8 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
         if (this.destroyed || super.get_curSkill() == null) {
             return;
         }
-        super.playHitSfx(null, null, false, null, null);
-        this.owner._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 24.0 * cast(super.get_curSkillInf().props.range, Float), 16701503, 9717936);
+        super.playHitSfx(null, null);
+        this.owner._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 24.0 * cast(this.get_curSkillInf().props.range, Float), 16701503, 9717936);
         this.owner._level.viewport.shakeS(0.6, 0.2, 0.5);
         var a: tool.atk.AttackData;
         if (te != null) {
@@ -46,19 +46,10 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
             a.addTag(2);
             tool.atk.AttackUtils.hit(a, te);
             if (Std.is(te, en.Mob)) {
-                var var110: Int = (te == null ? b.dir : ((te.cx + te.xr) * 24.0 < (b.cx + b.xr) * 24.0 ? -1 : 1));
-                var var127: Float;
-                var127 = Math.random() * 0.19999999999999996;
-                var var134: Float;
-                var134 = var110 * (0.4 + var127) * cast(super.get_curSkillInf().props.bump, Float);
-                var var139: Float;
-                var139 = 0.1 + Math.random() * 0.1;
-                var propsBump: Float;
-                propsBump = cast(super.get_curSkillInf().props.bump, Float);
-                te.bump(var134, -var139 * propsBump, null);
+                te.bump((((te == null ? b.dir : ((te.cx + te.xr) * 24.0 < (b.cx + b.xr) * 24.0 ? -1 : 1))) * (0.4 + (Math.random() * 0.19999999999999996)) * cast(this.get_curSkillInf().props.bump, Float)), -(0.1 + Math.random() * 0.1) * (cast(this.get_curSkillInf().props.bump, Float)), null);
             }
             if (a.isSuccess()) {
-                te.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * te.getDiminishingFactor(26, 1, 2, null));
+                te.setAffectS(8, cast(this.get_curSkillInf().props.duration, Float) * te.getDiminishingFactor(26, 1, 2, null));
             }
         }
         var owner2: en.Hero = this.owner;
@@ -81,125 +72,53 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                     if (e1 == null) {
                         var170 = 99999.0;
                     } else {
-                        var bCx: Int;
-                        bCx = b.cx;
-                        var bCx2: Float;
-                        bCx2 = b.cx;
-                        var bXr: Float;
-                        bXr = b.xr;
-                        var var174: Float;
-                        var174 = bCx2 + b.xr;
-                        var e1Cx: Int;
-                        e1Cx = e1.cx;
-                        var e1Cx2: Float;
-                        e1Cx2 = e1.cx;
-                        var e1Xr: Float;
-                        e1Xr = e1.xr;
+                        var heiScale: Float = 0.020833333333333332;
                         var var178: Float;
-                        var178 = var174 - (e1Cx2 + e1.xr);
-                        var bCy: Int;
-                        bCy = b.cy;
-                        var bCy2: Float;
-                        bCy2 = b.cy;
-                        var bYr: Float;
-                        bYr = b.yr;
-                        var var182: Float;
-                        var182 = bCy2 + b.yr;
-                        var bHei: Float;
-                        bHei = b.hei;
-                        var var184: Float;
-                        var184 = var182 - 0.020833333333333332 * b.hei;
-                        var e1Cy: Int;
-                        e1Cy = e1.cy;
-                        var e1Cy2: Float;
-                        e1Cy2 = e1.cy;
-                        var e1Yr: Float;
-                        e1Yr = e1.yr;
-                        var var188: Float;
-                        var188 = e1Cy2 + e1.yr;
-                        var e1Hei: Float;
-                        e1Hei = e1.hei;
-                        var var190: Float;
-                        var190 = var188 - 0.020833333333333332 * e1.hei;
-                        var170 = var178 * var178 + (var184 - var190) * (var184 - var190);
+                        var178 = (b.cx + b.xr) - (e1.cx + e1.xr);
+                        var dy: Float = ((b.cy + b.yr) - heiScale * b.hei) - ((e1.cy + e1.yr) - heiScale * e1.hei);
+                        var170 = var178 * var178 + dy * dy;
                     }
                     var168 = Math.sqrt(var170);
                 }
-                var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = super.get_curSkillInf();
-                var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = curSkillInf.props;
+                var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = this.get_curSkillInf();
                 var40 = var168 <= cast(curSkillInf.props.range, Float);
             } else {
                 var40 = false;
             }
             var var232: Bool;
             if (var40) {
+                var sightSelf: en.Bullet = b;
+                var pickFlag0: Bool = false;
+                var pickLimit: Null<Int> = null;
+                var sightB: en.Bullet = sightSelf;
                 var var46: Bool;
-                if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
-                    var46 = false;
-                } else {
-                    var var45: LevelMap = (b._level == null ? null : b._level.map);
+                if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                    var var45: LevelMap = (sightB._level == null ? null : sightB._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy3: Int;
                     e1Cy3 = e1.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < var45.wid && e1Cy3 >= 0 && e1Cy3 < var45.hei) {
                         var wid2: Int;
-                        wid2 = var45.wid;
                         var46 = var45.collisions[e1Cx3 + e1Cy3 * var45.wid] & 1 != 0;
                     } else {
                         var46 = true;
                     }
+                } else {
+                    var46 = false;
                 }
                 if (var46) {
-                    var e1Cx4: Int;
-                    e1Cx4 = e1.cx;
-                    var var221: Int;
-                    var221 = e1.cx - 1;
-                    var e1Cy4: Int;
-                    e1Cy4 = e1.cy;
-                    var232 = b.sightCheckCase(var221, e1.cy, false, null) || b.sightCheckCase(e1.cx + 1, e1.cy, false, null);
+                    var232 = sightB.sightCheckCase((e1.cx - 1), e1.cy, (null : Null<Int>)) || sightB.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
                 } else {
-                    var bCx3: Int;
-                    bCx3 = b.cx;
-                    var bCx4: Float;
-                    bCx4 = b.cx;
-                    var bXr2: Float;
-                    bXr2 = b.xr;
                     var var241: Int;
-                    var241 = Std.int((bCx4 + b.xr) * 24.0 / 24.0);
-                    var bCy3: Int;
-                    bCy3 = b.cy;
-                    var bCy4: Float;
-                    bCy4 = b.cy;
-                    var bYr2: Float;
-                    bYr2 = b.yr;
-                    var var247: Float;
-                    var247 = (bCy4 + b.yr) * 24.0;
-                    var bHei2: Float;
-                    bHei2 = b.hei;
+                    var241 = Std.int((sightB.cx + sightB.xr) * 24.0 / 24.0);
                     var var254: Int;
-                    var254 = Std.int((var247 - b.hei * 0.5) / 24.0);
-                    var e1Cx5: Int;
-                    e1Cx5 = e1.cx;
-                    var e1Cx6: Float;
-                    e1Cx6 = e1.cx;
-                    var e1Xr2: Float;
-                    e1Xr2 = e1.xr;
+                    var254 = Std.int((((sightB.cy + sightB.yr) * 24.0) - sightB.hei * 0.5) / 24.0);
                     var var263: Int;
-                    var263 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
-                    var e1Cy5: Int;
-                    e1Cy5 = e1.cy;
-                    var e1Cy6: Float;
-                    e1Cy6 = e1.cy;
-                    var e1Yr2: Float;
-                    e1Yr2 = e1.yr;
-                    var var269: Float;
-                    var269 = (e1Cy6 + e1.yr) * 24.0;
-                    var e1Hei2: Float;
-                    e1Hei2 = e1.hei;
+                    var263 = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
                     var var276: Int;
-                    var276 = Std.int((var269 - e1.hei * 0.5) / 24.0);
-                    if (null != null) {
+                    var276 = Std.int((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) / 24.0);
+                    if (pickLimit != null) {
                         var var277: Int;
                         var277 = var241;
                         var var53: Int;
@@ -208,61 +127,21 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                         var54 = var263;
                         var var55: Int;
                         var55 = var276;
-                        var var279: LevelMap = (b._level == null ? null : b._level.map);
+                        var var279: LevelMap = (sightB._level == null ? null : sightB._level.map);
                         var var47: LevelMap;
                         var var61: Bool;
-                        if (var241 >= 0 && var241 < var279.wid && var254 >= 0 && var254 < var279.hei) {
-                            var var298: Bool;
-                            if (var241 >= 0 && var241 < var279.wid && var254 >= 0 && var254 < var279.hei) {
-                                var wid3: Int;
-                                wid3 = var279.wid;
-                                var298 = var279.collisions[var241 + var254 * var279.wid] & 1 != 0;
-                            } else {
-                                var298 = true;
-                            }
-                            if (var298) {
-                                var wid5: Int;
-                                wid5 = var279.wid;
-                                if (var279.collisions[var241 + var254 * var279.wid] & 4 == 0) {
-                                    if (false) {
-                                        if (b._level == null) {
-                                            var47 = null;
-                                        } else {
-                                            var47 = b._level.map;
-                                        }
-                                        if (var241 >= 0 && var241 < var47.wid && var254 >= 0 && var254 < var47.hei) {
-                                            if (var47.collisions[var241 + var254 * var47.wid] & 8 != 0) {
-                                                if (var47.hasColl(var241, var254 + 1)) {
-                                                    var61 = var241 >= 0 && var241 < var47.wid && var254 - 1 >= 0 && var254 - 1 < var47.hei && var47.collisions[var241 + (var254 - 1) * var47.wid] & 512 != 0;
-                                                } else {
-                                                    var61 = true;
-                                                }
-                                            } else {
-                                                var61 = false;
-                                            }
-                                        } else {
-                                            var61 = false;
-                                        }
-                                    } else {
-                                        var61 = false;
-                                    }
-                                } else {
-                                    var61 = true;
-                                }
-                            } else {
-                                var61 = true;
-                            }
-                        } else {
-                            if (false) {
-                                if (b._level == null) {
+                        if (!(var241 >= 0 && var241 < var279.wid && var254 >= 0 && var254 < var279.hei) || (var241 >= 0 && var241 < var279.wid && var254 >= 0 && var254 < var279.hei ? var279.collisions[var241 + var254 * var279.wid] & 1 != 0 : true) && var279.collisions[var241 + var254 * var279.wid] & 4 == 0) {
+                            if (pickFlag0) {
+                                if (sightB._level == null) {
                                     var47 = null;
                                 } else {
-                                    var47 = b._level.map;
+                                    var47 = sightB._level.map;
                                 }
                                 if (var241 >= 0 && var241 < var47.wid && var254 >= 0 && var254 < var47.hei) {
                                     if (var47.collisions[var241 + var254 * var47.wid] & 8 != 0) {
                                         if (var47.hasColl(var241, var254 + 1)) {
-                                            var61 = var241 >= 0 && var241 < var47.wid && var254 - 1 >= 0 && var254 - 1 < var47.hei && var47.collisions[var241 + (var254 - 1) * var47.wid] & 512 != 0;
+                                            var rtIndex = var254 - 1;
+                                            var61 = var241 >= 0 && var241 < var47.wid && rtIndex >= 0 && rtIndex < var47.hei && var47.collisions[var241 + (rtIndex) * var47.wid] & 512 != 0;
                                         } else {
                                             var61 = true;
                                         }
@@ -275,21 +154,21 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                             } else {
                                 var61 = false;
                             }
+                        } else {
+                            var61 = true;
                         }
                         var var64: Bool;
                         if (!var61) {
-                            var var365: LevelMap = (b._level == null ? null : b._level.map);
+                            var var365: LevelMap = (sightB._level == null ? null : sightB._level.map);
                             var var367: Int;
-                            var367 = cast(null, Int);
+                            var367 = cast(pickLimit, Int);
                             var wid6: Int;
-                            wid6 = var365.wid;
                             var var370: Int;
                             var370 = var241 + var254 * var365.wid;
                             if (var370 >= var365.fastSpots.length) {
                                 var64 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
-                                fastSpots2 = cast var365.fastSpots;
                                 var var65: SpotFlags;
                                 var65 = var365.fastSpots[var370];
                                 if (var65 != null && (var367 > 31 ? var65.high : var65.low) & 1 << var367 != 0) { var64 = true; } else { var64 = false; }
@@ -299,61 +178,21 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                         }
                         var var491: Bool;
                         if (var64) {
-                            var var381: LevelMap = (b._level == null ? null : b._level.map);
+                            var var381: LevelMap = (sightB._level == null ? null : sightB._level.map);
                             var var59: LevelMap;
                             var var67: Bool;
-                            if (var263 >= 0 && var263 < var381.wid && var276 >= 0 && var276 < var381.hei) {
-                                var var403: Bool;
-                                if (var263 >= 0 && var263 < var381.wid && var276 >= 0 && var276 < var381.hei) {
-                                    var wid7: Int;
-                                    wid7 = var381.wid;
-                                    var403 = var381.collisions[var263 + var276 * var381.wid] & 1 != 0;
-                                } else {
-                                    var403 = true;
-                                }
-                                if (var403) {
-                                    var wid8: Int;
-                                    wid8 = var381.wid;
-                                    if (var381.collisions[var263 + var276 * var381.wid] & 4 == 0) {
-                                        if (false) {
-                                            if (b._level == null) {
-                                                var59 = null;
-                                            } else {
-                                                var59 = b._level.map;
-                                            }
-                                            if (var263 >= 0 && var263 < var59.wid && var276 >= 0 && var276 < var59.hei) {
-                                                if (var59.collisions[var263 + var276 * var59.wid] & 8 != 0) {
-                                                    if (var59.hasColl(var263, var276 + 1)) {
-                                                        var67 = var263 >= 0 && var263 < var59.wid && var276 - 1 >= 0 && var276 - 1 < var59.hei && var59.collisions[var263 + (var276 - 1) * var59.wid] & 512 != 0;
-                                                    } else {
-                                                        var67 = true;
-                                                    }
-                                                } else {
-                                                    var67 = false;
-                                                }
-                                            } else {
-                                                var67 = false;
-                                            }
-                                        } else {
-                                            var67 = false;
-                                        }
-                                    } else {
-                                        var67 = true;
-                                    }
-                                } else {
-                                    var67 = true;
-                                }
-                            } else {
-                                if (false) {
-                                    if (b._level == null) {
+                            if (!(var263 >= 0 && var263 < var381.wid && var276 >= 0 && var276 < var381.hei) || (var263 >= 0 && var263 < var381.wid && var276 >= 0 && var276 < var381.hei ? var381.collisions[var263 + var276 * var381.wid] & 1 != 0 : true) && var381.collisions[var263 + var276 * var381.wid] & 4 == 0) {
+                                if (pickFlag0) {
+                                    if (sightB._level == null) {
                                         var59 = null;
                                     } else {
-                                        var59 = b._level.map;
+                                        var59 = sightB._level.map;
                                     }
                                     if (var263 >= 0 && var263 < var59.wid && var276 >= 0 && var276 < var59.hei) {
                                         if (var59.collisions[var263 + var276 * var59.wid] & 8 != 0) {
                                             if (var59.hasColl(var263, var276 + 1)) {
-                                                var67 = var263 >= 0 && var263 < var59.wid && var276 - 1 >= 0 && var276 - 1 < var59.hei && var59.collisions[var263 + (var276 - 1) * var59.wid] & 512 != 0;
+                                                var rtIndex = var276 - 1;
+                                                var67 = var263 >= 0 && var263 < var59.wid && rtIndex >= 0 && rtIndex < var59.hei && var59.collisions[var263 + (rtIndex) * var59.wid] & 512 != 0;
                                             } else {
                                                 var67 = true;
                                             }
@@ -366,21 +205,21 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                 } else {
                                     var67 = false;
                                 }
+                            } else {
+                                var67 = true;
                             }
                             var var68: Bool;
                             if (!var67) {
-                                var var472: LevelMap = (b._level == null ? null : b._level.map);
+                                var var472: LevelMap = (sightB._level == null ? null : sightB._level.map);
                                 var var474: Int;
-                                var474 = cast(null, Int);
+                                var474 = cast(pickLimit, Int);
                                 var wid9: Int;
-                                wid9 = var472.wid;
                                 var var477: Int;
                                 var477 = var263 + var276 * var472.wid;
                                 if (var477 >= var472.fastSpots.length) {
                                     var68 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
-                                    fastSpots3 = cast var472.fastSpots;
                                     var var482: SpotFlags;
                                     var482 = var472.fastSpots[var477];
                                     if (var482 != null && (var474 > 31 ? var482.high : var482.low) & 1 << var474 != 0) { var68 = true; } else { var68 = false; }
@@ -405,29 +244,27 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                             var499 = (var495 < 0 ? -var495 : var495);
                             var var500: Bool;
                             var500 = var497 > var499;
-                            if (var497 > var499) {
+                            if (var500) {
                                 var277 = var254;
                                 var53 = var241;
                                 var54 = var276;
                                 var55 = var263;
                             }
                             if (var54 < var277) {
-                                var var501: Int;
-                                var501 = var277;
+                                var tmpSwap: Int = var277;
                                 var277 = var54;
-                                var54 = var501;
-                                var var502: Int;
-                                var502 = var53;
+                                var54 = tmpSwap;
+                                tmpSwap = var53;
                                 var53 = var55;
-                                var55 = var502;
+                                var55 = tmpSwap;
                             }
                             var var503: Int;
                             var503 = var54 - var277;
                             var var504: Int;
                             var504 = var55 - var53;
                             var var506: Int;
-                            var var506T: Int = (var504 < 0 ? -var504 : var504);
-                            var506 = Math.floor(var506T);
+                            var absTmp: Int = (var504 < 0 ? -var504 : var504);
+                            var506 = Math.floor(absTmp);
                             var var510: Int;
                             var510 = Math.floor(var503 / 2.0);
                             var var72: Int;
@@ -437,64 +274,22 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                             var var511: Bool;
                             var511 = true;
                             if (var500) {
-                                var var75: Int;
-                                var75 = var54 + 1;
-                                for (var512 in var277...var75) {
-                                    var var514: LevelMap = (b._level == null ? null : b._level.map);
+                                for (var512 in var277...var54 + 1) {
+                                    var var514: LevelMap = (sightB._level == null ? null : sightB._level.map);
                                     var var547: LevelMap;
                                     var var81: Bool;
-                                    if (var72 >= 0 && var72 < var514.wid && var512 >= 0 && var512 < var514.hei) {
-                                        var var533: Bool;
-                                        if (var72 >= 0 && var72 < var514.wid && var512 >= 0 && var512 < var514.hei) {
-                                            var wid4: Int;
-                                            wid4 = var514.wid;
-                                            var533 = var514.collisions[var72 + var512 * var514.wid] & 1 != 0;
-                                        } else {
-                                            var533 = true;
-                                        }
-                                        if (var533) {
-                                            var wid10: Int;
-                                            wid10 = var514.wid;
-                                            if (var514.collisions[var72 + var512 * var514.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (b._level == null) {
-                                                        var547 = null;
-                                                    } else {
-                                                        var547 = b._level.map;
-                                                    }
-                                                    if (var72 >= 0 && var72 < var547.wid && var512 >= 0 && var512 < var547.hei) {
-                                                        if (var547.collisions[var72 + var512 * var547.wid] & 8 != 0) {
-                                                            if (var547.hasColl(var72, var512 + 1)) {
-                                                                var81 = var72 >= 0 && var72 < var547.wid && var512 - 1 >= 0 && var512 - 1 < var547.hei && var547.collisions[var72 + (var512 - 1) * var547.wid] & 512 != 0;
-                                                            } else {
-                                                                var81 = true;
-                                                            }
-                                                        } else {
-                                                            var81 = false;
-                                                        }
-                                                    } else {
-                                                        var81 = false;
-                                                    }
-                                                } else {
-                                                    var81 = false;
-                                                }
-                                            } else {
-                                                var81 = true;
-                                            }
-                                        } else {
-                                            var81 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (b._level == null) {
+                                    if (!(var72 >= 0 && var72 < var514.wid && var512 >= 0 && var512 < var514.hei) || (var72 >= 0 && var72 < var514.wid && var512 >= 0 && var512 < var514.hei ? var514.collisions[var72 + var512 * var514.wid] & 1 != 0 : true) && var514.collisions[var72 + var512 * var514.wid] & 4 == 0) {
+                                        if (pickFlag0) {
+                                            if (sightB._level == null) {
                                                 var547 = null;
                                             } else {
-                                                var547 = b._level.map;
+                                                var547 = sightB._level.map;
                                             }
                                             if (var72 >= 0 && var72 < var547.wid && var512 >= 0 && var512 < var547.hei) {
                                                 if (var547.collisions[var72 + var512 * var547.wid] & 8 != 0) {
                                                     if (var547.hasColl(var72, var512 + 1)) {
-                                                        var81 = var72 >= 0 && var72 < var547.wid && var512 - 1 >= 0 && var512 - 1 < var547.hei && var547.collisions[var72 + (var512 - 1) * var547.wid] & 512 != 0;
+                                                        var rtIndex = var512 - 1;
+                                                        var81 = var72 >= 0 && var72 < var547.wid && rtIndex >= 0 && rtIndex < var547.hei && var547.collisions[var72 + (rtIndex) * var547.wid] & 512 != 0;
                                                     } else {
                                                         var81 = true;
                                                     }
@@ -507,21 +302,21 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                         } else {
                                             var81 = false;
                                         }
+                                    } else {
+                                        var81 = true;
                                     }
                                     var var83: Bool;
                                     if (!var81) {
-                                        var var601: LevelMap = (b._level == null ? null : b._level.map);
+                                        var var601: LevelMap = (sightB._level == null ? null : sightB._level.map);
                                         var var603: Int;
-                                        var603 = cast(null, Int);
+                                        var603 = cast(pickLimit, Int);
                                         var wid11: Int;
-                                        wid11 = var601.wid;
                                         var var606: Int;
                                         var606 = var72 + var512 * var601.wid;
                                         if (var606 >= var601.fastSpots.length) {
                                             var83 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
-                                            fastSpots4 = cast var601.fastSpots;
                                             var var611: SpotFlags;
                                             var611 = var601.fastSpots[var606];
                                             if (var611 != null && (var603 > 31 ? var611.high : var611.low) & 1 << var603 != 0) { var83 = true; } else { var83 = false; }
@@ -542,64 +337,22 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                     }
                                 }
                             } else {
-                                var var627: Int;
-                                var627 = var54 + 1;
-                                for (var628 in var277...var627) {
-                                    var var630: LevelMap = (b._level == null ? null : b._level.map);
+                                for (var628 in var277...var54 + 1) {
+                                    var var630: LevelMap = (sightB._level == null ? null : sightB._level.map);
                                     var var666: LevelMap;
                                     var var721: Bool;
-                                    if (var628 >= 0 && var628 < var630.wid && var72 >= 0 && var72 < var630.hei) {
-                                        var var652: Bool;
-                                        if (var628 >= 0 && var628 < var630.wid && var72 >= 0 && var72 < var630.hei) {
-                                            var wid12: Int;
-                                            wid12 = var630.wid;
-                                            var652 = var630.collisions[var628 + var72 * var630.wid] & 1 != 0;
-                                        } else {
-                                            var652 = true;
-                                        }
-                                        if (var652) {
-                                            var wid13: Int;
-                                            wid13 = var630.wid;
-                                            if (var630.collisions[var628 + var72 * var630.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (b._level == null) {
-                                                        var666 = null;
-                                                    } else {
-                                                        var666 = b._level.map;
-                                                    }
-                                                    if (var628 >= 0 && var628 < var666.wid && var72 >= 0 && var72 < var666.hei) {
-                                                        if (var666.collisions[var628 + var72 * var666.wid] & 8 != 0) {
-                                                            if (var666.hasColl(var628, var72 + 1)) {
-                                                                var721 = var628 >= 0 && var628 < var666.wid && var72 - 1 >= 0 && var72 - 1 < var666.hei && var666.collisions[var628 + (var72 - 1) * var666.wid] & 512 != 0;
-                                                            } else {
-                                                                var721 = true;
-                                                            }
-                                                        } else {
-                                                            var721 = false;
-                                                        }
-                                                    } else {
-                                                        var721 = false;
-                                                    }
-                                                } else {
-                                                    var721 = false;
-                                                }
-                                            } else {
-                                                var721 = true;
-                                            }
-                                        } else {
-                                            var721 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (b._level == null) {
+                                    if (!(var628 >= 0 && var628 < var630.wid && var72 >= 0 && var72 < var630.hei) || (var628 >= 0 && var628 < var630.wid && var72 >= 0 && var72 < var630.hei ? var630.collisions[var628 + var72 * var630.wid] & 1 != 0 : true) && var630.collisions[var628 + var72 * var630.wid] & 4 == 0) {
+                                        if (pickFlag0) {
+                                            if (sightB._level == null) {
                                                 var666 = null;
                                             } else {
-                                                var666 = b._level.map;
+                                                var666 = sightB._level.map;
                                             }
                                             if (var628 >= 0 && var628 < var666.wid && var72 >= 0 && var72 < var666.hei) {
                                                 if (var666.collisions[var628 + var72 * var666.wid] & 8 != 0) {
                                                     if (var666.hasColl(var628, var72 + 1)) {
-                                                        var721 = var628 >= 0 && var628 < var666.wid && var72 - 1 >= 0 && var72 - 1 < var666.hei && var666.collisions[var628 + (var72 - 1) * var666.wid] & 512 != 0;
+                                                        var rtIndex = var72 - 1;
+                                                        var721 = var628 >= 0 && var628 < var666.wid && rtIndex >= 0 && rtIndex < var666.hei && var666.collisions[var628 + (rtIndex) * var666.wid] & 512 != 0;
                                                     } else {
                                                         var721 = true;
                                                     }
@@ -612,21 +365,21 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                         } else {
                                             var721 = false;
                                         }
+                                    } else {
+                                        var721 = true;
                                     }
                                     var var731: Bool;
                                     if (!var721) {
-                                        var var723: LevelMap = (b._level == null ? null : b._level.map);
+                                        var var723: LevelMap = (sightB._level == null ? null : sightB._level.map);
                                         var var725: Int;
-                                        var725 = cast(null, Int);
+                                        var725 = cast(pickLimit, Int);
                                         var wid14: Int;
-                                        wid14 = var723.wid;
                                         var var728: Int;
                                         var728 = var628 + var72 * var723.wid;
                                         if (var728 >= var723.fastSpots.length) {
                                             var731 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
-                                            fastSpots5 = cast var723.fastSpots;
                                             var var734: SpotFlags;
                                             var734 = var723.fastSpots[var728];
                                             if (var734 != null && (var725 > 31 ? var734.high : var734.low) & 1 << var725 != 0) { var731 = true; } else { var731 = false; }
@@ -658,8 +411,10 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                         var750 = var263;
                         var var751: Int;
                         var751 = var276;
-                        var var84: ((Int, Int) -> Bool) = (false ? b.isPositionEmptyWithoutOneWay : b.isPositionEmpty);
-                        if (var84(var241, var254) && var84(var263, var276)) {
+                        var var84: ((Int, Int) -> Bool) = (pickFlag0 ? sightB.isPositionEmptyWithoutOneWay : sightB.isPositionEmpty);
+                        if (!(var84(var241, var254) && var84(var263, var276))) {
+                            var232 = false;
+                        } else {
                             var var755: Int;
                             var755 = var276 - var254;
                             var var756: Int;
@@ -670,29 +425,27 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                             var760 = (var756 < 0 ? -var756 : var756);
                             var var761: Bool;
                             var761 = var758 > var760;
-                            if (var758 > var760) {
+                            if (var761) {
                                 var748 = var254;
                                 var749 = var241;
                                 var750 = var276;
                                 var751 = var263;
                             }
                             if (var750 < var748) {
-                                var var762: Int;
-                                var762 = var748;
+                                var tmpSwap: Int = var748;
                                 var748 = var750;
-                                var750 = var762;
-                                var var763: Int;
-                                var763 = var749;
+                                var750 = tmpSwap;
+                                tmpSwap = var749;
                                 var749 = var751;
-                                var751 = var763;
+                                var751 = tmpSwap;
                             }
                             var var764: Int;
                             var764 = var750 - var748;
                             var var765: Int;
                             var765 = var751 - var749;
                             var var769: Int;
-                            var var769T: Int = (var765 < 0 ? -var765 : var765);
-                            var769 = Math.floor(var769T);
+                            var absTmp: Int = (var765 < 0 ? -var765 : var765);
+                            var769 = Math.floor(absTmp);
                             var var773: Int;
                             var773 = Math.floor(var764 / 2.0);
                             var var774: Int;
@@ -702,9 +455,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                             var var776: Bool;
                             var776 = true;
                             if (var761) {
-                                var var779: Int;
-                                var779 = var750 + 1;
-                                for (var780 in var748...var779) {
+                                for (var780 in var748...var750 + 1) {
                                     if (!var84(var774, var780)) {
                                         var776 = false;
                                         break;
@@ -718,9 +469,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                     }
                                 }
                             } else {
-                                var var789: Int;
-                                var789 = var750 + 1;
-                                for (var790 in var748...var789) {
+                                for (var790 in var748...var750 + 1) {
                                     if (!var84(var790, var774)) {
                                         var776 = false;
                                         break;
@@ -735,8 +484,6 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                 }
                             }
                             var232 = var776;
-                        } else {
-                            var232 = false;
                         }
                     }
                 }
@@ -746,53 +493,14 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
             if (var232) {
                 a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 a.carrier = b;
-                var curSkillInf2: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = super.get_curSkillInf();
-                var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = curSkillInf2.props;
+                var curSkillInf2: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = this.get_curSkillInf();
                 a.overrideBaseDamage(curSkillInf2.props.power2);
                 tool.atk.AttackUtils.hit(a, e1);
                 if (Std.is(e1, en.Mob)) {
-                    var var804: Int;
-                    if (e1 == null) {
-                        var804 = b.dir;
-                    } else {
-                        var bCx5: Int;
-                        bCx5 = b.cx;
-                        var bCx6: Float;
-                        bCx6 = b.cx;
-                        var bXr3: Float;
-                        bXr3 = b.xr;
-                        var var808: Float;
-                        var808 = bCx6 + b.xr;
-                        var e1Cx7: Int;
-                        e1Cx7 = e1.cx;
-                        var e1Cx8: Float;
-                        e1Cx8 = e1.cx;
-                        var e1Xr3: Float;
-                        e1Xr3 = e1.xr;
-                        var804 = ((e1Cx8 + e1.xr) * 24.0 < var808 * 24.0 ? -1 : 1);
-                    }
-                    var var823: Float;
-                    var823 = var804 * (0.4 + Math.random() * 0.19999999999999996);
-                    var curSkillInf3: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-                    curSkillInf3 = super.get_curSkillInf();
-                    var props4: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-                    props4 = curSkillInf3.props;
-                    var var828: Float;
-                    var828 = var823 * cast(curSkillInf3.props.bump, Float);
-                    var var834: Float;
-                    var834 = -(0.1 + Math.random() * 0.1);
-                    var curSkillInf4: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-                    curSkillInf4 = super.get_curSkillInf();
-                    var props5: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-                    props5 = curSkillInf4.props;
-                    e1.bump(var828, var834 * cast(curSkillInf4.props.bump, Float), null);
+                    e1.bump((e1 == null ? b.dir : ((b.cx + b.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996) * cast(this.get_curSkillInf().props.bump, Float), -(0.1 + Math.random() * 0.1) * cast(this.get_curSkillInf().props.bump, Float), null);
                 }
                 if (a.isSuccess()) {
-                    var curSkillInf5: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-                    curSkillInf5 = super.get_curSkillInf();
-                    var props6: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-                    props6 = curSkillInf5.props;
-                    e1.setAffectS(8, cast(curSkillInf5.props.duration2, Float) * e1.getDiminishingFactor(26, 1, 3, null));
+                                        e1.setAffectS(8, cast(this.get_curSkillInf().props.duration2, Float) * e1.getDiminishingFactor(26, 1, 3, null));
                 }
             }
         }

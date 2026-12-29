@@ -7657,69 +7657,44 @@ class LootGen {
         rlist.add(tool.InventItem.fromItem(level.LootGen.getLargeHealingKind(), 1), chanceLarge);
         var i: tool.InventItem = rlist.draw(null);
         if (this.user.br_hasInfection()) {
-            var var91: Rand;
-            var var96: Float;
-            var r: Float;
-            var var122: Float;
-            if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
-                var var58: CustomGameData;
+            if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null).prctOfInfectedFood >= 0.0) {
+            var var24: Bool;
+            if (canBeInfected) {
+                var rseed2: Rand;
+                rseed2 = this.rseed;
+                var var64: Float;
+                var64 = (rseed2.seed * 16807.0) % 2147483647.0;
+                rseed2.seed = var64;
+                var var70: Float;
+                var70 = ((Std.int(var64) & 1073741823) : Int) % 10007 / 10007.0;
+                var var80: CustomGameData;
                 if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
-                    var58 = pr.Game.ME.data.cgData;
+                    var80 = pr.Game.ME.data.cgData;
                 } else {
-                    var58 = null;
+                    var80 = null;
                 }
-                if (var58.prctOfInfectedFood >= 0.0) {
-                    var var24: Bool;
-                    if (canBeInfected) {
-                        var rseed2: Rand;
-                        rseed2 = this.rseed;
-                        var var64: Float;
-                        var64 = (rseed2.seed * 16807.0) % 2147483647.0;
-                        rseed2.seed = var64;
-                        var var70: Float;
-                        var70 = ((Std.int(var64) & 1073741823) : Int) % 10007 / 10007.0;
-                        var var80: CustomGameData;
-                        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
-                            var80 = pr.Game.ME.data.cgData;
-                        } else {
-                            var80 = null;
-                        }
-                        var24 = var70 < var80.prctOfInfectedFood;
-                    } else {
-                        var24 = false;
-                    }
-                    if (var24) {
-                        i.addAffix("InfectedFood", true);
-                    } else {
-                        var propsPrct: Float;
-                        propsPrct = cast((cast Data.affix.byId.get("CleanFood") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct, Float);
-                        if (propsPrct > 0.0) {
-                            i.addAffix("CleanFood", true);
-                        }
-                    }
-                } else {
-                    var91 = this.rseed;
-                    var96 = (var91.seed * 16807.0) % 2147483647.0;
-                    var91.seed = var96;
-                    r = ((Std.int(var96) & 1073741823) : Int) % 10007 / 10007.0;
-                    if (canBeInfected && r < cast((cast Data.truelle.byId.get("InfectedFoodChance") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float)) {
-                        i.addAffix("InfectedFood", true);
-                    } else {
-                        var122 = cast((cast Data.affix.byId.get("CleanFood") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct, Float);
-                        if (var122 > 0.0) {
-                            i.addAffix("CleanFood", true);
-                        }
-                    }
-                }
+                var24 = var70 < var80.prctOfInfectedFood;
             } else {
-                var91 = this.rseed;
-                var96 = (var91.seed * 16807.0) % 2147483647.0;
+                var24 = false;
+            }
+            if (var24) {
+                i.addAffix("InfectedFood", true);
+            } else {
+                var propsPrct: Float;
+                propsPrct = cast((cast Data.affix.byId.get("CleanFood") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct, Float);
+                if (propsPrct > 0.0) {
+                    i.addAffix("CleanFood", true);
+                }
+            }
+            } else {
+                var var91: Rand = this.rseed;
+                var var96: Float = (var91.seed * 16807.0) % 2147483647.0;
                 var91.seed = var96;
-                r = ((Std.int(var96) & 1073741823) : Int) % 10007 / 10007.0;
+                var r: Float = ((Std.int(var96) & 1073741823) : Int) % 10007 / 10007.0;
                 if (canBeInfected && r < cast((cast Data.truelle.byId.get("InfectedFoodChance") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float)) {
                     i.addAffix("InfectedFood", true);
                 } else {
-                    var122 = cast((cast Data.affix.byId.get("CleanFood") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct, Float);
+                    var var122: Float = cast((cast Data.affix.byId.get("CleanFood") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct, Float);
                     if (var122 > 0.0) {
                         i.addAffix("CleanFood", true);
                     }

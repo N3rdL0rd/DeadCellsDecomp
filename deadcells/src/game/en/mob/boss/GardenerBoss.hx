@@ -2009,9 +2009,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         super.onCooldownEnd(k, idx);
-        var var17: Float;
-        var var251: Int;
-        var var351: Int;
         switch (k) {
             case "addLigament":
                 this.set_isHittable(false);
@@ -2047,9 +2044,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.currentHoeNbHit > 0) {
                     this.spr.get_anim().stopWithStateAnims();
                     this.atkHoe.resume();
-                    var atkHoe2: tool.skill.OldMobSkill;
-                    atkHoe2 = this.atkHoe;
-                    var17 = atkHoe2.secToFrames(0.0);
+                    var atkHoe2: tool.skill.OldMobSkill = this.atkHoe;
+                    var var17: Float = atkHoe2.secToFrames(0.0);
                     atkHoe2.coolDownF = var17;
                     atkHoe2.onSetCooldown(var17);
                     this.atkHoe.prepareOnOwnerTarget(null, null);
@@ -2063,12 +2059,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cd6._setF(2002780160, this.cd.baseFps, false);
                 var audioTmp10 = this._level.lAudio;
                 var loaderTmp10 = hxd.Res.get_loader();
-                audioTmp10.playEvent((cast loaderTmp10.loadCache("sfx/enm/enm_gardener_shout.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+                audioTmp10.playEvent(loaderTmp10.loadCache("sfx/enm/enm_gardener_shout.wav", hxd.res.Sound), 1.0, 1.0, null);
                 var gameHero: en.Hero = this._level.game.hero;
+                var var251: Int;
                 if (gameHero == null) {
                     var251 = this.dir;
                 } else {
-                    var251 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    var251 = ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
                 }
                 var var262: Int = (var251 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var262) {
@@ -2102,26 +2099,21 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case "throwSpores":
                 var audioTmp11 = this._level.lAudio;
                 var loaderTmp11 = hxd.Res.get_loader();
-                audioTmp11.playEventAt((cast loaderTmp11.loadCache("sfx/weapon/weapon_throwtorch_release.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                audioTmp11.playEventAt(loaderTmp11.loadCache("sfx/weapon/weapon_throwtorch_release.wav", hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 this.createSpores();
                 var i: Int = 0;
                 var var324: Int = 5 + Std.random(6);
                 while (i < var324) {
                     i++;
-                    var fx2: Fx;
-                    fx2 = this._level.fx;
-                    var17 = this.cx;
-                    var17 += this.xr;
-                    var17 *= 24.0;
-                    var17 -= 1.0;
-                    fx2.swampButterFly(var17, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 72.0, this.butterflyColors[Std.random(6)]);
+                    this._level.fx.swampButterFly((this.cx + this.xr) * 24.0 - 1.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 72.0, this.butterflyColors[Std.random(6)]);
                 }
             case "turnBackLookAtHero":
                 var gameHero2: en.Hero = this._level.game.hero;
+                var var351: Int;
                 if (gameHero2 == null) {
                     var351 = this.dir;
                 } else {
-                    var351 = ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    var351 = ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1);
                 }
                 var var362: Int = (var351 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var362) {
@@ -2133,75 +2125,26 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case "wateringAnticipation":
                 var audioTmp12 = this._level.lAudio;
                 var loaderTmp12 = hxd.Res.get_loader();
-                var e: Event = audioTmp12.playEvent((cast loaderTmp12.loadCache("sfx/enm/enm_gardener_wateringCan.wav", hxd.res.Sound) : hxd.res.Sound), 0.08, null, null);
+                var e: Event = audioTmp12.playEvent(loaderTmp12.loadCache("sfx/enm/enm_gardener_wateringCan.wav", hxd.res.Sound), 0.08, null, null);
                 e.holdWhile(function(): Bool {
-        var var3: LevelMap;
-        var var25: LevelMap;
-        var arg0Cx: Int;
-        var var27: Int;
-        var arg0Yr: Float;
-        var var8: LevelMap;
-        var groundYr: Float;
         var var18: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var69: Bool;
         if (!this.onCeiling) {
-            if (this._level != null) {
-                if (this._level == null) {
-                    var3 = null;
-                } else {
-                    var3 = this._level.map;
-                }
-                if (var3 != null) {
-                    if (this._level == null) {
-                        var25 = null;
+            if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+                var var25: LevelMap = (this._level == null ? null : this._level.map);
+                var arg0Cx: Int = this.cx;
+                var var27: Int = this.cy + 1;
+                if (!(var25.hasColl(arg0Cx, var27) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var var51: LevelMap = (this._level == null ? null : this._level.map);
+                        var var53: Int = this.cx;
+                        var var54: Int = this.cy;
+                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
                     } else {
-                        var25 = this._level.map;
-                    }
-                    arg0Cx = this.cx;
-                    var27 = this.cy + 1;
-                    if (var25.hasColl(arg0Cx, var27)) {
-                        arg0Yr = this.yr;
-                        if (this._level == null) {
-                            var8 = null;
-                        } else {
-                            var8 = this._level.map;
-                        }
-                        groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (arg0Yr >= groundYr && this.dy == 0.0) {
-                            var18 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var51 = null;
-                                } else {
-                                    var51 = this._level.map;
-                                }
-                                var53 = this.cx;
-                                var54 = this.cy;
-                                var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                            } else {
-                                var18 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
+                        var18 = false;
                     }
                 } else {
-                    var18 = false;
+                    var18 = true;
                 }
             } else {
                 var18 = false;

@@ -1617,9 +1617,10 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function addBat(col: Int, x: Float, y: Float, dir: Int, vy: Float, z: Float): Void {
-        var spdMul: Array<Float> = [0.97 + Math.random() * 0.06000000000000005];
+        var spdMul: Float = 0.97 + Math.random() * 0.06000000000000005;
         var spd: Float = (0.97 + Math.random() * 0.06000000000000005) * z;
         var sb_bats2: HSpriteBatch = this.sb_bats;
+        var rtSpriteSmooth4: Null<Bool> = null;
         var e: HSprite = new HSprite(Assets.gameElements, "brigittePurple", 0, null);
         if (sb_bats2 != null) {
             sb_bats2.addChild(e);
@@ -1629,8 +1630,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         ePivot.centerFactorY = 0.0;
         ePivot.usingFactor = true;
         ePivot.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
+        if (rtSpriteSmooth4 != null) {
+            e.smooth = rtSpriteSmooth4;
         }
         e.get_anim().play("brigittePurple", 99999, null);
         var anim: AnimManager = e.get_anim();
@@ -1666,18 +1667,17 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         e.x = x;
         e.posChanged = true;
         e.y = y;
-        var var128: Float = Math.random() * 2.0;
-        var dx: Float = dir * (5.0 + var128) * spd;
+        var dx: Float = dir * (5.0 + (Math.random() * 2.0)) * spd;
         var dy: Float = -(dx < 0.0 ? -dx : dx) * vy * (0.9 + Math.random() * 0.20000000000000007) * spd;
-        super.createChildProcess(function(e_p: Process): Void {
+        this.createChildProcess(function(e_p: Process): Void {
 
         var var2: HSprite = e;
-        var var32: Float = var2.x + spdMul[0] * dx * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
+        var var32: Float = var2.x + spdMul * dx * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
         var2.posChanged = true;
         var2.x = var32;
         if (!this.gameOverVersion) {
             var var35: HSprite = e;
-            var var59: Float = var35.y + spdMul[0] * dy * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
+            var var59: Float = var35.y + spdMul * dy * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
             var35.posChanged = true;
             var35.y = var59;
         }
@@ -1685,11 +1685,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var var73: Float = var61.y + 0.5 * Math.cos(this.ftime * 0.2) * this.tmod;
         var61.posChanged = true;
         var61.y = var73;
-        var var75: Array<Float> = spdMul;
-        var var81: Float = var75[0];
-        var var83: Float = spdMul[0];
-        var var89: DlcPTitleScreenBg = this;
-        var75[0] = var81 + (1.0 - var83) * 0.025 * var89.tmod;
+        spdMul += (1.0 - spdMul) * 0.025 * this.tmod;
         var x2: Float = e.x;
         if (x2 <= -20.0) {
             e_p.destroyed = true;

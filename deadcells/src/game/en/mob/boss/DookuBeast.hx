@@ -290,122 +290,59 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function initLoots(): Void {
-        var dlc2: String;
-        var enumFromCdbId: tool.DLCId;
-        var var47: Int;
-        var var48: Int;
-        var var210: Bool;
-        var hasDlc: Bool;
-        var var211: Bool;
-        var var31: User;
-        var hasRevealedItem2: Bool;
-        var var94: User;
-        var id2: String;
-        var game2: pr.Game;
-        var hero2: en.Hero;
-        var var122: User;
-        var hasPermanentItem2: Bool;
-        var var129: User;
-        var item: tool.InventItem;
-        var var2: Bool = this._level.game.get_isInSubMode();
-        if (!var2) {
+        if (!this._level.game.get_isInSubMode()) {
             var blueprintAddedCount: Int = 0;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
             for (blueprint in this._infos.blueprints) {
-                dlc2 = (cast blueprint : Data.Mob_blueprints).item.dlc;
+                var dlc2: String = (cast blueprint : Data.Mob_blueprints).item.dlc;
+                var hasDlc: Bool;
                 if (dlc2 != null) {
-                    enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc2);
-                    var2 = tool.DLC.installMaskCacheDirty;
-                    if (var2) {
-                        var47 = 0;
-                        var48 = 1;
-                        for (var28 in Type.allEnums(tool.DLCId)) {
-                            if (Api.isDlcInstalled(tool.DLC.getSteamId(var28))) {
-                                var47 = var47 | var48;
+                    var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
+                    if (tool.DLC.installMaskCacheDirty) {
+                        var mask: Int = 0;
+                        var bit: Int = 1;
+                        for (id in Type.allEnums(tool.DLCId)) {
+                            if (Api.isDlcInstalled(tool.DLC.getSteamId(id))) {
+                                mask = mask | bit;
                             }
-                            var48 = var48 << 1;
+                            bit = bit << 1;
                         }
-                        tool.DLC.installMask = var47;
-                        var2 = false;
+                        tool.DLC.installMask = mask;
                         tool.DLC.installMaskCacheDirty = false;
                     }
                     switch (enumFromCdbId) {
                         case RiseOfTheGiant:
                             hasDlc = tool.DLC.installMask & 1 != 0;
-                            var210 = hasDlc;
                         case BadSeed:
                             hasDlc = tool.DLC.installMask & 2 != 0;
-                            var210 = hasDlc;
                         case FatalFalls:
                             hasDlc = tool.DLC.installMask & 4 != 0;
-                            var210 = hasDlc;
                         case TheQueenAndTheSea:
                             hasDlc = tool.DLC.installMask & 8 != 0;
-                            var210 = hasDlc;
                         case Purple:
                             hasDlc = tool.DLC.installMask & 16 != 0;
-                            var210 = hasDlc;
-                        default:
-                            var210 = var2;
                     }
-                    var211 = var210;
                 } else {
                     hasDlc = true;
-                    var211 = hasDlc;
                 }
-                if (var211) {
-                    if (this._level == null) {
-                        var31 = null;
-                    } else {
-                        var31 = this._level.game.user;
-                    }
-                    hasRevealedItem2 = var31.itemMeta.hasRevealedItem(blueprint.item);
-                    if (!hasRevealedItem2) {
-                        if (this._level == null) {
-                            var94 = null;
-                        } else {
-                            var94 = this._level.game.user;
-                        }
-                        if (var94.br_getDifficulty() >= blueprint.minDifficulty) {
-                            id2 = (cast blueprint : Data.Mob_blueprints).rarity.id;
-                            if (id2 == "OverrideLimit") {
-                                this.pushBlueprintInList(blueprint.item);
-                            } else {
-                                if (blueprintAddedCount == 0) {
-                                    this.pushBlueprintInList(blueprint.item);
-                                    blueprintAddedCount++;
-                                }
-                            }
-                        }
+                if (hasDlc && !(this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem(blueprint.item) && (this._level == null ? null : this._level.game.user).br_getDifficulty() >= blueprint.minDifficulty) {
+                    if ((cast blueprint : Data.Mob_blueprints).rarity.id == "OverrideLimit") {
+                        this.pushBlueprintInList(blueprint.item);
+                    } else if (blueprintAddedCount == 0) {
+                        this.pushBlueprintInList(blueprint.item);
+                        blueprintAddedCount++;
                     }
                 }
             }
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            for (metaItem in this._infos.metaItems) {
-                game2 = this._level.game;
-                hero2 = game2.hero;
-                if (!game2.hero.inventory.hasAspect()) {
-                    if (this._level == null) {
-                        var122 = null;
-                    } else {
-                        var122 = this._level.game.user;
-                    }
-                    hasPermanentItem2 = var122.itemMeta.hasPermanentItem(metaItem.item);
-                    if (!hasPermanentItem2) {
-                        if (this._level == null) {
-                            var129 = null;
-                        } else {
-                            var129 = this._level.game.user;
-                        }
-                        if (var129.br_getDifficulty() >= metaItem.minDifficulty) {
-                            item = tool.InventItem.fromItem(metaItem.item, null);
-                            this.loots.push(LootType.InvItem(item));
-                        }
-                    }
+            for (metaItem in (cast this._infos.metaItems : Array<{ var item: String; var minDifficulty: Int; }>)) {
+                if (!this._level.game.hero.inventory.hasAspect() && !(this._level == null ? null : this._level.game.user).itemMeta.hasPermanentItem(metaItem.item) && (this._level == null ? null : this._level.game.user).br_getDifficulty() >= metaItem.minDifficulty) {
+                    var item: tool.InventItem = tool.InventItem.fromItem(metaItem.item, null);
+                    this.loots.push(LootType.InvItem(item));
                 }
             }
         }
@@ -414,8 +351,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var propsCellLoot: Null<Int> = this._infos.props.cellLoot;
-            while (i < cast(propsCellLoot, Int)) {
+            var cellLoot: Null<Int> = this._infos.props.cellLoot;
+            while (i < cast(cellLoot, Int)) {
                 i++;
                 super.addToLoot(LootType.GenericCell);
             }
@@ -680,7 +617,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             queue8.drainDisabled = true;
                             var objects5: Array<Dynamic>;
                             objects5 = queue8.objects;
-                            var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                            var listeners2: Array<spine.AnimationStateListener>;
                             listeners2 = cast queue8.AnimationState_this.listeners;
                             var var218: Int;
                             var218 = 0;
@@ -1029,7 +966,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             queue15.drainDisabled = true;
                             var objects8: Array<Dynamic>;
                             objects8 = queue15.objects;
-                            var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                            var listeners3: Array<spine.AnimationStateListener>;
                             listeners3 = cast queue15.AnimationState_this.listeners;
                             var var519: Int;
                             var519 = 0;
@@ -1384,7 +1321,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             queue22.drainDisabled = true;
                             var objects12: Array<Dynamic>;
                             objects12 = queue22.objects;
-                            var listeners4: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                            var listeners4: Array<spine.AnimationStateListener>;
                             listeners4 = cast queue22.AnimationState_this.listeners;
                             var var853: Int;
                             var853 = 0;
@@ -1789,7 +1726,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 queue8.drainDisabled = true;
                 var objects3: Array<Dynamic>;
                 objects3 = queue8.objects;
-                var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                var listeners2: Array<spine.AnimationStateListener>;
                 listeners2 = cast queue8.AnimationState_this.listeners;
                 var var380: Int;
                 var380 = 0;
@@ -7030,7 +6967,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         queue8.drainDisabled = true;
                         var objects5: Array<Dynamic>;
                         objects5 = queue8.objects;
-                        var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                        var listeners2: Array<spine.AnimationStateListener>;
                         listeners2 = cast queue8.AnimationState_this.listeners;
                         var var221: Int;
                         var221 = 0;
@@ -7321,7 +7258,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         queue15.drainDisabled = true;
                         var objects8: Array<Dynamic>;
                         objects8 = queue15.objects;
-                        var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                        var listeners3: Array<spine.AnimationStateListener>;
                         listeners3 = cast queue15.AnimationState_this.listeners;
                         var var491: Int;
                         var491 = 0;
@@ -7616,7 +7553,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     queue22.drainDisabled = true;
                     var objects12: Array<Dynamic>;
                     objects12 = queue22.objects;
-                    var listeners4: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                    var listeners4: Array<spine.AnimationStateListener>;
                     listeners4 = cast queue22.AnimationState_this.listeners;
                     var var768: Int;
                     var768 = 0;
@@ -7906,7 +7843,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     queue29.drainDisabled = true;
                     var objects16: Array<Dynamic>;
                     objects16 = queue29.objects;
-                    var listeners5: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                    var listeners5: Array<spine.AnimationStateListener>;
                     listeners5 = cast queue29.AnimationState_this.listeners;
                     var var1082: Int;
                     var1082 = 0;
@@ -8197,7 +8134,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     queue36.drainDisabled = true;
                     var objects20: Array<Dynamic>;
                     objects20 = queue36.objects;
-                    var listeners6: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                    var listeners6: Array<spine.AnimationStateListener>;
                     listeners6 = cast queue36.AnimationState_this.listeners;
                     var var1372: Int;
                     var1372 = 0;
@@ -8487,7 +8424,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     queue43.drainDisabled = true;
                     var objects24: Array<Dynamic>;
                     objects24 = queue43.objects;
-                    var listeners7: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                    var listeners7: Array<spine.AnimationStateListener>;
                     listeners7 = cast queue43.AnimationState_this.listeners;
                     var var1663: Int;
                     var1663 = 0;
@@ -9748,7 +9685,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 queue8.drainDisabled = true;
                                 var objects3: Array<Dynamic>;
                                 objects3 = queue8.objects;
-                                var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                                var listeners2: Array<spine.AnimationStateListener>;
                                 listeners2 = cast queue8.AnimationState_this.listeners;
                                 var var233: Int;
                                 var233 = 0;
@@ -10027,7 +9964,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     queue15.drainDisabled = true;
                                     var objects4: Array<Dynamic>;
                                     objects4 = queue15.objects;
-                                    var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                                    var listeners3: Array<spine.AnimationStateListener>;
                                     listeners3 = cast queue15.AnimationState_this.listeners;
                                     var var517: Int;
                                     var517 = 0;
@@ -10621,7 +10558,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         queue8.drainDisabled = true;
                         var objects3: Array<Dynamic>;
                         objects3 = queue8.objects;
-                        var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
+                        var listeners2: Array<spine.AnimationStateListener>;
                         listeners2 = cast queue8.AnimationState_this.listeners;
                         var3 = 0;
                         while (var3 < objects3.length) {
@@ -18695,22 +18632,22 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var1207: Dynamic;
         var var1208: spine.AnimationState.TrackEntry;
         var var1213: Int;
-        var var1216: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+        var var1216: spine.AnimationStateListener;
         var var1222: Int;
-        var var1225: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+        var var1225: spine.AnimationStateListener;
         var var1231: Int;
-        var var1234: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+        var var1234: spine.AnimationStateListener;
         var var1239: Int;
-        var var1241: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+        var var1241: spine.AnimationStateListener;
         var var1249: Int;
-        var var1252: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+        var var1252: spine.AnimationStateListener;
         var var1260: Int;
-        var var1263: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+        var var1263: spine.AnimationStateListener;
         var var1267: Int;
         var var1270: Dynamic;
         var var1271: spine.Event;
         var var1274: Int;
-        var var1277: { function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; };
+        var var1277: spine.AnimationStateListener;
         var var1282: Array<Dynamic>;
         var var1244: spine.AnimationState;
         var var1255: spine.AnimationState;

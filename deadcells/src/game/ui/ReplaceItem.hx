@@ -561,9 +561,8 @@ class ReplaceItem extends Process {
     }
 
     public function select(newDesc: NewItemDesc, instant: Bool): Void {
-        var var46: String;
+                var var46: String;
         var var253: (Void -> Float);
-        var var255: ((Float) -> Void);
         var offDesc: NewItemDesc;
         var prevDesc: NewItemDesc = this.curDesc;
         this.curDesc = newDesc;
@@ -575,28 +574,18 @@ class ReplaceItem extends Process {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.tw.completeAll();
-        var nextSelX: Float;
-        var nextSelY: Float;
         if (this.curDesc == null) {
-            nextSelX = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).x;
-            nextSelY = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).y;
+            var nextSelX: Float = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).x;
+            var nextSelY: Float = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).y;
             var selection3: h2d.TileGroup.ScaleGrid = this.selection;
-            var var77: Float = nextSelX - Std.int(this.get_pixelScale() * 4.0);
-            var var82: Float = nextSelY - Std.int(this.get_pixelScale() * 4.0);
+            var selX: Float = (nextSelX - Std.int(this.get_pixelScale() * 4.0));
+            var selY: Float = (nextSelY - Std.int(this.get_pixelScale() * 4.0));
             selection3.posChanged = true;
-            selection3.x = var77;
+            selection3.x = selX;
             selection3.posChanged = true;
-            selection3.y = var82;
-            var selection4: h2d.TileGroup.ScaleGrid = this.selection;
-            var niDescWid: Int = this.niDesc.wid;
-            var var36: Int = Std.int(this.get_pixelScale() * 7.0);
-            var pixelScale: Float = this.get_pixelScale();
-            selection4.set_width(Std.int((niDescWid + var36) / pixelScale));
-            var selection2: h2d.TileGroup.ScaleGrid = this.selection;
-            var niDescHei: Int = this.niDesc.hei;
-            var var37: Int = Std.int(this.get_pixelScale() * 7.0);
-            var pixelScale2: Float = this.get_pixelScale();
-            selection2.set_height(Std.int((niDescHei + var37) / pixelScale2));
+            selection3.y = selY;
+            this.selection.set_width(Std.int((this.niDesc.wid + (Std.int(this.get_pixelScale() * 7.0))) / this.get_pixelScale()));
+            this.selection.set_height(Std.int((this.niDesc.hei + (Std.int(this.get_pixelScale() * 7.0))) / this.get_pixelScale()));
             this.redCross.set_visible(false);
             this.redCrossBis.set_visible(false);
             this.arrowDown.set_visible(false);
@@ -608,25 +597,17 @@ class ReplaceItem extends Process {
         this.selection.set_visible(true);
         this.redCross.set_visible(true);
         this.arrowDown.set_visible(true);
-        nextSelX = this.selection.parent.globalToLocal(this.curDesc.localToGlobal(null)).x;
-        nextSelY = this.selection.parent.globalToLocal(this.curDesc.localToGlobal(null)).y;
+        var nextSelX: Float = this.selection.parent.globalToLocal(this.curDesc.localToGlobal(null)).x;
+        var nextSelY: Float = this.selection.parent.globalToLocal(this.curDesc.localToGlobal(null)).y;
         var selection5: h2d.TileGroup.ScaleGrid = this.selection;
-        var var153: Float = nextSelX - Std.int(this.get_pixelScale() * 4.0);
-        var var160: Float = nextSelY - Std.int(this.get_pixelScale() * 4.0);
+        var selX2: Float = (nextSelX - Std.int(this.get_pixelScale() * 4.0));
+        var selY2: Float = (nextSelY - Std.int(this.get_pixelScale() * 4.0));
         selection5.posChanged = true;
-        selection5.x = var153;
+        selection5.x = selX2;
         selection5.posChanged = true;
-        selection5.y = var160;
-        var selection6: h2d.TileGroup.ScaleGrid = this.selection;
-        var curDescWid: Int = this.curDesc.wid;
-        var var170: Int = Std.int(this.get_pixelScale() * 7.0);
-        var pixelScale3: Float = this.get_pixelScale();
-        selection6.set_width(Std.int((curDescWid + var170) / pixelScale3));
-        var selection7: h2d.TileGroup.ScaleGrid = this.selection;
-        var curDescHei: Int = this.curDesc.hei;
-        var var185: Int = Std.int(this.get_pixelScale() * 7.0);
-        var pixelScale4: Float = this.get_pixelScale();
-        selection7.set_height(Std.int((curDescHei + var185) / pixelScale4));
+        selection5.y = selY2;
+        this.selection.set_width(Std.int((this.curDesc.wid + (Std.int(this.get_pixelScale() * 7.0))) / this.get_pixelScale()));
+        this.selection.set_height(Std.int((this.curDesc.hei + (Std.int(this.get_pixelScale() * 7.0))) / this.get_pixelScale()));
         if (instant) {
             var niDesc2: NewItemDesc = this.niDesc;
             niDesc2.posChanged = true;
@@ -639,48 +620,36 @@ class ReplaceItem extends Process {
                 this.liDesc.alpha = 1.0;
             }
         } else {
-            var tw2: Tweenie = this.tw;
-            var curDescX: Float = this.curDesc.x;
-            var v02: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-            if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+            var tw1 = this.tw;
+            var to1: Float = this.curDesc.x;
+            var key: String;
+            key = "ts_speedCursor";
+            var v1: Null<Float> = (cast Data.gui.byId.get(key) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            if (v1 == null) {
+                throw "Castle - GUI : there is no float value for " + key;
             }
-            
-            
-            
-            
-
-            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.niDesc.x; }, function(_setV: Dynamic) {
-        var arg0NiDesc: NewItemDesc = this.niDesc;
-        arg0NiDesc.posChanged = true;
-        arg0NiDesc.x = cast(_setV, Float);
-    }, null, curDescX, cast(v02, Float) * 1000.0);
-            var tw3: Tweenie = this.tw;
-            var var219: Float = (this.liDesc == this.curDesc ? 0.5 : 1.0);
-            var v03: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-            if (v03 == null) {
-                throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+            tw1.create_(function(): Dynamic { return this.niDesc.x; }, function(_setV: Dynamic): Void {
+                var nd: NewItemDesc = this.niDesc;
+                nd.posChanged = true;
+                nd.x = cast(_setV, Float);
+            }, null, to1, null, v1 * 1000.0);
+            var tw2 = this.tw;
+            var to2: Float = (this.liDesc == this.curDesc ? 0.5 : 1.0);
+            key = "ts_speedCursor";
+            var v2: Null<Float> = (cast Data.gui.byId.get(key) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            if (v2 == null) {
+                throw "Castle - GUI : there is no float value for " + key;
             }
-            
-            
-            
-            
-
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, var219, cast(v03, Float) * 1000.0);
-            var tw4: Tweenie = this.tw;
-            var var243: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
-            var guiById: haxe.ds.StringMap<Dynamic> = Data.gui.byId;
-            var46 = "ts_speedCursor";
-            var v04: Null<Float> = (cast guiById.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-            if (v04 == null) {
-                throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+            tw2.create_(function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, to2, null, v2 * 1000.0);
+            var tw3 = this.tw;
+            var to3: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
+            key = "ts_speedCursor";
+            var v3: Null<Float> = (cast Data.gui.byId.get(key) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            if (v3 == null) {
+                throw "Castle - GUI : there is no float value for " + key;
             }
-            
-            
-            var var254: ((Dynamic) -> Void) = (_setV) -> this.riDesc.alpha = cast(_setV, Float);
-            var255 = var254;
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.riDesc.alpha; }, var255, null, var243, cast(v04, Float) * 1000.0);
-        }
+            tw3.create_(function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, to3, null, v3 * 1000.0);
+            }
         var redCross2: HSprite = this.redCross;
         redCross2.posChanged = true;
         redCross2.x = this.curDesc.x + (this.curDesc.wid >> 1);
@@ -689,8 +658,7 @@ class ReplaceItem extends Process {
         var curDescIi: tool.InventItem = this.curDesc.ii;
         if (curDescIi._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = curDescIi.kind;
-            switch (kind2) {
+            switch (curDescIi.kind) {
                 case Weapon(enumParam336):
                     var46 = enumParam336;
                 case Active(enumParam337):

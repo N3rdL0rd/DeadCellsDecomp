@@ -3609,170 +3609,96 @@ import ui.hud.MiniMap;
     }
 
     public function dropMobLoots(cx: Int, cy: Int, all: Array<LootType>, delayS: Null<Float> = 0.0): Void {
-        var var9: ((Dynamic, Dynamic) -> Int) = (((a, b) -> -Reflect.compare(cast((Reflect.field(haxe.rtti.Meta.getFields(LootType), Type.enumConstructor(a)) : Dynamic).dropPrio[0], Int), cast((Reflect.field(haxe.rtti.Meta.getFields(LootType), Type.enumConstructor(b)) : Dynamic).dropPrio[0], Int))) == null ? null : (a, b) -> -Reflect.compare(cast((Reflect.field(haxe.rtti.Meta.getFields(LootType), Type.enumConstructor(a)) : Dynamic).dropPrio[0], Int), cast((Reflect.field(haxe.rtti.Meta.getFields(LootType), Type.enumConstructor(b)) : Dynamic).dropPrio[0], Int)));
-        all.sort(var9);
+                all.sort((a, b) -> -Reflect.compare(cast((Reflect.field(haxe.rtti.Meta.getFields(LootType), Type.enumConstructor(a)) : Dynamic).dropPrio[0], Int), cast((Reflect.field(haxe.rtti.Meta.getFields(LootType), Type.enumConstructor(b)) : Dynamic).dropPrio[0], Int)));
+        var self = this;
         var t: Null<Float> = delayS;
         var var35: Float = all.length * 0.3;
         var var40: Int = Std.int((var35 > 0.0 ? var35 + 0.5 : (var35 < 0.0 ? var35 - 0.5 : 0.0)));
         var maxDist: Int = (var40 < 4 ? 4 : (var40 > 10 ? 10 : var40));
         var cxs: Array<Int> = ([] : Array<Int>);
-        var var28: { var cx: Int; var cy: Int; @:optional var k: LootType; @:optional var t: Null<Float>; };
-        var var58: Int;
-        var initCxs: (Void -> Void) = () -> {
-        var map2: LevelMap;
-        var var56: pr.Level;
-        var var57: Int;
-        var var58: Int;
-        var var59: Int;
-        var var14: Int;
-        var map3: LevelMap;
+                var initCxs: (Void -> Void) = () -> {
         var var17: LevelMap;
         var var122: Bool;
         var var123: Bool;
         var var124: Bool;
-        var var125: Int;
-        var var126: Int;
-        var var127: Int;
-        var var128: Int;
-        var var129: Bool;
-        var var130: Int;
-        var var131: Int;
-        var var132: Int;
-        var var133: Int;
-        var var134: Int;
-        var var135: Int;
-        var var138: Int;
-        var var28: Int;
-        var var29: Int;
-        var var23: Bool;
-        var var32: Int;
-        var map4: LevelMap;
-        var var171: Int;
-        var var177: Int;
-        var map5: LevelMap;
-        var var214: Int;
-        var var41: Int = cx + maxDist + 1;
-        for (x in cx - maxDist...var41) {
-            map2 = this.map;
-            if (!(map2.hasColl(x, cy))) {
-                var56 = this;
-                var57 = cx;
-                var58 = cy;
-                var59 = x;
-                var14 = cy;
-                map3 = var56.map;
-                if (var57 >= 0 && var57 < map3.wid && var58 >= 0 && var58 < map3.hei) {
-                    if (map3.hasColl(var57, var58)) {
-                        if (map3.collisions[var57 + var58 * map3.wid] & 4 != 0) {
-                            var17 = var56.map;
-                            if (x >= 0 && x < var17.wid && var14 >= 0 && var14 < var17.hei) {
-                                var122 = !(var17.hasColl(x, var14)) || var17.collisions[x + var14 * var17.wid] & 4 != 0;
-                            } else {
-                                var122 = false;
-                            }
-                            var123 = !var122;
-                        } else {
-                            var123 = true;
-                        }
-                    } else {
-                        var17 = var56.map;
-                        if (x >= 0 && x < var17.wid && var14 >= 0 && var14 < var17.hei) {
-                            var122 = !(var17.hasColl(x, var14)) || var17.collisions[x + var14 * var17.wid] & 4 != 0;
-                        } else {
-                            var122 = false;
-                        }
-                        var123 = !var122;
-                    }
+        for (x in cx - maxDist...(cx + maxDist + 1)) {
+            var visible: Bool;
+            if (!self.map.hasColl(x, cy)) {
+                var lvl: pr.Level = self;
+                var x0: Int = cx;
+                var y0: Int = cy;
+                var x1: Int = x;
+                var y1: Int = cy;
+                var m0: LevelMap = lvl.map;
+                                if (!(x0 >= 0 && x0 < m0.wid && y0 >= 0 && y0 < m0.hei) || m0.hasColl(x0, y0) && m0.collisions[x0 + y0 * m0.wid] & 4 == 0 || !(({
+                    var m1: LevelMap = lvl.map;
+                    x1 >= 0 && x1 < m1.wid && y1 >= 0 && y1 < m1.hei && !(m1.hasColl(x1, y1) && m1.collisions[x1 + y1 * m1.wid] & 4 == 0);
+                }))) {
+                    visible = false;
                 } else {
-                    var123 = true;
-                }
-                if (var123) {
-                    var124 = false;
-                } else {
-                    var125 = var14 - var58;
-                    var126 = x - var57;
-                    var127 = (var125 < 0 ? -var125 : var125);
-                    var128 = (var126 < 0 ? -var126 : var126);
-                    var129 = var127 > var128;
-                    if (var127 > var128) {
-                        var130 = var57;
-                        var57 = var58;
-                        var58 = var130;
-                        var59 = var14;
-                        var14 = x;
+                    var ady0: Int = y1 - y0;
+                    var adx0: Int = x1 - x0;
+                    var steep: Bool = (ady0 < 0 ? -ady0 : ady0) > (adx0 < 0 ? -adx0 : adx0);
+                    if (steep) {
+                        var tmp: Int = x0;
+                        x0 = y0;
+                        y0 = tmp;
+                        tmp = x1;
+                        x1 = y1;
+                        y1 = tmp;
                     }
-                    if (var59 < var57) {
-                        var131 = var57;
-                        var57 = var59;
-                        var59 = var131;
-                        var132 = var58;
-                        var58 = var14;
-                        var14 = var132;
+                    if (x1 < x0) {
+                        var tmp2: Int = x0;
+                        x0 = x1;
+                        x1 = tmp2;
+                        tmp2 = y0;
+                        y0 = y1;
+                        y1 = tmp2;
                     }
-                    var133 = var59 - var57;
-                    var134 = var14 - var58;
-                    var var135T: Int = (var134 < 0 ? -var134 : var134);
-                    var135 = Math.floor(var135T);
-                    var138 = Math.floor(var133 / 2.0);
-                    var28 = var58;
-                    var29 = (var58 < var14 ? 1 : -1);
-                    var23 = true;
-                    if (var129) {
-                        var32 = var59 + 1;
-                        for (var139 in var57...var32) {
-                            map4 = var56.map;
-                            if (var28 >= 0 && var28 < map4.wid && var139 >= 0 && var139 < map4.hei) {
-                                if (map4.hasColl(var28, var139)) {
-                                    if (map4.collisions[var28 + var139 * map4.wid] & 4 == 0) {
-                                        var23 = false;
-                                        break;
-                                    }
-                                }
-                                var171 = var138 - var135;
-                                var138 = var171;
-                                if (var171 < 0) {
-                                    var28 += var29;
-                                    var138 += var133;
-                                }
-                            } else {
-                                var23 = false;
+                    var dx: Int = x1 - x0;
+                    var dy: Int = y1 - y0;
+                    var ady: Int = Math.floor(cast((dy < 0 ? -dy : dy), Int));
+                    var err: Int = Math.floor(dx / 2.0);
+                    var y: Int = y0;
+                    var ystep: Int = (y0 < y1 ? 1 : -1);
+                    var ok: Bool = true;
+                    if (steep) {
+                        for (i in x0...x1 + 1) {
+                            var m2: LevelMap = lvl.map;
+                            if (!(y >= 0 && y < m2.wid && i >= 0 && i < m2.hei) || m2.hasColl(y, i) && m2.collisions[y + i * m2.wid] & 4 == 0) {
+                                ok = false;
                                 break;
+                            }
+                            err -= ady;
+                            if (err < 0) {
+                                y += ystep;
+                                err += dx;
                             }
                         }
                     } else {
-                        var177 = var59 + 1;
-                        for (var178 in var57...var177) {
-                            map5 = var56.map;
-                            if (var178 >= 0 && var178 < map5.wid && var28 >= 0 && var28 < map5.hei) {
-                                if (map5.hasColl(var178, var28)) {
-                                    if (map5.collisions[var178 + var28 * map5.wid] & 4 == 0) {
-                                        var23 = false;
-                                        break;
-                                    }
-                                }
-                                var214 = var138 - var135;
-                                var138 = var214;
-                                if (var214 < 0) {
-                                    var28 += var29;
-                                    var138 += var133;
-                                }
-                            } else {
-                                var23 = false;
+                        for (i in x0...x1 + 1) {
+                            var m3: LevelMap = lvl.map;
+                            if (!(i >= 0 && i < m3.wid && y >= 0 && y < m3.hei) || m3.hasColl(i, y) && m3.collisions[i + y * m3.wid] & 4 == 0) {
+                                ok = false;
                                 break;
+                            }
+                            err -= ady;
+                            if (err < 0) {
+                                y += ystep;
+                                err += dx;
                             }
                         }
                     }
-                    var124 = var23;
+                    visible = ok;
                 }
-            } else {
-                var124 = false;
+                } else {
+                visible = false;
             }
-            if (var124) {
+            if (visible) {
                 cxs.push(x);
             }
         }
-        var length2: Int = cxs.length;
-        if (length2 == 0) {
+        if (cxs.length == 0) {
             cxs.push(cx);
         }
         return;
@@ -3781,21 +3707,9 @@ import ui.hud.MiniMap;
             if (cxs.length == 0) {
                 initCxs();
             }
-            var tx: Int;
-            tx = (cast cxs.splice(Std.random(cxs.length), 1) : Array<Int>)[0];
-            var newLoots2: Array<{ var cx: Int; var cy: Int; @:optional var k: LootType; @:optional var t: Null<Float>; }>;
-            newLoots2 = cast this.newLoots;
-            var28 = cast {};
-            var28.cx = tx;
-            if (this.map.getGroundY(tx, cy) - cy <= 3) {
-                var58 = this.map.getGroundY(tx, cy);
-            } else {
-                var58 = cy;
-            }
-            var28.cy = var58;
-            var28.k = l;
-            var28.t = t;
-            newLoots2.push(var28);
+            var tx: Int = (cast cxs.splice(Std.random(cxs.length), 1) : Array<Int>)[0];
+            this.newLoots.push({ cx: tx, cy: (this.map.getGroundY(tx, cy) - cy <= 3 ? this.map.getGroundY(tx, cy) : cy), k: l, t: t });
+
             var var62: Float;
             switch (l) {
                 case MoneyGold(_):
@@ -3813,9 +3727,7 @@ import ui.hud.MiniMap;
                 default:
                     var62 = 0.1;
             }
-            var var73: Float;
-            var73 = cast(t, Float);
-            t = var73 + var62;
+            t = cast(t, Float) + var62;
         }
     }
 

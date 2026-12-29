@@ -690,8 +690,7 @@ class DookuArena extends DynamicBiomeDisp {
                     fallingObjFilter.push(var16);
                 }
             }
-            var fallingObjFilterLength: Int = fallingObjFilter.length;
-            if (fallingObjFilterLength > 0) {
+            if (fallingObjFilter.length > 0) {
                 var depthFactor: Float;
                 depthFactor = 1.0;
                 if (fallingObjFilter[0].randDepth) {
@@ -705,39 +704,45 @@ class DookuArena extends DynamicBiomeDisp {
                         color2 = this.getBmpChild(p).color;
                         var color3: h3d.Vector;
                         color3 = this.getBmpChild(p).color;
-                        var var85: Float;
-                        var85 = 1.0 - depthFactor;
-                        var x2: Float;
-                        x2 = color3.x;
-                        var y2: Float;
-                        y2 = color3.y;
-                        var z2: Float;
-                        z2 = color3.z;
-                        var w2: Float;
-                        w2 = color3.w;
-                        color2.x = x2 + var85 * (0.0 - x2);
-                        color2.y = y2 + var85 * (0.0 - y2);
-                        color2.z = z2 + var85 * (0.0 - z2);
-                        color2.w = w2 + var85 * (1.0 - w2);
+                        var tx: Float = 0.0;
+                        var ty: Float = 0.0;
+                        var tz: Float = 0.0;
+                        var tw: Float = 1.0;
+                        var var85: Float = 1.0 - depthFactor;
+                        var x1: Float = color3.x;
+                        var nx: Float = x1 + var85 * (tx - x1);
+                        var y1: Float = color3.y;
+                        var ny: Float = y1 + var85 * (ty - y1);
+                        var z1: Float = color3.z;
+                        var nz: Float = z1 + var85 * (tz - z1);
+                        var w1: Float = color3.w;
+                        var nw: Float = w1 + var85 * (tw - w1);
+                        color2.x = nx;
+                        color2.y = ny;
+                        color2.z = nz;
+                        color2.w = nw;
                     } else {
                         var color4: h3d.Vector;
                         color4 = this.getBmpChild(p).color;
                         var color5: h3d.Vector;
                         color5 = this.getBmpChild(p).color;
-                        var var101: Float;
-                        var101 = 1.0 - depthFactor;
-                        var x3: Float;
-                        x3 = color5.x;
-                        var y3: Float;
-                        y3 = color5.y;
-                        var z3: Float;
-                        z3 = color5.z;
-                        var w3: Float;
-                        w3 = color5.w;
-                        color4.x = x3 + var101 * (1.0 - x3);
-                        color4.y = y3 + var101 * (1.0 - y3);
-                        color4.z = z3 + var101 * (1.0 - z3);
-                        color4.w = w3 + var101 * (1.0 - w3);
+                        var tx: Float = 1.0;
+                        var ty: Float = 1.0;
+                        var tz: Float = 1.0;
+                        var tw: Float = 1.0;
+                        var var101: Float = 1.0 - depthFactor;
+                        var x2: Float = color5.x;
+                        var nx: Float = x2 + var101 * (tx - x2);
+                        var y2: Float = color5.y;
+                        var ny: Float = y2 + var101 * (ty - y2);
+                        var z2: Float = color5.z;
+                        var nz: Float = z2 + var101 * (tz - z2);
+                        var w2: Float = color5.w;
+                        var nw: Float = w2 + var101 * (tw - w2);
+                        color4.x = nx;
+                        color4.y = ny;
+                        color4.z = nz;
+                        color4.w = nw;
                     }
                 }
                 var pX: Float;
@@ -748,11 +753,8 @@ class DookuArena extends DynamicBiomeDisp {
                 random2 = Math.random();
                 var rng2: Rand;
                 rng2 = this.rng;
-                var var126: Float;
-                var126 = (rng2.seed * 16807.0) % 2147483647.0;
-                rng2.seed = var126;
                 var var135: Float;
-                var135 = pX + cast(propsRange, Float) * random2 * (((Std.int(var126) & 1073741823) : Int) % 2 * 2 - 1);
+                var135 = pX + cast(propsRange, Float) * random2 * (rng2.random(2) * 2 - 1);
                 p.posChanged = true;
                 p.x = var135;
                 this.fallingObject.push({ p: p, inf: inf, speed: (cast(inf.props.scrollY, Float) + Math.random() / 7.0) * depthFactor, data: fallingObjFilter[0] });
@@ -772,9 +774,11 @@ class DookuArena extends DynamicBiomeDisp {
                 for (m in (cast r.markers : Array<Marker>)) {
                     if (m.kind == "CustomDeco" && m.customId == "chandelier") {
                         var hSprite: HSprite;
-                        hSprite = new HSprite(this.level.slib, "hotelFx");
-                        if (null != null) {
-                            null.addChild(hSprite);
+                        var rtSpriteParent92: h2d.Object<Dynamic> = null;
+                        var rtSpriteSmooth92: Null<Bool> = null;
+                        hSprite = new HSprite(this.level.slib, "hotelFx", 0);
+                        if (rtSpriteParent92 != null) {
+                            rtSpriteParent92.addChild(hSprite);
                         }
                         var pivot2: SpritePivot;
                         pivot2 = hSprite.pivot;
@@ -782,8 +786,8 @@ class DookuArena extends DynamicBiomeDisp {
                         pivot2.centerFactorY = 0.0;
                         pivot2.usingFactor = true;
                         pivot2.isUndefined = false;
-                        if (null != null) {
-                            hSprite.smooth = null;
+                        if (rtSpriteSmooth92 != null) {
+                            hSprite.smooth = rtSpriteSmooth92;
                         }
                         hSprite.get_anim().play("hotelFx", 99999, null);
                         this.dookuCandle = hSprite;

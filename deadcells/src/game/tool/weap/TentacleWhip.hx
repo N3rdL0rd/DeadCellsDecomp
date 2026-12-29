@@ -112,13 +112,8 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         this.chain.onUpdateCb = function() {
         var e: tool.Team.TeamIterator;
         var cdInst: tool.Cooldown.CdInst;
-        var cdInst: Float;
         var var18: Bool;
         var var21: Bool;
-        var arg0Chain2: tool.HookChain;
-        var var107: Float;
-        var var115: Float;
-        var ownerShootY: Float;
         var var29: Bool;
         if (this.chain == null) {
             this.lastGrapX = -1.0;
@@ -133,13 +128,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
-            if (!Std.is(e1, en.Mob) && e1.canBeHitBy(this.owner) && this.owner.isOpponent(e1)) {
-                if (e1.affects[3].length <= 0) {
-                    cdInst = e1.cx - this.owner.cx;
-                    var18 = (cdInst < 0.0 ? -cdInst : cdInst) < 15.0;
-                } else {
-                    var18 = false;
-                }
+            if ((!Std.is(e1, en.Mob) && e1.canBeHitBy(this.owner) && this.owner.isOpponent(e1)) && (e1.affects[3].length <= 0)) {
+                var cdInst: Float = e1.cx - this.owner.cx;
+                var18 = (cdInst < 0.0 ? -cdInst : cdInst) < 15.0;
             } else {
                 var18 = false;
             }
@@ -155,17 +146,11 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 var shootY: Float = this.chain.owner.get_shootY();
                 var var72: Float = (e1.cx + e1.xr) * 24.0;
                 var var80: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                var var87: Float = Math.sqrt((var72 - var65) * (var72 - var65) + (var80 - shootY) * (var80 - shootY));
-                if (!(e1.radius + this.chain.hookRadius >= var87)) {
-                    arg0Chain2 = this.chain;
-                    var107 = (e1.cx + e1.xr) * 24.0 - (arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
-                    var115 = (e1.cx + e1.xr) * 24.0 - this.lastGrapX;
-                    if ((var107 > 0.0 ? 1 : (var107 < 0.0 ? -1 : 0)) != (var115 > 0.0 ? 1 : (var115 < 0.0 ? -1 : 0)) && this.chain.owner.get_shootY() >= (e1.cy + e1.yr) * 24.0 - e1.hei) {
-                        ownerShootY = this.chain.owner.get_shootY();
-                        var29 = (e1.cy + e1.yr) * 24.0 >= ownerShootY;
-                    } else {
-                        var29 = false;
-                    }
+                if (!(Math.sqrt((var72 - var65) * (var72 - var65) + (var80 - shootY) * (var80 - shootY)) <= e1.radius + this.chain.hookRadius)) {
+                    var arg0Chain2: tool.HookChain = this.chain;
+                    var var107: Float = (e1.cx + e1.xr) * 24.0 - (arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
+                    var var115: Float = (e1.cx + e1.xr) * 24.0 - this.lastGrapX;
+                    var29 = (var107 > 0.0 ? 1 : (var107 < 0.0 ? -1 : 0)) != (var115 > 0.0 ? 1 : (var115 < 0.0 ? -1 : 0)) && this.chain.owner.get_shootY() >= (e1.cy + e1.yr) * 24.0 - e1.hei && this.chain.owner.get_shootY() <= (e1.cy + e1.yr) * 24.0;
                 } else {
                     var29 = true;
                 }
@@ -173,16 +158,103 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 var29 = false;
             }
             if (var29) {
-                var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-                tool.atk.AttackUtils.hit(atk, e1);
+                tool.atk.AttackUtils.hit(tool.atk.AttackUtils.createFromHeroWeapon(this, null), e1);
             }
         }
         var arg0Chain3: tool.HookChain = this.chain;
         this.lastGrapX = arg0Chain3.owner.get_shootX() + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
     };
-        this.chain.onHook = (__lam0: Entity) -> __anon_36269(__ClosureCtx_23173.Ctx(cinf, this), __lam0);
-        this.chain.onReachWall = () -> __anon_36271(__ClosureCtx_23173.Ctx(cinf, this));
-        this.chain.onReachNothing = () -> __anon_36273(__ClosureCtx_23173.Ctx(cinf, this));
+        this.chain.onHook = function(__lam0: Entity): Void {
+            if (this.chain == null) {
+                return;
+            }
+            this.owner._level.fx.hooked(this.chain, true);
+            this.owner.spr.get_anim().resumeCurrentAnim();
+            var setPlayRatio2: AnimManager = this.spr.get_anim().play("TentacleIn", null, null).setPlayRatio(1.0 - this.chain.ratio);
+            if (!setPlayRatio2.destroyed && setPlayRatio2.stack.length > 0) {
+                setPlayRatio2.stack[setPlayRatio2.stack.length - 1].speed = cast((cinf.props.speed : Null<Float>), Float);
+            }
+            setPlayRatio2.onEnd(() -> this.spr.set_visible(false));
+            this.playHitSfx(null, null, (null : Null<Bool>), null, null);
+            if (Std.is(__lam0, en.Mob)) {
+                var owner3: en.Hero = this.owner;
+                var var83: Float;
+                var var36: Float;
+                if (__lam0 == null) {
+                    var83 = 99999.0;
+                } else {
+                    var var84: Float;
+                    if (__lam0 == null) {
+                        var84 = 99999.0;
+                    } else {
+                        var var88: Float = owner3.cx + owner3.xr - (__lam0.cx + __lam0.xr);
+                        var36 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (__lam0.cy + __lam0.yr - 0.020833333333333332 * __lam0.hei);
+                        var84 = var88 * var88 + var36 * var36;
+                    }
+                    var83 = Math.sqrt(var84);
+                }
+                var var33: Float = cast(cinf.props.limit, Float);
+                var var156: Bool;
+                if (!(var33 < var83)) {
+                    var owner2: en.Hero = this.owner;
+                    var var50: Bool;
+                    var50 = (owner2._level != null) && ((owner2._level == null ? null : owner2._level.map) != null) && (((owner2._level == null ? null : owner2._level.map)).hasColl(owner2.cx, owner2.cy + 1) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0 || !owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1 && ({ var var138: LevelMap = (owner2._level == null ? null : owner2._level.map); var var140: Int = owner2.cx; var var141: Int = owner2.cy; var140 >= 0 && var140 < var138.wid && var141 >= 0 && var141 < var138.hei && var138.collisions[var140 + var141 * var138.wid] & 512 != 0; }));
+                    var156 = !var50;
+                } else {
+                    var156 = true;
+                }
+                if (var156) {
+                    var owner4: en.Hero = this.owner;
+                    var var224: Bool;
+                    var224 = (owner4._level != null) && ((owner4._level == null ? null : owner4._level.map) != null) && ((owner4._level == null ? null : owner4._level.map).hasColl(owner4.cx, owner4.cy + 1) && owner4.yr >= (owner4._level == null ? null : owner4._level.map).getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr) && owner4.dy == 0.0 || !owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1 && ({ var var204: LevelMap = (owner4._level == null ? null : owner4._level.map); var var206: Int = owner4.cx; var var207: Int = owner4.cy; var206 >= 0 && var206 < var204.wid && var207 >= 0 && var207 < var204.hei && var204.collisions[var206 + var207 * var204.wid] & 512 != 0; }));
+                    if (!var224) {
+                        this.owner.setPosCase(this.owner.cx, __lam0.cy, this.owner.xr, 0.9);
+                    }
+                    this.pullOwnerTo(__lam0.cx - this.owner.dir, true);
+                }
+            } else {
+                this.anticipateNext = false;
+            }
+            if (this.chain != null) {
+                this.chain.destroyed = true;
+            }
+            this.chain = null;
+        };
+        this.chain.onReachWall = function(): Void {
+            if (this.chain == null) {
+                return;
+            }
+            this.owner._level.fx.hooked(this.chain, false);
+            this.owner.spr.get_anim().resumeCurrentAnim();
+            var setPlayRatio2: AnimManager = this.spr.get_anim().play("TentacleIn", null, null).setPlayRatio(1.0 - this.chain.ratio);
+            if (!setPlayRatio2.destroyed && setPlayRatio2.stack.length > 0) {
+                setPlayRatio2.stack[setPlayRatio2.stack.length - 1].speed = cast((cinf.props.speed : Null<Float>), Float);
+            }
+            setPlayRatio2.onEnd(() -> this.spr.set_visible(false));
+            var chain2: tool.HookChain = this.chain;
+            this.pullOwnerTo(Std.int((chain2.owner.get_shootX() + chain2.dir * chain2.maxChainLength * chain2.ratio) / 24.0), false);
+            this.playHitSfx(null, null, (null : Null<Bool>), null, null);
+            this.anticipateNext = false;
+            if (this.chain != null) {
+                this.chain.destroyed = true;
+            }
+            this.chain = null;
+        };
+        this.chain.onReachNothing = function(): Void {
+            if (this.chain == null) {
+                return;
+            }
+            this.owner.spr.get_anim().resumeCurrentAnim();
+            var play2: AnimManager = this.spr.get_anim().play("TentacleIn", null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast((cinf.props.speed : Null<Float>), Float);
+            }
+            play2.onEnd(() -> this.spr.set_visible(false));
+            this.anticipateNext = false;
+            this.chain.destroyed = true;
+            this.chain = null;
+            this.cancelChain();
+        };
         this.chain.onRetractStart = this.chain.onReachNothing;
         this.chain.onRetractComplete = function(_arg: Bool) {
         if (this.chain != null) {
@@ -198,69 +270,13 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         this.lastGrapX = chain2.owner.get_shootX() + chain2.dir * chain2.maxChainLength * chain2.ratio;
         var owner2: en.Hero = this.owner;
         var var37: Bool;
-        if (owner2._level != null) {
-            var var26: LevelMap = (owner2._level == null ? null : owner2._level.map);
-            if (var26 != null) {
-                if (owner2._level == null) {
-                    var80 = null;
-                } else {
-                    var80 = owner2._level.map;
-                }
-                var cx2: Int;
-                cx2 = owner2.cx;
-                var var83: Int;
-                var83 = owner2.cy + 1;
-                var var109: LevelMap;
-                var var111: Int;
-                var var112: Int;
-                if (var80.hasColl(cx2, var83)) {
-                    var yr2: Float;
-                    yr2 = owner2.yr;
-                    var var30: LevelMap = (owner2._level == null ? null : owner2._level.map);
-                    var groundYr: Float;
-                    groundYr = var30.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
-                    if (yr2 >= groundYr && owner2.dy == 0.0) {
-                        var37 = true;
-                    } else {
-                        if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
-                            if (owner2._level == null) {
-                                var109 = null;
-                            } else {
-                                var109 = owner2._level.map;
-                            }
-                            var111 = owner2.cx;
-                            var112 = owner2.cy;
-                            var37 = var111 >= 0 && var111 < var109.wid && var112 >= 0 && var112 < var109.hei && var109.collisions[var111 + var112 * var109.wid] & 512 != 0;
-                        } else {
-                            var37 = false;
-                        }
-                    }
-                } else {
-                    if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
-                        if (owner2._level == null) {
-                            var109 = null;
-                        } else {
-                            var109 = owner2._level.map;
-                        }
-                        var111 = owner2.cx;
-                        var112 = owner2.cy;
-                        var37 = var111 >= 0 && var111 < var109.wid && var112 >= 0 && var112 < var109.hei && var109.collisions[var111 + var112 * var109.wid] & 512 != 0;
-                    } else {
-                        var37 = false;
-                    }
-                }
-            } else {
-                var37 = false;
-            }
-        } else {
-            var37 = false;
-        }
+        var37 = (owner2._level != null) && ((owner2._level == null ? null : owner2._level.map) != null) && (((owner2._level == null ? null : owner2._level.map).hasColl(owner2.cx, owner2.cy + 1)) && ((owner2.yr : Float) >= ((owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) : Float) && owner2.dy == 0.0) || !owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1 && ({ var var109: LevelMap = (owner2._level == null ? null : owner2._level.map); var var111: Int = owner2.cx; var var112: Int = owner2.cy; var111 >= 0 && var111 < var109.wid && var112 >= 0 && var112 < var109.hei && var109.collisions[var111 + var112 * var109.wid] & 512 != 0; }));
         if (!var37) {
             this.owner.setAffectS(4, super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter);
         }
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        var ownerCd2: tool.Cooldown = this.owner.cd;
-        ownerCd._setF(1231028224, (super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter) * ownerCd2.baseFps, false);
+        var cd2: tool.Cooldown = this.owner.cd;
+        var cdFps: tool.Cooldown = this.owner.cd;
+        cd2._setF(1231028224, (super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter) * cdFps.baseFps, false);
         this.chain.launch(a, null);
     }
 

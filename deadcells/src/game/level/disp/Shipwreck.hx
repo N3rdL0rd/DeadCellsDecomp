@@ -208,73 +208,65 @@ class Shipwreck extends DynamicBiomeDisp {
         light_._animManager.unsync();
         super.addDecoLight(px1, py1, "Torch");
         var fx: Fx = this.level.fx;
+        var ex: Null<Float> = null;
+        var ey: Null<Float> = null;
+        var tickS: Null<Float> = null;
         var e: Emitter = new Emitter("torch", 60);
-        if (null != null) {
-            e.x = cast(null, Float);
+        if (ex != null) {
+            e.x = ex;
         }
-        if (null != null) {
-            e.y = cast(null, Float);
+        if (ey != null) {
+            e.y = ey;
         }
-        if (null != null) {
-            e.tickS = cast(null, Float);
+        if (tickS != null) {
+            e.tickS = tickS;
         }
         e.padding = 100;
         fx.emitters.push(e);
         e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = fx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) {
+            return false;
         }
-        return false;
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) {
+            return false;
+        }
+        return true;
     };
+        var w: Null<Float> = null;
+        var h: Null<Float> = null;
         e.x = px1;
         e.y = py1 - 2;
-        if (null != null) {
-            e.wid = cast(null, Float);
+        if (w != null) {
+            e.wid = w;
         }
-        if (null != null) {
-            e.hei = cast(null, Float);
+        if (h != null) {
+            e.hei = h;
         }
-        if (null == null && null != null) {
-            e.hei = cast(null, Float);
+        if (h == null && w != null) {
+            e.hei = w;
         }
         e.padding = 50;
         e.tickS = 0.3;
         var __cap0: ((Float, Float, Int) -> Void) = fx.torchFlame;
         var __cap1: Float = e.x;
         var __cap2: Float = e.y;
-        e.onUpdate = (function(): Void { __anon_33290(__cap0, __cap1, __cap2); });
+        e.onUpdate = (function(): Void {
+            __cap0(__cap1, __cap2, 16731392);
+        });
         var lmap5: LevelMap = this.lmap;
         var var70: DecoFlag = DecoFlag.WallUsed;
         var var209: Int = Std.int(px1 / 24);
         var var212: Int = Std.int(py1 / 24) - 1;
-        for (var73 in 0...2) {
-            for (var76 in 0...1) {
-                var var215: Int;
-                var215 = var209 + var76 + (var212 + var73) * lmap5.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap5.decoGrid;
-                var var219: Int;
-                var219 = 1 << Type.enumIndex(var70);
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var215];
-                decoGrid2[var215] = varrmw0 | var219;
+        for (var73 in 0...(cast 2 : Int)) {
+            for (var76 in 0...(cast 1 : Int)) {
+                var var215: Int = var209 + var76 + (var212 + var73) * lmap5.wid;
+                var decoGrid2: Array<Int> = lmap5.decoGrid;
+                var var219: Int = 1 << Type.enumIndex(var70);
+                decoGrid2[var215] = (decoGrid2[var215] : Int) | var219;
             }
         }
         this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), px1, py1, 0.1);
@@ -551,68 +543,55 @@ class Shipwreck extends DynamicBiomeDisp {
             blorgGlowSpriteSizes.reverse();
             for (r in rects) {
                 if (Math.random() < 0.6) {
-                    var withGlow: Bool;
-                    withGlow = Math.random() > 0.5;
-                    var cx: Int;
-                    cx = r.x;
-                    var cy: Int;
-                    cy = r.y;
-                    var rWid: Int;
-                    rWid = r.wid;
-                    var rHei: Int;
-                    rHei = r.hei;
+                    var withGlow: Bool = Math.random() > 0.5;
+                    var cx: Int = r.x;
+                    var cy: Int = r.y;
+                    var rWid: Int = r.wid;
+                    var rHei: Int = r.hei;
                     var var73: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = (withGlow ? blorgGlowSpriteSizes : blorgSpriteSizes);
                     var tileData: { var frames: Array<Int>; var height: Int; var width: Int; };
                     tileData = this.getBiggestSpriteSizeThatFit(rWid, rHei, var73);
                     cx = r.x + Std.random(r.wid - tileData.width + 1);
                     cy = r.y + Std.random(r.hei - tileData.height + 1);
-                    var frame: Int;
-                    frame = tileData.frames[Std.random(tileData.frames.length - 1 + 1)];
+                    var frame: Int = tileData.frames[Std.random(tileData.frames.length - 1 + 1)];
                     this.placeBlorg(frame, cx, cy, withGlow);
-                    var levelFx: Fx;
-                    levelFx = this.level.fx;
-                    var e: Emitter;
-                    e = new Emitter("blorg", 60);
-                    if (null != null) {
+                    var levelFx: Fx = this.level.fx;
+                    var e: Emitter = new Emitter("blorg", 60);
+                    var omitted2126: Null<Int> = null;
+                    if (omitted2126 != null) {
                         e.x = cast(null, Float);
                     }
-                    if (null != null) {
+                    var omitted2299: Null<Int> = null;
+                    if (omitted2299 != null) {
                         e.y = cast(null, Float);
                     }
-                    if (null != null) {
+                    var omitted2472: Entity = null;
+                    if (omitted2472 != null) {
                         e.tickS = cast(null, Float);
                     }
                     e.padding = 100;
                     levelFx.emitters.push(e);
                     e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) {
+            return false;
         }
-        return false;
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) {
+            return false;
+        }
+        return true;
     };
                     e.x = cx * 24;
                     e.y = cy * 24;
-                    if (null != null) {
+                    var omitted3627: Null<Int> = null;
+                    if (omitted3627 != null) {
                         e.wid = cast(null, Float);
                     }
-                    if (null != null) {
+                    var omitted3802: Entity = null;
+                    if (omitted3802 != null) {
                         e.hei = cast(null, Float);
                     }
                     if (null == null && null != null) {
@@ -620,7 +599,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     }
                     e.padding = 50;
                     e.tickS = 0.5;
-                    e.onUpdate = () -> __anon_33292(__ClosureCtx_18831.Ctx(this.level.fx.blorgDisplace, cx * 24, cy * 24, frame, withGlow));
+                    e.onUpdate = this.level.fx.blorgDisplace.bind(cx * 24, cy * 24, 1.0, frame, withGlow);
                 }
             }
         }

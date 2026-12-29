@@ -755,48 +755,49 @@ class OptionsBase extends Process {
         this.scrollerFlow = new h2d.Flow(this.cbmpScroller);
         this.scrollerFlow.set_isVertical(true);
         var scrollerFlow3: h2d.Flow = this.scrollerFlow;
-        var v03: Null<Float> = (cast Data.gui.byId.get("op_spacingVertSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var key1: String = "op_spacingVertSub";
+        var v03: Null<Float> = (cast Data.gui.byId.get(key1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + "op_spacingVertSub";
+            throw "Castle - GUI : there is no float value for " + key1;
         }
         scrollerFlow3.set_verticalSpacing(Std.int(cast(v03, Float) * this.get_pixelScale()));
         var scrollerFlow2: h2d.Flow = this.scrollerFlow;
+        {
         var var29: Int = Std.int(this.get_pixelScale() * 15.0);
         scrollerFlow2.set_paddingTop(var29);
         scrollerFlow2.set_paddingBottom(var29);
+        }
         this.boxScroller = UIBox.drawBoxMain(10.0 * this.get_pixelScale(), this.cbmpScroller.height * 0.9, 0, 0, 856613, null);
+        {
         var boxScroller3: UIBox = this.boxScroller;
-        var v04: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var key2: String = "op_paddingLeftSub";
+        var v04: Null<Float> = (cast Data.gui.byId.get(key2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v04 == null) {
-            throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
+            throw "Castle - GUI : there is no float value for " + key2;
         }
         var var140: Float = cast(v04, Float) * 0.01;
-        var29 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        if (var29 > 0) {
-            var29 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var29 = hxd.Window.getInstance().get_width();
-        }
-        var var145: Float = var29;
-        var29 = Std.int(var140 * var145);
+        var paddingX: Int = Std.int(var140 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()));
         var boxScroller2: UIBox = this.boxScroller;
-        var var153: Int = var29 - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2);
+        var var153: Int = paddingX - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2);
         var var157: Int = Std.int(this.get_pixelScale() * 20.0);
+        var boxX: Float = var153 - var157;
         boxScroller3.posChanged = true;
-        boxScroller3.x = var153 - var157;
+        boxScroller3.x = boxX;
         boxScroller3.posChanged = true;
         boxScroller3.y = this.cbmpScroller.height * 0.05;
+        }
         this.cbmpScroller.addChild(this.boxScroller);
         var var168: Null<Float> = 0.5;
         var var46: Null<Float> = 0.5;
-        var cbmpScroller2: h2d.Mask = this.cbmpScroller;
+        var zzSmooth3: Null<Bool> = null;
+        var cbmpScroller2: h2d.Object<Dynamic> = this.cbmpScroller;
         if (var46 == null) {
             var46 = 0.0;
         }
         if (var168 == null) {
             var168 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
         if (cbmpScroller2 != null) {
             cbmpScroller2.addChild(hSprite);
         }
@@ -805,7 +806,6 @@ class OptionsBase extends Process {
         pivot2.centerFactorY = cast(var46, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth3: Null<Bool> = null;
         if (zzSmooth3 != null) {
             hSprite.smooth = zzSmooth3;
         }
@@ -2118,12 +2118,29 @@ class OptionsBase extends Process {
     }
 
     public function createHSVWidgetSliders(defaultValue: Int, onUpdate: ((Int) -> Void), text: Text, flow: h2d.Flow): Void {
-        var blue: Int = defaultValue & 255;
+        var var79: Float;
+        var var14: Float;
         var var74: Float = (defaultValue >>> 16 & 255) / 255.0;
         var var76: Float = (defaultValue >>> 8 & 255) / 255.0;
-        var var78: Float = blue / 255.0;
-        var var79: Float = (var76 >= var74 && var78 >= var74 ? var74 : (var78 >= var76 ? var76 : var78));
-        var var14: Float = (var74 >= var76 && var74 >= var78 ? var74 : (var76 >= var78 ? var76 : var78));
+        var var78: Float = (defaultValue & 255) / 255.0;
+        if (var76 >= var74 && var78 >= var74) {
+            var79 = var74;
+        } else {
+            if (var78 >= var76) {
+                var79 = var76;
+            } else {
+                var79 = var78;
+            }
+        }
+        if (var74 >= var76 && var74 >= var78) {
+            var14 = var74;
+        } else {
+            if (var76 >= var78) {
+                var14 = var76;
+            } else {
+                var14 = var78;
+            }
+        }
         var var15: Float = var14 - var79;
         var colorHSV: { var h: Float; var l: Float; var s: Float; } = { h: 0.0, s: 0.0, l: 0.0 };
         colorHSV.l = var14;
@@ -2151,17 +2168,18 @@ class OptionsBase extends Process {
             }
         }
         var step: Float = 0.05;
-        var hueSliderShader: ColorHueSlider = null;
-        var satSliderShader: ColorSatSlider = null;
-        var valSliderShader: ColorValSlider = null;
+        var hueSliderShader: Array<ColorHueSlider> = [null];
+        var satSliderShader: Array<ColorSatSlider> = [null];
+        var valSliderShader: Array<ColorValSlider> = [null];
         var onSliderUpdate: (Void -> Void) = () -> {
-        var var33: Int = 0;
-        var var34: Int = 0;
-        var var35: Int = 0;
-        var var66: Float = 0.0;
-        var var67: Float = 0.0;
-        var var68: Float = 0.0;
-        if ((colorHSV.s : Float) == 0.0) {
+        var var33: Int;
+        var var34: Int;
+        var var35: Int;
+        var var66: Float;
+        var var67: Float;
+        var var68: Float;
+        var s2: Float = colorHSV.s;
+        if (s2 == 0.0) {
             var var11: Int = Math.round(colorHSV.l * 255.0);
             var33 = var11;
             var34 = var11;
@@ -2172,75 +2190,75 @@ class OptionsBase extends Process {
             var var45: Float = colorHSV.l * (1.0 - colorHSV.s);
             var var52: Float = colorHSV.l * (1.0 - colorHSV.s * (var39 - var40));
             var var62: Float = colorHSV.l * (1.0 - colorHSV.s * (1.0 - (var39 - var40)));
-            if (var40 == 0 || var40 == 6) {
+            if (var40 != 0 && var40 != 6) {
+                switch (var40) {
+                    case 1:
+                        var66 = var52;
+                        var67 = colorHSV.l;
+                        var68 = var45;
+                    case 2:
+                        var66 = var45;
+                        var67 = colorHSV.l;
+                        var68 = var62;
+                    case 3:
+                        var66 = var45;
+                        var67 = var52;
+                        var68 = colorHSV.l;
+                    case 4:
+                        var66 = var62;
+                        var67 = var45;
+                        var68 = colorHSV.l;
+                    default:
+                        var66 = colorHSV.l;
+                        var67 = var45;
+                        var68 = var52;
+                }
+            } else {
                 var66 = colorHSV.l;
                 var67 = var62;
                 var68 = var45;
-            } else if (var40 == 1) {
-                var66 = var52;
-                var67 = colorHSV.l;
-                var68 = var45;
-            } else if (var40 == 2) {
-                var66 = var45;
-                var67 = colorHSV.l;
-                var68 = var62;
-            } else if (var40 == 3) {
-                var66 = var45;
-                var67 = var52;
-                var68 = colorHSV.l;
-            } else if (var40 == 4) {
-                var66 = var62;
-                var67 = var45;
-                var68 = colorHSV.l;
-            } else {
-                var66 = colorHSV.l;
-                var67 = var45;
-                var68 = var52;
             }
             var35 = Math.round(var66 * 255.0);
             var34 = Math.round(var67 * 255.0);
             var33 = Math.round(var68 * 255.0);
         }
         onUpdate(var35 << 16 | var34 << 8 | var33);
-        if (hueSliderShader != null) {
-            hueSliderShader.updateColor(colorHSV);
+        var var23: ColorHueSlider = hueSliderShader[0];
+        if (var23 != null) {
+            hueSliderShader[0].updateColor(colorHSV);
         }
-        if (satSliderShader != null) {
-            satSliderShader.updateColor(colorHSV);
+        var var26: ColorSatSlider = satSliderShader[0];
+        if (var26 != null) {
+            satSliderShader[0].updateColor(colorHSV);
         }
-        if (valSliderShader != null) {
-            valSliderShader.updateColor(colorHSV);
+        var var27: ColorValSlider = valSliderShader[0];
+        if (var27 != null) {
+            valSliderShader[0].updateColor(colorHSV);
         }
         text.refresh();
         return;
     };
         var SLIDERS_OFFSET_X: Int = Std.int(this.get_pixelScale() * 40.0);
-        var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_HUE", null), function(__lam0: Float): Void {
-            colorHSV.h = __lam0;
-            onSliderUpdate();
-        }, colorHSV.h, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
-        var satSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_SAT", null), function(__lam0: Float): Void {
-            colorHSV.s = __lam0;
-            onSliderUpdate();
-        }, colorHSV.s, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
-        var valSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_VAL", null), function(__lam0: Float): Void {
-            colorHSV.l = __lam0;
-            onSliderUpdate();
-        }, colorHSV.l, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
+        var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_HUE", null), (__lam0: Float) -> __anon_36451(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), __lam0), colorHSV.h, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
+        var satSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_SAT", null), (__lam0: Float) -> __anon_36452(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), __lam0), colorHSV.s, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
+        var valSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_VAL", null), (__lam0: Float) -> __anon_36453(__ClosureCtx_23668.Ctx(colorHSV, onSliderUpdate), __lam0), colorHSV.l, step, flow, false, false, 0.0, "sliderLine", SLIDERS_OFFSET_X);
         var hSg: h2d.TileGroup.ScaleGrid = hueSlider.find((o) -> Std.downcast(o, h2d.TileGroup.ScaleGrid));
         if (hSg != null) {
-            hueSliderShader = new ColorHueSlider(colorHSV, hSg.width, step);
-            (cast hSg.addShader(hueSliderShader) : ColorHueSlider);
+            var colorHueSlider: ColorHueSlider = new ColorHueSlider(colorHSV, hSg.width, step);
+            hueSliderShader[0] = colorHueSlider;
+            (cast hSg.addShader(hueSliderShader[0]) : ColorHueSlider);
         }
         var sSg: h2d.TileGroup.ScaleGrid = satSlider.find((o) -> Std.downcast(o, h2d.TileGroup.ScaleGrid));
         if (sSg != null) {
-            satSliderShader = new ColorSatSlider(colorHSV, sSg.width, step);
-            (cast sSg.addShader(satSliderShader) : ColorSatSlider);
+            var colorSatSlider: ColorSatSlider = new ColorSatSlider(colorHSV, sSg.width, step);
+            satSliderShader[0] = colorSatSlider;
+            (cast sSg.addShader(satSliderShader[0]) : ColorSatSlider);
         }
         var vSg: h2d.TileGroup.ScaleGrid = valSlider.find((o) -> Std.downcast(o, h2d.TileGroup.ScaleGrid));
         if (vSg != null) {
-            valSliderShader = new ColorValSlider(colorHSV, vSg.width, step);
-            (cast vSg.addShader(valSliderShader) : ColorValSlider);
+            var colorValSlider: ColorValSlider = new ColorValSlider(colorHSV, vSg.width, step);
+            valSliderShader[0] = colorValSlider;
+            (cast vSg.addShader(valSliderShader[0]) : ColorValSlider);
         }
     }
 
